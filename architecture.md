@@ -87,9 +87,10 @@ Nguyên tắc cốt lõi:
 │   │       # sql + python dùng chung grading.py (sandbox trả result.arrow). Excel sẽ thêm nhánh
 │   │       # judge riêng (grader.excel.compare) khi chốt Open decision #4.
 │   └── web/
-│       ├── package.json            # Next.js 14, TS strict, openapi-typescript
-│       ├── middleware.ts           # redirect unauthenticated -> /login; /admin requires role admin
+│       ├── package.json            # Next.js 14, TS strict, Tailwind, Monaco, react-resizable-panels
+│       ├── next.config.mjs         # proxy /api/* -> FastAPI (cookie cùng domain, không CORS)
 │       └── src/
+│           ├── middleware.ts       # redirect unauthenticated -> /login (Next yêu cầu nằm trong src/)
 │           ├── app/
 │           │   ├── login/page.tsx
 │           │   ├── problems/page.tsx               # list of topics (title, description, progress x/y solved)
@@ -98,12 +99,14 @@ Nguyên tắc cốt lõi:
 │           │   ├── submissions/page.tsx            # my submissions
 │           │   ├── submissions/[id]/page.tsx       # submission detail (per-test verdict)
 │           │   └── admin/{page.tsx, users/, problems/, submissions/}
-│           ├── components/         # editor/SqlEditor.tsx, editor/PythonEditor.tsx (Monaco),
-│           │                       # sheet/SpreadsheetEditor.tsx (HyperFormula), ResultTable.tsx, VerdictBadge.tsx
+│           ├── components/         # workspace/ (ProblemWorkspace: 2 cột, tab, output), editor/CodeEditor.tsx (Monaco,
+│           │                       # sql + python), SubmissionResult.tsx, DataTable.tsx, Badges.tsx;
+│           │                       # sheet/SpreadsheetEditor.tsx (HyperFormula) khi làm Excel
 │           └── lib/
-│               ├── api/client.ts   # typed fetch wrapper (openapi-fetch)
-│               ├── api/types.ts    # GENERATED from OpenAPI — never edit by hand
-│               └── auth.ts
+│               ├── api/client.ts   # fetch wrapper + poll submission
+│               ├── api/models.ts   # tạm viết tay theo apps/api/app/schemas; thay bằng api/types.ts
+│               │                   # GENERATED from OpenAPI khi có job openapi-types (§9)
+│               └── useUser.ts
 ├── sandboxes/
 │   ├── sql/Dockerfile              # postgres:16 + python + grader, pre-initialized cluster, USER 10001
 │   ├── python/Dockerfile           # python-slim + pandas/numpy + grader, USER 10001
