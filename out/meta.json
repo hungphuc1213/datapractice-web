@@ -1,0 +1,1 @@
+{"status": "ce", "error": "Only SELECT / WITH queries are allowed (UNION included).", "runtime_ms": 68}

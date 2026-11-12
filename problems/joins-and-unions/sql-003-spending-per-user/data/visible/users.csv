@@ -1,0 +1,11 @@
+user_id,full_name,city,signup_date,referrer_id
+1,Alice Carter,New York,2025-11-03,
+2,Ben Thompson,Chicago,2025-11-10,1
+3,Chloe Lee,New York,2025-11-21,1
+4,Daniel Price,Seattle,2025-12-02,2
+5,Grace Hall,Chicago,2025-12-15,
+6,Hannah Wood,New York,2026-01-05,3
+7,Kevin Ross,Austin,2026-01-18,5
+8,Laura Bell,New York,2026-02-01,
+9,Mason Diaz,Chicago,2026-02-14,2
+10,Nina Patel,Seattle,2026-02-20,4

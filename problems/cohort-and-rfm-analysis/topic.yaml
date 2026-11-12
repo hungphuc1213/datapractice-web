@@ -1,0 +1,4 @@
+slug: cohort-and-rfm-analysis
+title: "Cohort & RFM Analysis"
+order: 3
+description: "Customer analytics in SQL: monthly cohort retention and RFM scoring with date functions, CTEs and NTILE."

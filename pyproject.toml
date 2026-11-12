@@ -1,0 +1,40 @@
+# pyproject.toml
+# uv workspace root (virtual: no package of its own).
+# Members today: packages/grader. apps/api and apps/worker will be added in later phases:
+#   members = ["packages/grader", "apps/api", "apps/worker"]
+
+[tool.uv.workspace]
+members = ["packages/grader"]
+
+[tool.uv.sources]
+grader = { workspace = true }
+
+[dependency-groups]
+# `uv sync --all-packages` installs every member plus this group.
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "types-PyYAML",
+    "boto3>=1.34",  # scripts/sync_problems.py --upload
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["build", ".venv"]
+
+[tool.ruff.format]
+# Pre-existing authoring script keeps its hand-aligned data tables.
+exclude = ["scripts/authoring/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "C4", "PIE"]
+ignore = [
+    "RUF001",  # ambiguous unicode in strings: Vietnamese docs/comments and arrows in messages are intentional
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["grader"]

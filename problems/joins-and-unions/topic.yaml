@@ -1,0 +1,4 @@
+slug: joins-and-unions
+title: "Joins & Unions"
+order: 1
+description: "Combine tables with INNER, LEFT, FULL and SELF JOIN, handle NULLs from outer joins, and stack results with UNION / UNION ALL."

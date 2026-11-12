@@ -1,0 +1,4 @@
+slug: subqueries-and-ctes
+title: "Subqueries & CTEs"
+order: 2
+description: "Scalar and correlated subqueries, multi-step logic with WITH (CTEs), and ranking with window functions."

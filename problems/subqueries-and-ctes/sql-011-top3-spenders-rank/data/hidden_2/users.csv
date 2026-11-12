@@ -1,0 +1,401 @@
+user_id,full_name,city,signup_date,referrer_id
+10001,Isaac Moore,Seattle,2025-10-24,
+10002,Tyler Lewis,New York,2025-06-26,
+10003,Paige Smith,Seattle,2025-12-31,
+10004,Diana Davis,New York,2025-09-17,
+10005,Gavin Lewis,Denver,2025-06-11,
+10006,Kyle Lewis,Austin,2025-06-14,10003
+10007,Holly Lewis,Austin,2025-09-06,
+10008,Xander Moore,Denver,2025-12-25,10006
+10009,Gavin Walker,Seattle,2025-07-25,
+10010,Paige Brown,Denver,2026-01-07,10004
+10011,Wendy Wilson,Boston,2025-09-24,10003
+10012,Owen Miller,New York,2025-11-23,
+10013,Adam Miller,Denver,2025-11-19,
+10014,Caleb Walker,Denver,2025-10-18,10009
+10015,Paige Garcia,Austin,2025-08-08,
+10016,Wendy Wilson,Chicago,2025-09-24,10001
+10017,Sara Davis,Denver,2025-12-31,10001
+10018,Tyler Garcia,Chicago,2025-07-20,10013
+10019,Ryan Lewis,Boston,2025-10-04,
+10020,Jade Miller,New York,2026-01-08,
+10021,Diana Lewis,New York,2025-10-27,10017
+10022,Victor Johnson,Chicago,2025-09-18,
+10023,Fiona Moore,New York,2026-01-23,
+10024,Owen Lewis,Denver,2025-08-02,10018
+10025,Jade Miller,Boston,2025-09-14,
+10026,Tyler Clark,Seattle,2025-11-18,10009
+10027,Holly Miller,Chicago,2026-01-26,
+10028,Kyle Garcia,New York,2025-05-19,
+10029,Zoe Brown,Boston,2025-08-24,10014
+10030,Yvonne Clark,Boston,2025-05-15,10006
+10031,Zoe Lewis,New York,2026-01-11,10017
+10032,Jade Wilson,Boston,2025-09-08,
+10033,Adam Taylor,Denver,2025-08-26,10006
+10034,Kyle Lewis,Boston,2026-02-13,
+10035,Victor Garcia,Chicago,2026-02-12,
+10036,Lily Moore,Boston,2026-01-11,
+10037,Fiona Davis,Denver,2026-01-17,10029
+10038,Mark Smith,Boston,2025-09-28,10029
+10039,Isaac Smith,Chicago,2025-09-03,
+10040,Sara Miller,Seattle,2025-10-02,10003
+10041,Adam Taylor,Chicago,2026-02-20,99999
+10042,Sara Garcia,New York,2025-11-19,
+10043,Paige Davis,Chicago,2025-08-25,
+10044,Gavin Moore,Seattle,2025-09-13,
+10045,Zoe Brown,Denver,2025-11-16,10003
+10046,Bella Garcia,Seattle,2025-08-13,99999
+10047,Gavin Davis,New York,2026-02-11,
+10048,Wendy Walker,Seattle,2025-12-23,10029
+10049,Kyle Lewis,Boston,2026-01-15,
+10050,Gavin Davis,Seattle,2025-06-14,
+10051,Isaac Garcia,Denver,2026-02-18,
+10052,Gavin Garcia,Austin,2025-08-03,
+10053,Xander Miller,Boston,2025-12-24,
+10054,Holly Walker,Denver,2026-02-06,
+10055,Holly Walker,Boston,2025-10-04,
+10056,Diana Lewis,Chicago,2026-01-31,10005
+10057,Paige Brown,Boston,2026-02-23,
+10058,Lily Moore,New York,2025-11-27,10046
+10059,Isaac Garcia,Austin,2025-10-04,10023
+10060,Wendy Davis,Boston,2025-11-29,10009
+10061,Xander Moore,Seattle,2025-05-28,
+10062,Tyler Lewis,New York,2026-02-23,
+10063,Isaac Garcia,Boston,2025-11-01,99999
+10064,Caleb Smith,Chicago,2025-06-07,
+10065,Jade Moore,Chicago,2025-07-14,
+10066,Owen Clark,Denver,2025-07-04,10039
+10067,Owen Taylor,Seattle,2025-12-13,
+10068,Tyler Lewis,Austin,2026-01-01,
+10069,Kyle Smith,New York,2025-07-16,10061
+10070,Holly Moore,Boston,2025-07-01,
+10071,Ursula Johnson,Denver,2025-05-09,10024
+10072,Kyle Brown,Austin,2025-12-27,
+10073,Yvonne Johnson,Austin,2025-06-05,10054
+10074,Tyler Smith,Boston,2025-11-20,
+10075,Yvonne Walker,Denver,2025-09-16,
+10076,Lily Lewis,Chicago,2025-07-14,99999
+10077,Nora Clark,Seattle,2025-07-11,10053
+10078,Yvonne Clark,Austin,2025-06-10,
+10079,Caleb Davis,New York,2025-07-08,
+10080,Sara Miller,Boston,2025-08-15,
+10081,Jade Miller,Denver,2025-10-07,10032
+10082,Gavin Wilson,Austin,2025-09-25,
+10083,Mark Wilson,Boston,2025-06-23,
+10084,Tyler Smith,Denver,2025-12-02,
+10085,Wendy Walker,Denver,2025-11-15,10040
+10086,Paige Walker,Austin,2025-06-26,
+10087,Adam Davis,Chicago,2026-01-11,
+10088,Owen Miller,Boston,2026-01-31,10003
+10089,Diana Garcia,New York,2025-05-19,10057
+10090,Isaac Moore,Boston,2025-05-03,10088
+10091,Nora Smith,Seattle,2025-09-22,
+10092,Paige Smith,Boston,2026-02-07,
+10093,Gavin Walker,Chicago,2025-05-08,
+10094,Xander Clark,Chicago,2025-06-09,
+10095,Mark Davis,Chicago,2025-10-07,
+10096,Zoe Wilson,Seattle,2025-05-11,10009
+10097,Ryan Davis,New York,2025-06-27,
+10098,Lily Smith,Denver,2025-06-04,
+10099,Fiona Miller,Austin,2025-11-23,
+10100,Lily Davis,Denver,2025-09-08,10094
+10101,Caleb Wilson,Seattle,2025-07-10,10051
+10102,Kyle Brown,Austin,2025-07-28,
+10103,Xander Davis,Chicago,2025-07-09,
+10104,Ryan Wilson,Denver,2026-02-10,
+10105,Ursula Johnson,Boston,2025-11-16,
+10106,Kyle Walker,Chicago,2025-07-02,
+10107,Xander Johnson,Denver,2026-01-28,
+10108,Tyler Garcia,Denver,2025-06-11,
+10109,Wendy Walker,Austin,2025-08-13,
+10110,Zoe Garcia,New York,2025-10-20,10105
+10111,Wendy Smith,Boston,2025-12-06,
+10112,Xander Davis,Denver,2025-11-19,
+10113,Bella Taylor,Seattle,2025-07-19,
+10114,Adam Davis,Boston,2025-05-01,
+10115,Ryan Clark,Chicago,2025-12-08,10101
+10116,Adam Garcia,Seattle,2025-06-13,
+10117,Nora Garcia,Chicago,2025-08-28,
+10118,Wendy Smith,Seattle,2025-08-04,10038
+10119,Lily Smith,Chicago,2025-10-12,
+10120,Adam Johnson,New York,2025-12-29,
+10121,Yvonne Taylor,New York,2025-05-06,
+10122,Mark Johnson,New York,2025-08-26,
+10123,Paige Lewis,Seattle,2025-10-28,10045
+10124,Yvonne Clark,Chicago,2025-10-04,10034
+10125,Caleb Walker,Boston,2025-12-19,
+10126,Yvonne Garcia,New York,2026-02-19,99999
+10127,Bella Davis,New York,2025-06-23,
+10128,Paige Taylor,Boston,2025-09-15,10079
+10129,Holly Miller,Seattle,2025-11-06,10113
+10130,Paige Miller,Seattle,2025-07-11,
+10131,Fiona Davis,New York,2026-01-18,
+10132,Diana Taylor,New York,2026-02-08,
+10133,Mark Brown,Chicago,2025-05-26,10056
+10134,Gavin Miller,New York,2025-11-28,10009
+10135,Ethan Garcia,Boston,2025-09-15,10098
+10136,Mark Taylor,Austin,2025-09-20,
+10137,Gavin Miller,New York,2025-11-25,
+10138,Sara Garcia,Boston,2026-02-03,
+10139,Zoe Clark,Seattle,2025-12-11,10049
+10140,Lily Taylor,Denver,2025-11-16,99999
+10141,Victor Smith,Seattle,2025-10-06,
+10142,Ethan Clark,Chicago,2025-10-13,
+10143,Adam Taylor,Boston,2026-01-03,10006
+10144,Mark Walker,Denver,2025-12-11,
+10145,Kyle Moore,Boston,2025-06-09,10051
+10146,Owen Wilson,Denver,2025-11-25,
+10147,Bella Davis,Denver,2025-11-09,10098
+10148,Zoe Smith,Boston,2025-07-19,99999
+10149,Fiona Smith,Austin,2025-05-14,10001
+10150,Lily Clark,New York,2025-08-11,
+10151,Nora Clark,Austin,2025-12-02,
+10152,Bella Clark,New York,2025-09-26,99999
+10153,Nora Brown,Seattle,2025-05-25,10119
+10154,Ursula Walker,Seattle,2026-01-21,
+10155,Yvonne Clark,Austin,2025-11-21,
+10156,Wendy Brown,Boston,2026-02-02,10053
+10157,Adam Lewis,Denver,2025-05-24,
+10158,Xander Davis,Austin,2025-08-08,
+10159,Kyle Garcia,Boston,2025-06-08,99999
+10160,Diana Davis,Boston,2026-02-08,
+10161,Lily Miller,Denver,2026-02-11,
+10162,Ursula Wilson,New York,2025-12-18,10022
+10163,Sara Walker,Chicago,2025-09-24,
+10164,Caleb Smith,Boston,2025-12-06,
+10165,Lily Clark,Seattle,2026-01-09,
+10166,Bella Clark,New York,2025-08-18,
+10167,Xander Clark,Chicago,2025-08-20,
+10168,Diana Lewis,Denver,2025-09-24,10102
+10169,Isaac Clark,Denver,2025-12-03,10121
+10170,Kyle Walker,Seattle,2026-02-03,
+10171,Owen Johnson,Austin,2025-08-07,10152
+10172,Paige Wilson,Seattle,2025-11-13,10030
+10173,Ethan Brown,Austin,2025-12-10,
+10174,Wendy Taylor,Austin,2025-07-14,10168
+10175,Isaac Taylor,Boston,2025-09-30,
+10176,Holly Johnson,Chicago,2025-09-07,10131
+10177,Sara Brown,New York,2025-08-27,
+10178,Gavin Garcia,Chicago,2025-08-28,10051
+10179,Owen Lewis,Chicago,2025-09-20,10073
+10180,Nora Johnson,Denver,2025-06-18,
+10181,Ethan Lewis,Chicago,2025-07-10,
+10182,Caleb Clark,New York,2025-07-26,
+10183,Owen Walker,Seattle,2025-05-05,
+10184,Caleb Walker,New York,2025-05-17,
+10185,Ryan Johnson,New York,2026-02-20,
+10186,Jade Johnson,Seattle,2025-05-07,10133
+10187,Victor Johnson,Denver,2025-10-13,10016
+10188,Kyle Walker,Denver,2025-08-24,10068
+10189,Victor Walker,Austin,2025-08-09,10096
+10190,Adam Brown,New York,2025-05-23,
+10191,Xander Smith,Seattle,2025-08-05,
+10192,Isaac Smith,Seattle,2025-06-03,10181
+10193,Kyle Garcia,Austin,2026-02-11,
+10194,Xander Johnson,Denver,2025-11-21,10034
+10195,Ursula Davis,Boston,2025-06-14,10093
+10196,Ursula Taylor,Chicago,2025-09-08,
+10197,Lily Garcia,New York,2026-01-22,
+10198,Fiona Clark,New York,2026-01-21,10102
+10199,Zoe Walker,Seattle,2025-11-26,99999
+10200,Caleb Brown,Austin,2025-06-25,10112
+10201,Victor Garcia,Austin,2025-09-08,
+10202,Bella Clark,New York,2026-01-07,10124
+10203,Ryan Johnson,Seattle,2026-01-28,
+10204,Paige Johnson,Chicago,2025-10-26,10148
+10205,Wendy Garcia,Denver,2025-05-05,10072
+10206,Nora Miller,Boston,2025-06-20,
+10207,Tyler Smith,Chicago,2025-09-30,10018
+10208,Diana Moore,Denver,2025-05-26,
+10209,Ursula Walker,Austin,2025-10-31,
+10210,Ursula Wilson,Seattle,2025-07-29,
+10211,Tyler Davis,Chicago,2026-02-16,
+10212,Fiona Johnson,Austin,2025-07-13,99999
+10213,Ethan Lewis,Chicago,2025-06-30,
+10214,Sara Wilson,Austin,2025-09-22,
+10215,Mark Wilson,Chicago,2026-02-25,
+10216,Sara Wilson,New York,2025-12-01,
+10217,Bella Walker,Denver,2025-05-18,
+10218,Ethan Wilson,Austin,2025-12-11,10033
+10219,Owen Moore,Seattle,2026-01-04,
+10220,Isaac Garcia,Chicago,2026-01-15,
+10221,Caleb Wilson,Austin,2025-10-18,
+10222,Gavin Smith,Boston,2025-10-31,
+10223,Adam Johnson,Denver,2025-07-10,
+10224,Nora Brown,Denver,2025-07-23,10016
+10225,Bella Miller,Chicago,2025-12-03,10139
+10226,Bella Lewis,Austin,2025-05-09,10156
+10227,Diana Wilson,Chicago,2026-01-05,99999
+10228,Wendy Moore,Seattle,2026-01-09,
+10229,Caleb Johnson,Boston,2025-12-19,
+10230,Sara Davis,Austin,2025-12-10,10021
+10231,Ryan Smith,Austin,2025-08-28,
+10232,Bella Miller,Denver,2025-09-20,
+10233,Nora Lewis,Seattle,2025-09-01,10023
+10234,Caleb Lewis,Chicago,2025-05-21,
+10235,Ryan Lewis,New York,2026-01-30,
+10236,Mark Clark,New York,2025-06-07,10050
+10237,Caleb Walker,Seattle,2025-12-30,
+10238,Isaac Lewis,Chicago,2025-07-26,
+10239,Bella Johnson,Austin,2025-06-22,
+10240,Gavin Garcia,Boston,2025-09-20,
+10241,Victor Garcia,Boston,2025-06-12,
+10242,Ethan Brown,Denver,2025-05-05,
+10243,Adam Wilson,New York,2025-06-30,10152
+10244,Ryan Walker,Boston,2025-09-27,10143
+10245,Nora Brown,Austin,2025-05-07,
+10246,Diana Brown,Denver,2025-09-09,
+10247,Fiona Taylor,Austin,2025-07-19,
+10248,Xander Garcia,Chicago,2025-05-28,99999
+10249,Yvonne Brown,Denver,2025-08-29,
+10250,Ryan Wilson,New York,2025-07-28,10108
+10251,Ursula Garcia,Boston,2025-10-07,
+10252,Isaac Clark,Boston,2025-05-26,
+10253,Victor Wilson,Chicago,2025-05-14,99999
+10254,Gavin Garcia,Chicago,2026-01-23,
+10255,Isaac Garcia,Chicago,2025-10-12,
+10256,Zoe Brown,Boston,2026-01-10,
+10257,Yvonne Lewis,Seattle,2025-10-08,
+10258,Adam Clark,New York,2025-06-24,
+10259,Zoe Taylor,Austin,2025-09-30,
+10260,Ursula Smith,Seattle,2025-12-15,
+10261,Bella Wilson,Denver,2025-10-24,
+10262,Fiona Moore,New York,2025-09-26,10113
+10263,Yvonne Lewis,Boston,2025-11-20,
+10264,Lily Brown,Chicago,2025-11-06,10236
+10265,Paige Smith,Seattle,2025-06-09,10184
+10266,Kyle Brown,Austin,2025-07-14,
+10267,Tyler Walker,Austin,2025-09-20,99999
+10268,Mark Lewis,Austin,2025-12-27,
+10269,Xander Wilson,New York,2025-05-29,
+10270,Wendy Lewis,Chicago,2025-10-29,10254
+10271,Mark Smith,Austin,2026-02-01,10062
+10272,Victor Smith,Boston,2025-12-22,
+10273,Caleb Clark,Boston,2025-11-20,
+10274,Jade Davis,Chicago,2025-05-31,
+10275,Gavin Miller,Chicago,2025-11-27,10136
+10276,Caleb Brown,Boston,2026-02-06,
+10277,Zoe Clark,Seattle,2025-09-05,
+10278,Tyler Smith,Seattle,2025-10-24,
+10279,Victor Johnson,Seattle,2025-06-15,10088
+10280,Victor Walker,Denver,2025-05-19,10018
+10281,Ryan Johnson,Boston,2025-09-11,
+10282,Kyle Garcia,New York,2025-12-12,
+10283,Victor Clark,Denver,2025-09-21,
+10284,Paige Moore,Seattle,2025-12-19,99999
+10285,Jade Smith,Chicago,2025-11-20,
+10286,Adam Smith,Chicago,2025-09-03,
+10287,Diana Miller,Austin,2025-08-23,
+10288,Ethan Johnson,Seattle,2025-06-17,
+10289,Paige Johnson,New York,2025-10-27,
+10290,Paige Taylor,Denver,2025-10-28,
+10291,Tyler Garcia,Chicago,2026-02-01,
+10292,Caleb Taylor,Austin,2025-12-28,
+10293,Yvonne Taylor,Austin,2025-12-12,
+10294,Ursula Wilson,Chicago,2025-06-04,10126
+10295,Wendy Garcia,Denver,2025-07-10,10112
+10296,Caleb Brown,Austin,2025-06-30,
+10297,Victor Brown,Chicago,2025-05-03,
+10298,Lily Taylor,Boston,2025-05-24,10039
+10299,Bella Wilson,Seattle,2025-05-18,
+10300,Adam Brown,Boston,2025-11-10,
+10301,Caleb Clark,Seattle,2025-06-12,10168
+10302,Kyle Wilson,Denver,2025-10-20,
+10303,Yvonne Davis,Seattle,2026-02-15,
+10304,Fiona Lewis,Boston,2025-10-29,
+10305,Paige Clark,Denver,2025-11-19,10026
+10306,Xander Smith,Boston,2025-05-31,
+10307,Isaac Taylor,Denver,2025-05-03,10045
+10308,Adam Moore,Austin,2025-06-03,
+10309,Gavin Taylor,Boston,2025-11-29,
+10310,Caleb Miller,New York,2025-10-29,
+10311,Owen Miller,Boston,2026-02-06,
+10312,Sara Davis,Chicago,2025-06-27,
+10313,Isaac Smith,Boston,2025-10-30,
+10314,Xander Lewis,Seattle,2025-10-11,10026
+10315,Sara Lewis,Austin,2025-08-10,
+10316,Paige Moore,Austin,2025-09-24,
+10317,Victor Garcia,Boston,2025-11-23,
+10318,Yvonne Miller,Seattle,2025-10-26,
+10319,Victor Taylor,Austin,2025-10-19,
+10320,Tyler Lewis,Boston,2026-02-21,
+10321,Tyler Lewis,Denver,2025-09-17,
+10322,Bella Miller,Chicago,2026-01-24,
+10323,Caleb Moore,Chicago,2025-07-24,
+10324,Tyler Brown,Boston,2025-11-28,10179
+10325,Tyler Taylor,Seattle,2025-08-04,
+10326,Yvonne Clark,Boston,2025-09-09,
+10327,Bella Davis,Seattle,2025-06-24,10010
+10328,Nora Davis,Boston,2025-08-25,10127
+10329,Fiona Clark,Seattle,2026-02-21,10190
+10330,Xander Johnson,Chicago,2026-02-13,
+10331,Gavin Moore,Denver,2025-09-28,10239
+10332,Owen Taylor,Seattle,2025-11-05,
+10333,Jade Walker,Austin,2025-07-31,
+10334,Nora Miller,Chicago,2025-06-26,99999
+10335,Lily Garcia,Seattle,2026-01-05,
+10336,Ethan Brown,New York,2026-01-20,10284
+10337,Caleb Moore,Denver,2025-10-18,
+10338,Bella Brown,Boston,2026-01-26,
+10339,Xander Brown,Boston,2026-01-08,10029
+10340,Fiona Miller,New York,2025-07-27,
+10341,Wendy Miller,Austin,2025-08-12,
+10342,Gavin Garcia,Seattle,2025-06-08,
+10343,Fiona Lewis,Boston,2025-08-15,10028
+10344,Tyler Wilson,Boston,2025-08-12,10153
+10345,Wendy Johnson,Seattle,2026-02-06,10157
+10346,Zoe Lewis,Seattle,2025-05-08,99999
+10347,Holly Lewis,Denver,2025-06-22,
+10348,Holly Garcia,Denver,2026-02-11,
+10349,Ursula Johnson,Seattle,2025-09-06,
+10350,Holly Lewis,New York,2025-11-04,
+10351,Ethan Walker,Austin,2025-10-26,
+10352,Isaac Moore,Austin,2025-05-01,
+10353,Zoe Clark,Austin,2025-07-31,
+10354,Caleb Johnson,Denver,2025-08-14,10153
+10355,Victor Davis,Chicago,2025-06-25,10347
+10356,Ursula Clark,Boston,2025-06-02,
+10357,Kyle Garcia,Austin,2025-12-23,99999
+10358,Zoe Clark,Austin,2025-09-22,10112
+10359,Isaac Davis,Chicago,2025-10-21,
+10360,Wendy Smith,New York,2025-10-25,
+10361,Gavin Moore,Austin,2025-12-14,
+10362,Caleb Lewis,New York,2026-01-08,
+10363,Kyle Garcia,Denver,2025-08-21,
+10364,Wendy Miller,New York,2025-08-06,
+10365,Jade Clark,Austin,2026-02-12,
+10366,Mark Miller,Boston,2026-01-06,99999
+10367,Sara Smith,Denver,2025-07-01,
+10368,Ursula Walker,Chicago,2025-06-23,
+10369,Mark Lewis,Denver,2025-12-20,
+10370,Jade Clark,New York,2025-12-29,10094
+10371,Xander Smith,Boston,2026-01-18,
+10372,Xander Clark,New York,2025-12-28,10165
+10373,Xander Walker,Seattle,2025-09-23,
+10374,Lily Brown,Boston,2026-01-16,
+10375,Ryan Miller,Denver,2025-10-19,
+10376,Owen Clark,Denver,2026-02-25,
+10377,Yvonne Clark,Austin,2025-06-04,
+10378,Lily Moore,Boston,2026-02-01,10211
+10379,Tyler Davis,New York,2025-08-23,
+10380,Yvonne Wilson,Denver,2025-08-23,
+10381,Jade Davis,Seattle,2025-12-24,
+10382,Zoe Taylor,Austin,2025-12-17,10159
+10383,Caleb Miller,Seattle,2025-09-29,
+10384,Adam Taylor,Chicago,2025-08-30,
+10385,Sara Miller,Denver,2025-10-24,10158
+10386,Caleb Wilson,Chicago,2025-08-15,
+10387,Gavin Miller,Austin,2025-07-26,10125
+10388,Sara Garcia,Austin,2026-01-23,
+10389,Nora Garcia,Seattle,2025-12-25,10361
+10390,Wendy Miller,New York,2025-09-21,
+10391,Isaac Wilson,New York,2025-12-11,
+10392,Lily Moore,Boston,2025-10-16,10081
+10393,Paige Wilson,Chicago,2026-01-29,
+10394,Ryan Taylor,Denver,2025-11-22,10357
+10395,Mark Garcia,New York,2025-08-30,
+10396,Lily Smith,New York,2025-12-30,
+10397,Paige Walker,Austin,2025-10-29,10274
+10398,Lily Moore,Seattle,2026-02-02,
+10399,Ryan Lewis,Seattle,2025-07-05,
+10400,Yvonne Taylor,Denver,2025-11-16,

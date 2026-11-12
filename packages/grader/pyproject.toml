@@ -1,0 +1,45 @@
+# packages/grader/pyproject.toml
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grader"
+version = "0.2.0"
+description = "Shared checker for the SQL/Python/Excel practice platform: runners, normalize, compare, verdict."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "pydantic>=2.6",
+    "psycopg[binary]>=3.1",
+    "pyyaml>=6.0",
+    "sqlglot>=25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "types-PyYAML",
+]
+sync = [
+    "boto3>=1.34",
+]
+
+[project.scripts]
+grader-run = "grader.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["grader"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+packages = ["grader"]

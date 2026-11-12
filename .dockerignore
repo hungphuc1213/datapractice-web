@@ -1,0 +1,5 @@
+# .dockerignore — sandbox images only need packages/grader
+**
+!packages/grader/
+packages/grader/tests/
+**/__pycache__/

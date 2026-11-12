@@ -1,0 +1,32 @@
+slug: sql-011-top3-spenders-rank
+title: "Top 3 Spenders (With Ties)"
+type: sql
+difficulty: medium
+tags: [multiple-cte, rank, ties]
+dialect: postgres
+timeout_s: 5
+tables:
+  users:
+    user_id: INTEGER
+    full_name: TEXT
+    city: TEXT
+    signup_date: DATE
+    referrer_id: INTEGER
+  transactions:
+    txn_id: INTEGER
+    user_id: INTEGER
+    merchant_id: INTEGER
+    txn_date: DATE
+    amount: INTEGER
+    status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 2}
+  - {id: hidden_2, hidden: true, weight: 2}

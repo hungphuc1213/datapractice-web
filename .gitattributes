@@ -1,0 +1,7 @@
+# .gitattributes
+# Problem versions are a sha256 of raw file bytes (scripts/sync_problems.py): keep LF everywhere
+# so a Windows checkout (core.autocrlf=true) computes the same version as CI.
+* text=auto eol=lf
+*.arrow binary
+*.parquet binary
+*.xlsx binary

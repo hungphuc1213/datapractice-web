@@ -1,0 +1,1 @@
+{"transactions": {"txn_id": "INTEGER", "user_id": "INTEGER", "merchant_id": "INTEGER", "txn_date": "DATE", "amount": "INTEGER", "status": "TEXT"}, "merchants": {"merchant_id": "INTEGER", "merchant_name": "TEXT", "category": "TEXT"}}

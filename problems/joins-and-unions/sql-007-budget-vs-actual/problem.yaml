@@ -1,0 +1,25 @@
+slug: sql-007-budget-vs-actual
+title: "Budget vs Actual Spend"
+type: sql
+difficulty: medium
+tags: [full-join, coalesce]
+dialect: postgres
+timeout_s: 5
+tables:
+  dept_budget:
+    department: TEXT
+    budget: INTEGER
+  dept_actual:
+    department: TEXT
+    actual_spend: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 2}
+  - {id: hidden_2, hidden: true, weight: 2}
