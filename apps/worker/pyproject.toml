@@ -1,0 +1,35 @@
+# apps/worker/pyproject.toml
+[project]
+name = "practice-worker"
+version = "0.1.0"
+description = "Grading worker: runs learner code in the sandbox and stores verdicts (architecture §4.2-4.3, §7)"
+requires-python = ">=3.11"
+dependencies = [
+    "grader",                 # packages/grader (compare, aggregate, result.arrow)
+    "arq>=0.26",              # Redis job queue
+    "redis>=5.0",
+    "docker>=7.1",            # Docker SDK: the only way the worker starts sandboxes
+    "psycopg[binary]>=3.1",
+    "boto3>=1.34",            # read-only access to the grading bucket
+    "pydantic-settings>=2.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+practice-worker = "worker.main:run"
+
+[tool.uv.sources]
+grader = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: needs Docker and the sandbox image (practice-sandbox-sql)"]

@@ -5,7 +5,8 @@ on:
   pull_request:
 
 jobs:
-  test:
+  grader:
+    name: Problems + grader
     runs-on: ubuntu-latest
 
     services:
@@ -22,6 +23,9 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
+
+    env:
+      GRADER_PG_DSN: postgresql://grader:grader@localhost:5433/postgres
 
     steps:
       - uses: actions/checkout@v4
@@ -42,3 +46,107 @@ jobs:
 
       - name: Run grader tests
         run: python -m pytest packages/grader/tests -q
+
+  api:
+    name: API + database
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: practice
+          POSTGRES_PASSWORD: practice
+          POSTGRES_DB: practice
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U practice"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://practice:practice@localhost:5432/practice
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-ci
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e packages/grader -e "apps/api[dev]"
+
+      - name: Migrations apply on an empty database
+        working-directory: apps/api
+        run: alembic upgrade head
+
+      - name: Run API tests
+        run: python -m pytest apps/api/tests -q
+
+  worker:
+    name: Worker (fake sandbox)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: practice
+          POSTGRES_PASSWORD: practice
+          POSTGRES_DB: practice
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U practice"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://practice:practice@localhost:5432/practice
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e packages/grader -e "apps/worker[dev]"
+
+      - name: Run worker tests
+        run: python -m pytest apps/worker/tests -q -m "not docker"
+
+  sandbox-smoke:
+    name: Sandbox image (real container)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Build SQL sandbox image
+        run: docker build -f sandboxes/sql/Dockerfile -t practice-sandbox-sql:latest .
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e packages/grader -e "apps/worker[dev]"
+
+      - name: Run container tests
+        run: python -m pytest apps/worker/tests -q -m docker -rs

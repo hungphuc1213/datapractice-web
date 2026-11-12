@@ -78,16 +78,14 @@ Nguyên tắc cốt lõi:
 │   │   ├── pyproject.toml          # depends on grader
 │   │   ├── Dockerfile
 │   │   └── worker/
-│   │       ├── main.py             # arq WorkerSettings (functions, redis, max_jobs)
-│   │       ├── tasks.py            # grade_submission(ctx, submission_id)
+│   │       ├── main.py             # arq WorkerSettings + job grade_submission(ctx, id) + startup recovery
+│   │       ├── config.py           # WorkerSettings (.env): DB, Redis, grading bucket, sandbox limits
+│   │       ├── grading.py          # claim -> tests -> sandbox per test -> grader.compare -> aggregate -> save
 │   │       ├── sandbox.py          # docker run wrapper: limits, mounts, OOM/timeout detection
-│   │       ├── checkers/
-│   │       │   ├── base.py         # Checker protocol: prepare(), run_test(), judge()
-│   │       │   ├── sql.py          # SqlChecker  -> sandbox sql   + grader.compare
-│   │       │   ├── python.py       # PythonChecker -> sandbox python + grader.compare
-│   │       │   └── excel.py        # ExcelChecker -> sandbox excel + grader.excel.compare
 │   │       ├── storage.py          # read practice-grading bucket, local cache by version
-│   │       └── repo.py             # DB access for submissions/results/progress
+│   │       └── repo.py             # DB access for submissions/results/progress (SQL thuần)
+│   │       # sql + python dùng chung grading.py (sandbox trả result.arrow). Excel sẽ thêm nhánh
+│   │       # judge riêng (grader.excel.compare) khi chốt Open decision #4.
 │   └── web/
 │       ├── package.json            # Next.js 14, TS strict, openapi-typescript
 │       ├── middleware.ts           # redirect unauthenticated -> /login; /admin requires role admin
@@ -210,7 +208,9 @@ Quy tắc checker (bất biến):
 | `submissions` | id (uuid pk), user_id, problem_id, problem_version, mode (`run`\|`submit`), code, status (`queued`\|`running`\|`done`\|`failed`), verdict, score, runtime_ms, error (text, chỉ từ test visible), created_at, finished_at | index (user_id, problem_id, created_at desc) |
 | `submission_test_results` | id, submission_id (fk), test_id, hidden, verdict, runtime_ms, output (jsonb, **NULL nếu hidden**) | CHECK (NOT hidden OR output IS NULL) |
 | `user_problem_progress` | user_id, problem_id (pk kép), status (`attempted`\|`solved`), best_score, attempts, first_solved_at, last_submission_id, updated_at | Chỉ worker ghi, chỉ từ mode submit |
+| `bookmarks` | user_id, problem_id (pk kép), created_at | API ghi (`PUT/DELETE /problems/{slug}/bookmark`) |
 
+Migration đầu tiên: `apps/api/alembic/versions/0001_initial_schema.py` (DDL PostgreSQL thuần; `app/models.py` là bản mirror). Ràng buộc quan trọng nằm ngay trong DB: `CHECK (NOT hidden OR (output IS NULL AND error IS NULL))` trên `submission_test_results`, email luôn lowercase, enum dạng `CHECK ... IN (...)`. Driver: API dùng asyncpg (`DATABASE_URL=postgresql+asyncpg://...`, chạy được với event loop mặc định của Windows); Alembic và `scripts/sync_db.py` dùng psycopg (tự đổi driver trong URL). `problem_tests` giữ mọi version (sync chỉ thêm), để submission cũ vẫn tra được test của version nó đã chấm.
 Mọi thay đổi → Alembic migration trong `apps/api/alembic/versions/`. Worker dùng chung models qua module `apps/api/app/models` (cài `apps/api` như dependency) hoặc SQL thuần trong `worker/repo.py` — chọn SQL thuần để worker không kéo FastAPI.
 
 ## 6. API contract (prefix `/api`, JSON, auth bằng JWT trong httpOnly cookie)
@@ -220,10 +220,12 @@ Mọi thay đổi → Alembic migration trong `apps/api/alembic/versions/`. Work
 | POST | `/auth/login` | public | `{email, password}` → set cookie, `UserOut` |
 | POST | `/auth/logout` | user | → 204 |
 | GET | `/auth/me` | user | → `UserOut {id, email, full_name, role}` |
-| GET | `/topics` | user | → `TopicListItem[] {slug, title, description, problem_count, my_solved_count}` theo `ord` |
+| GET | `/topics` | user | → `TopicListItem[] {slug, title, description, problem_count, solved_count}` theo `ord` (chỉ topic có ≥ 1 đề published) |
 | GET | `/topics/{slug}` | user | query `difficulty, tag, status` → `TopicDetail {slug, title, description, problems: ProblemListItem[]}` |
-| GET | `/problems` | user | query `topic, type, difficulty, tag, q` → `ProblemListItem[] {slug, title, type, difficulty, topic_slug, tags, my_status, my_best_score}` |
-| GET | `/problems/{slug}` | user | → `ProblemDetail {slug, version, title, type, difficulty, topic: {slug, title}, tags, statement_md, starter, tables_schema, timeout_s, checker_public, prev_slug, next_slug}` (prev/next trong cùng topic) |
+| GET | `/problems` | user | query `topic, type, difficulty, tag, q, status` → `ProblemListItem[] {slug, title, type, difficulty, topic_slug, tags, status (todo\|attempted\|solved), best_score, bookmarked}` |
+| GET | `/problems/{slug}` | user | → `ProblemDetail {slug, version, title, type, difficulty, topic: {slug, title}, tags, statement_md, starter, tables_schema, timeout_s, checker_public, status, best_score, bookmarked, prev_slug, next_slug}` (prev/next trong cùng topic) |
+| PUT · DELETE | `/problems/{slug}/bookmark` | user | → `{bookmarked}` (idempotent) |
+| GET | `/health` | public | → `{status: "ok"}` (kiểm tra kết nối DB) |
 | GET | `/problems/{slug}/visible-data` | user | → `{tables: {name: {columns, rows (≤ 200)}}, expected: {columns, rows}}` (đọc `practice-public`; chỉ test visible) |
 | POST | `/submissions` | user | `{problem_slug, code, mode: run\|submit}` → `202 {id, status}`; 429 nếu vượt rate limit hoặc đang có job pending cùng đề |
 | GET | `/submissions/{id}` | owner/admin | → `SubmissionOut {id, mode, status, verdict, score, problem_slug, problem_version, created_at, tests: TestResultOut[]}` |

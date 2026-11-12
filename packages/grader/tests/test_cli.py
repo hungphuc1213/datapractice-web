@@ -97,3 +97,16 @@ def test_sql_ok_and_ce(tmp_path: Path) -> None:
     assert _run("sql", job2, data2, out2) == EXIT_OK
     assert _meta(out2)["status"] == "ce"
     assert not (out2 / "result.arrow").exists()
+
+
+def test_sql_timeout_reports_tle(tmp_path: Path) -> None:
+    pytest.importorskip("sqlglot")
+    require_postgres()
+    # CPU-bound cross join of the 3-row table (3^20 rows), no temp files: statement_timeout fires.
+    code = "SELECT COUNT(*) FROM " + ", ".join(f"sales s{i}" for i in range(20))
+    job, data, out = _setup(tmp_path, code)
+    args = ["--type", "sql", "--job", str(job), "--data", str(data), "--out", str(out), "--timeout", "0.5"]
+    assert main(args) == EXIT_OK
+    meta = _meta(out)
+    assert meta["status"] == "tle"
+    assert not (out / "result.arrow").exists()

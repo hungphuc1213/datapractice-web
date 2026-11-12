@@ -37,6 +37,13 @@ class Settings(BaseSettings):
 
     visible_rows_limit: int = 200
 
+    # Submissions (architecture §4.2-4.3, §8): queue + anti-abuse limits
+    redis_url: str = "redis://localhost:6379/0"
+    submit_per_min: int = 5
+    run_per_min: int = 20
+    max_code_chars: int = 65_536
+    poll_after_ms: int = 1000
+
 
 @lru_cache
 def get_settings() -> Settings:

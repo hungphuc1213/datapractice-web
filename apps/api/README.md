@@ -1,6 +1,7 @@
 # apps/api — FastAPI backend (giai đoạn 2)
 
-API cho web luyện tập: đăng nhập, danh sách topic/đề, chi tiết đề, dữ liệu mẫu (visible), bookmark.
+API cho web luyện tập: đăng nhập, danh sách topic/đề, chi tiết đề, dữ liệu mẫu (visible), bookmark,
+nộp bài Run/Submit (`/api/submissions`, chấm bởi `apps/worker`).
 Thiết kế: `architecture.md` §5 (DB) và §6 (API). Tài liệu API tự sinh: http://localhost:8000/docs
 
 ## Cấu trúc
@@ -18,7 +19,9 @@ apps/api/
 │   ├── schemas/                # Pydantic response — CHỈ field được phép công khai
 │   ├── services/catalog.py     # truy vấn topic/đề/bookmark (SQL thuần)
 │   ├── services/storage.py     # đọc bucket PUBLIC (S3/MinIO) hoặc thư mục local
-│   ├── api/v1/                 # auth.py, topics.py, problems.py
+│   ├── services/submissions.py # tạo/đọc bài nộp, lịch sử
+│   ├── services/queue.py       # arq enqueue + rate limit (Redis)
+│   ├── api/v1/                 # auth.py, topics.py, problems.py, submissions.py
 │   └── cli.py                  # tạo user / đổi mật khẩu
 └── tests/                      # pytest, cần PostgreSQL
 ```
@@ -52,6 +55,18 @@ cookie đăng nhập đã được trình duyệt lưu.
 
 Chưa muốn dùng MinIO: bỏ `--upload` ở bước 3 và đặt `PUBLIC_DATA_DIR=../../build/practice-public`
 trong `.env` → `/visible-data` đọc thẳng từ thư mục build.
+
+## Nộp bài (Run / Submit)
+
+| Endpoint | Ý nghĩa |
+|---|---|
+| `POST /api/submissions` `{problem_slug, code, mode: run\|submit}` | 202 `{id, status: queued, poll_after_ms}` → đưa job vào Redis |
+| `GET /api/submissions/{id}` | poll đến khi `status` = `done`/`failed`. Test hidden chỉ có verdict + runtime |
+| `GET /api/submissions?problem_slug=&mode=&before=&limit=` | tab History (mới nhất trước) |
+
+Chống spam: mỗi user 1 bài đang chấm / đề (429 `submission_pending`), `SUBMIT_PER_MIN`/`RUN_PER_MIN`
+lượt/phút (429 `rate_limited`). Cần Redis: `docker compose up -d redis` (thiếu Redis → 503 khi nộp,
+các API khác vẫn chạy).
 
 ## Test
 

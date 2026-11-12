@@ -3,7 +3,7 @@
 
 Usage:
     python scripts/sync_problems.py problems/ --out build/ [--only SLUG ...] [--force]
-                                    [--upload] [--db] [--skip-validate]
+                                    [--upload] [--db [--database-url URL]] [--skip-validate]
 
 Steps per problem:
   1. validate (same checks as scripts/validate_problems.py; any failure aborts the whole sync)
@@ -23,8 +23,10 @@ Steps per problem:
      entry's topic is refreshed on every sync.
 --upload  copies the tree to the two buckets with boto3 (env vars §10); existing keys are never
           overwritten (keys are immutable per version).
---db      Postgres upsert is NOT implemented yet: tables are created by apps/api + Alembic in a
-          later phase. The flag exits with an error.
+--db      upserts build/manifest.json into the app database (scripts/sync_db.py): topics, problems,
+          problem_tests in one transaction. Needs DATABASE_URL (env or repo .env) or --database-url,
+          and the tables (cd apps/api && alembic upgrade head). Run --upload first in real
+          environments so the data the DB points to exists in the buckets.
 """
 
 from __future__ import annotations
@@ -274,14 +276,6 @@ def upload(out_dir: Path, manifest: dict[str, Any], problems: dict[str, ProblemD
     return uploaded, present
 
 
-def upsert_db(manifest: dict[str, Any], database_url: str) -> None:
-    """Upsert `problems` / `problem_tests` in one transaction (§4.1 step 6). Not implemented yet."""
-    raise NotImplementedError(
-        "Postgres upsert is not implemented yet: the `problems` and `problem_tests` tables are created by "
-        "apps/api + Alembic in a later phase. Use build/manifest.json as the input once they exist."
-    )
-
-
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -295,15 +289,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--force", action="store_true", help="rebuild even if the version is already built")
     parser.add_argument("--skip-validate", action="store_true", help="skip the validation step (not for CI)")
     parser.add_argument("--upload", action="store_true", help="upload artifacts to the two buckets (boto3)")
-    parser.add_argument("--db", action="store_true", help="upsert Postgres (NOT supported yet)")
+    parser.add_argument("--db", action="store_true", help="upsert topics/problems/problem_tests into the app DB")
+    parser.add_argument("--database-url", help="app DB URL (default: DATABASE_URL from env or repo .env)")
     args = parser.parse_args(argv)
-
-    if args.db:
-        print(
-            "--db is not supported yet: Postgres tables are created by apps/api + Alembic in a later phase.",
-            file=sys.stderr,
-        )
-        return 2
 
     layout = layout_errors(args.problems_dir)
     if layout:
@@ -379,6 +367,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.upload:
             uploaded, present = upload(out_dir, manifest, problems)
             print(f"upload: {uploaded} new object(s), {present} already present")
+        if args.db:
+            from sync_db import SyncDbError, database_url_from_env, sync_database
+
+            url = args.database_url or database_url_from_env(REPO_ROOT)
+            if not url:
+                raise SyncError("--db needs DATABASE_URL (env or repo .env) or --database-url")
+            try:
+                print(sync_database(manifest, url, only=args.only).summary())
+            except SyncDbError as exc:
+                raise SyncError(str(exc)) from exc
     except (SyncError, SolutionError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

@@ -1,0 +1,82 @@
+# apps/worker/worker/main.py
+"""arq worker. Start it with Docker Desktop running (after `pip install -e "apps/worker[dev]"`):
+
+    arq worker.main.WorkerSettings
+    # or: practice-worker
+
+Job: grade_submission(submission_id) enqueued by the API (POST /api/submissions). Grading is
+blocking (Docker, files, psycopg), so each job runs in a thread; max_jobs = WORKER_CONCURRENCY.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import uuid
+from typing import Any, ClassVar
+
+from arq.connections import RedisSettings
+
+from worker import repo
+from worker.config import get_settings, libpq_url
+from worker.grading import Deps
+from worker.grading import grade_submission as grade_sync
+from worker.sandbox import DockerSandbox
+from worker.storage import make_store
+
+log = logging.getLogger("worker")
+
+JOB_NAME = "grade_submission"  # the API enqueues this name
+STALE_RUNNING_S = 900
+
+
+def _connect_factory(database_url: str) -> Any:
+    import psycopg
+
+    url = libpq_url(database_url)
+    return lambda: psycopg.connect(url, autocommit=True)
+
+
+async def grade_submission(ctx: dict[str, Any], submission_id: str) -> str | None:
+    deps: Deps = ctx["deps"]
+    return await asyncio.to_thread(grade_sync, deps, uuid.UUID(submission_id))
+
+
+async def startup(ctx: dict[str, Any]) -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    settings = get_settings()
+    deps = Deps(
+        settings=settings,
+        connect=_connect_factory(settings.database_url),
+        store=make_store(settings),
+        sandbox=DockerSandbox(),
+    )
+    ctx["deps"] = deps
+    # Recover after a crash: running too long -> queued again, then make sure every queued job is enqueued.
+    with deps.connect() as conn:
+        stale = repo.requeue_stale(conn, STALE_RUNNING_S)
+        queued = repo.queued_ids(conn)
+    if stale:
+        log.warning("re-queued %d stale submission(s)", len(stale))
+    for sid in queued:
+        # Same job id as the API uses: arq ignores it if the job is already queued.
+        await ctx["redis"].enqueue_job(JOB_NAME, str(sid), _job_id=f"grade:{sid}")
+    log.info("worker ready (concurrency=%d, images: sql=%s)", settings.worker_concurrency, settings.sandbox_image_sql)
+
+
+class WorkerSettings:
+    functions: ClassVar[list[Any]] = [grade_submission]
+    on_startup = startup
+    redis_settings = RedisSettings.from_dsn(get_settings().redis_url)
+    max_jobs = get_settings().worker_concurrency
+    job_timeout = get_settings().job_timeout_s
+    keep_result = 60
+    max_tries = 2  # a crashed job is retried once; grade_sync is idempotent (claim queued only)
+    handle_signals = os.name != "nt"  # Windows event loops have no add_signal_handler (Ctrl+C still works)
+
+
+def run() -> None:
+    from arq import run_worker
+
+    run_worker(WorkerSettings)  # type: ignore[arg-type]

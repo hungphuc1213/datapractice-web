@@ -1,7 +1,7 @@
 # packages/grader/grader/cli.py
 """`grader-run` entrypoint used by the sandbox images (architecture §7).
 
-    grader-run --type sql|python --job /job --data /data --out /out
+    grader-run --type sql|python --job /job --data /data --out /out [--timeout SECONDS]
 
 Inputs (read-only mounts):
   /job/code          learner code (UTF-8)
@@ -9,7 +9,10 @@ Inputs (read-only mounts):
   /data/<table>.csv  input of ONE test (never expected output)
 Outputs (/out, tmpfs):
   /out/result.arrow  normalized result (only when status == "ok")
-  /out/meta.json     {"status": "ok"|"ce"|"re", "error": str|null, "runtime_ms": int}
+  /out/meta.json     {"status": "ok"|"ce"|"re"|"tle", "error": str|null, "runtime_ms": int}
+
+--timeout is the problem's timeout_s: SQL uses it as statement_timeout, Python as its alarm. A query
+stopped by it reports "tle". The worker also kills the container after timeout + start-up overhead.
 
 For SQL the process starts its own throwaway PostgreSQL cluster (grader.sql.pg_server; copied from
 GRADER_PG_TEMPLATE in the sandbox image), Unix socket only, and stops it before exiting.
@@ -57,10 +60,11 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--job", required=True, type=Path, help="dir with `code` and `tables.json`")
     parser.add_argument("--data", required=True, type=Path, help="dir with <table>.csv of one test")
     parser.add_argument("--out", required=True, type=Path, help="writable output dir")
+    parser.add_argument("--timeout", type=float, default=None, help="problem timeout_s (seconds)")
     return parser.parse_args(argv)
 
 
-def run(problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path) -> int:
+def run(problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path, timeout_s: float | None = None) -> int:
     """Execute one test and write meta.json (+ result.arrow). Returns the process exit code."""
     tables = validate_tables_schema(json.loads((job_dir / TABLES_FILE).read_text(encoding="utf-8")))
     started = time.perf_counter()
@@ -78,13 +82,13 @@ def run(problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path) -> int:
         if problem_type == "sql":
             from grader.runners.sql import run_sql
 
-            result = run_sql(code, tables, data_dir, max_rows=MAX_OUTPUT_ROWS)
+            result = run_sql(code, tables, data_dir, max_rows=MAX_OUTPUT_ROWS, timeout_s=timeout_s)
         else:
             from grader.runners.python import run_solve
 
-            result = run_solve(code, tables, data_dir, max_rows=MAX_OUTPUT_ROWS)
+            result = run_solve(code, tables, data_dir, max_rows=MAX_OUTPUT_ROWS, timeout_s=timeout_s)
     except UserCodeError as exc:
-        status = "ce" if exc.status == "ce" else "re"
+        status = exc.status if exc.status in ("ce", "tle") else "re"
         _write_meta(out_dir, status, exc.message, elapsed_ms())
         return EXIT_OK
     runtime_ms = elapsed_ms()
@@ -112,7 +116,7 @@ def run(problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parse_args(argv)
     try:
-        return run(args.problem_type, args.job, args.data, args.out)
+        return run(args.problem_type, args.job, args.data, args.out, args.timeout)
     except Exception:
         # Infrastructure / configuration failure: no meta.json => worker reports SE.
         traceback.print_exc(file=sys.stderr)

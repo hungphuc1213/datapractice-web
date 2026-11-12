@@ -11,10 +11,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
 from app.api.deps import SessionDep
-from app.api.v1 import auth, problems, topics
+from app.api.v1 import auth, problems, submissions, topics
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.db.session import make_engine, make_sessionmaker
+from app.services.queue import ArqQueue
 
 API_PREFIX = "/api"
 
@@ -27,9 +28,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine = make_engine(settings.database_url)
         app.state.engine = engine
         app.state.sessionmaker = make_sessionmaker(engine)
+        app.state.queue = ArqQueue(settings.redis_url)  # connects lazily on the first submission
         try:
             yield
         finally:
+            queue = getattr(app.state, "queue", None)
+            if queue is not None and hasattr(queue, "close"):
+                await queue.close()
             await engine.dispose()
 
     app = FastAPI(
@@ -53,7 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await session.execute(text("SELECT 1"))
         return {"status": "ok"}
 
-    for router in (auth.router, topics.router, problems.router):
+    for router in (auth.router, topics.router, problems.router, submissions.router):
         app.include_router(router, prefix=API_PREFIX)
     return app
 

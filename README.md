@@ -7,8 +7,8 @@ Monorepo cho web luyện tập của trung tâm Data Analytics. **`architecture.
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | `problems/` (3 topic, 13 đề SQL tiếng Anh, PostgreSQL), `packages/grader`, `scripts/validate_problems.py`, `scripts/sync_problems.py`, sandbox Dockerfiles, CI | **xong** |
-| 2 | `apps/api` (FastAPI) + Alembic migrations, `sync_problems.py --db` (upsert Postgres) | tiếp theo |
-| 3 | `apps/worker` (arq) + `sandbox.py` (docker run), sandbox-smoke trong CI | sau |
+| 2 | `apps/api` (FastAPI) + Alembic migrations, `sync_problems.py --db` (upsert Postgres) | **xong** (API đọc + auth + sync --db, CI xanh) — xem `apps/api/README.md` |
+| 3 | `apps/worker` (arq) + `sandbox.py` (docker run), API nộp bài (`/api/submissions`), sandbox-smoke trong CI | **code xong, chờ test** — xem `apps/worker/README.md` |
 | 4 | `apps/web` (Next.js 14) | sau |
 
 Chưa làm trong phase 1: chấm Excel (`grader/excel/compare.py` là stub, chờ Open decision #4), Python nhiều bảng input (Open decision #3), upsert DB.
