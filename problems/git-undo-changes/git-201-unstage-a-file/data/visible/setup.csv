@@ -1,0 +1,8 @@
+step
+git init -q -b main
+printf '%s\n' '# Pipeline' > 'README.md'
+git add -A
+git commit -q -m 'Initial commit'
+printf '%s\n' 'schedule: daily' > 'pipeline.yml'
+printf '%s\n' 'API_KEY=abc123' > 'secrets.env'
+git add pipeline.yml secrets.env

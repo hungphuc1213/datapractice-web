@@ -1,0 +1,2 @@
+json_text
+"{""order_id"": ""F3099"", ""restaurant_id"": ""R05"", ""customer"": {""name"": ""Chi"", ""address"": {""city"": ""DN"", ""district"": ""D8""}}, ""items"": [{""dish"": ""bun cha"", ""qty"": 1, ""price"": 70000}, {""dish"": ""pho bo"", ""qty"": 1, ""price"": 75000}, {""dish"": ""tra da"", ""qty"": 2, ""price"": 20000}], ""voucher"": {""code"": ""FR10"", ""amount"": 10000}}"

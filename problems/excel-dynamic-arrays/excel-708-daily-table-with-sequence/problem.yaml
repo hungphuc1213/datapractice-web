@@ -1,0 +1,55 @@
+slug: excel-708-daily-table-with-sequence
+title: Daily Revenue Table with SEQUENCE
+title_vi: Bảng doanh thu theo ngày với SEQUENCE
+type: excel
+difficulty: medium
+tags:
+- sequence
+- sumifs
+- let
+- hstack
+timeout_s: 10
+tables:
+  sales:
+    order_id: INTEGER
+    event: TEXT
+    city: TEXT
+    tickets: INTEGER
+    amount: NUMERIC(10,2)
+    order_date: DATE
+  settings:
+    city: TEXT
+    min_tickets: INTEGER
+    top_n: INTEGER
+    start_date: DATE
+    days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SEQUENCE
+  - SUMIFS
+  - HSTACK
+  target_cells:
+  - A1:B12
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - starts_at_one
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - typed_length
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - counts_orders

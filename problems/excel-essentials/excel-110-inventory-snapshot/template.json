@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "total_units",
+    "B1": "inventory_cost",
+    "C1": "avg_unit_price",
+    "D1": "weighted_unit_cost"
+  },
+  "editable": [
+    "A2:D2"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2,
+      "width": 130
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2,
+      "width": 130
+    },
+    "D": {
+      "format": "number",
+      "decimals": 2,
+      "width": 150
+    }
+  }
+}

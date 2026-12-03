@@ -1,0 +1,80 @@
+# problems/cleaning-and-preparing-data/quizzes/pandas-cleaning-quiz-2.yaml
+slug: pandas-cleaning-quiz-2
+title: Text, regex & explode
+title_vi: Chuỗi, regex & explode
+questions:
+- prompt: city has ' Ha Noi', 'HA NOI', 'hn'. Before mapping to 'Hanoi' you should…
+  prompt_vi: city có ' Ha Noi', 'HA NOI', 'hn'. Trước khi map về 'Hanoi' bạn nên…
+  options:
+  - nothing
+  - str.strip().str.lower()
+  - str.upper() only
+  - str.len()
+  options_vi:
+  - không cần gì
+  - str.strip().str.lower()
+  - chỉ str.upper()
+  - str.len()
+  answer: 1
+  explanation: Normalize spaces and case so one dict key covers all variants.
+  explanation_vi: Chuẩn hóa khoảng trắng và hoa thường để một khóa dict khớp mọi biến thể.
+- prompt: '`s.replace({''hn'': ''Hanoi''})` vs `s.map({''hn'': ''Hanoi''})` for the value ''dn'':'
+  prompt_vi: '`s.replace({''hn'': ''Hanoi''})` và `s.map({''hn'': ''Hanoi''})` với giá trị ''dn'':'
+  options:
+  - both give 'dn'
+  - replace keeps 'dn', map gives NaN
+  - both give NaN
+  - replace gives NaN, map keeps 'dn'
+  options_vi:
+  - cả hai ra 'dn'
+  - replace giữ 'dn', map ra NaN
+  - cả hai ra NaN
+  - replace ra NaN, map giữ 'dn'
+  answer: 1
+  explanation: map only knows the dict keys; replace leaves unknown values alone.
+  explanation_vi: map chỉ biết các khóa trong dict; replace để nguyên giá trị lạ.
+- prompt: '`''₫120,000''` → 120000. Which works?'
+  prompt_vi: '`''₫120,000''` → 120000. Cách nào chạy đúng?'
+  options:
+  - astype(int)
+  - str.replace(r'[^\d.]', '', regex=True) then pd.to_numeric
+  - float(s)
+  - str.strip('₫')
+  options_vi:
+  - astype(int)
+  - str.replace(r'[^\d.]', '', regex=True) rồi pd.to_numeric
+  - float(s)
+  - str.strip('₫')
+  answer: 1
+  explanation: Remove every non-digit/non-dot character, then convert.
+  explanation_vi: Bỏ mọi ký tự không phải chữ số/dấu chấm, rồi chuyển kiểu.
+- prompt: '''electrical; plumbing'' should become two rows. Use…'
+  prompt_vi: '''electrical; plumbing'' cần thành hai dòng. Dùng…'
+  options:
+  - str.split then explode
+  - str.contains
+  - get_dummies only
+  - melt
+  options_vi:
+  - str.split rồi explode
+  - str.contains
+  - chỉ get_dummies
+  - melt
+  answer: 0
+  explanation: split makes a list per row, explode gives each element its own row.
+  explanation_vi: split tạo list cho mỗi dòng, explode tách mỗi phần tử thành một dòng.
+- prompt: Why match tokens after splitting instead of `str.contains('electric')`?
+  prompt_vi: Vì sao so khớp token sau khi tách thay vì `str.contains('electric')`?
+  options:
+  - contains is slower
+  - contains also matches 'non-electrical' or 'electrician course'
+  - contains ignores case
+  - no reason
+  options_vi:
+  - contains chậm hơn
+  - contains khớp nhầm cả 'non-electrical' hay 'electrician course'
+  - contains bỏ qua hoa thường
+  - không có lý do
+  answer: 1
+  explanation: Substring matching is too loose for categories; compare exact cleaned tokens.
+  explanation_vi: So khớp chuỗi con quá lỏng với phân loại; hãy so khớp chính xác token đã làm sạch.

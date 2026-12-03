@@ -1,0 +1,36 @@
+slug: python-872-nice-repr
+title: "A Readable __repr__"
+title_vi: "Biểu diễn dễ đọc với __repr__"
+type: python
+difficulty: easy
+tags:
+- classes
+- dunder-methods
+timeout_s: 5
+tables:
+  accounts:
+    owner: TEXT
+    balance: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_repr
+    args:
+      accounts: records
+    harness: "def run_repr(accounts):\n    return [repr(Account(a[\"owner\"], a[\"balance\"])) for a in accounts]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

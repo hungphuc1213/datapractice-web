@@ -1,0 +1,37 @@
+slug: python-773-fix-the-early-return
+title: "Fix the Early Return"
+title_vi: "Sửa lỗi return quá sớm"
+type: python
+difficulty: easy
+tags:
+- functions
+- indentation
+- debugging
+timeout_s: 5
+tables:
+  reps:
+    name: TEXT
+    actual: INTEGER
+    target: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: team_sales
+    args:
+      reps: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

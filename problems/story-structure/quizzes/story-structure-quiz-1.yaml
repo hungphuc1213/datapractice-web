@@ -1,0 +1,68 @@
+# problems/story-structure/quizzes/story-structure-quiz-1.yaml
+slug: story-structure-quiz-1
+title: Story structure
+title_vi: Cấu trúc câu chuyện
+questions:
+- prompt: 'The end of a story should:'
+  prompt_vi: 'Phần kết của câu chuyện nên:'
+  options:
+  - Say "Questions?"
+  - Answer the opening question and call for a specific action
+  - Show the raw data
+  - Introduce a new topic
+  options_vi:
+  - Nói "Có câu hỏi nào không?"
+  - Trả lời câu hỏi mở đầu và kêu gọi hành động cụ thể
+  - Hiện dữ liệu thô
+  - Mở ra chủ đề mới
+  answer: 1
+  explanation: 'The correct answer is: Answer the opening question and call for a specific action.'
+  explanation_vi: 'Đáp án đúng: Trả lời câu hỏi mở đầu và kêu gọi hành động cụ thể.'
+- prompt: '"Since the new release, Android success rate fell from 98% to 94%" is the:'
+  prompt_vi: '"Từ bản cập nhật mới, success rate Android giảm từ 98% xuống 94%" là phần:'
+  options: &id001
+  - Situation
+  - Complication
+  - Question
+  - Answer
+  options_vi: *id001
+  answer: 1
+  explanation: What changed.
+  explanation_vi: Điều đã thay đổi.
+- prompt: 'The Pyramid Principle starts with:'
+  prompt_vi: 'Pyramid Principle bắt đầu bằng:'
+  options:
+  - The data
+  - The answer
+  - The methodology
+  - A joke
+  options_vi:
+  - Dữ liệu
+  - Câu trả lời
+  - Phương pháp
+  - Một câu đùa
+  answer: 1
+  explanation: 'The correct answer is: The answer.'
+  explanation_vi: 'Đáp án đúng: Câu trả lời.'
+- prompt: 'Supporting arguments in a pyramid group should be:'
+  prompt_vi: 'Các lập luận hỗ trợ trong một nhóm của pyramid nên:'
+  options:
+  - As many as possible
+  - Of the same kind and MECE, usually about 3
+  - Random
+  - Only numbers
+  options_vi:
+  - Càng nhiều càng tốt
+  - Cùng loại và MECE, thường khoảng 3
+  - Ngẫu nhiên
+  - Chỉ là con số
+  answer: 1
+  explanation: 'The correct answer is: Of the same kind and MECE, usually about 3.'
+  explanation_vi: 'Đáp án đúng: Cùng loại và MECE, thường khoảng 3.'
+- prompt: '"ZipPay processes 2 million payments a day" is the:'
+  prompt_vi: '"ZipPay xử lý 2 triệu giao dịch mỗi ngày" là phần:'
+  options: *id001
+  options_vi: *id001
+  answer: 0
+  explanation: Shared context.
+  explanation_vi: Bối cảnh chung.

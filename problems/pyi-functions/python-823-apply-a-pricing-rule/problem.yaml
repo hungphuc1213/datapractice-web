@@ -1,0 +1,35 @@
+slug: python-823-apply-a-pricing-rule
+title: "Apply a Pricing Rule"
+title_vi: "Áp dụng quy tắc giá"
+type: python
+difficulty: medium
+tags:
+- higher-order-functions
+timeout_s: 5
+tables:
+  prices:
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_rules
+    args:
+      prices: list
+    harness: "def run_rules(prices):\n    rules = [lambda p: p * 0.8, lambda p: max(p - 10000, 0), lambda p: p *\
+      \ 1.15]\n    return [apply_rule(list(prices), r) for r in rules]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

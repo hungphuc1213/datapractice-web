@@ -1,0 +1,80 @@
+# problems/kpi-product-growth/quizzes/kpi-product-growth-quiz-2.yaml
+slug: kpi-product-growth-quiz-2
+title: 'Product & growth metrics: applied cases'
+title_vi: 'Product & growth metrics: tình huống'
+questions:
+- prompt: 'This month: New = 33,000, Retained = 64,000, Resurrected = 8,000. What is MAU?'
+  prompt_vi: 'Tháng này: New = 33.000, Retained = 64.000, Resurrected = 8.000. MAU là bao nhiêu?'
+  options:
+  - 105,000
+  - 97,000
+  - 72,000
+  - 41,000
+  options_vi:
+  - '105.000'
+  - '97.000'
+  - '72.000'
+  - '41.000'
+  answer: 0
+  explanation: MAU = New + Retained + Resurrected = 33,000 + 64,000 + 8,000.
+  explanation_vi: MAU = New + Retained + Resurrected = 33.000 + 64.000 + 8.000.
+- prompt: New = 33,000, Resurrected = 8,000, Churned = 36,000. What is the quick ratio and what does it suggest?
+  prompt_vi: New = 33.000, Resurrected = 8.000, Churned = 36.000. Quick ratio là bao nhiêu và gợi ý điều gì?
+  options:
+  - 'About 1.1: growth barely outpaces churn and depends on acquisition'
+  - 'About 2.5: very healthy growth'
+  - 'About 0.5: MAU is shrinking fast'
+  - It cannot be computed
+  options_vi:
+  - 'Khoảng 1,1: tăng trưởng chỉ nhỉnh hơn churn và phụ thuộc vào acquisition'
+  - 'Khoảng 2,5: tăng trưởng rất khỏe'
+  - 'Khoảng 0,5: MAU đang giảm nhanh'
+  - Không tính được
+  answer: 0
+  explanation: (33,000 + 8,000) / 36,000 ≈ 1.14; healthy consumer products are usually above 1.5.
+  explanation_vi: (33.000 + 8.000) / 36.000 ≈ 1,14; sản phẩm tiêu dùng khỏe mạnh thường trên 1,5.
+- prompt: 'Channel A: cheap installs, 10% activation. Channel B: installs cost 2× more, 40% activation. Which channel is cheaper per activated user?'
+  prompt_vi: 'Kênh A: lượt cài rẻ, activation 10%. Kênh B: lượt cài đắt gấp đôi, activation 40%. Kênh nào rẻ hơn tính trên mỗi người dùng đã activate?'
+  options:
+  - Channel B, about half the cost of A per activated user
+  - Channel A
+  - They cost the same
+  - It cannot be compared
+  options_vi:
+  - Kênh B, chi phí khoảng một nửa kênh A trên mỗi người dùng đã activate
+  - Kênh A
+  - Hai kênh như nhau
+  - Không so sánh được
+  answer: 0
+  explanation: 'With install cost c: A = c / 0.10 = 10c; B = 2c / 0.40 = 5c.'
+  explanation_vi: 'Với giá mỗi lượt cài là c: A = c / 0,10 = 10c; B = 2c / 0,40 = 5c.'
+- prompt: A cohort's retention curve falls to 15% by D30 and stays near 15% at D60 and D90. What does that indicate?
+  prompt_vi: Đường retention của một cohort giảm còn 15% ở D30 và giữ quanh 15% ở D60, D90. Điều này cho thấy gì?
+  options:
+  - 'A core of retained users exists: the curve has flattened'
+  - The product will lose every user
+  - A tracking bug
+  - The cohort is too young
+  options_vi:
+  - 'Đã có một nhóm người dùng cốt lõi ở lại: đường cong đã đi ngang'
+  - Sản phẩm sẽ mất hết người dùng
+  - Lỗi tracking
+  - Cohort còn quá mới
+  answer: 0
+  explanation: A flattening curve is a sign of product-market fit for that segment; a curve that keeps falling to zero is not.
+  explanation_vi: Đường cong đi ngang là dấu hiệu product-market fit với nhóm đó; đường cong tiếp tục rơi về 0 thì không.
+- prompt: To compute activation by channel, which join keeps users who never activated in the denominator?
+  prompt_vi: Khi tính activation theo kênh, phép JOIN nào giữ được người dùng chưa activate trong mẫu số?
+  options:
+  - users LEFT JOIN activation events
+  - users INNER JOIN activation events
+  - activation events LEFT JOIN users
+  - A CROSS JOIN
+  options_vi:
+  - users LEFT JOIN bảng sự kiện activation
+  - users INNER JOIN bảng sự kiện activation
+  - bảng sự kiện activation LEFT JOIN users
+  - CROSS JOIN
+  answer: 0
+  explanation: Start from all sign-ups; an INNER JOIN would keep only activated users and give 100%.
+  explanation_vi: Bắt đầu từ toàn bộ người đăng ký; INNER JOIN chỉ giữ người đã activate và cho ra 100%.

@@ -1,0 +1,64 @@
+# problems/excel-lookup-and-reference/quizzes/excel-lookup-and-reference-quiz-1.yaml
+slug: excel-lookup-and-reference-quiz-1
+title: VLOOKUP, XLOOKUP & exact matches
+title_vi: VLOOKUP, XLOOKUP & khớp chính xác
+questions:
+- prompt: The customer list is not sorted. Which VLOOKUP is safe?
+  prompt_vi: Danh sách khách hàng không được sắp xếp. VLOOKUP nào an toàn?
+  options: &id001
+  - =VLOOKUP(B2,$A$2:$D$13,2)
+  - =VLOOKUP(B2,$A$2:$D$13,2,TRUE)
+  - =VLOOKUP(B2,$A$2:$D$13,2,FALSE)
+  - =VLOOKUP(B2,A2:D13,2,FALSE)
+  options_vi: *id001
+  answer: 2
+  explanation: FALSE forces an exact match, and the table is absolute so it does not slide when filled down.
+  explanation_vi: FALSE buộc khớp chính xác, và bảng tuyệt đối nên không bị trượt khi kéo xuống.
+- prompt: The name is in column B, the ID in column A. Why can't VLOOKUP find the ID from a name?
+  prompt_vi: Tên ở cột B, mã ở cột A. Vì sao VLOOKUP không tìm được mã từ tên?
+  options:
+  - VLOOKUP only works on numbers
+  - VLOOKUP searches the first column of the table and returns columns to its right
+  - VLOOKUP needs sorted data
+  - It can, with column number -1
+  options_vi:
+  - VLOOKUP chỉ chạy với số
+  - VLOOKUP tìm ở cột đầu của bảng và chỉ trả về các cột bên phải nó
+  - VLOOKUP cần dữ liệu đã sắp xếp
+  - Được, với số cột -1
+  answer: 1
+  explanation: Use XLOOKUP or INDEX/MATCH for a left lookup.
+  explanation_vi: Hãy dùng XLOOKUP hoặc INDEX/MATCH để tra cứu sang trái.
+- prompt: Which XLOOKUP shows "Discontinued" when a code is not in the catalogue?
+  prompt_vi: XLOOKUP nào hiện "Discontinued" khi mã không có trong danh mục?
+  options: &id002
+  - =XLOOKUP(C2,codes,names,"Discontinued")
+  - =XLOOKUP(C2,codes,names,0,"Discontinued")
+  - =IF(XLOOKUP(C2,codes,names),"Discontinued")
+  - =XLOOKUP("Discontinued",codes,names)
+  options_vi: *id002
+  answer: 0
+  explanation: The 4th argument of XLOOKUP is the value returned when nothing matches.
+  explanation_vi: Đối số thứ 4 của XLOOKUP là giá trị trả về khi không có gì khớp.
+- prompt: Orders are sorted by date. Which XLOOKUP returns a customer's most recent order?
+  prompt_vi: Đơn được sắp theo ngày. XLOOKUP nào trả về đơn gần nhất của một khách?
+  options: &id003
+  - =XLOOKUP(id,cust,orders)
+  - =XLOOKUP(id,cust,orders,0,0,-1)
+  - =XLOOKUP(id,cust,orders,0,-1)
+  - =XLOOKUP(id,cust,orders,0,1)
+  options_vi: *id003
+  answer: 1
+  explanation: search_mode -1 (6th argument) searches from the bottom, so the last match is found first.
+  explanation_vi: search_mode -1 (đối số thứ 6) tìm từ dưới lên, nên kết quả khớp cuối cùng được tìm thấy trước.
+- prompt: =MATCH("Lan Le",B1:B13,0) returns 4. Which INDEX gives Lan Le's ID from column A?
+  prompt_vi: =MATCH("Lan Le",B1:B13,0) trả về 4. INDEX nào cho mã của Lan Le ở cột A?
+  options: &id004
+  - =INDEX(A2:A13,4)
+  - =INDEX(A1:A13,4)
+  - =INDEX(A4,1)
+  - =INDEX(A2:A13,5)
+  options_vi: *id004
+  answer: 1
+  explanation: Position 4 in B1:B13 is row 4; INDEX must use a range starting on the same row (A1:A13).
+  explanation_vi: Vị trí 4 trong B1:B13 là dòng 4; INDEX phải dùng vùng bắt đầu cùng dòng (A1:A13).

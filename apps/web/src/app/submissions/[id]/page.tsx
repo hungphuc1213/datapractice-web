@@ -1,6 +1,7 @@
 // apps/web/src/app/submissions/[id]/page.tsx
 "use client";
 
+import { formatDateTime } from "@/lib/format";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,9 +11,11 @@ import { SubmissionResult } from "@/components/SubmissionResult";
 import { ErrorBox, PageLoading, Spinner } from "@/components/ui/States";
 import { api, waitForSubmission } from "@/lib/api/client";
 import type { ProblemDetail, Submission } from "@/lib/api/models";
+import { useI18n } from "@/lib/i18n";
 
 export default function SubmissionPage() {
   const { id } = useParams<{ id: string }>();
+  const { t } = useI18n();
   const [sub, setSub] = useState<Submission | null>(null);
   const [problem, setProblem] = useState<ProblemDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,9 +42,9 @@ export default function SubmissionPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-5xl px-6 py-8">
-        <Link href="/submissions" className="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900">
-          <ArrowLeft className="h-4 w-4" /> My submissions
+      <main className="page-container py-8">
+        <Link href="/submissions" className="mb-4 inline-flex items-center gap-1 text-sm text-stone-500 hover:text-stone-900">
+          <ArrowLeft className="h-4 w-4" /> {t("user.submissions")}
         </Link>
         {error && <ErrorBox message={error} />}
         {!sub && !error && <PageLoading />}
@@ -57,23 +60,23 @@ export default function SubmissionPage() {
                   sub.problem_slug
                 )}
               </h1>
-              <p className="mt-1 text-sm text-slate-500">
-                <span className="capitalize">{sub.mode}</span> · {new Date(sub.created_at).toLocaleString()} · version{" "}
-                {sub.problem_version}
+              <p className="mt-1 text-sm text-stone-500">
+                <span>{t(sub.mode === "run" ? "mode.run" : "mode.submit")}</span> · {formatDateTime(sub.created_at)} ·
+                v{sub.problem_version}
               </p>
             </div>
-            <section className="rounded-xl border border-slate-200 p-5">
+            <section className="rounded-xl border border-stone-200 p-5">
               {pending ? (
-                <div className="flex items-center gap-2 text-sm text-slate-600">
-                  <Spinner /> {sub.status === "queued" ? "Waiting in queue…" : "Grading…"}
+                <div className="flex items-center gap-2 text-sm text-stone-600">
+                  <Spinner /> {sub.status === "queued" ? t("out.queue") : t("wssub.grading")}
                 </div>
               ) : (
-                <SubmissionResult sub={sub} />
+                <SubmissionResult sub={sub} problemType={problem?.type ?? "sql"} />
               )}
             </section>
             <section>
-              <h2 className="mb-2 text-sm font-semibold text-slate-700">Code</h2>
-              <pre className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[13px] leading-relaxed">
+              <h2 className="mb-2 text-sm font-semibold text-stone-700">{t("sub.code")}</h2>
+              <pre className="overflow-x-auto rounded-xl border border-stone-200 bg-stone-50 p-4 font-mono text-[13px] leading-relaxed">
                 {sub.code}
               </pre>
             </section>

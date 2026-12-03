@@ -1,0 +1,76 @@
+# problems/git-merging-conflicts/quizzes/git-merging-conflicts-quiz-1.yaml
+slug: git-merging-conflicts-quiz-1
+title: 'Merging & conflicts: concepts'
+title_vi: 'Merge & conflict: khái niệm'
+questions:
+- prompt: Both `main` and `feature` have new commits. What does `git merge feature` (on main) create?
+  prompt_vi: Cả `main` và `feature` đều có commit mới. `git merge feature` (đứng ở main) tạo ra gì?
+  options:
+  - A merge commit with two parents
+  - A fast-forward
+  - A copy of each feature commit
+  - A new branch
+  options_vi:
+  - Một merge commit có hai parent
+  - Một fast-forward
+  - Bản sao của từng commit trên feature
+  - Một nhánh mới
+  answer: 0
+  explanation: When both sides moved, git records the join with a merge commit.
+  explanation_vi: Khi cả hai phía đều có thay đổi, git ghi lại điểm hợp nhất bằng một merge commit.
+- prompt: When does a merge conflict happen?
+  prompt_vi: Khi nào xảy ra merge conflict?
+  options:
+  - When both branches changed the same lines of a file
+  - Whenever both branches changed the same file
+  - Whenever a branch has more than 3 commits
+  - When the branches have different names
+  options_vi:
+  - Khi cả hai nhánh sửa cùng những dòng của một file
+  - Bất cứ khi nào hai nhánh cùng sửa một file
+  - Khi một nhánh có hơn 3 commit
+  - Khi hai nhánh có tên khác nhau
+  answer: 0
+  explanation: Different parts of the same file merge automatically.
+  explanation_vi: Các phần khác nhau của cùng một file được merge tự động.
+- prompt: You are on `main` and run `git merge feature`. In the conflict, which version does `--theirs` mean?
+  prompt_vi: Bạn đang ở `main` và chạy `git merge feature`. Trong conflict, `--theirs` là phiên bản nào?
+  options: &id001
+  - feature
+  - main
+  - The merge base
+  - origin/main
+  options_vi: *id001
+  answer: 0
+  explanation: Ours = the branch you are on; theirs = the branch being merged in.
+  explanation_vi: Ours = nhánh bạn đang đứng; theirs = nhánh đang được merge vào.
+- prompt: After editing a conflicted file to its final content, what are the next two steps?
+  prompt_vi: Sau khi sửa file bị conflict thành nội dung cuối cùng, hai bước tiếp theo là gì?
+  options:
+  - git add <file>, then git commit
+  - git push, then git pull
+  - git stash, then git stash pop
+  - git merge --abort, then git commit
+  options_vi:
+  - git add <file>, rồi git commit
+  - git push, rồi git pull
+  - git stash, rồi git stash pop
+  - git merge --abort, rồi git commit
+  answer: 0
+  explanation: '`git add` marks the file resolved; the commit finishes the merge.'
+  explanation_vi: '`git add` đánh dấu file đã xử lý; commit để hoàn tất merge.'
+- prompt: What does `git merge --no-ff feature` guarantee?
+  prompt_vi: '`git merge --no-ff feature` đảm bảo điều gì?'
+  options:
+  - A merge commit is created even if a fast-forward was possible
+  - No merge commit is created
+  - Conflicts are resolved automatically
+  - The feature branch is deleted
+  options_vi:
+  - Luôn tạo merge commit kể cả khi có thể fast-forward
+  - Không tạo merge commit
+  - Conflict được xử lý tự động
+  - Nhánh feature bị xóa
+  answer: 0
+  explanation: It keeps the feature visible as one unit in history.
+  explanation_vi: Nó giữ feature như một khối rõ ràng trong lịch sử.

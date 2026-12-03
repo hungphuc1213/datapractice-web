@@ -1,0 +1,36 @@
+slug: sql-963-points-to-annotate
+title: Pick the Points to Annotate
+title_vi: Chọn điểm cần chú thích
+type: sql
+difficulty: medium
+tags:
+- storytelling
+- annotation
+- union
+- visual
+dialect: postgres
+timeout_s: 5
+tables:
+  daily_signups:
+    signup_date: DATE
+    signups: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,28 @@
+slug: python-608-goals-explode
+title: "Count Member Goals (explode)"
+title_vi: "Đếm mục tiêu của hội viên (explode)"
+type: python
+difficulty: medium
+tags: [str-split, explode, value-counts]
+timeout_s: 10
+tables:
+  member_survey:
+    member_id: INTEGER
+    gym: TEXT
+    score_trainers: INTEGER
+    score_equipment: INTEGER
+    score_cleanliness: INTEGER
+    score_value: INTEGER
+    goals: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

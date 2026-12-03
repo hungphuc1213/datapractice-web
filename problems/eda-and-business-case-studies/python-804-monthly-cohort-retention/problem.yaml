@@ -1,0 +1,31 @@
+slug: python-804-monthly-cohort-retention
+title: "Monthly Cohort Retention Matrix"
+title_vi: "Ma trận retention theo cohort tháng"
+type: python
+difficulty: hard
+tags: [cohort, period, pivot-table]
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+    amount_usd: NUMERIC(10,2)
+    is_subscription: BOOLEAN
+  customers:
+    customer_id: INTEGER
+    signup_date: DATE
+    acquisition_channel: TEXT
+    city: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

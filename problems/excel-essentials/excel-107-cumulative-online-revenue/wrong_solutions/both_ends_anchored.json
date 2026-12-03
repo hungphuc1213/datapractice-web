@@ -1,0 +1,20 @@
+{
+  "bug": "Anchors both ends ($B$2:$B$9) -> every row shows the quarter total",
+  "bug_vi": "Khóa cả hai đầu ($B$2:$B$9) -> dòng nào cũng hiện tổng cả quý",
+  "A2": "=weekly_sales!A2",
+  "B2": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A3": "=weekly_sales!A3",
+  "B3": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A4": "=weekly_sales!A4",
+  "B4": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A5": "=weekly_sales!A5",
+  "B5": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A6": "=weekly_sales!A6",
+  "B6": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A7": "=weekly_sales!A7",
+  "B7": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A8": "=weekly_sales!A8",
+  "B8": "=SUM(weekly_sales!$B$2:$B$9)",
+  "A9": "=weekly_sales!A9",
+  "B9": "=SUM(weekly_sales!$B$2:$B$9)"
+}

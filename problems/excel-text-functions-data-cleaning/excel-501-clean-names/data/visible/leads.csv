@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+8061,Minh nguyen,minh.nguyen83@outlook.com,0928 359 450,VN-HN-0067,285.42 USD,trial,newsletter,,source=google|campaign=blackfriday|medium=social,Paid order #25924 by card
+8068,binh nGO,binh.ngo14@acme.vn,0968 646 233,SG-SGN-0276,290.36 USD,b2b,webinar,,source=linkedin|campaign=retarget|medium=newsletter,Paid order #19909 by card
+8075,kHANH Nguyen,khanh.nguyen3@techcorp.io,0944 004 470,SG-SGN-0941,861.33 USD,b2b,newsletter,,source=email|campaign=blackfriday|medium=social,Paid order #59281 by card
+8082,Khanh NGO,khanh.ngo38@lotus.com.vn,0956 490 255,TH-BKK-0398,849.63 USD,newsletter,vip,webinar,source=email|campaign=launch|medium=organic,Paid order #34717 by card
+8089,THAO Dang,thao.dang25@techcorp.io,0936 097 460,VN-DN-0508,193.00 USD,b2b,vip,trial,source=email|campaign=retarget|medium=social,Paid order #30135 by card
+8096,Phuong  vo ,phuong.vo50@outlook.com,0911 116 637,SG-SGN-0982,638.87 USD,newsletter,,,source=linkedin|campaign=summer26|medium=social,Paid order #60452 by card
+8103,gIANG  Hoang ,giang.hoang73@acme.vn,0965 732 431,VN-DN-0562,242.04 USD,webinar,vip,,source=google|campaign=webinar9|medium=cpc,Paid order #11972 by card
+8110,  Quan   TRAN,quan.tran58@techcorp.io,0987 942 728,VN-HN-0157,681.43 USD,trial,,newsletter,source=email|campaign=webinar9|medium=organic,Paid order #67715 by card
+8117,HAI bui,hai.bui60@lotus.com.vn,0937 642 830,SG-SGN-0144,610.80 USD,trial,newsletter,,source=google|campaign=retarget|medium=social,Paid order #53150 by card
+8124,Nam Pham,nam.pham90@acme.vn,0901 314 279,TH-BKK-0577,514.31 USD,trial,vip,newsletter,source=tiktok|campaign=blackfriday|medium=social,Paid order #94252 by card
+8131,  Quan   Dang,quan.dang47@gmail.com,0945 490 271,TH-BKK-0237,751.72 USD,vip,newsletter,,source=linkedin|campaign=blackfriday|medium=cpc,Paid order #51902 by card
+8138,dUNG Ngo,dung.ngo36@techcorp.io,0931 612 584,VN-HN-0426,612.75 USD,trial,,,source=linkedin|campaign=retarget|medium=cpc,Paid order #12187 by card
+8145,Binh  Tran ,binh.tran52@acme.vn,0919 782 094,TH-BKK-0203,687.20 USD,trial,,vip,source=linkedin|campaign=launch|medium=newsletter,Paid order #42453 by card
+8152,KHANH Hoang,khanh.hoang68@acme.vn,0933 281 785,VN-HCM-0526,617.67 USD,trial,,,source=google|campaign=launch|medium=social,Paid order #95339 by card
+8159,Giang dang,giang.dang79@techcorp.io,0915 552 297,VN-DN-0196,562.17 USD,webinar,newsletter,trial,source=facebook|campaign=blackfriday|medium=newsletter,Paid order #71367 by card

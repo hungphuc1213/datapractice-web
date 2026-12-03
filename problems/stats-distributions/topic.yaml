@@ -1,0 +1,8 @@
+# problems/stats-distributions/topic.yaml
+slug: stats-distributions
+title: Distributions
+order: 403
+course: stats
+description: Histograms and bins, skewness, the normal distribution, the 68-95-99.7 rule and percentiles.
+title_vi: Phân phối
+description_vi: Histogram và bin, độ lệch, phân phối chuẩn, quy tắc 68-95-99.7 và percentile.

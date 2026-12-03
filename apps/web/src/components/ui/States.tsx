@@ -7,7 +7,7 @@ export function Spinner({ className = "h-4 w-4" }: { className?: string }) {
 
 export function PageLoading() {
   return (
-    <div className="flex items-center gap-2 py-16 text-sm text-slate-500">
+    <div className="flex items-center gap-2 py-16 text-sm text-stone-500">
       <Spinner /> Loading…
     </div>
   );

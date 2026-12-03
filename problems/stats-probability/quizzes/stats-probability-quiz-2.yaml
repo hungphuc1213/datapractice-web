@@ -1,0 +1,80 @@
+# problems/stats-probability/quizzes/stats-probability-quiz-2.yaml
+slug: stats-probability-quiz-2
+title: 'Practice: conditional probability and Bayes'
+title_vi: 'Luyện tập: xác suất có điều kiện và Bayes'
+questions:
+- prompt: P(buys coffee) = 0.3, P(morning visit) = 0.5, P(both) = 0.15. Are the two events independent?
+  prompt_vi: P(mua cà phê) = 0,3, P(ghé buổi sáng) = 0,5, P(cả hai) = 0,15. Hai biến cố có độc lập không?
+  options:
+  - Yes, because 0.3 × 0.5 = 0.15
+  - Cannot be decided
+  - No, because 0.15 is less than 0.3
+  - No, because the probabilities do not sum to 1
+  options_vi:
+  - Có, vì 0,3 × 0,5 = 0,15
+  - Không xác định được
+  - Không, vì 0,15 nhỏ hơn 0,3
+  - Không, vì các xác suất không cộng lại bằng 1
+  answer: 0
+  explanation: P(A and B) equals P(A) × P(B), the definition of independence.
+  explanation_vi: P(A và B) bằng P(A) × P(B), đúng định nghĩa độc lập.
+- prompt: 1% of transactions are fraud. The model flags 95% of frauds and 5% of normal transactions. What share of flagged transactions are fraud?
+  prompt_vi: 1% giao dịch là gian lận. Mô hình cảnh báo 95% vụ gian lận và 5% giao dịch bình thường. Trong các giao dịch bị cảnh báo, bao nhiêu phần trăm là gian lận?
+  options:
+  - About 50%
+  - 5%
+  - About 16%
+  - 95%
+  options_vi:
+  - Khoảng 50%
+  - 5%
+  - Khoảng 16%
+  - 95%
+  answer: 2
+  explanation: 0.01 × 0.95 / (0.01 × 0.95 + 0.99 × 0.05) = 0.0095 / 0.059 ≈ 16%. The low base rate dominates.
+  explanation_vi: 0,01 × 0,95 / (0,01 × 0,95 + 0,99 × 0,05) = 0,0095 / 0,059 ≈ 16%. Tỷ lệ nền thấp chi phối kết quả.
+- prompt: '200 sessions: 50 saw the promo and 10 of them bought; 150 did not and 9 bought. What is P(promo | purchase)?'
+  prompt_vi: '200 phiên: 50 phiên thấy khuyến mãi và 10 phiên trong đó mua; 150 phiên không thấy và 9 phiên mua. P(khuyến mãi | mua) là bao nhiêu?'
+  options:
+  - 10 / 50 = 0.20
+  - 10 / 19 ≈ 0.53
+  - 10 / 200 = 0.05
+  - 19 / 200 ≈ 0.10
+  options_vi:
+  - 10 / 50 = 0,20
+  - 10 / 19 ≈ 0,53
+  - 10 / 200 = 0,05
+  - 19 / 200 ≈ 0,10
+  answer: 1
+  explanation: Among the 19 purchases, 10 came from promo sessions. 0.20 is P(purchase | promo).
+  explanation_vi: Trong 19 lần mua, 10 lần đến từ phiên có khuyến mãi. 0,20 là P(mua | khuyến mãi).
+- prompt: '"Five payments in a row failed, so the next one is almost sure to succeed." This is…'
+  prompt_vi: '"Năm giao dịch liên tiếp thất bại, nên giao dịch tiếp theo gần như chắc chắn thành công." Đây là…'
+  options:
+  - the addition rule
+  - Bayes' rule
+  - a correct use of independence
+  - the gambler's fallacy
+  options_vi:
+  - quy tắc cộng
+  - định lý Bayes
+  - cách dùng đúng tính độc lập
+  - gambler's fallacy
+  answer: 3
+  explanation: Independent attempts have no memory; past failures do not make success more likely.
+  explanation_vi: Các lần thử độc lập không có trí nhớ; thất bại trước đó không làm thành công dễ xảy ra hơn.
+- prompt: '"80% of churned users had contacted support, so contacting support causes churn." What is the main reasoning error?'
+  prompt_vi: '"80% người rời bỏ đã từng liên hệ hỗ trợ, nên liên hệ hỗ trợ gây ra rời bỏ." Lỗi suy luận chính là gì?'
+  options:
+  - Using percentages instead of counts
+  - None, the claim follows from the data
+  - Confusing P(contacted | churned) with P(churned | contacted), and ignoring causation
+  - The addition rule was not applied
+  options_vi:
+  - Dùng phần trăm thay vì số đếm
+  - Không có lỗi, kết luận suy ra từ dữ liệu
+  - Nhầm P(liên hệ | rời bỏ) với P(rời bỏ | liên hệ), và kết luận nhân quả vội vàng
+  - Chưa áp dụng quy tắc cộng
+  answer: 2
+  explanation: We need the churn rate among users who contacted support versus those who did not, and even then it is only an association.
+  explanation_vi: Cần so tỷ lệ rời bỏ giữa người có và không liên hệ hỗ trợ, và kể cả khi đó cũng chỉ là liên quan.

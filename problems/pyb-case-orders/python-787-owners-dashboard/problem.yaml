@@ -1,0 +1,43 @@
+slug: python-787-owners-dashboard
+title: "Shop Owner's Dashboard"
+title_vi: "Dashboard cho chủ shop"
+type: python
+difficulty: hard
+tags:
+- case
+- dicts
+- functions
+timeout_s: 5
+tables:
+  orders:
+    order_id: TEXT
+    customer: TEXT
+    city: TEXT
+    category: TEXT
+    product: TEXT
+    qty: INTEGER
+    price: INTEGER
+    status: TEXT
+    order_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: dashboard
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

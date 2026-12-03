@@ -1,0 +1,40 @@
+slug: python-874-cart-class
+title: "Build a Cart Class"
+title_vi: "Tạo class giỏ hàng"
+type: python
+difficulty: medium
+tags:
+- classes
+- state
+timeout_s: 5
+tables:
+  ops:
+    op: TEXT
+    sku: TEXT
+    price: INTEGER
+    qty: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_cart
+    args:
+      ops: records
+    harness: "def run_cart(ops):\n    cart = Cart()\n    out = []\n    for o in ops:\n        if o[\"op\"] == \"\
+      add\":\n            cart.add(o[\"sku\"], o[\"price\"], o[\"qty\"])\n        else:\n            cart.remove(o[\"\
+      sku\"], o[\"qty\"])\n        out.append(cart.total())\n    return out\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

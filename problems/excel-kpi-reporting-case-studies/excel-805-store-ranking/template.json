@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "store",
+    "B1": "rank",
+    "C1": "league"
+  },
+  "editable": [
+    "A2:C9"
+  ]
+}

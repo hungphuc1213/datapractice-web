@@ -1,0 +1,22 @@
+product_id,product_name,brand,pet_type,category,price,weight_g,rating,stock_qty,launch_year,origin_city,discount_code
+1,Cat Tree Tower,Whisker & Co,Cat,Habitat,89.99,12500,4.6,14,2021,Porto,SPRING10
+2,Catnip Mice Trio,Whisker & Co,Cat,Toys,6.49,60,4.8,120,2019,Lyon,
+3,Dog Dental Chews,Hearthound,Dog,Treats,12.99,340,4.4,,2022,Denver,
+4,CAT WATER FOUNTAIN,Whisker Works,Cat,Health,34.50,1800,,22,2023,Osaka,CLEAR90
+5,cat grooming glove,Whisker Works,Cat,Grooming,9.99,120,4.1,0,2020,,STAFF50
+6,Parakeet Seed Mix,Fin & Feather,Bird,Food,7.25,1000,4.5,80,2018,Valencia,
+7,Aquarium Gravel Blend,Fin & Feather,Fish,Habitat,15.00,5000,3.9,40,2023,Vancouver,SPRING10
+8,Hamster Hideaway Hut,Nibble Nook,Small Pet,Habitat,18.75,450,4.7,,2021,,
+9,Kitty Cat Scratcher,Whisker & Co,Cat,Toys,21.00,900,4.6,35,2024,Porto,WELCOME5
+10,Catalina Ceramic Bowl,Hearthound,Dog,Accessories,24.00,700,4.4,16,2022,Osaka,
+11,Cat Litter Starter Bundle,Whisker Works,Cat,Habitat,42.00,9000,4.3,10,2022,Lyon,
+12,Dog Rope Tug,Tailwind,Dog,Toys,8.99,250,4.6,,2019,Austin,
+13,Goldfish Flakes,Fin & Feather,Fish,Food,4.50,50,,,2022,Osaka,CLEAR90
+14,Canary Swing Perch,Fin & Feather,Bird,Toys,11.20,150,4.2,18,2017,Valencia,STAFF50
+15,Rabbit Hay Bales,Furrow Farms,Small Pet,Food,13.40,2000,4.6,55,2023,Denver,
+16,Dog Orthopedic Bed,Hearthound,Dog,Habitat,129.00,4200,4.9,6,2024,Austin,
+17,Puppy Training Treats,Tailwind,Dog,Treats,9.99,200,4.6,90,2020,,SPRING10
+18,Betta Leaf Hammock,Fin & Feather,Fish,Habitat,5.75,30,4.0,25,2021,Vancouver,
+19,Dog Salmon Jerky,Tailwind,Dog,Treats,14.25,300,4.6,0,2023,Denver,
+20,Dog Cooling Mat,Hearthound,Dog,Habitat,39.00,1500,,12,2021,Austin,CLEAR90
+21,Dog Paw Balm,Tailwind,Dog,Grooming,11.50,60,4.4,30,2021,Denver,

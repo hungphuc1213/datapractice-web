@@ -1,0 +1,76 @@
+# problems/pyi-errors/quizzes/pyi-errors-quiz-1.yaml
+slug: pyi-errors-quiz-1
+title: Errors & validation
+title_vi: Lỗi & kiểm tra dữ liệu
+questions:
+- prompt: '`int(''N/A'')` raises:'
+  prompt_vi: '`int(''N/A'')` báo:'
+  options:
+  - TypeError
+  - ValueError
+  - KeyError
+  - nothing
+  options_vi:
+  - TypeError
+  - ValueError
+  - KeyError
+  - không gì cả
+  answer: 1
+  explanation: 'Right type (str), wrong content: ValueError.'
+  explanation_vi: 'Đúng kiểu (str) nhưng sai nội dung: ValueError.'
+- prompt: '`int(None)` raises:'
+  prompt_vi: '`int(None)` báo:'
+  options:
+  - TypeError
+  - ValueError
+  - ZeroDivisionError
+  - nothing
+  options_vi:
+  - TypeError
+  - ValueError
+  - ZeroDivisionError
+  - không gì cả
+  answer: 0
+  explanation: 'None is the wrong type for int(): TypeError.'
+  explanation_vi: 'None sai kiểu với int(): TypeError.'
+- prompt: Why is a bare `except:` dangerous?
+  prompt_vi: Vì sao `except:` trống nguy hiểm?
+  options:
+  - It is slow
+  - It also hides bugs such as a misspelled key
+  - It does not catch ValueError
+  - It is a syntax error
+  options_vi:
+  - Vì chậm
+  - Nó che cả lỗi như gõ sai tên khóa
+  - Nó không bắt ValueError
+  - Nó là lỗi cú pháp
+  answer: 1
+  explanation: It catches every exception, including KeyError from your own typo.
+  explanation_vi: Nó bắt mọi exception, kể cả KeyError do bạn gõ sai.
+- prompt: When does an `else:` block after `try / except` run?
+  prompt_vi: Khối `else:` sau `try / except` chạy khi nào?
+  options:
+  - Always
+  - Only when the try block raised nothing
+  - Only when an exception happened
+  - Never
+  options_vi:
+  - Luôn luôn
+  - Chỉ khi khối try không có exception
+  - Chỉ khi có exception
+  - Không bao giờ
+  answer: 1
+  explanation: '`finally` always runs; `else` runs only on success.'
+  explanation_vi: '`finally` luôn chạy; `else` chỉ chạy khi thành công.'
+- prompt: How do you define a custom business exception?
+  prompt_vi: Định nghĩa exception nghiệp vụ tự tạo thế nào?
+  options: &id001
+  - 'def InsufficientBalance(): pass'
+  - 'class InsufficientBalance(Exception): pass'
+  - raise InsufficientBalance
+  - InsufficientBalance = 'error'
+  options_vi: *id001
+  answer: 1
+  explanation: A class that inherits from Exception.
+  explanation_vi: Một class kế thừa từ Exception.

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "city",
+    "B1": "avg_ticket_price"
+  },
+  "editable": [
+    "A2:B2"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

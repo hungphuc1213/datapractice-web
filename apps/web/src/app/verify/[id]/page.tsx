@@ -1,0 +1,76 @@
+// apps/web/src/app/verify/[id]/page.tsx
+// Public certificate check (audit B7): anyone with the id sees whether it is valid, the holder, the course / topic
+// and the completion date. No email, no other learner data.
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { BadgeCheck, ShieldAlert } from "lucide-react";
+import { AppHeader } from "@/components/AppHeader";
+import { AppFooter } from "@/components/AppFooter";
+import { PageLoading } from "@/components/ui/States";
+import { api } from "@/lib/api/client";
+import type { CertificateVerify } from "@/lib/api/models";
+import { BRAND, formatDate } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
+
+export default function VerifyPage() {
+  const { id } = useParams<{ id: string }>();
+  const { t, lang } = useI18n();
+  const [data, setData] = useState<CertificateVerify | null>(null);
+  useEffect(() => {
+    api
+      .verifyCertificate(id)
+      .then(setData)
+      .catch(() => setData({ valid: false, certificate: null }));
+  }, [id]);
+  const c = data?.certificate;
+  return (
+    <>
+      <AppHeader />
+      <main className="page-container py-12">
+        {!data && <PageLoading />}
+        {data && (
+          <div className="mx-auto max-w-xl rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
+            {data.valid && c ? (
+              <>
+                <BadgeCheck className="mx-auto h-12 w-12 text-emerald-600" aria-hidden="true" />
+                <h1 className="mt-3 text-2xl font-extrabold text-stone-900">{t("verify.valid")}</h1>
+                <dl className="mt-6 space-y-3 text-left text-sm">
+                  <div className="flex justify-between gap-4 border-b border-stone-100 pb-2">
+                    <dt className="text-stone-500">{t("verify.holder")}</dt>
+                    <dd className="font-semibold text-stone-900">{c.holder}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-stone-100 pb-2">
+                    <dt className="text-stone-500">{t(c.kind === "course" ? "verify.course" : "verify.topic")}</dt>
+                    <dd className="text-right font-semibold text-stone-900">{c.title}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4 border-b border-stone-100 pb-2">
+                    <dt className="text-stone-500">{t("verify.date")}</dt>
+                    <dd className="font-semibold text-stone-900">{formatDate(c.issued_at, lang)}</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-stone-500">{t("verify.id")}</dt>
+                    <dd className="font-mono font-semibold text-stone-900">{c.id}</dd>
+                  </div>
+                </dl>
+                <p className="mt-6 text-xs text-stone-400">{t("verify.issuer", { brand: BRAND })}</p>
+              </>
+            ) : (
+              <>
+                <ShieldAlert className="mx-auto h-12 w-12 text-rose-500" aria-hidden="true" />
+                <h1 className="mt-3 text-2xl font-extrabold text-stone-900">{t("verify.invalid")}</h1>
+                <p className="mt-2 text-sm text-stone-600">{t("verify.invalidBody", { id })}</p>
+                <Link href="/courses" className="mt-6 inline-block text-sm font-semibold text-brand-700 underline">
+                  {t("nf.courses")}
+                </Link>
+              </>
+            )}
+          </div>
+        )}
+      </main>
+      <AppFooter />
+    </>
+  );
+}

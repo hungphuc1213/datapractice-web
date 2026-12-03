@@ -1,0 +1,87 @@
+# problems/kpi-goals-to-metrics/quizzes/kpi-goals-to-metrics-quiz-2.yaml
+slug: kpi-goals-to-metrics-quiz-2
+title: 'From goals to metrics: applied cases'
+title_vi: 'Từ mục tiêu đến metric: tình huống'
+questions:
+- kind: order
+  prompt: Put the seven steps from a business goal to a KPI in order.
+  prompt_vi: Sắp xếp bảy bước từ mục tiêu kinh doanh đến KPI.
+  items:
+  - Clarify the goal and its owner
+  - List behaviours that show the goal is met
+  - Brainstorm candidate metrics
+  - Select 3-5 metrics
+  - Define each metric precisely
+  - Check that the data exists and is reliable
+  - Set targets and a review rhythm
+  code: false
+  explanation: Goal first, metrics next, definitions and data checks before any target is set.
+  explanation_vi: Mục tiêu trước, metric sau, định nghĩa và kiểm tra dữ liệu trước khi đặt target.
+  items_vi:
+  - Làm rõ mục tiêu và owner
+  - Liệt kê hành vi cho thấy mục tiêu đạt
+  - Brainstorm metric ứng viên
+  - Chọn 3-5 metric
+  - Định nghĩa chính xác từng metric
+  - Kiểm tra dữ liệu tồn tại và đáng tin
+  - Đặt target và nhịp review
+- prompt: Which question is the best result of applying 5W1H to "look at payments"?
+  prompt_vi: Câu hỏi nào là kết quả tốt nhất khi áp dụng 5W1H cho yêu cầu "xem tình hình thanh toán"?
+  options:
+  - Why did card-payment failures on Android rise from 1.8% to 2.6% in the last 14 days, and which error code and bank explain most of it?
+  - How are payments?
+  - Can you make a payment dashboard?
+  - What is the total payment volume?
+  options_vi:
+  - Vì sao tỷ lệ thanh toán thẻ thất bại trên Android tăng từ 1,8% lên 2,6% trong 14 ngày qua, và mã lỗi, ngân hàng nào giải thích phần lớn mức tăng?
+  - Tình hình thanh toán thế nào?
+  - Làm giúp một dashboard thanh toán được không?
+  - Tổng giá trị thanh toán là bao nhiêu?
+  answer: 0
+  explanation: It states what, who, when, where, why and how to break it down, so it leads directly to a decision.
+  explanation_vi: Câu này nêu rõ cái gì, ai, khi nào, ở đâu, vì sao và chia nhỏ thế nào, nên dẫn thẳng tới quyết định.
+- prompt: 'Goal: help new learners build a study habit. Which metric is closest to the goal?'
+  prompt_vi: 'Mục tiêu: giúp người học mới hình thành thói quen học. Metric nào gần với mục tiêu nhất?'
+  options:
+  - '% of new learners who study on at least 3 different days in their first 2 weeks'
+  - Total app downloads
+  - Number of marketing emails sent
+  - Number of lessons published
+  options_vi:
+  - '% người học mới học vào ít nhất 3 ngày khác nhau trong 2 tuần đầu'
+  - Tổng lượt tải app
+  - Số email marketing đã gửi
+  - Số bài học đã xuất bản
+  answer: 0
+  explanation: A habit is repeated behaviour over days; downloads, emails and published lessons do not show it.
+  explanation_vi: Thói quen là hành vi lặp lại qua nhiều ngày; lượt tải, email và số bài học xuất bản không thể hiện điều đó.
+- prompt: After choosing "time to first payment" as a KPI, the analyst finds the app does not log when the payment screen opens. Which step was skipped?
+  prompt_vi: Sau khi chọn "thời gian đến lần thanh toán đầu tiên" làm KPI, analyst phát hiện app không ghi log thời điểm mở màn hình thanh toán. Bước nào đã bị bỏ qua?
+  options:
+  - Check that the data exists and is reliable
+  - Brainstorm candidate metrics
+  - Clarify the goal
+  - Set the review rhythm
+  options_vi:
+  - Kiểm tra dữ liệu tồn tại và đáng tin
+  - Brainstorm metric ứng viên
+  - Làm rõ mục tiêu
+  - Đặt nhịp review
+  answer: 0
+  explanation: 'A metric that cannot be computed is only a wish: check data before committing to the KPI.'
+  explanation_vi: 'Metric không tính được chỉ là mong muốn: hãy kiểm tra dữ liệu trước khi chốt KPI.'
+- prompt: Which metric measures an outcome rather than an activity?
+  prompt_vi: Metric nào đo kết quả (outcome) thay vì hoạt động?
+  options:
+  - Repeat purchase rate of customers acquired by the campaign
+  - Number of campaigns launched
+  - Number of posts published
+  - Hours spent in meetings
+  options_vi:
+  - Tỷ lệ mua lại của khách hàng đến từ chiến dịch
+  - Số chiến dịch đã chạy
+  - Số bài đăng đã xuất bản
+  - Số giờ họp
+  answer: 0
+  explanation: Launching campaigns or publishing posts is work done; repeat purchases show whether the work created value.
+  explanation_vi: Chạy chiến dịch hay đăng bài là công việc đã làm; tỷ lệ mua lại cho thấy công việc đó có tạo ra giá trị không.

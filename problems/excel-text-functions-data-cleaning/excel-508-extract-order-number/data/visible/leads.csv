@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+5154,an dANG,an.dang62@lotus.com.vn,0962 696 262,VN-DN-0337,444.24 USD,vip,newsletter,,source=facebook|campaign=webinar9|medium=social,#91428 refund requested
+5161,Yen hOANG,yen.hoang68@techcorp.io,0952 569 583,VN-HCM-0060,405.61 USD,vip,,webinar,source=tiktok|campaign=webinar9|medium=newsletter,Upsell on #97695
+5168,AN Vo,an.vo9@lotus.com.vn,0912 782 533,TH-BKK-0862,858.18 USD,webinar,b2b,vip,source=facebook|campaign=retarget|medium=newsletter,#88259 refund requested
+5175,yEN Dang,yen.dang78@techcorp.io,0925 042 464,SG-SGN-0164,838.12 USD,newsletter,vip,,source=email|campaign=blackfriday|medium=newsletter,#19047 refund requested
+5182,hAI Hoang,hai.hoang20@outlook.com,0950 379 490,VN-HCM-0677,586.61 USD,newsletter,b2b,,source=google|campaign=blackfriday|medium=newsletter,#88827 refund requested
+5189,Hai Le,hai.le48@acme.vn,0959 358 745,VN-DN-0069,509.80 USD,b2b,newsletter,vip,source=google|campaign=summer26|medium=social,Paid order #59938 by card
+5196,Quan NGUYEN,quan.nguyen92@outlook.com,0910 711 864,VN-DN-0343,292.73 USD,b2b,vip,,source=tiktok|campaign=webinar9|medium=social,Paid order #10516 by card
+5203,nAM le,nam.le85@techcorp.io,0939 755 861,TH-BKK-0922,185.83 USD,b2b,newsletter,trial,source=tiktok|campaign=webinar9|medium=cpc,Paid order #74251 by card
+5210,thao NGO,thao.ngo81@gmail.com,0991 176 814,VN-DN-0715,685.72 USD,webinar,,,source=google|campaign=summer26|medium=organic,#72009 refund requested
+5217,vY le,vy.le32@lotus.com.vn,0918 052 273,VN-DN-0880,491.88 USD,vip,,newsletter,source=tiktok|campaign=webinar9|medium=newsletter,Order #30653 - call back
+5224,Phuong pham,phuong.pham16@lotus.com.vn,0945 736 697,SG-SGN-0682,587.35 USD,vip,newsletter,trial,source=facebook|campaign=summer26|medium=newsletter,Order #42932 - call back
+5231,tUAN Nguyen,tuan.nguyen88@techcorp.io,0949 768 935,VN-HCM-0297,377.25 USD,webinar,b2b,,source=linkedin|campaign=retarget|medium=organic,Upsell on #16050
+5238,CHI Do,chi.do9@techcorp.io,0925 109 893,VN-HN-0395,767.50 USD,trial,newsletter,,source=tiktok|campaign=retarget|medium=newsletter,Upsell on #65731
+5245,BINH Dang,binh.dang76@techcorp.io,0996 433 453,SG-SGN-0763,484.52 USD,b2b,webinar,trial,source=tiktok|campaign=launch|medium=cpc,Paid order #55934 by card
+5252,Yen NGUYEN,yen.nguyen32@outlook.com,0968 182 898,VN-DN-0112,752.08 USD,webinar,b2b,,source=linkedin|campaign=retarget|medium=newsletter,#26896 refund requested

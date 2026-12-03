@@ -1,0 +1,27 @@
+slug: sql-004-who-invited-whom
+title: "Referral Pairs: Who Invited Whom"
+title_vi: "Cặp giới thiệu: ai mời ai"
+type: sql
+difficulty: medium
+tags: [self-join, left-join]
+dialect: postgres
+timeout_s: 5
+tables:
+  riders:
+    rider_id: INTEGER
+    rider_name: TEXT
+    home_district: TEXT
+    joined_on: DATE
+    invited_by: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

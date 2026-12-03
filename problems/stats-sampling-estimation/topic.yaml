@@ -1,0 +1,8 @@
+# problems/stats-sampling-estimation/topic.yaml
+slug: stats-sampling-estimation
+title: Sampling & Estimation
+order: 406
+course: stats
+description: Population vs sample, sampling bias, the central limit theorem, standard error and confidence intervals.
+title_vi: Chọn mẫu & ước lượng
+description_vi: Tổng thể và mẫu, sampling bias, định lý giới hạn trung tâm, sai số chuẩn và khoảng tin cậy.

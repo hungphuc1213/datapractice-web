@@ -1,0 +1,8 @@
+# problems/kpi-metric-definitions/topic.yaml
+slug: kpi-metric-definitions
+title: Defining Metrics Precisely
+order: 905
+course: kpi
+description: Numerator, denominator, grain, time window and filters; same name, different metric; the metric dictionary.
+title_vi: Định nghĩa metric chuẩn
+description_vi: Tử số, mẫu số, grain, khoảng thời gian và bộ lọc; cùng tên khác cách tính; metric dictionary.

@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+5062,Vy Dang,vy.dang42@outlook.com,0993 108 407,VN-HN-0058,823.96 USD,vip,,newsletter,source=email|campaign=blackfriday|medium=newsletter,#76896 refund requested
+5069,Binh Vo,binh.vo20@techcorp.io,0917 277 432,VN-DN-0108,798.27 USD,trial,,b2b,source=facebook|campaign=blackfriday|medium=newsletter,Order #19055 - call back
+5076,yen tran,yen.tran96@gmail.com,0989 382 852,VN-DN-0654,846.26 USD,newsletter,trial,,source=facebook|campaign=summer26|medium=organic,#38332 refund requested
+5083,Tuan Dang,tuan.dang23@outlook.com,0923 954 931,TH-BKK-0705,887.44 USD,webinar,trial,,source=tiktok|campaign=summer26|medium=organic,Order #23880 - call back
+5090,Vy NGUYEN,vy.nguyen34@acme.vn,0976 347 734,VN-HCM-0897,642.53 USD,trial,vip,,source=linkedin|campaign=webinar9|medium=cpc,Paid order #65920 by card
+5097,dUNG Le,dung.le1@techcorp.io,0971 634 499,VN-DN-0852,554.60 USD,vip,trial,,source=linkedin|campaign=launch|medium=organic,Sent brochure
+5104,An ngo,an.ngo14@outlook.com,0949 130 998,TH-BKK-0238,382.01 USD,newsletter,vip,,source=google|campaign=webinar9|medium=cpc,Paid order #86414 by card
+5111,Thao le,thao.le63@acme.vn,0984 360 659,TH-BKK-0862,915.75 USD,trial,vip,b2b,source=email|campaign=launch|medium=newsletter,Upsell on #62381
+5118,TUAN nGUYEN,tuan.nguyen26@outlook.com,0973 233 289,VN-HN-0230,272.58 USD,webinar,b2b,,source=google|campaign=launch|medium=cpc,Upsell on #94101
+5125,DUNG Tran,dung.tran95@techcorp.io,0997 031 869,VN-HCM-0914,913.34 USD,b2b,webinar,,source=google|campaign=blackfriday|medium=social,Order #33138 - call back
+5132,Khanh LE,khanh.le99@gmail.com,0958 790 149,VN-HCM-0309,457.76 USD,trial,newsletter,b2b,source=google|campaign=blackfriday|medium=social,No order yet
+5139,VY ngo,vy.ngo80@acme.vn,0998 748 575,SG-SGN-0487,376.15 USD,b2b,,,source=linkedin|campaign=summer26|medium=cpc,Call next week
+5146,giang hoang,giang.hoang81@acme.vn,0914 331 206,VN-HCM-0988,360.16 USD,newsletter,trial,b2b,source=facebook|campaign=launch|medium=cpc,Paid order #21382 by card
+5153,quan Le,quan.le43@techcorp.io,0985 259 737,VN-HCM-0832,632.52 USD,newsletter,b2b,webinar,source=tiktok|campaign=blackfriday|medium=cpc,Paid order #28877 by card
+5160,VY PHAM,vy.pham25@gmail.com,0926 274 953,VN-HN-0276,584.30 USD,vip,,newsletter,source=facebook|campaign=launch|medium=cpc,Order #94107 - call back

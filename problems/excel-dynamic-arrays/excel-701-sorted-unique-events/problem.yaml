@@ -1,0 +1,53 @@
+slug: excel-701-sorted-unique-events
+title: "Sorted Unique List of Events"
+title_vi: "Danh sách sự kiện duy nhất đã sắp xếp"
+type: excel
+difficulty: easy
+tags:
+- unique
+- sort
+- spill
+timeout_s: 10
+tables:
+  sales:
+    order_id: INTEGER
+    event: TEXT
+    city: TEXT
+    tickets: INTEGER
+    amount: NUMERIC(10,2)
+    order_date: DATE
+  settings:
+    city: TEXT
+    min_tickets: INTEGER
+    top_n: INTEGER
+    start_date: DATE
+    days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - UNIQUE
+  - SORT
+  target_cells:
+  - A1:A21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_unique
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - header_included
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - not_sorted

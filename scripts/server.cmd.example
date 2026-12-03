@@ -1,0 +1,8 @@
+@echo off
+rem scripts/server.cmd.example - copy to scripts\server.cmd and fill in (scripts\server.cmd is not committed).
+rem Read by deploy_server.cmd, deploy_web.cmd, export_db.cmd and push_secrets.cmd.
+rem SERVER: the SSH login set up in docs\server-setup.md step 2 (key login, no password prompt).
+set "SERVER=deploy@203.0.113.10"
+set "REMOTE_DIR=/opt/lydata"
+rem API_URL: printed at the end of the first deploy_server.cmd run ("DEPLOY OK. API_URL ...").
+set "API_URL=https://api.203-0-113-10.sslip.io"

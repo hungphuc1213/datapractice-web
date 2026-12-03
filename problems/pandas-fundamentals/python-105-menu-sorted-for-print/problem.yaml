@@ -1,0 +1,28 @@
+slug: python-105-menu-sorted-for-print
+title: "Sort the Menu for Printing"
+title_vi: "Sắp xếp menu để in"
+type: python
+difficulty: easy
+tags: [sort-values]
+timeout_s: 10
+tables:
+  menu_items:
+    item_id: INTEGER
+    item_name: TEXT
+    category: TEXT
+    size: TEXT
+    price: NUMERIC(6,2)
+    calories: INTEGER
+    is_seasonal: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

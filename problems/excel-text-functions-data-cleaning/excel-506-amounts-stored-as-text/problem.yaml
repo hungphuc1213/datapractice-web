@@ -1,0 +1,52 @@
+slug: excel-506-amounts-stored-as-text
+title: Amounts Stored as Text
+title_vi: Số tiền bị lưu dạng chữ
+type: excel
+difficulty: medium
+tags:
+- value
+- substitute
+- text-to-number
+timeout_s: 10
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    company_code: TEXT
+    amount_text: TEXT
+    tag1: TEXT
+    tag2: TEXT
+    tag3: TEXT
+    ref: TEXT
+    notes: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - VALUE
+  - SUBSTITUTE
+  target_cells:
+  - A1:B16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - text_result
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - keeps_unit
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - blank_error

@@ -1,0 +1,8 @@
+{
+  "bug": "Keeps returns in the region's revenue -> numerator and denominator must use the same sales",
+  "bug_vi": "Giữ hàng trả trong doanh thu của vùng -> tử số và mẫu số phải dùng cùng một tập giao dịch",
+  "B2": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2)/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)",
+  "B3": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3)/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)",
+  "B4": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4)/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)",
+  "B5": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5)/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)"
+}

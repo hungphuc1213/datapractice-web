@@ -1,0 +1,76 @@
+# problems/ct-root-cause/quizzes/ct-root-cause-quiz-2.yaml
+slug: ct-root-cause-quiz-2
+title: 'Practice: dig deeper'
+title_vi: 'Luyện tập: đào sâu'
+questions:
+- prompt: 'Customers complain about a cashier. 5WHY ends at ''not trained; probation review skipped''. Best solution:'
+  prompt_vi: 'Khách phàn nàn về thu ngân. 5WHY dừng ở ''chưa được đào tạo; bỏ qua đánh giá thử việc''. Giải pháp tốt nhất:'
+  options:
+  - Replace the cashier
+  - Review the training programme and tighten probation assessment
+  - Install cameras
+  - Give a discount
+  options_vi:
+  - Thay thu ngân
+  - Rà soát chương trình đào tạo và siết đánh giá thử việc
+  - Lắp camera
+  - Giảm giá cho khách
+  answer: 1
+  explanation: Fix the cause, or the next cashier repeats it.
+  explanation_vi: Sửa nguyên nhân, nếu không người sau sẽ lặp lại.
+- prompt: 'Dashboard missing data → table not updated → raw data not updated → pipeline broke → ? The next ''why'' answer most likely is:'
+  prompt_vi: 'Dashboard thiếu dữ liệu → bảng chưa cập nhật → raw chưa cập nhật → pipeline lỗi → ? Câu trả lời ''tại sao'' tiếp theo hợp lý nhất:'
+  options:
+  - The dashboard colours are wrong
+  - A platform incident with no alerting/retry
+  - Users opened it too early
+  - The CEO asked for it
+  options_vi:
+  - Màu dashboard sai
+  - Sự cố nền tảng mà không có cảnh báo/chạy lại
+  - Người dùng mở quá sớm
+  - CEO yêu cầu
+  answer: 1
+  explanation: It continues the causal chain to something fixable.
+  explanation_vi: Nó tiếp nối chuỗi nhân quả đến thứ sửa được.
+- prompt: 'Complaints: late 45%, wrong item 25%, damaged 12%, other 18%. Pareto suggests:'
+  prompt_vi: 'Phàn nàn: trễ 45%, sai hàng 25%, hư hỏng 12%, khác 18%. Pareto gợi ý:'
+  options:
+  - Fix all four equally
+  - Focus on late delivery and wrong item first (70%)
+  - Start with 'other'
+  - Ignore complaints
+  options_vi:
+  - Sửa cả bốn như nhau
+  - Tập trung giao trễ và sai hàng trước (70%)
+  - Bắt đầu với 'khác'
+  - Bỏ qua phàn nàn
+  answer: 1
+  explanation: The top two explain 70% of complaints.
+  explanation_vi: Hai lý do đầu chiếm 70% phàn nàn.
+- prompt: '''Not enough drivers on weekends'' goes on which fishbone bone?'
+  prompt_vi: '''Thiếu tài xế cuối tuần'' thuộc xương nào?'
+  options: &id001
+  - Man
+  - Machine
+  - Material
+  - Mother nature
+  options_vi: *id001
+  answer: 0
+  explanation: People → Man.
+  explanation_vi: Con người → Man.
+- prompt: Which approach treats only the symptom?
+  prompt_vi: Cách nào chỉ xử lý triệu chứng?
+  options:
+  - Adding pipeline alerts and retries
+  - Manually refreshing the dashboard every morning
+  - Fixing the job's dependency
+  - Monitoring data freshness
+  options_vi:
+  - Thêm cảnh báo và chạy lại cho pipeline
+  - Refresh tay dashboard mỗi sáng
+  - Sửa phụ thuộc của job
+  - Theo dõi độ tươi dữ liệu
+  answer: 1
+  explanation: Manual refresh hides the problem until tomorrow.
+  explanation_vi: Refresh tay chỉ che vấn đề đến hôm sau.

@@ -152,9 +152,7 @@ def _run_learner_query(scratch: _Scratch, sql_text: str, timeout_s: float, max_r
     timeout_ms = max(1, int(timeout_s * 1000))
     settings = {**_LEARNER_SETTINGS, "statement_timeout": str(timeout_ms)}
     options = " ".join(f"-c {k}={v}" for k, v in settings.items())
-    con = scratch.server.connect(
-        dbname=scratch.database, user=scratch.role, password=scratch.password, options=options
-    )
+    con = scratch.server.connect(dbname=scratch.database, user=scratch.role, password=scratch.password, options=options)
     # Client-side cancel as a second line of defense (e.g. if statement_timeout were bypassed).
     cancel = getattr(con, "cancel_safe", None) or con.cancel
     timer = threading.Timer(timeout_s + 1.0, cancel)

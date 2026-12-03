@@ -1,0 +1,31 @@
+slug: python-810-monthly-business-review
+title: "Monthly Business Review (MBR) Table"
+title_vi: "Bảng tổng kết kinh doanh hằng tháng (MBR)"
+type: python
+difficulty: hard
+tags: [groupby, transform, pct-change, case-study]
+timeout_s: 10
+tables:
+  customers:
+    customer_id: INTEGER
+    signup_date: DATE
+    acquisition_channel: TEXT
+    city: TEXT
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+    amount_usd: NUMERIC(10,2)
+    is_subscription: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

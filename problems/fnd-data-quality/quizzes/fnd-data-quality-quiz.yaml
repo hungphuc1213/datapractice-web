@@ -1,0 +1,80 @@
+# problems/fnd-data-quality/quizzes/fnd-data-quality-quiz.yaml
+slug: fnd-data-quality-quiz
+title: Name the data quality problem
+title_vi: Gọi tên lỗi chất lượng dữ liệu
+questions:
+- prompt: The city column contains "HCMC", "Ho Chi Minh" and "TP.HCM" for the same city. Which dimension is affected?
+  prompt_vi: Cột thành phố chứa "HCMC", "Ho Chi Minh" và "TP.HCM" cho cùng một thành phố. Chiều chất lượng nào bị ảnh hưởng?
+  options:
+  - Consistency
+  - Completeness
+  - Timeliness
+  - Uniqueness
+  options_vi:
+  - Nhất quán
+  - Đầy đủ
+  - Kịp thời
+  - Duy nhất
+  answer: 0
+  explanation: 'The same fact is recorded in different ways: consistency.'
+  explanation_vi: 'Cùng một thông tin được ghi theo nhiều cách: nhất quán.'
+- prompt: Some orders have a delivery date earlier than the order date. Which dimension?
+  prompt_vi: Một số đơn có ngày giao sớm hơn ngày đặt. Chiều nào?
+  options:
+  - Completeness
+  - Uniqueness
+  - Timeliness
+  - Validity
+  options_vi:
+  - Đầy đủ
+  - Duy nhất
+  - Kịp thời
+  - Hợp lệ
+  answer: 3
+  explanation: The value breaks a business rule, so it is a validity problem.
+  explanation_vi: Giá trị vi phạm quy tắc nghiệp vụ nên là lỗi hợp lệ.
+- prompt: The same order appears twice after a pipeline retry. Which dimension?
+  prompt_vi: Cùng một đơn xuất hiện hai lần sau khi pipeline chạy lại. Chiều nào?
+  options:
+  - Accuracy
+  - Uniqueness
+  - Completeness
+  - Consistency
+  options_vi:
+  - Chính xác
+  - Duy nhất
+  - Đầy đủ
+  - Nhất quán
+  answer: 1
+  explanation: One real order recorded twice breaks uniqueness.
+  explanation_vi: Một đơn thật bị ghi hai lần vi phạm tính duy nhất.
+- prompt: Who should decide how a wrong value in the payments source system gets fixed?
+  prompt_vi: Ai nên quyết định cách sửa một giá trị sai trong hệ thống nguồn thanh toán?
+  options:
+  - Any analyst who notices it
+  - The customer
+  - The data owner of the payments data
+  - The BI tool
+  options_vi:
+  - Bất kỳ analyst nào phát hiện
+  - Khách hàng
+  - Data owner của dữ liệu thanh toán
+  - BI tool
+  answer: 2
+  explanation: The data owner is accountable for the dataset and fixes problems at the source.
+  explanation_vi: Data owner chịu trách nhiệm về bộ dữ liệu và sửa lỗi tận gốc.
+- prompt: Where do you look up what `orders.status = 'refunded'` means and who owns the column?
+  prompt_vi: Bạn tra cứu `orders.status = 'refunded'` nghĩa là gì và ai sở hữu cột này ở đâu?
+  options:
+  - The pipeline log
+  - The data dictionary
+  - The primary key
+  - The dashboard title
+  options_vi:
+  - Log của pipeline
+  - Data dictionary
+  - Primary key
+  - Tiêu đề dashboard
+  answer: 1
+  explanation: The data dictionary documents meaning, allowed values, source and owner of each column.
+  explanation_vi: Data dictionary ghi ý nghĩa, giá trị cho phép, nguồn và owner của từng cột.

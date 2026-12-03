@@ -1,0 +1,8 @@
+# problems/git-basics/topic.yaml
+slug: git-basics
+title: 'Git Basics: Repository, Commit & History'
+order: 1101
+course: git
+description: Repository, working tree, staging area and commits; git status, add, commit, log, diff and .gitignore.
+title_vi: 'Git cơ bản: repository, commit & lịch sử'
+description_vi: Repository, working tree, staging area và commit; git status, add, commit, log, diff và .gitignore.

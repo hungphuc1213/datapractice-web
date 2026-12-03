@@ -1,0 +1,39 @@
+slug: sql-610-indie-label-monthly-report
+title: "Monthly Report for Signed Indie Artists"
+title_vi: "Báo cáo tháng cho nghệ sĩ Indie đã ký hợp đồng"
+type: sql
+difficulty: hard
+tags: [window-function, running-total, lag, rank, window-frame, inner-join]
+dialect: postgres
+timeout_s: 5
+tables:
+  artists:
+    artist_id: INTEGER
+    artist_name: TEXT
+    genre: TEXT
+    home_city: TEXT
+    label: TEXT
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+  monthly_stats:
+    track_id: INTEGER
+    month: DATE
+    streams: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

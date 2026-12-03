@@ -1,0 +1,30 @@
+slug: python-409-orders-above-category-average
+title: "Orders Above Their Category Average"
+title_vi: "Đơn có giá trị cao hơn trung bình ngành hàng"
+type: python
+difficulty: medium
+tags: [transform, mean, boolean-mask]
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    seller_id: INTEGER
+    category: TEXT
+    order_date: DATE
+    items: INTEGER
+    gross_amount: NUMERIC(12,2)
+    discount: NUMERIC(12,2)
+    status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

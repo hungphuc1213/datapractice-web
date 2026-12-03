@@ -1,0 +1,8 @@
+{
+  "bug": "Adds rows 2-4 -> those are January-March; Q4 is rows 11-13",
+  "bug_vi": "Cộng dòng 2-4 -> đó là tháng 1-3; quý 4 là dòng 11-13",
+  "A2": "=SUM(monthly!$D$2:$D$13)",
+  "B2": "=SUM(monthly!$D$2:$D$4)",
+  "C2": "=INDEX(monthly!$A$2:$A$13,MATCH(MAX(monthly!$D$2:$D$13),monthly!$D$2:$D$13,0))",
+  "D2": "=ROUND(SUM(monthly!$C$2:$C$13)/SUM(monthly!$B$2:$B$13),4)"
+}

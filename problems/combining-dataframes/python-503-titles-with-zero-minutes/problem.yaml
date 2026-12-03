@@ -1,0 +1,33 @@
+slug: python-503-titles-with-zero-minutes
+title: "Every Title With Its Total Minutes"
+title_vi: "Mọi nội dung kèm tổng phút xem (kể cả 0 phút)"
+type: python
+difficulty: medium
+tags: [merge, left-join, fillna, groupby]
+timeout_s: 10
+tables:
+  titles:
+    title_id: INTEGER
+    title_name: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    content_type: TEXT
+  watch_sessions:
+    session_id: INTEGER
+    user_id: INTEGER
+    title_id: INTEGER
+    watch_date: DATE
+    minutes_watched: INTEGER
+    device: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

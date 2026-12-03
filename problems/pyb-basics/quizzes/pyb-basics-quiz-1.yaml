@@ -1,0 +1,64 @@
+# problems/pyb-basics/quizzes/pyb-basics-quiz-1.yaml
+slug: pyb-basics-quiz-1
+title: Values, types & operators
+title_vi: Giá trị, kiểu dữ liệu & toán tử
+questions:
+- prompt: What is the type of `"120"`?
+  prompt_vi: Kiểu của `"120"` là gì?
+  options: &id001
+  - int
+  - float
+  - str
+  - bool
+  options_vi: *id001
+  answer: 2
+  explanation: Anything in quotes is text (str), even if it looks like a number.
+  explanation_vi: Mọi thứ trong dấu nháy là chuỗi (str), kể cả khi trông giống số.
+- prompt: What does `17 // 5` return?
+  prompt_vi: '`17 // 5` trả về gì?'
+  options: &id002
+  - '3.4'
+  - '3'
+  - '2'
+  - '4'
+  options_vi: *id002
+  answer: 1
+  explanation: '`//` is whole division: 5 fits 3 times into 17.'
+  explanation_vi: '`//` là chia lấy phần nguyên: 17 chứa 5 được 3 lần.'
+- prompt: What does `17 % 5` return?
+  prompt_vi: '`17 % 5` trả về gì?'
+  options: &id003
+  - '2'
+  - '3'
+  - '3.4'
+  - '0'
+  options_vi: *id003
+  answer: 0
+  explanation: '`%` is the remainder: 17 = 3 × 5 + 2.'
+  explanation_vi: '`%` là phần dư: 17 = 3 × 5 + 2.'
+- prompt: '`price * 1 - pct / 100` with price = 200000 and pct = 10 gives:'
+  prompt_vi: '`price * 1 - pct / 100` với price = 200000 và pct = 10 cho ra:'
+  options: &id004
+  - '180000.0'
+  - '199999.9'
+  - '20000.0'
+  - '200000.1'
+  options_vi: *id004
+  answer: 1
+  explanation: '`*` and `/` run first: 200000 - 0.1. Write `price * (1 - pct / 100)` for a 10% discount.'
+  explanation_vi: '`*` và `/` tính trước: 200000 - 0.1. Viết `price * (1 - pct / 100)` để giảm 10%.'
+- prompt: A function computes a total but has no `return`, only `print(total)`. What does a call return?
+  prompt_vi: Một hàm tính tổng nhưng không có `return`, chỉ `print(total)`. Lời gọi hàm trả về gì?
+  options:
+  - The total
+  - The text of the total
+  - None
+  - An error
+  options_vi:
+  - Giá trị tổng
+  - Chuỗi của tổng
+  - None
+  - Một lỗi
+  answer: 2
+  explanation: Without `return`, every function returns `None`; print only shows text.
+  explanation_vi: Không có `return`, mọi hàm đều trả về `None`; print chỉ hiển thị chữ.

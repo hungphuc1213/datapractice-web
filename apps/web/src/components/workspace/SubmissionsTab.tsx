@@ -5,21 +5,27 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Code2 } from "lucide-react";
 import clsx from "clsx";
 import { api } from "@/lib/api/client";
-import type { Submission, SubmissionListItem } from "@/lib/api/models";
-import { timeAgo } from "@/lib/format";
+import type { ProblemType, Submission, SubmissionListItem } from "@/lib/api/models";
+import { timeAgo, formatDateTime } from "@/lib/format";
+import { useI18n } from "@/lib/i18n";
 import { VerdictBadge } from "../Badges";
 import { SubmissionResult } from "../SubmissionResult";
 import { ErrorBox, PageLoading } from "../ui/States";
 
 export function SubmissionsTab({
   slug,
+  problemType,
+  pyfunc = false,
   refreshKey,
   onLoadCode,
 }: {
   slug: string;
+  problemType: ProblemType;
+  pyfunc?: boolean;
   refreshKey: number;
   onLoadCode: (code: string) => void;
 }) {
+  const { t } = useI18n();
   const [items, setItems] = useState<SubmissionListItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<Submission | null>(null);
@@ -44,25 +50,25 @@ export function SubmissionsTab({
     return (
       <div className="space-y-4 pb-10">
         <div className="flex items-center justify-between">
-          <button onClick={() => setSelected(null)} className="flex items-center gap-1 text-sm text-slate-500 hover:text-slate-900">
-            <ArrowLeft className="h-4 w-4" /> All submissions
+          <button onClick={() => setSelected(null)} className="flex items-center gap-1 text-sm text-stone-500 hover:text-stone-900">
+            <ArrowLeft className="h-4 w-4" /> {t("wssub.back").replace("← ", "")}
           </button>
           <button
             onClick={() => onLoadCode(selected.code)}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50"
+            className="flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-1.5 text-sm font-medium hover:bg-stone-50"
           >
-            <Code2 className="h-4 w-4" /> Load into editor
+            <Code2 className="h-4 w-4" /> {t("sol.loadEditor")}
           </button>
         </div>
-        <p className="text-xs text-slate-500">
-          <span className="capitalize">{selected.mode}</span> · {new Date(selected.created_at).toLocaleString()}
+        <p className="text-xs text-stone-500">
+          <span>{t(selected.mode === "run" ? "mode.run" : "mode.submit")}</span> · {formatDateTime(selected.created_at)}
         </p>
         {selected.status === "done" || selected.status === "failed" ? (
-          <SubmissionResult sub={selected} />
+          <SubmissionResult sub={selected} problemType={problemType} pyfunc={pyfunc} />
         ) : (
-          <p className="text-sm text-slate-500">Still grading…</p>
+          <p className="text-sm text-stone-500">{t("wssub.grading")}</p>
         )}
-        <pre className="overflow-x-auto rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[12.5px] leading-relaxed">
+        <pre className="overflow-x-auto rounded-lg border border-stone-200 bg-stone-50 p-3 font-mono text-[12.5px] leading-relaxed">
           {selected.code}
         </pre>
       </div>
@@ -71,26 +77,32 @@ export function SubmissionsTab({
 
   return (
     <div className="pb-10">
-      <label className="mb-3 flex items-center gap-2 text-sm text-slate-600">
+      <label className="mb-3 flex items-center gap-2 text-sm text-stone-600">
         <input type="checkbox" checked={showRuns} onChange={(e) => setShowRuns(e.target.checked)} />
-        Include runs
+        {t("wssub.includeRuns")}
       </label>
       {error && <ErrorBox message={error} />}
       {!items && !error && <PageLoading />}
-      {items && items.length === 0 && <p className="text-sm text-slate-500">No submissions yet. Write a query and press Submit.</p>}
+      {items && items.length === 0 && <p className="text-sm text-stone-500">{t("wssub.empty")}</p>}
       {items && items.length > 0 && (
-        <ul className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200">
+        <ul className="divide-y divide-stone-100 overflow-hidden rounded-lg border border-stone-200">
           {items.map((s) => (
             <li key={s.id}>
-              <button onClick={() => open(s.id)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-slate-50">
+              <button onClick={() => open(s.id)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-stone-50">
                 <span className="w-32">
-                  {s.verdict ? <VerdictBadge verdict={s.verdict} /> : <span className="text-slate-500">{s.status}…</span>}
+                  {s.verdict ? (
+                    <VerdictBadge verdict={s.verdict} />
+                  ) : s.status === "done" ? (
+                    <span className="rounded bg-stone-100 px-1.5 py-0.5 text-xs font-semibold text-stone-600">{t("wssub.ran")}</span>
+                  ) : (
+                    <span className="text-stone-500">{s.status}…</span>
+                  )}
                 </span>
-                <span className={clsx("w-14 text-xs uppercase", s.mode === "submit" ? "text-slate-700" : "text-slate-400")}>
-                  {s.mode}
+                <span className={clsx("w-14 text-xs uppercase", s.mode === "submit" ? "text-stone-700" : "text-stone-400")}>
+                  {t(s.mode === "run" ? "mode.run" : "mode.submit")}
                 </span>
-                <span className="flex-1 text-slate-500">{timeAgo(s.created_at)}</span>
-                <span className="text-slate-600">{s.score === null ? "" : `${Math.round(s.score)}/100`}</span>
+                <span className="flex-1 text-stone-500">{timeAgo(s.created_at, t)}</span>
+                <span className="text-stone-600">{s.score === null ? "" : `${Math.round(s.score)}/100`}</span>
               </button>
             </li>
           ))}

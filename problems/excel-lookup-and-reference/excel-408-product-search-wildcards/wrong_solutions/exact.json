@@ -1,0 +1,6 @@
+{
+  "bug": "Uses an exact match -> \"Keyboard\" never equals \"Mechanical Keyboard\"; use match_mode 2 with *",
+  "bug_vi": "Dùng khớp chính xác -> \"Keyboard\" không bao giờ bằng \"Mechanical Keyboard\"; dùng match_mode 2 với *",
+  "A2": "=XLOOKUP(settings!$A$2,products!$B$2:$B$11,products!$A$2:$A$11,\"Not found\")",
+  "B2": "=XLOOKUP(settings!$A$2,products!$B$2:$B$11,products!$D$2:$D$11,\"Not found\")"
+}

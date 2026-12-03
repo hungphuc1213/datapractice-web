@@ -1,0 +1,38 @@
+slug: python-835-raise-for-bad-withdrawals
+title: "Raise Errors for Invalid Withdrawals"
+title_vi: "Báo lỗi khi rút tiền không hợp lệ"
+type: python
+difficulty: medium
+tags:
+- raise
+- custom-exceptions
+timeout_s: 5
+tables:
+  requests:
+    balance: INTEGER
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_withdrawals
+    args:
+      requests: records
+    harness: "def run_withdrawals(requests):\n    out = []\n    for r in requests:\n        try:\n            out.append(str(withdraw(r[\"\
+      balance\"], r[\"amount\"])))\n        except Exception as e:  # noqa: BLE001\n            out.append(type(e).__name__)\n\
+      \    return out\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

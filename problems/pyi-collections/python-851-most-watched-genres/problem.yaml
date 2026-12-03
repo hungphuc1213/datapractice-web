@@ -1,0 +1,39 @@
+slug: python-851-most-watched-genres
+title: "Most-Watched Genres (Counter)"
+title_vi: "Thể loại được xem nhiều nhất (Counter)"
+type: python
+difficulty: easy
+tags:
+- counter
+- refactor
+timeout_s: 5
+tables:
+  genres:
+    genre: TEXT
+  n:
+    n: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: top_genres
+    args:
+      genres: list
+      n: scalar
+    required_constructs:
+    - call:.most_common
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

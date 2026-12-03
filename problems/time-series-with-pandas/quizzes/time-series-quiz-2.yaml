@@ -1,0 +1,80 @@
+# problems/time-series-with-pandas/quizzes/time-series-quiz-2.yaml
+slug: time-series-quiz-2
+title: rolling, shift & per-entity
+title_vi: rolling, shift & theo đối tượng
+questions:
+- prompt: Days 1, 2, 4 exist (day 3 missing). `rolling(3).mean()` on day 4 averages…
+  prompt_vi: Có ngày 1, 2, 4 (thiếu ngày 3). `rolling(3).mean()` ở ngày 4 lấy trung bình…
+  options:
+  - days 2–4 (3 calendar days)
+  - 'the last 3 rows: days 1, 2 and 4'
+  - days 3–4 only
+  - 'nothing: NaN'
+  options_vi:
+  - ngày 2–4 (3 ngày lịch)
+  - '3 dòng gần nhất: ngày 1, 2 và 4'
+  - chỉ ngày 3–4
+  - 'không gì: NaN'
+  answer: 1
+  explanation: Integer windows count rows. Fill the calendar first or use rolling('3D').
+  explanation_vi: Cửa sổ số nguyên đếm dòng. Lấp đủ lịch trước hoặc dùng rolling('3D').
+- prompt: '`s.rolling(3).mean()` on the first two rows gives…'
+  prompt_vi: '`s.rolling(3).mean()` ở hai dòng đầu cho ra…'
+  options:
+  - the values themselves
+  - NaN
+  - '0'
+  - the mean of available rows
+  options_vi:
+  - chính giá trị đó
+  - NaN
+  - '0'
+  - trung bình các dòng hiện có
+  answer: 1
+  explanation: Not enough rows yet; set min_periods=1 to average what exists.
+  explanation_vi: Chưa đủ dòng; đặt min_periods=1 để lấy trung bình phần đang có.
+- prompt: 'Day-over-day change in kWh:'
+  prompt_vi: 'Thay đổi kWh so với hôm trước:'
+  options:
+  - s.shift(-1)
+  - s.diff()
+  - s.cumsum()
+  - s.pct_change(-1)
+  options_vi:
+  - s.shift(-1)
+  - s.diff()
+  - s.cumsum()
+  - s.pct_change(-1)
+  answer: 1
+  explanation: diff() = current − previous row; pct_change() gives the ratio.
+  explanation_vi: diff() = dòng hiện tại − dòng trước; pct_change() cho tỷ lệ.
+- prompt: Cumulative kWh per vehicle comes out wrong. Most likely cause?
+  prompt_vi: kWh lũy kế theo từng xe bị sai. Nguyên nhân có khả năng nhất?
+  options:
+  - cumsum is buggy
+  - rows were not sorted by vehicle and time before groupby.cumsum
+  - kwh has decimals
+  - missing reset_index
+  options_vi:
+  - cumsum bị lỗi
+  - chưa sắp theo xe và thời gian trước groupby.cumsum
+  - kwh có số lẻ
+  - thiếu reset_index
+  answer: 1
+  explanation: cumsum follows the current row order.
+  explanation_vi: cumsum đi theo thứ tự dòng hiện tại.
+- prompt: 'Days since the previous visit of the same vehicle:'
+  prompt_vi: 'Số ngày kể từ lần ghé trước của cùng một xe:'
+  options:
+  - df.started_at.diff().dt.days
+  - (df.started_at - df.groupby('vehicle').started_at.shift(1)).dt.days after sorting
+  - df.groupby('vehicle').started_at.max()
+  - df.started_at.dt.day
+  options_vi:
+  - df.started_at.diff().dt.days
+  - (df.started_at - df.groupby('vehicle').started_at.shift(1)).dt.days sau khi sắp xếp
+  - df.groupby('vehicle').started_at.max()
+  - df.started_at.dt.day
+  answer: 1
+  explanation: A plain diff mixes different vehicles; groupby.shift restarts per vehicle.
+  explanation_vi: diff thông thường trộn lẫn các xe; groupby.shift bắt đầu lại cho từng xe.

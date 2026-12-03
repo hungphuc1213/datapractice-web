@@ -1,0 +1,8 @@
+# problems/stats-correlation-regression/topic.yaml
+slug: stats-correlation-regression
+title: Correlation & Linear Regression
+order: 408
+course: stats
+description: Scatter plots, Pearson and Spearman correlation, correlation vs causation and simple linear regression.
+title_vi: Tương quan & hồi quy tuyến tính
+description_vi: Biểu đồ phân tán, tương quan Pearson và Spearman, tương quan và nhân quả, hồi quy tuyến tính đơn.

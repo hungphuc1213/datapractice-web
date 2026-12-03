@@ -1,0 +1,68 @@
+# problems/excel-date-time-analysis/quizzes/excel-date-time-analysis-quiz-1.yaml
+slug: excel-date-time-analysis-quiz-1
+title: Date arithmetic & date parts
+title_vi: Tính toán ngày & thành phần ngày
+questions:
+- prompt: Check-in 2026-07-03, check-out 2026-07-05. What does =D2-C2 return?
+  prompt_vi: Nhận phòng 2026-07-03, trả phòng 2026-07-05. =D2-C2 trả về gì?
+  options:
+  - '1'
+  - '2'
+  - '3'
+  - A date
+  options_vi:
+  - '1'
+  - '2'
+  - '3'
+  - Một ngày tháng
+  answer: 1
+  explanation: Dates are day numbers; 5 - 3 = 2 nights. The departure day is not a night.
+  explanation_vi: Ngày là số thứ tự ngày; 5 - 3 = 2 đêm. Ngày trả phòng không phải một đêm.
+- prompt: Which formula gives the first day of the month of the date in C2?
+  prompt_vi: Công thức nào cho ngày đầu của tháng chứa ngày ở C2?
+  options: &id001
+  - =EOMONTH(C2,-1)
+  - =DATE(YEAR(C2),MONTH(C2),1)
+  - =EOMONTH(C2,0)
+  - =DATE(YEAR(C2),MONTH(C2),0)
+  options_vi: *id001
+  answer: 1
+  explanation: DATE(year, month, 1) builds the 1st. EOMONTH(C2,-1) is the last day of the previous month (add 1 to get the 1st).
+  explanation_vi: DATE(năm, tháng, 1) tạo ngày mùng 1. EOMONTH(C2,-1) là ngày cuối tháng trước (cộng 1 mới ra ngày mùng 1).
+- prompt: What does =WEEKDAY(date,2) return for a Monday?
+  prompt_vi: =WEEKDAY(date,2) trả về gì cho một ngày Thứ Hai?
+  options: &id002
+  - '0'
+  - '1'
+  - '2'
+  - '7'
+  options_vi: *id002
+  answer: 1
+  explanation: Type 2 numbers Monday 1 to Sunday 7. The default type 1 would give 2 (Sunday = 1).
+  explanation_vi: Kiểu 2 đánh số Thứ Hai là 1 tới Chủ nhật là 7. Kiểu mặc định 1 sẽ cho 2 (Chủ nhật = 1).
+- prompt: G2 holds 2026-07-15 18:00. Which formula returns the date without the time?
+  prompt_vi: G2 chứa 2026-07-15 18:00. Công thức nào trả về ngày không kèm giờ?
+  options: &id003
+  - =ROUND(G2,0)
+  - =INT(G2)
+  - =DAY(G2)
+  - =HOUR(G2)
+  options_vi: *id003
+  answer: 1
+  explanation: '18:00 is 0.75 of a day: ROUND would jump to the 16th, INT drops the fraction.'
+  explanation_vi: '18:00 là 0.75 của một ngày: ROUND sẽ nhảy sang ngày 16, INT bỏ phần lẻ.'
+- prompt: Why should a report use a report-date cell instead of TODAY()?
+  prompt_vi: Vì sao báo cáo nên dùng ô ngày báo cáo thay cho TODAY()?
+  options:
+  - TODAY() is slower
+  - TODAY() changes every day, so results cannot be reproduced
+  - TODAY() ignores weekends
+  - TODAY() returns text
+  options_vi:
+  - TODAY() chậm hơn
+  - TODAY() đổi mỗi ngày nên kết quả không tái tạo được
+  - TODAY() bỏ qua cuối tuần
+  - TODAY() trả về chữ
+  answer: 1
+  explanation: A fixed cell makes yesterday's report give yesterday's numbers.
+  explanation_vi: Một ô cố định giúp báo cáo hôm qua vẫn cho số liệu của hôm qua.

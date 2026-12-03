@@ -1,0 +1,76 @@
+# problems/story-insight-to-action/quizzes/story-insight-to-action-quiz-1.yaml
+slug: story-insight-to-action-quiz-1
+title: From insight to recommendation
+title_vi: Từ insight đến đề xuất
+questions:
+- prompt: Which answers "so what?"
+  prompt_vi: Câu nào trả lời "so what?"
+  options:
+  - Early churn is 60%.
+  - Most churn happens before players reach the fun part, so acquisition money is wasted.
+  - We have 3 channels.
+  - Level 5 exists.
+  options_vi:
+  - Churn nhóm đầu là 60%.
+  - Phần lớn churn xảy ra trước khi người chơi đến phần thú vị, nên tiền thu hút bị lãng phí.
+  - Ta có 3 kênh.
+  - Có level 5.
+  answer: 1
+  explanation: 'The correct answer is: Most churn happens before players reach the fun part, so acquisition money is wasted..'
+  explanation_vi: 'Đáp án đúng: Phần lớn churn xảy ra trước khi người chơi đến phần thú vị, nên tiền thu hút bị lãng phí..'
+- prompt: '"Players churn because the push message over-promises" (not yet tested) is a:'
+  prompt_vi: '"Người chơi rời bỏ vì thông điệp push hứa quá mức" (chưa kiểm chứng) là:'
+  options:
+  - Conclusion
+  - Hypothesis
+  options_vi:
+  - Kết luận
+  - Giả thuyết
+  answer: 1
+  explanation: Say how you would test it.
+  explanation_vi: Hãy nói cách kiểm chứng nó.
+- prompt: 'A good recommendation includes:'
+  prompt_vi: 'Một đề xuất tốt gồm:'
+  options:
+  - Only a direction
+  - Who, what, by when, measured how
+  - A long list of ideas
+  - No numbers
+  options_vi:
+  - Chỉ một hướng đi
+  - Ai, làm gì, trước khi nào, đo thế nào
+  - Một danh sách dài ý tưởng
+  - Không có con số
+  answer: 1
+  explanation: 'The correct answer is: Who, what, by when, measured how.'
+  explanation_vi: 'Đáp án đúng: Ai, làm gì, trước khi nào, đo thế nào.'
+- prompt: Where do detailed backup tables go?
+  prompt_vi: Bảng số liệu chi tiết để ở đâu?
+  options:
+  - Main slides
+  - Appendix, ready for questions
+  - Nowhere
+  - The title
+  options_vi:
+  - Slide chính
+  - Phụ lục, sẵn sàng cho câu hỏi
+  - Không cần
+  - Tiêu đề
+  answer: 1
+  explanation: 'The correct answer is: Appendix, ready for questions.'
+  explanation_vi: 'Đáp án đúng: Phụ lục, sẵn sàng cho câu hỏi.'
+- prompt: Why exclude segments with only 2 players?
+  prompt_vi: Vì sao loại các nhóm chỉ có 2 người chơi?
+  options:
+  - They are boring
+  - Their rates are too unreliable to act on
+  - SQL cannot count them
+  - To shorten the table
+  options_vi:
+  - Chúng nhàm chán
+  - Tỷ lệ của chúng quá thiếu tin cậy để hành động
+  - SQL không đếm được
+  - Để bảng ngắn hơn
+  answer: 1
+  explanation: 'The correct answer is: Their rates are too unreliable to act on.'
+  explanation_vi: 'Đáp án đúng: Tỷ lệ của chúng quá thiếu tin cậy để hành động.'

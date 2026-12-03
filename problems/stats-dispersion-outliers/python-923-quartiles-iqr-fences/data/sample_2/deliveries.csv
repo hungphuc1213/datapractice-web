@@ -1,0 +1,64 @@
+parcel_id,city,minutes
+1,Hanoi,36
+2,Hanoi,38
+3,Hanoi,40
+4,Hanoi,27
+5,Hanoi,51
+6,Hanoi,39
+7,Hanoi,29
+8,Hanoi,38
+9,Hanoi,18
+10,Hanoi,28
+11,Hanoi,50
+12,Hanoi,43
+13,Hanoi,47
+14,Hanoi,37
+15,Hanoi,37
+16,Hanoi,46
+17,Hanoi,40
+18,Hanoi,35
+19,Hanoi,48
+20,Hanoi,47
+21,Hanoi,88
+22,HCMC,40
+23,HCMC,39
+24,HCMC,25
+25,HCMC,32
+26,HCMC,45
+27,HCMC,25
+28,HCMC,35
+29,HCMC,44
+30,HCMC,39
+31,HCMC,31
+32,HCMC,38
+33,HCMC,30
+34,HCMC,34
+35,HCMC,32
+36,HCMC,33
+37,HCMC,36
+38,HCMC,34
+39,HCMC,38
+40,HCMC,81
+41,Da Nang,31
+42,Da Nang,25
+43,Da Nang,17
+44,Da Nang,23
+45,Da Nang,19
+46,Da Nang,24
+47,Da Nang,21
+48,Da Nang,31
+49,Da Nang,29
+50,Da Nang,27
+51,Da Nang,27
+52,Da Nang,21
+53,Da Nang,29
+54,Da Nang,16
+55,Da Nang,27
+56,Da Nang,21
+57,Da Nang,15
+58,Da Nang,27
+59,Da Nang,23
+60,Da Nang,26
+61,Da Nang,74
+62,Da Nang,74
+63,Da Nang,1

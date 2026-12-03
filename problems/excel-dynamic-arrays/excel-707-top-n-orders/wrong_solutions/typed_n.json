@@ -1,0 +1,5 @@
+{
+  "bug": "Types 3 -> the number of orders to show is settings!C2 and changes between tests",
+  "bug_vi": "Gõ tay 3 -> số đơn cần hiển thị là settings!C2 và thay đổi giữa các test",
+  "A2": "=TAKE(SORT(sales!A2:E21,5,-1),3)"
+}

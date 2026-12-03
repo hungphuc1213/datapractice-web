@@ -1,0 +1,8 @@
+{
+  "bug": "Averages unit_cost directly -> products with more units must weigh more: inventory_cost ÷ total_units",
+  "bug_vi": "Lấy trung bình cộng unit_cost -> sản phẩm nhiều hàng phải nặng ký hơn: inventory_cost ÷ total_units",
+  "A2": "=SUM(products!F2:F11)",
+  "B2": "=SUMPRODUCT(products!F2:F11,products!D2:D11)",
+  "C2": "=ROUND(AVERAGE(products!E2:E11),2)",
+  "D2": "=ROUND(AVERAGE(products!D2:D11),2)"
+}

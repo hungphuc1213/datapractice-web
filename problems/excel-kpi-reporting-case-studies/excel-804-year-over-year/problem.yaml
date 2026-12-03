@@ -1,0 +1,46 @@
+slug: excel-804-year-over-year
+title: Year-over-Year Variance and Growth
+title_vi: Chênh lệch và tăng trưởng so với năm trước
+type: excel
+difficulty: medium
+tags:
+- yoy
+- iferror
+timeout_s: 10
+tables:
+  stores:
+    store: TEXT
+    region: TEXT
+    revenue: NUMERIC(10,2)
+    target: NUMERIC(10,2)
+    cost: NUMERIC(10,2)
+    last_year_revenue: NUMERIC(10,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IFERROR
+  - ROUND
+  target_cells:
+  - A1:C9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - variance_reversed
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - wrong_base
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - no_iferror

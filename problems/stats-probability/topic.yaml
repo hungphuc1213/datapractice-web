@@ -1,0 +1,8 @@
+# problems/stats-probability/topic.yaml
+slug: stats-probability
+title: Probability Basics
+order: 404
+course: stats
+description: Events, addition and multiplication rules, conditional probability, independence and Bayes' rule.
+title_vi: Xác suất cơ bản
+description_vi: Biến cố, quy tắc cộng và nhân, xác suất có điều kiện, độc lập và định lý Bayes.

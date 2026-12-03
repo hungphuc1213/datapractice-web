@@ -1,0 +1,33 @@
+slug: python-763-unique-customers
+title: "Count Unique Customers"
+title_vi: "Đếm số khách hàng duy nhất"
+type: python
+difficulty: easy
+tags:
+- sets
+timeout_s: 5
+tables:
+  customer_ids:
+    customer_id: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: unique_customers
+    args:
+      customer_ids: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

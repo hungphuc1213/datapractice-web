@@ -1,0 +1,26 @@
+purchase_id,learner_id,plan,purchased_at,amount,payment_status
+5001,1001,Monthly,2025-10-03,12.99,paid
+5002,1002,Booster Pack,2025-10-11,4.99,paid
+5003,1002,Booster Pack,2025-10-11,7.99,paid
+5004,1003,Annual,2025-10-20,89.99,refunded
+5005,1001,Monthly,2025-11-03,12.99,paid
+5006,1003,Monthly,2025-11-05,12.99,paid
+5007,1004,Annual,2025-11-22,89.99,paid
+5008,1005,Monthly,2025-11-30,9.99,paid
+5009,1002,Annual,2025-12-02,59.99,paid
+5010,1003,Monthly,2025-12-05,12.99,paid
+5011,1006,Lifetime,2025-12-12,249.00,paid
+5012,1007,Monthly,2025-12-28,12.99,paid
+5013,1006,Booster Pack,2026-01-02,4.99,paid
+5014,1001,Monthly,2026-01-03,12.99,paid
+5015,1008,Monthly,2026-01-07,12.99,paid
+5016,1009,Annual,2026-01-19,0.00,paid
+5017,1008,Booster Pack,2026-01-25,7.99,paid
+5018,1004,Booster Pack,2026-02-03,4.99,paid
+5019,1010,Annual,2026-02-08,89.99,paid
+5020,1009,Monthly,2026-02-10,12.99,paid
+5021,1007,Monthly,2026-02-14,12.99,paid
+5022,1001,Monthly,2026-02-20,12.99,paid
+5023,1004,Annual,2026-02-21,-89.99,paid
+5024,,Annual,2026-02-22,89.99,paid
+5025,1008,Monthly,2026-02-25,12.99,failed

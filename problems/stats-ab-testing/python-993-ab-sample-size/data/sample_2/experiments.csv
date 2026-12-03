@@ -1,0 +1,6 @@
+experiment,baseline_rate,relative_mde,daily_users
+New checkout,0.02,0.15,2000
+Free-ship banner,0.1,0.1,2000
+One-tap login,0.05,0.2,5000
+Bundle offer,0.05,0.15,5000
+Dark mode,0.02,0.2,5000

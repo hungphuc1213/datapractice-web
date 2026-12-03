@@ -1,0 +1,35 @@
+slug: python-736-validate-quantity
+title: "Validate Quantities"
+title_vi: "Kiểm tra số lượng hợp lệ"
+type: python
+difficulty: medium
+tags:
+- conditions
+- none
+- truthiness
+timeout_s: 5
+tables:
+  quantities:
+    quantity: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: check_quantities
+    args:
+      quantities: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

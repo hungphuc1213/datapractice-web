@@ -1,0 +1,7 @@
+base,member,student
+75000,true,false
+90000,true,false
+75000,true,true
+90000,false,false
+75000,false,false
+90000,true,true

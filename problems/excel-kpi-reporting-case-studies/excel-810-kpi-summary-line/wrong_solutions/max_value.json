@@ -1,0 +1,8 @@
+{
+  "bug": "Returns MAX(revenue) -> that is the best revenue, not the month it happened",
+  "bug_vi": "Trả về MAX(revenue) -> đó là doanh thu cao nhất, không phải tháng xảy ra",
+  "A2": "=SUM(monthly!$D$2:$D$13)",
+  "B2": "=SUM(monthly!$D$11:$D$13)",
+  "C2": "=MAX(monthly!$D$2:$D$13)",
+  "D2": "=ROUND(SUM(monthly!$C$2:$C$13)/SUM(monthly!$B$2:$B$13),4)"
+}

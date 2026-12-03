@@ -1,0 +1,26 @@
+slug: python-983-simple-linear-regression-forecast
+title: "Simple Linear Regression: Revenue vs Marketing Budget"
+title_vi: "Hồi quy tuyến tính đơn: doanh thu theo ngân sách marketing"
+type: python
+difficulty: medium
+tags: [linear-regression, slope, forecast, r-squared]
+timeout_s: 10
+tables:
+  monthly:
+    month: DATE
+    budget: NUMERIC
+    revenue: NUMERIC
+  plan:
+    next_budget: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

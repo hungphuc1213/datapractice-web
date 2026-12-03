@@ -25,6 +25,12 @@ from grader.spec import SLUG_RE, ProblemSpec, ProblemType, TopicSpec
 PROBLEM_FILE = "problem.yaml"
 TOPIC_FILE = "topic.yaml"
 STATEMENT_FILE = "statement.md"
+EDITORIAL_FILE = "editorial.md"  # optional: explained solution shown to learners on request
+INSIGHT_FILE = "insight.md"  # optional: business question the learner answers in words after solving
+# Vietnamese versions (optional): shown when the learner picks Vietnamese; English is the fallback.
+STATEMENT_VI_FILE = "statement.vi.md"
+EDITORIAL_VI_FILE = "editorial.vi.md"
+INSIGHT_VI_FILE = "insight.vi.md"
 DATA_DIR = "data"
 WRONG_SOLUTIONS_DIR = "wrong_solutions"
 
@@ -33,11 +39,31 @@ _TYPE_FILES: dict[ProblemType, tuple[str, str, str]] = {
     ProblemType.SQL: ("starter.sql", "solution.sql", "*.sql"),
     ProblemType.PYTHON: ("starter.py", "solution.py", "*.py"),
     ProblemType.EXCEL: ("template.json", "solution_formulas.json", "*.json"),
+    ProblemType.GIT: ("starter.sh", "solution.sh", "*.sh"),  # one git command per line
 }
 
 # Files ignored when hashing a problem directory (OS / tooling junk).
 _IGNORED_NAMES = frozenset({".DS_Store", "Thumbs.db", "desktop.ini"})
 _IGNORED_DIRS = frozenset({"__pycache__", ".pytest_cache", ".ipynb_checkpoints"})
+# Courses whose topics hold only a lesson + quizzes (no graded problems).
+THEORY_ONLY_COURSES = frozenset({"foundations", "viz", "ct"})
+# Problem types a course may hold (default: the type named like the course).
+COURSE_PROBLEM_TYPES: dict[str, frozenset[str]] = {
+    "stats": frozenset({"python"}),
+    "pyb": frozenset({"python"}),
+    "pyi": frozenset({"python"}),
+    "kpi": frozenset({"sql"}),
+    "story": frozenset({"sql"}),
+}
+# Courses mixing lesson-only topics and topics with problems: a topic without problems needs a lesson + quiz.
+MIXED_COURSES = frozenset({"kpi", "story", "git"})
+# Courses whose problems must all be graded as plain functions (checker.function).
+FUNCTION_COURSES = frozenset({"pyb", "pyi"})
+
+
+def course_problem_types(course: str) -> frozenset[str]:
+    """Problem types allowed in a topic of `course`."""
+    return COURSE_PROBLEM_TYPES.get(course, frozenset({course}))
 
 
 class ProblemLoadError(Exception):
@@ -80,6 +106,32 @@ class ProblemDir:
 
     def read_solution(self) -> str:
         return self.solution_path.read_text(encoding="utf-8")
+
+    def read_insight(self) -> str:
+        """The "query to insight" question (insight.md), or "" when the problem has none."""
+        path = self.root / INSIGHT_FILE
+        return path.read_text(encoding="utf-8").strip() if path.is_file() else ""
+
+    def read_editorial(self) -> str:
+        """Learner-facing explanation (editorial.md), or "" when the problem has none yet."""
+        path = self.root / EDITORIAL_FILE
+        return path.read_text(encoding="utf-8") if path.is_file() else ""
+
+    def _read_optional(self, name: str, strip: bool = False) -> str:
+        path = self.root / name
+        if not path.is_file():
+            return ""
+        text = path.read_text(encoding="utf-8")
+        return text.strip() if strip else text
+
+    def read_statement_vi(self) -> str:
+        return self._read_optional(STATEMENT_VI_FILE)
+
+    def read_editorial_vi(self) -> str:
+        return self._read_optional(EDITORIAL_VI_FILE)
+
+    def read_insight_vi(self) -> str:
+        return self._read_optional(INSIGHT_VI_FILE, strip=True)
 
 
 @dataclass(frozen=True)
@@ -136,7 +188,9 @@ def parse_topic_yaml(path: Path) -> TopicSpec:
     except ValidationError as exc:
         raise ProblemLoadError(topic_dir, _format_validation_error(exc, TOPIC_FILE)) from exc
     if spec.slug != topic_dir.name:
-        raise ProblemLoadError(topic_dir, [f"topic slug {spec.slug!r} must equal the directory name {topic_dir.name!r}"])
+        raise ProblemLoadError(
+            topic_dir, [f"topic slug {spec.slug!r} must equal the directory name {topic_dir.name!r}"]
+        )
     return spec
 
 
@@ -181,8 +235,6 @@ def load_problem_dir(path: str | Path) -> ProblemDir:
             if not test_dir.is_dir():
                 errors.append(f"missing {DATA_DIR}/{test_id}/ for test {test_id!r}")
                 continue
-            if spec.type is ProblemType.EXCEL:
-                continue  # excel data layout is Open decision #4
             expected_files = {f"{table}.csv" for table in spec.tables}
             present = {p.name for p in test_dir.iterdir() if p.is_file()}
             for missing in sorted(expected_files - present):
@@ -192,6 +244,12 @@ def load_problem_dir(path: str | Path) -> ProblemDir:
         for child in sorted(data_root.iterdir()):
             if child.is_dir() and child.name not in test_ids and child.name not in _IGNORED_DIRS:
                 errors.append(f"{DATA_DIR}/{child.name}/ is not declared in tests")
+
+    if statement.is_file():
+        errors.extend(_focus_errors(spec, root, statement, wrong))
+
+    if spec.type is ProblemType.EXCEL and starter.is_file() and solution.is_file():
+        errors.extend(_excel_errors(spec, starter, solution, wrong, root))
 
     if errors:
         raise ProblemLoadError(root, errors)
@@ -204,6 +262,43 @@ def load_problem_dir(path: str | Path) -> ProblemDir:
         wrong_solution_paths=wrong,
         topic=topic,
     )
+
+
+def _focus_errors(spec: ProblemSpec, root: Path, statement: Path, wrong: tuple[Path, ...]) -> list[str]:
+    """tests[].focus points at an existing Requirements bullet (EN and VI); tests[].traps are wrong solutions."""
+    from grader.testcases import requirement_bullets
+
+    errors: list[str] = []
+    names = {p.stem for p in wrong}
+    n_en = len(requirement_bullets(statement.read_text(encoding="utf-8"), "en"))
+    vi_path = root / STATEMENT_VI_FILE
+    n_vi = len(requirement_bullets(vi_path.read_text(encoding="utf-8"), "vi")) if vi_path.is_file() else n_en
+    for t in spec.tests:
+        if t.focus is not None and t.focus > min(n_en, n_vi):
+            errors.append(f"test {t.id!r}: focus {t.focus} but the statement has {n_en} (EN) / {n_vi} (VI) bullets")
+        for trap in t.traps:
+            if trap not in names:
+                errors.append(f"test {t.id!r}: trap {trap!r} is not in wrong_solutions/")
+    return errors
+
+
+def _excel_errors(
+    spec: ProblemSpec, template_path: Path, solution: Path, wrong: tuple[Path, ...], root: Path
+) -> list[str]:
+    """template.json valid + consistent with checker.target_cells; answers only fill editable cells."""
+    from grader.excel.template import parse_formulas, parse_template, template_errors
+
+    try:
+        template = parse_template(template_path.read_text(encoding="utf-8"))
+    except (ValueError, ValidationError) as exc:
+        return [f"template.json: {exc}"]
+    errors = [f"template.json: {e}" for e in template_errors(template, list(spec.checker.target_cells))]
+    for path in (solution, *wrong):
+        try:
+            parse_formulas(path.read_text(encoding="utf-8"), template)
+        except ValueError as exc:
+            errors.append(f"{path.relative_to(root).as_posix()}: {exc}")
+    return errors
 
 
 def _is_problem_dir(path: Path) -> bool:
@@ -224,7 +319,9 @@ def layout_errors(problems_root: str | Path) -> list[str]:
     numbers: dict[str, str] = {}
     for child in sorted(p for p in root.iterdir() if p.is_dir() and p.name not in _IGNORED_DIRS):
         if _is_problem_dir(child):
-            errors.append(f"{child.name}/: problem folders must live inside a topic folder (problems/<topic>/{child.name}/)")
+            errors.append(
+                f"{child.name}/: problem folders must live inside a topic folder (problems/<topic>/{child.name}/)"
+            )
             continue
         problem_dirs = [p for p in sorted(child.iterdir()) if _is_problem_dir(p)]
         if not (child / TOPIC_FILE).is_file():
@@ -234,18 +331,44 @@ def layout_errors(problems_root: str | Path) -> list[str]:
         try:
             topic = parse_topic_yaml(child / TOPIC_FILE)
         except ProblemLoadError as exc:
-            errors.extend(f"{child.name}/{e}" if e.startswith(TOPIC_FILE) else f"{child.name}/: {e}" for e in exc.errors)
+            errors.extend(
+                f"{child.name}/{e}" if e.startswith(TOPIC_FILE) else f"{child.name}/: {e}" for e in exc.errors
+            )
             continue
         if topic.order in orders:
-            errors.append(f"{child.name}/{TOPIC_FILE}: order {topic.order} is already used by topic {orders[topic.order]!r}")
+            errors.append(
+                f"{child.name}/{TOPIC_FILE}: order {topic.order} is already used by topic {orders[topic.order]!r}"
+            )
         orders[topic.order] = topic.slug
+        if topic.course in THEORY_ONLY_COURSES:
+            if problem_dirs:
+                errors.append(
+                    f"{child.name}/: a {topic.course} topic is theory-only (lesson + quizzes), remove the problems"
+                )
+            if not (child / "lesson.md").is_file():
+                errors.append(f"{child.name}/: a {topic.course} topic needs lesson.md")
+            if not any((child / "quizzes").glob("*.yaml")):
+                errors.append(f"{child.name}/: a {topic.course} topic needs at least one quiz in quizzes/")
+            continue
         if not problem_dirs:
+            if topic.course in MIXED_COURSES:
+                if not (child / "lesson.md").is_file() or not any((child / "quizzes").glob("*.yaml")):
+                    errors.append(f"{child.name}/: a {topic.course} topic without problems needs lesson.md and a quiz")
+                continue
             errors.append(f"{child.name}/: topic has no problems yet")
         for problem in problem_dirs:
             rel = f"{child.name}/{problem.name}"
             if not SLUG_RE.match(problem.name):
                 errors.append(f"{rel}/: folder name is not a problem slug (<type>-<NNN>-<kebab-slug>)")
                 continue
+            if problem.name.split("-")[0] not in course_problem_types(topic.course):
+                errors.append(f"{rel}/: a {problem.name.split('-')[0]} problem cannot live in a {topic.course} course topic")
+            if topic.course in FUNCTION_COURSES:
+                try:
+                    if parse_problem_yaml(problem / PROBLEM_FILE).checker.function is None:
+                        errors.append(f"{rel}/: problems of the {topic.course} course need checker.function")
+                except ProblemLoadError:
+                    pass  # reported by validate_problems with the full message
             if problem.name in slugs:
                 errors.append(f"{rel}/: slug already used in {slugs[problem.name]}/")
             slugs[problem.name] = rel

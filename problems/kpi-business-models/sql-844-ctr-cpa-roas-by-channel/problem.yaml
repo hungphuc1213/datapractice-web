@@ -1,0 +1,42 @@
+slug: sql-844-ctr-cpa-roas-by-channel
+title: CTR, CPA and ROAS by Channel
+title_vi: CTR, CPA và ROAS theo kênh
+type: sql
+difficulty: medium
+tags:
+- kpi
+- marketing
+- ctr
+- cpa
+- roas
+dialect: postgres
+timeout_s: 5
+tables:
+  ad_daily:
+    day: DATE
+    channel: TEXT
+    impressions: INTEGER
+    clicks: INTEGER
+    spend: INTEGER
+    conversions: INTEGER
+    revenue: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

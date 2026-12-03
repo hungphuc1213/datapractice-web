@@ -1,0 +1,5 @@
+{
+  "bug": "Adds the two conditions -> + means OR; AND is a multiplication",
+  "bug_vi": "Cộng hai điều kiện -> + nghĩa là HOẶC; VÀ là phép nhân",
+  "A2": "=FILTER(sales!A2:D21,(sales!C2:C21=settings!$A$2)+(sales!D2:D21>=settings!$B$2),\"None\")"
+}

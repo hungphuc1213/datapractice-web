@@ -1,0 +1,65 @@
+# problems/pyb-conditions/quizzes/pyb-conditions-quiz-2.yaml
+slug: pyb-conditions-quiz-2
+title: 'Practice: business rules'
+title_vi: 'Luyện tập: quy tắc kinh doanh'
+questions:
+- kind: order
+  prompt: Order the lines that label a quantity 'missing', 'invalid' or 'ok'.
+  prompt_vi: Sắp xếp các dòng gắn nhãn số lượng 'missing', 'invalid' hoặc 'ok'.
+  items:
+  - 'def label(q):'
+  - '    if q is None:'
+  - '        return "missing"'
+  - '    elif q <= 0:'
+  - '        return "invalid"'
+  - '    else:'
+  - '        return "ok"'
+  code: true
+  explanation: Check None first (comparing None with 0 fails), then the invalid values.
+  explanation_vi: Kiểm None trước (so sánh None với 0 sẽ lỗi), rồi đến giá trị không hợp lệ.
+- kind: order
+  prompt: 'Order the lines: base fee by zone, then a surcharge for parcels heavier than 3 kg.'
+  prompt_vi: 'Sắp xếp các dòng: phí cơ bản theo khu vực, rồi phụ phí cho kiện nặng hơn 3 kg.'
+  items:
+  - 'def fee(zone, weight):'
+  - '    if zone == "inner":'
+  - '        fee = 15000'
+  - '    else:'
+  - '        fee = 25000'
+  - '    if weight > 3:'
+  - '        fee += 10000'
+  - '    return fee'
+  code: true
+  explanation: The surcharge is a separate if after the zone choice.
+  explanation_vi: Phụ phí là một if riêng sau phần chọn khu vực.
+- prompt: 'paid=False, in_stock=False, backorder_ok=True. `paid and (in_stock or backorder_ok)` is:'
+  prompt_vi: 'paid=False, in_stock=False, backorder_ok=True. `paid and (in_stock or backorder_ok)` là:'
+  options: &id001
+  - 'True'
+  - 'False'
+  options_vi: *id001
+  answer: 1
+  explanation: 'An unpaid order is never approved: False and anything = False.'
+  explanation_vi: 'Đơn chưa thanh toán không bao giờ được duyệt: False and gì cũng là False.'
+- prompt: 'Attainment 0.9 with grades A ≥ 1.0, B ≥ 0.9, C ≥ 0.75: the grade is'
+  prompt_vi: 'Mức đạt 0.9 với A ≥ 1.0, B ≥ 0.9, C ≥ 0.75: xếp loại là'
+  options: &id002
+  - A
+  - B
+  - C
+  - D
+  options_vi: *id002
+  answer: 1
+  explanation: 0.9 is on the B boundary, which belongs to B.
+  explanation_vi: 0.9 đúng ngưỡng B, thuộc hạng B.
+- prompt: Which expression returns 0 for orders of 300,000 đ or more, else 30,000?
+  prompt_vi: Biểu thức nào trả về 0 cho đơn từ 300.000 đ, ngược lại 30.000?
+  options: &id003
+  - 0 if v > 300000 else 30000
+  - 30000 if v >= 300000 else 0
+  - 0 if v >= 300000 else 30000
+  - v >= 300000
+  options_vi: *id003
+  answer: 2
+  explanation: The one-line form is `A if condition else B`.
+  explanation_vi: Dạng một dòng là `A if điều_kiện else B`.

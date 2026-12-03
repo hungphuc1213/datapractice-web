@@ -1,0 +1,5 @@
+{
+  "bug": "Types \"Hanoi\" -> the city to show is the one in settings!A2 and changes between tests",
+  "bug_vi": "Gõ tay \"Hanoi\" -> thành phố cần hiển thị nằm ở settings!A2 và thay đổi giữa các test",
+  "A2": "=FILTER(sales!A2:E21,sales!C2:C21=\"Hanoi\",\"None\")"
+}

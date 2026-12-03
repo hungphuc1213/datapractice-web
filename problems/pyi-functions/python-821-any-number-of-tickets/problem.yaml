@@ -1,0 +1,38 @@
+slug: python-821-any-number-of-tickets
+title: "Accept Any Number of Tickets (*args)"
+title_vi: "Nhận số lượng vé tùy ý (*args)"
+type: python
+difficulty: easy
+tags:
+- args
+- functions
+timeout_s: 5
+tables:
+  groups:
+    ticket_1: INTEGER
+    ticket_2: INTEGER
+    ticket_3: INTEGER
+    ticket_4: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_groups
+    args:
+      groups: rows
+    harness: "def run_groups(groups):\n    return [group_price(*[p for p in g if p is not None]) for g in groups]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

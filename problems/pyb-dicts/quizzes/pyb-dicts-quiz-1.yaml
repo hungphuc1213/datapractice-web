@@ -1,0 +1,60 @@
+# problems/pyb-dicts/quizzes/pyb-dicts-quiz-1.yaml
+slug: pyb-dicts-quiz-1
+title: Dictionaries & sets
+title_vi: Dictionary & set
+questions:
+- prompt: '`{''A'': 1}[''B'']` gives:'
+  prompt_vi: '`{''A'': 1}[''B'']` cho ra:'
+  options: &id001
+  - None
+  - '0'
+  - KeyError
+  - '''B'''
+  options_vi: *id001
+  answer: 2
+  explanation: A missing key raises KeyError; use .get('B', 0) for a default.
+  explanation_vi: Khóa không có gây KeyError; dùng .get('B', 0) để có giá trị mặc định.
+- prompt: '`{''A'': 1}.get(''B'', 0)` gives:'
+  prompt_vi: '`{''A'': 1}.get(''B'', 0)` cho ra:'
+  options: &id002
+  - None
+  - '0'
+  - KeyError
+  - '1'
+  options_vi: *id002
+  answer: 1
+  explanation: get returns the default when the key is missing.
+  explanation_vi: get trả về giá trị mặc định khi thiếu khóa.
+- prompt: 'After counting `[''a'', ''b'', ''a'']` with `c[x] = c.get(x, 0) + 1`, c is:'
+  prompt_vi: 'Sau khi đếm `[''a'', ''b'', ''a'']` bằng `c[x] = c.get(x, 0) + 1`, c là:'
+  options: &id003
+  - '{''a'': 1, ''b'': 1}'
+  - '{''a'': 2, ''b'': 1}'
+  - '{''a'': 2}'
+  - '{''b'': 1, ''a'': 2}'
+  options_vi: *id003
+  answer: 1
+  explanation: Each occurrence adds 1; keys keep the order of first appearance.
+  explanation_vi: Mỗi lần xuất hiện cộng 1; khóa giữ thứ tự xuất hiện đầu tiên.
+- prompt: '`{1, 2, 3} - {2, 3, 4}` is:'
+  prompt_vi: '`{1, 2, 3} - {2, 3, 4}` là:'
+  options: &id004
+  - '{1}'
+  - '{4}'
+  - '{2, 3}'
+  - '{1, 4}'
+  options_vi: *id004
+  answer: 0
+  explanation: 'Difference: in the first set but not the second.'
+  explanation_vi: 'Hiệu: có trong tập thứ nhất nhưng không có trong tập thứ hai.'
+- prompt: '`len(set([''C1'', ''C2'', ''C1'']))` is:'
+  prompt_vi: '`len(set([''C1'', ''C2'', ''C1'']))` là:'
+  options: &id005
+  - '3'
+  - '2'
+  - '1'
+  - '0'
+  options_vi: *id005
+  answer: 1
+  explanation: The set keeps unique values only.
+  explanation_vi: Set chỉ giữ giá trị không trùng.

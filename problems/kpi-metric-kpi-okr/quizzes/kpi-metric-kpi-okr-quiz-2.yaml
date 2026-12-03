@@ -1,0 +1,81 @@
+# problems/kpi-metric-kpi-okr/quizzes/kpi-metric-kpi-okr-quiz-2.yaml
+slug: kpi-metric-kpi-okr-quiz-2
+title: 'Metric, KPI & OKR: applied cases'
+title_vi: 'Metric, KPI & OKR: tình huống'
+questions:
+- prompt: Which goal meets all five SMART criteria?
+  prompt_vi: Mục tiêu nào đạt đủ năm tiêu chí SMART?
+  options:
+  - Improve the onboarding experience
+  - Raise D7 retention of new users from 22% to 26% by 30 Sep
+  - Reach a 100% payment success rate
+  - Grow revenue as much as possible this year
+  options_vi:
+  - Cải thiện trải nghiệm onboarding
+  - Tăng retention D7 của người dùng mới từ 22% lên 26% trước 30/9
+  - Đạt payment success rate 100%
+  - Tăng doanh thu nhiều nhất có thể trong năm nay
+  answer: 1
+  explanation: It names the metric and population (specific, measurable), a realistic +4 points (achievable), a product priority (relevant) and a deadline (time-bound).
+  explanation_vi: Mục tiêu này nêu rõ metric và đối tượng (cụ thể, đo được), mức tăng 4 điểm % thực tế (khả thi), gắn với ưu tiên sản phẩm (liên quan) và có hạn chót (có thời hạn).
+- prompt: Which is most likely a vanity metric for a learning app?
+  prompt_vi: Metric nào nhiều khả năng là vanity metric của một app học tập?
+  options:
+  - Weekly active learners
+  - Total downloads since launch
+  - '% of new users completing lesson 1 within 3 days'
+  - Revenue per active learner
+  options_vi:
+  - Số người học hoạt động hằng tuần
+  - Tổng lượt tải từ ngày ra mắt
+  - '% người dùng mới hoàn thành bài 1 trong 3 ngày'
+  - Doanh thu trên mỗi người học hoạt động
+  answer: 1
+  explanation: A cumulative total can only go up and rarely changes a decision. The other three are normalised and can go down.
+  explanation_vi: Con số cộng dồn chỉ có thể tăng và hiếm khi làm thay đổi quyết định. Ba lựa chọn còn lại được chuẩn hóa và có thể giảm.
+- prompt: Call-centre agents are rewarded for a short average call duration. Soon, many customers call back because their problem was not solved. Which principle explains this?
+  prompt_vi: Nhân viên tổng đài được thưởng khi thời lượng cuộc gọi trung bình ngắn. Ít lâu sau, nhiều khách phải gọi lại vì vấn đề chưa được giải quyết. Nguyên lý nào giải thích hiện tượng này?
+  options:
+  - 'Goodhart''s law: a measure that becomes a target stops being a good measure'
+  - Simpson's paradox
+  - The law of large numbers
+  - Seasonality
+  options_vi:
+  - 'Định luật Goodhart: khi thước đo trở thành mục tiêu, nó không còn là thước đo tốt'
+  - Nghịch lý Simpson
+  - Luật số lớn
+  - Tính mùa vụ
+  answer: 0
+  explanation: Agents optimise the number instead of the outcome. A guardrail such as the repeat-call rate would expose it.
+  explanation_vi: Nhân viên tối ưu con số thay vì kết quả. Một guardrail như tỷ lệ gọi lại sẽ phát hiện được điều này.
+- prompt: A team is accountable for growing revenue. Which metric is an input metric the team can control directly?
+  prompt_vi: Một team chịu trách nhiệm tăng doanh thu. Metric nào là input metric team có thể kiểm soát trực tiếp?
+  options:
+  - Company revenue
+  - Market share
+  - Share of orders delivered on time
+  - Company valuation
+  options_vi:
+  - Doanh thu công ty
+  - Thị phần
+  - Tỷ lệ đơn giao đúng hẹn
+  - Định giá công ty
+  answer: 2
+  explanation: Delivery performance is a lever the team operates; revenue, market share and valuation are outputs.
+  explanation_vi: Chất lượng giao hàng là đòn bẩy team trực tiếp vận hành; doanh thu, thị phần và định giá là output.
+- kind: order
+  prompt: Order the funnel from the most leading indicator to the most lagging one.
+  prompt_vi: Sắp xếp phễu từ chỉ số leading nhất đến chỉ số lagging nhất.
+  items:
+  - Qualified leads
+  - Free trials started
+  - Paid conversions
+  - Monthly revenue
+  code: false
+  explanation: Each stage happens before, and predicts, the next one; revenue is the final result.
+  explanation_vi: Mỗi giai đoạn xảy ra trước và dự báo giai đoạn sau; doanh thu là kết quả cuối cùng.
+  items_vi:
+  - Số lead đủ điều kiện
+  - Số lượt bắt đầu dùng thử
+  - Số chuyển đổi trả phí
+  - Doanh thu tháng

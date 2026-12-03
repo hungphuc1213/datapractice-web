@@ -1,0 +1,46 @@
+customer_id,signup_date,acquisition_channel,city
+500,2026-02-07,Google Ads,Hanoi
+501,2026-05-16,Google Ads,Da Nang
+502,2026-05-09,Facebook Ads,Da Nang
+503,2026-04-20,Google Ads,Hanoi
+504,2026-03-10,TikTok,Da Nang
+505,2026-01-19,Google Ads,Hanoi
+506,2026-04-10,TikTok,Ho Chi Minh City
+507,2026-04-24,Referral,Da Nang
+508,2026-04-10,Referral,Ho Chi Minh City
+509,2026-03-02,Facebook Ads,Ho Chi Minh City
+510,2026-04-14,Referral,Da Nang
+511,2026-01-18,Organic,Da Nang
+512,2026-01-27,Organic,Da Nang
+513,2026-04-02,TikTok,Hanoi
+514,2026-01-06,Organic,Hanoi
+515,2026-01-21,Organic,Da Nang
+516,2026-03-04,Google Ads,Da Nang
+517,2026-04-04,Organic,Da Nang
+518,2026-03-27,Google Ads,Ho Chi Minh City
+519,2026-01-08,Referral,Hanoi
+520,2026-04-03,Facebook Ads,Hanoi
+521,2026-04-28,Facebook Ads,Da Nang
+522,2026-02-13,Referral,Da Nang
+523,2026-05-14,TikTok,Hanoi
+524,2026-05-25,Referral,Hanoi
+525,2026-04-30,Referral,Hanoi
+526,2026-05-08,Facebook Ads,Da Nang
+527,2026-04-26,Google Ads,Da Nang
+528,2026-02-01,Facebook Ads,Ho Chi Minh City
+529,2026-05-04,Google Ads,Ho Chi Minh City
+530,2026-02-18,Google Ads,Da Nang
+531,2026-02-16,Facebook Ads,Ho Chi Minh City
+532,2026-04-08,Facebook Ads,Da Nang
+533,2026-04-19,Organic,Da Nang
+534,2026-03-08,TikTok,Hanoi
+535,2026-05-29,Referral,Ho Chi Minh City
+536,2026-05-18,Referral,Ho Chi Minh City
+537,2026-01-22,TikTok,Hanoi
+538,2026-04-22,Facebook Ads,Da Nang
+539,2026-05-27,Referral,Hanoi
+540,2026-04-29,Facebook Ads,Da Nang
+541,2026-03-30,Referral,Ho Chi Minh City
+542,2026-03-16,Facebook Ads,Ho Chi Minh City
+543,2026-02-05,Google Ads,Hanoi
+544,2026-04-12,Organic,Ho Chi Minh City

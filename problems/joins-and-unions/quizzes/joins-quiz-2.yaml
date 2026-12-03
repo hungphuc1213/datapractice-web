@@ -1,0 +1,81 @@
+# problems/joins-and-unions/quizzes/joins-quiz-2.yaml
+slug: joins-quiz-2
+title: Fan-out, self join & UNION
+title_vi: Fan-out, self join & UNION
+questions:
+- prompt: A station has 2 budget rows and 3 spend rows. Joining them on station_id gives how many rows for it?
+  prompt_vi: Một trạm có 2 dòng budget và 3 dòng spend. Join theo station_id ra bao nhiêu dòng cho trạm đó?
+  options:
+  - '2'
+  - '3'
+  - '5'
+  - '6'
+  options_vi:
+  - '2'
+  - '3'
+  - '5'
+  - '6'
+  answer: 3
+  explanation: 'Every left row pairs with every right row: 2 × 3 = 6, so SUMs are inflated. Aggregate each side
+    first.'
+  explanation_vi: 'Mỗi dòng trái ghép với mọi dòng phải: 2 × 3 = 6, nên SUM bị phóng đại. Tổng hợp từng bên trước.'
+- prompt: To show each rider next to the name of the rider who invited them, you…
+  prompt_vi: Để hiển thị mỗi rider cạnh tên người đã mời họ, bạn…
+  options:
+  - GROUP BY invited_by
+  - join riders to itself with two aliases
+  - UNION riders with riders
+  - use CROSS JOIN
+  options_vi:
+  - GROUP BY invited_by
+  - join bảng riders với chính nó bằng hai alias
+  - UNION riders với riders
+  - dùng CROSS JOIN
+  answer: 1
+  explanation: 'Self join: riders r LEFT JOIN riders i ON i.rider_id = r.invited_by.'
+  explanation_vi: 'Self join: riders r LEFT JOIN riders i ON i.rider_id = r.invited_by.'
+- prompt: Two channels each have a rental of 20 by rider 5 on the same day. Total revenue should include both. Use…
+  prompt_vi: Hai kênh đều có lượt thuê 20 của rider 5 cùng ngày. Tổng doanh thu phải tính cả hai. Dùng…
+  options:
+  - UNION
+  - UNION ALL
+  - INTERSECT
+  - FULL JOIN
+  options_vi:
+  - UNION
+  - UNION ALL
+  - INTERSECT
+  - FULL JOIN
+  answer: 1
+  explanation: UNION removes the duplicate row and loses 20. UNION ALL keeps both.
+  explanation_vi: UNION bỏ dòng trùng và mất 20. UNION ALL giữ cả hai.
+- prompt: Weeks with zero rides must appear with 0. The usual pattern is…
+  prompt_vi: Tuần không có chuyến nào vẫn phải hiện số 0. Công thức thường dùng là…
+  options:
+  - INNER JOIN rides and weeks
+  - build a grid (CROSS JOIN) then LEFT JOIN the rides and COUNT
+  - WHERE rides IS NULL
+  - UNION a row of zeros
+  options_vi:
+  - INNER JOIN rides với weeks
+  - tạo lưới (CROSS JOIN) rồi LEFT JOIN rides và COUNT
+  - WHERE rides IS NULL
+  - UNION thêm một dòng số 0
+  answer: 1
+  explanation: The grid guarantees every combination exists; LEFT JOIN + COUNT(col) gives 0 for empty cells.
+  explanation_vi: Lưới đảm bảo mọi tổ hợp đều tồn tại; LEFT JOIN + COUNT(col) cho ra 0 ở ô trống.
+- prompt: FULL OUTER JOIN budget b with spend s. A station only in spend shows b.station_id as…
+  prompt_vi: FULL OUTER JOIN budget b với spend s. Trạm chỉ có trong spend sẽ có b.station_id là…
+  options:
+  - the spend station id
+  - 'NULL'
+  - '0'
+  - an error
+  options_vi:
+  - station id của spend
+  - 'NULL'
+  - '0'
+  - lỗi
+  answer: 1
+  explanation: Use COALESCE(b.station_id, s.station_id) to get a key on every row.
+  explanation_vi: Dùng COALESCE(b.station_id, s.station_id) để mọi dòng đều có khóa.

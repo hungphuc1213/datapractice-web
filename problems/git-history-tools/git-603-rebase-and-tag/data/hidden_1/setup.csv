@@ -1,0 +1,17 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM features;' > 'model.sql'
+git add -A
+git commit -q -m 'Add model query'
+git switch -q -c feature/scoring
+"printf '%s\n' 'SELECT user_id, score FROM scores;' > 'score.sql'"
+git add 'score.sql'
+git commit -q -m 'Compute risk score'
+printf '%s\n' 'SELECT 0.5;' > 'threshold.sql'
+git add 'threshold.sql'
+git commit -q -m 'Set alert threshold'
+git switch -q main
+printf '%s\n' '# Churn model' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Add data dictionary'
+git switch -q feature/scoring

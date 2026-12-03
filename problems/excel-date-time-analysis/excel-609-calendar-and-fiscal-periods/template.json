@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "booking_id",
+    "B1": "cal_quarter",
+    "C1": "fiscal_year",
+    "D1": "fiscal_quarter"
+  },
+  "editable": [
+    "A2:D16"
+  ]
+}

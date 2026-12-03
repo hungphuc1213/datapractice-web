@@ -1,0 +1,80 @@
+# problems/kpi-variance-analysis/quizzes/kpi-variance-analysis-quiz-1.yaml
+slug: kpi-variance-analysis-quiz-1
+title: 'Explaining KPI changes: concepts'
+title_vi: 'Phân tích biến động KPI: khái niệm'
+questions:
+- prompt: Revenue is 105B, target 100B, last month 108B. Which statement is correct?
+  prompt_vi: Doanh thu 105 tỷ, target 100 tỷ, tháng trước 108 tỷ. Phát biểu nào đúng?
+  options:
+  - '+5% vs target and about −2.8% vs last month: both need to be reported'
+  - +5% vs last month
+  - −3% vs target
+  - The numbers contradict each other
+  options_vi:
+  - '+5% so với target và khoảng −2,8% so với tháng trước: cả hai đều cần báo cáo'
+  - +5% so với tháng trước
+  - −3% so với target
+  - Các con số mâu thuẫn nhau
+  answer: 0
+  explanation: (105 − 100) / 100 = +5%; (105 − 108) / 108 ≈ −2.8%. Different references answer different questions.
+  explanation_vi: (105 − 100) / 100 = +5%; (105 − 108) / 108 ≈ −2,8%. Mỗi mốc tham chiếu trả lời một câu hỏi khác nhau.
+- prompt: 'May: 10,000 orders, AOV 300,000. June: 9,000 orders, AOV 310,000. What is the volume effect?'
+  prompt_vi: 'Tháng 5: 10.000 đơn, AOV 300.000. Tháng 6: 9.000 đơn, AOV 310.000. Volume effect là bao nhiêu?'
+  options:
+  - −300M VND
+  - +90M VND
+  - −210M VND
+  - −310M VND
+  options_vi:
+  - −300 triệu đồng
+  - +90 triệu đồng
+  - −210 triệu đồng
+  - −310 triệu đồng
+  answer: 0
+  explanation: (9,000 − 10,000) × previous AOV 300,000 = −300M. The AOV effect is (310,000 − 300,000) × 9,000 = +90M; together −210M.
+  explanation_vi: (9.000 − 10.000) × AOV kỳ trước 300.000 = −300 triệu. AOV effect = (310.000 − 300.000) × 9.000 = +90 triệu; cộng lại −210 triệu.
+- prompt: Conversion rose on both desktop and mobile, yet total conversion fell. What is the most likely cause?
+  prompt_vi: Conversion tăng ở cả desktop lẫn mobile, nhưng conversion tổng lại giảm. Nguyên nhân khả dĩ nhất là gì?
+  options:
+  - The traffic mix shifted toward mobile, which converts less (mix effect)
+  - A calculation error is certain
+  - Both segments got worse
+  - Seasonality
+  options_vi:
+  - Cơ cấu traffic dịch chuyển sang mobile, nơi conversion thấp hơn (mix effect)
+  - Chắc chắn có lỗi tính toán
+  - Cả hai nhóm đều xấu đi
+  - Tính mùa vụ
+  answer: 0
+  explanation: 'This is Simpson''s paradox: show segment rates and segment shares side by side.'
+  explanation_vi: 'Đây là nghịch lý Simpson: hãy trình bày tỷ lệ và tỷ trọng của từng nhóm cạnh nhau.'
+- prompt: When drilling down a revenue drop by region, channel and category, how should segments be ranked?
+  prompt_vi: Khi drill-down một đợt giảm doanh thu theo khu vực, kênh và ngành hàng, nên xếp hạng các nhóm thế nào?
+  options:
+  - By absolute change (VND)
+  - By % change
+  - Alphabetically
+  - By number of rows
+  options_vi:
+  - Theo mức thay đổi tuyệt đối (đồng)
+  - Theo % thay đổi
+  - Theo thứ tự chữ cái
+  - Theo số dòng dữ liệu
+  answer: 0
+  explanation: −60% on a tiny segment matters less than −10% on the largest one.
+  explanation_vi: −60% ở một nhóm rất nhỏ ít quan trọng hơn −10% ở nhóm lớn nhất.
+- prompt: Why must `LAG(revenue)` be computed before filtering to the latest month?
+  prompt_vi: Vì sao phải tính `LAG(revenue)` trước khi lọc về tháng gần nhất?
+  options:
+  - Filtering first removes the previous month, so LAG returns NULL
+  - LAG is faster that way
+  - Window functions cannot be filtered
+  - It does not matter
+  options_vi:
+  - Lọc trước sẽ loại mất tháng trước, nên LAG trả về NULL
+  - Làm vậy LAG chạy nhanh hơn
+  - Không thể lọc window function
+  - Không quan trọng
+  answer: 0
+  explanation: Compute the window in a CTE, then filter in the outer query.
+  explanation_vi: Hãy tính window function trong CTE rồi mới lọc ở query bên ngoài.

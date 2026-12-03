@@ -1,0 +1,6 @@
+slug: window-functions
+title: "Window Functions"
+order: 6
+description: "OVER / PARTITION BY / ORDER BY, running totals and moving averages, ROW_NUMBER / RANK / DENSE_RANK / NTILE, LAG / LEAD, FIRST_VALUE / LAST_VALUE and window frames."
+title_vi: "Window function"
+description_vi: "OVER / PARTITION BY / ORDER BY, tổng lũy kế và trung bình trượt, ROW_NUMBER / RANK / DENSE_RANK / NTILE, LAG / LEAD, FIRST_VALUE / LAST_VALUE và khung window."

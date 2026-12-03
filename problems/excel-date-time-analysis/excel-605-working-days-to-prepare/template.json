@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "booking_id",
+    "B1": "working_days"
+  },
+  "editable": [
+    "A2:B16"
+  ]
+}

@@ -1,0 +1,14 @@
+import numpy as np
+import pandas as pd
+
+
+def solve(class_attendance):
+    s = class_attendance.groupby(["class_type", "week_start"])["visits"].sum()
+    wide = s.unstack("week_start", fill_value=0)
+    long = wide.stack()
+    out = pd.DataFrame({
+        "best_week": wide.idxmax(axis=1).dt.strftime("%Y-%m-%d"),
+        "best_visits": wide.max(axis=1),
+        "weeks_active": long[long > 0].groupby(level="class_type").size(),
+    })
+    return out.reset_index().sort_values("class_type")

@@ -1,0 +1,80 @@
+# problems/stats-correlation-regression/quizzes/stats-correlation-regression-quiz-1.yaml
+slug: stats-correlation-regression-quiz-1
+title: Correlation and regression basics
+title_vi: Cơ bản về tương quan và hồi quy
+questions:
+- prompt: Pearson's r is 0.02, but the scatter plot shows a clear U shape. What is true?
+  prompt_vi: Hệ số Pearson r = 0,02 nhưng biểu đồ phân tán có hình chữ U rõ rệt. Điều nào đúng?
+  options:
+  - There is a strong non-linear relationship that r does not capture
+  - The variables are unrelated
+  - r must be recalculated with Spearman to get 0.9
+  - The data has an error
+  options_vi:
+  - Có quan hệ phi tuyến mạnh mà r không thể hiện được
+  - Hai biến không liên quan gì
+  - Phải tính lại bằng Spearman để ra 0,9
+  - Dữ liệu bị lỗi
+  answer: 0
+  explanation: r measures linear association only; always look at the scatter plot.
+  explanation_vi: r chỉ đo quan hệ tuyến tính; luôn xem biểu đồ phân tán.
+- prompt: r = −0.8 between price and units sold means…
+  prompt_vi: r = −0,8 giữa giá và số lượng bán nghĩa là…
+  options:
+  - a weak relationship
+  - price increases cause sales increases
+  - 80% of sales are explained by price
+  - a strong negative linear relationship
+  options_vi:
+  - quan hệ yếu
+  - tăng giá làm tăng doanh số
+  - 80% doanh số được giải thích bởi giá
+  - quan hệ tuyến tính ngược chiều mạnh
+  answer: 3
+  explanation: The sign gives the direction and |r| the strength; r² = 0.64 would be the share explained.
+  explanation_vi: Dấu cho biết chiều, |r| cho biết độ mạnh; r² = 0,64 mới là tỷ lệ được giải thích.
+- prompt: Why is Spearman more robust to outliers than Pearson?
+  prompt_vi: Vì sao Spearman vững với outlier hơn Pearson?
+  options:
+  - It uses the median
+  - It ignores negative values
+  - It uses ranks, so an extreme value is just the highest rank
+  - It drops the outliers automatically
+  options_vi:
+  - Nó dùng median
+  - Nó bỏ qua giá trị âm
+  - Nó dùng hạng, nên giá trị cực đoan chỉ là hạng cao nhất
+  - Nó tự động bỏ outlier
+  answer: 2
+  explanation: However large the outlier is, its rank is n.
+  explanation_vi: Dù outlier lớn đến đâu, hạng của nó vẫn là n.
+- prompt: In simple regression, slope = …
+  prompt_vi: Trong hồi quy đơn, slope = …
+  options:
+  - mean(y) / mean(x)
+  - cov(x, y) / var(x)
+  - var(y) / var(x)
+  - corr(x, y)
+  options_vi:
+  - mean(y) / mean(x)
+  - cov(x, y) / var(x)
+  - var(y) / var(x)
+  - corr(x, y)
+  answer: 1
+  explanation: The least squares slope; it equals r × sd(y) / sd(x).
+  explanation_vi: Độ dốc bình phương tối thiểu; nó bằng r × sd(y) / sd(x).
+- prompt: The model was fitted on budgets of 50–300 million. What about forecasting a budget of 2 billion?
+  prompt_vi: Mô hình được ước lượng trên ngân sách 50–300 triệu. Dự báo cho ngân sách 2 tỷ thì sao?
+  options:
+  - 'Risky extrapolation: the line may not hold so far outside the data'
+  - It needs a higher r² only
+  - Fine, a regression line works for any x
+  - It will always underestimate
+  options_vi:
+  - 'Ngoại suy rủi ro: đường thẳng có thể không còn đúng khi ra quá xa vùng dữ liệu'
+  - Chỉ cần r² cao hơn
+  - Không sao, đường hồi quy dùng được cho mọi x
+  - Nó luôn dự báo thấp hơn thực tế
+  answer: 0
+  explanation: Nothing in the data tells you how revenue behaves far beyond the observed budgets.
+  explanation_vi: Dữ liệu không cho biết doanh thu thay đổi thế nào khi ngân sách vượt xa vùng đã quan sát.

@@ -1,0 +1,9 @@
+station_id,station_name,station_type,district_id
+201,North Gate,Transit Hub,1
+202,Grand Market,Shopping Street,1
+203,Finance Tower,Business District,2
+204,Foundry Lane,Industrial,3
+205,Library Square,Campus,4
+206,Lantern Street,Nightlife,
+207,Dormitory Row,Student Housing,9
+208,City Hospital,Hospital,1

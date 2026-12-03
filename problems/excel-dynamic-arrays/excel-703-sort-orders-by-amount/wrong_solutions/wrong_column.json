@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts by column 4 -> that is tickets; amount is the 5th column of A:E",
+  "bug_vi": "Sắp theo cột 4 -> đó là số vé; số tiền là cột thứ 5 của A:E",
+  "A2": "=SORT(sales!A2:E21,4,-1)"
+}

@@ -1,0 +1,60 @@
+# problems/excel-kpi-reporting-case-studies/quizzes/excel-kpi-reporting-case-studies-quiz-1.yaml
+slug: excel-kpi-reporting-case-studies-quiz-1
+title: KPI definitions
+title_vi: Định nghĩa KPI
+questions:
+- prompt: Revenue 50,000, cost 40,000. What is the margin?
+  prompt_vi: Doanh thu 50,000, chi phí 40,000. Biên lợi nhuận là bao nhiêu?
+  options: &id001
+  - 20%
+  - 25%
+  - 80%
+  - 10,000%
+  options_vi: *id001
+  answer: 0
+  explanation: Margin = (50,000 − 40,000) ÷ 50,000 = 20%. Dividing by the cost gives the 25% markup.
+  explanation_vi: Biên lợi nhuận = (50,000 − 40,000) ÷ 50,000 = 20%. Chia cho chi phí sẽ ra markup 25%.
+- prompt: Revenue went from 80 last month to 100 this month. What is the growth?
+  prompt_vi: Doanh thu từ 80 tháng trước lên 100 tháng này. Tăng trưởng là bao nhiêu?
+  options: &id002
+  - 20%
+  - 25%
+  - 80%
+  - 125%
+  options_vi: *id002
+  answer: 1
+  explanation: Growth = 100 ÷ 80 − 1 = 25%. Dividing the change by the current month (20 ÷ 100) gives 20%, which is wrong.
+  explanation_vi: Tăng trưởng = 100 ÷ 80 − 1 = 25%. Chia phần thay đổi cho tháng hiện tại (20 ÷ 100) ra 20%, là sai.
+- prompt: 1,000 subscribers on May 1, 150 joined and 60 cancelled in May. What is May's churn rate?
+  prompt_vi: Đầu tháng 5 có 1,000 thuê bao, trong tháng có 150 người đăng ký và 60 người hủy. Tỷ lệ rời bỏ tháng 5 là bao nhiêu?
+  options: &id003
+  - 6%
+  - 5.2%
+  - 9%
+  - 15%
+  options_vi: *id003
+  answer: 0
+  explanation: Churn = 60 ÷ 1,000 (customers at the start) = 6%.
+  explanation_vi: Churn = 60 ÷ 1,000 (khách đầu tháng) = 6%.
+- prompt: Marketing spent 6,000 USD, brought 150 new customers and 400 orders. What is the CAC?
+  prompt_vi: Marketing chi 6,000 USD, mang về 150 khách mới và 400 đơn. CAC là bao nhiêu?
+  options: &id004
+  - '15'
+  - '40'
+  - '0.025'
+  - '2.67'
+  options_vi: *id004
+  answer: 1
+  explanation: CAC = cost ÷ new customers = 6,000 ÷ 150 = 40 USD.
+  explanation_vi: CAC = chi phí ÷ khách mới = 6,000 ÷ 150 = 40 USD.
+- prompt: A store reached exactly 100% of its target. With =IF(B2>1,"On target","Behind"), what does it show?
+  prompt_vi: Một cửa hàng đạt đúng 100% chỉ tiêu. Với =IF(B2>1,"On target","Behind"), nó hiển thị gì?
+  options: &id005
+  - On target
+  - Behind
+  - '#VALUE!'
+  - Close
+  options_vi: *id005
+  answer: 1
+  explanation: '1 > 1 is FALSE. Reaching the target should count: use >=.'
+  explanation_vi: '1 > 1 là FALSE. Đạt chỉ tiêu phải được tính: dùng >=.'

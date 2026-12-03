@@ -1,0 +1,80 @@
+# problems/stats-sampling-estimation/quizzes/stats-sampling-estimation-quiz-1.yaml
+slug: stats-sampling-estimation-quiz-1
+title: Samples, standard error, CLT
+title_vi: Mẫu, sai số chuẩn, CLT
+questions:
+- prompt: The average order value of all customers this year is a…
+  prompt_vi: Giá trị đơn trung bình của mọi khách hàng trong năm là một…
+  options:
+  - confidence level
+  - standard error
+  - statistic of the sample
+  - parameter of the population
+  options_vi:
+  - mức tin cậy
+  - sai số chuẩn
+  - thống kê của mẫu
+  - tham số của tổng thể
+  answer: 3
+  explanation: A parameter describes the whole population; a statistic is computed from a sample to estimate it.
+  explanation_vi: Tham số mô tả toàn bộ tổng thể; thống kê được tính từ mẫu để ước lượng tham số.
+- prompt: What does the central limit theorem say?
+  prompt_vi: Định lý giới hạn trung tâm nói gì?
+  options:
+  - All data becomes normal with enough rows
+  - Means of large samples are approximately normal, even if the data is skewed
+  - Sampling bias disappears with large samples
+  - The median equals the mean for large samples
+  options_vi:
+  - Mọi dữ liệu đều thành chuẩn nếu đủ nhiều dòng
+  - Mean của các mẫu lớn xấp xỉ chuẩn, kể cả khi dữ liệu bị lệch
+  - Sampling bias biến mất với mẫu lớn
+  - Median bằng mean với mẫu lớn
+  answer: 1
+  explanation: The CLT is about the distribution of the sample mean, not of the raw data.
+  explanation_vi: CLT nói về phân phối của mean mẫu, không phải của dữ liệu gốc.
+- prompt: How much data do you need to halve the standard error of a mean?
+  prompt_vi: Cần bao nhiêu dữ liệu để sai số chuẩn của mean giảm một nửa?
+  options:
+  - 10 times more
+  - 2 times more
+  - 4 times more
+  - Half as much
+  options_vi:
+  - Gấp 10 lần
+  - Gấp 2 lần
+  - Gấp 4 lần
+  - Một nửa
+  answer: 2
+  explanation: SE = s / √n, so √n must double, meaning n × 4.
+  explanation_vi: SE = s / √n, nên √n phải gấp đôi, tức n × 4.
+- prompt: In the SE of a conversion rate √(p(1 − p) / n), what is n?
+  prompt_vi: Trong sai số chuẩn của tỷ lệ chuyển đổi √(p(1 − p) / n), n là gì?
+  options:
+  - The number of trials (sessions or users)
+  - The number of conversions
+  - The number of channels
+  - The number of days
+  options_vi:
+  - Số phép thử (số phiên hoặc số người dùng)
+  - Số lần chuyển đổi
+  - Số kênh
+  - Số ngày
+  answer: 0
+  explanation: Each session is one trial of the proportion.
+  explanation_vi: Mỗi phiên là một phép thử của tỷ lệ.
+- prompt: Which change makes a confidence interval narrower?
+  prompt_vi: Thay đổi nào làm khoảng tin cậy hẹp hơn?
+  options:
+  - A smaller sample
+  - A larger sample
+  - More variable data
+  - A higher confidence level (99%)
+  options_vi:
+  - Mẫu nhỏ hơn
+  - Mẫu lớn hơn
+  - Dữ liệu biến động hơn
+  - Mức tin cậy cao hơn (99%)
+  answer: 1
+  explanation: A larger n gives a smaller SE; the other changes widen the interval.
+  explanation_vi: n lớn hơn cho SE nhỏ hơn; các thay đổi còn lại làm khoảng rộng hơn.

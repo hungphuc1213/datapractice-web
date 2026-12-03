@@ -1,0 +1,53 @@
+slug: excel-502-normalize-emails
+title: Normalize Emails and Domains
+title_vi: Chuẩn hóa email và tên miền
+type: excel
+difficulty: easy
+tags:
+- lower
+- substitute
+- textafter
+timeout_s: 10
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    company_code: TEXT
+    amount_text: TEXT
+    tag1: TEXT
+    tag2: TEXT
+    tag3: TEXT
+    ref: TEXT
+    notes: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - LOWER
+  - SUBSTITUTE
+  - TEXTAFTER
+  target_cells:
+  - A1:C16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_lower
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - trim_only
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - before_at

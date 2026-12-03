@@ -1,0 +1,69 @@
+# problems/pyb-dicts/quizzes/pyb-dicts-quiz-2.yaml
+slug: pyb-dicts-quiz-2
+title: 'Practice: count and group'
+title_vi: 'Luyện tập: đếm và gom nhóm'
+questions:
+- kind: order
+  prompt: Order the lines that total revenue per category.
+  prompt_vi: Sắp xếp các dòng tính tổng doanh thu theo nhóm hàng.
+  items:
+  - 'def revenue_by_category(orders):'
+  - '    totals = {}'
+  - '    for o in orders:'
+  - '        amount = o["qty"] * o["price"]'
+  - '        totals[o["category"]] = totals.get(o["category"], 0) + amount'
+  - '    return totals'
+  code: true
+  explanation: Empty dict, loop, compute the amount, add it to the category's current total.
+  explanation_vi: Dict rỗng, duyệt, tính thành tiền, cộng vào tổng hiện tại của nhóm.
+- kind: order
+  prompt: Order the lines that group product codes by category.
+  prompt_vi: Sắp xếp các dòng gom mã sản phẩm theo nhóm hàng.
+  items:
+  - 'def group(catalog):'
+  - '    groups = {}'
+  - '    for sku, cat in catalog.items():'
+  - '        if cat not in groups:'
+  - '            groups[cat] = []'
+  - '        groups[cat].append(sku)'
+  - '    return groups'
+  code: true
+  explanation: Create the list the first time a category appears, then append.
+  explanation_vi: Tạo list khi gặp nhóm lần đầu, rồi append.
+- prompt: 'March {C1, C2}, April {C2, C3}: new customers in April are'
+  prompt_vi: 'Tháng 3 {C1, C2}, tháng 4 {C2, C3}: khách mới trong tháng 4 là'
+  options: &id001
+  - '{C1}'
+  - '{C2}'
+  - '{C3}'
+  - '{C1, C3}'
+  options_vi: *id001
+  answer: 2
+  explanation: april - march = {C3}.
+  explanation_vi: april - march = {C3}.
+- prompt: Which loop gives keys and values together?
+  prompt_vi: Vòng lặp nào cho cả khóa và giá trị?
+  options: &id002
+  - 'for k in d:'
+  - 'for k, v in d.items():'
+  - 'for v in d.values():'
+  - 'for k, v in d:'
+  options_vi: *id002
+  answer: 1
+  explanation: .items() yields (key, value) pairs.
+  explanation_vi: .items() trả về các cặp (khóa, giá trị).
+- prompt: '`counts[item] = 1` inside the counting loop gives:'
+  prompt_vi: '`counts[item] = 1` trong vòng lặp đếm cho kết quả:'
+  options:
+  - correct counts
+  - every count equals 1
+  - a KeyError
+  - doubled counts
+  options_vi:
+  - số đếm đúng
+  - mọi số đếm bằng 1
+  - lỗi KeyError
+  - số đếm gấp đôi
+  answer: 1
+  explanation: It overwrites instead of adding 1.
+  explanation_vi: Nó ghi đè thay vì cộng thêm 1.

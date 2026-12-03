@@ -1,0 +1,37 @@
+slug: python-777-monthly-payout
+title: "Monthly Payout"
+title_vi: "Thu nhập tháng của nhân viên"
+type: python
+difficulty: hard
+tags:
+- functions
+- composition
+timeout_s: 5
+tables:
+  reps:
+    name: TEXT
+    base: INTEGER
+    sales: INTEGER
+    target: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: monthly_payout
+    args:
+      reps: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

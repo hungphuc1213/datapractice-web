@@ -1,0 +1,5 @@
+{
+  "bug": "Uses sales!C2:C20 as a key -> every by_array must have the same rows as the data (#VALUE!)",
+  "bug_vi": "Dùng sales!C2:C20 làm khóa -> mọi by_array phải có cùng số dòng với dữ liệu (#VALUE!)",
+  "A2": "=SORTBY(sales!A2:B21,sales!C2:C20,1,sales!E2:E21,-1)"
+}

@@ -1,0 +1,80 @@
+# problems/fnd-tables-and-keys/quizzes/fnd-tables-and-keys-quiz.yaml
+slug: fnd-tables-and-keys-quiz
+title: Keys, facts & grain
+title_vi: Khóa, fact & grain
+questions:
+- prompt: In table `orders`, which column is the best primary key?
+  prompt_vi: Trong bảng `orders`, cột nào phù hợp nhất làm primary key?
+  options:
+  - customer_id
+  - order_id
+  - status
+  - order_date
+  options_vi:
+  - customer_id
+  - order_id
+  - status
+  - order_date
+  answer: 1
+  explanation: A primary key must be unique and never empty for each row; each order has its own order_id.
+  explanation_vi: Primary key phải duy nhất và không rỗng cho mỗi dòng; mỗi đơn có một order_id riêng.
+- prompt: '`orders.customer_id` points to `customers.customer_id`. In `orders`, customer_id is a…'
+  prompt_vi: '`orders.customer_id` trỏ đến `customers.customer_id`. Trong `orders`, customer_id là…'
+  options:
+  - foreign key
+  - grain
+  - measure
+  - primary key
+  options_vi:
+  - foreign key
+  - grain
+  - measure
+  - primary key
+  answer: 0
+  explanation: A column that references another table's primary key is a foreign key.
+  explanation_vi: Cột tham chiếu đến primary key của bảng khác là foreign key.
+- prompt: Which table is most likely a dimension table?
+  prompt_vi: Bảng nào nhiều khả năng là bảng dimension nhất?
+  options:
+  - app_sessions
+  - order_items
+  - products
+  - payments
+  options_vi:
+  - app_sessions
+  - order_items
+  - products
+  - payments
+  answer: 2
+  explanation: products describes things you group or filter by; the others record events.
+  explanation_vi: products mô tả đối tượng dùng để nhóm hoặc lọc; các bảng còn lại ghi sự kiện.
+- prompt: The grain of `daily_store_sales` is…
+  prompt_vi: Grain của `daily_store_sales` là…
+  options:
+  - one row per order
+  - one row per customer
+  - one row per product
+  - one row per store per day
+  options_vi:
+  - mỗi dòng là một đơn hàng
+  - mỗi dòng là một khách hàng
+  - mỗi dòng là một sản phẩm
+  - mỗi dòng là một cửa hàng trong một ngày
+  answer: 3
+  explanation: The name and content say each row is one store on one day.
+  explanation_vi: Tên và nội dung cho biết mỗi dòng là một cửa hàng trong một ngày.
+- prompt: You join `orders` (one row per order) to `order_items` (several rows per order) and sum `orders.amount`. What happens?
+  prompt_vi: Bạn join `orders` (một dòng mỗi đơn) với `order_items` (nhiều dòng mỗi đơn) rồi cộng `orders.amount`. Chuyện gì xảy ra?
+  options:
+  - Revenue is correct
+  - Revenue is lower because items are dropped
+  - Revenue is inflated because each order amount is repeated per item
+  - The query fails
+  options_vi:
+  - Doanh thu đúng
+  - Doanh thu thấp hơn vì mất sản phẩm
+  - Doanh thu bị thổi phồng vì số tiền mỗi đơn lặp lại theo số sản phẩm
+  - Câu query bị lỗi
+  answer: 2
+  explanation: Mixing grains duplicates the order-level amount once per item.
+  explanation_vi: Trộn grain làm số tiền cấp đơn hàng bị lặp theo từng sản phẩm.

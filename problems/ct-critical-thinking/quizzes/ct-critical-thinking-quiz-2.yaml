@@ -1,0 +1,70 @@
+# problems/ct-critical-thinking/quizzes/ct-critical-thinking-quiz-2.yaml
+slug: ct-critical-thinking-quiz-2
+title: 'Practice: think before concluding'
+title_vi: 'Luyện tập: nghĩ trước khi kết luận'
+questions:
+- prompt: 'Cinema revenue on one day dropped to 7M vs a usual ~60M. A colleague says the campaign failed. Your first move:'
+  prompt_vi: 'Doanh thu rạp một ngày tụt còn 7 triệu so với ~60 triệu thường ngày. Đồng nghiệp nói chiến dịch thất bại. Việc đầu tiên của bạn:'
+  options:
+  - Agree and stop the campaign
+  - Check what else happened that day (holiday, outage, event)
+  - Delete the outlier
+  - Average it with nearby days
+  options_vi:
+  - Đồng ý và dừng chiến dịch
+  - Kiểm tra hôm đó còn chuyện gì (lễ, sự cố, sự kiện)
+  - Xóa outlier
+  - Lấy trung bình với các ngày lân cận
+  answer: 1
+  explanation: Look for alternative explanations before concluding.
+  explanation_vi: Tìm lời giải thích khác trước khi kết luận.
+- prompt: Which statement is a fact rather than an interpretation?
+  prompt_vi: Phát biểu nào là sự thật thay vì diễn giải?
+  options:
+  - Customers dislike the new UI
+  - Orders fell 12% week over week
+  - The team is not motivated
+  - Competitors are winning
+  options_vi:
+  - Khách không thích UI mới
+  - Đơn hàng giảm 12% so với tuần trước
+  - Team thiếu động lực
+  - Đối thủ đang thắng
+  answer: 1
+  explanation: A measured observation is a fact; the rest are interpretations to test.
+  explanation_vi: Quan sát đo được là sự thật; còn lại là diễn giải cần kiểm chứng.
+- prompt: '''Conversion is 3.1%.'' The most useful critical question is:'
+  prompt_vi: '''Conversion là 3,1%.'' Câu hỏi phản biện hữu ích nhất là:'
+  options:
+  - Can we make it bold?
+  - Compared with what — last month, target, industry?
+  - Who wrote the query?
+  - Is 3.1 a prime number?
+  options_vi:
+  - Có thể in đậm không?
+  - So với cái gì — tháng trước, mục tiêu, ngành?
+  - Ai viết query?
+  - 3,1 có phải số nguyên tố không?
+  answer: 1
+  explanation: A number without a benchmark means little.
+  explanation_vi: Con số không có mốc so sánh thì ít ý nghĩa.
+- prompt: 'A sales drop over 3 months: examining the steps of the funnel and the causes and connections is which step?'
+  prompt_vi: 'Doanh số giảm 3 tháng: xem xét các bước của funnel và nguyên nhân, mối liên hệ là bước nào?'
+  options: &id001
+  - Clarify
+  - Question
+  - Identify
+  - Analyse
+  - Evaluate
+  - Create
+  options_vi: *id001
+  answer: 3
+  explanation: Analyse = examine components and how they work together.
+  explanation_vi: Analyse = xem xét các thành phần và cách chúng tác động lẫn nhau.
+- prompt: Formulating your main claim, gathering evidence, structuring and refining the argument is which step?
+  prompt_vi: Phát biểu luận điểm chính, tập hợp bằng chứng, cấu trúc và tinh chỉnh lập luận là bước nào?
+  options: *id001
+  options_vi: *id001
+  answer: 5
+  explanation: Create (synthesise) your own argument in 4 steps.
+  explanation_vi: 'Create: tổng hợp lập luận của mình qua 4 bước.'

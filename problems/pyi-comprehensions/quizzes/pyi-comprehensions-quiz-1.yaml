@@ -1,0 +1,68 @@
+# problems/pyi-comprehensions/quizzes/pyi-comprehensions-quiz-1.yaml
+slug: pyi-comprehensions-quiz-1
+title: Comprehensions
+title_vi: Comprehension
+questions:
+- prompt: '`[p for p in [5, 12, 8] if p > 6]` returns:'
+  prompt_vi: '`[p for p in [5, 12, 8] if p > 6]` trả về:'
+  options: &id001
+  - '[12, 8]'
+  - '[5]'
+  - '[True, False, True]'
+  - '[12]'
+  options_vi: *id001
+  answer: 0
+  explanation: The filter keeps the items for which the condition is True, in order.
+  explanation_vi: Điều kiện lọc giữ các phần tử thỏa điều kiện, theo đúng thứ tự.
+- prompt: '`{s: p for s in [''A'', ''B''] for p in [1, 2]}` returns:'
+  prompt_vi: '`{s: p for s in [''A'', ''B''] for p in [1, 2]}` trả về:'
+  options:
+  - '{''A'': 1, ''B'': 2}'
+  - '{''A'': 2, ''B'': 2}'
+  - '{''A'': [1, 2], ''B'': [1, 2]}'
+  - an error
+  options_vi:
+  - '{''A'': 1, ''B'': 2}'
+  - '{''A'': 2, ''B'': 2}'
+  - '{''A'': [1, 2], ''B'': [1, 2]}'
+  - một lỗi
+  answer: 1
+  explanation: Two for clauses pair every key with every value; the last value wins. Use zip to pair by position.
+  explanation_vi: Hai mệnh đề for ghép mọi khóa với mọi giá trị; giá trị cuối thắng. Dùng zip để ghép theo vị trí.
+- prompt: Which key sorts by rating high→low, then price low→high?
+  prompt_vi: Khóa nào sắp theo điểm cao→thấp, rồi giá thấp→cao?
+  options: &id002
+  - (p['rating'], p['price']) with reverse=True
+  - (-p['rating'], p['price'])
+  - (p['rating'], -p['price'])
+  - -p['rating'] - p['price']
+  options_vi: *id002
+  answer: 1
+  explanation: Negate only the criterion you want descending. reverse=True would flip the price order too.
+  explanation_vi: Chỉ đặt dấu trừ cho tiêu chí cần giảm dần. reverse=True sẽ đảo luôn thứ tự giá.
+- prompt: '`all([])` returns:'
+  prompt_vi: '`all([])` trả về:'
+  options:
+  - 'True'
+  - 'False'
+  - None
+  - an error
+  options_vi:
+  - 'True'
+  - 'False'
+  - None
+  - một lỗi
+  answer: 0
+  explanation: There is no item that fails, so all() of an empty collection is True (any() is False).
+  explanation_vi: Không có phần tử nào sai, nên all() của tập rỗng là True (any() là False).
+- prompt: '`sum(1 for x in [3, 0, 7, 0] if x)` returns:'
+  prompt_vi: '`sum(1 for x in [3, 0, 7, 0] if x)` trả về:'
+  options: &id003
+  - '2'
+  - '10'
+  - '4'
+  - '0'
+  options_vi: *id003
+  answer: 0
+  explanation: 0 is falsy, so only 3 and 7 are counted.
+  explanation_vi: 0 là falsy, nên chỉ đếm 3 và 7.

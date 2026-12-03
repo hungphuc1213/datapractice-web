@@ -1,0 +1,37 @@
+slug: python-715-text-to-numbers
+title: "Convert Numbers Stored as Text"
+title_vi: "Chuyển số bị lưu dạng text"
+type: python
+difficulty: easy
+tags:
+- types
+- casting
+timeout_s: 5
+tables:
+  a:
+    a: TEXT
+  b:
+    b: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: add_text_numbers
+    args:
+      a: scalar
+      b: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

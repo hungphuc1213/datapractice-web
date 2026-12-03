@@ -1,0 +1,21 @@
+member_id,gym,score_trainers,score_equipment,score_cleanliness,score_value,goals
+2001,District 1,9,8,7,6,flexibility|weight loss|strength
+2002,Phu My Hung,7,10,9,5,flexibility|strength|stress relief
+2003,District 1,9,3,,6,endurance
+2004,District 1,6,6,5,5,stress relief|weight loss
+2005,Phu My Hung,5,10,5,9,weight loss|stress relief
+2006,Phu My Hung,10,5,8,7,endurance|weight loss|flexibility
+2007,District 1,7,8,5,9,flexibility
+2008,Phu My Hung,10,3,4,3,endurance|strength
+2009,Thao Dien,5,5,9,6,stress relief
+2010,Phu My Hung,7,7,,9,flexibility|stress relief|endurance
+2011,District 1,9,6,10,6,flexibility|stress relief|endurance
+2012,Phu My Hung,7,10,,3,flexibility|stress relief
+2013,District 1,7,10,7,9,strength
+2014,District 1,9,5,,4,flexibility|weight loss|endurance
+2015,Phu My Hung,5,3,8,9,strength|flexibility
+2016,Phu My Hung,6,8,7,7,
+2017,District 1,10,8,6,9,weight loss|flexibility|stress relief
+2018,Phu My Hung,9,3,6,6,stress relief
+2019,Thao Dien,6,7,7,4,flexibility|weight loss|strength
+2020,Phu My Hung,7,8,6,8,endurance

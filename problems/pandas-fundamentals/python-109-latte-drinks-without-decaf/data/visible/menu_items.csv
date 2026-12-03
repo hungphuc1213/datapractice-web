@@ -1,0 +1,19 @@
+item_id,item_name,category,size,price,calories,is_seasonal
+1,Caffe Latte,Espresso,Medium,4.1,190,false
+2,DECAF LATTE,Espresso,Large,4.6,,false
+3,Chocolate Cookie,Bakery,One Size,2.9,,false
+4,Pumpkin Spice Latte,Seasonal,Large,6.5,410,true
+5,Americano,Espresso,Small,4.5,15,false
+6,Gingerbread Latte,Seasonal,Large,6.5,450,true
+7,Banana Bread,Bakery,One Size,3.5,400,false
+8,Nitro Cold Brew,Cold Brew,Large,5.4,0,false
+9,Peppermint Mocha,Seasonal,Large,7.2,520,true
+10,Cherry Blossom Latte,Seasonal,Large,6.9,300,true
+11,Almond Croissant,Bakery,One Size,3.75,470,false
+12,Ham Cheese Toastie,Bakery,One Size,4.85,5,false
+13,Mango Tea Frappe,Seasonal,Small,4.85,550,true
+14,CHERRY BLOSSOM LATTE,Seasonal,Small,5.35,495,true
+15,Mango Tea Frappe,Seasonal,Medium,5.2,545,true
+16,Jasmine Green Tea,Tea,Medium,3.75,310,false
+17,chai latte,Tea,Small,3.15,160,false
+18,Lemon Ginger Tea,Tea,Large,4.75,390,true

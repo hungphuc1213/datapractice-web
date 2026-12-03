@@ -1,0 +1,50 @@
+slug: excel-404-quantity-discount-tiers
+title: Quantity Discount Tiers (Approximate Match)
+title_vi: Bậc chiết khấu theo số lượng (khớp gần đúng)
+type: excel
+difficulty: medium
+tags:
+- vlookup
+- approximate-match
+- tiers
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    product_code: TEXT
+    qty: INTEGER
+    zone: TEXT
+    weight_band: TEXT
+    order_date: DATE
+  qty_discounts:
+    min_qty: INTEGER
+    discount_pct: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - VLOOKUP
+  target_cells:
+  - A1:B21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - exact
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - next_larger
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - table_not_anchored

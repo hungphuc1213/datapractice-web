@@ -1,0 +1,80 @@
+# problems/viz-text-axes-annotation/quizzes/viz-text-axes-annotation-quiz-2.yaml
+slug: viz-text-axes-annotation-quiz-2
+title: 'Practice: chart makeover'
+title_vi: 'Luyện tập: làm mới biểu đồ'
+questions:
+- prompt: Which title is best for a monthly revenue chart?
+  prompt_vi: Tiêu đề nào tốt nhất cho biểu đồ doanh thu theo tháng?
+  options:
+  - Revenue by month
+  - Chart 1
+  - Revenue rose 18% after the app relaunch in June
+  - Revenue data 2026 (VND)
+  options_vi:
+  - Doanh thu theo tháng
+  - Biểu đồ 1
+  - Doanh thu tăng 18% sau khi ra mắt lại app vào tháng 6
+  - Dữ liệu doanh thu 2026 (VND)
+  answer: 2
+  explanation: A message title states the insight.
+  explanation_vi: Tiêu đề thông điệp nêu insight.
+- prompt: A daily orders chart spikes on 11/11. What should you add?
+  prompt_vi: Biểu đồ đơn theo ngày tăng vọt vào 11/11. Bạn nên thêm gì?
+  options:
+  - A short annotation '11.11 campaign' near the spike
+  - A second y-axis
+  - Heavier gridlines
+  - A 3D effect
+  options_vi:
+  - Một annotation ngắn 'Chiến dịch 11.11' cạnh điểm tăng
+  - Trục y thứ hai
+  - Gridline đậm hơn
+  - Hiệu ứng 3D
+  answer: 0
+  explanation: Annotations explain noteworthy events.
+  explanation_vi: Annotation giải thích sự kiện đáng chú ý.
+- prompt: 'On a slide chart, the dense gridlines and the y-axis duplicate the data labels on each bar. Best action:'
+  prompt_vi: 'Trên biểu đồ trong slide, gridline dày và trục y lặp lại nhãn dữ liệu trên mỗi cột. Nên làm gì:'
+  options:
+  - Keep everything
+  - Remove gridlines and the y-axis, keep the data labels
+  - Remove data labels, keep gridlines
+  - Add a second axis
+  options_vi:
+  - Giữ tất cả
+  - Bỏ gridline và trục y, giữ nhãn dữ liệu
+  - Bỏ nhãn dữ liệu, giữ gridline
+  - Thêm trục thứ hai
+  answer: 1
+  explanation: Label only what helps; remove duplication.
+  explanation_vi: Chỉ gắn nhãn những gì có ích; bỏ trùng lặp.
+- prompt: In the reference typography scale, the key data label (22pt) is larger than the title (18pt). Why is that acceptable?
+  prompt_vi: Theo thang chữ tham khảo, nhãn dữ liệu chính (22pt) lớn hơn tiêu đề (18pt). Vì sao chấp nhận được?
+  options:
+  - It is a mistake
+  - The highlighted number is the message the eye should catch
+  - Numbers must always be largest
+  - To fill space
+  options_vi:
+  - Đó là lỗi
+  - Con số được nhấn mạnh là thông điệp mắt cần bắt được
+  - Con số luôn phải lớn nhất
+  - Để lấp chỗ trống
+  answer: 1
+  explanation: The key number can be the most prominent text.
+  explanation_vi: Con số chính có thể là chữ nổi bật nhất.
+- prompt: 'Actual vs target revenue: which styling is clearest?'
+  prompt_vi: 'Doanh thu thực tế và mục tiêu: cách định dạng nào rõ nhất?'
+  options:
+  - Both solid, same colour
+  - Actual solid in the main colour, target dashed and lighter
+  - Target thick, actual thin dotted
+  - Both dashed
+  options_vi:
+  - Cả hai nét liền, cùng màu
+  - Thực tế nét liền màu chính, mục tiêu nét đứt nhạt hơn
+  - Mục tiêu dày, thực tế chấm mảnh
+  - Cả hai nét đứt
+  answer: 1
+  explanation: Line style and opacity create hierarchy.
+  explanation_vi: Kiểu đường và độ mờ tạo cấp bậc.

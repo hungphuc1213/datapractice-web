@@ -1,0 +1,80 @@
+# problems/combining-dataframes/quizzes/merge-quiz-1.yaml
+slug: merge-quiz-1
+title: merge types & keys
+title_vi: Các kiểu merge & khóa
+questions:
+- prompt: '`a.merge(b, on=''id'')` without `how` performs…'
+  prompt_vi: '`a.merge(b, on=''id'')` không có `how` sẽ thực hiện…'
+  options:
+  - a left join
+  - an inner join
+  - an outer join
+  - a cross join
+  options_vi:
+  - left join
+  - inner join
+  - outer join
+  - cross join
+  answer: 1
+  explanation: 'The default is inner: unmatched rows on either side disappear.'
+  explanation_vi: 'Mặc định là inner: dòng không khớp ở cả hai bên đều biến mất.'
+- prompt: Key columns are user_id in sessions and id in users. Use…
+  prompt_vi: Cột khóa là user_id trong sessions và id trong users. Dùng…
+  options:
+  - on='user_id'
+  - left_on='user_id', right_on='id'
+  - rename is impossible
+  - concat
+  options_vi:
+  - on='user_id'
+  - left_on='user_id', right_on='id'
+  - không thể đổi tên
+  - concat
+  answer: 1
+  explanation: left_on/right_on match differently named keys (rename + on also works).
+  explanation_vi: left_on/right_on khớp hai khóa khác tên (rename rồi on cũng được).
+- prompt: 'Users who never watched anything, using merge:'
+  prompt_vi: 'User chưa từng xem gì, dùng merge:'
+  options:
+  - users.merge(sessions, how='inner')
+  - users.merge(sessions, how='left', indicator=True) then _merge == 'left_only'
+  - sessions.merge(users, how='left')
+  - users.merge(sessions, how='cross')
+  options_vi:
+  - users.merge(sessions, how='inner')
+  - users.merge(sessions, how='left', indicator=True) rồi _merge == 'left_only'
+  - sessions.merge(users, how='left')
+  - users.merge(sessions, how='cross')
+  answer: 1
+  explanation: left_only rows exist only in users.
+  explanation_vi: Dòng left_only chỉ có trong users.
+- prompt: Ratings and watch time both have (user_id, title_id). Merging on user_id only…
+  prompt_vi: Ratings và watch time đều có (user_id, title_id). Merge chỉ theo user_id thì…
+  options:
+  - works the same
+  - pairs each rating with every title the user watched (row explosion)
+  - raises an error
+  - drops duplicates
+  options_vi:
+  - vẫn như nhau
+  - ghép mỗi rating với mọi title user đã xem (phình dòng)
+  - báo lỗi
+  - tự bỏ trùng
+  answer: 1
+  explanation: Use on=['user_id', 'title_id'] when the relationship is per user and title.
+  explanation_vi: Dùng on=['user_id', 'title_id'] khi quan hệ là theo user và title.
+- prompt: user_id is int in one table and string in the other. The merge…
+  prompt_vi: user_id là int ở bảng này và string ở bảng kia. Phép merge…
+  options:
+  - matches normally
+  - 'finds no matches (or errors): convert dtypes first'
+  - converts automatically
+  - sorts by key
+  options_vi:
+  - khớp bình thường
+  - 'không khớp dòng nào (hoặc lỗi): phải đổi kiểu trước'
+  - tự động chuyển kiểu
+  - sắp xếp theo khóa
+  answer: 1
+  explanation: 1 and '1' are different values; align dtypes with astype.
+  explanation_vi: 1 và '1' là hai giá trị khác nhau; thống nhất kiểu bằng astype.

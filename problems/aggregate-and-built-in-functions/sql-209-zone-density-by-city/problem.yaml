@@ -1,0 +1,28 @@
+slug: sql-209-zone-density-by-city
+title: "Service Zone Density by City"
+title_vi: "Mật độ vùng phục vụ theo thành phố"
+type: sql
+difficulty: hard
+tags: [string-functions, math-functions, nullif, sqrt, group-by]
+dialect: postgres
+timeout_s: 5
+tables:
+  city_zones:
+    zone_id: INTEGER
+    city: TEXT
+    zone_name: TEXT
+    area_km2: NUMERIC(8,2)
+    population: INTEGER
+    launch_year: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

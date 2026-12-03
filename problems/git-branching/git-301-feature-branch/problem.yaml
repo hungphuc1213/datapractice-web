@@ -1,0 +1,31 @@
+slug: git-301-feature-branch
+title: Work on a Feature Branch
+title_vi: Làm việc trên nhánh feature
+type: git
+difficulty: easy
+tags:
+- branch
+- switch
+timeout_s: 10
+tables:
+  setup:
+    step: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  git:
+    checks:
+    - head
+    - branches
+    - log:feature/churn-report
+    - log:main
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

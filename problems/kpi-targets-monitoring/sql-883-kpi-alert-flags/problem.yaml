@@ -1,0 +1,37 @@
+slug: sql-883-kpi-alert-flags
+title: Alert Flags when a KPI Deviates
+title_vi: Gắn cờ cảnh báo khi KPI lệch ngưỡng
+type: sql
+difficulty: medium
+tags:
+- kpi
+- monitoring
+- alerting
+- window-frame
+dialect: postgres
+timeout_s: 5
+tables:
+  daily_kpi:
+    day: DATE
+    metric: TEXT
+    value: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

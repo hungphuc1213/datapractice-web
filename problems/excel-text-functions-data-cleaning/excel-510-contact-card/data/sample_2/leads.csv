@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+6525,hAI Bui,hai.bui41@outlook.com,0919 709 344,TH-BKK-0274,311.77 USD,newsletter,,webinar,source=email|campaign=retarget|medium=cpc,Paid order #98172 by card
+6532,Dung Le,DUNG.LE42@LOTUS.COM.VN,0916 281 368,SG-SGN-0381,714.54 USD,trial,webinar,vip,source=facebook|campaign=retarget|medium=organic,Paid order #40350 by card
+6539,hAI NGUYEN,HAI.NGUYEN24@TECHCORP.IO,0963 234 097,VN-DN-0524,334.37 USD,newsletter,,b2b,source=email|campaign=launch|medium=organic,Paid order #42570 by card
+6546,Chi DANG,chi.dang95@acme.vn,0942 498 193,VN-DN-0279,686.72 USD,trial,,,source=linkedin|campaign=blackfriday|medium=social,Paid order #65750 by card
+6553,tuan dO,TUAN.DO86@OUTLOOK.COM,0925 803 674,SG-SGN-0500,890.45 USD,newsletter,,,source=email|campaign=blackfriday|medium=newsletter,Paid order #97323 by card
+6560,minh Do,minh.do86@acme.vn,0971 756 229,VN-HN-0252,489.01 USD,vip,newsletter,webinar,source=facebook|campaign=retarget|medium=cpc,Paid order #53203 by card
+6567,Vy VO,VY.VO41@GMAIL.COM,0950 409 107,VN-DN-0716,572.10 USD,vip,newsletter,,source=linkedin|campaign=summer26|medium=social,Paid order #89428 by card
+6574,Lan   vO,lan.vo2@outlook.com,0928 002 424,TH-BKK-0124,906.42 USD,trial,,,source=linkedin|campaign=launch|medium=social,Paid order #80416 by card
+6581,Binh   tRAN,binh.tran36@outlook.com,0955 506 602,SG-SGN-0507,728.24 USD,vip,newsletter,,source=tiktok|campaign=webinar9|medium=social,Paid order #76614 by card
+6588,bINH Nguyen,BINH.NGUYEN45@ACME.VN,0933 550 001,SG-SGN-0030,585.07 USD,webinar,b2b,,source=facebook|campaign=blackfriday|medium=cpc,Paid order #21504 by card
+6595,dUNG   pHAM,dung.pham47@acme.vn,0901 501 110,TH-BKK-0373,279.36 USD,trial,b2b,,source=linkedin|campaign=webinar9|medium=newsletter,Paid order #55257 by card
+6602,Tuan   Pham,tuan.pham20@lotus.com.vn,0985 358 000,VN-DN-0127,596.27 USD,webinar,vip,,source=google|campaign=blackfriday|medium=organic,Paid order #83899 by card
+6609,QUAN le,quan.le40@techcorp.io,0996 445 941,VN-HN-0381,847.31 USD,webinar,vip,,source=linkedin|campaign=blackfriday|medium=organic,Paid order #38126 by card
+6616,HAI Do,hai.do49@lotus.com.vn,0982 227 674,SG-SGN-0685,905.56 USD,b2b,trial,,source=email|campaign=blackfriday|medium=cpc,Paid order #19406 by card
+6623,khanh nGUYEN,khanh.nguyen79@outlook.com,0985 195 679,TH-BKK-0991,406.01 USD,b2b,trial,,source=tiktok|campaign=launch|medium=newsletter,Paid order #40455 by card

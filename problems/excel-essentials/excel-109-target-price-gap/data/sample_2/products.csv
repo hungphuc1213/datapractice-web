@@ -1,0 +1,11 @@
+product_id,product_name,category,unit_cost,unit_price,stock_qty
+650,Sleeping Bag -5C,Sleep,73.25,130.01,44
+651,Trail Sandals,Footwear,138.07,228.53,90
+652,Rain Jacket,Apparel,69.85,115.21,0
+656,Merino Socks,Apparel,113.43,155.7,61
+657,Foam Sleeping Pad,Sleep,93.89,154.26,67
+660,Insulated Bottle,Water,46.03,96.76,39
+661,Dome Tent 2P,Shelter,29.67,55.81,53
+664,Camp Stove,Cooking,88.9,157,0
+666,Water Filter,Water,47.99,83.47,18
+668,Ultralight Tarp,Shelter,99.4,161.73,23

@@ -1,0 +1,40 @@
+slug: python-744-months-to-goal
+title: "Months to Reach a Savings Goal"
+title_vi: "Số tháng để đạt mục tiêu tiết kiệm"
+type: python
+difficulty: medium
+tags:
+- loops
+- while
+timeout_s: 5
+tables:
+  deposit:
+    deposit: INTEGER
+  rate:
+    rate: NUMERIC
+  goal:
+    goal: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: months_to_goal
+    args:
+      deposit: scalar
+      rate: scalar
+      goal: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

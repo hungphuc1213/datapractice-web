@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "order_id",
+    "B1": "customer_name"
+  },
+  "editable": [
+    "A2:B21"
+  ],
+  "columns": {
+    "B": {
+      "width": 170
+    }
+  }
+}

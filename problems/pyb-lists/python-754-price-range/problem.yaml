@@ -1,0 +1,35 @@
+slug: python-754-price-range
+title: "Price Range"
+title_vi: "Khoảng giá (min-max)"
+type: python
+difficulty: easy
+tags:
+- lists
+- built-ins
+- tuple
+timeout_s: 5
+tables:
+  prices:
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: price_range
+    args:
+      prices: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

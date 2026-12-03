@@ -1,0 +1,80 @@
+# problems/time-series-with-pandas/quizzes/time-series-quiz-1.yaml
+slug: time-series-quiz-1
+title: Datetimes, durations & resample
+title_vi: Datetime, khoảng thời gian & resample
+questions:
+- prompt: A session lasts 1 day 2 hours. `duration.dt.seconds` returns…
+  prompt_vi: Một phiên kéo dài 1 ngày 2 giờ. `duration.dt.seconds` trả về…
+  options:
+  - '93600'
+  - '7200'
+  - '26'
+  - '86400'
+  options_vi:
+  - '93600'
+  - '7200'
+  - '26'
+  - '86400'
+  answer: 1
+  explanation: .dt.seconds is only the seconds component (2 h = 7200), ignoring the day. total_seconds() gives 93600.
+  explanation_vi: .dt.seconds chỉ là thành phần giây (2 giờ = 7200), bỏ qua phần ngày. total_seconds() mới cho 93600.
+- prompt: No sessions on May 2. `df.resample('D', on='started_at').kwh.sum()` shows May 2 as…
+  prompt_vi: Ngày 2/5 không có phiên nào. `df.resample('D', on='started_at').kwh.sum()` hiển thị ngày 2/5 là…
+  options:
+  - missing
+  - '0'
+  - NaN
+  - an error
+  options_vi:
+  - không có dòng
+  - '0'
+  - NaN
+  - lỗi
+  answer: 1
+  explanation: resample creates every period; an empty sum is 0 (an empty mean would be NaN).
+  explanation_vi: resample tạo đủ mọi kỳ; tổng rỗng là 0 (trung bình rỗng sẽ là NaN).
+- prompt: 'groupby(df.started_at.dt.date).size() vs resample(''D'').size(): the difference is…'
+  prompt_vi: 'groupby(df.started_at.dt.date).size() và resample(''D'').size(): khác biệt là…'
+  options:
+  - none
+  - resample includes days with no rows, groupby does not
+  - groupby is wrong
+  - resample drops NaT
+  options_vi:
+  - không khác
+  - resample có cả ngày không có dòng, groupby thì không
+  - groupby sai
+  - resample bỏ NaT
+  answer: 1
+  explanation: groupby only knows keys present in the data.
+  explanation_vi: groupby chỉ biết các khóa có trong dữ liệu.
+- prompt: Text dates like '03/05/2026' mean 3 May. Parse with…
+  prompt_vi: Ngày dạng '03/05/2026' nghĩa là 3 tháng 5. Chuyển bằng…
+  options:
+  - pd.to_datetime(s)
+  - pd.to_datetime(s, dayfirst=True)
+  - s.astype('datetime')
+  - pd.to_numeric(s)
+  options_vi:
+  - pd.to_datetime(s)
+  - pd.to_datetime(s, dayfirst=True)
+  - s.astype('datetime')
+  - pd.to_numeric(s)
+  answer: 1
+  explanation: Without dayfirst, pandas reads it as March 5. format='%d/%m/%Y' also works.
+  explanation_vi: Không có dayfirst, pandas đọc thành 5 tháng 3. format='%d/%m/%Y' cũng được.
+- prompt: Every calendar day from May 1 to May 7 must appear, with 0 when empty. You…
+  prompt_vi: Mọi ngày từ 1/5 đến 7/5 phải xuất hiện, trống thì là 0. Bạn…
+  options:
+  - dropna
+  - reindex(pd.date_range('2026-05-01', '2026-05-07'), fill_value=0)
+  - fillna(method='ffill')
+  - sort_index
+  options_vi:
+  - dropna
+  - reindex(pd.date_range('2026-05-01', '2026-05-07'), fill_value=0)
+  - fillna(method='ffill')
+  - sort_index
+  answer: 1
+  explanation: reindex on the full range adds the missing days.
+  explanation_vi: reindex trên toàn bộ khoảng ngày sẽ thêm các ngày bị thiếu.

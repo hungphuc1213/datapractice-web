@@ -1,0 +1,8 @@
+# problems/kpi-variance-analysis/topic.yaml
+slug: kpi-variance-analysis
+title: Explaining KPI Changes
+order: 907
+course: kpi
+description: Variance vs target and last period, volume × rate decomposition, mix effect, driver trees and drill-down.
+title_vi: Phân tích biến động KPI
+description_vi: Chênh lệch so với target và kỳ trước, phân rã volume × rate, mix effect, driver tree và drill-down.

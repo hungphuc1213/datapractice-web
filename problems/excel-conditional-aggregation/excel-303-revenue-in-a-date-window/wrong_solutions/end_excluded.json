@@ -1,0 +1,6 @@
+{
+  "bug": "Uses \"<\"&end_date -> sales made on the last day of the window are left out",
+  "bug_vi": "Dùng \"<\"&end_date -> giao dịch vào ngày cuối của khoảng bị bỏ sót",
+  "A2": "=SUMIFS(sales!$H$2:$H$31,sales!$B$2:$B$31,\">=\"&settings!$A$2,sales!$B$2:$B$31,\"<\"&settings!$B$2,sales!$J$2:$J$31,\"No\")",
+  "B2": "=COUNTIFS(sales!$B$2:$B$31,\">=\"&settings!$A$2,sales!$B$2:$B$31,\"<\"&settings!$B$2,sales!$J$2:$J$31,\"No\")"
+}

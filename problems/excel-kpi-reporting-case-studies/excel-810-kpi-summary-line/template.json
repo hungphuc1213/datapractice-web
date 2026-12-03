@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "total_revenue",
+    "B1": "q4_revenue",
+    "C1": "best_month",
+    "D1": "year_conversion"
+  },
+  "editable": [
+    "A2:D2"
+  ],
+  "columns": {
+    "A": {
+      "format": "number",
+      "decimals": 2
+    },
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "date"
+    },
+    "D": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

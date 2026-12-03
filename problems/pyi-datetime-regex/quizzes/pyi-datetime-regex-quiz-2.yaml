@@ -1,0 +1,64 @@
+# problems/pyi-datetime-regex/quizzes/pyi-datetime-regex-quiz-2.yaml
+slug: pyi-datetime-regex-quiz-2
+title: 'Practice: dates in code'
+title_vi: 'Luyện tập: ngày giờ trong code'
+questions:
+- kind: order
+  prompt: Order the lines that count business days, both ends included.
+  prompt_vi: Sắp xếp các dòng đếm ngày làm việc, tính cả hai đầu.
+  items:
+  - 'def business_days(start, end, off):'
+  - '    day, count = start, 0'
+  - '    while day <= end:'
+  - '        if day.weekday() < 5 and day not in off:'
+  - '            count += 1'
+  - '        day += timedelta(days=1)'
+  - '    return count'
+  code: true
+  explanation: Step day by day with timedelta; `<=` includes the end date.
+  explanation_vi: Đi từng ngày bằng timedelta; `<=` tính cả ngày cuối.
+- kind: order
+  prompt: Order the lines that normalise a Vietnamese phone number.
+  prompt_vi: Sắp xếp các dòng chuẩn hóa số điện thoại Việt Nam.
+  items:
+  - 'def normalise(phone):'
+  - '    digits = re.sub(r"\D", "", phone)'
+  - '    if digits.startswith("84"):'
+  - '        digits = "0" + digits[2:]'
+  - '    return digits if re.fullmatch(r"0[35789]\d{8}", digits) else None'
+  code: true
+  explanation: Keep digits, replace the country code, then validate the whole value.
+  explanation_vi: Giữ chữ số, thay mã quốc gia, rồi kiểm tra toàn bộ giá trị.
+- prompt: '`(datetime(2026,3,1,10,0) - datetime(2026,3,1,8,30)).total_seconds() / 60` is:'
+  prompt_vi: '`(datetime(2026,3,1,10,0) - datetime(2026,3,1,8,30)).total_seconds() / 60` bằng:'
+  options: &id001
+  - '90.0'
+  - '1.5'
+  - '130.0'
+  - '5400.0'
+  options_vi: *id001
+  answer: 0
+  explanation: 1 h 30 min = 5400 s = 90 minutes.
+  explanation_vi: 1 giờ 30 phút = 5400 giây = 90 phút.
+- prompt: Which ISO week does 2026-01-01 (a Thursday) belong to?
+  prompt_vi: Ngày 2026-01-01 (thứ Năm) thuộc tuần ISO nào?
+  options: &id002
+  - 2025-W53
+  - 2026-W00
+  - 2026-W01
+  - 2026-W52
+  options_vi: *id002
+  answer: 2
+  explanation: Week 1 is the week containing the year's first Thursday.
+  explanation_vi: Tuần 1 là tuần chứa ngày thứ Năm đầu tiên của năm.
+- prompt: 'To check that a whole value is a valid code, use:'
+  prompt_vi: 'Để kiểm tra cả giá trị là một mã hợp lệ, dùng:'
+  options: &id003
+  - re.findall
+  - re.search
+  - re.fullmatch
+  - re.sub
+  options_vi: *id003
+  answer: 2
+  explanation: fullmatch fails if anything extra is before or after the pattern.
+  explanation_vi: fullmatch thất bại nếu có ký tự thừa trước hoặc sau mẫu.

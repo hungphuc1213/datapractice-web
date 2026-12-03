@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts A→Z -> a leaderboard is sorted by total revenue, highest first",
+  "bug_vi": "Sắp A→Z -> bảng xếp hạng được sắp theo tổng doanh thu, cao nhất đứng đầu",
+  "A2": "=LET(e,UNIQUE(sales!B2:B21),t,SUMIFS(sales!E2:E21,sales!B2:B21,e),SORT(HSTACK(e,t)))"
+}

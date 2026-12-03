@@ -1,0 +1,80 @@
+# problems/window-functions/quizzes/window-functions-quiz-2.yaml
+slug: window-functions-quiz-2
+title: LAG, running totals & frames
+title_vi: LAG, lũy kế & frame
+questions:
+- prompt: '`LAG(released) OVER (PARTITION BY artist ORDER BY released)` on an artist''s first track returns…'
+  prompt_vi: '`LAG(released) OVER (PARTITION BY artist ORDER BY released)` ở bài đầu tiên của artist trả về…'
+  options:
+  - its own date
+  - 'NULL'
+  - the last date of the previous artist
+  - '0'
+  options_vi:
+  - chính ngày của nó
+  - 'NULL'
+  - ngày cuối của artist trước
+  - '0'
+  answer: 1
+  explanation: Partitions restart; there is no previous row.
+  explanation_vi: Partition bắt đầu lại; không có dòng trước.
+- prompt: '`SUM(streams) OVER (PARTITION BY artist ORDER BY released)` computes…'
+  prompt_vi: '`SUM(streams) OVER (PARTITION BY artist ORDER BY released)` tính…'
+  options:
+  - the artist total on every row
+  - a running total per artist
+  - the previous track's streams
+  - 'an error: SUM cannot have ORDER BY'
+  options_vi:
+  - tổng của artist trên mọi dòng
+  - lũy kế theo từng artist
+  - streams của bài trước
+  - 'lỗi: SUM không có ORDER BY'
+  answer: 1
+  explanation: ORDER BY inside OVER makes the aggregate cumulative.
+  explanation_vi: ORDER BY bên trong OVER biến hàm tổng hợp thành lũy kế.
+- prompt: Two releases on the same date get the same running total. Why?
+  prompt_vi: Hai bài phát hành cùng ngày có cùng số lũy kế. Vì sao?
+  options:
+  - A bug in PostgreSQL
+  - The default RANGE frame includes rows that tie on the ORDER BY value
+  - PARTITION BY is missing
+  - SUM rounds
+  options_vi:
+  - Lỗi của PostgreSQL
+  - Frame RANGE mặc định gộp các dòng bằng nhau ở giá trị ORDER BY
+  - Thiếu PARTITION BY
+  - SUM làm tròn
+  answer: 1
+  explanation: Use ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW (and a tie-break) for row-by-row totals.
+  explanation_vi: Dùng ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW (và tiêu chí phụ) để lũy kế từng dòng.
+- prompt: A 3-month moving average frame is…
+  prompt_vi: Frame của trung bình trượt 3 tháng là…
+  options:
+  - ROWS BETWEEN 3 PRECEDING AND CURRENT ROW
+  - ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+  - ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING
+  - RANGE 3
+  options_vi:
+  - ROWS BETWEEN 3 PRECEDING AND CURRENT ROW
+  - ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+  - ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING
+  - RANGE 3
+  answer: 1
+  explanation: 2 previous rows + the current row = 3 rows. Option 1 covers 4 rows.
+  explanation_vi: 2 dòng trước + dòng hiện tại = 3 dòng. Phương án 1 bao 4 dòng.
+- prompt: '`LAST_VALUE(x) OVER (PARTITION BY g ORDER BY y)` keeps returning the current row''s x. Fix?'
+  prompt_vi: '`LAST_VALUE(x) OVER (PARTITION BY g ORDER BY y)` cứ trả về x của dòng hiện tại. Sửa thế nào?'
+  options:
+  - Add DISTINCT
+  - Use the frame ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+  - Remove PARTITION BY
+  - Use GROUP BY
+  options_vi:
+  - Thêm DISTINCT
+  - Dùng frame ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+  - Bỏ PARTITION BY
+  - Dùng GROUP BY
+  answer: 1
+  explanation: The default frame ends at the current row, so its 'last' value is the current row.
+  explanation_vi: Frame mặc định kết thúc ở dòng hiện tại nên giá trị 'cuối' chính là dòng hiện tại.

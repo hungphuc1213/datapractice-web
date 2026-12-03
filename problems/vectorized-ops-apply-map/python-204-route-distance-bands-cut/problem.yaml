@@ -1,0 +1,26 @@
+slug: python-204-route-distance-bands-cut
+title: "Group Routes into Distance Bands (cut)"
+title_vi: "Phân nhóm tuyến bay theo khoảng cách (cut)"
+type: python
+difficulty: medium
+tags: [cut, binning]
+timeout_s: 10
+tables:
+  routes:
+    route_code: TEXT
+    origin: TEXT
+    destination: TEXT
+    distance_km: INTEGER
+    region: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

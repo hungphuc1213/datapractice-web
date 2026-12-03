@@ -1,0 +1,26 @@
+slug: sql-506-install-day1-day7-retention
+title: "Day-1 and Day-7 Retention of Install Cohorts"
+title_vi: "Retention D1 và D7 theo cohort ngày cài app"
+type: sql
+difficulty: medium
+tags: [cohort, retention, daily-cohort, left-join]
+dialect: postgres
+timeout_s: 5
+tables:
+  lesson_events:
+    event_id: INTEGER
+    learner_id: INTEGER
+    event_type: TEXT
+    event_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

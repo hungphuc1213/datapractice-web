@@ -1,0 +1,76 @@
+# problems/viz-shape-color/quizzes/viz-shape-color-quiz-1.yaml
+slug: viz-shape-color-quiz-1
+title: Visual encoding
+title_vi: Visual encoding
+questions:
+- prompt: Which visual variables does the eye compare most precisely?
+  prompt_vi: Mắt so sánh chính xác nhất với biến thị giác nào?
+  options:
+  - Colour intensity
+  - Position and length
+  - Area
+  - Texture
+  options_vi:
+  - Cường độ màu
+  - Vị trí và độ dài
+  - Diện tích
+  - Kết cấu
+  answer: 1
+  explanation: Put the key comparison on position or length.
+  explanation_vi: Đặt phép so sánh quan trọng lên vị trí hoặc độ dài.
+- prompt: 'A dashboard meant for close exploration should use:'
+  prompt_vi: 'Dashboard để khám phá kỹ nên dùng:'
+  options:
+  - Precise shapes large enough to interact with
+  - Very small, decorative shapes
+  - Only text
+  - Hand-drawn curves
+  options_vi:
+  - Hình dạng chính xác, đủ lớn để tương tác
+  - Hình rất nhỏ, mang tính trang trí
+  - Chỉ có chữ
+  - Đường cong vẽ tay
+  answer: 0
+  explanation: Exploration needs detail and interaction targets.
+  explanation_vi: Khám phá cần chi tiết và vùng tương tác.
+- prompt: A light-to-dark scale for order counts in a heatmap is which use of colour?
+  prompt_vi: Thang nhạt → đậm cho số đơn trong heatmap là cách dùng màu nào?
+  options:
+  - Distinguishing categories
+  - Representing quantity
+  - Highlighting
+  - Expressing meaning
+  options_vi:
+  - Phân biệt nhóm
+  - Thể hiện độ lớn
+  - Làm nổi bật
+  - Thể hiện ý nghĩa
+  answer: 1
+  explanation: Sequential scales represent quantity.
+  explanation_vi: Thang sequential thể hiện độ lớn.
+- prompt: Why use highlight colour sparingly?
+  prompt_vi: Vì sao phải dùng màu nhấn tiết chế?
+  options:
+  - Printers run out of ink
+  - Colour only draws the eye if most of the chart is neutral
+  - Highlights are not allowed in BI tools
+  - It makes charts load faster
+  options_vi:
+  - Máy in hết mực
+  - Màu chỉ thu hút mắt khi phần lớn biểu đồ là màu trung tính
+  - BI tool không cho phép màu nhấn
+  - Giúp biểu đồ tải nhanh hơn
+  answer: 1
+  explanation: Too much highlight distracts and hinders focus.
+  explanation_vi: Quá nhiều màu nhấn gây phân tán, cản trở sự tập trung.
+- prompt: 'Showing values above and below a target around a midpoint calls for:'
+  prompt_vi: 'Thể hiện giá trị trên/dưới mục tiêu quanh một điểm giữa cần:'
+  options: &id001
+  - A categorical palette
+  - A sequential palette
+  - A diverging palette
+  - A rainbow palette
+  options_vi: *id001
+  answer: 2
+  explanation: Diverging palettes use two hues around a midpoint.
+  explanation_vi: Bảng màu diverging dùng hai sắc quanh một điểm giữa.

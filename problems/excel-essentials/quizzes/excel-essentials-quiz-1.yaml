@@ -1,0 +1,80 @@
+# problems/excel-essentials/quizzes/excel-essentials-quiz-1.yaml
+slug: excel-essentials-quiz-1
+title: Formulas & cell references
+title_vi: Công thức & tham chiếu ô
+questions:
+- prompt: "B2 contains =A2*$D$1. You fill it down to B3. What does B3 contain?"
+  prompt_vi: "B2 chứa =A2*$D$1. Bạn kéo công thức xuống B3. B3 chứa gì?"
+  options:
+  - =A2*$D$1
+  - =A3*$D$2
+  - =A3*$D$1
+  - =B3*$D$1
+  options_vi:
+  - =A2*$D$1
+  - =A3*$D$2
+  - =A3*$D$1
+  - =B3*$D$1
+  answer: 2
+  explanation: The relative A2 moves one row down to A3; $D$1 is absolute and stays.
+  explanation_vi: A2 tương đối nên dịch xuống A3; $D$1 tuyệt đối nên giữ nguyên.
+- prompt: "unit_price is in E2 and unit_cost in D2. Which formula gives the margin on the price?"
+  prompt_vi: "unit_price ở E2, unit_cost ở D2. Công thức nào cho biên lợi nhuận trên giá bán?"
+  options:
+  - =E2-D2/E2
+  - =(E2-D2)/E2
+  - =(E2-D2)/D2
+  - =E2/D2-1
+  options_vi:
+  - =E2-D2/E2
+  - =(E2-D2)/E2
+  - =(E2-D2)/D2
+  - =E2/D2-1
+  answer: 1
+  explanation: Division runs before subtraction, so the profit needs parentheses; margin divides by the price. (E2-D2)/D2 and E2/D2-1 are the markup.
+  explanation_vi: Phép chia chạy trước phép trừ nên lợi nhuận cần dấu ngoặc; biên lợi nhuận chia cho giá bán. (E2-D2)/D2 và E2/D2-1 là markup.
+- prompt: "You want a running total in column C: C2 = sum of B2, C3 = sum of B2:B3, and so on. What do you type in C2 before filling down?"
+  prompt_vi: "Bạn muốn cột C là tổng lũy kế: C2 = tổng B2, C3 = tổng B2:B3, cứ thế. Gõ gì ở C2 trước khi kéo xuống?"
+  options:
+  - =SUM(B2:B2)
+  - =SUM($B$2:$B$2)
+  - =SUM($B$2:B2)
+  - =SUM(B$2:$B2)
+  options_vi:
+  - =SUM(B2:B2)
+  - =SUM($B$2:$B$2)
+  - =SUM($B$2:B2)
+  - =SUM(B$2:$B2)
+  answer: 2
+  explanation: The start must stay on B2 (absolute) while the end moves with each row (relative).
+  explanation_vi: Điểm đầu phải đứng yên ở B2 (tuyệt đối) còn điểm cuối di chuyển theo từng dòng (tương đối).
+- prompt: "The VAT rate is in cell A2 of the settings sheet. Which reference should a formula in the Answer sheet use so it still points to the rate after filling down?"
+  prompt_vi: "Thuế suất VAT nằm ở ô A2 của sheet settings. Công thức trên sheet Answer nên dùng tham chiếu nào để vẫn trỏ đúng thuế suất sau khi kéo xuống?"
+  options:
+  - settings!A2
+  - settings!$A$2
+  - $settings!A2
+  - A2!settings
+  options_vi:
+  - settings!A2
+  - settings!$A$2
+  - $settings!A2
+  - A2!settings
+  answer: 1
+  explanation: The sheet name comes first with !, and $ before the column and the row freezes the cell.
+  explanation_vi: Tên sheet đứng trước kèm dấu !, và $ trước cột lẫn dòng sẽ khóa ô đó.
+- prompt: "A formula shows #DIV/0!. What is the most likely cause?"
+  prompt_vi: "Một công thức hiện #DIV/0!. Nguyên nhân khả dĩ nhất là gì?"
+  options:
+  - A function name is misspelled
+  - The formula divides by 0 or by an empty cell
+  - The formula refers to a deleted cell
+  - Text is used in a multiplication
+  options_vi:
+  - Gõ sai tên hàm
+  - Công thức chia cho 0 hoặc cho ô trống
+  - Công thức tham chiếu tới ô đã bị xóa
+  - Dùng chữ trong phép nhân
+  answer: 1
+  explanation: "#DIV/0! means a division by zero; an empty cell counts as 0 in arithmetic. Misspelled names give #NAME?, broken references #REF!, text in arithmetic #VALUE!."
+  explanation_vi: "#DIV/0! là chia cho 0; ô trống được tính như 0 trong phép tính. Gõ sai tên hàm ra #NAME?, tham chiếu hỏng ra #REF!, chữ trong phép tính ra #VALUE!."

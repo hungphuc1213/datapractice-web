@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+5045,tuan Nguyen,tuan.nguyen74@acme.vn,0948 276 736,SG-SGN-0113,396.41 USD,webinar,,,source=tiktok|campaign=summer26|medium=cpc,Upsell on #88478
+5052,nAM Le,nam.le45@lotus.com.vn,0981 680 584,SG-SGN-0535,482.93 USD,vip,,,source=google|campaign=summer26|medium=cpc,Upsell on #83529
+5059,Thao do,thao.do99@outlook.com,0953 750 884,VN-DN-0763,782.42 USD,vip,b2b,trial,source=email|campaign=webinar9|medium=social,Upsell on #23604
+5066,Chi Hoang,chi.hoang16@gmail.com,0941 754 333,TH-BKK-0123,792.53 USD,trial,newsletter,,source=tiktok|campaign=webinar9|medium=cpc,Order #47477 - call back
+5073,Yen dANG,yen.dang86@outlook.com,0940 675 469,VN-HN-0303,705.50 USD,b2b,webinar,,source=google|campaign=blackfriday|medium=cpc,Order #30761 - call back
+5080,Chi Vo,chi.vo75@acme.vn,0986 510 725,TH-BKK-0947,698.65 USD,trial,,,source=google|campaign=summer26|medium=newsletter,Order #93615 - call back
+5087,BINH pham,binh.pham56@outlook.com,0973 631 702,TH-BKK-0178,771.02 USD,webinar,,,source=tiktok|campaign=webinar9|medium=organic,Paid order #67904 by card
+5094,Thao Hoang,thao.hoang44@outlook.com,0971 174 357,VN-HN-0527,764.01 USD,trial,,,source=tiktok|campaign=webinar9|medium=organic,#22478 refund requested
+5101,giang dANG,giang.dang52@gmail.com,0916 060 203,VN-HN-0585,708.17 USD,trial,newsletter,vip,source=email|campaign=launch|medium=social,Order #52003 - call back
+5108,Chi Le,chi.le13@outlook.com,0905 723 692,VN-HN-0071,752.16 USD,vip,newsletter,,source=email|campaign=summer26|medium=newsletter,#71388 refund requested
+5115,yEN Ngo,yen.ngo3@techcorp.io,0912 591 681,TH-BKK-0665,661.73 USD,newsletter,vip,b2b,source=tiktok|campaign=blackfriday|medium=organic,Upsell on #67933
+5122,Quan Hoang,quan.hoang60@techcorp.io,0987 783 692,TH-BKK-0192,243.74 USD,newsletter,trial,webinar,source=tiktok|campaign=summer26|medium=newsletter,Order #72341 - call back
+5129,binh Vo,binh.vo95@gmail.com,0936 233 115,VN-DN-0786,313.51 USD,vip,b2b,newsletter,source=linkedin|campaign=webinar9|medium=newsletter,Paid order #26825 by card
+5136,aN dO,an.do34@gmail.com,0962 647 099,VN-DN-0604,812.62 USD,webinar,trial,vip,source=facebook|campaign=retarget|medium=organic,#66998 refund requested
+5143,kHANH Pham,khanh.pham66@lotus.com.vn,0958 221 869,VN-DN-0058,672.56 USD,b2b,webinar,newsletter,source=tiktok|campaign=webinar9|medium=social,Paid order #81981 by card

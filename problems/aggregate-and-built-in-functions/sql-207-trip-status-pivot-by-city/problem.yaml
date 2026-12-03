@@ -1,0 +1,35 @@
+slug: sql-207-trip-status-pivot-by-city
+title: "Trip Status Breakdown by City"
+title_vi: "Cơ cấu trạng thái chuyến theo thành phố"
+type: sql
+difficulty: medium
+tags: [conditional-aggregation, case-when, filter, nullif, safe-division]
+dialect: postgres
+timeout_s: 5
+tables:
+  trips:
+    trip_id: INTEGER
+    city: TEXT
+    service_tier: TEXT
+    driver_id: INTEGER
+    requested_at: TIMESTAMP
+    status: TEXT
+    distance_km: NUMERIC(8,2)
+    eta_min: INTEGER
+    duration_min: INTEGER
+    fare: NUMERIC(8,2)
+    tip: NUMERIC(8,2)
+    rating: INTEGER
+    promo_code: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

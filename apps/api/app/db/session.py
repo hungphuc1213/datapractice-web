@@ -7,11 +7,14 @@ from collections.abc import AsyncIterator
 
 from fastapi import Request
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.pool import NullPool
 
 from app.core.config import async_database_url
 
 
-def make_engine(database_url: str) -> AsyncEngine:
+def make_engine(database_url: str, null_pool: bool = False) -> AsyncEngine:
+    if null_pool:  # tests: several TestClients (each with its own event loop) share one app
+        return create_async_engine(async_database_url(database_url), poolclass=NullPool)
     return create_async_engine(async_database_url(database_url), pool_pre_ping=True, pool_size=5, max_overflow=5)
 
 

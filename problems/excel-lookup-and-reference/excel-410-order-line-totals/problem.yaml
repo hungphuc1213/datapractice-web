@@ -1,0 +1,57 @@
+slug: excel-410-order-line-totals
+title: Order Line Totals (Case Study)
+title_vi: Thành tiền từng đơn (tình huống tổng hợp)
+type: excel
+difficulty: hard
+tags:
+- xlookup
+- vlookup
+- approximate-match
+- ifna
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    product_code: TEXT
+    qty: INTEGER
+    zone: TEXT
+    weight_band: TEXT
+    order_date: DATE
+  products:
+    product_code: TEXT
+    product_name: TEXT
+    category: TEXT
+    unit_price: NUMERIC(8,2)
+  qty_discounts:
+    min_qty: INTEGER
+    discount_pct: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - XLOOKUP
+  - VLOOKUP
+  target_cells:
+  - A1:C21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_ifna
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - exact_tier
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - subtracts_rate

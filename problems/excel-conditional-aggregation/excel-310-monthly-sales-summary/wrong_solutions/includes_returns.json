@@ -1,0 +1,10 @@
+{
+  "bug": "Keeps returned sales -> returned goods are not revenue",
+  "bug_vi": "Giữ cả giao dịch bị trả -> hàng bị trả lại không phải doanh thu",
+  "B2": "=SUMIFS(sales!$H$2:$H$31,sales!$B$2:$B$31,\">=\"&$A2,sales!$B$2:$B$31,\"<=\"&EOMONTH($A2,0))",
+  "C2": "=COUNTIFS(sales!$B$2:$B$31,\">=\"&$A2,sales!$B$2:$B$31,\"<=\"&EOMONTH($A2,0))",
+  "B3": "=SUMIFS(sales!$H$2:$H$31,sales!$B$2:$B$31,\">=\"&$A3,sales!$B$2:$B$31,\"<=\"&EOMONTH($A3,0))",
+  "C3": "=COUNTIFS(sales!$B$2:$B$31,\">=\"&$A3,sales!$B$2:$B$31,\"<=\"&EOMONTH($A3,0))",
+  "B4": "=SUMIFS(sales!$H$2:$H$31,sales!$B$2:$B$31,\">=\"&$A4,sales!$B$2:$B$31,\"<=\"&EOMONTH($A4,0))",
+  "C4": "=COUNTIFS(sales!$B$2:$B$31,\">=\"&$A4,sales!$B$2:$B$31,\"<=\"&EOMONTH($A4,0))"
+}

@@ -1,0 +1,68 @@
+# problems/git-undo-changes/quizzes/git-undo-changes-quiz-2.yaml
+slug: git-undo-changes-quiz-2
+title: 'Undoing changes: applied cases'
+title_vi: 'Hoàn tác thay đổi: tình huống'
+questions:
+- prompt: You just committed `Add montly report` (not pushed) and forgot `chart.sql`. What is the cleanest fix?
+  prompt_vi: Bạn vừa commit `Add montly report` (chưa push) và quên `chart.sql`. Cách sửa gọn nhất là gì?
+  options:
+  - git add chart.sql, then git commit --amend -m "Add monthly report"
+  - git add chart.sql, then git commit -m "Add monthly report"
+  - git revert HEAD
+  - git reset --hard HEAD~1
+  options_vi:
+  - git add chart.sql, rồi git commit --amend -m "Add monthly report"
+  - git add chart.sql, rồi git commit -m "Add monthly report"
+  - git revert HEAD
+  - git reset --hard HEAD~1
+  answer: 0
+  explanation: Amend replaces the unpushed commit with the corrected one; a new commit would keep the typo.
+  explanation_vi: Amend thay commit chưa push bằng bản đã sửa; commit mới thì vẫn giữ commit có lỗi chính tả.
+- prompt: '`main` (shared) has commits A ← B ← C (C is the latest). B broke the dashboard. Which command undoes B and keeps C?'
+  prompt_vi: '`main` (dùng chung) có các commit A ← B ← C (C mới nhất). B làm hỏng dashboard. Lệnh nào hoàn tác B mà vẫn giữ C?'
+  options: &id001
+  - git revert HEAD~1
+  - git revert HEAD
+  - git reset --hard HEAD~2
+  - git reset --soft HEAD~1
+  options_vi: *id001
+  answer: 0
+  explanation: HEAD is C, HEAD~1 is B; revert adds an opposite commit and keeps C.
+  explanation_vi: HEAD là C, HEAD~1 là B; revert thêm commit ngược lại và vẫn giữ C.
+- prompt: You want to stop tracking `config.local.yml` but keep it on your disk. Which command?
+  prompt_vi: Bạn muốn ngừng theo dõi `config.local.yml` nhưng vẫn giữ file trên ổ đĩa. Dùng lệnh nào?
+  options: &id002
+  - git rm --cached config.local.yml
+  - git rm config.local.yml
+  - git restore config.local.yml
+  - git reset --hard
+  options_vi: *id002
+  answer: 0
+  explanation: '`--cached` removes it from the index only; then add it to .gitignore and commit.'
+  explanation_vi: '`--cached` chỉ gỡ khỏi index; sau đó thêm vào .gitignore và commit.'
+- prompt: You made 3 small local commits (not pushed) and want them as one commit. Which approach works?
+  prompt_vi: Bạn có 3 commit local nhỏ (chưa push) và muốn gộp thành một commit. Cách nào làm được?
+  options:
+  - git reset --soft HEAD~3, then git commit -m "Add churn dashboard"
+  - git revert HEAD~3
+  - git reset --hard HEAD~3, then git commit
+  - git push --force
+  options_vi:
+  - git reset --soft HEAD~3, rồi git commit -m "Add churn dashboard"
+  - git revert HEAD~3
+  - git reset --hard HEAD~3, rồi git commit
+  - git push --force
+  answer: 0
+  explanation: --soft keeps all changes staged so one commit can record them; --hard would delete them.
+  explanation_vi: --soft giữ toàn bộ thay đổi ở staged để ghi lại bằng một commit; --hard sẽ xóa chúng.
+- prompt: Which command is the most dangerous for uncommitted work?
+  prompt_vi: Lệnh nào nguy hiểm nhất với công việc chưa commit?
+  options: &id003
+  - git reset --hard
+  - git status
+  - git restore --staged <file>
+  - git log
+  options_vi: *id003
+  answer: 0
+  explanation: It resets the working tree; uncommitted changes are lost.
+  explanation_vi: Lệnh này đặt lại working tree; thay đổi chưa commit sẽ mất.

@@ -1,0 +1,80 @@
+# problems/stats-dispersion-outliers/quizzes/stats-dispersion-outliers-quiz-2.yaml
+slug: stats-dispersion-outliers-quiz-2
+title: 'Practice: quartiles, box plots, outliers'
+title_vi: 'Luyện tập: tứ phân vị, box plot, outlier'
+questions:
+- prompt: 'Data: 4, 7, 8, 10, 12, 15, 30. With pandas linear quartiles, what are the IQR and the upper fence?'
+  prompt_vi: 'Dữ liệu: 4, 7, 8, 10, 12, 15, 30. Với tứ phân vị tuyến tính của pandas, IQR và hàng rào trên là bao nhiêu?'
+  options:
+  - IQR = 8, upper fence = 27
+  - IQR = 26, upper fence = 69
+  - IQR = 6, upper fence = 22.5
+  - IQR = 6, upper fence = 19.5
+  options_vi:
+  - IQR = 8, hàng rào trên = 27
+  - IQR = 26, hàng rào trên = 69
+  - IQR = 6, hàng rào trên = 22,5
+  - IQR = 6, hàng rào trên = 19,5
+  answer: 2
+  explanation: Q1 = 7.5, Q3 = 13.5, IQR = 6, upper fence = 13.5 + 1.5 × 6 = 22.5.
+  explanation_vi: Q1 = 7,5, Q3 = 13,5, IQR = 6, hàng rào trên = 13,5 + 1,5 × 6 = 22,5.
+- prompt: 'Same data (4, 7, 8, 10, 12, 15, 30): which values are outliers by the IQR rule?'
+  prompt_vi: 'Cùng dữ liệu (4, 7, 8, 10, 12, 15, 30): giá trị nào là outlier theo quy tắc IQR?'
+  options:
+  - 4 and 30
+  - 15 and 30
+  - None
+  - Only 30
+  options_vi:
+  - 4 và 30
+  - 15 và 30
+  - Không có
+  - Chỉ 30
+  answer: 3
+  explanation: Fences are −1.5 and 22.5; only 30 is outside.
+  explanation_vi: Hai hàng rào là −1,5 và 22,5; chỉ có 30 nằm ngoài.
+- prompt: 'Box plots of delivery minutes: store X has median 30, box 25–35; store Y has median 30, box 20–45. Which statement is true?'
+  prompt_vi: 'Box plot thời gian giao: cửa hàng X có median 30, hộp 25–35; cửa hàng Y có median 30, hộp 20–45. Phát biểu nào đúng?'
+  options:
+  - Y is faster than X
+  - Same typical time, but Y is much less consistent
+  - X has more outliers
+  - Y's mean must be higher
+  options_vi:
+  - Y giao nhanh hơn X
+  - Thời gian điển hình như nhau, nhưng Y kém ổn định hơn nhiều
+  - X có nhiều outlier hơn
+  - Mean của Y chắc chắn cao hơn
+  answer: 1
+  explanation: Equal medians, but Y's IQR (25) is much wider than X's (10).
+  explanation_vi: Median bằng nhau, nhưng IQR của Y (25) rộng hơn nhiều so với X (10).
+- prompt: Which value is most likely a data error rather than a real outlier?
+  prompt_vi: Giá trị nào nhiều khả năng là lỗi dữ liệu hơn là outlier thật?
+  options:
+  - A customer age of 212
+  - A B2B order 300 times the usual size
+  - Orders tripling on Black Friday
+  - A delivery that took 3 hours during a storm
+  options_vi:
+  - Tuổi khách hàng là 212
+  - Một đơn B2B lớn gấp 300 lần bình thường
+  - Số đơn tăng gấp ba ngày Black Friday
+  - Một đơn giao mất 3 giờ trong ngày bão
+  answer: 0
+  explanation: An age of 212 is impossible; the others are unusual but plausible events to analyse separately.
+  explanation_vi: Tuổi 212 là không thể; các trường hợp còn lại bất thường nhưng có thật, nên phân tích riêng.
+- prompt: 'Store A: mean 1,000, SD 200. Store B: mean 5,000, SD 600. Which store has more stable revenue?'
+  prompt_vi: 'Cửa hàng A: mean 1.000, SD 200. Cửa hàng B: mean 5.000, SD 600. Cửa hàng nào có doanh thu ổn định hơn?'
+  options:
+  - B (CV 12% vs 20%)
+  - Cannot be compared
+  - They are equally stable
+  - A (smaller SD)
+  options_vi:
+  - B (CV 12% so với 20%)
+  - Không so sánh được
+  - Ổn định như nhau
+  - A (SD nhỏ hơn)
+  answer: 0
+  explanation: 'CV A = 200/1000 = 20%, CV B = 600/5000 = 12%: B varies less relative to its size.'
+  explanation_vi: 'CV của A = 200/1000 = 20%, của B = 600/5000 = 12%: B biến động ít hơn so với quy mô của nó.'

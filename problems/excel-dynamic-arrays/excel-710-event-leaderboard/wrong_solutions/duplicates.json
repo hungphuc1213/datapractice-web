@@ -1,0 +1,5 @@
+{
+  "bug": "Uses the raw event column instead of UNIQUE -> each event appears once per order",
+  "bug_vi": "Dùng cột sự kiện gốc thay vì UNIQUE -> mỗi sự kiện xuất hiện một lần cho mỗi đơn",
+  "A2": "=LET(e,sales!B2:B21,t,SUMIFS(sales!E2:E21,sales!B2:B21,e),SORTBY(HSTACK(e,t),t,-1))"
+}

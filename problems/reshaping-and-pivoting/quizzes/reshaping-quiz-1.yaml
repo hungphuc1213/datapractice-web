@@ -1,0 +1,80 @@
+# problems/reshaping-and-pivoting/quizzes/reshaping-quiz-1.yaml
+slug: reshaping-quiz-1
+title: pivot_table & pivot
+title_vi: pivot_table & pivot
+questions:
+- prompt: '`pd.pivot_table(df, index=''gym'', columns=''class_type'', values=''visits'')` aggregates with…'
+  prompt_vi: '`pd.pivot_table(df, index=''gym'', columns=''class_type'', values=''visits'')` tổng hợp bằng…'
+  options:
+  - sum
+  - mean
+  - count
+  - first
+  options_vi:
+  - sum
+  - mean
+  - count
+  - first
+  answer: 1
+  explanation: The default aggfunc is mean. Set aggfunc='sum' for totals.
+  explanation_vi: aggfunc mặc định là mean. Đặt aggfunc='sum' để tính tổng.
+- prompt: A gym has no spin visits. In the pivot table its spin cell is NaN. To show 0…
+  prompt_vi: Một gym không có lượt spin. Ô spin của nó trong pivot là NaN. Để hiện 0…
+  options:
+  - dropna=True
+  - fill_value=0
+  - margins=True
+  - aggfunc='count'
+  options_vi:
+  - dropna=True
+  - fill_value=0
+  - margins=True
+  - aggfunc='count'
+  answer: 1
+  explanation: fill_value replaces empty combinations.
+  explanation_vi: fill_value thay thế các tổ hợp trống.
+- prompt: '`df.pivot(index=''gym'', columns=''week'', values=''visits'')` raises ''duplicate entries''. Why?'
+  prompt_vi: '`df.pivot(index=''gym'', columns=''week'', values=''visits'')` báo ''duplicate entries''. Vì sao?'
+  options:
+  - week is a date
+  - some (gym, week) pairs appear more than once
+  - values must be strings
+  - pivot needs aggfunc
+  options_vi:
+  - week là ngày
+  - có cặp (gym, week) xuất hiện nhiều lần
+  - values phải là chuỗi
+  - pivot cần aggfunc
+  answer: 1
+  explanation: pivot does not aggregate; use pivot_table or aggregate first.
+  explanation_vi: pivot không tổng hợp; dùng pivot_table hoặc tổng hợp trước.
+- prompt: After pivot_table + reset_index, a label 'class_type' still sits above the columns. Remove it with…
+  prompt_vi: Sau pivot_table + reset_index, nhãn 'class_type' vẫn nằm trên các cột. Bỏ bằng…
+  options:
+  - df.columns.name = None
+  - df.drop('class_type')
+  - df.rename_axis()
+  - nothing works
+  options_vi:
+  - df.columns.name = None
+  - df.drop('class_type')
+  - df.rename_axis()
+  - không cách nào
+  answer: 0
+  explanation: The columns Index has a name; set it to None (or rename_axis(columns=None)).
+  explanation_vi: Index của cột có tên; đặt nó thành None (hoặc rename_axis(columns=None)).
+- prompt: 'margins=True with aggfunc=''mean'': the Total cell equals…'
+  prompt_vi: 'margins=True với aggfunc=''mean'': ô Total bằng…'
+  options:
+  - the mean of the row means
+  - the mean of all underlying values
+  - the sum
+  - the median
+  options_vi:
+  - trung bình của các trung bình dòng
+  - trung bình của toàn bộ giá trị gốc
+  - tổng
+  - trung vị
+  answer: 1
+  explanation: Margins are recomputed from the original data.
+  explanation_vi: Margins được tính lại từ dữ liệu gốc.

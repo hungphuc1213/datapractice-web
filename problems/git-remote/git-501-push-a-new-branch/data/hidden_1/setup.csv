@@ -1,0 +1,12 @@
+step
+git init -q -b main
+printf '%s\n' '# Retention' > 'README.md'
+git add -A
+git commit -q -m 'Initial commit'
+git init -q --bare ../remote.git
+git remote add origin ../remote.git
+git push -q -u origin main
+git switch -q -c feature/retention
+"printf '%s\n' 'SELECT cohort, d7 FROM retention;' > 'retention.sql'"
+git add 'retention.sql'
+git commit -q -m 'Add cohort retention query'

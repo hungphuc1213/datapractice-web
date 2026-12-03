@@ -1,0 +1,7 @@
+slug: groupby-split-apply-combine
+title: "GroupBy & Aggregation"
+order: 103
+course: python
+description: "groupby with one or several keys, named aggregation, size vs count, transform for group-level columns, filter on groups, value_counts(normalize=True), nunique and idxmax."
+title_vi: "GroupBy & tổng hợp dữ liệu"
+description_vi: "groupby theo một hoặc nhiều khóa, named aggregation, size và count, transform để tạo cột cấp nhóm, filter theo nhóm, value_counts(normalize=True), nunique và idxmax."

@@ -1,0 +1,73 @@
+# problems/story-narrative-techniques/quizzes/story-narrative-techniques-quiz-2.yaml
+slug: story-narrative-techniques-quiz-2
+title: 'Practice: storyboard'
+title_vi: 'Luyện tập: storyboard'
+questions:
+- kind: order
+  prompt: 'Storyboard: order the 6 slide titles to lead with the ending.'
+  prompt_vi: 'Storyboard: sắp 6 tiêu đề slide theo mạch lead with the ending.'
+  items:
+  - Shift 20% of the push budget to onboarding to cut early churn by a third
+  - 60% of new players quit before level 5
+  - Players from push notifications quit twice as often
+  - Players who finish the tutorial stay 3× longer
+  - A shorter tutorial test raised day-7 retention by 9 points
+  - 'Plan: roll out in July, review churn weekly'
+  code: false
+  explanation: Recommendation first, then the evidence in a logical order, then the plan.
+  explanation_vi: Đề xuất trước, rồi bằng chứng theo thứ tự hợp lý, rồi kế hoạch.
+  items_vi:
+  - Chuyển 20% ngân sách push sang onboarding để giảm một phần ba churn nhóm mới
+  - 60% người chơi mới bỏ cuộc trước level 5
+  - Người chơi đến từ push bỏ cuộc nhiều gấp đôi
+  - Người hoàn thành tutorial ở lại lâu gấp 3 lần
+  - Thử nghiệm tutorial ngắn hơn tăng retention ngày 7 thêm 9 điểm
+  - 'Kế hoạch: triển khai trong tháng 7, review churn hằng tuần'
+- prompt: 'Vũng Tàu: 6% of revenue, +43% growth vs +8% for the chain. This is a:'
+  prompt_vi: 'Vũng Tàu: 6% doanh thu, tăng 43% so với 8% của cả chuỗi. Đây là:'
+  options: &id001
+  - Divergence
+  - Hidden gem
+  - Mix effect
+  - Seasonality
+  options_vi: *id001
+  answer: 1
+  explanation: 'The correct answer is: Hidden gem.'
+  explanation_vi: 'Đáp án đúng: Hidden gem.'
+- prompt: Reading only the titles, the story jumps from "Q2 sales" to "Thank you". What fails?
+  prompt_vi: Chỉ đọc tiêu đề, câu chuyện nhảy từ "Doanh số Q2" sang "Cảm ơn". Điều gì không đạt?
+  options: &id002
+  - Vertical logic
+  - Horizontal logic
+  - Colour
+  - Font
+  options_vi: *id002
+  answer: 1
+  explanation: 'The correct answer is: Horizontal logic.'
+  explanation_vi: 'Đáp án đúng: Horizontal logic.'
+- prompt: 'An audit committee wants to check how you reached a number. Best flow:'
+  prompt_vi: 'Ủy ban kiểm toán muốn kiểm tra cách bạn có được con số. Mạch kể tốt nhất:'
+  options:
+  - Lead with the ending
+  - Chronological (method then result)
+  - No structure
+  - Only the conclusion
+  options_vi:
+  - Lead with the ending
+  - Theo trình tự (phương pháp rồi kết quả)
+  - Không cấu trúc
+  - Chỉ kết luận
+  answer: 1
+  explanation: 'The correct answer is: Chronological (method then result).'
+  explanation_vi: 'Đáp án đúng: Theo trình tự (phương pháp rồi kết quả).'
+- prompt: A slide titled "Mobile drives the decline" shows a chart of desktop traffic only. What fails?
+  prompt_vi: Slide có tiêu đề "Mobile gây ra mức giảm" chỉ hiện biểu đồ traffic desktop. Điều gì không đạt?
+  options: &id003
+  - Horizontal logic
+  - Vertical logic
+  - Big idea
+  - SCQA
+  options_vi: *id003
+  answer: 1
+  explanation: The content does not prove the title.
+  explanation_vi: Nội dung không chứng minh tiêu đề.

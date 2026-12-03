@@ -1,0 +1,36 @@
+slug: python-751-top-3-prices
+title: "Top 3 Prices"
+title_vi: "3 mức giá cao nhất"
+type: python
+difficulty: easy
+tags:
+- lists
+- sorting
+- slicing
+timeout_s: 5
+tables:
+  prices:
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: top3
+    args:
+      prices: list
+    check_mutation: true
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

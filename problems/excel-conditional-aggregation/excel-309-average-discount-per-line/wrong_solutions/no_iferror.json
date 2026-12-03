@@ -1,0 +1,7 @@
+{
+  "bug": "Does not catch the error -> a line without any discount shows #DIV/0! instead of 0",
+  "bug_vi": "Không bắt lỗi -> dòng không có giảm giá nào hiện #DIV/0! thay vì 0",
+  "B2": "=ROUND(AVERAGEIFS(sales!$I$2:$I$31,sales!$E$2:$E$31,$A2),4)",
+  "B3": "=ROUND(AVERAGEIFS(sales!$I$2:$I$31,sales!$E$2:$E$31,$A3),4)",
+  "B4": "=ROUND(AVERAGEIFS(sales!$I$2:$I$31,sales!$E$2:$E$31,$A4),4)"
+}

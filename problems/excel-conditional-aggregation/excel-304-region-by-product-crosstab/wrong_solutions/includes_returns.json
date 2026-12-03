@@ -1,0 +1,16 @@
+{
+  "bug": "Keeps returned sales -> returned goods are not revenue",
+  "bug_vi": "Giữ cả giao dịch bị trả -> hàng bị trả lại không phải doanh thu",
+  "B2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$E$2:$E$31,B$1)",
+  "C2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$E$2:$E$31,C$1)",
+  "D2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$E$2:$E$31,D$1)",
+  "B3": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$E$2:$E$31,B$1)",
+  "C3": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$E$2:$E$31,C$1)",
+  "D3": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$E$2:$E$31,D$1)",
+  "B4": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$E$2:$E$31,B$1)",
+  "C4": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$E$2:$E$31,C$1)",
+  "D4": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$E$2:$E$31,D$1)",
+  "B5": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$E$2:$E$31,B$1)",
+  "C5": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$E$2:$E$31,C$1)",
+  "D5": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$E$2:$E$31,D$1)"
+}

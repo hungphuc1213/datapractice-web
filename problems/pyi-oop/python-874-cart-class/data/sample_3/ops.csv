@@ -1,0 +1,10 @@
+op,sku,price,qty
+add,TOKEN,300000,1
+add,TOKEN,300000,2
+remove,SIM,50000,1
+add,CASE,80000,1
+remove,CARD,120000,2
+remove,TOKEN,300000,2
+add,CASE,80000,1
+add,CASE,80000,2
+add,CASE,80000,3

@@ -1,0 +1,80 @@
+# problems/excel-essentials/quizzes/excel-essentials-quiz-2.yaml
+slug: excel-essentials-quiz-2
+title: Basic functions & rounding
+title_vi: Hàm cơ bản & làm tròn
+questions:
+- prompt: "B2:B5 holds 100, (blank), 200, 300. What does =AVERAGE(B2:B5) return?"
+  prompt_vi: "B2:B5 chứa 100, (trống), 200, 300. =AVERAGE(B2:B5) trả về bao nhiêu?"
+  options:
+  - "150"
+  - "200"
+  - "600"
+  - "#DIV/0!"
+  options_vi:
+  - "150"
+  - "200"
+  - "600"
+  - "#DIV/0!"
+  answer: 1
+  explanation: AVERAGE ignores the blank cell, so it divides 600 by 3 numbers.
+  explanation_vi: AVERAGE bỏ qua ô trống nên lấy 600 chia cho 3 số.
+- prompt: "A1:A5 holds week, 10, (blank), 30, 40 (the first cell is the header text). What do =COUNT(A1:A5) and =COUNTA(A1:A5) return?"
+  prompt_vi: "A1:A5 chứa week, 10, (trống), 30, 40 (ô đầu là chữ header). =COUNT(A1:A5) và =COUNTA(A1:A5) trả về gì?"
+  options:
+  - 3 and 4
+  - 4 and 4
+  - 3 and 5
+  - 4 and 5
+  options_vi:
+  - 3 và 4
+  - 4 và 4
+  - 3 và 5
+  - 4 và 5
+  answer: 0
+  explanation: COUNT counts the 3 numbers; COUNTA counts every non-empty cell, the header text included (4). The blank is counted by neither.
+  explanation_vi: COUNT đếm 3 ô chứa số; COUNTA đếm mọi ô không trống, kể cả chữ header (4). Ô trống không được hàm nào đếm.
+- prompt: "What does =ROUND(1234567, -3) return?"
+  prompt_vi: "=ROUND(1234567, -3) trả về gì?"
+  options:
+  - "1234567.000"
+  - "1234000"
+  - "1235000"
+  - "1230000"
+  options_vi:
+  - "1234567.000"
+  - "1234000"
+  - "1235000"
+  - "1230000"
+  answer: 2
+  explanation: A negative number of digits rounds to the left of the decimal point; -3 rounds to the nearest thousand, and 567 rounds up.
+  explanation_vi: Số chữ số âm làm tròn về bên trái dấu thập phân; -3 làm tròn tới hàng nghìn, và 567 được làm tròn lên.
+- prompt: "Quantities are in B2:B4 and unit costs in C2:C4. Which formula gives the total inventory value Σ quantity × cost in one cell?"
+  prompt_vi: "Số lượng ở B2:B4, giá vốn ở C2:C4. Công thức nào cho tổng giá trị tồn kho Σ số lượng × giá vốn trong một ô?"
+  options:
+  - =SUM(B2:B4)*SUM(C2:C4)
+  - =SUMPRODUCT(B2:B4,C2:C4)
+  - =PRODUCT(B2:C4)
+  - =SUM(B2:C4)
+  options_vi:
+  - =SUM(B2:B4)*SUM(C2:C4)
+  - =SUMPRODUCT(B2:B4,C2:C4)
+  - =PRODUCT(B2:C4)
+  - =SUM(B2:C4)
+  answer: 1
+  explanation: SUMPRODUCT multiplies row by row, then adds. Multiplying the two totals mixes products together.
+  explanation_vi: SUMPRODUCT nhân theo từng dòng rồi cộng. Nhân hai tổng sẽ trộn lẫn các sản phẩm với nhau.
+- prompt: "Product X has 1 unit at cost 10, product Y has 99 units at cost 20. What is the weighted average cost of one unit in stock?"
+  prompt_vi: "Sản phẩm X còn 1 đơn vị giá vốn 10, sản phẩm Y còn 99 đơn vị giá vốn 20. Giá vốn bình quân có trọng số của một đơn vị tồn kho là bao nhiêu?"
+  options:
+  - "15"
+  - "19.9"
+  - "20"
+  - "10"
+  options_vi:
+  - "15"
+  - "19.9"
+  - "20"
+  - "10"
+  answer: 1
+  explanation: (1 × 10 + 99 × 20) / 100 = 1990 / 100 = 19.9. The simple average 15 ignores how many units each product has.
+  explanation_vi: (1 × 10 + 99 × 20) / 100 = 1990 / 100 = 19.9. Trung bình cộng 15 bỏ qua số lượng của từng sản phẩm.

@@ -1,0 +1,8 @@
+# problems/pyb-strings/topic.yaml
+slug: pyb-strings
+title: Working with Strings
+order: 702
+course: pyb
+description: Indexes and slices, strip / split / join / replace, f-strings and number formatting for business text.
+title_vi: Làm việc với chuỗi
+description_vi: Chỉ số và cắt chuỗi, strip / split / join / replace, f-string và định dạng số cho dữ liệu văn bản.

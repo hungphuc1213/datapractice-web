@@ -1,0 +1,8 @@
+{
+  "bug": "Does not round -> the average ticket is shown to the cent",
+  "bug_vi": "Không làm tròn -> giá trị trung bình hiển thị tới cent",
+  "B2": "=COUNTIFS(sales!$D$2:$D$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "C2": "=AVERAGEIFS(sales!$H$2:$H$31,sales!$D$2:$D$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "B3": "=COUNTIFS(sales!$D$2:$D$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "C3": "=AVERAGEIFS(sales!$H$2:$H$31,sales!$D$2:$D$31,$A3,sales!$J$2:$J$31,\"No\")"
+}

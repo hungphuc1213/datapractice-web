@@ -1,44 +1,76 @@
 # packages/grader/grader/excel/compare.py
-"""Excel checker, Python side (architecture §2.1, §7). STUB.
+"""Excel judging, Python side (architecture §2.1, §7).
 
-Execution happens in Node (`sandboxes/excel/run.mjs`, HyperFormula) and produces
-`result.json` with the values of `checker.target_cells`. Judging will live here:
+The answer table itself is compared like any SQL / Python result (`grader.compare.compare_frames`
+on the frame built by `grader.runners.excel`). What is specific to Excel lives here:
 
-  - compare_cells(): compare actual vs expected target-cell values with the same numeric /
-    NULL rules as `grader.compare` (float_tolerance, null_equals_zero).
-  - check_required_functions(): verify each formula's AST uses the functions listed in
-    `checker.required_functions` (e.g. VLOOKUP, SUMIFS); an unparsable formula => CE.
+  - used_functions(): function names called in a formula (string literals ignored)
+  - missing_functions(): functions of `checker.required_functions` the answer never calls
+  - required_functions_explanation(): learner reason `{code: "required_functions", params: {missing}}`
 
-Both are blocked on Open decision #4 (format of template.json, how test data is placed in the
-sheet, solution_formulas.json, target_cells). Until then they raise NotImplementedError so no
-Excel problem can be graded by accident.
+Function names are part of the public statement, so the reason is safe for hidden tests.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+import json
+import re
+from collections.abc import Iterable
 from typing import Any
 
-from grader.spec import CheckerConfig
-from grader.verdict import Verdict
-
-_MESSAGE = (
-    "Excel checker is not implemented yet: the Excel problem format is Open decision #4 in "
-    "architecture.md (template.json, data placement, solution_formulas.json, target_cells)."
-)
+_STRING_RE = re.compile(r'"(?:[^"]|"")*"')
+_SHEET_QUOTED_RE = re.compile(r"'(?:[^']|'')*'!")
+_CALL_RE = re.compile(r"(?<![A-Za-z0-9_.!])([A-Za-z_][A-Za-z0-9_.]*)\s*\(")
+_PREFIXES = ("_XLFN._XLWS.", "_XLFN.", "_XLWS.")
 
 
-def compare_cells(
-    actual: Mapping[str, Any],
-    expected: Mapping[str, Any],
-    cfg: CheckerConfig,
-    *,
-    include_details: bool = False,
-) -> tuple[Verdict, str]:
-    """Compare `{cell_ref: value}` maps for `cfg.target_cells`. Not implemented yet."""
-    raise NotImplementedError(_MESSAGE)
+def canonical_function(name: str) -> str:
+    """Upper-case name without Excel's `_xlfn.` storage prefixes."""
+    upper = name.strip().upper()
+    for prefix in _PREFIXES:
+        if upper.startswith(prefix):
+            return upper[len(prefix) :]
+    return upper
 
 
-def check_required_functions(formulas: Mapping[str, str], required: list[str]) -> tuple[Verdict, str]:
-    """Check that the learner's formulas use every function in `required`. Not implemented yet."""
-    raise NotImplementedError(_MESSAGE)
+def used_functions(formula: str) -> set[str]:
+    """Function names called in one formula (`=SUMIFS(a, IF(b, 1, 0))` -> {"SUMIFS", "IF"})."""
+    text = formula.strip()
+    if not text.startswith("="):
+        return set()
+    text = _STRING_RE.sub('""', text)
+    text = _SHEET_QUOTED_RE.sub("S!", text)
+    return {canonical_function(m.group(1)) for m in _CALL_RE.finditer(text)}
+
+
+def formulas_of(code: str) -> list[str]:
+    """Formula texts of an answer `{"B2": "=..."}`; [] when the answer is not a JSON object."""
+    try:
+        data = json.loads(code) if code.strip() else {}
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(data, dict):
+        return []
+    return [v for k, v in data.items() if isinstance(v, str) and k not in ("bug", "bug_vi")]
+
+
+def missing_functions(code: str, required: Iterable[str]) -> list[str]:
+    """Required functions (canonical names, statement order) that no formula of the answer calls."""
+    used: set[str] = set()
+    for formula in formulas_of(code):
+        used |= used_functions(formula)
+    return [canonical_function(f) for f in required if canonical_function(f) not in used]
+
+
+def required_functions_explanation(missing: list[str]) -> dict[str, Any]:
+    """Learner-facing reason (grader.explain format) for a missing required function."""
+    return {"code": "required_functions", "params": {"missing": list(missing)}}
+
+
+__all__ = [
+    "canonical_function",
+    "formulas_of",
+    "missing_functions",
+    "required_functions_explanation",
+    "used_functions",
+]

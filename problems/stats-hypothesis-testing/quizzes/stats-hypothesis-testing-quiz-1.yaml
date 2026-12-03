@@ -1,0 +1,80 @@
+# problems/stats-hypothesis-testing/quizzes/stats-hypothesis-testing-quiz-1.yaml
+slug: stats-hypothesis-testing-quiz-1
+title: Hypotheses, p-values, errors
+title_vi: Giả thuyết, p-value, sai lầm
+questions:
+- prompt: What is a p-value?
+  prompt_vi: p-value là gì?
+  options:
+  - The probability that H1 is true
+  - The size of the effect
+  - The probability that H0 is true
+  - The probability of a result at least this extreme if H0 were true
+  options_vi:
+  - Xác suất H1 đúng
+  - Độ lớn của tác động
+  - Xác suất H0 đúng
+  - Xác suất có kết quả ít nhất cực đoan như vậy nếu H0 đúng
+  answer: 3
+  explanation: It is computed assuming H0, so it says nothing directly about the probability of H0 itself.
+  explanation_vi: p-value được tính khi giả định H0 đúng, nên không trực tiếp nói gì về xác suất của chính H0.
+- prompt: A type I error is…
+  prompt_vi: Sai lầm loại I là…
+  options:
+  - keeping H0 when it is false (false negative)
+  - a calculation mistake
+  - rejecting H0 when it is true (false positive)
+  - using the wrong test
+  options_vi:
+  - giữ H0 khi H0 sai (âm tính giả)
+  - lỗi tính toán
+  - bác bỏ H0 khi H0 đúng (dương tính giả)
+  - dùng sai phép kiểm định
+  answer: 2
+  explanation: Its probability is the significance level α.
+  explanation_vi: Xác suất của nó chính là mức ý nghĩa α.
+- prompt: How do you increase the power of a test?
+  prompt_vi: Làm sao tăng power của một phép kiểm định?
+  options:
+  - Use a smaller sample
+  - Collect a larger sample
+  - Lower α from 0.05 to 0.01
+  - Look at the data before writing H1
+  options_vi:
+  - Dùng mẫu nhỏ hơn
+  - Thu thập mẫu lớn hơn
+  - Giảm α từ 0,05 xuống 0,01
+  - Xem dữ liệu trước khi viết H1
+  answer: 1
+  explanation: More data reduces noise and makes real effects easier to detect; a lower α reduces power.
+  explanation_vi: Nhiều dữ liệu hơn giảm nhiễu và giúp phát hiện tác động thật dễ hơn; giảm α làm power giảm.
+- prompt: Which test fits 'Are sales channel and payment method related?'
+  prompt_vi: Phép kiểm định nào phù hợp với câu hỏi 'Kênh bán và phương thức thanh toán có liên quan không?'
+  options:
+  - Chi-square test of independence
+  - z-test for one mean
+  - Pearson correlation
+  - Two-sample t-test
+  options_vi:
+  - Kiểm định chi-square về tính độc lập
+  - z-test cho một mean
+  - Tương quan Pearson
+  - t-test hai mẫu
+  answer: 0
+  explanation: Both variables are categorical; a t-test compares means of a numeric variable.
+  explanation_vi: Cả hai biến đều là phân loại; t-test so sánh mean của một biến số.
+- prompt: With 2 million users, a 0.01 percentage-point difference is statistically significant. What should you conclude?
+  prompt_vi: Với 2 triệu người dùng, chênh lệch 0,01 điểm phần trăm có ý nghĩa thống kê. Bạn nên kết luận gì?
+  options:
+  - Ship it, significance proves it matters
+  - Check whether the effect is large enough to matter for the business
+  - The test is wrong
+  - Collect more data
+  options_vi:
+  - Tung ra luôn vì có ý nghĩa thống kê là đủ
+  - Kiểm tra xem tác động có đủ lớn để có ý nghĩa với kinh doanh không
+  - Phép kiểm định bị sai
+  - Thu thập thêm dữ liệu
+  answer: 1
+  explanation: Statistical significance is not practical importance; huge samples make tiny effects significant.
+  explanation_vi: Ý nghĩa thống kê không phải là tầm quan trọng thực tế; mẫu rất lớn làm tác động nhỏ xíu cũng có ý nghĩa.

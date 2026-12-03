@@ -1,0 +1,33 @@
+slug: sql-605-running-streams-per-artist
+title: "Cumulative Streams per Artist"
+title_vi: "Lượt nghe lũy kế theo nghệ sĩ"
+type: sql
+difficulty: medium
+tags: [window-function, running-total, window-frame, rows-between, partition-by, inner-join]
+dialect: postgres
+timeout_s: 5
+tables:
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+  monthly_stats:
+    track_id: INTEGER
+    month: DATE
+    streams: BIGINT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

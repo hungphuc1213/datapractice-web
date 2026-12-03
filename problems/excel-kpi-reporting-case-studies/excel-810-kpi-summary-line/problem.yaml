@@ -1,0 +1,51 @@
+slug: excel-810-kpi-summary-line
+title: "One-line KPI Summary (Case Study)"
+title_vi: "Dòng tóm tắt KPI (tình huống tổng hợp)"
+type: excel
+difficulty: hard
+tags:
+- index
+- match
+- weighted-average
+- kpi
+timeout_s: 10
+tables:
+  monthly:
+    month: DATE
+    visitors: INTEGER
+    orders: INTEGER
+    revenue: NUMERIC(10,2)
+    marketing_cost: NUMERIC(10,2)
+    new_customers: INTEGER
+    active_start: INTEGER
+    churned: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - INDEX
+  - MATCH
+  - MAX
+  target_cells:
+  - A1:D2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - first_quarter
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - max_value
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - average_of_rates

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product_id",
+    "B1": "price_with_vat"
+  },
+  "editable": [
+    "A2:B11"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

@@ -1,0 +1,36 @@
+slug: python-410-tier-performance-report
+title: "Performance Report by Seller Tier"
+title_vi: "Báo cáo hiệu quả theo hạng người bán"
+type: python
+difficulty: hard
+tags: [groupby, named-agg, map, transform]
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    seller_id: INTEGER
+    category: TEXT
+    order_date: DATE
+    items: INTEGER
+    gross_amount: NUMERIC(12,2)
+    discount: NUMERIC(12,2)
+    status: TEXT
+  sellers:
+    seller_id: INTEGER
+    seller_name: TEXT
+    country: TEXT
+    joined_date: DATE
+    tier: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

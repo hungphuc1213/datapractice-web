@@ -1,0 +1,8 @@
+# problems/git-history-tools/topic.yaml
+slug: git-history-tools
+title: Rebase, Stash, Cherry-pick & Tags
+order: 1106
+course: git
+description: Park work with stash, copy one commit with cherry-pick, rebase a feature branch and tag a release.
+title_vi: Rebase, stash, cherry-pick & tag
+description_vi: Cất tạm thay đổi bằng stash, chép một commit bằng cherry-pick, rebase nhánh feature và gắn tag phát hành.

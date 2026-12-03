@@ -21,7 +21,7 @@ def test_first_failing_verdict_in_order_wins() -> None:
         [_r("visible", Verdict.AC, 1, False), _r("hidden_1", Verdict.TLE, 2), _r("hidden_2", Verdict.WA, 2)]
     )
     assert agg.verdict is Verdict.TLE
-    assert agg.score == 20.0
+    assert agg.score == 33.0  # 1 of 3 tests (weights are ignored)
 
 
 def test_wa_then_re() -> None:
@@ -33,7 +33,7 @@ def test_wa_then_re() -> None:
 def test_ce_beats_earlier_failures() -> None:
     agg = aggregate([_r("visible", Verdict.WA, 1, False), _r("hidden_1", Verdict.CE, 2), _r("hidden_2", Verdict.AC, 2)])
     assert agg.verdict is Verdict.CE
-    assert agg.score == 40.0
+    assert agg.score == 33.0
 
 
 def test_se_beats_everything() -> None:
@@ -41,9 +41,13 @@ def test_se_beats_everything() -> None:
     assert agg.verdict is Verdict.SE
 
 
-def test_score_uses_weights_and_rounds() -> None:
-    agg = aggregate([_r("visible", Verdict.AC, 1, False), _r("hidden_1", Verdict.WA, 1), _r("hidden_2", Verdict.WA, 1)])
-    assert agg.score == 33.33
+def test_score_counts_tests_and_rounds_down() -> None:
+    agg = aggregate([_r("visible", Verdict.AC, 1, False), _r("hidden_1", Verdict.WA, 2), _r("hidden_2", Verdict.WA, 2)])
+    assert agg.score == 33.0
+    agg = aggregate([_r("visible", Verdict.AC, 1, False), _r("hidden_1", Verdict.AC, 2), _r("hidden_2", Verdict.WA, 2)])
+    assert agg.score == 66.0  # 2 of 3, floor (not 66.67, not weighted 60)
+    agg = aggregate([_r("visible", Verdict.WA, 1, False), _r("hidden_1", Verdict.RE, 2), _r("hidden_2", Verdict.TLE, 2)])
+    assert agg.score == 0.0
 
 
 def test_mle_is_a_normal_failure() -> None:

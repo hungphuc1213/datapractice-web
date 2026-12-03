@@ -1,0 +1,79 @@
+# problems/git-basics/quizzes/git-basics-quiz-2.yaml
+slug: git-basics-quiz-2
+title: 'Git basics: applied cases'
+title_vi: 'Git cơ bản: tình huống'
+questions:
+- prompt: Your folder has `report.sql`, `README.md` and `scratch.txt` (untracked). You want to commit only the first two. Which commands are right?
+  prompt_vi: Thư mục có `report.sql`, `README.md` và `scratch.txt` (untracked). Bạn chỉ muốn commit hai file đầu. Lệnh nào đúng?
+  options:
+  - git add report.sql README.md, then git commit -m "Add revenue report"
+  - git add ., then git commit -m "Add revenue report"
+  - git commit -m "Add revenue report" report.sql
+  - git push report.sql README.md
+  options_vi:
+  - git add report.sql README.md, rồi git commit -m "Add revenue report"
+  - git add ., rồi git commit -m "Add revenue report"
+  - git commit -m "Add revenue report" report.sql
+  - git push report.sql README.md
+  answer: 0
+  explanation: Name the files you want to stage; `git add .` would include the scratch file.
+  explanation_vi: Liệt kê đúng file cần stage; `git add .` sẽ kéo theo cả file nháp.
+- prompt: You run `echo "-- reviewed" > report.sql` on a file that had 20 lines. What happens?
+  prompt_vi: Bạn chạy `echo "-- reviewed" > report.sql` trên một file đang có 20 dòng. Điều gì xảy ra?
+  options:
+  - The file is replaced by a single line
+  - The line is appended after line 20
+  - Git stages the change automatically
+  - Nothing, git blocks it
+  options_vi:
+  - File bị thay bằng đúng một dòng
+  - Dòng được thêm vào sau dòng 20
+  - Git tự động stage thay đổi
+  - Không có gì, git chặn lại
+  answer: 0
+  explanation: '`>` overwrites; `>>` appends.'
+  explanation_vi: '`>` ghi đè; `>>` thêm vào cuối.'
+- kind: order
+  prompt: Put a normal commit cycle in order.
+  prompt_vi: Sắp xếp một vòng commit thông thường.
+  items:
+  - Edit the files
+  - git status
+  - git add <files>
+  - git diff --staged
+  - git commit -m "..."
+  code: false
+  explanation: Edit, check, stage, review what is staged, commit.
+  explanation_vi: Sửa, kiểm tra, stage, xem lại phần đã stage, commit.
+  items_vi:
+  - Sửa file
+  - git status
+  - git add <file>
+  - git diff --staged
+  - git commit -m "..."
+- prompt: Which line in `.gitignore` keeps every CSV file, in any folder, out of git?
+  prompt_vi: Dòng nào trong `.gitignore` giữ mọi file CSV, ở mọi thư mục, nằm ngoài git?
+  options: &id001
+  - '*.csv'
+  - csv
+  - /csv/
+  - .csv/
+  options_vi: *id001
+  answer: 0
+  explanation: '`*.csv` matches any file ending in .csv.'
+  explanation_vi: '`*.csv` khớp mọi file kết thúc bằng .csv.'
+- prompt: You run `git commit -m "Add churn query"` but nothing is staged. What does git do?
+  prompt_vi: Bạn chạy `git commit -m "Add churn query"` nhưng chưa stage gì. Git làm gì?
+  options:
+  - 'Refuses: "nothing added to commit"'
+  - Commits every modified file
+  - Creates an empty commit
+  - Pushes the last commit
+  options_vi:
+  - 'Từ chối: "nothing added to commit"'
+  - Commit mọi file đã sửa
+  - Tạo một commit rỗng
+  - Push commit gần nhất
+  answer: 0
+  explanation: Only staged changes are committed; stage first (or use `git commit -a` for tracked files).
+  explanation_vi: Chỉ thay đổi đã stage mới được commit; hãy stage trước (hoặc dùng `git commit -a` cho file đã theo dõi).

@@ -1,0 +1,80 @@
+# problems/fnd-data-driven/quizzes/fnd-data-driven-quiz.yaml
+slug: fnd-data-driven-quiz
+title: Data, information & insight
+title_vi: Data, information & insight
+questions:
+- prompt: Which statement is an insight, not just information?
+  prompt_vi: Câu nào là insight, không chỉ là information?
+  options:
+  - Store Q1 sold 1,240 lattes last week
+  - Latte sales fell 18% week over week
+  - The average latte price is 55,000 VND
+  - Latte sales fell because nearby offices went remote on Fridays, so move the Friday promo to Tuesday
+  options_vi:
+  - Cửa hàng Q1 bán 1.240 ly latte tuần trước
+  - Doanh số latte giảm 18% so với tuần trước
+  - Giá latte trung bình là 55.000 đồng
+  - Doanh số latte giảm vì văn phòng gần đó làm remote thứ Sáu, nên dời khuyến mãi thứ Sáu sang thứ Ba
+  answer: 3
+  explanation: An insight explains why it happened and what to do about it. The others describe what happened.
+  explanation_vi: Insight giải thích vì sao và nên làm gì. Các câu còn lại chỉ mô tả chuyện đã xảy ra.
+- prompt: '`order_id=8812, item=latte, price=55000` is an example of…'
+  prompt_vi: '`order_id=8812, item=latte, price=55000` là ví dụ của…'
+  options:
+  - a KPI
+  - information
+  - data
+  - insight
+  options_vi:
+  - một KPI
+  - information
+  - data
+  - insight
+  answer: 2
+  explanation: It is a raw record with no summary or context, so it is data.
+  explanation_vi: Đây là một bản ghi thô, chưa tổng hợp hay có ngữ cảnh, nên là data.
+- prompt: The director decides to open a new store, then asks an analyst to find numbers that support it. This is called…
+  prompt_vi: Giám đốc quyết định mở cửa hàng mới, rồi mới nhờ analyst tìm số liệu ủng hộ. Hiện tượng này gọi là…
+  options:
+  - analysis paralysis
+  - HiPPO (Highest Paid Person's Opinion)
+  - data governance
+  - data-driven decision making
+  options_vi:
+  - analysis paralysis
+  - HiPPO (ý kiến của người lương cao nhất)
+  - data governance
+  - ra quyết định dựa trên dữ liệu
+  answer: 1
+  explanation: 'The decision came first and data is used only to justify it: the HiPPO pattern.'
+  explanation_vi: 'Quyết định có trước, dữ liệu chỉ dùng để biện minh: đó là kiểu HiPPO.'
+- prompt: A company has a central warehouse, agreed KPI definitions and self-service dashboards, but rarely explains why metrics move. Which maturity stage fits best?
+  prompt_vi: Một công ty có warehouse tập trung, KPI có định nghĩa thống nhất và dashboard tự phục vụ, nhưng hiếm khi giải thích vì sao chỉ số thay đổi. Bậc data maturity nào phù hợp nhất?
+  options:
+  - Ad hoc
+  - Reporting
+  - Centralised
+  - Data-driven culture
+  options_vi:
+  - Ad hoc
+  - Reporting
+  - Centralised
+  - Data-driven culture
+  answer: 2
+  explanation: Single source of truth and agreed definitions = Centralised. Explaining why (diagnostics, A/B tests) would be Analytical.
+  explanation_vi: Có nguồn sự thật duy nhất và định nghĩa thống nhất = Centralised. Giải thích được vì sao (chẩn đoán, A/B test) mới là Analytical.
+- prompt: Which is the best first step when someone asks "Should we open a second store in Thu Duc?"
+  prompt_vi: Khi có người hỏi "Có nên mở cửa hàng thứ hai ở Thủ Đức không?", bước đầu tiên tốt nhất là gì?
+  options:
+  - Agree on which numbers would change the decision (traffic, rent, sales of similar stores)
+  - Ask the most senior person what they think
+  - Wait until the data is perfectly clean
+  - Download every table and start building charts
+  options_vi:
+  - Thống nhất những con số nào sẽ làm thay đổi quyết định (lượng khách, giá thuê, doanh số cửa hàng tương tự)
+  - Hỏi ý kiến người có chức vụ cao nhất
+  - Chờ đến khi dữ liệu sạch hoàn hảo
+  - Tải mọi bảng về và bắt đầu vẽ biểu đồ
+  answer: 0
+  explanation: Data-driven decisions start by agreeing on the evidence that matters, before looking at the data.
+  explanation_vi: Quyết định dựa trên dữ liệu bắt đầu bằng việc thống nhất bằng chứng nào quan trọng, trước khi xem dữ liệu.

@@ -9,6 +9,7 @@ schema drops those fields for hidden tests anyway (architecture §8).
 from __future__ import annotations
 
 import datetime as dt
+import json
 import uuid
 from typing import Any
 
@@ -16,11 +17,12 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.catalog import TableData
-from app.schemas.submissions import SubmissionListItem, SubmissionOut, TestResultOut
+from app.schemas.submissions import Diagnosis, SubmissionListItem, SubmissionOut, TestReason, TestResultOut
+from app.services.catalog import loc, test_cases
 
 PROBLEM_FOR_SUBMIT_SQL = text(
     """
-    SELECT p.id, p.version
+    SELECT p.id, p.version, t.slug AS topic_slug
     FROM problems p JOIN topics t ON t.id = p.topic_id AND t.is_published
     WHERE p.slug = :slug AND p.is_published
     """
@@ -44,7 +46,8 @@ INSERT_SQL = text(
 GET_SQL = text(
     """
     SELECT s.id, s.user_id, s.mode, s.status, s.verdict, s.score, s.runtime_ms, s.error,
-           s.problem_version, s.code, s.created_at, s.finished_at, p.slug AS problem_slug
+           s.problem_version, s.code, s.created_at, s.finished_at, s.diagnosis, p.slug AS problem_slug,
+           p.tests_info
     FROM submissions s JOIN problems p ON p.id = s.problem_id
     WHERE s.id = :id
     """
@@ -52,17 +55,22 @@ GET_SQL = text(
 
 RESULTS_SQL = text(
     """
-    SELECT test_id, hidden, verdict, runtime_ms, output, error
+    SELECT test_id, hidden, verdict, runtime_ms, output, error, reason
     FROM submission_test_results WHERE submission_id = :id ORDER BY id
     """
 )
 
 # Keyset pagination on created_at; nullable filters cast so asyncpg infers a type for NULL.
 LIST_SQL = text(
-    """
-    SELECT s.id, s.mode, s.status, s.verdict, s.score, s.created_at, p.slug AS problem_slug
-    FROM submissions s JOIN problems p ON p.id = s.problem_id
+    f"""
+    SELECT s.id, s.mode, s.status, s.verdict, s.score, s.runtime_ms, s.created_at,
+           p.slug AS problem_slug, {loc("p.title", "p.title_vi")} AS problem_title, p.difficulty,
+           t.slug AS topic_slug, {loc("t.title", "t.title_vi")} AS topic_title
+    FROM submissions s
+    JOIN problems p ON p.id = s.problem_id
+    JOIN topics t ON t.id = p.topic_id
     WHERE s.user_id = :user_id
+      AND p.is_published
       AND (CAST(:slug AS text) IS NULL OR p.slug = CAST(:slug AS text))
       AND (CAST(:mode AS text) IS NULL OR s.mode = CAST(:mode AS text))
       AND (CAST(:before AS timestamptz) IS NULL OR s.created_at < CAST(:before AS timestamptz))
@@ -72,9 +80,10 @@ LIST_SQL = text(
 )
 
 
-async def find_problem(session: AsyncSession, slug: str) -> tuple[int, str] | None:
+async def find_problem(session: AsyncSession, slug: str) -> tuple[int, str, str] | None:
+    """(problem id, version, topic slug) of a published problem."""
     row = (await session.execute(PROBLEM_FOR_SUBMIT_SQL, {"slug": slug})).first()
-    return (row.id, row.version) if row else None
+    return (row.id, row.version, row.topic_slug) if row else None
 
 
 async def pending_count(session: AsyncSession, user_id: uuid.UUID, problem_id: int) -> int:
@@ -105,6 +114,16 @@ async def mark_failed(session: AsyncSession, submission_id: uuid.UUID, error: st
     await session.commit()
 
 
+GRADED_VERDICTS = {"AC", "WA"}
+
+
+def public_verdict(mode: str, verdict: str | None) -> str | None:
+    """Run is not graded: hide AC/WA, keep execution errors (CE/RE/TLE/MLE/SE)."""
+    if mode == "run" and verdict in GRADED_VERDICTS:
+        return None
+    return verdict
+
+
 def _table(value: Any) -> TableData | None:
     if not isinstance(value, dict):
         return None
@@ -115,33 +134,75 @@ def _table(value: Any) -> TableData | None:
     )
 
 
+_REASON_PARAMS = {"expected", "got", "missing", "extra", "direction", "columns", "hint"}
+
+
+def _reason(mode: str, raw: Any) -> TestReason | None:
+    """Data-free reason of one test (grader.explain). Run is not graded, so no reason there.
+
+    Only whitelisted params pass, so a future worker bug cannot leak anything else.
+    """
+    if mode != "submit" or not raw:
+        return None
+    data = raw if isinstance(raw, dict) else json.loads(raw)
+    params = {k: v for k, v in (data.get("params") or {}).items() if k in _REASON_PARAMS}
+    return TestReason(code=str(data.get("code", "")), params=params)
+
+
+def _diagnosis(mode: str, verdict: str | None, raw: Any, lang: str = "en") -> Diagnosis | None:
+    """Only for graded (submit) answers that are not accepted; Run stays ungraded.
+
+    The worker stores the author's notes in both languages (mistake / mistake_vi, pitfalls /
+    pitfalls_vi); hints carry code + params and the web renders them in the learner's language.
+    """
+    if mode != "submit" or verdict in (None, "AC") or not raw:
+        return None
+    data = dict(raw if isinstance(raw, dict) else json.loads(raw))
+    mistake_vi = data.pop("mistake_vi", None)
+    pitfalls_vi = data.pop("pitfalls_vi", None)
+    if lang == "vi":
+        if mistake_vi:
+            data["mistake"] = mistake_vi
+        if pitfalls_vi and len(pitfalls_vi) == len(data.get("pitfalls") or []):
+            data["pitfalls"] = [vi or en for vi, en in zip(pitfalls_vi, data["pitfalls"], strict=True)]
+    try:
+        return Diagnosis.model_validate(data)
+    except ValueError:
+        return None
+
+
 async def get(
-    session: AsyncSession, submission_id: uuid.UUID, poll_after_ms: int
+    session: AsyncSession, submission_id: uuid.UUID, poll_after_ms: int, lang: str = "en"
 ) -> tuple[uuid.UUID, SubmissionOut] | None:
     """(owner_id, submission) or None."""
     row = (await session.execute(GET_SQL, {"id": submission_id})).first()
     if row is None:
         return None
     results = (await session.execute(RESULTS_SQL, {"id": submission_id})).all()
+    info = test_cases(row.tests_info, lang)
     tests = [
         TestResultOut(
             test_id=r.test_id,
             hidden=r.hidden,
-            verdict=r.verdict,
+            verdict=public_verdict(row.mode, r.verdict),
             runtime_ms=r.runtime_ms,
             output=None if r.hidden else _table(r.output),
             error=None if r.hidden else r.error,
+            reason=_reason(row.mode, r.reason),
+            number=info[r.test_id].number if r.test_id in info else i,
+            checks=info[r.test_id].checks if r.test_id in info else [],
         )
-        for r in results
+        for i, r in enumerate(results, start=1)
     ]
     pending = row.status in ("queued", "running")
     out = SubmissionOut(
         id=row.id,
         mode=row.mode,
         status=row.status,
-        verdict=row.verdict,
-        score=row.score,
+        verdict=public_verdict(row.mode, row.verdict),
+        score=None if row.mode == "run" else row.score,
         runtime_ms=row.runtime_ms,
+        diagnosis=_diagnosis(row.mode, row.verdict, row.diagnosis, lang),
         error=row.error,
         problem_slug=row.problem_slug,
         problem_version=row.problem_version,
@@ -162,10 +223,12 @@ async def list_for_user(
     mode: str | None,
     before: dt.datetime | None,
     limit: int,
+    lang: str = "en",
 ) -> list[SubmissionListItem]:
     rows = (
         await session.execute(
-            LIST_SQL, {"user_id": user_id, "slug": slug, "mode": mode, "before": before, "limit": limit}
+            LIST_SQL,
+            {"user_id": user_id, "slug": slug, "mode": mode, "before": before, "limit": limit, "lang": lang},
         )
     ).all()
     return [
@@ -173,9 +236,14 @@ async def list_for_user(
             id=r.id,
             mode=r.mode,
             status=r.status,
-            verdict=r.verdict,
-            score=r.score,
+            verdict=public_verdict(r.mode, r.verdict),
+            score=None if r.mode == "run" else r.score,
             problem_slug=r.problem_slug,
+            problem_title=r.problem_title,
+            difficulty=r.difficulty,
+            topic_slug=r.topic_slug,
+            topic_title=r.topic_title,
+            runtime_ms=r.runtime_ms,
             created_at=r.created_at,
         )
         for r in rows

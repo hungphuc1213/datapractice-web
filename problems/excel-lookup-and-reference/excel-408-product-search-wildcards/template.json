@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product_code",
+    "B1": "unit_price"
+  },
+  "editable": [
+    "A2:B2"
+  ]
+}

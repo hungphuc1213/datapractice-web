@@ -1,0 +1,64 @@
+# problems/pyb-strings/quizzes/pyb-strings-quiz-1.yaml
+slug: pyb-strings-quiz-1
+title: Strings
+title_vi: Chuỗi
+questions:
+- prompt: '`"HCM-00123-B"[:3]` returns:'
+  prompt_vi: '`"HCM-00123-B"[:3]` trả về:'
+  options: &id001
+  - '''HCM-'''
+  - '''HCM'''
+  - '''CM-'''
+  - '''-B'''
+  options_vi: *id001
+  answer: 1
+  explanation: 'Slices stop before the end index: characters 0, 1, 2.'
+  explanation_vi: 'Cắt chuỗi dừng trước chỉ số cuối: ký tự 0, 1, 2.'
+- prompt: '`"0912345678"[-3:]` returns:'
+  prompt_vi: '`"0912345678"[-3:]` trả về:'
+  options: &id002
+  - '''091'''
+  - '''678'''
+  - '''78'''
+  - '''8'''
+  options_vi: *id002
+  answer: 1
+  explanation: 'Negative indexes count from the end: the last 3 characters.'
+  explanation_vi: 'Chỉ số âm đếm từ cuối: 3 ký tự cuối.'
+- prompt: After `name = "  an  "; name.strip()`, what is `name`?
+  prompt_vi: Sau `name = "  an  "; name.strip()`, `name` là gì?
+  options:
+  - '''an'''
+  - '''  an  '''
+  - None
+  - an error
+  options_vi:
+  - '''an'''
+  - '''  an  '''
+  - None
+  - một lỗi
+  answer: 1
+  explanation: 'Strings are immutable: strip() returns a new string, which was not stored.'
+  explanation_vi: 'Chuỗi bất biến: strip() trả về chuỗi mới nhưng không được gán lại.'
+- prompt: '`" ".join("le   van  an".split())` returns:'
+  prompt_vi: '`" ".join("le   van  an".split())` trả về:'
+  options: &id003
+  - '''le   van  an'''
+  - '''levanan'''
+  - '''le van an'''
+  - '[''le'', ''van'', ''an'']'
+  options_vi: *id003
+  answer: 2
+  explanation: split() without an argument drops every run of spaces; join glues the words with one space.
+  explanation_vi: split() không đối số bỏ mọi cụm khoảng trắng; join nối các từ bằng một khoảng trắng.
+- prompt: '`f"{1250000:,} đ"` gives:'
+  prompt_vi: '`f"{1250000:,} đ"` cho ra:'
+  options: &id004
+  - '''1250000 đ'''
+  - '''1,250,000 đ'''
+  - '''1.250.000 đ'''
+  - '''1,250,000.00 đ'''
+  options_vi: *id004
+  answer: 1
+  explanation: The `,` format spec adds a comma every three digits.
+  explanation_vi: Định dạng `,` thêm dấu phẩy mỗi ba chữ số.

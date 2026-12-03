@@ -1,0 +1,37 @@
+slug: python-726-count-a-keyword
+title: "Count a Keyword in Reviews"
+title_vi: "Đếm từ khóa trong review"
+type: python
+difficulty: medium
+tags:
+- strings
+- count
+timeout_s: 5
+tables:
+  reviews:
+    review: TEXT
+  keyword:
+    keyword: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: count_keyword
+    args:
+      reviews: list
+      keyword: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

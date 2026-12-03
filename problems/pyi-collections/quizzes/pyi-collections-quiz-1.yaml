@@ -1,0 +1,68 @@
+# problems/pyi-collections/quizzes/pyi-collections-quiz-1.yaml
+slug: pyi-collections-quiz-1
+title: collections
+title_vi: collections
+questions:
+- prompt: '`Counter(''abca'').most_common(1)` returns:'
+  prompt_vi: '`Counter(''abca'').most_common(1)` trả về:'
+  options: &id001
+  - '[(''a'', 2)]'
+  - '[''a'']'
+  - '{''a'': 2}'
+  - '[(''c'', 1)]'
+  options_vi: *id001
+  answer: 0
+  explanation: A list of (value, count) pairs.
+  explanation_vi: Một list các cặp (giá trị, số lần).
+- prompt: With `d = defaultdict(list)`, what is `d['new']` before any append?
+  prompt_vi: Với `d = defaultdict(list)`, `d['new']` là gì trước khi append?
+  options: &id002
+  - KeyError
+  - None
+  - '[]'
+  - '0'
+  options_vi: *id002
+  answer: 2
+  explanation: A missing key is created with list(), an empty list.
+  explanation_vi: Khóa chưa có được tạo bằng list(), một list rỗng.
+- prompt: 'Views [300, 200, 200, 100]: dense ranks are'
+  prompt_vi: 'Lượt xem [300, 200, 200, 100]: dense rank là'
+  options: &id003
+  - 1, 2, 3, 4
+  - 1, 2, 2, 4
+  - 1, 2, 2, 3
+  - 1, 1, 2, 3
+  options_vi: *id003
+  answer: 2
+  explanation: Equal values share a rank; the next rank follows without a gap.
+  explanation_vi: Giá trị bằng nhau cùng hạng; hạng kế tiếp liền mạch.
+- prompt: Why turn a 300-item banned list into a set before checking 3,000 views?
+  prompt_vi: Vì sao đổi list 300 tài khoản bị chặn thành set trước khi kiểm 3.000 lượt xem?
+  options:
+  - Sets keep order
+  - '`in` on a set is near-instant; on a list it scans every item'
+  - Sets remove views
+  - Lists cannot use `in`
+  options_vi:
+  - Set giữ thứ tự
+  - '`in` trên set gần như tức thì; trên list phải duyệt từng phần tử'
+  - Set loại bỏ lượt xem
+  - List không dùng được `in`
+  answer: 1
+  explanation: 3,000 × 300 comparisons become 3,000 lookups.
+  explanation_vi: 3.000 × 300 phép so sánh trở thành 3.000 lần tra cứu.
+- prompt: What does calling a function that contains `yield` return?
+  prompt_vi: Gọi một hàm có `yield` trả về gì?
+  options:
+  - A list
+  - The first value
+  - A generator object
+  - None
+  options_vi:
+  - Một list
+  - Giá trị đầu tiên
+  - Một đối tượng generator
+  - None
+  answer: 2
+  explanation: Values are produced lazily when you iterate over it.
+  explanation_vi: Giá trị được sinh ra dần khi bạn duyệt qua nó.

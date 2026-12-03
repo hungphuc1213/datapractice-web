@@ -1,0 +1,80 @@
+# problems/story-visual-storytelling/quizzes/story-visual-storytelling-quiz-2.yaml
+slug: story-visual-storytelling-quiz-2
+title: 'Practice: fix the chart story'
+title_vi: 'Luyện tập: sửa câu chuyện của biểu đồ'
+questions:
+- prompt: 'Best rewrite of "Conversion by device":'
+  prompt_vi: 'Cách viết lại tốt nhất cho "Conversion theo thiết bị":'
+  options:
+  - Conversion (by device)
+  - Mobile converts at a third of desktop
+  - Device conversion data
+  - Conversion!
+  options_vi:
+  - Conversion (theo thiết bị)
+  - Mobile chỉ chuyển đổi bằng một phần ba desktop
+  - Dữ liệu conversion thiết bị
+  - Conversion!
+  answer: 1
+  explanation: 'The correct answer is: Mobile converts at a third of desktop.'
+  explanation_vi: 'Đáp án đúng: Mobile chỉ chuyển đổi bằng một phần ba desktop.'
+- prompt: 'A chart claims "Sales doubled!" using only the two best weeks of the year. The problem:'
+  prompt_vi: 'Biểu đồ khẳng định "Doanh số tăng gấp đôi!" chỉ dùng hai tuần tốt nhất năm. Vấn đề:'
+  options:
+  - Colour
+  - Cherry-picked period
+  - Font size
+  - Too many labels
+  options_vi:
+  - Màu sắc
+  - Chọn giai đoạn có lợi
+  - Cỡ chữ
+  - Quá nhiều nhãn
+  answer: 1
+  explanation: 'The correct answer is: Cherry-picked period.'
+  explanation_vi: 'Đáp án đúng: Chọn giai đoạn có lợi.'
+- prompt: '"Satisfaction 100%!" based on 3 survey answers. What is missing?'
+  prompt_vi: '"Hài lòng 100%!" dựa trên 3 câu trả lời khảo sát. Thiếu gì?'
+  options:
+  - A brighter colour
+  - The base size (n = 3)
+  - A pie chart
+  - A logo
+  options_vi:
+  - Màu sáng hơn
+  - Cỡ mẫu (n = 3)
+  - Biểu đồ tròn
+  - Logo
+  answer: 1
+  explanation: 'The correct answer is: The base size (n = 3).'
+  explanation_vi: 'Đáp án đúng: Cỡ mẫu (n = 3).'
+- prompt: 'Same region shown blue on slide 2 and orange on slide 5. Fix:'
+  prompt_vi: 'Cùng một vùng có màu xanh ở slide 2 và màu cam ở slide 5. Cách sửa:'
+  options:
+  - Keep it
+  - Use one colour per segment throughout
+  - Use rainbow colours
+  - Remove colours
+  options_vi:
+  - Giữ nguyên
+  - Mỗi nhóm một màu cố định xuyên suốt
+  - Dùng màu cầu vồng
+  - Bỏ màu
+  answer: 1
+  explanation: 'The correct answer is: Use one colour per segment throughout.'
+  explanation_vi: 'Đáp án đúng: Mỗi nhóm một màu cố định xuyên suốt.'
+- prompt: Why add direct labels instead of a legend?
+  prompt_vi: Vì sao dùng nhãn trực tiếp thay cho chú giải?
+  options:
+  - Legends are illegal
+  - Readers do not need to look back and forth
+  - Labels are smaller
+  - No reason
+  options_vi:
+  - Chú giải bị cấm
+  - Người đọc không phải nhìn qua lại
+  - Nhãn nhỏ hơn
+  - Không có lý do
+  answer: 1
+  explanation: 'The correct answer is: Readers do not need to look back and forth.'
+  explanation_vi: 'Đáp án đúng: Người đọc không phải nhìn qua lại.'

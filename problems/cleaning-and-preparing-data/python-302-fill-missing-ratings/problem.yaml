@@ -1,0 +1,31 @@
+slug: python-302-fill-missing-ratings
+title: "Fill Missing Ratings With the Median"
+title_vi: "Điền rating bị thiếu bằng median"
+type: python
+difficulty: easy
+tags: [fillna, median]
+timeout_s: 10
+tables:
+  bookings:
+    booking_id: INTEGER
+    customer_name: TEXT
+    phone: TEXT
+    city: TEXT
+    service_type: TEXT
+    technician_id: INTEGER
+    booked_at: DATE
+    price_text: TEXT
+    technician_rating: NUMERIC(3,1)
+    status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

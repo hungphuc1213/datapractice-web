@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "window_revenue",
+    "B1": "window_orders"
+  },
+  "editable": [
+    "A2:B2"
+  ],
+  "columns": {
+    "A": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

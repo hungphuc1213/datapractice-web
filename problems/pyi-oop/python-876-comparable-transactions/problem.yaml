@@ -1,0 +1,40 @@
+slug: python-876-comparable-transactions
+title: "Comparable Transactions With dataclass"
+title_vi: "So sánh giao dịch bằng dataclass"
+type: python
+difficulty: medium
+tags:
+- dataclass
+- sorting
+timeout_s: 5
+tables:
+  txns:
+    txn_id: TEXT
+    date: TEXT
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_sort
+    args:
+      txns: records
+    required_constructs:
+    - class
+    harness: "def run_sort(txns):\n    items = [Transaction(t[\"txn_id\"], t[\"date\"], t[\"amount\"]) for t in\
+      \ txns]\n    return [x.txn_id for x in sorted(items)]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

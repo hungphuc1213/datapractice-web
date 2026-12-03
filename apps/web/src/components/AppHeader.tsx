@@ -1,26 +1,63 @@
 // apps/web/src/components/AppHeader.tsx
-import Link from "next/link";
-import { Logo } from "./Logo";
-import { UserMenu } from "./UserMenu";
+"use client";
 
-/** Header of the list pages (topics, problems, submissions). The workspace has its own bar. */
+import Link from "next/link";
+import { BookOpen, ListChecks, MessageSquare, ShoppingBag, Trophy, type LucideIcon } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useI18n, type Key } from "@/lib/i18n";
+import { HeaderActions } from "./header/HeaderActions";
+import { Logo } from "./Logo";
+import { NamePrompt } from "./NamePrompt";
+
+const NAV: { href: string; label: Key; icon: LucideIcon; also?: string[] }[] = [
+  { href: "/courses", label: "nav.courses", icon: BookOpen, also: ["/problems"] },
+  { href: "/submissions", label: "nav.submissions", icon: ListChecks },
+  { href: "/rankings", label: "nav.rankings", icon: Trophy },
+  { href: "/discuss", label: "nav.discuss", icon: MessageSquare },
+  { href: "/pricing", label: "nav.store", icon: ShoppingBag, also: ["/store"] },
+];
+
+/** Header of the site pages (courses, submissions, rankings, discuss, store). The workspace has its own bar. */
 export function AppHeader() {
+  const pathname = usePathname();
+  const { t } = useI18n();
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-        <div className="flex items-center gap-8">
-          <Logo />
-          <nav className="flex gap-5 text-sm font-medium text-slate-600">
-            <Link href="/problems" className="hover:text-slate-900">
-              Problems
-            </Link>
-            <Link href="/submissions" className="hover:text-slate-900">
-              Submissions
-            </Link>
+    <header className="sticky top-0 z-20 bg-brand-gradient print:hidden text-white shadow-md shadow-brand-900/20">
+      <div className="page-container flex h-14 items-center justify-between gap-2 sm:gap-4">
+        <div className="flex min-w-0 items-center gap-4 xl:gap-8">
+          <Logo dark className="h-7 sm:h-9" />
+          <nav className="hidden shrink-0 gap-0.5 text-sm font-medium lg:flex">
+            {NAV.map((item) => {
+              const active = [item.href, ...(item.also ?? [])].some((h) => pathname.startsWith(h));
+              return (
+                <Link key={item.href} href={item.href} data-active={active} className="nav-link whitespace-nowrap px-3 py-1.5">
+                  {t(item.label)}
+                </Link>
+              );
+            })}
           </nav>
         </div>
-        <UserMenu />
+        <HeaderActions />
       </div>
+      <NamePrompt />
+      {/* Below lg the top nav is hidden, so phones and tablets get a bottom tab bar (thumb-reachable). */}
+      <nav className="mobile-tabbar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] text-stone-500 backdrop-blur lg:hidden">
+        {NAV.map((item) => {
+          const active = [item.href, ...(item.also ?? [])].some((h) => pathname.startsWith(h));
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={`flex h-14 flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold ${active ? "text-brand-600" : "hover:text-stone-800"}`}
+            >
+              <Icon className="h-5 w-5" aria-hidden="true" />
+              <span className="max-w-full truncate px-1">{t(item.label)}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }

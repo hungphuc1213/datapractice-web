@@ -1,0 +1,26 @@
+slug: python-809-subscription-vs-one-off
+title: "Subscription vs One-Off Customers"
+title_vi: "Khách đăng ký định kỳ và khách mua lẻ"
+type: python
+difficulty: medium
+tags: [groupby, any, agg]
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+    amount_usd: NUMERIC(10,2)
+    is_subscription: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

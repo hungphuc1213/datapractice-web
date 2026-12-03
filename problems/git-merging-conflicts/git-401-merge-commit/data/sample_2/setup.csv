@@ -1,0 +1,13 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM kpi;' > 'report.sql'
+git add -A
+git commit -q -m 'Add KPI report'
+git switch -q -c feature/kpi-cards
+"printf '%s\n' 'SELECT metric, value FROM kpi_cards;' > 'cards.sql'"
+git add 'cards.sql'
+git commit -q -m 'Add revenue card'
+git switch -q main
+printf '%s\n' '# KPI dashboard' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Describe the dashboard'

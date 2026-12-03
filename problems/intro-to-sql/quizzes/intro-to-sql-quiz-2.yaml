@@ -1,0 +1,83 @@
+# problems/intro-to-sql/quizzes/intro-to-sql-quiz-2.yaml
+slug: intro-to-sql-quiz-2
+title: Sorting, LIKE & top-N
+title_vi: Sắp xếp, LIKE & top-N
+questions:
+- prompt: Which names match `name LIKE 'Cat_'`?
+  prompt_vi: Tên nào khớp `name LIKE 'Cat_'`?
+  options:
+  - Cat
+  - Cats
+  - Cat Tower
+  - Catnip
+  options_vi:
+  - Cat
+  - Cats
+  - Cat Tower
+  - Catnip
+  answer: 1
+  explanation: _ matches exactly one character, so only a 4-character name starting with Cat matches.
+  explanation_vi: _ khớp đúng một ký tự, nên chỉ tên 4 ký tự bắt đầu bằng Cat mới khớp.
+- prompt: In PostgreSQL, `ORDER BY rating DESC` puts NULL ratings…
+  prompt_vi: Trong PostgreSQL, `ORDER BY rating DESC` đặt rating NULL ở…
+  options:
+  - first
+  - last
+  - 'nowhere: NULL rows are dropped'
+  - in random places
+  options_vi:
+  - đầu
+  - cuối
+  - 'không có: dòng NULL bị bỏ'
+  - vị trí ngẫu nhiên
+  answer: 0
+  explanation: 'NULL sorts as larger than any value: last in ASC, first in DESC. Add NULLS LAST or filter IS NOT
+    NULL.'
+  explanation_vi: 'NULL được coi là lớn hơn mọi giá trị: cuối khi ASC, đầu khi DESC. Thêm NULLS LAST hoặc lọc IS
+    NOT NULL.'
+- prompt: What is wrong with `SELECT name FROM products LIMIT 5` for 'the 5 best-rated products'?
+  prompt_vi: '`SELECT name FROM products LIMIT 5` sai ở đâu với yêu cầu ''5 sản phẩm rating cao nhất''?'
+  options:
+  - Nothing
+  - It needs ORDER BY rating DESC (and a tie-break), otherwise any 5 rows come back
+  - LIMIT must be written TOP 5
+  - LIMIT needs a WHERE
+  options_vi:
+  - Không sai gì
+  - Thiếu ORDER BY rating DESC (và tiêu chí phụ), nếu không sẽ ra 5 dòng bất kỳ
+  - Phải viết TOP 5
+  - LIMIT cần có WHERE
+  answer: 1
+  explanation: Without ORDER BY the row order is undefined.
+  explanation_vi: Không có ORDER BY thì thứ tự dòng không xác định.
+- prompt: Which filter keeps rows where rating OR stock is missing?
+  prompt_vi: Điều kiện nào giữ các dòng thiếu rating HOẶC stock?
+  options:
+  - rating IS NULL AND stock IS NULL
+  - rating IS NULL OR stock IS NULL
+  - COALESCE(rating, stock) IS NULL
+  - rating + stock = NULL
+  options_vi:
+  - rating IS NULL AND stock IS NULL
+  - rating IS NULL OR stock IS NULL
+  - COALESCE(rating, stock) IS NULL
+  - rating + stock = NULL
+  answer: 1
+  explanation: AND would need both missing; COALESCE(...) IS NULL is also 'both missing'.
+  explanation_vi: AND đòi cả hai cùng thiếu; COALESCE(...) IS NULL cũng là 'cả hai cùng thiếu'.
+- prompt: To include every moment of 2022 for a timestamp column, the safest filter is…
+  prompt_vi: Để lấy trọn năm 2022 với cột timestamp, điều kiện an toàn nhất là…
+  options:
+  - ts BETWEEN '2022-01-01' AND '2022-12-31'
+  - ts >= '2022-01-01' AND ts < '2023-01-01'
+  - ts LIKE '2022%'
+  - YEAR = 2022
+  options_vi:
+  - ts BETWEEN '2022-01-01' AND '2022-12-31'
+  - ts >= '2022-01-01' AND ts < '2023-01-01'
+  - ts LIKE '2022%'
+  - YEAR = 2022
+  answer: 1
+  explanation: '''2022-12-31'' means midnight, so BETWEEN drops the rest of Dec 31. A half-open range is exact.'
+  explanation_vi: '''2022-12-31'' là 0 giờ đêm nên BETWEEN bỏ mất phần còn lại của 31/12. Khoảng nửa mở mới chính
+    xác.'

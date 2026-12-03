@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "lead_id",
+    "B1": "digits",
+    "C1": "phone_local"
+  },
+  "editable": [
+    "A2:C16"
+  ],
+  "columns": {
+    "B": {
+      "width": 140
+    },
+    "C": {
+      "width": 140
+    }
+  }
+}

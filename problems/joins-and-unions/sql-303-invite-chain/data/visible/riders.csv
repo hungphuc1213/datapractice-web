@@ -1,0 +1,13 @@
+rider_id,rider_name,home_district,joined_on,invited_by
+1,Mira Okafor,Harborview,2025-09-01,
+2,Tobias Lind,Harborview,2025-09-10,1
+3,Keiko Sato,Maple Falls,2025-09-15,1
+4,Rafael Ortiz,Harborview,2025-10-02,2
+5,Amara Nwosu,Crestwood,2025-10-05,2
+6,Jonas Weber,Maple Falls,2025-10-20,4
+7,Lena Fischer,Crestwood,2025-11-01,
+8,Omar Haddad,Crestwood,2025-11-03,7
+9,Priya Raman,Port Alder,2025-11-15,44
+10,Felix Brandt,Port Alder,2025-12-01,9
+11,Sana Mir,Maple Falls,2025-12-05,3
+12,Nora Quinn,Harborview,2025-12-10,6

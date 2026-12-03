@@ -1,0 +1,37 @@
+slug: sql-862-dau-mau-stickiness
+title: DAU, MAU and Stickiness
+title_vi: DAU, MAU và stickiness
+type: sql
+difficulty: easy
+tags:
+- kpi
+- dau
+- mau
+- stickiness
+dialect: postgres
+timeout_s: 5
+tables:
+  events:
+    user_id: TEXT
+    event_date: DATE
+    event_name: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

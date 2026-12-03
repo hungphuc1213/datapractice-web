@@ -1,0 +1,5 @@
+{
+  "bug": "Has no 3rd argument -> when no order matches FILTER returns #CALC! instead of \"None\"",
+  "bug_vi": "Thiếu đối số thứ 3 -> khi không có đơn nào khớp FILTER trả về #CALC! thay vì \"None\"",
+  "A2": "=FILTER(sales!A2:E21,sales!C2:C21=settings!$A$2)"
+}

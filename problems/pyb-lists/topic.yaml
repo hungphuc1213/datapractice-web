@@ -1,0 +1,8 @@
+# problems/pyb-lists/topic.yaml
+slug: pyb-lists
+title: Lists & Tuples
+order: 705
+course: pyb
+description: Indexing, slicing, append / remove, sorted vs sort, built-ins, copies, tuples and unpacking.
+title_vi: List & tuple
+description_vi: Chỉ số, cắt đoạn, append / remove, sorted và sort, hàm có sẵn, bản sao, tuple và unpacking.

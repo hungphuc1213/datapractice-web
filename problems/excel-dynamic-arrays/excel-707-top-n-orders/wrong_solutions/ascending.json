@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts ascending -> TAKE then returns the smallest orders",
+  "bug_vi": "Sắp tăng dần -> TAKE sẽ lấy các đơn nhỏ nhất",
+  "A2": "=TAKE(SORT(sales!A2:E21,5),settings!$C$2)"
+}

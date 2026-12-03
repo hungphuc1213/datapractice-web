@@ -1,0 +1,40 @@
+slug: python-845-business-days
+title: "Count Business Days"
+title_vi: "Đếm số ngày làm việc"
+type: python
+difficulty: hard
+tags:
+- datetime
+- timedelta
+timeout_s: 5
+tables:
+  start:
+    start: TEXT
+  end:
+    end: TEXT
+  holidays:
+    holiday: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: business_days
+    args:
+      start: scalar
+      end: scalar
+      holidays: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

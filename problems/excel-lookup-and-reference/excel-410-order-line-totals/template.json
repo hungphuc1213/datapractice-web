@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "order_id",
+    "B1": "unit_price",
+    "C1": "line_total"
+  },
+  "editable": [
+    "A2:C21"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

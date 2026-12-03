@@ -1,0 +1,6 @@
+{
+  "bug": "Puts \"North\" and \"East\" as two conditions on the region column -> a sale cannot be in both regions, the result is 0",
+  "bug_vi": "Đặt \"North\" và \"East\" thành hai điều kiện trên cùng cột vùng -> một giao dịch không thể thuộc cả hai vùng, kết quả bằng 0",
+  "A2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,\"North\",sales!$C$2:$C$31,\"East\",sales!$D$2:$D$31,\"Online\",sales!$J$2:$J$31,\"No\")",
+  "B2": "=COUNTIFS(sales!$C$2:$C$31,\"North\",sales!$C$2:$C$31,\"East\",sales!$D$2:$D$31,\"Online\",sales!$J$2:$J$31,\"No\")"
+}

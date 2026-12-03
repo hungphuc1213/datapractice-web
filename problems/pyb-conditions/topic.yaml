@@ -1,0 +1,8 @@
+# problems/pyb-conditions/topic.yaml
+slug: pyb-conditions
+title: Conditions & Logic
+order: 703
+course: pyb
+description: Comparisons, and / or / not, if / elif / else, boundaries, truthiness and None in business rules.
+title_vi: Điều kiện & logic
+description_vi: So sánh, and / or / not, if / elif / else, giá trị biên, truthiness và None trong quy tắc kinh doanh.

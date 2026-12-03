@@ -1,0 +1,33 @@
+slug: python-862-parse-a-json-order
+title: "Parse a JSON Order"
+title_vi: "Đọc đơn hàng dạng JSON"
+type: python
+difficulty: easy
+tags:
+- json
+timeout_s: 5
+tables:
+  json_text:
+    json_text: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: order_summary
+    args:
+      json_text: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

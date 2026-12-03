@@ -1,0 +1,8 @@
+{
+  "bug": "Divides the total by 8 -> closed weeks (blank cells) drag the average down; AVERAGE skips blanks",
+  "bug_vi": "Chia tổng cho 8 -> tuần đóng cửa (ô trống) kéo trung bình xuống; AVERAGE tự bỏ qua ô trống",
+  "A2": "=ROUND(SUM(weekly_sales!B2:B9)/8,2)",
+  "B2": "=MAX(weekly_sales!B2:B9)",
+  "C2": "=MIN(weekly_sales!B2:B9)",
+  "D2": "=COUNT(weekly_sales!B2:B9)"
+}

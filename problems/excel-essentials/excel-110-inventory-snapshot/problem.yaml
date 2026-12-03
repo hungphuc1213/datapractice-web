@@ -1,0 +1,46 @@
+slug: excel-110-inventory-snapshot
+title: "Inventory Snapshot"
+title_vi: "Báo cáo nhanh tồn kho"
+type: excel
+difficulty: hard
+tags:
+- sumproduct
+- weighted-average
+- round
+timeout_s: 10
+tables:
+  products:
+    product_id: INTEGER
+    product_name: TEXT
+    category: TEXT
+    unit_cost: NUMERIC(8,2)
+    unit_price: NUMERIC(8,2)
+    stock_qty: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUMPRODUCT
+  target_cells:
+  - A1:D2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - product_of_totals
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - simple_average_cost
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - weighted_price

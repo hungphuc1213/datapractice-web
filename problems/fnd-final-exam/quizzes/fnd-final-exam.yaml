@@ -1,0 +1,305 @@
+# problems/fnd-final-exam/quizzes/fnd-final-exam.yaml
+slug: fnd-final-exam
+title: Data Foundations final exam
+title_vi: Bài thi cuối khóa Data Foundations
+questions:
+- prompt: '"Revenue rose only because of one large B2B order; retail customers are buying less." This sentence is…'
+  prompt_vi: '"Doanh thu tăng chỉ nhờ một đơn B2B lớn; khách lẻ đang mua ít đi." Câu này là…'
+  options:
+  - raw data
+  - a data dictionary entry
+  - an insight
+  - information only
+  options_vi:
+  - dữ liệu thô
+  - một dòng data dictionary
+  - một insight
+  - chỉ là information
+  answer: 2
+  explanation: It explains why revenue moved and what it means, so it is an insight.
+  explanation_vi: Câu này giải thích vì sao doanh thu thay đổi và ý nghĩa của nó, nên là insight.
+- prompt: Dashboards are everywhere in the company, but nobody changes a decision because of them. This pattern is called…
+  prompt_vi: Công ty có dashboard ở khắp nơi nhưng không ai thay đổi quyết định vì chúng. Hiện tượng này gọi là…
+  options:
+  - data minimisation
+  - data theatre
+  - analysis paralysis
+  - data maturity
+  options_vi:
+  - tối thiểu hóa dữ liệu
+  - data theatre
+  - analysis paralysis
+  - data maturity
+  answer: 1
+  explanation: 'Data theatre: reporting exists but does not drive decisions.'
+  explanation_vi: 'Data theatre: có báo cáo nhưng không dẫn dắt quyết định.'
+- prompt: Someone builds the pipelines that load app and CRM data into the warehouse every night and makes sure it arrives complete and on time. Which role is this?
+  prompt_vi: Một người chuyên xây pipeline đưa dữ liệu từ app và CRM vào data warehouse mỗi đêm, đảm bảo dữ liệu về đủ và đúng giờ. Đó là vai trò nào?
+  options:
+  - Data Analyst
+  - Data Engineer
+  - Data Scientist
+  - BI Developer
+  options_vi:
+  - Data Analyst
+  - Data Engineer
+  - Data Scientist
+  - BI Developer
+  answer: 1
+  explanation: Data Engineers build and run the pipelines that move data into the warehouse; analysts and BI developers use that data downstream.
+  explanation_vi: Data Engineer xây và vận hành pipeline đưa dữ liệu vào warehouse; Data Analyst và BI Developer dùng dữ liệu đó ở phía sau.
+- prompt: When comparing data jobs across companies, what should you look at first?
+  prompt_vi: Khi so sánh các vị trí data giữa các công ty, bạn nên xem gì trước tiên?
+  options:
+  - Which BI tool the company uses
+  - The office location
+  - The job title
+  - The daily work and expected outputs
+  options_vi:
+  - Công ty dùng BI tool nào
+  - Địa điểm văn phòng
+  - Chức danh
+  - Công việc hằng ngày và đầu ra mong đợi
+  answer: 3
+  explanation: Titles vary between companies; the questions a role answers and its outputs define it.
+  explanation_vi: Chức danh khác nhau giữa các công ty; câu hỏi vai trò trả lời và đầu ra mới định nghĩa nó.
+- prompt: A 1–5 star product rating is…
+  prompt_vi: Đánh giá sản phẩm 1–5 sao là dữ liệu…
+  options:
+  - continuous
+  - unstructured
+  - nominal
+  - ordinal
+  options_vi:
+  - continuous
+  - phi cấu trúc
+  - nominal
+  - ordinal
+  answer: 3
+  explanation: 'Ratings have an order, but the gaps between stars are not guaranteed to be equal: ordinal.'
+  explanation_vi: 'Số sao có thứ tự, nhưng khoảng cách giữa các bậc không chắc bằng nhau: ordinal.'
+- prompt: The number of items in a shopping basket is…
+  prompt_vi: Số món hàng trong một giỏ hàng là dữ liệu…
+  options:
+  - continuous
+  - ordinal
+  - discrete
+  - nominal
+  options_vi:
+  - continuous
+  - ordinal
+  - discrete
+  - nominal
+  answer: 2
+  explanation: It is a count of whole units, so it is discrete.
+  explanation_vi: Đây là số đếm theo đơn vị nguyên nên là discrete.
+- prompt: An audience list bought from an outside provider that aggregates many sources is…
+  prompt_vi: Danh sách khách hàng mua từ một bên ngoài tổng hợp từ nhiều nguồn là…
+  options:
+  - third-party data
+  - second-party data
+  - first-party data
+  - operational data
+  options_vi:
+  - third-party data
+  - second-party data
+  - first-party data
+  - dữ liệu vận hành
+  answer: 0
+  explanation: Data bought from an aggregator is third-party, and needs extra checks on quality and consent.
+  explanation_vi: Dữ liệu mua từ bên tổng hợp là third-party, cần kiểm tra kỹ chất lượng và sự đồng ý.
+- prompt: Building one slide that shows repeat rate by cohort before and after using the voucher belongs to which step?
+  prompt_vi: Làm một slide thể hiện tỷ lệ mua lại theo cohort trước và sau khi dùng voucher thuộc bước nào?
+  options:
+  - Prepare
+  - Process
+  - Share
+  - Ask
+  options_vi:
+  - Prepare
+  - Process
+  - Share
+  - Ask
+  answer: 2
+  explanation: Communicating the main finding with the chart that proves it is the Share step.
+  explanation_vi: Truyền đạt kết quả chính bằng biểu đồ chứng minh là bước Share.
+- prompt: '"How many orders do we expect during Tet?" is which type of analytics?'
+  prompt_vi: '"Dịp Tết dự kiến có bao nhiêu đơn hàng?" thuộc loại phân tích nào?'
+  options:
+  - Descriptive
+  - Diagnostic
+  - Predictive
+  - Prescriptive
+  options_vi:
+  - Descriptive
+  - Diagnostic
+  - Predictive
+  - Prescriptive
+  answer: 2
+  explanation: Estimating what is likely to happen is predictive.
+  explanation_vi: Ước lượng chuyện có khả năng xảy ra là predictive.
+- prompt: Most failed analyses fail at which step?
+  prompt_vi: Phần lớn các phân tích thất bại là thất bại ở bước nào?
+  options:
+  - Ask
+  - Process
+  - Share
+  - Act
+  options_vi:
+  - Ask
+  - Process
+  - Share
+  - Act
+  answer: 0
+  explanation: A vague question leads to a vague answer; defining the decision and metric comes first.
+  explanation_vi: Câu hỏi mơ hồ dẫn đến câu trả lời mơ hồ; xác định quyết định và chỉ số phải làm trước.
+- prompt: Why do companies keep a separate data warehouse instead of running analysis on the app's database?
+  prompt_vi: Vì sao doanh nghiệp dùng data warehouse riêng thay vì chạy phân tích trên database của app?
+  options:
+  - SQL does not work on app databases
+  - Heavy analytical queries can slow the app, and the warehouse keeps cleaned history from many sources
+  - The app database cannot store numbers
+  - Warehouses are always free
+  options_vi:
+  - SQL không chạy được trên database của app
+  - Query phân tích nặng có thể làm app chậm, và warehouse giữ lịch sử đã làm sạch từ nhiều nguồn
+  - Database của app không lưu được số
+  - Warehouse luôn miễn phí
+  answer: 1
+  explanation: OLTP serves the app; OLAP in the warehouse serves analysis with history from many sources.
+  explanation_vi: OLTP phục vụ app; OLAP trong warehouse phục vụ phân tích với lịch sử từ nhiều nguồn.
+- prompt: Finance's revenue number differs from yours by 2%. Which is a likely reason?
+  prompt_vi: Số doanh thu của bộ phận tài chính lệch 2% so với số của bạn. Lý do nào có khả năng xảy ra?
+  options:
+  - Revenue cannot be calculated twice
+  - The primary key is wrong
+  - BI tools round randomly
+  - Different sources, refresh times or transformation rules
+  options_vi:
+  - Doanh thu không thể tính hai lần
+  - Primary key bị sai
+  - BI tool làm tròn ngẫu nhiên
+  - Khác nguồn, khác thời điểm cập nhật hoặc khác quy tắc biến đổi
+  answer: 3
+  explanation: Numbers built from different pipelines, refresh times or rules often disagree; check definitions first.
+  explanation_vi: Số liệu từ pipeline, thời điểm cập nhật hoặc quy tắc khác nhau thường lệch nhau; hãy kiểm tra định nghĩa trước.
+- prompt: You want total revenue by product category. Revenue comes from a…, category comes from a…
+  prompt_vi: Bạn muốn tổng doanh thu theo danh mục sản phẩm. Doanh thu lấy từ bảng…, danh mục lấy từ bảng…
+  options:
+  - fact table / fact table
+  - fact table / dimension table
+  - dimension table / fact table
+  - data dictionary / pipeline
+  options_vi:
+  - fact / fact
+  - fact / dimension
+  - dimension / fact
+  - data dictionary / pipeline
+  answer: 1
+  explanation: You sum measures from the fact table and group by attributes from the dimension table.
+  explanation_vi: Cộng số đo từ bảng fact và nhóm theo thuộc tính từ bảng dimension.
+- prompt: A date column stored as text sorts "10/03" before "9/03". The root cause is…
+  prompt_vi: Cột ngày lưu dạng text sắp "10/03" đứng trước "9/03". Nguyên nhân gốc là…
+  options:
+  - the wrong grain
+  - the wrong data type
+  - a foreign key error
+  - a missing primary key
+  options_vi:
+  - sai grain
+  - sai kiểu dữ liệu
+  - lỗi foreign key
+  - thiếu primary key
+  answer: 1
+  explanation: Text is sorted character by character; dates must be stored as a date type.
+  explanation_vi: Text được sắp theo từng ký tự; ngày phải lưu bằng kiểu date.
+- prompt: What should you state before summing any column of a table?
+  prompt_vi: Bạn nên xác định điều gì trước khi cộng bất kỳ cột nào của một bảng?
+  options:
+  - 'Its grain: what one row represents'
+  - Its BI tool
+  - Its data owner's name
+  - Its colour on the dashboard
+  options_vi:
+  - 'Grain: một dòng đại diện cho cái gì'
+  - BI tool của nó
+  - Tên data owner
+  - Màu của nó trên dashboard
+  answer: 0
+  explanation: Knowing the grain prevents double counting when tables are combined.
+  explanation_vi: Biết grain giúp tránh cộng trùng khi kết hợp các bảng.
+- prompt: Yesterday's orders from one store never arrived in the warehouse. Which quality dimension is affected?
+  prompt_vi: Đơn hàng hôm qua của một cửa hàng không về warehouse. Chiều chất lượng nào bị ảnh hưởng?
+  options:
+  - Uniqueness
+  - Validity
+  - Consistency
+  - Completeness
+  options_vi:
+  - Duy nhất
+  - Hợp lệ
+  - Nhất quán
+  - Đầy đủ
+  answer: 3
+  explanation: 'Expected data is missing: completeness.'
+  explanation_vi: 'Thiếu dữ liệu lẽ ra phải có: đầy đủ.'
+- prompt: A product price was entered as 5,500,000 VND instead of 55,000 VND. Which data quality dimension does this error break?
+  prompt_vi: Giá một sản phẩm bị nhập thành 5.500.000 đồng thay vì 55.000 đồng. Lỗi này vi phạm chiều chất lượng dữ liệu nào?
+  options:
+  - Accuracy
+  - Timeliness
+  - Uniqueness
+  - Completeness
+  options_vi:
+  - Chính xác
+  - Kịp thời
+  - Duy nhất
+  - Đầy đủ
+  answer: 0
+  explanation: 'The value is well-formed but does not match reality: accuracy.'
+  explanation_vi: 'Giá trị đúng định dạng nhưng không khớp thực tế: chính xác.'
+- prompt: Two teams report different "active users" because each uses its own formula. What fixes this?
+  prompt_vi: Hai team báo cáo số "người dùng hoạt động" khác nhau vì mỗi team dùng công thức riêng. Cách nào khắc phục?
+  options:
+  - Switching BI tool
+  - One agreed metric definition, documented in governance
+  - A bigger dashboard
+  - Deleting one team's data
+  options_vi:
+  - Đổi BI tool
+  - Một định nghĩa chỉ số thống nhất, ghi trong tài liệu governance
+  - Dashboard to hơn
+  - Xóa dữ liệu của một team
+  answer: 1
+  explanation: Agreed metric definitions are part of data governance and keep everyone on the same number.
+  explanation_vi: Định nghĩa chỉ số thống nhất là một phần của data governance và giúp mọi người dùng cùng một con số.
+- prompt: Who is most likely to write pipelines with Airflow and Spark to load data into the warehouse?
+  prompt_vi: Ai thường viết pipeline bằng Airflow và Spark để nạp dữ liệu vào warehouse?
+  options:
+  - BI Developer
+  - Business Analyst
+  - Data Analyst
+  - Data Engineer
+  options_vi:
+  - BI Developer
+  - Business Analyst
+  - Data Analyst
+  - Data Engineer
+  answer: 3
+  explanation: Moving and preparing data from source systems into the warehouse is the Data Engineer's job.
+  explanation_vi: Di chuyển và chuẩn bị dữ liệu từ hệ thống nguồn vào warehouse là việc của Data Engineer.
+- prompt: Which tool connects to the warehouse and lets business users filter charts and dashboards themselves?
+  prompt_vi: Công cụ nào kết nối với warehouse và cho người dùng kinh doanh tự lọc biểu đồ, dashboard?
+  options:
+  - An OLTP database
+  - An ETL pipeline
+  - A BI tool such as Looker Studio or Power BI
+  - A data dictionary
+  options_vi:
+  - Database OLTP
+  - Pipeline ETL
+  - BI tool như Looker Studio hoặc Power BI
+  - Data dictionary
+  answer: 2
+  explanation: BI tools turn warehouse tables into self-service charts and dashboards.
+  explanation_vi: BI tool biến bảng trong warehouse thành biểu đồ và dashboard tự phục vụ.

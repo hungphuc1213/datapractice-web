@@ -1,0 +1,72 @@
+# problems/ct-guesstimate/quizzes/ct-guesstimate-quiz-1.yaml
+slug: ct-guesstimate-quiz-1
+title: Guesstimates
+title_vi: Guesstimate
+questions:
+- prompt: 'Starting from city population and narrowing down is:'
+  prompt_vi: 'Bắt đầu từ dân số thành phố rồi thu hẹp dần là:'
+  options: &id001
+  - Bottom-up
+  - Top-down
+  - Pareto
+  - 5WHY
+  options_vi: *id001
+  answer: 1
+  explanation: Top-down starts from a large population.
+  explanation_vi: Top-down bắt đầu từ tổng thể lớn.
+- prompt: 'Starting from one shop''s daily sales × number of shops is:'
+  prompt_vi: 'Bắt đầu từ doanh số một quán mỗi ngày × số quán là:'
+  options: &id002
+  - Bottom-up
+  - Top-down
+  - Fishbone
+  - PPI
+  options_vi: *id002
+  answer: 0
+  explanation: Bottom-up scales a unit.
+  explanation_vi: Bottom-up nhân một đơn vị lên.
+- prompt: 'Top-down gives 6M, bottom-up gives 60M. You should:'
+  prompt_vi: 'Top-down ra 6 triệu, bottom-up ra 60 triệu. Bạn nên:'
+  options:
+  - Average them
+  - Find the wrong assumption
+  - Pick the bigger one
+  - Report both without comment
+  options_vi:
+  - Lấy trung bình
+  - Tìm giả định sai
+  - Chọn số lớn hơn
+  - Báo cáo cả hai không bình luận
+  answer: 1
+  explanation: A 10× gap signals an error.
+  explanation_vi: Lệch 10 lần là dấu hiệu có lỗi.
+- prompt: 'The first step of a guesstimate is:'
+  prompt_vi: 'Bước đầu tiên của guesstimate là:'
+  options:
+  - Calculate
+  - Clarify the question (units, period, scope)
+  - Sanity-check
+  - Draw a chart
+  options_vi:
+  - Tính toán
+  - Làm rõ câu hỏi (đơn vị, thời gian, phạm vi)
+  - Kiểm tra hợp lý
+  - Vẽ biểu đồ
+  answer: 1
+  explanation: Clarify → structure → estimate → calculate → check.
+  explanation_vi: Làm rõ → cấu trúc → ước lượng → tính → kiểm tra.
+- prompt: 'The order of the full problem-solving process is:'
+  prompt_vi: 'Thứ tự của toàn bộ quy trình giải quyết vấn đề là:'
+  options:
+  - Analyse → Define → Structure → Prioritise → Synthesise
+  - Define → Structure → Prioritise → Analyse → Synthesise
+  - Structure → Synthesise → Define → Analyse → Prioritise
+  - Prioritise → Define → Analyse → Structure → Synthesise
+  options_vi:
+  - Phân tích → Định nghĩa → Cấu trúc → Ưu tiên → Tổng hợp
+  - Định nghĩa → Cấu trúc → Ưu tiên → Phân tích → Tổng hợp
+  - Cấu trúc → Tổng hợp → Định nghĩa → Phân tích → Ưu tiên
+  - Ưu tiên → Định nghĩa → Phân tích → Cấu trúc → Tổng hợp
+  answer: 1
+  explanation: Define, structure, prioritise, analyse, synthesise.
+  explanation_vi: Định nghĩa, cấu trúc, ưu tiên, phân tích, tổng hợp.

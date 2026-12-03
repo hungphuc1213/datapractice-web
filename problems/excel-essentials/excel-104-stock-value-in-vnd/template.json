@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product_id",
+    "B1": "stock_value_usd",
+    "C1": "stock_value_vnd"
+  },
+  "editable": [
+    "A2:C11"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 0,
+      "width": 130
+    }
+  }
+}

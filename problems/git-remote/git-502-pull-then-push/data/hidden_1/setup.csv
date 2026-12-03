@@ -1,0 +1,10 @@
+step
+git init -q -b main
+printf '%s\n' '# Sales' > 'README.md'
+git add -A
+git commit -q -m 'Initial commit'
+git init -q --bare ../remote.git
+git remote add origin ../remote.git
+git push -q -u origin main
+git clone -q ../remote.git ../teammate
+cd ../teammate && printf '%s\n' 'SELECT * FROM sales;' > 'sales.sql' && git add 'sales.sql' && git -c user.name=Teammate -c user.email=mate@lydata.local commit -q -m 'Add sales by channel' && git push -q origin main

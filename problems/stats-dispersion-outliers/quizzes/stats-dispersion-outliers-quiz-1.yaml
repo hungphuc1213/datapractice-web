@@ -1,0 +1,80 @@
+# problems/stats-dispersion-outliers/quizzes/stats-dispersion-outliers-quiz-1.yaml
+slug: stats-dispersion-outliers-quiz-1
+title: Spread and outliers
+title_vi: Độ phân tán và outlier
+questions:
+- prompt: Why is the range a weak measure of spread?
+  prompt_vi: Vì sao range là thước đo độ phân tán yếu?
+  options:
+  - It ignores the minimum
+  - It is always zero
+  - It is hard to compute
+  - It depends on only the minimum and maximum
+  options_vi:
+  - Nó bỏ qua giá trị nhỏ nhất
+  - Nó luôn bằng 0
+  - Nó khó tính
+  - Nó chỉ phụ thuộc vào giá trị nhỏ nhất và lớn nhất
+  answer: 3
+  explanation: One extreme value at either end changes the range completely.
+  explanation_vi: Một giá trị cực đoan ở bất kỳ đầu nào cũng làm range thay đổi hoàn toàn.
+- prompt: pandas `Series.std()` and `np.std()` give different results on the same sample. Why?
+  prompt_vi: '`Series.std()` của pandas và `np.std()` cho kết quả khác nhau trên cùng một mẫu. Vì sao?'
+  options:
+  - numpy rounds the result
+  - pandas divides by n − 1 (sample SD), numpy by n (population SD)
+  - One of them has a bug
+  - pandas drops the largest value
+  options_vi:
+  - numpy làm tròn kết quả
+  - pandas chia cho n − 1 (SD mẫu), numpy chia cho n (SD tổng thể)
+  - Một trong hai bị lỗi
+  - pandas bỏ giá trị lớn nhất
+  answer: 1
+  explanation: 'The default `ddof` differs: 1 in pandas, 0 in numpy.'
+  explanation_vi: 'Giá trị `ddof` mặc định khác nhau: 1 ở pandas, 0 ở numpy.'
+- prompt: A value has z = −2.8. What does that mean?
+  prompt_vi: Một giá trị có z = −2,8. Điều đó nghĩa là gì?
+  options:
+  - It is 2.8 standard deviations below the mean
+  - It is in the bottom 2.8%
+  - It is 2.8% below the mean
+  - It is 2.8 units below the median
+  options_vi:
+  - Nó thấp hơn mean 2,8 lần độ lệch chuẩn
+  - Nó nằm trong 2,8% thấp nhất
+  - Nó thấp hơn mean 2,8%
+  - Nó thấp hơn median 2,8 đơn vị
+  answer: 0
+  explanation: z = (x − mean) / SD counts standard deviations from the mean; the sign gives the side.
+  explanation_vi: z = (x − mean) / SD đếm số độ lệch chuẩn tính từ mean; dấu cho biết nằm phía nào.
+- prompt: Which outlier rule is safer on right-skewed data such as delivery times?
+  prompt_vi: Quy tắc outlier nào an toàn hơn với dữ liệu lệch phải như thời gian giao?
+  options:
+  - Mean ± 1 SD
+  - Range
+  - IQR fences
+  - z-score with |z| > 3
+  options_vi:
+  - Mean ± 1 SD
+  - Range
+  - Hàng rào IQR
+  - z-score với |z| > 3
+  answer: 2
+  explanation: Quartiles are robust and make no symmetry assumption; the mean and SD are pulled by the tail.
+  explanation_vi: Tứ phân vị vững với outlier và không giả định đối xứng; mean và SD bị đuôi kéo lệch.
+- prompt: When is the coefficient of variation (CV) the right way to compare spread?
+  prompt_vi: Khi nào hệ số biến thiên (CV) là cách đúng để so độ phân tán?
+  options:
+  - Only for samples smaller than 30
+  - When the data is categorical
+  - When values can be negative
+  - When the groups have very different means
+  options_vi:
+  - Chỉ với mẫu nhỏ hơn 30
+  - Khi dữ liệu là dữ liệu phân loại
+  - Khi giá trị có thể âm
+  - Khi các nhóm có mean rất khác nhau
+  answer: 3
+  explanation: CV = SD / mean puts groups of different size on the same scale (for positive values).
+  explanation_vi: CV = SD / mean đưa các nhóm khác quy mô về cùng thang đo (với giá trị dương).

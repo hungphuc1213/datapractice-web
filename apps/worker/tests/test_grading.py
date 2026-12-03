@@ -73,12 +73,17 @@ def test_hidden_wrong_answer_keeps_no_details(deps: Any, connect: Any, submit: A
     assert grade_submission(deps, sid) == "WA"
 
     sub = submission(connect, sid)
-    assert sub["score"] == pytest.approx(16.67)  # weight 1 of 6
+    assert sub["score"] == 33.0  # 1 of 3 tests pass (weights ignored, rounded down)
     assert sub["error"] is None
     res = results(connect, sid)
     assert res["visible"]["verdict"] == "AC"
     assert res["hidden_1"] == {"hidden": True, "verdict": "WA", "output": None, "error": None}
-    assert progress(connect, user_id)[:4] == ("attempted", pytest.approx(16.67), 1, False)
+    assert progress(connect, user_id)[:4] == ("attempted", 33.0, 1, False)
+    reasons = dict(fetch(connect, "SELECT test_id, reason FROM submission_test_results WHERE submission_id = %s", sid))
+    assert reasons["visible"] == {"code": "ok", "params": {}}
+    # hidden tests get a data-free reason: a code + column names / direction only
+    assert reasons["hidden_1"]["code"] != "ok"
+    assert set(reasons["hidden_1"]["params"]) <= {"expected", "got", "missing", "extra", "direction", "columns", "hint"}
 
 
 def test_run_mode_grades_visible_only_without_progress(
@@ -183,3 +188,20 @@ def test_output_payload_handles_non_finite_floats() -> None:
     assert payload["columns"] == ["x"]
     assert payload["rows"][0] == [1.5]
     assert all(isinstance(row[0], (float, str)) or row[0] is None for row in payload["rows"])
+
+
+def test_first_accepted_submit_freezes_the_timer(
+    deps: Any, connect: Any, submit: Any, user_id: uuid.UUID
+) -> None:
+    with connect() as conn:
+        conn.execute(
+            "INSERT INTO problem_timers (user_id, problem_id, active_ms) SELECT %s, id, 90000 FROM problems WHERE slug = %s",
+            (user_id, "sql-001-revenue"),
+        )
+    assert grade_submission(deps, submit("WRONG")) == "WA"
+    assert fetch(connect, "SELECT solve_ms FROM problem_timers WHERE user_id = %s", user_id) == [(None,)]  # still running
+    assert grade_submission(deps, submit("CORRECT")) == "AC"
+    with connect() as conn:
+        conn.execute("UPDATE problem_timers SET active_ms = 120000 WHERE user_id = %s", (user_id,))
+    assert grade_submission(deps, submit("CORRECT")) == "AC"  # a later AC does not move the frozen time
+    assert fetch(connect, "SELECT solve_ms FROM problem_timers WHERE user_id = %s", user_id) == [(90000,)]

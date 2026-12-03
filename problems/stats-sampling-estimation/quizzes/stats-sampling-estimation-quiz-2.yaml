@@ -1,0 +1,80 @@
+# problems/stats-sampling-estimation/quizzes/stats-sampling-estimation-quiz-2.yaml
+slug: stats-sampling-estimation-quiz-2
+title: 'Practice: bias and confidence intervals'
+title_vi: 'Luyện tập: bias và khoảng tin cậy'
+questions:
+- prompt: Which sampling plan is least likely to be biased for a satisfaction survey of all customers?
+  prompt_vi: Phương án chọn mẫu nào ít bị thiên lệch nhất cho khảo sát mức độ hài lòng của mọi khách hàng?
+  options:
+  - A random sample drawn from the full customer list
+  - Visitors to the help centre
+  - Customers who left a review last month
+  - Users who opened yesterday's push notification
+  options_vi:
+  - Mẫu ngẫu nhiên lấy từ toàn bộ danh sách khách hàng
+  - Người truy cập trang trợ giúp
+  - Khách đã để lại đánh giá tháng trước
+  - Người dùng đã mở thông báo đẩy hôm qua
+  answer: 0
+  explanation: The other plans select people with particular behaviour (engaged, vocal or in trouble).
+  explanation_vi: Các phương án còn lại chọn những người có hành vi đặc thù (tích cực, hay lên tiếng hoặc đang gặp vấn đề).
+- prompt: n = 100 orders, mean 250k, SD 50k. What is the 95% confidence interval of the mean?
+  prompt_vi: n = 100 đơn, mean 250 nghìn, SD 50 nghìn. Khoảng tin cậy 95% của mean là bao nhiêu?
+  options:
+  - 245k to 255k
+  - 240.2k to 259.8k
+  - 200k to 300k
+  - 150k to 350k
+  options_vi:
+  - 245 đến 255 nghìn
+  - 240,2 đến 259,8 nghìn
+  - 200 đến 300 nghìn
+  - 150 đến 350 nghìn
+  answer: 1
+  explanation: SE = 50 / √100 = 5; 250 ± 1.96 × 5 = 240.2 to 259.8.
+  explanation_vi: SE = 50 / √100 = 5; 250 ± 1,96 × 5 = 240,2 đến 259,8.
+- prompt: A 95% CI for the AOV is 240k–260k. Which interpretation is correct?
+  prompt_vi: Khoảng tin cậy 95% của AOV là 240–260 nghìn. Cách hiểu nào đúng?
+  options:
+  - The AOV will be in this range next month with 95% probability
+  - 95% of orders are between 240k and 260k
+  - There is a 5% chance the data is wrong
+  - The method produces intervals that contain the true AOV in about 95% of samples
+  options_vi:
+  - Tháng sau AOV sẽ nằm trong khoảng này với xác suất 95%
+  - 95% số đơn nằm trong khoảng 240–260 nghìn
+  - Có 5% khả năng dữ liệu bị sai
+  - Phương pháp này tạo ra các khoảng chứa AOV thật ở khoảng 95% số lần lấy mẫu
+  answer: 3
+  explanation: The confidence is about the procedure over repeated samples, not individual orders or future months.
+  explanation_vi: Mức tin cậy nói về phương pháp qua nhiều lần lấy mẫu, không nói về từng đơn hay tháng sau.
+- prompt: A survey of 50,000 app users who opened a push notification shows 92% satisfaction. What is the main problem?
+  prompt_vi: Khảo sát 50.000 người dùng app đã mở thông báo đẩy cho kết quả 92% hài lòng. Vấn đề chính là gì?
+  options:
+  - The sample is too small
+  - 92% is too high to be computed
+  - 'Sampling bias: the large sample does not represent all customers'
+  - The CI is too wide
+  options_vi:
+  - Mẫu quá nhỏ
+  - 92% quá cao để tính được
+  - 'Sampling bias: mẫu lớn nhưng không đại diện cho mọi khách hàng'
+  - Khoảng tin cậy quá rộng
+  answer: 2
+  explanation: A bigger biased sample only gives a more precise wrong answer.
+  explanation_vi: Mẫu thiên lệch lớn hơn chỉ cho ra một đáp án sai trông chính xác hơn.
+- prompt: A margin of error is ± 10k. What is the full width of the interval?
+  prompt_vi: Biên sai số là ± 10 nghìn. Độ rộng toàn phần của khoảng tin cậy là bao nhiêu?
+  options:
+  - 10k
+  - 5k
+  - 20k
+  - 19.6k
+  options_vi:
+  - 10 nghìn
+  - 5 nghìn
+  - 20 nghìn
+  - 19,6 nghìn
+  answer: 2
+  explanation: The interval spans the margin on both sides of the estimate.
+  explanation_vi: Khoảng tin cậy trải biên sai số ra cả hai phía của ước lượng.

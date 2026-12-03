@@ -1,0 +1,77 @@
+# problems/kpi-product-growth/quizzes/kpi-product-growth-quiz-1.yaml
+slug: kpi-product-growth-quiz-1
+title: 'Product & growth metrics: concepts'
+title_vi: 'Product & growth metrics: khái niệm'
+questions:
+- prompt: '"% of new users completing the first lesson within 3 days" belongs to which AARRR stage?'
+  prompt_vi: '"% người dùng mới hoàn thành bài học đầu tiên trong 3 ngày" thuộc giai đoạn nào của AARRR?'
+  options: &id001
+  - Acquisition
+  - Activation
+  - Retention
+  - Revenue
+  - Referral
+  options_vi: *id001
+  answer: 1
+  explanation: 'It measures whether new users reach the core value quickly: activation.'
+  explanation_vi: 'Nó đo việc người dùng mới có nhanh chóng chạm tới giá trị cốt lõi không: activation.'
+- prompt: How should DAU be counted?
+  prompt_vi: DAU nên được đếm thế nào?
+  options:
+  - Distinct users active on the day
+  - Number of events on the day
+  - Number of sessions on the day
+  - Number of new installs on the day
+  options_vi:
+  - Số người dùng phân biệt hoạt động trong ngày
+  - Số sự kiện trong ngày
+  - Số phiên trong ngày
+  - Số lượt cài mới trong ngày
+  answer: 0
+  explanation: One user with 50 events is still one active user.
+  explanation_vi: Một người dùng có 50 sự kiện vẫn chỉ là một người dùng hoạt động.
+- prompt: Average DAU = 20,000 and MAU = 100,000. What does the stickiness of 20% mean?
+  prompt_vi: DAU trung bình = 20.000 và MAU = 100.000. Stickiness 20% có nghĩa là gì?
+  options:
+  - The average monthly user is active about 6 days a month
+  - 20% of users churned
+  - 20% of users are new
+  - Users open the app 20 times a day
+  options_vi:
+  - Người dùng tháng trung bình hoạt động khoảng 6 ngày mỗi tháng
+  - 20% người dùng đã rời đi
+  - 20% người dùng là người mới
+  - Người dùng mở app 20 lần mỗi ngày
+  answer: 0
+  explanation: 20% of about 30 days ≈ 6 active days per monthly user.
+  explanation_vi: 20% của khoảng 30 ngày ≈ 6 ngày hoạt động mỗi người dùng tháng.
+- prompt: In growth accounting, which group is "resurrected" in month M?
+  prompt_vi: Trong growth accounting, nhóm nào là "resurrected" trong tháng M?
+  options:
+  - Active in M, not active in M−1, but active in some earlier month
+  - Active in both M and M−1
+  - Active in M for the first time ever
+  - Active in M−1 but not in M
+  options_vi:
+  - Hoạt động trong M, không hoạt động trong M−1, nhưng từng hoạt động ở một tháng trước đó
+  - Hoạt động trong cả M và M−1
+  - Hoạt động trong M lần đầu tiên
+  - Hoạt động trong M−1 nhưng không hoạt động trong M
+  answer: 0
+  explanation: The other options are retained, new and churned users.
+  explanation_vi: Các lựa chọn còn lại lần lượt là retained, new và churned.
+- prompt: The cohort of last week does not have D30 data yet. What should the retention table show in that cell?
+  prompt_vi: Cohort tuần trước chưa có dữ liệu D30. Ô đó trong bảng retention nên hiển thị gì?
+  options:
+  - An empty cell
+  - 0%
+  - The average of other cohorts
+  - 100%
+  options_vi:
+  - Ô trống
+  - 0%
+  - Trung bình của các cohort khác
+  - 100%
+  answer: 0
+  explanation: 0% would claim every user churned; the value simply does not exist yet.
+  explanation_vi: 0% nghĩa là mọi người dùng đã rời đi; thực tế giá trị này chỉ là chưa có.

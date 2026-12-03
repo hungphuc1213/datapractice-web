@@ -1,0 +1,40 @@
+slug: python-875-savings-vs-checking
+title: "Savings vs Checking Accounts (Inheritance)"
+title_vi: "Tài khoản tiết kiệm và thanh toán (kế thừa)"
+type: python
+difficulty: medium
+tags:
+- inheritance
+- classes
+timeout_s: 5
+tables:
+  ops:
+    account: TEXT
+    op: TEXT
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_two_accounts
+    args:
+      ops: records
+    harness: "def run_two_accounts(ops):\n    accs = {\"savings\": SavingsAccount(\"An\", 2_000_000), \"checking\"\
+      : Account(\"An\", 2_000_000)}\n    out = []\n    for o in ops:\n        acc = accs[o[\"account\"]]\n     \
+      \   if o[\"op\"] == \"deposit\":\n            acc.deposit(o[\"amount\"])\n        else:\n            acc.withdraw(o[\"\
+      amount\"])\n        out.append((accs[\"savings\"].balance, accs[\"checking\"].balance))\n    return out\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

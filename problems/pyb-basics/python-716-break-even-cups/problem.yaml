@@ -1,0 +1,40 @@
+slug: python-716-break-even-cups
+title: "Break-Even Cups"
+title_vi: "Số ly cần bán để hòa vốn"
+type: python
+difficulty: medium
+tags:
+- arithmetic
+- math
+timeout_s: 5
+tables:
+  fixed_cost:
+    fixed_cost: INTEGER
+  price:
+    price: INTEGER
+  unit_cost:
+    unit_cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: break_even
+    args:
+      fixed_cost: scalar
+      price: scalar
+      unit_cost: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

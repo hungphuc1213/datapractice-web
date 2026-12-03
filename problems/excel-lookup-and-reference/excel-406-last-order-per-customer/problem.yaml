@@ -1,0 +1,52 @@
+slug: excel-406-last-order-per-customer
+title: Latest Order per Customer
+title_vi: Đơn gần nhất của mỗi khách hàng
+type: excel
+difficulty: medium
+tags:
+- xlookup
+- search-mode
+- last-match
+timeout_s: 10
+tables:
+  customers:
+    customer_id: INTEGER
+    customer_name: TEXT
+    city: TEXT
+    segment: TEXT
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    product_code: TEXT
+    qty: INTEGER
+    zone: TEXT
+    weight_band: TEXT
+    order_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - XLOOKUP
+  target_cells:
+  - A1:B13
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - first_match
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - no_if_not_found
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ranges_not_anchored

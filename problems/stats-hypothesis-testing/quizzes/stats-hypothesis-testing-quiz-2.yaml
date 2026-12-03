@@ -1,0 +1,80 @@
+# problems/stats-hypothesis-testing/quizzes/stats-hypothesis-testing-quiz-2.yaml
+slug: stats-hypothesis-testing-quiz-2
+title: 'Practice: from hypothesis to conclusion'
+title_vi: 'Luyện tập: từ giả thuyết đến kết luận'
+questions:
+- prompt: You want to show that the new checkout increases conversion. What is H0?
+  prompt_vi: Bạn muốn chứng minh trang thanh toán mới làm tăng tỷ lệ chuyển đổi. H0 là gì?
+  options:
+  - The new checkout's conversion is not higher than the old one's
+  - The new checkout's conversion is higher
+  - Conversion will be measured for two weeks
+  - The new checkout has 10% more conversions
+  options_vi:
+  - Tỷ lệ chuyển đổi của trang mới không cao hơn trang cũ
+  - Tỷ lệ chuyển đổi của trang mới cao hơn
+  - Tỷ lệ chuyển đổi sẽ được đo trong hai tuần
+  - Trang mới có thêm 10% chuyển đổi
+  answer: 0
+  explanation: H0 is the 'no improvement' statement; the improvement you hope for is H1.
+  explanation_vi: H0 là phát biểu 'không cải thiện'; mức cải thiện bạn mong đợi là H1.
+- prompt: A test concludes the new feature works, but in reality it does nothing. This is…
+  prompt_vi: Kiểm định kết luận tính năng mới có hiệu quả, nhưng thực tế nó không có tác dụng gì. Đây là…
+  options:
+  - low power
+  - a type I error
+  - a type II error
+  - a correct decision
+  options_vi:
+  - power thấp
+  - sai lầm loại I
+  - sai lầm loại II
+  - quyết định đúng
+  answer: 1
+  explanation: Rejecting a true H0 is a false positive.
+  explanation_vi: Bác bỏ một H0 đúng là dương tính giả.
+- prompt: A real improvement is missed because the test ran on only 300 users. This is…
+  prompt_vi: Một cải thiện có thật bị bỏ lỡ vì thí nghiệm chỉ chạy trên 300 người dùng. Đây là…
+  options:
+  - a correct decision
+  - sampling bias
+  - a type II error caused by low power
+  - a type I error
+  options_vi:
+  - quyết định đúng
+  - sampling bias
+  - sai lầm loại II do power thấp
+  - sai lầm loại I
+  answer: 2
+  explanation: Keeping a false H0 is a false negative; small samples have low power.
+  explanation_vi: Giữ một H0 sai là âm tính giả; mẫu nhỏ có power thấp.
+- prompt: p = 0.03 with α = 0.05. Which conclusion is correct?
+  prompt_vi: p = 0,03 với α = 0,05. Kết luận nào đúng?
+  options:
+  - H0 has a 3% chance of being true
+  - The effect is 3% large
+  - Keep H0
+  - 'Reject H0: the difference is statistically significant; still check its size'
+  options_vi:
+  - H0 có 3% khả năng đúng
+  - Tác động lớn 3%
+  - Giữ H0
+  - 'Bác bỏ H0: khác biệt có ý nghĩa thống kê; vẫn cần xem độ lớn của nó'
+  answer: 3
+  explanation: p < α means reject H0; the p-value is not the probability of H0 nor the effect size.
+  explanation_vi: p < α nghĩa là bác bỏ H0; p-value không phải xác suất của H0 hay độ lớn tác động.
+- prompt: 'App: 30 card / 70 wallet. Web: 60 card / 40 wallet. What is the chi-square statistic and the conclusion (critical value 3.84)?'
+  prompt_vi: 'App: 30 thẻ / 70 ví. Web: 60 thẻ / 40 ví. Thống kê chi-square và kết luận là gì (giá trị tới hạn 3,84)?'
+  options:
+  - 'About 1.8: no evidence of a relationship'
+  - 'About 3.6: no evidence of a relationship'
+  - 'About 18.2: channel and payment method are related'
+  - 'About 36.4: the test cannot be used'
+  options_vi:
+  - 'Khoảng 1,8: không có bằng chứng liên quan'
+  - 'Khoảng 3,6: không có bằng chứng liên quan'
+  - 'Khoảng 18,2: kênh và phương thức thanh toán có liên quan'
+  - 'Khoảng 36,4: không dùng được phép kiểm định này'
+  answer: 2
+  explanation: Expected 45 / 55 per row; χ² = 2 × 225/45 + 2 × 225/55 ≈ 18.2 > 3.84.
+  explanation_vi: Kỳ vọng 45 / 55 mỗi dòng; χ² = 2 × 225/45 + 2 × 225/55 ≈ 18,2 > 3,84.

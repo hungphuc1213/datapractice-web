@@ -1,0 +1,2 @@
+json_text
+"{""order_id"": ""F2816"", ""restaurant_id"": ""R02"", ""customer"": {""name"": ""An"", ""address"": {""city"": ""HCM"", ""district"": ""D10""}}, ""items"": [{""dish"": ""che thai"", ""qty"": 1, ""price"": 45000}, {""dish"": ""tra da"", ""qty"": 2, ""price"": 30000}, {""dish"": ""com tam"", ""qty"": 1, ""price"": 45000}], ""voucher"": {""code"": ""FR10"", ""amount"": 10000}}"

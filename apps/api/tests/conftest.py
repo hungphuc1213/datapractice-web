@@ -72,22 +72,82 @@ def make_manifest() -> dict[str, Any]:
             "timeout_s": 5,
             "is_published": published,
             "tests": [
-                {"test_id": "visible", "hidden": False, "weight": 1, "ord": 0,
-                 "data_key": f"problems/{slug}/v1/tests/visible/input/",
-                 "expected_key": f"problems/{slug}/v1/tests/visible/expected.arrow"},
-                {"test_id": "hidden_1", "hidden": True, "weight": 2, "ord": 1,
-                 "data_key": f"problems/{slug}/v1/tests/hidden_1/input/",
-                 "expected_key": f"problems/{slug}/v1/tests/hidden_1/expected.arrow"},
+                {
+                    "test_id": "visible",
+                    "hidden": False,
+                    "weight": 1,
+                    "ord": 0,
+                    "data_key": f"problems/{slug}/v1/tests/visible/input/",
+                    "expected_key": f"problems/{slug}/v1/tests/visible/expected.arrow",
+                },
+                {
+                    "test_id": "hidden_1",
+                    "hidden": True,
+                    "weight": 2,
+                    "ord": 1,
+                    "data_key": f"problems/{slug}/v1/tests/hidden_1/input/",
+                    "expected_key": f"problems/{slug}/v1/tests/hidden_1/expected.arrow",
+                },
+            ],
+            "tests_info": [
+                {"test_id": "visible", "hidden": False, "checks": [{"kind": "rule", "en": "Keep every row", "vi": ""}]},
+                {"test_id": "hidden_1", "hidden": True, "checks": [{"kind": "trap", "en": "Uses INNER JOIN", "vi": "Dùng INNER JOIN"}]},
             ],
         }
 
     return {
         "schema_version": 2,
         "topics": {
-            "joins-and-unions": {"slug": "joins-and-unions", "title": "Joins & Unions", "order": 1,
-                                 "description": "JOIN and UNION"},
-            "subqueries-and-ctes": {"slug": "subqueries-and-ctes", "title": "Subqueries & CTEs", "order": 2,
-                                    "description": ""},
+            "joins-and-unions": {
+                "slug": "joins-and-unions",
+                "title": "Joins & Unions",
+                "order": 1,
+                "description": "JOIN and UNION",
+                "lesson_md": "# Joins\n\nINNER JOIN keeps matching rows.",
+                "lesson_md_vi": "# Joins (VI)\n\nINNER JOIN giữ các dòng khớp.",
+                "quizzes": [
+                    {
+                        "slug": "joins-basics",
+                        "title": "Join basics",
+                        "title_vi": "Join cơ bản",
+                        "questions": [
+                            {
+                                "prompt": "Which join keeps unmatched left rows?",
+                                "prompt_vi": "JOIN nào giữ dòng bên trái không khớp?",
+                                "options": ["INNER", "LEFT"],
+                                "options_vi": ["INNER", "LEFT"],
+                                "answer": 1,
+                                "explanation": "LEFT JOIN keeps every left row.",
+                                "explanation_vi": "LEFT JOIN giữ mọi dòng bên trái.",
+                            },
+                            {
+                                "prompt": "UNION removes duplicates?",
+                                "prompt_vi": "UNION có bỏ trùng không?",
+                                "options": ["Yes", "No"],
+                                "options_vi": ["Có", "Không"],
+                                "answer": 0,
+                                "explanation": "UNION de-duplicates, UNION ALL does not.",
+                                "explanation_vi": "UNION bỏ trùng, UNION ALL thì không.",
+                            },
+                        ],
+                    }
+                ],
+            },
+            "subqueries-and-ctes": {
+                "slug": "subqueries-and-ctes",
+                "title": "Subqueries & CTEs",
+                "order": 2,
+                "description": "",
+                "quizzes": [
+                    {
+                        "slug": "cte-basics",
+                        "title": "CTE basics",
+                        "questions": [
+                            {"prompt": "WITH starts a CTE?", "options": ["Yes", "No"], "answer": 0, "explanation": "Yes."}
+                        ],
+                    }
+                ],
+            },
         },
         "problems": {
             "sql-001-revenue": problem("sql-001-revenue", "joins-and-unions", "easy", ["inner-join", "group-by"]),
@@ -109,8 +169,10 @@ def database_url() -> Iterator[str]:
             admin.execute(f"DROP DATABASE IF EXISTS {TEST_DB_NAME} WITH (FORCE)")
             admin.execute(f"CREATE DATABASE {TEST_DB_NAME}")
     except psycopg.OperationalError as exc:
-        pytest.skip(f"PostgreSQL not reachable for API tests ({str(exc).strip().splitlines()[0]}); "
-                    "run `docker compose up -d postgres` or set TEST_DATABASE_URL")
+        pytest.skip(
+            f"PostgreSQL not reachable for API tests ({str(exc).strip().splitlines()[0]}); "
+            "run `docker compose up -d postgres` or set TEST_DATABASE_URL"
+        )
     run_alembic(url, "upgrade", "head")
     yield url
     with psycopg.connect(_admin_url(url), autocommit=True) as admin:
@@ -142,8 +204,11 @@ def seeded(database_url: str) -> dict[str, Any]:
         sync_db.apply_manifest(conn, first)
         sync_db.apply_manifest(conn, make_manifest())
         ids: dict[str, Any] = {}
-        for email, role, active in (("student@example.com", "student", True), ("admin@example.com", "admin", True),
-                                    ("disabled@example.com", "student", False)):
+        for email, role, active in (
+            ("student@example.com", "student", True),
+            ("admin@example.com", "admin", True),
+            ("disabled@example.com", "student", False),
+        ):
             ids[email] = conn.execute(
                 "INSERT INTO users (email, password_hash, full_name, role, is_active) VALUES (%s, %s, %s, %s, %s) "
                 "RETURNING id",
@@ -177,6 +242,16 @@ def settings(database_url: str, public_dir: Path) -> Settings:
         database_url=database_url,
         jwt_secret="test-secret-test-secret-test-secret",
         public_data_dir=str(public_dir),
+        free_topics=["joins-and-unions"],  # subqueries-and-ctes is Premium in the tests
+        # Settings also read the repo .env: pin what a public deployment sets there (HTTPS-only cookies,
+        # OAuth apps, public URL), otherwise the http://testserver client never keeps its session cookie.
+        cookie_secure=False,
+        db_null_pool=True,
+        public_base_url="http://localhost:3100",
+        google_client_id=None,
+        google_client_secret=None,
+        github_client_id=None,
+        github_client_secret=None,
     )
 
 

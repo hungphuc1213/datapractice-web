@@ -1,0 +1,54 @@
+slug: excel-501-clean-names
+title: Clean Names
+title_vi: Làm sạch họ tên
+type: excel
+difficulty: easy
+tags:
+- trim
+- proper
+- left
+- find
+timeout_s: 10
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    company_code: TEXT
+    amount_text: TEXT
+    tag1: TEXT
+    tag2: TEXT
+    tag3: TEXT
+    ref: TEXT
+    notes: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - TRIM
+  - PROPER
+  - FIND
+  target_cells:
+  - A1:C16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_trim
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - upper
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - first_from_raw

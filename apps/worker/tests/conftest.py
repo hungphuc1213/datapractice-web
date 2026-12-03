@@ -13,6 +13,7 @@ The sandbox is faked (FakeSandbox): no Docker needed except for tests marked `do
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import sys
 import types
@@ -27,7 +28,7 @@ import pytest
 
 WORKER_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = WORKER_DIR.parents[1]
-MIGRATION = REPO_ROOT / "apps" / "api" / "alembic" / "versions" / "0001_initial_schema.py"
+MIGRATIONS = REPO_ROOT / "apps" / "api" / "alembic" / "versions"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))  # sync_db
 
 from worker.config import WorkerSettings, libpq_url  # noqa: E402
@@ -35,7 +36,8 @@ from worker.sandbox import SandboxLimits, SandboxResult  # noqa: E402
 
 TEST_DB_NAME = "practice_worker_test"
 SLUG = "sql-001-revenue"
-TABLES = {"orders": {"id": "INTEGER", "amount": "INTEGER"}}
+# "order_id" before "amount": jsonb would sort them (shorter key first); json keeps this order.
+TABLES = {"orders": {"order_id": "INTEGER", "amount": "INTEGER"}}
 
 # Expected output of each test (also what FakeSandbox returns for a correct answer).
 EXPECTED: dict[str, pd.DataFrame] = {
@@ -55,8 +57,8 @@ def _test_database_url() -> str:
     return urlunsplit(parts._replace(path=f"/{TEST_DB_NAME}"))
 
 
-def _load_migration() -> Any:
-    """The API migration module, without requiring alembic in the worker environment."""
+def _load_migrations() -> list[Any]:
+    """The API migration modules in revision order, without requiring alembic in the worker environment."""
     if "alembic" not in sys.modules:
         try:
             import alembic  # noqa: F401
@@ -64,11 +66,14 @@ def _load_migration() -> Any:
             stub = types.ModuleType("alembic")
             stub.op = None  # type: ignore[attr-defined]
             sys.modules["alembic"] = stub
-    spec = importlib.util.spec_from_file_location("migration_0001", MIGRATION)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    modules = []
+    for path in sorted(MIGRATIONS.glob("[0-9][0-9][0-9][0-9]_*.py")):
+        spec = importlib.util.spec_from_file_location(f"migration_{path.stem}", path)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        modules.append(module)
+    return modules
 
 
 def make_manifest() -> dict[str, Any]:
@@ -124,10 +129,10 @@ def database_url() -> Iterator[str]:
         )
     import sync_db
 
-    migration = _load_migration()
     with psycopg.connect(url, autocommit=True) as conn:
-        for statement in migration._statements(migration.UPGRADE_SQL):
-            conn.execute(statement)
+        for migration in _load_migrations():
+            for statement in migration._statements(migration.UPGRADE_SQL):
+                conn.execute(statement)
     with psycopg.connect(url) as conn:
         sync_db.apply_manifest(conn, make_manifest())
     yield url
@@ -151,7 +156,7 @@ def grading_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
     for tid, expected in EXPECTED.items():
         base = root / "problems" / SLUG / "v1" / "tests" / tid
         (base / "input").mkdir(parents=True)
-        (base / "input" / "orders.csv").write_text("id,amount\n1,10\n2,20\n", encoding="utf-8")
+        (base / "input" / "orders.csv").write_text("order_id,amount\n1,10\n2,20\n", encoding="utf-8")
         write_result_arrow(expected, base / "expected.arrow")
     return root
 
@@ -177,6 +182,8 @@ class FakeSandbox:
 
         assert problem_type == "sql"
         assert not (job_dir / "expected.arrow").exists()  # expected output never enters the sandbox
+        tables = json.loads((job_dir / "tables.json").read_text(encoding="utf-8"))
+        assert list(tables["orders"]) == list(TABLES["orders"])  # column order must survive the DB
         test_id = data_dir.parent.name
         self.calls.append(test_id)
         self.limits.append(lim)

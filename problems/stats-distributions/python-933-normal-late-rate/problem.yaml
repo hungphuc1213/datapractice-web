@@ -1,0 +1,27 @@
+slug: python-933-normal-late-rate
+title: "Estimate the Late-Delivery Rate with the Normal Distribution"
+title_vi: "Ước lượng tỷ lệ giao trễ bằng phân phối chuẩn"
+type: python
+difficulty: hard
+tags: [normal-distribution, z-score, empirical-rule]
+timeout_s: 10
+tables:
+  deliveries:
+    order_id: INTEGER
+    zone: TEXT
+    minutes: NUMERIC
+  sla:
+    zone: TEXT
+    promise_min: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

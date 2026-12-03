@@ -1,0 +1,80 @@
+# problems/ct-issue-tree/quizzes/ct-issue-tree-quiz-2.yaml
+slug: ct-issue-tree-quiz-2
+title: 'Practice: review a tree'
+title_vi: 'Luyện tập: review cây'
+questions:
+- prompt: 'Under ''Why did cost rise?'', a child reads ''Launch a loyalty programme''. Problem:'
+  prompt_vi: 'Dưới ''Vì sao chi phí tăng?'' có nút con ''Ra mắt chương trình khách hàng thân thiết''. Vấn đề:'
+  options:
+  - None
+  - It is an action, not a reason — breaks vertical logic
+  - Too long
+  - Should be in red
+  options_vi:
+  - Không có
+  - Đó là hành động, không phải lý do — phá vỡ logic dọc
+  - Quá dài
+  - Nên tô đỏ
+  answer: 1
+  explanation: Children must answer the parent's 'why'.
+  explanation_vi: Nút con phải trả lời câu 'tại sao' của nút cha.
+- prompt: 'Customers split into seven 10-year age bands. Improvement:'
+  prompt_vi: 'Khách được chia thành bảy nhóm tuổi cách 10 năm. Cải thiện:'
+  options:
+  - Add more bands
+  - Use a meaningful 2–5 split, e.g. online / takeaway / dine-in
+  - Remove the level
+  - Nothing, MECE is enough
+  options_vi:
+  - Thêm nhóm tuổi
+  - Dùng cách chia 2–5 nhánh có ý nghĩa, ví dụ online / mang đi / tại chỗ
+  - Bỏ tầng này
+  - Không cần, MECE là đủ
+  answer: 1
+  explanation: MECE is necessary but not sufficient.
+  explanation_vi: MECE là cần nhưng chưa đủ.
+- prompt: 'Recruitment cost = # new employees × ? (completing the formula)'
+  prompt_vi: Chi phí tuyển dụng = số nhân viên mới × ? (hoàn thành công thức)
+  options:
+  - Cost per hire
+  - Revenue
+  - Number of managers
+  - Office rent
+  options_vi:
+  - Chi phí mỗi lần tuyển
+  - Doanh thu
+  - Số quản lý
+  - Tiền thuê văn phòng
+  answer: 0
+  explanation: The two drivers multiply to the total.
+  explanation_vi: Hai driver nhân lại thành tổng.
+- prompt: 'Siblings: ''Revenue'', ''Cost'', ''Hanoi stores''. Which rule is broken?'
+  prompt_vi: 'Các nút anh em: ''Doanh thu'', ''Chi phí'', ''Cửa hàng Hà Nội''. Quy tắc nào bị vi phạm?'
+  options:
+  - Parallel (same type and level)
+  - Vertical logic
+  - Zero baseline
+  - None
+  options_vi:
+  - Song song (cùng loại, cùng mức)
+  - Logic dọc
+  - Baseline 0
+  - Không có
+  answer: 0
+  explanation: A region does not belong next to financial drivers.
+  explanation_vi: Một khu vực không đứng cạnh các driver tài chính.
+- prompt: 'Typical flow when profit falls:'
+  prompt_vi: 'Luồng thường gặp khi lợi nhuận giảm:'
+  options:
+  - Solution tree first, then guess the cause
+  - Diagnostic tree to confirm the cause, then a solution tree for it
+  - Only a pie chart
+  - Skip structure, start coding
+  options_vi:
+  - Cây giải pháp trước, rồi đoán nguyên nhân
+  - Cây chẩn đoán để xác nhận nguyên nhân, rồi cây giải pháp cho nguyên nhân đó
+  - Chỉ cần biểu đồ pie
+  - Bỏ cấu trúc, code luôn
+  answer: 1
+  explanation: Why first, then how.
+  explanation_vi: Tại sao trước, làm thế nào sau.

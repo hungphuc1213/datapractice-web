@@ -1,0 +1,37 @@
+slug: python-711-order-total
+title: "Order Total"
+title_vi: "Tổng tiền một đơn hàng"
+type: python
+difficulty: easy
+tags:
+- variables
+- arithmetic
+timeout_s: 5
+tables:
+  price:
+    price: INTEGER
+  qty:
+    qty: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: order_total
+    args:
+      price: scalar
+      qty: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

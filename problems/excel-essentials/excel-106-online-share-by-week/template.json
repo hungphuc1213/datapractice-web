@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "week",
+    "B1": "online_share"
+  },
+  "editable": [
+    "A2:B9"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

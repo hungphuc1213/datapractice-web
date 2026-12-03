@@ -1,0 +1,25 @@
+booking_id,customer_name,phone,city,service_type,technician_id,booked_at,price_text,technician_rating,status
+7000,   ,0984.687.885, Saigon ,Electrical wiring,3,2026-02-13,"$1,250.00",3.0,Completed
+7001,hoang mai linh,+84 901-234-567,hanoi,AC repair - 2 units,6,2026-02-27,N/A,,canceled
+7002,Do Thanh Long,(090) 1234567,hcmc,AC repair - 4 units (urgent),6,2026-02-01,"1,200",2.0,pending
+7003,Hoang Mai Linh,0901 23 45,  ,AC repair - 4 units (urgent),3,2026-02-08,"1,875.25",5.0,on hold
+7004,HOANG MAI LINH,84938544728,Hanoi ,Plumbing (urgent),,2026-02-15,"1,875.25",,done 
+7005,Le Hoang Cuong,84949977760,Da Nang,plumbing,,2026-02-22,850,5.0,Completed
+7006,Dang Quoc Huy,0976 895 791,HO CHI MINH CITY,Electrical (URGENT),2,2026-02-26,,,COMPLETE
+7007,  Hoang  Mai Linh ,+84 904-719-788,hanoi,plumbing,,2026-02-16,"2,000",2.0,COMPLETE
+7008,  Phan  Bao Chau ,84990989297, Saigon ,AC cleaning - 3 units,5,2026-02-14,call,,Completed
+7009,  Do  Thanh Long ,+84 981-932-198,  ,Washing machine repair,4,2026-02-08,850,5.0,New
+7010,pham minh duc,0981 778 003,hanoi,plumbing,2,2026-02-17,"1,875.25",3.5,Completed
+7011,LE HOANG CUONG,0986 408 659,Da Nang,AC cleaning - 3 units,,2026-02-10,,2.0,Cancel
+7012,  Phan  Bao Chau ,0919 670 403,Da Nang,Electrical (URGENT),2,2026-02-06,,3.0,on hold
+7013,Truong Khanh Vy,(091) 0264735,  ,Water heater install,1,2026-02-02,$420,,Cancel
+7014,Le Hoang Cuong,84924533616,Can Tho,Electrical wiring,3,2026-02-01,300.50,,COMPLETE
+7015,vo thu ha,+84 974-073-921,Ha Noi,Electrical (URGENT),2,2026-02-23,650,2.0,Done
+7016,,,Ha Noi,plumbing,5,2026-02-28,$420,,CANCELLED
+7017,Truong Khanh Vy,+84 905-872-396,Can Tho,Electrical wiring,2,2026-02-04,$95.5,3.5,on hold
+7018,Bui Lan Anh,,hcmc,AC repair - 1 unit,3,2026-02-22,"1,875.25",4.0,pending
+7019,  truong  khanh vy ,0974 552 358,DANANG,Plumbing (urgent),1,2026-02-24,850,4.5,CANCELLED
+7020,  Dang  Quoc Huy ,(095) 8193877,HO CHI MINH CITY,AC repair - 4 units (urgent),2,2026-02-11,$420,3.5,pending
+7021,Vo Thu Ha,(099) 8368728,  ,AC repair - 2 units,5,2026-02-12,300.50,,pending
+7072,Le Hoang Cuong,84949977760,Da Nang,plumbing,,2026-02-22,850,5.0,Completed
+7073,  Do  Thanh Long ,+84 981-932-198,  ,Washing machine repair,4,2026-02-08,850,5.0,New

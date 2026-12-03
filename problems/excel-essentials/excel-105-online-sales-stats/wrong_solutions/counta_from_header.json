@@ -1,0 +1,8 @@
+{
+  "bug": "Counts with COUNTA from row 1 -> the header is counted as a week",
+  "bug_vi": "Đếm bằng COUNTA từ dòng 1 -> header bị đếm như một tuần",
+  "A2": "=ROUND(AVERAGE(weekly_sales!B2:B9),2)",
+  "B2": "=MAX(weekly_sales!B2:B9)",
+  "C2": "=MIN(weekly_sales!B2:B9)",
+  "D2": "=COUNTA(weekly_sales!B1:B9)"
+}

@@ -1,0 +1,8 @@
+# problems/pyi-oop/topic.yaml
+slug: pyi-oop
+title: Classes & Objects
+order: 807
+course: pyi
+description: Classes, attributes and methods, __repr__, instance vs class attributes, inheritance and dataclasses.
+title_vi: Class & đối tượng
+description_vi: Class, thuộc tính và phương thức, __repr__, thuộc tính đối tượng và thuộc tính class, kế thừa và dataclass.

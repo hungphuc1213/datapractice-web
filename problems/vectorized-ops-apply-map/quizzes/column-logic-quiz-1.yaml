@@ -1,0 +1,80 @@
+# problems/vectorized-ops-apply-map/quizzes/column-logic-quiz-1.yaml
+slug: column-logic-quiz-1
+title: np.where, np.select & map
+title_vi: np.where, np.select & map
+questions:
+- prompt: delay_min = NaN. `np.where(df.delay_min <= 15, 'on time', 'delayed')` gives…
+  prompt_vi: delay_min = NaN. `np.where(df.delay_min <= 15, 'on time', 'delayed')` cho ra…
+  options:
+  - '''on time'''
+  - '''delayed'''
+  - NaN
+  - an error
+  options_vi:
+  - '''on time'''
+  - '''delayed'''
+  - NaN
+  - lỗi
+  answer: 1
+  explanation: NaN <= 15 is False, so the 'else' value is used. Handle NaN explicitly if needed.
+  explanation_vi: NaN <= 15 là False nên lấy giá trị 'else'. Xử lý NaN tường minh nếu cần.
+- prompt: Four fare tiers by price. The cleanest tool is…
+  prompt_vi: Bốn hạng giá theo mức fare. Công cụ gọn nhất là…
+  options:
+  - nested np.where
+  - np.select(conditions, choices, default=…)
+  - a for loop
+  - map
+  options_vi:
+  - np.where lồng nhau
+  - np.select(conditions, choices, default=…)
+  - vòng lặp for
+  - map
+  answer: 1
+  explanation: np.select handles any number of ordered conditions, like CASE.
+  explanation_vi: np.select xử lý nhiều điều kiện có thứ tự, giống CASE.
+- prompt: '`df.aircraft.map({''A320'': ''A320 family''})` for aircraft ''B787-9'' returns…'
+  prompt_vi: '`df.aircraft.map({''A320'': ''A320 family''})` với aircraft ''B787-9'' trả về…'
+  options:
+  - '''B787-9'''
+  - NaN
+  - '''A320 family'''
+  - an error
+  options_vi:
+  - '''B787-9'''
+  - NaN
+  - '''A320 family'''
+  - lỗi
+  answer: 1
+  explanation: map returns NaN for keys missing from the dict; replace would keep 'B787-9'.
+  explanation_vi: map trả về NaN với khóa không có trong dict; replace thì giữ nguyên 'B787-9'.
+- prompt: In np.select, conditions [x <= 60, x <= 15] with choices ['late', 'on time']. x = 10 becomes…
+  prompt_vi: Trong np.select, điều kiện [x <= 60, x <= 15] với lựa chọn ['late', 'on time']. x = 10 thành…
+  options:
+  - '''on time'''
+  - '''late'''
+  - both
+  - default
+  options_vi:
+  - '''on time'''
+  - '''late'''
+  - cả hai
+  - default
+  answer: 1
+  explanation: First true condition wins; put the narrower rule (<= 15) first.
+  explanation_vi: Điều kiện đúng đầu tiên thắng; đặt quy tắc hẹp hơn (<= 15) lên trước.
+- prompt: '`df.apply(f, axis=1)` passes to f…'
+  prompt_vi: '`df.apply(f, axis=1)` truyền vào f…'
+  options:
+  - one column at a time
+  - one row at a time (Series indexed by column names)
+  - the whole DataFrame
+  - one cell at a time
+  options_vi:
+  - từng cột
+  - từng dòng (Series có index là tên cột)
+  - cả DataFrame
+  - từng ô
+  answer: 1
+  explanation: 'axis=1 = row-wise. It is a Python loop: use it when no vectorized tool fits.'
+  explanation_vi: 'axis=1 = theo dòng. Đây là vòng lặp Python: chỉ dùng khi không có công cụ vectorized.'

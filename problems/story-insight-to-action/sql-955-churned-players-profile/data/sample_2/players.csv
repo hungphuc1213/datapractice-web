@@ -1,0 +1,39 @@
+player_id,channel,join_date,level_reached,is_payer,last_active_date
+1,Home banner,2026-04-06,7,false,2026-06-13
+2,Home banner,2026-05-08,17,false,2026-06-23
+3,Home banner,2026-04-10,20,false,2026-06-21
+4,Friend invite,2026-05-10,1,false,2026-05-27
+5,Push,2026-06-03,8,false,2026-06-03
+6,Push,2026-05-23,28,false,2026-05-30
+7,Push,2026-06-10,26,false,2026-06-10
+8,Home banner,2026-05-18,26,true,2026-06-22
+9,Friend invite,2026-04-16,12,true,2026-06-25
+10,Home banner,2026-04-17,3,false,2026-06-20
+11,Friend invite,2026-05-04,1,true,2026-06-29
+12,Home banner,2026-04-11,29,false,2026-06-25
+13,Push,2026-06-05,3,true,2026-07-01
+14,Home banner,2026-05-18,9,false,2026-05-22
+15,Friend invite,2026-05-24,10,false,2026-05-29
+16,Friend invite,2026-05-11,4,false,2026-06-19
+17,Home banner,2026-06-05,9,false,2026-06-26
+18,Home banner,2026-05-03,7,true,2026-06-24
+19,Home banner,2026-05-14,7,false,2026-06-23
+20,Home banner,2026-05-29,9,true,2026-06-26
+21,Friend invite,2026-05-18,2,false,2026-06-03
+22,Home banner,2026-04-05,5,true,2026-06-19
+23,Home banner,2026-05-14,16,true,2026-06-19
+24,Home banner,2026-04-17,19,false,2026-06-02
+25,Friend invite,2026-05-13,28,true,2026-06-29
+26,Home banner,2026-04-27,16,false,2026-06-30
+27,Friend invite,2026-05-05,2,false,2026-06-14
+28,Friend invite,2026-04-05,5,false,2026-06-08
+29,Friend invite,2026-05-09,27,false,2026-06-19
+30,Friend invite,2026-06-03,14,true,2026-06-21
+31,Friend invite,2026-04-14,13,false,2026-06-14
+32,Push,2026-05-09,26,false,2026-06-22
+33,Friend invite,2026-04-19,26,false,2026-07-01
+34,Push,2026-04-02,6,true,2026-06-27
+35,Friend invite,2026-04-30,11,false,2026-06-20
+36,Home banner,2026-05-12,4,false,2026-06-02
+37,Push,2026-05-22,3,true,2026-06-17
+38,Home banner,2026-05-02,12,true,2026-06-01

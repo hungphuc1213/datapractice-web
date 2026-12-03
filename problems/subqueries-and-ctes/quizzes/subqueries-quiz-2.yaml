@@ -1,0 +1,82 @@
+# problems/subqueries-and-ctes/quizzes/subqueries-quiz-2.yaml
+slug: subqueries-quiz-2
+title: CTEs, top-N & recursion
+title_vi: CTE, top-N & đệ quy
+questions:
+- prompt: Why can't you write `WHERE DENSE_RANK() OVER (…) <= 2`?
+  prompt_vi: Vì sao không viết được `WHERE DENSE_RANK() OVER (…) <= 2`?
+  options:
+  - DENSE_RANK needs GROUP BY
+  - Window functions are computed after WHERE
+  - WHERE does not accept numbers
+  - It needs LIMIT
+  options_vi:
+  - DENSE_RANK cần GROUP BY
+  - Window function được tính sau WHERE
+  - WHERE không nhận số
+  - Cần LIMIT
+  answer: 1
+  explanation: Compute the rank in a CTE or subquery, filter in the outer query.
+  explanation_vi: Tính hạng trong CTE hoặc subquery, lọc ở query ngoài.
+- prompt: Revenues 900, 900, 700 in a track. 'Top 2 courses' keeping ties returns how many rows with DENSE_RANK()
+    <= 2?
+  prompt_vi: Doanh thu 900, 900, 700 trong một track. 'Top 2 khóa' giữ đồng hạng, DENSE_RANK() <= 2 ra bao nhiêu
+    dòng?
+  options:
+  - '2'
+  - '3'
+  - '1'
+  - '0'
+  options_vi:
+  - '2'
+  - '3'
+  - '1'
+  - '0'
+  answer: 1
+  explanation: DENSE_RANK gives 1, 1, 2, so all three rows pass. ROW_NUMBER would give exactly 2.
+  explanation_vi: DENSE_RANK cho 1, 1, 2 nên cả ba dòng đều qua. ROW_NUMBER sẽ ra đúng 2 dòng.
+- prompt: In a WITH clause with two CTEs a and b, which is true?
+  prompt_vi: Trong mệnh đề WITH có hai CTE a và b, điều nào đúng?
+  options:
+  - b can use a
+  - a can use b
+  - neither can use the other
+  - you need two WITH keywords
+  options_vi:
+  - b dùng được a
+  - a dùng được b
+  - không cái nào dùng được cái kia
+  - phải viết hai từ WITH
+  answer: 0
+  explanation: CTEs are defined in order; a later CTE can read an earlier one. One WITH, separated by commas.
+  explanation_vi: CTE được định nghĩa theo thứ tự; CTE sau đọc được CTE trước. Chỉ một WITH, ngăn bằng dấu phẩy.
+- prompt: In `WITH RECURSIVE`, the part before UNION ALL is…
+  prompt_vi: Trong `WITH RECURSIVE`, phần trước UNION ALL là…
+  options:
+  - the recursive step
+  - the anchor (starting rows), run once
+  - the stop condition
+  - optional
+  options_vi:
+  - bước đệ quy
+  - anchor (các dòng khởi đầu), chạy một lần
+  - điều kiện dừng
+  - không bắt buộc
+  answer: 1
+  explanation: Anchor first, then the recursive part repeats until it adds no rows.
+  explanation_vi: Anchor chạy trước, rồi phần đệ quy lặp tới khi không thêm dòng nào.
+- prompt: For the first month of a track, `LAG(revenue) OVER (PARTITION BY track ORDER BY month)` returns…
+  prompt_vi: Với tháng đầu tiên của một track, `LAG(revenue) OVER (PARTITION BY track ORDER BY month)` trả về…
+  options:
+  - '0'
+  - 'NULL'
+  - the same month's revenue
+  - the last month of the previous track
+  options_vi:
+  - '0'
+  - 'NULL'
+  - doanh thu của chính tháng đó
+  - tháng cuối của track trước
+  answer: 1
+  explanation: There is no previous row in that partition, so LAG returns NULL (or the default you pass).
+  explanation_vi: Không có dòng trước trong partition đó nên LAG trả về NULL (hoặc giá trị mặc định bạn truyền vào).

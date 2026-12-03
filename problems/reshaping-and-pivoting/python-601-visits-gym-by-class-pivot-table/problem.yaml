@@ -1,0 +1,26 @@
+slug: python-601-visits-gym-by-class-pivot-table
+title: "Visits by Gym × Class (pivot_table)"
+title_vi: "Lượt tập theo chi nhánh × lớp (pivot_table)"
+type: python
+difficulty: easy
+tags: [pivot-table, fill-value]
+timeout_s: 10
+tables:
+  class_attendance:
+    member_id: INTEGER
+    gym: TEXT
+    class_type: TEXT
+    week_start: DATE
+    visits: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -16,7 +16,9 @@ from __future__ import annotations
 import json
 import logging
 import os
+import shutil
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -60,8 +62,14 @@ def limits_for(problem_type: str, timeout_s: float, settings: WorkerSettings) ->
     elif problem_type == "python":
         image, tmp_mb = settings.sandbox_image_python, settings.sandbox_tmp_mb_python
         overhead = settings.sandbox_overhead_s_python
+    elif problem_type == "excel":
+        image, tmp_mb = settings.sandbox_image_excel, settings.sandbox_tmp_mb_excel
+        overhead = settings.sandbox_overhead_s_excel
+    elif problem_type == "git":
+        image, tmp_mb = settings.sandbox_image_git, settings.sandbox_tmp_mb_git
+        overhead = settings.sandbox_overhead_s_git
     else:
-        raise NotImplementedError(f"no sandbox for problem type {problem_type!r} yet")
+        raise NotImplementedError(f"no sandbox for problem type {problem_type!r}")
     return SandboxLimits(
         image=image,
         timeout_s=float(timeout_s),
@@ -74,10 +82,47 @@ def limits_for(problem_type: str, timeout_s: float, settings: WorkerSettings) ->
     )
 
 
+def _volume_mounts(volume: str, root: Path, job_dir: Path, data_dir: Path, out_dir: Path) -> list[dict[str, Any]]:
+    """Mounts of one job's sub-directories of the shared volume (needs Docker Engine API >= 1.45)."""
+
+    def mount(path: Path, target: str, read_only: bool) -> dict[str, Any]:
+        sub = path.resolve().relative_to(root.resolve()).as_posix()
+        return {
+            "Type": "volume",
+            "Source": volume,
+            "Target": target,
+            "ReadOnly": read_only,
+            "VolumeOptions": {"Subpath": sub},
+        }
+
+    return [mount(job_dir, "/job", True), mount(data_dir, "/data", True), mount(out_dir, "/out", False)]
+
+
 def container_options(
-    problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path, lim: SandboxLimits
+    problem_type: str,
+    job_dir: Path,
+    data_dir: Path,
+    out_dir: Path,
+    lim: SandboxLimits,
+    volume: str | None = None,
+    volume_root: Path | None = None,
 ) -> dict[str, Any]:
-    """Keyword arguments for docker `containers.run` (kept separate so tests can check every limit)."""
+    """Keyword arguments for docker `containers.run` (kept separate so tests can check every limit).
+
+    Default: host bind mounts. With `volume`, the three dirs are sub-paths of that named volume.
+    """
+    files: dict[str, Any]
+    if volume:
+        assert volume_root is not None
+        files = {"mounts": _volume_mounts(volume, volume_root, job_dir, data_dir, out_dir)}
+    else:
+        files = {
+            "volumes": {
+                str(job_dir): {"bind": "/job", "mode": "ro"},
+                str(data_dir): {"bind": "/data", "mode": "ro"},
+                str(out_dir): {"bind": "/out", "mode": "rw"},
+            }
+        }
     return {
         "image": lim.image,
         "command": [
@@ -103,11 +148,7 @@ def container_options(
         "nano_cpus": int(lim.cpus * 1_000_000_000),
         "pids_limit": lim.pids,
         "tmpfs": {"/tmp": f"rw,size={lim.tmp_mb}m"},
-        "volumes": {
-            str(job_dir): {"bind": "/job", "mode": "ro"},
-            str(data_dir): {"bind": "/data", "mode": "ro"},
-            str(out_dir): {"bind": "/out", "mode": "rw"},
-        },
+        **files,
         "runtime": lim.runtime,
         "labels": {"practice.role": "sandbox"},
     }
@@ -116,21 +157,34 @@ def container_options(
 class DockerSandbox:
     """Runs grader-run in a fresh container. `client` is a docker.DockerClient (injected in tests)."""
 
-    def __init__(self, client: Any | None = None) -> None:
+    def __init__(self, client: Any | None = None, volume: str | None = None, volume_root: str | Path = "/jobs") -> None:
         if client is None:
             import docker
 
-            client = docker.from_env()
+            # "auto": volume sub-path mounts need a recent API version (>= 1.45)
+            client = docker.from_env(version="auto")
         self.client = client
+        self.volume = volume
+        self.volume_root = Path(volume_root)
 
     def run(self, problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path, lim: SandboxLimits) -> SandboxResult:
         out_dir.mkdir(parents=True, exist_ok=True)
         if os.name == "posix":
             out_dir.chmod(0o777)  # the sandbox user (uid 10001) must be able to write here
+        staged: Path | None = None
+        if self.volume and not _is_under(data_dir, self.volume_root):
+            # Test input (never the expected output) is copied next to the job so the sandbox can mount it.
+            staged = out_dir.parent / f"data-{uuid.uuid4().hex[:8]}"
+            shutil.copytree(data_dir, staged)
+            _make_tree_readable(staged)
+            data_dir = staged
         started = time.monotonic()
         container = None
         try:
-            container = self.client.containers.run(**container_options(problem_type, job_dir, data_dir, out_dir, lim))
+            options = container_options(
+                problem_type, job_dir, data_dir, out_dir, lim, volume=self.volume, volume_root=self.volume_root
+            )
+            container = self.client.containers.run(**options)
             try:
                 status = container.wait(timeout=lim.timeout_s + lim.overhead_s)
             except Exception:  # requests ReadTimeout / ConnectionError: still running -> kill
@@ -151,6 +205,8 @@ class DockerSandbox:
                     container.remove(force=True)
                 except Exception:
                     log.warning("could not remove sandbox container", exc_info=True)
+            if staged is not None:
+                shutil.rmtree(staged, ignore_errors=True)
 
     @staticmethod
     def _kill(container: Any) -> None:
@@ -182,6 +238,22 @@ class DockerSandbox:
                 return SandboxResult("se", None, runtime_ms, None)
             return SandboxResult("ok", None, runtime_ms, result)
         return SandboxResult(status, meta.get("error"), runtime_ms, None)
+
+
+def _is_under(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _make_tree_readable(root: Path) -> None:
+    if os.name != "posix":
+        return
+    root.chmod(0o755)
+    for p in root.rglob("*"):
+        p.chmod(0o755 if p.is_dir() else 0o644)
 
 
 def _elapsed(started: float) -> int:

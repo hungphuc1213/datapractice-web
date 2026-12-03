@@ -1,0 +1,11 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT SUM(amount) - SUM(refund) FROM orders;' > 'revenue.sql'
+git add -A
+git commit -q -m 'Add revenue query'
+printf '%s\n' 'SELECT SUM(amount) FROM orders;' > 'revenue.sql'
+git add 'revenue.sql'
+git commit -q -m 'Ignore refunds in revenue'
+printf '%s\n' 'Revenue is net of refunds.' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Document the revenue query'

@@ -1,0 +1,53 @@
+order_id,order_date,channel,amount,is_refunded
+1,2026-10-18,App,240000,false
+2,2026-10-10,Marketplace A,1100000,false
+3,2026-10-24,Website,470000,false
+4,2026-10-30,Marketplace A,510000,true
+5,2026-10-20,Marketplace B,600000,false
+6,2026-10-08,Marketplace B,510000,false
+7,2026-10-10,Website,950000,false
+8,2026-10-18,Website,470000,false
+9,2026-10-15,Marketplace A,190000,true
+10,2026-10-27,Website,590000,false
+11,2026-10-17,Marketplace B,970000,false
+12,2026-10-16,Marketplace B,750000,false
+13,2026-10-30,Marketplace A,990000,true
+14,2026-10-16,Marketplace A,500000,false
+15,2026-10-17,Marketplace A,180000,false
+16,2026-10-04,App,1060000,false
+17,2026-10-30,Website,890000,false
+18,2026-10-28,Website,680000,false
+19,2026-10-27,Marketplace A,250000,true
+20,2026-10-10,Marketplace B,490000,true
+21,2026-10-15,Marketplace A,260000,true
+22,2026-10-11,Marketplace B,270000,false
+23,2026-10-11,Website,230000,false
+24,2026-10-04,Marketplace A,500000,false
+25,2026-10-30,Website,1140000,false
+26,2026-10-12,Marketplace A,850000,false
+27,2026-10-17,Marketplace A,500000,false
+28,2026-10-03,Website,800000,false
+29,2026-10-24,Marketplace B,760000,false
+30,2026-10-18,Marketplace B,370000,false
+31,2026-10-06,App,1180000,false
+32,2026-10-29,Marketplace A,830000,false
+33,2026-10-18,Marketplace A,720000,true
+34,2026-10-18,Website,560000,false
+35,2026-10-19,Marketplace A,840000,true
+36,2026-10-24,App,1060000,true
+37,2026-10-20,Marketplace B,350000,false
+38,2026-10-21,Website,490000,false
+39,2026-10-09,Website,1080000,false
+40,2026-10-19,Website,1180000,false
+41,2026-10-02,Website,330000,false
+42,2026-10-13,App,470000,false
+43,2026-10-29,Marketplace B,820000,true
+44,2026-10-23,Website,160000,false
+45,2026-10-26,App,420000,false
+46,2026-10-10,App,800000,false
+47,2026-10-27,Marketplace B,650000,false
+48,2026-10-28,Marketplace A,1150000,true
+49,2026-10-18,Marketplace A,940000,false
+50,2026-10-18,Website,880000,false
+51,2026-10-11,Marketplace B,510000,false
+52,2026-10-15,Marketplace B,2500000,true

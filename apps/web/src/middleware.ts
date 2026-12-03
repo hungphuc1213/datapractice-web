@@ -1,27 +1,23 @@
 // apps/web/src/middleware.ts
-// Pages need a session: without the cookie, go to /login. The API still checks the token on every call.
+// Guests can browse courses, rankings, discuss and the store. Pages that only make sense for a signed-in
+// learner (their submissions) redirect to /login. The API still checks the session on every call.
 import { NextResponse, type NextRequest } from "next/server";
 
 const COOKIE = "practice_session"; // apps/api Settings.cookie_name
-const PUBLIC_PATHS = ["/login"];
+const PRIVATE_PATHS = ["/submissions", "/profile", "/certificates", "/notes", "/settings"];
 
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
-  const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const isPrivate = PRIVATE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const hasSession = Boolean(req.cookies.get(COOKIE)?.value);
 
-  if (!isPublic && !hasSession) {
+  if (isPrivate && !hasSession) {
     const url = req.nextUrl.clone();
     url.pathname = "/login";
     url.search = `?next=${encodeURIComponent(pathname + search)}`;
     return NextResponse.redirect(url);
   }
-  if (pathname === "/login" && hasSession) {
-    const url = req.nextUrl.clone();
-    url.pathname = "/problems";
-    url.search = "";
-    return NextResponse.redirect(url);
-  }
+  // /login is not redirected even with a cookie: the cookie may be expired. The login page asks the API.
   return NextResponse.next();
 }
 

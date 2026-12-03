@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "order_id",
+    "B1": "value_per_item"
+  },
+  "editable": [
+    "A2:B13"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

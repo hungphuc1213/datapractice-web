@@ -1,0 +1,36 @@
+slug: python-766-skus-by-category
+title: "SKUs by Category"
+title_vi: "Mã SKU theo nhóm hàng"
+type: python
+difficulty: hard
+tags:
+- dicts
+- lists
+- grouping
+timeout_s: 5
+tables:
+  catalog:
+    sku: TEXT
+    category: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: skus_by_category
+    args:
+      catalog: mapping
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

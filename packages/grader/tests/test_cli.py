@@ -66,7 +66,7 @@ def test_invalid_tables_json_is_internal_error(tmp_path: Path) -> None:
 def test_bad_type_argument_rejected(tmp_path: Path) -> None:
     job, data, out = _setup(tmp_path, "x")
     with pytest.raises(SystemExit):
-        _run("excel", job, data, out)
+        _run("r", job, data, out)
 
 
 def test_python_ok_writes_result_arrow(tmp_path: Path) -> None:

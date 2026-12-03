@@ -1,0 +1,10 @@
+csv_text
+"order_id,restaurant,dish,qty,price
+F0001,R06,tra da,1,45000
+F0002,R06,banh mi,1,50000
+F0003,R04,che thai,2,40000
+F0004,R06,che thai,1,20000
+F0005,R04,com tam,3,50000
+F0006,R01,bun cha,2,75000
+F0007,R03,bun cha,3,30000
+F0008,R02,banh mi,1,15000"

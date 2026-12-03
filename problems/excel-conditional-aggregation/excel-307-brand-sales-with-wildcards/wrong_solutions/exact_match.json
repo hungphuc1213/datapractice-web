@@ -1,0 +1,6 @@
+{
+  "bug": "Compares the SKU with the prefix exactly -> no SKU equals NOVA-, add the wildcard *",
+  "bug_vi": "So khớp SKU với tiền tố một cách chính xác -> không SKU nào bằng đúng NOVA-, cần thêm ký tự đại diện *",
+  "A2": "=SUMIFS(sales!$H$2:$H$31,sales!$F$2:$F$31,settings!$D$2,sales!$J$2:$J$31,\"No\")",
+  "B2": "=COUNTIFS(sales!$F$2:$F$31,settings!$D$2,sales!$J$2:$J$31,\"No\")"
+}

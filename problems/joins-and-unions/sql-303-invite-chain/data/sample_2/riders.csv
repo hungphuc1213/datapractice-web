@@ -1,0 +1,16 @@
+rider_id,rider_name,home_district,joined_on,invited_by
+101,Ada Brennan,Port Alder,2025-06-01,
+102,Leo Castell,Port Alder,2025-06-05,101
+103,Leo Castell,Crestwood,2025-06-09,102
+104,Ivy Hollis,Crestwood,2025-06-12,102
+105,Marco Falk,Harborview,2025-06-20,103
+106,Una Iwata,Harborview,2025-07-01,105
+107,Pia Kowal,Harborview,2025-07-02,105
+108,Remy Dvorak,Maple Falls,2025-07-03,105
+109,Leo Castell,Maple Falls,2025-07-04,105
+110,Zara Esposito,Port Alder,2025-07-10,150
+111,Bo Jarvik,Port Alder,2025-07-15,110
+112,Cleo Lindqvist,Crestwood,2025-07-20,
+113,Dov Abara,Crestwood,2025-08-01,104
+114,Esme Gunnarsson,Harborview,2025-08-05,160
+115,Finn Hollis,Harborview,2025-08-09,111

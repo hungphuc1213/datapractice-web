@@ -1,0 +1,8 @@
+# problems/pyb-functions/topic.yaml
+slug: pyb-functions
+title: Functions
+order: 707
+course: pyb
+description: def and return, default and keyword arguments, several return values, scope and small helpers.
+title_vi: Hàm
+description_vi: def và return, đối số mặc định và theo tên, trả về nhiều giá trị, phạm vi biến và hàm phụ.

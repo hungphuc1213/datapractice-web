@@ -1,0 +1,9 @@
+step
+git init -q -b main
+printf '%s\n' '# Monthly KPIs' > 'README.md'
+git add -A
+git commit -q -m 'Initial commit'
+"printf '%s\n' 'SELECT month, COUNT(*) AS orders FROM orders GROUP BY month;' > 'monthly.sql'"
+git add monthly.sql
+git commit -q -m 'Add montly report'
+"printf '%s\n' 'SELECT month, revenue FROM monthly;' > 'chart.sql'"

@@ -1,0 +1,13 @@
+feedback_id,trip_id,channel,comment
+1,1,app,"Smooth ride, very polite driver."
+2,3,app,Driver took a strange route at night
+3,5,email,"Spacious car, polite driver and clean seats!"
+4,6,app,Clean car. Smooth smooth ride.
+5,8,app,"  Quick pickup, quick drop-off "
+6,9,app,Music too loud; driver friendly though
+7,9,email,Forgot my umbrella - driver returned it. Friendly!
+8,11,app,
+9,14,app,"Pickup took 10 minutes, route was strange"
+10,18,email,"Air-con broken, seats dirty. Driver apologised."
+11,23,app,"Rough driving, braking hard"
+12,24,app,Great music and smooth driving

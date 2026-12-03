@@ -1,0 +1,64 @@
+# problems/pyb-lists/quizzes/pyb-lists-quiz-1.yaml
+slug: pyb-lists-quiz-1
+title: Lists & tuples
+title_vi: List & tuple
+questions:
+- prompt: '`x = [3, 1, 2]; x = x.sort()` — what is x?'
+  prompt_vi: '`x = [3, 1, 2]; x = x.sort()` — x là gì?'
+  options: &id001
+  - '[1, 2, 3]'
+  - '[3, 2, 1]'
+  - None
+  - '[3, 1, 2]'
+  options_vi: *id001
+  answer: 2
+  explanation: .sort() sorts in place and returns None, which is then stored in x.
+  explanation_vi: .sort() sắp tại chỗ và trả về None, rồi None được gán vào x.
+- prompt: '`sorted([5, 9, 2], reverse=True)[:2]` is:'
+  prompt_vi: '`sorted([5, 9, 2], reverse=True)[:2]` là:'
+  options: &id002
+  - '[9, 5]'
+  - '[2, 5]'
+  - '[5, 9]'
+  - '[9, 2]'
+  options_vi: *id002
+  answer: 0
+  explanation: Sorted high to low, then the first two.
+  explanation_vi: Sắp từ cao xuống thấp rồi lấy hai phần tử đầu.
+- prompt: '`a = [1, 2]; b = a; b.append(3)` — what is a?'
+  prompt_vi: '`a = [1, 2]; b = a; b.append(3)` — a là gì?'
+  options: &id003
+  - '[1, 2]'
+  - '[1, 2, 3]'
+  - '[3]'
+  - an error
+  options_vi: *id003
+  answer: 1
+  explanation: b is another name for the same list; use a.copy() for a real copy.
+  explanation_vi: b là tên khác của cùng một list; dùng a.copy() để có bản sao thật.
+- prompt: 'The median of [4, 1, 3, 2] is:'
+  prompt_vi: 'Trung vị của [4, 1, 3, 2] là:'
+  options: &id004
+  - '2'
+  - '2.5'
+  - '3'
+  - '1.5'
+  options_vi: *id004
+  answer: 1
+  explanation: 'Sorted: [1, 2, 3, 4]; even count → average of 2 and 3.'
+  explanation_vi: 'Sắp xếp: [1, 2, 3, 4]; số lượng chẵn → trung bình của 2 và 3.'
+- prompt: '`low, high = (59000, 499000)` is called:'
+  prompt_vi: '`low, high = (59000, 499000)` được gọi là:'
+  options:
+  - slicing
+  - unpacking
+  - sorting
+  - indexing
+  options_vi:
+  - cắt đoạn
+  - unpacking (gán tách)
+  - sắp xếp
+  - truy cập chỉ số
+  answer: 1
+  explanation: Each value of the tuple goes into one variable.
+  explanation_vi: Mỗi giá trị của tuple được gán vào một biến.

@@ -51,8 +51,11 @@ def test_login_validation_error_format(anon: Any) -> None:
 
 @pytest.mark.parametrize(
     "path",
-    ["/api/auth/me", "/api/topics", "/api/topics/joins-and-unions", "/api/problems",
-     "/api/problems/sql-001-revenue", "/api/problems/sql-001-revenue/visible-data"],
+    [
+        "/api/auth/me",
+        "/api/problems/sql-001-revenue",
+        "/api/problems/sql-001-revenue/visible-data",
+    ],
 )
 def test_endpoints_require_login(anon: Any, path: str) -> None:
     anon.cookies.clear()

@@ -1,0 +1,11 @@
+{
+  "B2": "=MAXIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "C2": "=MINIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "D2": "=COUNTIFS(sales!$E$2:$E$31,$A2,sales!$H$2:$H$31,\">=\"&settings!$C$2,sales!$J$2:$J$31,\"No\")",
+  "B3": "=MAXIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "C3": "=MINIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "D3": "=COUNTIFS(sales!$E$2:$E$31,$A3,sales!$H$2:$H$31,\">=\"&settings!$C$2,sales!$J$2:$J$31,\"No\")",
+  "B4": "=MAXIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A4,sales!$J$2:$J$31,\"No\")",
+  "C4": "=MINIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A4,sales!$J$2:$J$31,\"No\")",
+  "D4": "=COUNTIFS(sales!$E$2:$E$31,$A4,sales!$H$2:$H$31,\">=\"&settings!$C$2,sales!$J$2:$J$31,\"No\")"
+}

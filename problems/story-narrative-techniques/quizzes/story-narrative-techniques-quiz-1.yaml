@@ -1,0 +1,76 @@
+# problems/story-narrative-techniques/quizzes/story-narrative-techniques-quiz-1.yaml
+slug: story-narrative-techniques-quiz-1
+title: Narrative flow
+title_vi: Mạch kể
+questions:
+- prompt: 'For a busy executive, the usual best flow is:'
+  prompt_vi: 'Với lãnh đạo bận rộn, mạch kể thường tốt nhất là:'
+  options:
+  - Chronological
+  - Lead with the ending
+  - Alphabetical
+  - Random
+  options_vi:
+  - Theo trình tự thời gian
+  - Lead with the ending
+  - Theo chữ cái
+  - Ngẫu nhiên
+  answer: 1
+  explanation: 'The correct answer is: Lead with the ending.'
+  explanation_vi: 'Đáp án đúng: Lead with the ending.'
+- prompt: 'Horizontal logic means:'
+  prompt_vi: 'Horizontal logic nghĩa là:'
+  options:
+  - Charts are horizontal
+  - The slide titles alone tell the story
+  - Text is left-aligned
+  - Slides are wide
+  options_vi:
+  - Biểu đồ nằm ngang
+  - Chỉ riêng tiêu đề các slide đã kể được câu chuyện
+  - Chữ căn trái
+  - Slide khổ rộng
+  answer: 1
+  explanation: 'The correct answer is: The slide titles alone tell the story.'
+  explanation_vi: 'Đáp án đúng: Chỉ riêng tiêu đề các slide đã kể được câu chuyện.'
+- prompt: 'Vertical logic means:'
+  prompt_vi: 'Vertical logic nghĩa là:'
+  options:
+  - Everything on a slide supports its title
+  - Charts are vertical bars
+  - Slides are portrait
+  - Titles are long
+  options_vi:
+  - Mọi thứ trên slide hỗ trợ tiêu đề của nó
+  - Biểu đồ cột đứng
+  - Slide khổ dọc
+  - Tiêu đề dài
+  answer: 0
+  explanation: 'The correct answer is: Everything on a slide supports its title.'
+  explanation_vi: 'Đáp án đúng: Mọi thứ trên slide hỗ trợ tiêu đề của nó.'
+- prompt: 'Revenue up 10% while new customers fall 12% is a:'
+  prompt_vi: 'Doanh thu tăng 10% trong khi khách mới giảm 12% là:'
+  options: &id001
+  - Hidden gem
+  - Divergence
+  - Outlier
+  - Trend
+  options_vi: *id001
+  answer: 1
+  explanation: 'The correct answer is: Divergence.'
+  explanation_vi: 'Đáp án đúng: Divergence.'
+- prompt: 'Reverse storyboarding means:'
+  prompt_vi: 'Reverse storyboarding nghĩa là:'
+  options:
+  - Building slides from the end
+  - Writing all slide titles before making charts
+  - Reading slides backwards
+  - Removing the storyboard
+  options_vi:
+  - Làm slide từ cuối lên
+  - Viết tiêu đề mọi slide trước khi làm biểu đồ
+  - Đọc slide ngược
+  - Bỏ storyboard
+  answer: 1
+  explanation: 'The correct answer is: Writing all slide titles before making charts.'
+  explanation_vi: 'Đáp án đúng: Viết tiêu đề mọi slide trước khi làm biểu đồ.'

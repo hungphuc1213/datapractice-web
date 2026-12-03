@@ -1,0 +1,27 @@
+slug: python-984-correlation-ranking
+title: "Which Metric Moves With Revenue? Rank Correlations by Strength"
+title_vi: "Metric nào biến động cùng doanh thu? Xếp hạng tương quan theo độ mạnh"
+type: python
+difficulty: easy
+tags: [pearson, correlation, ranking]
+timeout_s: 10
+tables:
+  weekly:
+    week: INTEGER
+    revenue_m: NUMERIC
+    visits: INTEGER
+    ad_spend_m: NUMERIC
+    discount_pct: NUMERIC
+    avg_rating: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

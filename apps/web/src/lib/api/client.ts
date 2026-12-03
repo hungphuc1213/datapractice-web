@@ -1,6 +1,20 @@
 // apps/web/src/lib/api/client.ts
 // Thin fetch wrapper. Requests go to /api (proxied to FastAPI by next.config.mjs) with the session cookie.
 import type {
+  Activity,
+  Insight,
+  Editorial,
+  Note,
+  NoteListItem,
+  AuthProviders,
+  ResetTokenStatus,
+  NotificationList,
+  DiscussPost,
+  DiscussPostCreate,
+  DiscussPostList,
+  DiscussCategory,
+  RankingPeriod,
+  Rankings,
   ProblemDetail,
   ProblemListItem,
   Submission,
@@ -9,9 +23,17 @@ import type {
   SubmissionMode,
   TopicDetail,
   TopicListItem,
+  CourseKey,
   User,
   VisibleData,
-} from "./models";
+  Lesson,
+  Quiz,
+  QuizAnswer,
+  QuizAttemptResult,
+  ProblemTimer, Enrollments, EnrollResult, TutorState, TutorReply,
+  PaymentConfig, PaymentOrder, AdminPaymentOrder, PlanAudience, PlanMonths, BuyerInfo, Certificate, CertificateVerify } from "./models";
+
+import { storedLang } from "../lang";
 
 const BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
 
@@ -37,25 +59,32 @@ function withQuery(path: string, query?: Query): string {
   return qs ? `${path}?${qs}` : path;
 }
 
-async function request<T>(method: string, path: string, body?: unknown, query?: Query): Promise<T> {
+async function request<T>(
+  method: string,
+  path: string,
+  body?: unknown,
+  query?: Query,
+  opts: { keepalive?: boolean } = {},
+): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${BASE}${withQuery(path, query)}`, {
       method,
       credentials: "include",
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      headers: {
+        // Problem titles / statements / editorials come back in the learner's language.
+        "Accept-Language": storedLang(),
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
+      keepalive: opts.keepalive, // survives the tab being hidden / closed (solve timer)
     });
   } catch {
     throw new ApiError(0, "network_error", "Cannot reach the server. Is the API running?");
   }
-  if (res.status === 401 && typeof window !== "undefined" && !path.startsWith("/auth/")) {
-    // Expired/invalid session: clear the httpOnly cookie (only the API can), then sign in again.
-    await fetch(`${BASE}/auth/logout`, { method: "POST", credentials: "include" }).catch(() => undefined);
-    const next = encodeURIComponent(window.location.pathname + window.location.search);
-    window.location.href = `/login?next=${next}`;
-  }
+  // 401 is not redirected here: guests may browse most pages. Pages decide what to show
+  // (sign-in prompt, AccessGate) from ApiError.status / ApiError.code.
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => null);
   if (!res.ok) {
@@ -69,22 +98,112 @@ export const api = {
   login: (email: string, password: string) => request<User>("POST", "/auth/login", { email, password }),
   logout: () => request<void>("POST", "/auth/logout"),
   me: () => request<User>("GET", "/auth/me"),
+  providers: () => request<AuthProviders>("GET", "/auth/providers"),
+  myCertificates: () => request<Certificate[]>("GET", "/certificates"),
+  issueCertificate: (kind: "course" | "topic", ref: string) =>
+    request<Certificate>("POST", `/certificates/${kind}/${encodeURIComponent(ref)}`),
+  verifyCertificate: (id: string) => request<CertificateVerify>("GET", `/certificates/verify/${encodeURIComponent(id)}`),
+  updateMe: (fullName: string, displayName?: string) =>
+    request<User>("PATCH", "/auth/me", { full_name: fullName, ...(displayName !== undefined ? { display_name: displayName } : {}) }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    request<void>("POST", "/auth/password", { current_password: currentPassword, new_password: newPassword }),
+  forgotPassword: (email: string) => request<void>("POST", "/auth/forgot-password", { email }),
+  checkResetToken: (token: string) => request<ResetTokenStatus>("POST", "/auth/reset-password/check", { token }),
+  resetPassword: (token: string, newPassword: string) =>
+    request<void>("POST", "/auth/reset-password", { token, new_password: newPassword }),
 
-  topics: () => request<TopicListItem[]>("GET", "/topics"),
+  notes: () => request<NoteListItem[]>("GET", "/notes"),
+  note: (slug: string) => request<Note>("GET", `/notes/${encodeURIComponent(slug)}`),
+  saveNote: (slug: string, body: string) => request<Note>("PUT", `/notes/${encodeURIComponent(slug)}`, { body }),
+  editorial: (slug: string) => request<Editorial>("GET", `/problems/${encodeURIComponent(slug)}/editorial`),
+  insight: (slug: string) => request<Insight>("GET", `/problems/${encodeURIComponent(slug)}/insight`),
+  // Premium checkout by bank transfer
+  paymentConfig: () => request<PaymentConfig>("GET", "/payments/config"),
+  createOrder: (audience: PlanAudience, months: PlanMonths, bankCode: string, buyer: BuyerInfo, studentProof?: string) =>
+    request<PaymentOrder>("POST", "/payments/orders", {
+      audience,
+      months,
+      bank_code: bankCode,
+      student_proof: studentProof || null,
+      ...buyer,
+    }),
+  myOrders: () => request<PaymentOrder[]>("GET", "/payments/orders"),
+  markTransferred: (code: string) => request<PaymentOrder>("POST", `/payments/orders/${encodeURIComponent(code)}/transferred`),
+  cancelOrder: (code: string) => request<PaymentOrder>("POST", `/payments/orders/${encodeURIComponent(code)}/cancel`),
+  adminPayments: (status: "open" | "all") => request<AdminPaymentOrder[]>("GET", "/admin/payments", undefined, { status }),
+  adminConfirmPayment: (code: string, note?: string) =>
+    request<AdminPaymentOrder>("POST", `/admin/payments/${encodeURIComponent(code)}/confirm`, { note: note || null }),
+  adminRejectPayment: (code: string, note?: string) =>
+    request<AdminPaymentOrder>("POST", `/admin/payments/${encodeURIComponent(code)}/reject`, { note: note || null }),
+  tutor: (slug: string) => request<TutorState>("GET", `/problems/${encodeURIComponent(slug)}/tutor`),
+  askTutor: (slug: string, message: string, code?: string) =>
+    request<TutorReply>("POST", `/problems/${encodeURIComponent(slug)}/tutor`, { message, code }),
+  submitInsight: (slug: string, body: string) =>
+    request<Insight>("POST", `/problems/${encodeURIComponent(slug)}/insight`, { body }),
+
+  notifications: () => request<NotificationList>("GET", "/notifications"),
+  readNotification: (id: number) => request<void>("POST", `/notifications/${id}/read`),
+  readAllNotifications: () => request<void>("POST", "/notifications/read-all"),
+
+  topics: (course?: CourseKey) => request<TopicListItem[]>("GET", "/topics", undefined, { course }),
+  enrollments: () => request<Enrollments>("GET", "/courses/enrollments"),
+  enroll: (course: CourseKey, on = true) => request<EnrollResult>(on ? "POST" : "DELETE", `/courses/${course}/enroll`),
   topic: (slug: string, query?: { difficulty?: string; status?: string; tag?: string }) =>
     request<TopicDetail>("GET", `/topics/${encodeURIComponent(slug)}`, undefined, query),
   problems: (query?: Query) => request<ProblemListItem[]>("GET", "/problems", undefined, query),
   problem: (slug: string) => request<ProblemDetail>("GET", `/problems/${encodeURIComponent(slug)}`),
   visibleData: (slug: string) => request<VisibleData>("GET", `/problems/${encodeURIComponent(slug)}/visible-data`),
+  timerBeat: (slug: string, elapsedMs: number, keepalive = false) =>
+    request<ProblemTimer>("POST", `/problems/${encodeURIComponent(slug)}/timer`, { elapsed_ms: elapsedMs }, undefined, {
+      keepalive,
+    }),
   bookmark: (slug: string, on: boolean) =>
     request<{ bookmarked: boolean }>(on ? "PUT" : "DELETE", `/problems/${encodeURIComponent(slug)}/bookmark`),
 
   submit: (problemSlug: string, code: string, mode: SubmissionMode) =>
     request<SubmissionAccepted>("POST", "/submissions", { problem_slug: problemSlug, code, mode }),
+  activity: (query: { from: string; to: string; tz: string }) => request<Activity>("GET", "/me/activity", undefined, query),
   submission: (id: string) => request<Submission>("GET", `/submissions/${encodeURIComponent(id)}`),
   submissions: (query?: { problem_slug?: string; mode?: SubmissionMode; before?: string; limit?: number }) =>
     request<SubmissionListItem[]>("GET", "/submissions", undefined, query),
+
+  rankings: (period: RankingPeriod, tz: string) => request<Rankings>("GET", "/rankings", undefined, { period, tz }),
+
+  discussPosts: (query?: { category?: DiscussCategory; q?: string }) =>
+    request<DiscussPostList>("GET", "/discuss/posts", undefined, query),
+  discussPost: (id: number) => request<DiscussPost>("GET", `/discuss/posts/${id}`),
+  createDiscussPost: (body: DiscussPostCreate) => request<DiscussPost>("POST", "/discuss/posts", body),
+  addDiscussComment: (id: number, body: string) =>
+    request<DiscussPost>("POST", `/discuss/posts/${id}/comments`, { body }),
+  deleteDiscussPost: (id: number) => request<void>("DELETE", `/discuss/posts/${id}`),
+  deleteDiscussComment: (id: number) => request<void>("DELETE", `/discuss/comments/${id}`),
+
+  lesson: (topicSlug: string) => request<Lesson>("GET", `/topics/${encodeURIComponent(topicSlug)}/lesson`),
+  setLearned: (topicSlug: string, on: boolean) =>
+    request<{ learned: boolean }>(on ? "PUT" : "DELETE", `/topics/${encodeURIComponent(topicSlug)}/lesson/learned`),
+  addLessonComment: (topicSlug: string, body: string) =>
+    request<Lesson>("POST", `/topics/${encodeURIComponent(topicSlug)}/lesson/comments`, { body }),
+  deleteLessonComment: (id: number) => request<void>("DELETE", `/lesson-comments/${id}`),
+  quiz: (slug: string) => request<Quiz>("GET", `/quizzes/${encodeURIComponent(slug)}`),
+  attemptQuiz: (slug: string, answers: QuizAnswer[]) =>
+    request<QuizAttemptResult>("POST", `/quizzes/${encodeURIComponent(slug)}/attempts`, { answers }),
 };
+
+/** Flush the solve timer while the page is closing (keepalive survives unload). */
+export function timerBeacon(slug: string, elapsedMs: number): void {
+  if (elapsedMs <= 0) return;
+  try {
+    void fetch(`${BASE}/problems/${encodeURIComponent(slug)}/timer`, {
+      method: "POST",
+      credentials: "include",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ elapsed_ms: Math.min(elapsedMs, 600000) }),
+    });
+  } catch {
+    /* best effort */
+  }
+}
 
 /** Poll a submission until it is done/failed (or `timeoutMs` passes). */
 export async function waitForSubmission(

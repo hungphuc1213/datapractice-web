@@ -1,0 +1,80 @@
+# problems/stats-central-tendency/quizzes/stats-central-tendency-quiz-2.yaml
+slug: stats-central-tendency-quiz-2
+title: 'Practice: choose and compute'
+title_vi: 'Luyện tập: chọn và tính'
+questions:
+- prompt: 'Monthly salaries of 7 staff (million VND): 9, 10, 10, 11, 12, 13, 85. Which number best describes a typical salary?'
+  prompt_vi: 'Lương tháng của 7 nhân viên (triệu đồng): 9, 10, 10, 11, 12, 13, 85. Con số nào mô tả mức lương điển hình tốt nhất?'
+  options:
+  - Max = 85
+  - Mean = 21.4
+  - Median = 11
+  - Range = 76
+  options_vi:
+  - Max = 85
+  - Mean = 21,4
+  - Median = 11
+  - Range = 76
+  answer: 2
+  explanation: The 85 million salary pulls the mean far above everyone else; the median 11 is robust to it.
+  explanation_vi: Mức lương 85 triệu kéo mean lên cao hơn hẳn mọi người; median 11 không bị ảnh hưởng.
+- prompt: 'App: 100 orders with AOV 200k. Web: 400 orders with AOV 300k. What is the overall AOV?'
+  prompt_vi: 'App: 100 đơn với AOV 200 nghìn. Web: 400 đơn với AOV 300 nghìn. AOV chung là bao nhiêu?'
+  options:
+  - 260k
+  - 250k
+  - 300k
+  - 280k
+  options_vi:
+  - 260 nghìn
+  - 250 nghìn
+  - 300 nghìn
+  - 280 nghìn
+  answer: 3
+  explanation: 'Weight by orders: (100 × 200 + 400 × 300) / 500 = 280k. 250k is the average of averages.'
+  explanation_vi: 'Lấy trọng số theo số đơn: (100 × 200 + 400 × 300) / 500 = 280 nghìn. 250 nghìn là trung bình của trung bình.'
+- prompt: A course score is 30% assignments (average 8) and 70% final exam (6). What is the final score?
+  prompt_vi: Điểm khóa học gồm 30% bài tập (trung bình 8) và 70% bài thi cuối (6). Điểm tổng kết là bao nhiêu?
+  options:
+  - '6.3'
+  - '6.6'
+  - '7.0'
+  - '7.4'
+  options_vi:
+  - 6,3
+  - 6,6
+  - 7,0
+  - 7,4
+  answer: 1
+  explanation: 0.3 × 8 + 0.7 × 6 = 2.4 + 4.2 = 6.6.
+  explanation_vi: 0,3 × 8 + 0,7 × 6 = 2,4 + 4,2 = 6,6.
+- prompt: Which measure fits 'the rating customers give most often' on a 1–5 star scale?
+  prompt_vi: Thước đo nào phù hợp với 'mức đánh giá khách hàng chấm nhiều nhất' trên thang 1–5 sao?
+  options:
+  - Mode
+  - Trimmed mean
+  - Weighted mean
+  - Mean
+  options_vi:
+  - Mode
+  - Trimmed mean
+  - Trung bình có trọng số
+  - Mean
+  answer: 0
+  explanation: '''Given most often'' is the definition of the mode.'
+  explanation_vi: '''Được chấm nhiều nhất'' chính là định nghĩa của mode.'
+- prompt: 'Daily cups at one kiosk: 20, 22, 22, 25, 25, 30. With the rule ''smallest value on ties'', what is the mode?'
+  prompt_vi: 'Số ly mỗi ngày ở một kiosk: 20, 22, 22, 25, 25, 30. Với quy tắc ''bằng nhau thì lấy nhỏ nhất'', mode là bao nhiêu?'
+  options:
+  - There is no mode
+  - '22'
+  - '25'
+  - '23.5'
+  options_vi:
+  - Không có mode
+  - '22'
+  - '25'
+  - 23,5
+  answer: 1
+  explanation: 22 and 25 both appear twice; the tie rule keeps the smallest, 22.
+  explanation_vi: 22 và 25 cùng xuất hiện hai lần; quy tắc khi bằng nhau giữ giá trị nhỏ nhất là 22.

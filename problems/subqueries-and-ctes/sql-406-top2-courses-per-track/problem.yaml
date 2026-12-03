@@ -1,0 +1,35 @@
+slug: sql-406-top2-courses-per-track
+title: "Top 2 Courses per Track (With Ties)"
+title_vi: "Top 2 khóa học của mỗi mảng (tính cả đồng hạng)"
+type: sql
+difficulty: hard
+tags: [multiple-cte, dense-rank, partition-by, ties]
+dialect: postgres
+timeout_s: 5
+tables:
+  enrollments:
+    enrollment_id: INTEGER
+    learner_id: INTEGER
+    course_id: INTEGER
+    track: TEXT
+    paid_amount: INTEGER
+    enrolled_on: DATE
+    status: TEXT
+  courses:
+    course_id: INTEGER
+    title: TEXT
+    track: TEXT
+    instructor: TEXT
+    list_price: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

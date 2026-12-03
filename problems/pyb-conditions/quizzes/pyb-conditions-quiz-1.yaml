@@ -1,0 +1,62 @@
+# problems/pyb-conditions/quizzes/pyb-conditions-quiz-1.yaml
+slug: pyb-conditions-quiz-1
+title: Conditions
+title_vi: Điều kiện
+questions:
+- prompt: 'spend = 12,000,000. With `if spend >= 5_000_000: ''Silver'' elif spend >= 10_000_000: ''Gold''`, the tier is:'
+  prompt_vi: 'spend = 12.000.000. Với `if spend >= 5_000_000: ''Silver'' elif spend >= 10_000_000: ''Gold''`, hạng là:'
+  options: &id001
+  - Gold
+  - Silver
+  - Both
+  - None
+  options_vi: *id001
+  answer: 1
+  explanation: 'if/elif stops at the first true condition: test the higher threshold first.'
+  explanation_vi: 'if/elif dừng ở điều kiện đúng đầu tiên: hãy kiểm ngưỡng cao trước.'
+- prompt: '`True or False and False` evaluates to:'
+  prompt_vi: '`True or False and False` cho kết quả:'
+  options: &id002
+  - 'True'
+  - 'False'
+  options_vi: *id002
+  answer: 0
+  explanation: '`and` runs first: True or (False and False) = True or False = True.'
+  explanation_vi: '`and` tính trước: True or (False and False) = True or False = True.'
+- prompt: qty = 0. Which condition is True?
+  prompt_vi: qty = 0. Điều kiện nào đúng?
+  options: &id003
+  - qty is None
+  - not qty
+  - qty > 0
+  - qty == None
+  options_vi: *id003
+  answer: 1
+  explanation: 0 is falsy, so `not qty` is True — that is why it wrongly treats 0 as missing.
+  explanation_vi: 0 là falsy nên `not qty` đúng — đó là lý do nó coi nhầm 0 là thiếu.
+- prompt: '"Free shipping from 300,000 đ" is written as:'
+  prompt_vi: '"Miễn phí giao hàng từ 300.000 đ" được viết là:'
+  options: &id004
+  - value > 300000
+  - value >= 300000
+  - value == 300000
+  - value <= 300000
+  options_vi: *id004
+  answer: 1
+  explanation: '"From" includes the boundary: >=.'
+  explanation_vi: '"Từ" bao gồm giá trị biên: >=.'
+- prompt: 'Two separate `if` blocks follow each other. When both conditions are true:'
+  prompt_vi: 'Hai khối `if` riêng đứng liền nhau. Khi cả hai điều kiện đều đúng:'
+  options:
+  - Only the first runs
+  - Only the second runs
+  - Both run
+  - An error
+  options_vi:
+  - Chỉ khối đầu chạy
+  - Chỉ khối sau chạy
+  - Cả hai chạy
+  - Báo lỗi
+  answer: 2
+  explanation: Separate ifs are independent; only an elif chain stops at the first match.
+  explanation_vi: Các if riêng độc lập; chỉ chuỗi elif mới dừng ở điều kiện đầu tiên.

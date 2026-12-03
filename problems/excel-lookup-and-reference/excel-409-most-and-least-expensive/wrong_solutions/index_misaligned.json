@@ -1,0 +1,7 @@
+{
+  "bug": "INDEX starts at products!B1 (header) while MATCH starts at row 2 -> the name is one row above",
+  "bug_vi": "INDEX bắt đầu từ products!B1 (tiêu đề) trong khi MATCH bắt đầu ở dòng 2 -> tên bị lệch lên một dòng",
+  "A2": "=INDEX(products!$B$1:$B$11,MATCH(MAX(products!$D$2:$D$11),products!$D$2:$D$11,0))",
+  "B2": "=MAX(products!$D$2:$D$11)",
+  "C2": "=INDEX(products!$B$1:$B$11,MATCH(MIN(products!$D$2:$D$11),products!$D$2:$D$11,0))"
+}

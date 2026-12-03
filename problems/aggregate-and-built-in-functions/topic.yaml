@@ -1,0 +1,6 @@
+slug: aggregate-and-built-in-functions
+title: "Aggregation & Built-in Functions"
+order: 2
+description: "COUNT / SUM / AVG / MIN / MAX, GROUP BY and HAVING, CASE WHEN, conditional aggregation, and built-in date, string and math functions."
+title_vi: "Tổng hợp dữ liệu & hàm có sẵn"
+description_vi: "COUNT / SUM / AVG / MIN / MAX, GROUP BY và HAVING, CASE WHEN, tổng hợp có điều kiện, và các hàm ngày, chuỗi, toán học có sẵn."

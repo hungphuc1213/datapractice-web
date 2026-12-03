@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "night_of",
+    "B1": "rooms_occupied",
+    "A2": 46207,
+    "A3": 46214,
+    "A4": 46221,
+    "A5": 46228
+  },
+  "editable": [
+    "B2:B5"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    }
+  }
+}

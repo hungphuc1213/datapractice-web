@@ -1,0 +1,28 @@
+booking_id,customer_name,phone,city,service_type,technician_id,booked_at,price_text,technician_rating,status
+7001,,+84 930-631-863,  ,Plumbing (urgent),5,2026-02-11,call,,Cancel
+7002,Vo Thu Ha,84923482734, Saigon ,Electrical (URGENT),2,2026-02-13,650,4.0,Cancel
+7003,Truong Khanh Vy,(096) 7771748,hcmc,plumbing,7,2026-02-16,$95.5,,CANCELLED
+7004,Nguyen Van An,0965580053,hanoi,Washing machine repair,7,2026-02-09,650,4.0,completed
+7005,hoang mai linh,+84 970-081-984,Da Nang,Plumbing (urgent),7,2026-02-04,call,,COMPLETE
+7007,LE HOANG CUONG,84945081683,Ho Chi Minh City,AC repair - 4 units (urgent),1,2026-02-12,call,2.0,Cancel
+7008,Hoang Mai Linh,84999488848,hcmc,Electrical (URGENT),1,2026-02-11,850,3.0,on hold
+7009,NGO GIA BAO,, Saigon ,AC repair - 1 unit,8,2026-02-09,"$1,250.00",,on hold
+7010,BUI LAN ANH,0956.110.199,DANANG,AC repair - 1 unit,5,2026-02-07,$95.5,2.0,completed
+7011,Le Hoang Cuong,, Saigon ,plumbing,6,2026-02-22,850,4.5,on hold
+7014,,84944064199,Can Tho,AC cleaning - 3 units,6,2026-02-10,N/A,,CANCELLED
+7016,Tran Thi Binh,0924.453.345,hcmc,AC repair - 4 units (urgent),4,2026-02-14,"1,200",,Pending 
+7017,truong khanh vy,84975669469,,Electrical wiring,,2026-02-17,$420,2.0,pending
+7019,truong khanh vy,(092) 3559539,,AC cleaning - 3 units,7,2026-02-18,"$1,250.00",,on hold
+7020,  Dang  Quoc Huy ,(095) 4364281,hanoi,Water heater install,1,2026-02-06,300.50,5.0,Done
+7022,Nguyen Van An,0902439957,hcmc,Washing machine repair,4,2026-02-06,,,done 
+7023,  Do  Thanh Long ,0920 909 433,Ha Noi,AC repair - 1 unit,3,2026-02-11,,2.0,pending
+7024,Pham Minh Duc,+84 960-710-884,da nang,Washing machine repair,4,2026-02-09,call,,Cancel
+7025,  Dang  Quoc Huy ,84975136164,hcmc,Electrical (URGENT),,2026-02-08,300.50,4.0,on hold
+7027,,84971685363,da nang,Washing machine repair,2,2026-02-26,$420,2.0,pending
+7028,hoang mai linh,0981.555.099,  ,AC repair - 2 units,4,2026-02-05,650,,pending
+7030,ngo gia bao,+84 926-411-804,da nang,AC cleaning - 3 units,4,2026-02-01,N/A,,COMPLETE
+7031,  Phan  Bao Chau ,(091) 6138438,,AC repair - 4 units (urgent),4,2026-02-19,$95.5,4.0,CANCELLED
+7033,  pham  minh duc ,0960383323,Ha Noi,AC cleaning - 3 units,2,2026-02-01,call,4.0,COMPLETE
+7034,Do Thanh Long,0994980386,HO CHI MINH CITY,Water heater install,4,2026-02-21,650,4.0,Cancel
+7086,Vo Thu Ha,84923482734, Saigon ,Electrical (URGENT),2,2026-02-13,650,4.0,Cancel
+7087,Truong Khanh Vy,(096) 7771748,hcmc,plumbing,7,2026-02-16,$95.5,,CANCELLED

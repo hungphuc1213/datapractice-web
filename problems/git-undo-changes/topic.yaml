@@ -1,0 +1,8 @@
+# problems/git-undo-changes/topic.yaml
+slug: git-undo-changes
+title: 'Undoing Changes: restore, reset, revert & amend'
+order: 1102
+course: git
+description: Unstage and discard changes, fix the last commit, reset vs revert, and when each one is safe.
+title_vi: 'Hoàn tác thay đổi: restore, reset, revert & amend'
+description_vi: Bỏ stage và hủy thay đổi, sửa commit gần nhất, reset và revert, khi nào dùng cách nào cho an toàn.

@@ -1,0 +1,8 @@
+# problems/stats-dispersion-outliers/topic.yaml
+slug: stats-dispersion-outliers
+title: Spread & Outliers
+order: 402
+course: stats
+description: Range, variance, standard deviation, coefficient of variation, quartiles / IQR, z-scores and outliers.
+title_vi: Độ phân tán & outlier
+description_vi: Range, phương sai, độ lệch chuẩn, hệ số biến thiên, tứ phân vị / IQR, z-score và outlier.

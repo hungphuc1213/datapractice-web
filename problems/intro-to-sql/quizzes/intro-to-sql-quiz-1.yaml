@@ -1,0 +1,82 @@
+# problems/intro-to-sql/quizzes/intro-to-sql-quiz-1.yaml
+slug: intro-to-sql-quiz-1
+title: SELECT, WHERE & NULL
+title_vi: SELECT, WHERE & NULL
+questions:
+- prompt: Which query returns the products whose rating is missing?
+  prompt_vi: Query nào trả về các sản phẩm bị thiếu rating?
+  options:
+  - WHERE rating = NULL
+  - WHERE rating IS NULL
+  - WHERE rating = ''
+  - WHERE rating = 0
+  options_vi:
+  - WHERE rating = NULL
+  - WHERE rating IS NULL
+  - WHERE rating = ''
+  - WHERE rating = 0
+  answer: 1
+  explanation: Any comparison with NULL is unknown, so `= NULL` never matches. Use IS NULL.
+  explanation_vi: Mọi phép so sánh với NULL đều là 'không biết', nên `= NULL` không bao giờ khớp. Phải dùng IS NULL.
+- prompt: '`WHERE category = ''coffee'' OR category = ''tea'' AND price < 20` keeps…'
+  prompt_vi: '`WHERE category = ''coffee'' OR category = ''tea'' AND price < 20` giữ lại…'
+  options:
+  - coffee and tea cheaper than 20
+  - all coffee, plus tea cheaper than 20
+  - only tea cheaper than 20
+  - 'nothing: it is a syntax error'
+  options_vi:
+  - cà phê và trà có giá dưới 20
+  - mọi sản phẩm cà phê, cộng thêm trà giá dưới 20
+  - chỉ trà giá dưới 20
+  - 'không gì cả: lỗi cú pháp'
+  answer: 1
+  explanation: AND binds tighter than OR, so it reads coffee OR (tea AND price < 20). Add parentheses around the OR.
+  explanation_vi: AND được tính trước OR, nên câu này là coffee OR (tea AND price < 20). Cần đặt ngoặc quanh OR.
+- prompt: '`price BETWEEN 10 AND 20` includes a product priced exactly 20?'
+  prompt_vi: '`price BETWEEN 10 AND 20` có lấy sản phẩm giá đúng bằng 20 không?'
+  options:
+  - Yes, BETWEEN is inclusive on both ends
+  - No, the upper bound is excluded
+  - Only in PostgreSQL
+  - Only if price is an integer
+  options_vi:
+  - Có, BETWEEN bao gồm cả hai đầu
+  - Không, cận trên bị loại
+  - Chỉ trong PostgreSQL
+  - Chỉ khi price là số nguyên
+  answer: 0
+  explanation: BETWEEN a AND b means >= a AND <= b.
+  explanation_vi: BETWEEN a AND b nghĩa là >= a AND <= b.
+- prompt: Why does `SELECT price * 2 AS doubled FROM t WHERE doubled > 10` fail?
+  prompt_vi: Vì sao `SELECT price * 2 AS doubled FROM t WHERE doubled > 10` bị lỗi?
+  options:
+  - AS cannot be used with arithmetic
+  - WHERE runs before SELECT, so the alias does not exist yet
+  - doubled is a reserved word
+  - You must write AS "doubled"
+  options_vi:
+  - AS không dùng được với phép tính
+  - WHERE chạy trước SELECT nên alias chưa tồn tại
+  - doubled là từ khóa
+  - Phải viết AS "doubled"
+  answer: 1
+  explanation: 'Logical order: FROM, WHERE, SELECT, ORDER BY, LIMIT. Repeat the expression in WHERE, or use the
+    alias in ORDER BY.'
+  explanation_vi: 'Thứ tự logic: FROM, WHERE, SELECT, ORDER BY, LIMIT. Hãy lặp lại biểu thức trong WHERE, hoặc dùng
+    alias ở ORDER BY.'
+- prompt: '`SELECT DISTINCT category, price FROM products` removes duplicates of…'
+  prompt_vi: '`SELECT DISTINCT category, price FROM products` bỏ trùng theo…'
+  options:
+  - category only
+  - price only
+  - the whole (category, price) pair
+  - the first column, then the second
+  options_vi:
+  - chỉ category
+  - chỉ price
+  - cả cặp (category, price)
+  - cột đầu, rồi đến cột sau
+  answer: 2
+  explanation: DISTINCT applies to the entire selected row.
+  explanation_vi: DISTINCT áp dụng cho toàn bộ dòng được select.

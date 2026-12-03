@@ -1,0 +1,82 @@
+# problems/data-cleaning/quizzes/data-cleaning-quiz-2.yaml
+slug: data-cleaning-quiz-2
+title: Duplicates, missing values & dates
+title_vi: Trùng lặp, giá trị thiếu & ngày tháng
+questions:
+- prompt: Keep only the first booking per guest. Best tool?
+  prompt_vi: Chỉ giữ booking đầu tiên của mỗi khách. Công cụ tốt nhất?
+  options:
+  - DISTINCT guest_id
+  - ROW_NUMBER() OVER (PARTITION BY guest_id ORDER BY check_in, booking_id) = 1
+  - MIN(booking_id)
+  - GROUP BY guest_id with SELECT *
+  options_vi:
+  - DISTINCT guest_id
+  - ROW_NUMBER() OVER (PARTITION BY guest_id ORDER BY check_in, booking_id) = 1
+  - MIN(booking_id)
+  - GROUP BY guest_id với SELECT *
+  answer: 1
+  explanation: ROW_NUMBER keeps the full row; booking_id breaks ties on the same check-in date.
+  explanation_vi: ROW_NUMBER giữ nguyên cả dòng; booking_id phân định khi trùng ngày check-in.
+- prompt: '`SELECT DISTINCT * FROM bookings` removes…'
+  prompt_vi: '`SELECT DISTINCT * FROM bookings` loại bỏ…'
+  options:
+  - rows with the same booking_id
+  - rows identical in every column
+  - rows with NULL
+  - the first column's duplicates
+  options_vi:
+  - dòng cùng booking_id
+  - dòng giống nhau ở mọi cột
+  - dòng có NULL
+  - trùng ở cột đầu tiên
+  answer: 1
+  explanation: DISTINCT works on whole rows. Two rows with the same id but different status both stay.
+  explanation_vi: DISTINCT xét cả dòng. Hai dòng cùng id nhưng khác status đều được giữ lại.
+- prompt: Dates '2026-03-01' and '01/03/2026' in one column. Safe approach?
+  prompt_vi: Cột có cả '2026-03-01' và '01/03/2026'. Cách an toàn?
+  options:
+  - check_in::date for all rows
+  - CASE on the pattern (~ regex) then TO_DATE with the matching format
+  - Delete the slash rows
+  - Sort as text
+  options_vi:
+  - check_in::date cho mọi dòng
+  - CASE theo mẫu (~ regex) rồi TO_DATE với định dạng tương ứng
+  - Xóa các dòng có dấu /
+  - Sắp xếp như chuỗi
+  answer: 1
+  explanation: Convert each format explicitly; the statement tells whether 01/03 is day/month or month/day.
+  explanation_vi: Chuyển từng định dạng một cách tường minh; đề cho biết 01/03 là ngày/tháng hay tháng/ngày.
+- prompt: 'Profile step: which query lists every spelling of status and how often it appears?'
+  prompt_vi: 'Bước profile: query nào liệt kê mọi cách viết của status và số lần xuất hiện?'
+  options:
+  - SELECT DISTINCT status
+  - SELECT status, COUNT(*) FROM bookings GROUP BY status
+  - SELECT COUNT(status)
+  - SELECT MAX(status)
+  options_vi:
+  - SELECT DISTINCT status
+  - SELECT status, COUNT(*) FROM bookings GROUP BY status
+  - SELECT COUNT(status)
+  - SELECT MAX(status)
+  answer: 1
+  explanation: DISTINCT lists variants but not how much each one matters.
+  explanation_vi: DISTINCT liệt kê biến thể nhưng không cho biết mỗi loại nhiều hay ít.
+- prompt: A guest has NULL name in one booking but 'Nguyen An' in three others. The statement says 'fill from the
+    guest's other bookings'. You…
+  prompt_vi: Một khách bị NULL tên ở một booking nhưng là 'Nguyen An' ở ba booking khác. Đề nói 'điền từ các booking
+    khác của khách'. Bạn…
+  options:
+  - COALESCE(guest_name, 'Unknown')
+  - Drop the row
+  - Join a per-guest name (e.g. MODE() per guest_id) and COALESCE
+  - Leave NULL
+  options_vi:
+  - COALESCE(guest_name, 'Unknown')
+  - Bỏ dòng
+  - Join tên theo từng khách (vd MODE() theo guest_id) rồi COALESCE
+  - Để NULL
+  answer: 2
+  explanation: Fill from related rows of the same entity, as the statement asks.
+  explanation_vi: Điền từ các dòng liên quan của cùng đối tượng, đúng như đề yêu cầu.

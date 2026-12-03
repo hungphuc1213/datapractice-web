@@ -1,0 +1,8 @@
+# problems/git-merging-conflicts/topic.yaml
+slug: git-merging-conflicts
+title: Merging & Resolving Conflicts
+order: 1104
+course: git
+description: Merge commits vs fast-forward, reading conflict markers, ours / theirs, finishing or aborting a merge.
+title_vi: Merge & xử lý conflict
+description_vi: Merge commit và fast-forward, đọc conflict marker, ours / theirs, hoàn tất hoặc hủy merge.

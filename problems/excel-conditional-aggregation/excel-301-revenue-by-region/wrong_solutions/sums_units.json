@@ -1,0 +1,8 @@
+{
+  "bug": "Adds the units column -> revenue is column H",
+  "bug_vi": "Cộng cột units -> doanh thu là cột H",
+  "B2": "=SUMIFS(sales!$G$2:$G$31,sales!$C$2:$C$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "B3": "=SUMIFS(sales!$G$2:$G$31,sales!$C$2:$C$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "B4": "=SUMIFS(sales!$G$2:$G$31,sales!$C$2:$C$31,$A4,sales!$J$2:$J$31,\"No\")",
+  "B5": "=SUMIFS(sales!$G$2:$G$31,sales!$C$2:$C$31,$A5,sales!$J$2:$J$31,\"No\")"
+}

@@ -1,0 +1,39 @@
+slug: python-885-aggregate-by-axis
+title: "Aggregate Along an Axis"
+title_vi: "Tổng hợp theo trục (axis)"
+type: python
+difficulty: medium
+tags:
+- numpy
+- axis
+timeout_s: 5
+tables:
+  grid:
+    h0: NUMERIC
+    h4: NUMERIC
+    h8: NUMERIC
+    h12: NUMERIC
+    h16: NUMERIC
+    h20: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: warehouse_means
+    args:
+      grid: matrix
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,80 @@
+# problems/vectorized-ops-apply-map/quizzes/column-logic-quiz-2.yaml
+slug: column-logic-quiz-2
+title: cut, qcut & clip
+title_vi: cut, qcut & clip
+questions:
+- prompt: '`pd.cut(x, bins=[0, 800, 1500], labels=[''short'',''medium''])` with x = 800 →'
+  prompt_vi: '`pd.cut(x, bins=[0, 800, 1500], labels=[''short'',''medium''])` với x = 800 →'
+  options:
+  - '''short'''
+  - '''medium'''
+  - NaN
+  - error
+  options_vi:
+  - '''short'''
+  - '''medium'''
+  - NaN
+  - lỗi
+  answer: 0
+  explanation: 'Default right=True: intervals are (0, 800] and (800, 1500], so 800 is short.'
+  explanation_vi: 'Mặc định right=True: các khoảng là (0, 800] và (800, 1500], nên 800 là short.'
+- prompt: Same cut, x = 0 →
+  prompt_vi: Cùng phép cut đó, x = 0 →
+  options:
+  - '''short'''
+  - NaN
+  - '''medium'''
+  - error
+  options_vi:
+  - '''short'''
+  - NaN
+  - '''medium'''
+  - lỗi
+  answer: 1
+  explanation: 0 is outside (0, 800]. Add include_lowest=True to include it.
+  explanation_vi: 0 nằm ngoài (0, 800]. Thêm include_lowest=True để lấy nó.
+- prompt: You need 4 groups with the same number of flights each. Use…
+  prompt_vi: Cần 4 nhóm có số chuyến bay bằng nhau. Dùng…
+  options:
+  - pd.cut(x, 4)
+  - pd.qcut(x, 4)
+  - np.select
+  - clip
+  options_vi:
+  - pd.cut(x, 4)
+  - pd.qcut(x, 4)
+  - np.select
+  - clip
+  answer: 1
+  explanation: qcut uses quantiles (equal counts); cut(x, 4) makes 4 equal-width ranges.
+  explanation_vi: qcut dùng phân vị (số lượng bằng nhau); cut(x, 4) chia 4 khoảng bằng độ rộng.
+- prompt: Compensation = (delay − 60) × 10,000, never negative. Best expression?
+  prompt_vi: Bồi thường = (delay − 60) × 10.000, không bao giờ âm. Biểu thức tốt nhất?
+  options:
+  - ((df.delay - 60) * 10000).abs()
+  - (df.delay - 60).clip(lower=0) * 10000
+  - max(df.delay - 60, 0) * 10000
+  - df.delay.clip(60) * 10000
+  options_vi:
+  - ((df.delay - 60) * 10000).abs()
+  - (df.delay - 60).clip(lower=0) * 10000
+  - max(df.delay - 60, 0) * 10000
+  - df.delay.clip(60) * 10000
+  answer: 1
+  explanation: abs turns −30 into +30 (wrong); Python max does not work element-wise on a Series.
+  explanation_vi: abs biến −30 thành +30 (sai); hàm max của Python không chạy theo từng phần tử của Series.
+- prompt: The expected output has a text column but your pd.cut column is Categorical. You…
+  prompt_vi: Đáp án có cột chuỗi nhưng cột pd.cut của bạn là Categorical. Bạn…
+  options:
+  - leave it
+  - call .astype(str)
+  - use .round()
+  - drop the column
+  options_vi:
+  - để nguyên
+  - gọi .astype(str)
+  - dùng .round()
+  - bỏ cột
+  answer: 1
+  explanation: Convert to plain strings so the dtype and values compare as text.
+  explanation_vi: Chuyển sang chuỗi thường để kiểu và giá trị được so sánh như văn bản.

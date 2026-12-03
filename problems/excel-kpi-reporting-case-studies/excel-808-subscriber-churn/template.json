@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "churn_rate",
+    "C1": "net_change",
+    "D1": "customers_end"
+  },
+  "editable": [
+    "A2:D13"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

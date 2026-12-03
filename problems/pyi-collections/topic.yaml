@@ -1,0 +1,8 @@
+# problems/pyi-collections/topic.yaml
+slug: pyi-collections
+title: "The collections Module"
+order: 805
+course: pyi
+description: Counter, defaultdict, heapq, sets for fast lookups, ranking and generators for streaming data.
+title_vi: "Module collections"
+description_vi: Counter, defaultdict, heapq, set để tra cứu nhanh, xếp hạng và generator cho dữ liệu dạng luồng.

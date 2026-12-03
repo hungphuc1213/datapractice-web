@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "avg_online",
+    "B1": "max_online",
+    "C1": "min_online",
+    "D1": "weeks_open"
+  },
+  "editable": [
+    "A2:D2"
+  ],
+  "columns": {
+    "A": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+5277,Quan TRAN,quan.tran39@acme.vn,0978 691 112,TH-BKK-0748,361.34 USD,b2b,,webinar,medium=cpc|campaign=webinar9|source=tiktok,Paid order #38796 by card
+5284,Binh nguyen,binh.nguyen30@gmail.com,0990 724 361,VN-HN-0718,819.37 USD,newsletter,webinar,trial,source=google|campaign=blackfriday|medium=newsletter,Paid order #99714 by card
+5291,phuong Do,phuong.do5@gmail.com,0933 906 886,VN-DN-0652,398.26 USD,newsletter,webinar,b2b,campaign=webinar9|medium=cpc|source=email,Paid order #61639 by card
+5298,cHI dang,chi.dang40@outlook.com,0938 835 313,TH-BKK-0650,867.52 USD,b2b,vip,,source=google|campaign=blackfriday|medium=newsletter,Paid order #94143 by card
+5305,tHAO Le,thao.le51@lotus.com.vn,0967 685 136,VN-DN-0195,290.95 USD,vip,trial,b2b,source=tiktok|medium=social|campaign=retarget,Paid order #12801 by card
+5312,MINH bUI,minh.bui92@gmail.com,0916 260 993,VN-DN-0476,783.74 USD,trial,,newsletter,medium=cpc|campaign=summer26|source=email,Paid order #25569 by card
+5319,aN nGUYEN,an.nguyen75@lotus.com.vn,0965 255 321,VN-DN-0581,303.11 USD,webinar,trial,,medium=organic|campaign=launch|source=tiktok,Paid order #26785 by card
+5326,Tuan tran,tuan.tran27@acme.vn,0923 305 631,VN-HN-0677,655.50 USD,vip,trial,b2b,campaign=retarget|medium=organic|source=linkedin,Paid order #74532 by card
+5333,Lan LE,lan.le17@outlook.com,0934 419 674,VN-HCM-0660,526.24 USD,webinar,,newsletter,campaign=retarget|medium=newsletter|source=email,Paid order #17776 by card
+5340,Yen Dang,yen.dang72@techcorp.io,0957 153 184,VN-DN-0671,237.79 USD,webinar,newsletter,trial,source=email|medium=cpc|campaign=launch,Paid order #53521 by card
+5347,Yen pHAM,yen.pham59@acme.vn,0982 173 614,VN-DN-0946,602.82 USD,b2b,trial,,source=tiktok|campaign=summer26|medium=cpc,Paid order #34640 by card
+5354,aN Le,an.le48@gmail.com,0976 233 889,VN-DN-0570,368.60 USD,webinar,newsletter,,source=linkedin|campaign=blackfriday|medium=social,Paid order #79268 by card
+5361,MINH tRAN,minh.tran84@outlook.com,0926 928 760,VN-HN-0241,777.18 USD,trial,,,source=tiktok|campaign=webinar9|medium=cpc,Paid order #11324 by card
+5368,nAM Pham,nam.pham31@acme.vn,0926 444 096,VN-HN-0514,528.30 USD,webinar,vip,trial,source=google|medium=newsletter|campaign=launch,Paid order #97499 by card
+5375,Hai le,hai.le5@gmail.com,0904 960 772,VN-HCM-0058,437.53 USD,vip,b2b,,medium=cpc|campaign=launch|source=google,Paid order #13884 by card

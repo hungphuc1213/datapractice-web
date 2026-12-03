@@ -1,0 +1,68 @@
+# problems/excel-conditional-logic/quizzes/excel-conditional-logic-quiz-1.yaml
+slug: excel-conditional-logic-quiz-1
+title: IF, IFS & boundaries
+title_vi: IF, IFS & ranh giới
+questions:
+- prompt: Free shipping applies from 50 USD. Which test is right for a basket in C2 (50 in settings!$A$2)?
+  prompt_vi: Miễn phí giao áp dụng từ 50 USD. Điều kiện nào đúng cho giỏ hàng ở C2 (50 nằm ở settings!$A$2)?
+  options: &id001
+  - C2>settings!$A$2
+  - C2>=settings!$A$2
+  - C2=settings!$A$2
+  - C2<=settings!$A$2
+  options_vi: *id001
+  answer: 1
+  explanation: '"From 50" includes 50 itself, so the comparison is >=.'
+  explanation_vi: '"Từ 50" bao gồm cả 50 nên phép so sánh là >=.'
+- prompt: =IFS(A2>=3,"Fair",A2>=4,"Good",A2>=5,"Excellent") — what does it return when A2 = 5?
+  prompt_vi: =IFS(A2>=3,"Fair",A2>=4,"Good",A2>=5,"Excellent") — kết quả là gì khi A2 = 5?
+  options: &id002
+  - Excellent
+  - Good
+  - Fair
+  - '#N/A'
+  options_vi: *id002
+  answer: 2
+  explanation: 'IFS stops at the first TRUE test: 5 >= 3 is already TRUE. Order thresholds from high to low.'
+  explanation_vi: 'IFS dừng ở điều kiện TRUE đầu tiên: 5 >= 3 đã TRUE. Hãy sắp ngưỡng từ cao xuống thấp.'
+- prompt: =IFS(A2>=5,"Excellent",A2>=4,"Good") — what does it return when A2 = 2?
+  prompt_vi: =IFS(A2>=5,"Excellent",A2>=4,"Good") — kết quả là gì khi A2 = 2?
+  options:
+  - '"" (empty)'
+  - '0'
+  - 'FALSE'
+  - '#N/A'
+  options_vi:
+  - '"" (rỗng)'
+  - '0'
+  - 'FALSE'
+  - '#N/A'
+  answer: 3
+  explanation: 'No test is TRUE and there is no TRUE, value pair at the end, so IFS returns #N/A.'
+  explanation_vi: 'Không điều kiện nào TRUE và không có cặp TRUE, giá trị ở cuối nên IFS trả về #N/A.'
+- prompt: Which formula gives "Late" when actual (I2) is more than 10 minutes after promised (H2), "Slightly late" when 1-10 minutes after, "On time" otherwise?
+  prompt_vi: Công thức nào cho "Late" khi thực tế (I2) trễ hơn cam kết (H2) quá 10 phút, "Slightly late" khi trễ 1-10 phút, còn lại "On time"?
+  options: &id003
+  - =IF(I2<=H2,"On time",IF(I2-H2<=10,"Slightly late","Late"))
+  - =IF(I2<H2,"On time",IF(I2-H2<10,"Slightly late","Late"))
+  - =IF(I2<=H2,"On time",IF(H2-I2<=10,"Slightly late","Late"))
+  - =IF(I2-H2<=10,"Slightly late",IF(I2<=H2,"On time","Late"))
+  options_vi: *id003
+  answer: 0
+  explanation: On time includes the promised minute (<=); the delay is I2-H2 and 10 minutes is still slightly late. The last option never reaches "On time".
+  explanation_vi: Đúng hạn tính cả phút đã hứa (<=); độ trễ là I2-H2 và trễ 10 phút vẫn là hơi trễ. Phương án cuối không bao giờ tới được "On time".
+- prompt: Cancelled orders must show "N/A", others "Free" or "Paid". Where does the cancelled test go?
+  prompt_vi: Đơn bị hủy phải hiện "N/A", các đơn khác "Free" hoặc "Paid". Phép thử trạng thái hủy đặt ở đâu?
+  options:
+  - In the outer IF, before the value test
+  - In the inner IF, after the value test
+  - In a separate cell only
+  - 'Anywhere: the order does not matter'
+  options_vi:
+  - Ở IF ngoài, trước phép thử giá trị
+  - Ở IF trong, sau phép thử giá trị
+  - Chỉ ở một ô riêng
+  - 'Đâu cũng được: thứ tự không quan trọng'
+  answer: 0
+  explanation: The special case must be tested first, otherwise the value test answers before the status is looked at.
+  explanation_vi: Trường hợp đặc biệt phải được kiểm tra trước, nếu không phép thử giá trị đã trả lời trước khi xét trạng thái.

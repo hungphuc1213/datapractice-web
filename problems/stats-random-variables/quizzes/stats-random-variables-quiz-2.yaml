@@ -1,0 +1,80 @@
+# problems/stats-random-variables/quizzes/stats-random-variables-quiz-2.yaml
+slug: stats-random-variables-quiz-2
+title: 'Practice: match and compute distributions'
+title_vi: 'Luyện tập: ghép và tính phân phối'
+questions:
+- prompt: Number of customers arriving at a kiosk per hour. Which distribution fits?
+  prompt_vi: Số khách đến một kiosk mỗi giờ. Phân phối nào phù hợp?
+  options:
+  - Binomial
+  - Normal
+  - Poisson
+  - Bernoulli
+  options_vi:
+  - Binomial
+  - Normal
+  - Poisson
+  - Bernoulli
+  answer: 2
+  explanation: A count of events in a fixed interval at an average rate.
+  explanation_vi: Số sự kiện trong một khoảng cố định với tốc độ trung bình cho trước.
+- prompt: Number of conversions among 20 visitors, each converting with p = 0.1. Which distribution fits?
+  prompt_vi: Số người chuyển đổi trong 20 người ghé thăm, mỗi người chuyển đổi với p = 0,1. Phân phối nào phù hợp?
+  options:
+  - Poisson
+  - Binomial
+  - Normal
+  - Bernoulli
+  options_vi:
+  - Poisson
+  - Binomial
+  - Normal
+  - Bernoulli
+  answer: 1
+  explanation: A count of successes in a fixed number of independent trials.
+  explanation_vi: Số lần thành công trong một số phép thử độc lập cố định.
+- prompt: Whether one specific user clicks the banner. Which distribution fits?
+  prompt_vi: Một người dùng cụ thể có bấm vào banner hay không. Phân phối nào phù hợp?
+  options:
+  - Bernoulli
+  - Normal
+  - Binomial
+  - Poisson
+  options_vi:
+  - Bernoulli
+  - Normal
+  - Binomial
+  - Poisson
+  answer: 0
+  explanation: A single yes/no trial.
+  explanation_vi: Một phép thử có/không duy nhất.
+- prompt: 20 visitors, each converts with p = 0.1. What is P(at least 3 conversions)?
+  prompt_vi: 20 người ghé thăm, mỗi người chuyển đổi với p = 0,1. P(ít nhất 3 người chuyển đổi) là bao nhiêu?
+  options:
+  - About 0.19
+  - Exactly 0.30
+  - About 0.68
+  - About 0.32
+  options_vi:
+  - Khoảng 0,19
+  - Đúng 0,30
+  - Khoảng 0,68
+  - Khoảng 0,32
+  answer: 3
+  explanation: 1 − P(0) − P(1) − P(2) = 1 − 0.677 ≈ 0.323.
+  explanation_vi: 1 − P(0) − P(1) − P(2) = 1 − 0,677 ≈ 0,323.
+- prompt: A store gets on average 4 orders per hour (Poisson). What is P(more than 6 orders in an hour)?
+  prompt_vi: Một cửa hàng nhận trung bình 4 đơn mỗi giờ (Poisson). P(nhiều hơn 6 đơn trong một giờ) là bao nhiêu?
+  options:
+  - About 0.02
+  - About 0.89
+  - About 0.11
+  - About 0.40
+  options_vi:
+  - Khoảng 0,02
+  - Khoảng 0,89
+  - Khoảng 0,11
+  - Khoảng 0,40
+  answer: 2
+  explanation: 1 − P(X ≤ 6) with λ = 4 ≈ 1 − 0.889 = 0.111.
+  explanation_vi: 1 − P(X ≤ 6) với λ = 4 ≈ 1 − 0,889 = 0,111.

@@ -1,0 +1,23 @@
+slug: python-975-bonferroni-multiple-testing
+title: "Multiple Testing: Bonferroni Correction for Many Metrics"
+title_vi: "Kiểm định nhiều lần: hiệu chỉnh Bonferroni cho nhiều metric"
+type: python
+difficulty: medium
+tags: [multiple-testing, bonferroni, p-value]
+timeout_s: 10
+tables:
+  tests:
+    metric: TEXT
+    p_value: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

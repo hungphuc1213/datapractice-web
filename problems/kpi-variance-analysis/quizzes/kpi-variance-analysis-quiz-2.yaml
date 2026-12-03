@@ -1,0 +1,86 @@
+# problems/kpi-variance-analysis/quizzes/kpi-variance-analysis-quiz-2.yaml
+slug: kpi-variance-analysis-quiz-2
+title: 'Explaining KPI changes: applied cases'
+title_vi: 'Phân tích biến động KPI: tình huống'
+questions:
+- kind: order
+  prompt: Put the steps for explaining a KPI drop in order.
+  prompt_vi: Sắp xếp các bước giải thích một đợt giảm KPI.
+  items:
+  - Choose the reference (target, last period, last year)
+  - Rule out data issues and incomplete periods
+  - Decompose the KPI (volume × rate)
+  - Check the mix of segments
+  - Drill down by absolute impact
+  - Tell what, why and what next
+  code: false
+  explanation: Confirm the change is real before decomposing it; finish with a three-sentence story.
+  explanation_vi: Xác nhận biến động là thật trước khi phân rã; kết thúc bằng câu chuyện ba câu.
+  items_vi:
+  - Chọn mốc tham chiếu (target, kỳ trước, năm trước)
+  - Loại trừ lỗi dữ liệu và kỳ chưa trọn vẹn
+  - Phân rã KPI (khối lượng × tỷ lệ)
+  - Kiểm tra cơ cấu các nhóm
+  - Drill-down theo tác động tuyệt đối
+  - 'Kể lại: chuyện gì, vì sao, làm gì tiếp'
+- prompt: Orders dropped 20% yesterday, only on app version 5.3, and only the `checkout_viewed` event is missing. What should you check first?
+  prompt_vi: Hôm qua số đơn giảm 20%, chỉ ở app phiên bản 5.3, và chỉ thiếu sự kiện `checkout_viewed`. Nên kiểm tra gì đầu tiên?
+  options:
+  - A tracking or pipeline issue in version 5.3 before treating it as a business drop
+  - A marketing campaign ending
+  - Seasonality
+  - A competitor's promotion
+  options_vi:
+  - Lỗi tracking hoặc pipeline ở phiên bản 5.3, trước khi coi đây là sụt giảm kinh doanh
+  - Một chiến dịch marketing vừa kết thúc
+  - Tính mùa vụ
+  - Khuyến mãi của đối thủ
+  answer: 0
+  explanation: A drop limited to one version and one missing event points to data collection, not customers.
+  explanation_vi: Sụt giảm chỉ ở một phiên bản và thiếu đúng một sự kiện cho thấy vấn đề nằm ở khâu thu thập dữ liệu, không phải ở khách hàng.
+- prompt: The top three drill-down rows are "Android", "South region" and "app version 5.3". What should you check before reporting three causes?
+  prompt_vi: Ba dòng đứng đầu khi drill-down là "Android", "khu vực miền Nam" và "app phiên bản 5.3". Cần kiểm tra gì trước khi báo cáo ba nguyên nhân?
+  options:
+  - Whether they are the same problem seen through different dimensions
+  - Which one starts with the letter A
+  - Whether to report only the largest
+  - Nothing, report all three
+  options_vi:
+  - Chúng có phải cùng một vấn đề nhìn qua các chiều khác nhau không
+  - Dòng nào bắt đầu bằng chữ A
+  - Có nên chỉ báo cáo dòng lớn nhất không
+  - Không cần, báo cáo cả ba
+  answer: 0
+  explanation: If most Southern users are on Android 5.3, it is one root cause, not three.
+  explanation_vi: Nếu phần lớn người dùng miền Nam dùng Android 5.3, đó là một nguyên nhân gốc, không phải ba.
+- prompt: Which message to a manager follows the "what, why, what next" structure best?
+  prompt_vi: Tin nhắn nào gửi quản lý theo đúng cấu trúc "chuyện gì, vì sao, làm gì tiếp"?
+  options:
+  - June revenue fell 8% vs May (−210M). Fewer orders from Android users in the South after the 5.3 payment bug explain −300M; higher AOV offset +90M. The fix shipped on 20 June; we expect recovery in July.
+  - Revenue is down. Please see the attached 15 charts.
+  - Revenue fell, probably because of the market.
+  - We should improve conversion.
+  options_vi:
+  - Doanh thu tháng 6 giảm 8% so với tháng 5 (−210 triệu). Số đơn từ người dùng Android miền Nam giảm sau lỗi thanh toán của bản 5.3, làm mất 300 triệu; AOV tăng bù lại 90 triệu. Bản sửa đã phát hành ngày
+    20/6; dự kiến phục hồi trong tháng 7.
+  - Doanh thu giảm. Anh xem giúp em 15 biểu đồ đính kèm.
+  - Doanh thu giảm, chắc do thị trường.
+  - Chúng ta nên cải thiện conversion.
+  answer: 0
+  explanation: It quantifies what happened, names the main driver with numbers, and gives an action with an expected outcome.
+  explanation_vi: Tin nhắn định lượng chuyện đã xảy ra, nêu nguyên nhân chính kèm con số, và đưa ra hành động cùng kết quả kỳ vọng.
+- prompt: 'Week 1: desktop share 40%, mobile 60%. Week 2: desktop 25%, mobile 75%. Both segment conversion rates rose slightly. Total conversion fell. What is the right conclusion?'
+  prompt_vi: 'Tuần 1: tỷ trọng desktop 40%, mobile 60%. Tuần 2: desktop 25%, mobile 75%. Conversion của cả hai nhóm đều tăng nhẹ. Conversion tổng giảm. Kết luận đúng là gì?'
+  options:
+  - The drop comes from the shift toward lower-converting mobile traffic, not from worse performance
+  - Checkout must be fixed urgently
+  - Desktop performance collapsed
+  - The data is wrong because totals cannot fall when segments rise
+  options_vi:
+  - Mức giảm đến từ việc traffic dịch chuyển sang mobile vốn có conversion thấp hơn, không phải do hiệu suất xấu đi
+  - Phải sửa checkout gấp
+  - Hiệu suất desktop sụp đổ
+  - Dữ liệu sai vì tổng không thể giảm khi các nhóm đều tăng
+  answer: 0
+  explanation: Totals can fall while every segment rises when the mix changes (Simpson's paradox).
+  explanation_vi: Tổng có thể giảm trong khi mọi nhóm đều tăng khi cơ cấu thay đổi (nghịch lý Simpson).

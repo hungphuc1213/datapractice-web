@@ -1,0 +1,8 @@
+# problems/kpi-business-models/topic.yaml
+slug: kpi-business-models
+title: KPIs by Business Model
+order: 904
+course: kpi
+description: 'E-commerce, e-wallet, subscription and marketing KPIs computed in SQL: GMV, AOV, MRR, churn, CTR, ROAS, LTV / CAC.'
+title_vi: KPI theo mô hình kinh doanh
+description_vi: 'KPI của e-commerce, ví điện tử, subscription và marketing tính bằng SQL: GMV, AOV, MRR, churn, CTR, ROAS, LTV / CAC.'

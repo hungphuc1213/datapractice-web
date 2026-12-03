@@ -1,0 +1,76 @@
+# problems/ct-define-problem/quizzes/ct-define-problem-quiz-1.yaml
+slug: ct-define-problem-quiz-1
+title: Defining the problem
+title_vi: Định nghĩa vấn đề
+questions:
+- prompt: 'A problem is best expressed as:'
+  prompt_vi: 'Vấn đề được diễn đạt tốt nhất là:'
+  options:
+  - A solution we want to build
+  - A gap between expectation and reality, ideally quantified
+  - A department name
+  - A dashboard request
+  options_vi:
+  - Một giải pháp ta muốn làm
+  - Khoảng cách giữa kỳ vọng và thực tế, tốt nhất có lượng hóa
+  - Tên một phòng ban
+  - Một yêu cầu làm dashboard
+  answer: 1
+  explanation: Quantifying the gap makes it measurable.
+  explanation_vi: Lượng hóa khoảng cách giúp đo được.
+- prompt: Which is the best problem statement?
+  prompt_vi: Đâu là problem statement tốt nhất?
+  options:
+  - Improve the app.
+  - We need more vouchers to fix retention.
+  - 30-day repeat rate of new TikTok customers fell from 28% to 21% since August; find the main drivers before the year-end campaign.
+  - Retention is bad.
+  options_vi:
+  - Cải thiện app.
+  - Cần thêm voucher để cải thiện retention.
+  - Tỷ lệ mua lại 30 ngày của khách mới từ TikTok giảm từ 28% xuống 21% từ tháng 8; tìm nguyên nhân chính trước chiến dịch cuối năm.
+  - Retention đang tệ.
+  answer: 2
+  explanation: Specific, measurable, scoped and solution-free.
+  explanation_vi: Cụ thể, đo được, có phạm vi và không chứa giải pháp.
+- prompt: '''Since early August'' answers which of 5W1H?'
+  prompt_vi: '''Từ đầu tháng 8'' trả lời câu nào trong 5W1H?'
+  options: &id001
+  - What
+  - Who
+  - Where
+  - When
+  options_vi: *id001
+  answer: 3
+  explanation: Timing is When.
+  explanation_vi: Thời điểm là When.
+- prompt: 'A good analysis question is:'
+  prompt_vi: 'Một câu hỏi phân tích tốt là:'
+  options:
+  - Interesting, answerable, actionable
+  - Long, technical, open-ended
+  - Fast, cheap, easy
+  - Visual, colourful, short
+  options_vi:
+  - Đáng quan tâm, trả lời được, hành động được
+  - Dài, kỹ thuật, mở
+  - Nhanh, rẻ, dễ
+  - Trực quan, nhiều màu, ngắn
+  answer: 0
+  explanation: The three criteria.
+  explanation_vi: Ba tiêu chí.
+- prompt: Why define scope (in / out)?
+  prompt_vi: Vì sao cần xác định phạm vi (trong / ngoài)?
+  options:
+  - To make the analysis finishable and focused
+  - To avoid using SQL
+  - To make the deck longer
+  - It is optional decoration
+  options_vi:
+  - Để phân tích có thể hoàn thành và tập trung
+  - Để tránh dùng SQL
+  - Để deck dài hơn
+  - Chỉ là trang trí
+  answer: 0
+  explanation: Scope keeps the work finishable.
+  explanation_vi: Phạm vi giúp công việc hoàn thành được.

@@ -1,0 +1,53 @@
+slug: excel-709-average-ticket-price-with-let
+title: Average Ticket Price with LET
+title_vi: Giá vé trung bình với LET
+type: excel
+difficulty: hard
+tags:
+- let
+- filter
+- weighted-average
+timeout_s: 10
+tables:
+  sales:
+    order_id: INTEGER
+    event: TEXT
+    city: TEXT
+    tickets: INTEGER
+    amount: NUMERIC(10,2)
+    order_date: DATE
+  settings:
+    city: TEXT
+    min_tickets: INTEGER
+    top_n: INTEGER
+    start_date: DATE
+    days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - LET
+  - FILTER
+  target_cells:
+  - A1:B2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - average_of_ratios
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - not_filtered
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - no_round

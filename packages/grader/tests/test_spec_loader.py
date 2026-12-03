@@ -9,7 +9,9 @@ import pytest
 import yaml
 
 from grader.loader import (
+    THEORY_ONLY_COURSES,
     ProblemLoadError,
+    course_problem_types,
     discover_problem_dirs,
     discover_topics,
     layout_errors,
@@ -46,13 +48,17 @@ def test_yaml_float_tolerance_string_is_coerced() -> None:
 @pytest.mark.parametrize(
     ("overrides", "message"),
     [
-        ({"tests": [{"id": "hidden_1", "hidden": True, "weight": 1}]}, "exactly one test"),
+        ({"tests": [{"id": "hidden_1", "hidden": True, "weight": 1}]}, "first test must be 'visible'"),
         (
-            {"tests": [{"id": "visible", "hidden": False}, {"id": "visible_2", "hidden": False}]},
-            "exactly one test",
+            {"tests": [{"id": "visible", "hidden": False}, {"id": "sample_2", "hidden": False}]},
+            "at least one test must be hidden",
         ),
-        ({"tests": [{"id": "sample", "hidden": False}]}, "exactly one test"),
-        ({"tests": [{"id": "hidden_1", "hidden": True}, {"id": "visible", "hidden": False}]}, "listed first"),
+        ({"tests": [{"id": "sample", "hidden": False}, {"id": "hidden_1", "hidden": True}]}, "first test must be 'visible'"),
+        ({"tests": [{"id": "hidden_1", "hidden": True}, {"id": "visible", "hidden": False}]}, "first test must be 'visible'"),
+        (
+            {"tests": [{"id": "visible", "hidden": False}, {"id": "hidden_1", "hidden": True}, {"id": "sample_2", "hidden": False}]},
+            "listed before hidden",
+        ),
         ({"tests": [{"id": "visible", "hidden": False}, {"id": "visible", "hidden": True}]}, "duplicate test ids"),
         ({"tests": [{"id": "visible", "hidden": False, "weight": 0}]}, "greater than 0"),
         ({"slug": "Sales By Region"}, "invalid slug"),
@@ -99,10 +105,12 @@ def test_canonical_type() -> None:
 # ---------------------------------------------------------------- topics
 
 
-def _make_topic(root: Path, slug: str, order: int, title: str = "Topic") -> Path:
+def _make_topic(root: Path, slug: str, order: int, title: str = "Topic", course: str = "sql") -> Path:
     topic = root / slug
     topic.mkdir(parents=True)
-    (topic / "topic.yaml").write_text(f'slug: {slug}\ntitle: "{title}"\norder: {order}\n', encoding="utf-8")
+    (topic / "topic.yaml").write_text(
+        f'slug: {slug}\ntitle: "{title}"\norder: {order}\ncourse: {course}\n', encoding="utf-8"
+    )
     return topic
 
 
@@ -117,7 +125,7 @@ def test_topic_spec_validation() -> None:
 def test_discover_topics_order_and_problem_topic(tmp_path: Path, make_python_problem: Callable[..., Path]) -> None:
     src = make_python_problem()
     second = _make_topic(tmp_path / "problems", "advanced", 2, "Advanced")
-    first = _make_topic(tmp_path / "problems", "intro-to-pandas", 1, "Introduction to pandas")
+    first = _make_topic(tmp_path / "problems", "intro-to-pandas", 1, "Introduction to pandas", course="python")
     shutil.move(str(src), str(first / src.name))
     topics = discover_topics(tmp_path / "problems")
     assert [t.slug for t in topics] == ["intro-to-pandas", "advanced"]
@@ -267,13 +275,52 @@ def test_repo_has_problems() -> None:
 
 def test_repo_layout_is_valid() -> None:
     assert layout_errors(PROBLEMS_DIR) == []
-    assert all(t.problem_dirs for t in discover_topics(PROBLEMS_DIR))
+    # every problem topic has problems; theory-only topics (Data Foundations) have none by design
+    assert all(t.problem_dirs for t in discover_topics(PROBLEMS_DIR) if t.spec.course not in THEORY_ONLY_COURSES)
 
 
 @pytest.mark.parametrize("problem_dir", problem_params())
 def test_repo_problem_loads(problem_dir: Path) -> None:
     prob = load_problem_dir(problem_dir)
     assert prob.topic is not None, f"{prob.slug} is not inside a topic folder"
-    assert prob.spec.type is ProblemType.SQL
-    assert prob.spec.dialect == "postgres"
+    # The problem type must be one its topic's course allows (stats topics hold python problems).
+    assert prob.spec.type.value in course_problem_types(prob.topic.course)
+    if prob.spec.type is ProblemType.SQL:
+        assert prob.spec.dialect == "postgres"
     assert prob.wrong_solution_paths, f"{prob.slug} has no wrong_solutions"
+
+
+def test_editorial_is_optional_and_read_as_text(tmp_path: Path) -> None:
+    import shutil
+
+    from grader.loader import EDITORIAL_FILE, load_problem_dir
+
+    repo_problem = Path(__file__).resolve().parents[3] / "problems" / "intro-to-sql" / "sql-101-product-list-aliases"
+    topic_dir = tmp_path / "intro-to-sql"
+    topic_dir.mkdir()
+    shutil.copy(repo_problem.parent / "topic.yaml", topic_dir / "topic.yaml")
+    problem_dir = topic_dir / repo_problem.name
+    shutil.copytree(repo_problem, problem_dir)
+    (problem_dir / EDITORIAL_FILE).unlink(missing_ok=True)
+
+    assert load_problem_dir(problem_dir).read_editorial() == ""
+    (problem_dir / EDITORIAL_FILE).write_text("## Approach\n\n1. Pick the columns.\n", encoding="utf-8")
+    assert load_problem_dir(problem_dir).read_editorial().startswith("## Approach")
+
+
+def test_problem_type_must_match_topic_course(tmp_path: Path, make_python_problem: Callable[..., Path]) -> None:
+    src = make_python_problem()
+    topic = _make_topic(tmp_path / "problems", "intro-to-sql", 1, "Introduction to SQL", course="sql")
+    shutil.move(str(src), str(topic / src.name))
+    assert any("cannot live in a sql course topic" in e for e in layout_errors(tmp_path / "problems"))
+
+
+def test_topic_course_and_vietnamese_fields() -> None:
+    spec = TopicSpec.model_validate(
+        {"slug": "pandas-fundamentals", "title": "pandas Fundamentals", "order": 101, "course": "python",
+         "title_vi": "Nền tảng pandas", "description_vi": "Chọn, lọc, sắp xếp"}
+    )
+    assert spec.course == "python" and spec.title_vi == "Nền tảng pandas"
+    assert TopicSpec.model_validate({"slug": "a", "title": "x", "order": 1}).course == "sql"
+    with pytest.raises(Exception):
+        TopicSpec.model_validate({"slug": "a", "title": "x", "order": 1, "course": "r"})

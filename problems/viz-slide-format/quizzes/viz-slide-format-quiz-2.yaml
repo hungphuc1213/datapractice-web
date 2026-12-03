@@ -1,0 +1,76 @@
+# problems/viz-slide-format/quizzes/viz-slide-format-quiz-2.yaml
+slug: viz-slide-format-quiz-2
+title: 'Practice: lay out a slide'
+title_vi: 'Luyện tập: sắp xếp slide'
+questions:
+- prompt: 'You have chart A (main evidence), chart B (supporting), and notes for each. Best arrangement:'
+  prompt_vi: 'Bạn có biểu đồ A (bằng chứng chính), biểu đồ B (bổ trợ) và ghi chú cho mỗi cái. Cách sắp xếp tốt nhất:'
+  options:
+  - A top-left, notes A top-right, B bottom-left, notes B bottom-right
+  - All notes at the bottom
+  - B top-left, A bottom-right
+  - Notes in the middle, charts on the edges
+  options_vi:
+  - A trên trái, ghi chú A trên phải, B dưới trái, ghi chú B dưới phải
+  - Tất cả ghi chú ở dưới cùng
+  - B trên trái, A dưới phải
+  - Ghi chú ở giữa, biểu đồ ở rìa
+  answer: 0
+  explanation: F-layout follows the reading path.
+  explanation_vi: F-layout đi theo đường đọc.
+- prompt: Three text boxes sit at slightly different heights and gaps. Which tools fix it?
+  prompt_vi: Ba hộp chữ nằm ở độ cao và khoảng cách hơi khác nhau. Công cụ nào sửa được?
+  options:
+  - Align top + distribute horizontally
+  - Group + rotate
+  - Bring to front
+  - Crop
+  options_vi:
+  - Align top + distribute horizontally
+  - Group + xoay
+  - Bring to front
+  - Crop
+  answer: 0
+  explanation: Align for shared edges, distribute for equal gaps.
+  explanation_vi: Align để cùng cạnh, distribute để khoảng cách đều.
+- prompt: All taglines in the deck use the same font, size and colour. Which principle?
+  prompt_vi: Mọi tagline trong deck dùng cùng font, cỡ và màu. Nguyên tắc nào?
+  options:
+  - Similarity (synchronisation)
+  - Closure
+  - Enclosure
+  - Proximity
+  options_vi:
+  - Similarity (đồng bộ)
+  - Closure
+  - Enclosure
+  - Proximity
+  answer: 0
+  explanation: Same style signals the same role.
+  explanation_vi: Cùng kiểu báo hiệu cùng vai trò.
+- prompt: In the shaker event case (586K shakers, 135% KPI, three phases), which tagline fits best?
+  prompt_vi: Trong case sự kiện shaker (586K shaker, 135% KPI, ba phase), tagline nào phù hợp nhất?
+  options:
+  - Shaker event overview
+  - Shaker event hit 135% of KPI with 586K shakers
+  - Phases 1, 2, 3
+  - Event data
+  options_vi:
+  - Tổng quan sự kiện shaker
+  - Sự kiện shaker đạt 135% KPI với 586K shaker
+  - Phase 1, 2, 3
+  - Dữ liệu sự kiện
+  answer: 1
+  explanation: Conclusion + number in one line.
+  explanation_vi: Kết luận + con số trong một dòng.
+- prompt: Two unrelated blocks are squeezed together with no space. Which principle is violated?
+  prompt_vi: Hai khối không liên quan bị ép sát nhau không có khoảng trống. Nguyên tắc nào bị vi phạm?
+  options: &id001
+  - Proximity
+  - Closure
+  - Continuity
+  - Zero baseline
+  options_vi: *id001
+  answer: 0
+  explanation: Proximity implies a group; unrelated items need space.
+  explanation_vi: Gần nhau ngụ ý cùng nhóm; thứ không liên quan cần khoảng trống.

@@ -1,0 +1,35 @@
+slug: python-756-median-price
+title: "Median Price"
+title_vi: "Giá median"
+type: python
+difficulty: medium
+tags:
+- lists
+- median
+- indexing
+timeout_s: 5
+tables:
+  prices:
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: median_price
+    args:
+      prices: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

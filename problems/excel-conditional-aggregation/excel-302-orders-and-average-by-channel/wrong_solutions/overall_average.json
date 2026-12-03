@@ -1,0 +1,8 @@
+{
+  "bug": "Averages every sale of the sheet -> the average must be per channel (AVERAGEIFS)",
+  "bug_vi": "Lấy trung bình toàn bộ sheet -> trung bình phải theo từng kênh (AVERAGEIFS)",
+  "B2": "=COUNTIFS(sales!$D$2:$D$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "C2": "=ROUND(AVERAGE(sales!$H$2:$H$31),2)",
+  "B3": "=COUNTIFS(sales!$D$2:$D$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "C3": "=ROUND(AVERAGE(sales!$H$2:$H$31),2)"
+}

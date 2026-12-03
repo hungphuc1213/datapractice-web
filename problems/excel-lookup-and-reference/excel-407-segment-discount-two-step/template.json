@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "order_id",
+    "B1": "discount_pct"
+  },
+  "editable": [
+    "A2:B21"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 0
+    }
+  }
+}

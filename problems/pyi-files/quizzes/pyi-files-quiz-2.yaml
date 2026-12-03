@@ -1,0 +1,73 @@
+# problems/pyi-files/quizzes/pyi-files-quiz-2.yaml
+slug: pyi-files-quiz-2
+title: 'Practice: read, reshape, write'
+title_vi: 'Luyện tập: đọc, biến đổi, ghi'
+questions:
+- kind: order
+  prompt: Order the lines that read a CSV export.
+  prompt_vi: Sắp xếp các dòng đọc file CSV.
+  items:
+  - 'def parse_orders(csv_text):'
+  - '    rows = []'
+  - '    for r in csv.DictReader(io.StringIO(csv_text)):'
+  - '        r["qty"] = int(r["qty"])'
+  - '        rows.append(r)'
+  - '    return rows'
+  code: true
+  explanation: Wrap the text in StringIO, convert numbers, collect rows.
+  explanation_vi: Bọc chữ trong StringIO, chuyển số, gom các dòng.
+- kind: order
+  prompt: Order the steps of a nightly export job.
+  prompt_vi: Sắp xếp các bước của tác vụ xuất dữ liệu hằng đêm.
+  items:
+  - Read every page of the API
+  - Keep delivered orders
+  - Group by date
+  - Write the header line
+  - Write one line per date in date order
+  code: false
+  explanation: Collect all data before aggregating, then write the file.
+  explanation_vi: Gom đủ dữ liệu trước khi tổng hợp, rồi mới ghi file.
+  items_vi:
+  - Đọc mọi trang của API
+  - Giữ đơn đã giao
+  - Gom theo ngày
+  - Ghi dòng tiêu đề
+  - Ghi mỗi ngày một dòng theo thứ tự ngày
+- prompt: '`o[''customer''][''address''][''city'']` reads:'
+  prompt_vi: '`o[''customer''][''address''][''city'']` đọc:'
+  options:
+  - three separate fields
+  - a nested field
+  - a list
+  - an index
+  options_vi:
+  - ba trường riêng
+  - một trường lồng nhau
+  - một list
+  - một chỉ số
+  answer: 1
+  explanation: Each key goes one level deeper.
+  explanation_vi: Mỗi khóa đi sâu thêm một tầng.
+- prompt: An order with 3 items, exploded, gives how many rows?
+  prompt_vi: Một đơn có 3 món, sau khi tách, cho ra bao nhiêu dòng?
+  options: &id001
+  - '1'
+  - '3'
+  - '4'
+  - '0'
+  options_vi: *id001
+  answer: 1
+  explanation: One row per item.
+  explanation_vi: Mỗi món một dòng.
+- prompt: '`o[''voucher''][''code'']` fails when voucher is null. The safe version is:'
+  prompt_vi: '`o[''voucher''][''code'']` lỗi khi voucher là null. Cách an toàn là:'
+  options: &id002
+  - o['voucher'].get('code')
+  - o['voucher']['code'] if o['voucher'] else None
+  - str(o['voucher'])
+  - o.get('code')
+  options_vi: *id002
+  answer: 1
+  explanation: Check the optional object before reaching inside it.
+  explanation_vi: Kiểm tra đối tượng tùy chọn trước khi đi vào bên trong.

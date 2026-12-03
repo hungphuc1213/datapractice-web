@@ -1,0 +1,39 @@
+slug: python-873-fix-the-shared-attribute
+title: "Fix the Shared Transaction History"
+title_vi: "Sửa lỗi lịch sử giao dịch dùng chung"
+type: python
+difficulty: medium
+tags:
+- classes
+- attributes
+- debugging
+timeout_s: 5
+tables:
+  deposits:
+    account: TEXT
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_history
+    args:
+      deposits: records
+    harness: "def run_history(deposits):\n    accounts = {\"A\": Account(\"A\"), \"B\": Account(\"B\")}\n    for\
+      \ d in deposits:\n        accounts[d[\"account\"]].deposit(d[\"amount\"])\n    a, b = accounts[\"A\"], accounts[\"\
+      B\"]\n    return (len(a.history), len(b.history), a.balance, b.balance)\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

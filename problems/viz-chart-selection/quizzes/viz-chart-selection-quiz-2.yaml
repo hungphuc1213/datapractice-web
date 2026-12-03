@@ -1,0 +1,68 @@
+# problems/viz-chart-selection/quizzes/viz-chart-selection-quiz-2.yaml
+slug: viz-chart-selection-quiz-2
+title: 'Practice: pick the chart'
+title_vi: 'Luyện tập: chọn biểu đồ'
+questions:
+- prompt: 'Daily active users over the last 90 days:'
+  prompt_vi: 'Số người dùng hoạt động hằng ngày trong 90 ngày qua:'
+  options: &id001
+  - Pie
+  - Line
+  - Scatter
+  - Treemap
+  options_vi: *id001
+  answer: 1
+  explanation: Change over a continuous time axis → line.
+  explanation_vi: Thay đổi theo trục thời gian liên tục → line.
+- prompt: 'Revenue of 25 product categories, ranked:'
+  prompt_vi: 'Doanh thu 25 ngành hàng, xếp hạng:'
+  options:
+  - Sorted horizontal bar
+  - Pie with 25 slices
+  - Area
+  - Bubble
+  options_vi:
+  - Bar ngang đã sắp xếp
+  - Pie 25 miếng
+  - Area
+  - Bubble
+  answer: 0
+  explanation: Many categories with long names → sorted horizontal bars.
+  explanation_vi: Nhiều nhóm, tên dài → bar ngang đã sắp xếp.
+- prompt: 'Relationship between marketing spend and new customers across 50 cities:'
+  prompt_vi: 'Quan hệ giữa chi phí marketing và khách mới ở 50 thành phố:'
+  options: &id002
+  - Column
+  - Scatter
+  - Donut
+  - Funnel
+  options_vi: *id002
+  answer: 1
+  explanation: Two numeric variables → scatter.
+  explanation_vi: Hai biến số → scatter.
+- prompt: 'Users moving from visit → add to cart → checkout → paid:'
+  prompt_vi: 'Người dùng đi từ truy cập → thêm giỏ → checkout → thanh toán:'
+  options: &id003
+  - Funnel
+  - Histogram
+  - Pie
+  - Scatter
+  options_vi: *id003
+  answer: 0
+  explanation: Steps of a process with drop-off → funnel (flow family).
+  explanation_vi: Các bước quy trình có rơi rụng → funnel (nhóm flow).
+- prompt: 'Distribution of order values (to see skew and outliers):'
+  prompt_vi: 'Phân phối giá trị đơn hàng (để thấy độ lệch và outlier):'
+  options:
+  - Line
+  - Histogram or box plot
+  - Stacked bar
+  - Network diagram
+  options_vi:
+  - Line
+  - Histogram hoặc box plot
+  - Stacked bar
+  - Network diagram
+  answer: 1
+  explanation: Spread and outliers → distribution charts.
+  explanation_vi: Độ trải và outlier → biểu đồ phân phối.

@@ -15,10 +15,11 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Query
 
-from app.api.deps import CurrentUser, SessionDep, SettingsDep
+from app.api.deps import CurrentUser, LangDep, SessionDep, SettingsDep
 from app.core.errors import ApiError, not_found
 from app.schemas.submissions import SubmissionAccepted, SubmissionCreate, SubmissionListItem, SubmissionOut
 from app.services import submissions
+from app.services.access import require_access
 from app.services.queue import Queue, get_queue
 
 log = logging.getLogger(__name__)
@@ -37,7 +38,8 @@ async def create_submission(
     found = await submissions.find_problem(session, body.problem_slug)
     if found is None:
         raise not_found("Problem")
-    problem_id, version = found
+    problem_id, version, topic_slug = found
+    require_access(user, topic_slug, settings)
 
     # One pending job per user and problem: protects the queue from double clicks and scripts.
     if await submissions.pending_count(session, user.id, problem_id) > 0:
@@ -60,9 +62,9 @@ async def create_submission(
 
 @router.get("/{submission_id}", response_model=SubmissionOut)
 async def get_submission(
-    submission_id: uuid.UUID, user: CurrentUser, session: SessionDep, settings: SettingsDep
+    submission_id: uuid.UUID, user: CurrentUser, session: SessionDep, settings: SettingsDep, lang: LangDep
 ) -> SubmissionOut:
-    found = await submissions.get(session, submission_id, settings.poll_after_ms)
+    found = await submissions.get(session, submission_id, settings.poll_after_ms, lang)
     if found is None:
         raise not_found("Submission")
     owner_id, out = found
@@ -75,9 +77,12 @@ async def get_submission(
 async def list_submissions(
     user: CurrentUser,
     session: SessionDep,
+    lang: LangDep,
     problem_slug: str | None = None,
     mode: Literal["run", "submit"] | None = None,
     before: dt.datetime | None = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ) -> list[SubmissionListItem]:
-    return await submissions.list_for_user(session, user.id, slug=problem_slug, mode=mode, before=before, limit=limit)
+    return await submissions.list_for_user(
+        session, user.id, slug=problem_slug, mode=mode, before=before, limit=limit, lang=lang
+    )

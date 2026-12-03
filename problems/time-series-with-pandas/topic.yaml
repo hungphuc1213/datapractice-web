@@ -1,0 +1,7 @@
+slug: time-series-with-pandas
+title: "Dates & Time Series"
+order: 107
+course: python
+description: "to_datetime, the .dt accessor, durations with Timedelta, resample, date_range + reindex for missing days, rolling windows, shift / diff / pct_change and grouped cumulative sums."
+title_vi: "Ngày giờ & chuỗi thời gian"
+description_vi: "to_datetime, bộ hàm .dt, thời lượng với Timedelta, resample, date_range + reindex cho ngày bị thiếu, cửa sổ rolling, shift / diff / pct_change và cộng dồn theo nhóm."

@@ -1,0 +1,10 @@
+order_id,paid,shipped
+O0001,true,false
+O0002,true,true
+O0003,true,false
+O0004,true,true
+O0005,true,true
+O0006,true,true
+O0007,true,true
+O0008,true,false
+O0009,true,true

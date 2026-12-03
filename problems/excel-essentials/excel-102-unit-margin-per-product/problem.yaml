@@ -1,0 +1,44 @@
+slug: excel-102-unit-margin-per-product
+title: "Unit Margin per Product"
+title_vi: "Lợi nhuận gộp trên mỗi đơn vị sản phẩm"
+type: excel
+difficulty: easy
+tags:
+- relative-reference
+- fill-down
+timeout_s: 10
+tables:
+  products:
+    product_id: INTEGER
+    product_name: TEXT
+    category: TEXT
+    unit_cost: NUMERIC(8,2)
+    unit_price: NUMERIC(8,2)
+    stock_qty: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells:
+  - A1:B11
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - ids_offset
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - reversed
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - row_anchored

@@ -1,0 +1,36 @@
+booking_id,guest_id,guest_name,nationality,hotel_id,booking_status,nightly_rate,check_in,created_at
+201,601,  zoe  ADAMS  ,Viet-Nam,11,CANCELED ,90, 2025-03-07 ,2025-01-05 10:00:00
+202,601,Zoe Adams,Korea South,12,Cancelled.,90,2024-02-29,2025-01-05 10:00:00
+203,601,zoe adams,Viet  Nam,13,in progress,80,2025-02-29,2025-01-05 10:00:00
+204,602,Emile Laurent,S. Korea,11,CONFIRM,0,29/02/2025,2025-01-06 09:00:00
+205,602,EMILE LAURENT,"korea, south",11,confirmed,-5,29 Feb 2024,2025-01-06 08:59:59
+206,603,      ,v.n.,14,   ,,29 feb 2025,2025-01-07 12:00:00
+207,603,,   ,14,,,   ,2025-01-07 12:00:00
+208,604,Ivy Chen,JP,15,checked out,145,2025.3.7,2025-01-08 15:00:00
+209,604,Ivy Chen,Japan,15,Checked Out,145,1999-12-31,2025-01-08 14:00:00
+210,604,ivy chen,Nippon,16,pending payment,60,2100-01-01,2025-01-08 16:00:00
+211,605,Felix Moreau,VN,16,noshow,75,07/03/25,2025-01-09 10:00:00
+212,605,felix moreau," KOREA, SOUTH ",16,no  show,75,7  Mar 2025,2025-01-09 10:00:00
+213,605,Felix Moreau,VIETNAM,17,No_Show,75,7 March 2025,2025-01-09 11:00:00
+214,,Front Desk,Vietnam,11,Confirmed,55,2025-03-31,2025-01-10 10:00:00
+215,,Front Desk,Vietnam,11,Confirmed,55,2025-03-31,2025-01-10 10:00:01
+216,606,Grace  Kim,Korea (South),,Confirmed,110,00/03/2025,2025-01-11 10:00:00
+217,606,Grace  Kim,Korea (South),,Confirmed,110,00/03/2025,2025-01-11 10:00:02
+218,606,Grace  Kim,Korea (South),,Confirmed,110,00/03/2025,2025-01-11 10:00:03
+219,607,Omar Diallo,Senegal ,12,confirmed,130,31/12/2024,2025-01-12 18:00:00
+220,607,Omar Diallo,senegal,12,Confirmed,130,2024.12.31,2025-01-12 17:00:00
+221,608,Hana Sato,Japan,13,NO-SHOW,0,31 Dec 2024,2025-01-13 20:00:00
+222,608,Hana Sato,Japan,13,NO-SHOW,0,31 Dec 2024,2025-01-13 20:00:00
+223,609,linh pham,vn,17,Canceled,-1,2025-04-31,2025-01-14 09:00:00
+224,609,Linh Pham,v.n,18,cancelled,,31/06/2025,2025-01-14 09:30:00
+225,610,Tomas Novak,Czechia,18,Cancel,95,2025-06-30,2025-01-15 11:00:00
+226,610,Tomas Novak,Czechia,18,Cancel,95,2025-06-30,2025-01-15 11:00:00
+227,611,Marco Bellini,N/A,19,Confirmed,100,TBD,2025-01-16 13:00:00
+228,611,Marco Bellini,Italy,19,Confirmed,100,30/06/2025,2025-01-16 12:00:00
+229,612,Mia Rossi,Italy,99,confirmed,65,2000-01-01,2025-01-17 19:00:00
+230,612,Mia Rossi,Italy,99,confirmed,65,2099-12-31,2025-01-17 19:00:00
+231,613,  CHLOE PARK, south korea ,11,Confirmed,125,1 Jan 2025,2025-01-18 08:00:00
+232,614,Ben  Okafor,nigeria,12,on Hold,70,2025.02.28,2025-01-19 08:00:00
+233,615,Jae-won Choi,Republic Of Korea,13,Confirmed,88,07 Mar 2025,2025-01-20 08:00:00
+234,615,jae-won  choi,kr,14,checked-out,88,Sept 7 2025,2025-01-20 09:00:00
+235,610,TOMAS NOVAK,Czechia,18,Cancel,95,2025-06-30,2025-01-15 11:00:09

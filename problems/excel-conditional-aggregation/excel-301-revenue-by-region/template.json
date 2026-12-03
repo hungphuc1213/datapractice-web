@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "region",
+    "B1": "revenue",
+    "A2": "North",
+    "A3": "South",
+    "A4": "East",
+    "A5": "West"
+  },
+  "editable": [
+    "B2:B5"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

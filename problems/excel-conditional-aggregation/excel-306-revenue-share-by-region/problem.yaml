@@ -1,0 +1,55 @@
+slug: excel-306-revenue-share-by-region
+title: Revenue Share by Region
+title_vi: Tỷ trọng doanh thu theo vùng
+type: excel
+difficulty: medium
+tags:
+- sumifs
+- share-of-total
+timeout_s: 10
+tables:
+  sales:
+    sale_id: INTEGER
+    sale_date: DATE
+    region: TEXT
+    channel: TEXT
+    product_line: TEXT
+    sku: TEXT
+    units: INTEGER
+    revenue: NUMERIC(10,2)
+    discount_pct: NUMERIC(5,3)
+    returned: TEXT
+  settings:
+    start_date: DATE
+    end_date: DATE
+    big_sale_min: NUMERIC(10,2)
+    sku_prefix: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUMIFS
+  - ROUND
+  target_cells:
+  - A1:B5
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - denominator_all
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - numerator_includes_returns
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - rounds_2

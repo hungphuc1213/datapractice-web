@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "top_product",
+    "B1": "top_price",
+    "C1": "cheapest_product"
+  },
+  "editable": [
+    "A2:C2"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

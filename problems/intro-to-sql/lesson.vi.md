@@ -1,0 +1,139 @@
+# Nhập môn SQL
+
+SQL (Structured Query Language) là ngôn ngữ để analyst "hỏi" database lấy dữ liệu. Câu query mô tả **bạn muốn gì**, không mô tả cách lấy; database tự quyết định cách làm. Bài này gồm đủ kiến thức cho các bài tập trong topic: `SELECT`, alias, `DISTINCT`, `WHERE` cùng các toán tử, `NULL`, `ORDER BY` và `LIMIT`.
+
+Mọi ví dụ dùng bảng nhỏ `products`:
+
+| product_id | name | category | price | rating | stock |
+|---|---|---|---|---|---|
+| 1 | Cat Tower | cat | 89.0 | 4.6 | 12 |
+| 2 | Dog Leash | dog | 15.5 | 4.1 | 0 |
+| 3 | Catnip Toy | cat | 4.0 | NULL | 150 |
+| 4 | Fish Food | fish | 7.5 | 3.9 | NULL |
+| 5 | Dog Bed | dog | 45.0 | 4.8 | 7 |
+
+## 1. SELECT và FROM: chọn cột
+
+```sql
+SELECT name, price
+FROM products;
+```
+
+`SELECT *` trả về mọi cột. Dùng để khám phá thì được, nhưng khi nộp bài hãy liệt kê đúng các cột đề yêu cầu, **đúng thứ tự**.
+
+Có thể tính cột mới:
+
+```sql
+SELECT name, price, price * 1.1 AS price_with_vat
+FROM products;
+```
+
+## 2. Alias với AS
+
+`AS` đặt tên mới cho cột (hoặc bảng) trong kết quả. Checker so sánh tên cột, nên hãy dùng đúng tên trong đề.
+
+```sql
+SELECT p.name AS product_name, p.price AS unit_price
+FROM products AS p;
+```
+
+- Alias của cột dùng được trong `ORDER BY`, nhưng **không** dùng được trong `WHERE` (WHERE chạy trước SELECT, xem mục 7).
+- Chỉ dùng nháy kép khi alias có khoảng trắng: `AS "Unit Price"`.
+
+## 3. DISTINCT: bỏ dòng trùng
+
+`DISTINCT` áp dụng cho **cả dòng** bạn select, không phải cho một cột.
+
+```sql
+SELECT DISTINCT category FROM products;          -- cat, dog, fish
+SELECT DISTINCT category, price FROM products;   -- các cặp (category, price) không trùng
+```
+
+`COUNT(DISTINCT category)` đếm số giá trị khác nhau (ở đây là 3).
+
+## 4. WHERE: lọc dòng
+
+```sql
+SELECT name, price
+FROM products
+WHERE category = 'dog' AND price < 20;   -- Dog Leash
+```
+
+| Toán tử | Ví dụ | Ý nghĩa |
+|---|---|---|
+| `=`, `<>`, `<`, `>=` … | `price >= 10` | so sánh |
+| `AND`, `OR`, `NOT` | `a AND (b OR c)` | kết hợp điều kiện |
+| `IN (...)` | `category IN ('cat','fish')` | bằng một trong các giá trị |
+| `BETWEEN x AND y` | `price BETWEEN 5 AND 50` | **bao gồm** cả hai đầu |
+| `LIKE` | `name LIKE 'Cat%'` | `%` = chuỗi bất kỳ, `_` = đúng một ký tự |
+
+**Bẫy thứ tự ưu tiên:** `AND` được tính trước `OR`.
+
+```sql
+-- Sai: nghĩa là  category = 'cat'  OR  (category = 'dog' AND price < 20)
+WHERE category = 'cat' OR category = 'dog' AND price < 20
+-- Đúng
+WHERE (category = 'cat' OR category = 'dog') AND price < 20
+```
+
+**Bẫy LIKE:** `'Cat%'` khớp cả *Cat Tower* lẫn *Catnip Toy*. Nếu đề nói "tên bắt đầu bằng từ Cat" thì phải xét *Catnip* có được tính không, đọc kỹ đề.
+
+## 5. NULL: giá trị bị thiếu
+
+`NULL` nghĩa là "không biết". Mọi phép so sánh với NULL đều cho kết quả "không biết", nên dòng đó bị WHERE loại bỏ.
+
+```sql
+WHERE rating = NULL      -- luôn không trả về dòng nào!
+WHERE rating IS NULL     -- đúng: Catnip Toy
+WHERE rating IS NOT NULL
+```
+
+- `NOT IN (...)` mà trong danh sách có NULL sẽ trả về 0 dòng. Về sau nên dùng `NOT EXISTS`.
+- `COALESCE(stock, 0)` thay NULL bằng giá trị mặc định.
+- "Thiếu rating **hoặc** stock": `WHERE rating IS NULL OR stock IS NULL` (Catnip Toy, Fish Food).
+
+## 6. ORDER BY và LIMIT
+
+```sql
+SELECT name, rating
+FROM products
+WHERE rating IS NOT NULL
+ORDER BY rating DESC, name ASC   -- bằng điểm thì xếp theo tên
+LIMIT 3;
+```
+
+- Mặc định là `ASC`. Trong PostgreSQL, NULL nằm **cuối** khi ASC và **đầu** khi DESC; dùng `NULLS LAST` để kiểm soát.
+- Không có `ORDER BY` thì thứ tự dòng không được đảm bảo. `LIMIT` mà thiếu `ORDER BY` sẽ trả về các dòng "ngẫu nhiên".
+- Câu hỏi "Top 5" cần tiêu chí phụ (cột sắp xếp thứ hai) khi đề yêu cầu.
+
+## 7. Thứ tự thực thi logic của query
+
+Bạn viết `SELECT … FROM … WHERE … ORDER BY … LIMIT`, nhưng database thực thi:
+
+1. `FROM`: bảng nào
+2. `WHERE`: giữ dòng nào
+3. `SELECT`: tính cột và alias, rồi `DISTINCT`
+4. `ORDER BY`: sắp xếp (thấy được alias)
+5. `LIMIT`: cắt bớt
+
+Đây là lý do alias dùng được trong ORDER BY nhưng không dùng được trong WHERE.
+
+## 8. Tính toán đơn giản và ngày tháng
+
+```sql
+SELECT name,
+       ROUND(price * 0.9, 2) AS sale_price,
+       EXTRACT(YEAR FROM launched_at) AS launch_year
+FROM products
+WHERE launched_at BETWEEN '2018-01-01' AND '2022-12-31';
+```
+
+`BETWEEN` với ngày là bao gồm hai đầu. Với timestamp, `'2022-12-31'` nghĩa là 0 giờ đêm, nên dùng `launched_at < '2023-01-01'` để lấy trọn ngày cuối.
+
+## Checklist trước khi nộp
+
+- Đúng cột, đúng tên, đúng thứ tự?
+- Mọi điều kiện của đề đã nằm trong WHERE, có ngoặc quanh OR?
+- NULL được xử lý bằng `IS NULL` / `IS NOT NULL`?
+- Chỉ dùng `DISTINCT` khi đề yêu cầu dòng không trùng?
+- Có `ORDER BY` + tiêu chí phụ khi kết quả cần sắp xếp hoặc giới hạn số dòng?

@@ -1,0 +1,6 @@
+{
+  "bug": "Forgets the channel condition -> store sales of the coastal regions are added",
+  "bug_vi": "Quên điều kiện kênh -> doanh số cửa hàng của các vùng ven biển bị cộng vào",
+  "A2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,\"North\",sales!$J$2:$J$31,\"No\")+SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,\"East\",sales!$J$2:$J$31,\"No\")",
+  "B2": "=COUNTIFS(sales!$C$2:$C$31,\"North\",sales!$J$2:$J$31,\"No\")+COUNTIFS(sales!$C$2:$C$31,\"East\",sales!$J$2:$J$31,\"No\")"
+}

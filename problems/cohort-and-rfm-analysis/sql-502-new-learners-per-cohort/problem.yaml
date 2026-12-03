@@ -1,0 +1,28 @@
+slug: sql-502-new-learners-per-cohort
+title: "New Paying Learners per Cohort Month"
+title_vi: "Học viên trả tiền mới theo tháng cohort"
+type: sql
+difficulty: easy
+tags: [cohort, cohort-size, cte, group-by]
+dialect: postgres
+timeout_s: 5
+tables:
+  purchases:
+    purchase_id: INTEGER
+    learner_id: INTEGER
+    plan: TEXT
+    purchased_at: DATE
+    amount: NUMERIC(10,2)
+    payment_status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

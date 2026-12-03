@@ -1,0 +1,80 @@
+# problems/kpi-targets-monitoring/quizzes/kpi-targets-monitoring-quiz-1.yaml
+slug: kpi-targets-monitoring-quiz-1
+title: 'Targets & monitoring: concepts'
+title_vi: 'Target & giám sát: khái niệm'
+questions:
+- prompt: Sales peak around Tết. What is the best way to split an annual target by month?
+  prompt_vi: Doanh số đạt đỉnh quanh Tết. Cách tốt nhất để chia target năm theo tháng là gì?
+  options:
+  - Use each month's share of last year's sales
+  - Divide by 12
+  - Put the whole target in January
+  - Let each month's owner choose
+  options_vi:
+  - Dùng tỷ trọng của từng tháng trong doanh số năm trước
+  - Chia đều cho 12
+  - Dồn toàn bộ target vào tháng 1
+  - Để owner của từng tháng tự chọn
+  answer: 0
+  explanation: Seasonality-adjusted targets follow last year's pattern while still adding up to the annual target.
+  explanation_vi: Target điều chỉnh theo mùa vụ đi theo xu hướng năm trước mà tổng vẫn bằng target năm.
+- prompt: Which description fits a good target?
+  prompt_vi: Mô tả nào phù hợp với một target tốt?
+  options:
+  - Ambitious but achievable, agreed with the owner and fixed for the period
+  - Always easy to beat
+  - Changed every week to match actuals
+  - Kept secret from the team
+  options_vi:
+  - Tham vọng nhưng khả thi, được owner đồng thuận và cố định trong kỳ
+  - Lúc nào cũng dễ vượt
+  - Thay đổi mỗi tuần cho khớp số thực tế
+  - Giữ bí mật với team
+  answer: 0
+  explanation: Targets that move or are always beaten lose their meaning.
+  explanation_vi: Target thay đổi liên tục hoặc lúc nào cũng vượt sẽ mất ý nghĩa.
+- prompt: A daily alert uses "the average of the previous 7 days" as baseline. Why exclude the current day?
+  prompt_vi: Cảnh báo hằng ngày dùng "trung bình 7 ngày trước đó" làm baseline. Vì sao không tính ngày hiện tại?
+  options:
+  - Otherwise a spike pulls up its own baseline and looks smaller
+  - SQL does not allow it
+  - Today is always a weekend
+  - To make the query faster
+  options_vi:
+  - Nếu tính, một ngày tăng vọt sẽ tự kéo baseline của nó lên và trông nhỏ hơn thực tế
+  - SQL không cho phép
+  - Hôm nay luôn là cuối tuần
+  - Để query chạy nhanh hơn
+  answer: 0
+  explanation: 'In SQL: ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING.'
+  explanation_vi: 'Trong SQL: ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING.'
+- prompt: Daily orders suddenly jump +35% with no campaign running. How should the monitoring system treat it?
+  prompt_vi: Số đơn mỗi ngày bất ngờ tăng 35% dù không có chiến dịch nào. Hệ thống giám sát nên xử lý thế nào?
+  options:
+  - 'Flag it: it could be double counting, fraud or a tracking bug'
+  - Ignore it because it is good news
+  - Delete the day from the data
+  - Average it away
+  options_vi:
+  - 'Gắn cờ: có thể do đếm trùng, gian lận hoặc lỗi tracking'
+  - Bỏ qua vì đó là tin tốt
+  - Xóa ngày đó khỏi dữ liệu
+  - Lấy trung bình cho mất
+  answer: 0
+  explanation: Alerts work in both directions.
+  explanation_vi: Cảnh báo phải hoạt động theo cả hai chiều.
+- prompt: How often should LTV / CAC usually be reviewed?
+  prompt_vi: LTV / CAC thường nên được review với tần suất nào?
+  options:
+  - Monthly or quarterly
+  - Every minute
+  - Every hour
+  - Only once at launch
+  options_vi:
+  - Hằng tháng hoặc hằng quý
+  - Mỗi phút
+  - Mỗi giờ
+  - Chỉ một lần khi ra mắt
+  answer: 0
+  explanation: It changes slowly; reviewing it too often only creates noise.
+  explanation_vi: Nó thay đổi chậm; review quá thường xuyên chỉ tạo nhiễu.

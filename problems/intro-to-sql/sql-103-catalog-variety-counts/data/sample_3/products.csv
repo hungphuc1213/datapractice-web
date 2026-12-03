@@ -1,0 +1,81 @@
+product_id,product_name,brand,pet_type,category,price,weight_g,rating,stock_qty,launch_year,origin_city,discount_code
+1001,Dog Eco Leash,Fin & Feather,Dog,Accessories,156.75,2860,4.8,188,2024,Austin,CLEAR90
+1002,Dog Gentle Chew Bone,Hearthound,Dog,Habitat,128.99,1090,4.1,238,2021,Vancouver,SPRING10
+1003,Bird Jumbo Mirror Toy,Hearthound,Bird,Grooming,150.99,140,4.1,0,2021,Vancouver,
+1004,Bird Bright Perch Set,Furrow Farms,Bird,Grooming,137.99,2170,4.5,0,2024,Denver,CLEAR90
+1005,Dog Gentle Kibble,Furrow Farms,Dog,Treats,34.25,3470,4.7,103,2023,Vancouver,WELCOME5
+1006,Cat Jumbo Scratch Post,Fin & Feather,Cat,Toys,155.25,2690,4.1,67,2022,Valencia,CLEAR90
+1007,Cat-Safe Classic Litter Scoop,Whisker & Co,Cat,Grooming,49.25,3740,3.2,232,2020,,WELCOME5
+1008,Dog Classic Chew Bone,Whisker & Co,Dog,Food,142.00,3140,3.7,,2015,Osaka,SPRING10
+1009,Kitten Bright Feather Wand,Furrow Farms,Cat,Health,128.49,2810,4.8,,2024,Vancouver,
+1010,Dog Premium Squeaky Duck,Nibble Nook,Dog,Health,102.49,2680,4.2,,2016,Bremen,
+1011,cat cozy scratch post,Nibble Nook,Cat,Grooming,80.25,1680,4.5,0,2017,Lyon,
+1012,Bird Mini Seed Bell,Tailwind,Bird,Treats,11.49,3330,3.1,0,2022,Krakow,
+1013,Aquarium Rustic Water Conditioner,Fin & Feather,Fish,Grooming,135.49,840,3.5,109,2016,Denver,
+1014,cat turbo kibble,Furrow Farms,Cat,Habitat,126.25,630,4.6,0,2018,Bremen,SPRING10
+1015,Hamster Premium Hay Cubes,Coral Cove,Small Pet,Treats,43.99,2890,4.7,159,2023,Lyon,SPRING10
+1016,Dog Jumbo Leash,Hearthound,Dog,Toys,46.00,3520,,0,2025,Vancouver,
+1017,Cat Premium Kibble bundle,Nibble Nook,Cat,Accessories,109.00,310,,,2016,,SPRING10
+1018,Cat-Safe Bright Hammock bundle,Furrow Farms,Cat,Toys,83.75,1120,4.3,0,2025,Vancouver,SPRING10
+1019,Hamster Eco Hay Cubes,Coral Cove,Small Pet,Toys,114.00,1460,3.9,0,2019,Porto,CLEAR90
+1020,Dog Rustic Chew Bone,Tailwind,Dog,Grooming,31.49,3180,,,2023,Krakow,SPRING10
+1021,Bird Premium Mirror Toy,Fin & Feather,Bird,Accessories,99.49,3990,3.7,0,2025,Vancouver,WELCOME5
+1022,Dog Mini Chew Bone BUNDLE,Nibble Nook,Dog,Health,125.25,1370,3.4,0,2017,Krakow,SPRING10
+1023,Bird Eco Seed Bell,Coral Cove,Bird,Accessories,5.49,2420,,0,2021,Porto,STAFF50
+1024,Cat Eco Brush,Tailwind,Cat,Health,120.75,2440,4.8,41,2017,Austin,WELCOME5
+1025,Dog Classic Squeaky Duck,Coral Cove,Dog,Habitat,70.49,3670,3.0,218,2024,,
+1026,Hamster Premium Water Bottle,Fin & Feather,Small Pet,Toys,39.25,1720,3.9,,2024,Lyon,
+1027,Cat-Safe Mini Hammock,Hearthound,Cat,Habitat,111.99,3970,4.7,0,2017,Denver,
+1028,Aquarium Cozy Air Stone bundle,Fin & Feather,Fish,Health,58.75,800,3.7,,2020,Bremen,
+1029,Dog Eco Biscuits,Fin & Feather,Dog,Toys,33.75,2670,4.1,117,2016,,WELCOME5
+1030,Hamster Mini Chew Sticks,Furrow Farms,Small Pet,Accessories,132.75,1710,4.5,0,2022,Porto,SPRING10
+1031,Hamster Bright Bedding,Coral Cove,Small Pet,Health,116.75,3380,4.3,0,2020,Valencia,
+1032,Kitten Mini Kibble,Coral Cove,Cat,Habitat,34.99,1520,5.0,6,2025,Bremen,WELCOME5
+1033,Dog Turbo Crate Pad,Velvet Paw,Dog,Accessories,18.25,3720,3.8,0,2020,Zurich,
+1034,Cat Eco Scratch Post,Coral Cove,Cat,Accessories,33.99,1690,,118,2024,Bremen,STAFF50
+1035,Dog Classic Harness,Tailwind,Dog,Toys,59.25,1070,3.5,22,2023,Vancouver,
+1036,Cat-Safe Cozy Laser Toy,Tailwind,Cat,Grooming,123.99,1770,4.9,126,2019,,
+1037,Hamster Eco Tunnel,Velvet Paw,Small Pet,Habitat,122.49,1900,4.2,0,2021,Krakow,SPRING10
+1038,Dog Rustic Crate Pad,Furrow Farms,Dog,Health,89.99,940,,0,2019,Vancouver,
+1039,Dog Bright Kibble Bundle,Nibble Nook,Dog,Health,56.25,2620,3.4,203,2022,,SPRING10
+1040,Kitten Rustic Feather Wand,Fin & Feather,Cat,Accessories,158.75,3620,3.4,,2025,Krakow,SPRING10
+1041,Aquarium Eco Water Conditioner,Nibble Nook,Fish,Habitat,50.00,3860,3.4,160,2023,Osaka,
+1042,Dog Gentle Shampoo,Tailwind,Dog,Treats,86.49,3670,4.5,,2016,Osaka,
+1043,Kitten Mini Brush,Hearthound,Cat,Treats,129.49,1920,4.3,118,2018,Krakow,WELCOME5
+1044,Aquarium Mini Flake Food,Fin & Feather,Fish,Health,93.75,3540,3.5,0,2021,,SPRING10
+1045,cat turbo scratch post,Coral Cove,Cat,Toys,72.99,2510,3.3,0,2020,Zurich,CLEAR90
+1046,Hamster Jumbo Hay Cubes,Velvet Paw,Small Pet,Habitat,91.75,2710,3.3,0,2016,Bremen,
+1047,Dog Turbo Biscuits,Fin & Feather,Dog,Food,141.00,800,3.4,,2021,,
+1048,Dog Classic Leash,Furrow Farms,Dog,Food,88.49,1590,3.7,230,2018,Vancouver,SPRING10
+1049,Cat Mini Feather Wand,Whisker & Co,Cat,Toys,32.75,2450,4.5,0,2021,Vancouver,
+1050,CAT BRIGHT SCRATCH POST,Furrow Farms,Cat,Food,45.75,640,3.6,0,2022,Bremen,WELCOME5
+1051,Dog Mini Chew Bone,Velvet Paw,Dog,Habitat,46.75,1380,3.2,0,2018,Krakow,CLEAR90
+1052,Aquarium Cozy Air Stone,Whisker Works,Fish,Food,122.75,3240,3.6,249,2015,Denver,SPRING10
+1053,Cat Bright Hammock,Velvet Paw,Cat,Food,21.75,870,4.6,61,2015,Lyon,
+1054,Dog Cozy Chew Bone,Whisker & Co,Dog,Grooming,145.00,2270,3.5,0,2023,Tampere,
+1055,Dog Cozy Crate Pad Bundle,Furrow Farms,Dog,Food,148.75,4000,4.5,39,2017,Bremen,
+1056,Aquarium Gentle Net,Whisker & Co,Fish,Toys,89.75,1840,,6,2018,,SPRING10
+1057,Aquarium Rustic Flake Food,Hearthound,Fish,Treats,90.49,3670,3.3,0,2024,Krakow,
+1058,Dog Bright Squeaky Duck,Nibble Nook,Dog,Grooming,67.00,2290,3.4,0,2022,Bremen,
+1059,Hamster Classic Bedding,Coral Cove,Small Pet,Food,115.25,3740,3.9,190,2022,Porto,CLEAR90
+1060,Dog Mini Squeaky Duck,Whisker Works,Dog,Habitat,106.49,3560,3.5,59,2017,Krakow,
+1061,Bird Jumbo Bath Dish,Furrow Farms,Bird,Health,99.99,1790,4.4,131,2015,Lyon,
+1062,Bird Premium Perch Set,Coral Cove,Bird,Accessories,130.00,3150,3.1,132,2023,Tampere,
+1063,Hamster Eco Bedding,Hearthound,Small Pet,Treats,6.25,2710,4.9,0,2023,Porto,CLEAR90
+1064,Dog Premium Biscuits,Hearthound,Dog,Grooming,124.49,2240,4.1,,2016,Bremen,
+1065,Bird Eco Bath Dish,Furrow Farms,Bird,Food,28.25,1220,3.0,,2016,Krakow,
+1066,Aquarium Classic Water Conditioner,Hearthound,Fish,Habitat,144.25,1760,3.3,,2018,,
+1067,Hamster Turbo Chew Sticks,Coral Cove,Small Pet,Habitat,121.25,340,3.1,0,2015,Tampere,SPRING10
+1068,Dog Turbo Leash,Furrow Farms,Dog,Health,46.00,740,3.9,206,2016,Porto,CLEAR90
+1069,Hamster Bright Water Bottle,Fin & Feather,Small Pet,Treats,157.75,940,3.8,,2024,Valencia,
+1070,Aquarium Bright Net,Nibble Nook,Fish,Grooming,135.99,1370,4.9,0,2024,Porto,CLEAR90
+1071,Aquarium Turbo Algae Wafers,Nibble Nook,Fish,Accessories,99.00,1920,4.3,116,2024,Austin,WELCOME5
+1072,CAT GENTLE SCRATCH POST,Tailwind,Cat,Treats,157.00,3650,4.7,30,2021,Osaka,SPRING10
+1073,Dog Cozy Leash,Hearthound,Dog,Health,15.99,3180,3.3,0,2019,,STAFF50
+1074,Hamster Turbo Hay Cubes,Fin & Feather,Small Pet,Health,146.00,3890,3.9,95,2018,Tampere,
+1075,Bird Premium Bath Dish,Whisker Works,Bird,Toys,15.00,2340,4.3,0,2015,Bremen,WELCOME5
+1076,Aquarium Gentle Algae Wafers,Furrow Farms,Fish,Food,55.99,830,3.9,,2016,Tampere,
+1077,Hamster Cozy Tunnel,Coral Cove,Small Pet,Toys,26.99,2840,4.0,0,2023,,
+1078,Hamster Premium Chew Sticks,Hearthound,Small Pet,Health,144.99,3510,,166,2020,Denver,WELCOME5
+1079,Hamster Rustic Hay Cubes,Whisker Works,Small Pet,Toys,91.49,3700,5.0,235,2017,Tampere,CLEAR90
+1080,Dog Jumbo Shampoo bundle,Coral Cove,Dog,Food,75.99,690,3.1,75,2016,Krakow,

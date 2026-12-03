@@ -1,0 +1,76 @@
+# problems/git-undo-changes/quizzes/git-undo-changes-quiz-1.yaml
+slug: git-undo-changes-quiz-1
+title: 'Undoing changes: concepts'
+title_vi: 'Hoàn tác thay đổi: khái niệm'
+questions:
+- prompt: You staged `secrets.env` by mistake and want to keep the file on disk. Which command?
+  prompt_vi: Bạn lỡ stage `secrets.env` và muốn giữ file trên ổ đĩa. Dùng lệnh nào?
+  options: &id001
+  - git restore --staged secrets.env
+  - git restore secrets.env
+  - git rm secrets.env
+  - git reset --hard
+  options_vi: *id001
+  answer: 0
+  explanation: '`--staged` only removes the file from the staging area.'
+  explanation_vi: '`--staged` chỉ đưa file ra khỏi staging area.'
+- prompt: What does `git restore report.sql` do to unstaged edits in report.sql?
+  prompt_vi: '`git restore report.sql` làm gì với chỉnh sửa chưa stage trong report.sql?'
+  options:
+  - 'Discards them: the file returns to the last committed (or staged) version'
+  - Stages them
+  - Commits them
+  - Moves them to the stash
+  options_vi:
+  - 'Hủy chúng: file trở về phiên bản commit (hoặc stage) gần nhất'
+  - Stage chúng
+  - Commit chúng
+  - Đưa chúng vào stash
+  answer: 0
+  explanation: The edits are lost, so be sure before running it.
+  explanation_vi: Chỉnh sửa sẽ mất, nên hãy chắc chắn trước khi chạy.
+- prompt: After `git reset --soft HEAD~2`, where are the changes of the two removed commits?
+  prompt_vi: Sau `git reset --soft HEAD~2`, thay đổi của hai commit bị gỡ nằm ở đâu?
+  options:
+  - Staged, ready to be committed again
+  - Deleted
+  - Unstaged in the working tree
+  - On the remote
+  options_vi:
+  - Ở trạng thái staged, sẵn sàng commit lại
+  - Bị xóa
+  - Ở trạng thái unstaged trong working tree
+  - Trên remote
+  answer: 0
+  explanation: --soft keeps them staged; --mixed (default) unstages them; --hard deletes them.
+  explanation_vi: --soft giữ chúng ở staged; --mixed (mặc định) đưa về unstaged; --hard xóa chúng.
+- prompt: A bad commit is already on the shared `main` branch. What is the safe way to undo it?
+  prompt_vi: Một commit lỗi đã nằm trên nhánh dùng chung `main`. Cách hoàn tác an toàn là gì?
+  options:
+  - git revert <commit>
+  - git reset --hard <commit>~1 then git push --force
+  - git commit --amend
+  - Delete the branch
+  options_vi:
+  - git revert <commit>
+  - git reset --hard <commit>~1 rồi git push --force
+  - git commit --amend
+  - Xóa nhánh
+  answer: 0
+  explanation: Revert adds an opposite commit without rewriting the history teammates have.
+  explanation_vi: Revert thêm một commit ngược lại mà không viết lại lịch sử đồng đội đang có.
+- prompt: What does `git commit --amend` actually do?
+  prompt_vi: '`git commit --amend` thực chất làm gì?'
+  options:
+  - Replaces the last commit with a new commit (new hash)
+  - Edits the last commit in place, same hash
+  - Adds a commit on top
+  - Pushes the last commit again
+  options_vi:
+  - Thay commit gần nhất bằng một commit mới (hash mới)
+  - Sửa trực tiếp commit gần nhất, giữ nguyên hash
+  - Thêm một commit lên trên
+  - Push lại commit gần nhất
+  answer: 0
+  explanation: It rewrites history, so amend only commits you have not pushed.
+  explanation_vi: Lệnh này viết lại lịch sử, nên chỉ amend commit chưa push.

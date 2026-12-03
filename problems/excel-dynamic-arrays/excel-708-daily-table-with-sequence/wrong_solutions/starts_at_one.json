@@ -1,0 +1,5 @@
+{
+  "bug": "Uses SEQUENCE(days) -> it counts 1, 2, 3…; start at the date in settings!D2",
+  "bug_vi": "Dùng SEQUENCE(days) -> nó đếm 1, 2, 3…; phải bắt đầu từ ngày ở settings!D2",
+  "A2": "=LET(d,SEQUENCE(settings!$E$2),HSTACK(d,SUMIFS(sales!E2:E21,sales!F2:F21,d)))"
+}

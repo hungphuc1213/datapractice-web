@@ -1,0 +1,87 @@
+# problems/kpi-targets-monitoring/quizzes/kpi-targets-monitoring-quiz-2.yaml
+slug: kpi-targets-monitoring-quiz-2
+title: 'Targets & monitoring: applied cases'
+title_vi: 'Target & giám sát: tình huống'
+questions:
+- prompt: Annual target 120B VND. Last year, December was 15% of annual sales. What is the December target?
+  prompt_vi: Target năm 120 tỷ đồng. Năm trước, tháng 12 chiếm 15% doanh số cả năm. Target tháng 12 là bao nhiêu?
+  options:
+  - 18B
+  - 10B
+  - 15B
+  - 12B
+  options_vi:
+  - 18 tỷ
+  - 10 tỷ
+  - 15 tỷ
+  - 12 tỷ
+  answer: 0
+  explanation: 120B × 0.15 = 18B.
+  explanation_vi: 120 tỷ × 0,15 = 18 tỷ.
+- prompt: On 20 June, month-to-date GMV is 30B against a monthly target of 46B. What is the right comparison?
+  prompt_vi: Ngày 20/6, GMV lũy kế tháng là 30 tỷ so với target tháng 46 tỷ. Cách so sánh đúng là gì?
+  options:
+  - Compare with the target to date (pro-rated, ideally by seasonality), not with the full-month target
+  - Compare 30B with 46B and mark it red
+  - Wait until the end of the month to say anything
+  - Compare with last year's December
+  options_vi:
+  - So với target lũy kế đến nay (phân bổ theo thời gian, tốt nhất là theo mùa vụ), không so với target cả tháng
+  - So 30 tỷ với 46 tỷ và đánh dấu đỏ
+  - Đợi hết tháng mới nhận xét
+  - So với tháng 12 năm trước
+  answer: 0
+  explanation: Two thirds of the month has passed; the to-date target is about 46B × 20/30 ≈ 30.7B, so the month is roughly on track.
+  explanation_vi: Đã qua hai phần ba tháng; target lũy kế khoảng 46 tỷ × 20/30 ≈ 30,7 tỷ, nên tháng này gần như đúng tiến độ.
+- prompt: When should the status rules of a scorecard (on track / at risk / off track) be defined?
+  prompt_vi: Khi nào nên quy định trạng thái trên scorecard (đúng tiến độ / có rủi ro / chệch hướng)?
+  options:
+  - In advance, as written rules
+  - After seeing the numbers
+  - By each reader
+  - Never
+  options_vi:
+  - Từ trước, thành quy tắc bằng văn bản
+  - Sau khi thấy số liệu
+  - Mỗi người đọc tự quyết
+  - Không bao giờ
+  answer: 0
+  explanation: Rules chosen after the fact can be bent to make any number look acceptable.
+  explanation_vi: Quy tắc đặt ra sau khi thấy số có thể bị bẻ cong để con số nào cũng trông chấp nhận được.
+- prompt: The on-call team receives 40 alerts a day and has started ignoring them. What should be done?
+  prompt_vi: Team trực nhận 40 cảnh báo mỗi ngày và đã bắt đầu phớt lờ chúng. Nên làm gì?
+  options:
+  - Tune thresholds on historical data, route each alert to an owner and add context
+  - Turn off all alerts
+  - Add more alerts
+  - Send alerts to the whole company
+  options_vi:
+  - Tinh chỉnh ngưỡng trên dữ liệu lịch sử, chuyển mỗi cảnh báo tới đúng owner và kèm ngữ cảnh
+  - Tắt toàn bộ cảnh báo
+  - Thêm cảnh báo
+  - Gửi cảnh báo cho toàn công ty
+  answer: 0
+  explanation: Alert fatigue makes real problems invisible; fewer, better-targeted alerts get acted on.
+  explanation_vi: Nhờn cảnh báo khiến vấn đề thật bị bỏ qua; ít cảnh báo hơn nhưng đúng người, đúng ngưỡng sẽ được xử lý.
+- kind: order
+  prompt: Order the columns of a KPI scorecard.
+  prompt_vi: Sắp xếp các cột của một KPI scorecard.
+  items:
+  - KPI
+  - Formula
+  - Target
+  - Actual
+  - Status
+  - Frequency
+  - Owner
+  code: false
+  explanation: What it is, how it is computed, where we want it, where it is, the verdict, how often it is checked, who acts.
+  explanation_vi: Là gì, tính thế nào, muốn đạt đâu, đang ở đâu, đánh giá, bao lâu xem một lần, ai hành động.
+  items_vi:
+  - KPI
+  - Công thức
+  - Target
+  - Thực tế
+  - Trạng thái
+  - Tần suất
+  - Owner

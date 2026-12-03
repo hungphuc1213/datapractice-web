@@ -1,0 +1,80 @@
+# problems/ct-issue-tree/quizzes/ct-issue-tree-quiz-1.yaml
+slug: ct-issue-tree-quiz-1
+title: Issue tree rules
+title_vi: Quy tắc issue tree
+questions:
+- prompt: 'Vertical logic in an issue tree means:'
+  prompt_vi: 'Logic dọc trong issue tree nghĩa là:'
+  options:
+  - Children answer the question raised by their parent
+  - All boxes are the same width
+  - Branches are sorted alphabetically
+  - The tree is drawn top-down
+  options_vi:
+  - Nút con trả lời câu hỏi nút cha đặt ra
+  - Các ô cùng độ rộng
+  - Nhánh sắp theo bảng chữ cái
+  - Cây vẽ từ trên xuống
+  answer: 0
+  explanation: Each level answers the one above.
+  explanation_vi: Mỗi tầng trả lời tầng trên.
+- prompt: 'Items on the same level should be:'
+  prompt_vi: 'Các mục cùng tầng nên:'
+  options:
+  - Parallel, ME and CE
+  - As many as possible
+  - Mixed causes and actions
+  - Written by different people
+  options_vi:
+  - Song song, ME và CE
+  - Càng nhiều càng tốt
+  - Trộn nguyên nhân và hành động
+  - Do nhiều người viết
+  answer: 0
+  explanation: Horizontal logic.
+  explanation_vi: Logic ngang.
+- prompt: 'Recommended number of branches per level:'
+  prompt_vi: 'Số nhánh khuyến nghị mỗi tầng:'
+  options:
+  - '1'
+  - 2–5, ideally 3
+  - 7–10
+  - As many as data allows
+  options_vi:
+  - '1'
+  - 2–5, lý tưởng là 3
+  - 7–10
+  - Bao nhiêu tùy dữ liệu
+  answer: 1
+  explanation: Enough to be insightful, few enough to analyse.
+  explanation_vi: Đủ để có insight, đủ ít để phân tích.
+- prompt: Why limit the 'Other' branch?
+  prompt_vi: Vì sao hạn chế nhánh 'Other'?
+  options:
+  - It breaks ME
+  - It always makes CE but explains nothing
+  - Software cannot draw it
+  - It is too short
+  options_vi:
+  - Nó phá vỡ ME
+  - Nó luôn giúp đạt CE nhưng không giải thích được gì
+  - Phần mềm không vẽ được
+  - Quá ngắn
+  answer: 1
+  explanation: Avoid overuse.
+  explanation_vi: Tránh lạm dụng.
+- prompt: '''How can we increase TikTok Shop revenue?'' calls for:'
+  prompt_vi: '''Làm sao tăng doanh thu TikTok Shop?'' cần:'
+  options:
+  - A diagnostic tree
+  - A solution tree
+  - A fishbone only
+  - A pie chart
+  options_vi:
+  - Cây chẩn đoán
+  - Cây giải pháp
+  - Chỉ xương cá
+  - Biểu đồ pie
+  answer: 1
+  explanation: '''How'' questions → options and levers.'
+  explanation_vi: Câu hỏi 'làm thế nào' → phương án và đòn bẩy.

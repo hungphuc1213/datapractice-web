@@ -1,0 +1,60 @@
+# problems/story-what-is-storytelling/quizzes/story-what-is-storytelling-quiz-2.yaml
+slug: story-what-is-storytelling-quiz-2
+title: 'Practice: fact or insight'
+title_vi: 'Luyện tập: fact hay insight'
+questions:
+- prompt: '"Revenue in June: 4.2B."'
+  prompt_vi: '"Doanh thu tháng 6: 4,2 tỷ."'
+  options: &id001
+  - Fact
+  - Insight
+  options_vi: *id001
+  answer: 0
+  explanation: A description without meaning.
+  explanation_vi: Mô tả, chưa có ý nghĩa.
+- prompt: '"June revenue rose 12% because the new loyalty tier made members buy twice as often; extending it to all cities could add 2B a quarter."'
+  prompt_vi: '"Doanh thu tháng 6 tăng 12% vì hạng thành viên mới khiến hội viên mua thường xuyên gấp đôi; mở rộng ra mọi thành phố có thể thêm 2 tỷ mỗi quý."'
+  options: &id002
+  - Fact
+  - Insight
+  options_vi: *id002
+  answer: 1
+  explanation: Reason + consequence + action.
+  explanation_vi: Lý do + hệ quả + hành động.
+- prompt: A report has 20 charts and no conclusions. What is missing?
+  prompt_vi: Một báo cáo có 20 biểu đồ và không có kết luận. Thiếu gì?
+  options: &id003
+  - Data
+  - Narrative
+  - Visuals
+  - Nothing
+  options_vi: *id003
+  answer: 1
+  explanation: The meaning is left to the reader.
+  explanation_vi: Ý nghĩa bị bỏ lại cho người đọc.
+- prompt: 'A memo full of strong opinions with no numbers is missing:'
+  prompt_vi: 'Một memo đầy ý kiến mạnh mẽ nhưng không có con số thiếu:'
+  options: &id004
+  - Data
+  - Narrative
+  - Visuals
+  - Nothing
+  options_vi: *id004
+  answer: 0
+  explanation: 'The correct answer is: Data.'
+  explanation_vi: 'Đáp án đúng: Data.'
+- prompt: 'A regulatory report to the central bank should mainly be:'
+  prompt_vi: 'Báo cáo theo quy định gửi ngân hàng nhà nước chủ yếu cần:'
+  options:
+  - Dramatic
+  - Accurate, complete and in the required format
+  - Short and funny
+  - Story-driven
+  options_vi:
+  - Kịch tính
+  - Chính xác, đầy đủ, đúng định dạng yêu cầu
+  - Ngắn và hài hước
+  - Dẫn dắt bằng câu chuyện
+  answer: 1
+  explanation: 'The correct answer is: Accurate, complete and in the required format.'
+  explanation_vi: 'Đáp án đúng: Chính xác, đầy đủ, đúng định dạng yêu cầu.'

@@ -1,0 +1,91 @@
+delivery_id,city,minutes
+1,Da Nang,102
+2,Da Nang,60
+3,Da Nang,60
+4,Da Nang,33
+5,Da Nang,60
+6,Da Nang,37
+7,Da Nang,54
+8,Da Nang,14
+9,Da Nang,37
+10,Da Nang,32
+11,Da Nang,37
+12,Da Nang,30
+13,Da Nang,44
+14,Da Nang,39
+15,Da Nang,26
+16,Da Nang,39
+17,Da Nang,45
+18,Da Nang,30
+19,Da Nang,33
+20,Da Nang,57
+21,Da Nang,75
+22,Da Nang,34
+23,Da Nang,50
+24,Da Nang,45
+25,Da Nang,30
+26,Da Nang,28
+27,Da Nang,30
+28,Da Nang,61
+29,Da Nang,36
+30,Da Nang,48
+31,Hanoi,15
+32,Hanoi,98
+33,Hanoi,45
+34,Hanoi,50
+35,Hanoi,43
+36,Hanoi,31
+37,Hanoi,45
+38,Hanoi,26
+39,Hanoi,41
+40,Hanoi,45
+41,Hanoi,34
+42,Hanoi,46
+43,Hanoi,28
+44,Hanoi,30
+45,Hanoi,12
+46,Hanoi,35
+47,Hanoi,20
+48,Hanoi,33
+49,Hanoi,53
+50,Hanoi,23
+51,Hanoi,37
+52,Hanoi,30
+53,Hanoi,21
+54,Hanoi,37
+55,Hanoi,28
+56,Hanoi,45
+57,Hanoi,37
+58,Hanoi,45
+59,Hanoi,64
+60,Hanoi,20
+61,HCMC,43
+62,HCMC,13
+63,HCMC,60
+64,HCMC,19
+65,HCMC,27
+66,HCMC,39
+67,HCMC,25
+68,HCMC,31
+69,HCMC,60
+70,HCMC,27
+71,HCMC,41
+72,HCMC,28
+73,HCMC,45
+74,HCMC,28
+75,HCMC,30
+76,HCMC,60
+77,HCMC,30
+78,HCMC,30
+79,HCMC,37
+80,HCMC,38
+81,HCMC,28
+82,HCMC,40
+83,HCMC,44
+84,HCMC,35
+85,HCMC,45
+86,HCMC,23
+87,HCMC,37
+88,HCMC,50
+89,HCMC,31
+90,HCMC,24

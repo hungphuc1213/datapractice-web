@@ -1,0 +1,8 @@
+# problems/stats-random-variables/topic.yaml
+slug: stats-random-variables
+title: Random Variables & Common Distributions
+order: 405
+course: stats
+description: Discrete and continuous random variables, expected value, Bernoulli, Binomial, Poisson and Normal.
+title_vi: Biến ngẫu nhiên & phân phối thường gặp
+description_vi: Biến ngẫu nhiên rời rạc và liên tục, giá trị kỳ vọng, Bernoulli, Binomial, Poisson và Normal.

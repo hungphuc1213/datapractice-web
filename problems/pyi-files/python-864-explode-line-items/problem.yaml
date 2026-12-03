@@ -1,0 +1,34 @@
+slug: python-864-explode-line-items
+title: "Explode Order Line Items"
+title_vi: "Tách từng sản phẩm của đơn hàng"
+type: python
+difficulty: medium
+tags:
+- json
+- nested-comprehension
+timeout_s: 5
+tables:
+  json_text:
+    json_text: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: line_items
+    args:
+      json_text: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

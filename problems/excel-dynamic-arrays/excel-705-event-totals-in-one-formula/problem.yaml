@@ -1,0 +1,56 @@
+slug: excel-705-event-totals-in-one-formula
+title: Event Totals in One Formula
+title_vi: Tổng theo sự kiện trong một công thức
+type: excel
+difficulty: medium
+tags:
+- unique
+- sumifs
+- let
+- hstack
+timeout_s: 10
+tables:
+  sales:
+    order_id: INTEGER
+    event: TEXT
+    city: TEXT
+    tickets: INTEGER
+    amount: NUMERIC(10,2)
+    order_date: DATE
+  settings:
+    city: TEXT
+    min_tickets: INTEGER
+    top_n: INTEGER
+    start_date: DATE
+    days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - UNIQUE
+  - SUMIFS
+  - LET
+  - HSTACK
+  target_cells:
+  - A1:B21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - not_sorted
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - misaligned
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - sums_tickets

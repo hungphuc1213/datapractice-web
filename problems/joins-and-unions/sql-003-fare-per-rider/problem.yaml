@@ -1,0 +1,34 @@
+slug: sql-003-fare-per-rider
+title: "Total Fare for Every Rider"
+title_vi: "Tổng cước của từng khách (kể cả khách chưa đi)"
+type: sql
+difficulty: medium
+tags: [left-join, coalesce, group-by]
+dialect: postgres
+timeout_s: 5
+tables:
+  riders:
+    rider_id: INTEGER
+    rider_name: TEXT
+    home_district: TEXT
+    joined_on: DATE
+    invited_by: INTEGER
+  rides:
+    ride_id: INTEGER
+    rider_id: INTEGER
+    station_id: INTEGER
+    ride_date: DATE
+    fare: INTEGER
+    ride_status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

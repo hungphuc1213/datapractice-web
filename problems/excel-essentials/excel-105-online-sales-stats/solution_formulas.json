@@ -1,0 +1,6 @@
+{
+  "A2": "=ROUND(AVERAGE(weekly_sales!B2:B9),2)",
+  "B2": "=MAX(weekly_sales!B2:B9)",
+  "C2": "=MIN(weekly_sales!B2:B9)",
+  "D2": "=COUNT(weekly_sales!B2:B9)"
+}

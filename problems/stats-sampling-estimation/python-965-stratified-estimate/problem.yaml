@@ -1,0 +1,27 @@
+slug: python-965-stratified-estimate
+title: "Fix an Unbalanced Sample with a Stratified Estimate"
+title_vi: "Sửa mẫu bị lệch bằng ước lượng phân tầng"
+type: python
+difficulty: medium
+tags: [stratified-sampling, weighted-mean, bias]
+timeout_s: 10
+tables:
+  responses:
+    response_id: INTEGER
+    city: TEXT
+    spend_k: INTEGER
+  city_share:
+    city: TEXT
+    population_share: NUMERIC
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

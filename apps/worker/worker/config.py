@@ -30,15 +30,26 @@ class WorkerSettings(BaseSettings):
     # Sandbox (architecture §7)
     sandbox_image_sql: str = "practice-sandbox-sql:latest"
     sandbox_image_python: str = "practice-sandbox-python:latest"
+    sandbox_image_excel: str = "practice-sandbox-excel:latest"
+    sandbox_image_git: str = "practice-sandbox-git:latest"
     sandbox_runtime: str = "runc"  # runsc (gVisor) on the production worker host
     sandbox_memory_mb: int = 512
     sandbox_cpus: float = 1.0
     sandbox_pids: int = 64
     sandbox_tmp_mb_sql: int = 192
     sandbox_tmp_mb_python: int = 64
+    sandbox_tmp_mb_excel: int = 64
+    sandbox_tmp_mb_git: int = 64  # the workspace repositories live in /tmp
     sandbox_overhead_s_sql: float = 5.0  # PostgreSQL start-up inside the container
     sandbox_overhead_s_python: float = 2.0
+    sandbox_overhead_s_excel: float = 5.0  # Python + Node + Univer formula engine start-up
+    sandbox_overhead_s_git: float = 4.0  # Python start-up + building the starting repository (setup steps)
 
+    # Worker running INSIDE a container (docker-compose service `worker`): host bind mounts cannot be
+    # used for sandboxes, so job files live in this named Docker volume, mounted at sandbox_volume_root
+    # in the worker, and each sandbox mounts only its own sub-directories (VolumeOptions.Subpath).
+    sandbox_volume: str | None = None
+    sandbox_volume_root: str = "/jobs"
     worker_concurrency: int = 2
     job_timeout_s: int = 600
     stored_output_rows: int = 200  # learner output kept for visible tests (architecture §6)

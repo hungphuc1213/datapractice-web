@@ -1,0 +1,83 @@
+# problems/stats-ab-testing/quizzes/stats-ab-testing-quiz-2.yaml
+slug: stats-ab-testing-quiz-2
+title: 'Practice: read and plan A/B tests'
+title_vi: 'Luyện tập: đọc và lên kế hoạch A/B test'
+questions:
+- kind: order
+  prompt: Order the steps of an A/B test.
+  prompt_vi: Sắp xếp các bước chạy một A/B test.
+  items:
+  - Write the hypothesis and choose the primary and guardrail metrics
+  - Set the MDE and compute the sample size
+  - Split users at random and run until the planned sample is reached
+  - Analyse uplift, p-value and the guardrail metric
+  - Decide to roll out, iterate or stop
+  code: false
+  explanation: Hypothesis and metrics → MDE and sample size → randomise and run → analyse → decide.
+  explanation_vi: Giả thuyết và chỉ số → MDE và cỡ mẫu → chia ngẫu nhiên và chạy → phân tích → quyết định.
+  items_vi:
+  - Viết giả thuyết và chọn chỉ số chính, guardrail metric
+  - Đặt MDE và tính cỡ mẫu
+  - Chia người dùng ngẫu nhiên và chạy đến khi đủ cỡ mẫu dự kiến
+  - Phân tích uplift, p-value và guardrail metric
+  - Quyết định rollout, cải tiến tiếp hoặc dừng
+- prompt: 'Conversion: A = 5.0%, B = 6.0%. Which statement is correct?'
+  prompt_vi: 'Tỷ lệ chuyển đổi: A = 5,0%, B = 6,0%. Phát biểu nào đúng?'
+  options:
+  - +20 percentage points
+  - +1 percentage point absolute, +20% relative uplift
+  - +6% relative uplift
+  - +1% relative uplift
+  options_vi:
+  - Tăng 20 điểm phần trăm
+  - Tăng tuyệt đối 1 điểm phần trăm, uplift tương đối +20%
+  - Uplift tương đối +6%
+  - Uplift tương đối +1%
+  answer: 1
+  explanation: 6.0 − 5.0 = 1 point; 6.0 / 5.0 − 1 = 20%.
+  explanation_vi: 6,0 − 5,0 = 1 điểm; 6,0 / 5,0 − 1 = 20%.
+- prompt: 2,000 users per group, 5.0% vs 6.0%. The pooled z is about 1.39. What do you conclude?
+  prompt_vi: 2.000 người dùng mỗi nhóm, 5,0% so với 6,0%. z gộp khoảng 1,39. Bạn kết luận gì?
+  options:
+  - 'Significant: ship B'
+  - The test is broken
+  - B is 39% better
+  - 'Not significant at 5%: the uplift could be noise'
+  options_vi:
+  - 'Có ý nghĩa: tung ra B'
+  - Thí nghiệm bị hỏng
+  - B tốt hơn 39%
+  - 'Chưa có ý nghĩa ở mức 5%: uplift có thể chỉ là nhiễu'
+  answer: 3
+  explanation: '|z| = 1.39 < 1.96, so p > 0.05.'
+  explanation_vi: '|z| = 1,39 < 1,96, nên p > 0,05.'
+- prompt: Baseline 5%, you want to detect 6% (α 5%, power 80%). About how many users per group?
+  prompt_vi: Tỷ lệ nền 5%, bạn muốn phát hiện mức 6% (α 5%, power 80%). Cần khoảng bao nhiêu người dùng mỗi nhóm?
+  options:
+  - About 2,000
+  - About 800
+  - About 8,150
+  - About 81,500
+  options_vi:
+  - Khoảng 2.000
+  - Khoảng 800
+  - Khoảng 8.150
+  - Khoảng 81.500
+  answer: 2
+  explanation: 7.84 × (0.0475 + 0.0564) / 0.01² ≈ 8,150.
+  explanation_vi: 7,84 × (0,0475 + 0,0564) / 0,01² ≈ 8.150.
+- prompt: A PM checks the results every morning and stops the test the first day p < 0.05. What is the problem?
+  prompt_vi: Một PM xem kết quả mỗi sáng và dừng thí nghiệm ngay ngày đầu tiên p < 0,05. Vấn đề là gì?
+  options:
+  - The guardrail is ignored
+  - Nothing, the result is significant
+  - The test will lose power
+  - Peeking inflates the false-positive rate well above 5%
+  options_vi:
+  - Guardrail bị bỏ qua
+  - Không có vấn đề, kết quả đã có ý nghĩa
+  - Thí nghiệm sẽ mất power
+  - Xem kết quả liên tục làm tỷ lệ dương tính giả cao hơn 5% rất nhiều
+  answer: 3
+  explanation: Each look is another chance for noise to cross the threshold; fix the sample size in advance.
+  explanation_vi: Mỗi lần xem là thêm một cơ hội để nhiễu vượt ngưỡng; hãy cố định cỡ mẫu từ trước.

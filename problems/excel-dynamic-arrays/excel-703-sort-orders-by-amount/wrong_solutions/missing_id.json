@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts sales!B2:E21 -> the order_id column is lost and every column shifts left",
+  "bug_vi": "Sắp sales!B2:E21 -> mất cột order_id và mọi cột bị lệch sang trái",
+  "A2": "=SORT(sales!B2:E21,4,-1)"
+}

@@ -1,0 +1,29 @@
+slug: sql-604-years-between-track-releases
+title: "Years Since the Artist's Previous Release"
+title_vi: "Số năm kể từ bài trước của nghệ sĩ"
+type: sql
+difficulty: easy
+tags: [window-function, lag, partition-by, null-handling]
+dialect: postgres
+timeout_s: 5
+tables:
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

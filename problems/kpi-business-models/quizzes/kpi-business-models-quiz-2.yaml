@@ -1,0 +1,80 @@
+# problems/kpi-business-models/quizzes/kpi-business-models-quiz-2.yaml
+slug: kpi-business-models-quiz-2
+title: 'KPIs by business model: applied cases'
+title_vi: 'KPI theo mô hình kinh doanh: tình huống'
+questions:
+- prompt: 'Day A: 1,000 impressions, 50 clicks. Day B: 100,000 impressions, 1,000 clicks. What is the CTR of the two days combined?'
+  prompt_vi: 'Ngày A: 1.000 lượt hiển thị, 50 click. Ngày B: 100.000 lượt hiển thị, 1.000 click. CTR gộp của hai ngày là bao nhiêu?'
+  options:
+  - About 1.04%
+  - 3.00%
+  - 5.00%
+  - 1.00%
+  options_vi:
+  - Khoảng 1,04%
+  - 3,00%
+  - 5,00%
+  - 1,00%
+  answer: 0
+  explanation: 'Ratio of sums: 1,050 / 101,000 ≈ 1.04%. Averaging the daily CTRs (5% and 1%) gives 3%, which over-weights the small day.'
+  explanation_vi: 'Tỷ lệ của tổng: 1.050 / 101.000 ≈ 1,04%. Lấy trung bình CTR hai ngày (5% và 1%) ra 3%, quá đề cao ngày nhỏ.'
+- prompt: CAC = 600,000 VND; LTV = 2.4M VND. Using the rule of thumb LTV / CAC ≥ 3, what do you conclude?
+  prompt_vi: CAC = 600.000 đồng; LTV = 2,4 triệu đồng. Theo quy tắc LTV / CAC ≥ 3, bạn kết luận gì?
+  options:
+  - 'LTV / CAC = 4: acquisition pays back comfortably'
+  - 'LTV / CAC = 0.25: every customer loses money'
+  - 'LTV / CAC = 1.8: stop all marketing'
+  - It cannot be computed
+  options_vi:
+  - 'LTV / CAC = 4: chi phí thu hút khách được hoàn vốn tốt'
+  - 'LTV / CAC = 0,25: mỗi khách đều gây lỗ'
+  - 'LTV / CAC = 1,8: dừng toàn bộ marketing'
+  - Không tính được
+  answer: 0
+  explanation: 2,400,000 / 600,000 = 4, above the threshold of 3.
+  explanation_vi: 2.400.000 / 600.000 = 4, cao hơn ngưỡng 3.
+- prompt: An analyst joins `orders` to `order_items` and then sums `orders.amount`. What goes wrong?
+  prompt_vi: Analyst JOIN `orders` với `order_items` rồi cộng `orders.amount`. Điều gì bị sai?
+  options:
+  - Each order's amount is repeated once per item, so GMV is inflated
+  - Nothing, the result is correct
+  - The query cannot run
+  - Cancelled orders disappear
+  options_vi:
+  - Giá trị mỗi đơn bị lặp lại theo số sản phẩm, nên GMV bị thổi phồng
+  - Không sai gì, kết quả đúng
+  - Câu query không chạy được
+  - Đơn hủy bị biến mất
+  answer: 0
+  explanation: Aggregate each table to the same grain (one row per order) before joining.
+  explanation_vi: Hãy tổng hợp mỗi bảng về cùng một grain (mỗi đơn một dòng) trước khi JOIN.
+- prompt: To report average daily orders for March, which days must be included?
+  prompt_vi: Để báo cáo số đơn trung bình mỗi ngày của tháng 3, cần tính những ngày nào?
+  options:
+  - All 31 days, including days with zero orders
+  - Only days that have orders
+  - Only weekdays
+  - Only the last 7 days
+  options_vi:
+  - Đủ 31 ngày, kể cả ngày không có đơn
+  - Chỉ những ngày có đơn
+  - Chỉ các ngày trong tuần
+  - Chỉ 7 ngày cuối
+  answer: 0
+  explanation: Days without orders are real days; dropping them makes the average too optimistic. Build a calendar and LEFT JOIN the orders.
+  explanation_vi: Ngày không có đơn vẫn là ngày thật; bỏ chúng đi làm trung bình đẹp hơn thực tế. Hãy tạo bảng lịch rồi LEFT JOIN dữ liệu đơn hàng.
+- prompt: An e-wallet's TPV grew 15% this month, but monthly transacting users fell 8%. What is the most reasonable reading?
+  prompt_vi: TPV của một ví điện tử tăng 15% trong tháng, nhưng số người dùng có giao dịch giảm 8%. Cách hiểu hợp lý nhất là gì?
+  options:
+  - 'Volume is concentrated in fewer users, possibly a few large transfers: investigate before celebrating'
+  - The business is clearly healthier
+  - TPV and users always move together, so the data is wrong
+  - Take rate must have doubled
+  options_vi:
+  - 'Giá trị giao dịch tập trung vào ít người dùng hơn, có thể là vài giao dịch chuyển tiền lớn: cần tìm hiểu trước khi ăn mừng'
+  - Kinh doanh rõ ràng khỏe hơn
+  - TPV và số người dùng luôn biến động cùng chiều, nên dữ liệu sai
+  - Take rate chắc chắn đã tăng gấp đôi
+  answer: 0
+  explanation: TPV must be read together with transacting users and frequency.
+  explanation_vi: TPV phải được đọc cùng số người dùng có giao dịch và tần suất.

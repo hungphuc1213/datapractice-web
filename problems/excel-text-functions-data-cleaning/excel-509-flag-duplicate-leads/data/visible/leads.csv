@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+4549,qUAN nguyen,quan.nguyen61@gmail.com,0901 076 657,VN-HCM-0690,458.77 USD,b2b,vip,trial,source=tiktok|campaign=webinar9|medium=newsletter,Paid order #78507 by card
+4556,tHAO Nguyen,thao.nguyen82@acme.vn,0968 083 442,TH-BKK-0858,493.97 USD,newsletter,b2b,,source=facebook|campaign=retarget|medium=organic,Paid order #64349 by card
+4563,qUAN Tran,quan.tran17@acme.vn,0941 934 552,SG-SGN-0449,854.25 USD,webinar,b2b,vip,source=linkedin|campaign=launch|medium=social,Paid order #92296 by card
+4570,giang le,giang.le59@gmail.com,0990 693 701,TH-BKK-0157,395.68 USD,vip,trial,,source=email|campaign=blackfriday|medium=newsletter,Paid order #44376 by card
+4577,DUNG bUI,dung.bui16@lotus.com.vn,0914 107 540,VN-HN-0648,178.97 USD,newsletter,webinar,,source=tiktok|campaign=launch|medium=cpc,Paid order #56368 by card
+4584,LAN Le,giang.le59@gmail.com,0935 017 706,VN-DN-0672,908.80 USD,b2b,newsletter,,source=linkedin|campaign=blackfriday|medium=social,Paid order #58129 by card
+4591,PHUONG Hoang,phuong.hoang29@acme.vn,0950 657 104,VN-HCM-0599,156.99 USD,vip,newsletter,trial,source=linkedin|campaign=summer26|medium=cpc,Paid order #60940 by card
+4598,giang Ngo,giang.ngo71@gmail.com,0916 989 393,VN-DN-0860,444.11 USD,trial,b2b,,source=google|campaign=blackfriday|medium=newsletter,Paid order #83986 by card
+4605,TUAN do,tuan.do7@acme.vn,0997 008 043,VN-HN-0091,674.06 USD,webinar,trial,newsletter,source=tiktok|campaign=webinar9|medium=cpc,Paid order #86901 by card
+4612,pHUONG dO,phuong.do45@techcorp.io,0902 391 042,SG-SGN-0204,447.99 USD,vip,trial,,source=email|campaign=blackfriday|medium=newsletter,Paid order #49823 by card
+4619,Chi TRAN,giang.le59@gmail.com,0918 323 078,SG-SGN-0937,824.36 USD,webinar,b2b,,source=linkedin|campaign=retarget|medium=social,Paid order #43759 by card
+4626,An Hoang,an.hoang5@acme.vn,0979 847 572,VN-HN-0301,438.38 USD,vip,,newsletter,source=email|campaign=retarget|medium=organic,Paid order #35172 by card
+4633,gIANG Do,giang.do94@lotus.com.vn,0933 921 131,TH-BKK-0269,833.10 USD,trial,,,source=tiktok|campaign=retarget|medium=cpc,Paid order #85366 by card
+4640,Minh Do,giang.le59@gmail.com,0987 247 961,VN-DN-0762,340.78 USD,trial,vip,,source=email|campaign=blackfriday|medium=organic,Paid order #29081 by card
+4647,vY BUI,giang.do94@lotus.com.vn,0948 447 045,VN-DN-0774,445.08 USD,newsletter,b2b,,source=linkedin|campaign=blackfriday|medium=cpc,Paid order #94339 by card

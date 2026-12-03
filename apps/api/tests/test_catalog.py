@@ -52,13 +52,20 @@ def test_problem_list_filters(client: Any) -> None:
 
 def test_problem_detail(client: Any) -> None:
     p = client.get("/api/problems/sql-002-anti-join").json()
-    assert p["topic"] == {"slug": "joins-and-unions", "title": "Joins & Unions"}
+    assert p["topic"] == {"slug": "joins-and-unions", "title": "Joins & Unions", "course": "sql"}
     assert p["prev_slug"] == "sql-001-revenue"
     assert p["next_slug"] == "sql-004-self-join"  # skips the unpublished sql-003
     assert p["checker_public"] == {"order_matters": False, "check_column_names": True}
     assert p["tables_schema"] == {"t": {"id": "INTEGER", "name": "TEXT"}}
     assert p["status"] == "attempted"
     assert p["starter"] == "SELECT"
+    assert p["test_cases"] == [
+        {"number": 1, "hidden": False, "checks": [{"kind": "rule", "text": "Keep every row"}]},
+        {"number": 2, "hidden": True, "checks": [{"kind": "trap", "text": "Uses INNER JOIN"}]},
+    ]
+    vi = client.get("/api/problems/sql-002-anti-join", headers={"Accept-Language": "vi"}).json()
+    assert vi["test_cases"][0]["checks"][0]["text"] == "Keep every row"  # no Vietnamese: English fallback
+    assert vi["test_cases"][1]["checks"] == [{"kind": "trap", "text": "Dùng INNER JOIN"}]
     first = client.get("/api/problems/sql-001-revenue").json()
     assert first["prev_slug"] is None
     last = client.get("/api/problems/sql-008-subquery").json()
@@ -77,8 +84,11 @@ def test_visible_data(client: Any) -> None:
     assert table["columns"] == ["id", "name"]
     assert len(table["rows"]) == 200 and table["truncated"] is True
     assert table["rows"][9] == ["10", None]  # empty cell = NULL
-    assert data["expected"] == {"columns": ["category", "total"], "rows": [["F&B", "10"], ["Books", None]],
-                                "truncated": False}
+    assert data["expected"] == {
+        "columns": ["category", "total"],
+        "rows": [["F&B", "10"], ["Books", None]],
+        "truncated": False,
+    }
 
 
 def test_visible_data_missing_artifacts_is_503(client: Any) -> None:

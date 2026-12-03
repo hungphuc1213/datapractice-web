@@ -1,0 +1,20 @@
+item_id,item_name,category,size,price,calories,is_seasonal
+2,Almond Croissant,Bakery,One Size,3.9,,false
+3,Chai Latte,Tea,Large,4.4,260,false
+4,Nitro Cold Brew,Cold Brew,Large,5.9,10,false
+5,Pumpkin Spice Latte,Seasonal,Small,4.85,540,true
+8,Blueberry Muffin,Bakery,One Size,3.75,65,false
+9,Salted Cream Cold Brew,Cold Brew,Large,4.9,5,false
+10,Mango Tea Frappe,Seasonal,Small,5.1,420,true
+11,Jasmine Green Tea,Tea,Medium,4.25,360,false
+16,caffe latte,Espresso,Large,4.55,610,false
+17,Salted Cream Cold Brew,Cold Brew,Large,5.15,460,false
+18,Nitro Cold Brew,Cold Brew,Medium,4.9,605,false
+19,Cinnamon Roll,Bakery,One Size,2.6,135,false
+20,Banana Bread,Bakery,One Size,3.75,175,false
+21,Espresso,Espresso,Medium,4.05,450,false
+22,Butter Croissant,Bakery,One Size,4.35,210,false
+23,Classic Cold Brew,Cold Brew,Small,4.55,290,false
+24,Salted Cream Cold Brew,Cold Brew,Small,4.05,305,false
+25,Flat White,Espresso,Medium,4.05,260,false
+27,Honey Cold Brew,Cold Brew,Medium,4.9,250,false

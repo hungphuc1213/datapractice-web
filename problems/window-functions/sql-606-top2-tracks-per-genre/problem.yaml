@@ -1,0 +1,29 @@
+slug: sql-606-top2-tracks-per-genre
+title: "Top 2 Most-Streamed Tracks per Genre"
+title_vi: "Top 2 bài hát được nghe nhiều nhất mỗi thể loại"
+type: sql
+difficulty: medium
+tags: [window-function, row-number, top-n-per-group, cte, partition-by, nulls-last]
+dialect: postgres
+timeout_s: 5
+tables:
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

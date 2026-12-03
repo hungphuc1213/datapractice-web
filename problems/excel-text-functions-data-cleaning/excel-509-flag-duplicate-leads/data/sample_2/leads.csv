@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+8732,Vy PHAM,vy.pham99@gmail.com,0998 114 768,VN-DN-0389,850.53 USD,b2b,vip,newsletter,source=google|campaign=blackfriday|medium=organic,Paid order #38046 by card
+8739,Vy dANG,vy.pham99@gmail.com,0988 148 002,SG-SGN-0340,464.33 USD,webinar,b2b,,source=facebook|campaign=launch|medium=cpc,Paid order #47511 by card
+8746,Chi Bui,chi.bui58@techcorp.io,0952 423 465,VN-HCM-0510,595.35 USD,vip,webinar,,source=facebook|campaign=blackfriday|medium=cpc,Paid order #77279 by card
+8753,LAN nGUYEN,lan.nguyen95@gmail.com,0911 703 363,VN-HCM-0774,266.21 USD,trial,,,source=google|campaign=launch|medium=cpc,Paid order #71141 by card
+8760,khanh pham,khanh.pham38@techcorp.io,0929 041 054,VN-DN-0855,613.91 USD,vip,b2b,trial,source=linkedin|campaign=summer26|medium=newsletter,Paid order #54436 by card
+8767,dUNG dang,dung.dang41@outlook.com,0908 525 955,VN-HCM-0478,913.85 USD,b2b,,,source=facebook|campaign=summer26|medium=social,Paid order #43521 by card
+8774,Minh Tran,minh.tran2@techcorp.io,0975 951 151,VN-HN-0328,722.45 USD,newsletter,webinar,,source=google|campaign=summer26|medium=social,Paid order #12616 by card
+8781,Dung Nguyen,khanh.pham38@techcorp.io,0951 130 941,VN-HN-0136,449.72 USD,b2b,,,source=google|campaign=webinar9|medium=cpc,Paid order #55090 by card
+8788,Yen nGO,yen.ngo99@gmail.com,0903 532 919,SG-SGN-0885,841.07 USD,b2b,,,source=linkedin|campaign=webinar9|medium=social,Paid order #15080 by card
+8795,Phuong nGUYEN,yen.ngo99@gmail.com,0904 106 498,VN-HN-0335,342.09 USD,newsletter,vip,,source=linkedin|campaign=blackfriday|medium=social,Paid order #50059 by card
+8802,YEN Nguyen,khanh.pham38@techcorp.io,0998 997 964,TH-BKK-0015,536.58 USD,webinar,,,source=email|campaign=webinar9|medium=newsletter,Paid order #12682 by card
+8809,tuan hOANG,khanh.pham38@techcorp.io,0983 684 665,VN-DN-0650,834.50 USD,vip,newsletter,b2b,source=facebook|campaign=retarget|medium=organic,Paid order #87350 by card
+8816,bINH dO,binh.do1@acme.vn,0990 288 992,SG-SGN-0524,399.20 USD,b2b,trial,,source=facebook|campaign=launch|medium=cpc,Paid order #80987 by card
+8823,quan dang,quan.dang48@outlook.com,0995 983 443,VN-HCM-0397,451.03 USD,webinar,,newsletter,source=linkedin|campaign=launch|medium=cpc,Paid order #37014 by card
+8830,Chi nGUYEN,chi.nguyen46@acme.vn,0955 279 253,VN-HCM-0197,906.87 USD,vip,,webinar,source=email|campaign=blackfriday|medium=cpc,Paid order #84913 by card

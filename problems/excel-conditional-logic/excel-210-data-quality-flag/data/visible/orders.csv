@@ -1,0 +1,13 @@
+order_id,customer_tier,order_value,items,delivery_km,rating,status,promised_min,actual_min
+5300,Silver,178.37,3,9,2,Delivered,50,62
+5301,Basic,16.21,9,5.1,3,Delivered,50,75
+5302,Basic,38.82,8,9.5,4,Delivered,35,27
+5303,Silver,73.33,3,2.8,5,Late,35,49
+5304,Basic,45.19,9,12.5,3,Late,35,56
+5305,Basic,60.61,4,14.6,3,Delivered,45,37
+5306,Silver,102.72,4,7.2,4,Delivered,45,40
+5307,Basic,77.19,3,9.6,4,Late,50,59
+5308,Basic,50.8,4,10.3,5,Delivered,30,48
+5309,Gold,160.36,2,3.7,,Delivered,35,60
+5310,Gold,128.82,2,,,Delivered,60,72
+5311,Basic,136.04,7,,3,Delivered,30,37

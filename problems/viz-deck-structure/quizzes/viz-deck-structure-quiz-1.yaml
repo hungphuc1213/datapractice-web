@@ -1,0 +1,76 @@
+# problems/viz-deck-structure/quizzes/viz-deck-structure-quiz-1.yaml
+slug: viz-deck-structure-quiz-1
+title: Audience & structure
+title_vi: Người nghe & cấu trúc
+questions:
+- prompt: Which are complement slides?
+  prompt_vi: Đâu là complement slides?
+  options:
+  - Tagline, notes, charts, insights
+  - Background, outline, summary
+  - Only appendix tables
+  - Only the title slide
+  options_vi:
+  - Tagline, ghi chú, biểu đồ, insight
+  - Background, outline, summary
+  - Chỉ bảng appendix
+  - Chỉ slide tiêu đề
+  answer: 1
+  explanation: Complement slides guide; core slides prove.
+  explanation_vi: Complement slides dẫn dắt; core slides chứng minh.
+- prompt: 'PPI stands for:'
+  prompt_vi: 'PPI là viết tắt của:'
+  options: &id001
+  - Price – Product – Income
+  - Position – Problem – Impact
+  - Plan – Process – Insight
+  - Purpose – People – Idea
+  options_vi: *id001
+  answer: 1
+  explanation: Position (where we are), Problem (the gap), Impact (why it matters).
+  explanation_vi: Position (đang ở đâu), Problem (khoảng cách), Impact (vì sao quan trọng).
+- prompt: 'An insight branch has no supporting data yet. You should:'
+  prompt_vi: 'Một nhánh insight chưa có dữ liệu hỗ trợ. Bạn nên:'
+  options:
+  - Present it as fact
+  - Label it as a hypothesis
+  - Delete the whole deck
+  - Hide it in the appendix
+  options_vi:
+  - Trình bày như sự thật
+  - Ghi rõ đó là giả thuyết
+  - Xóa cả deck
+  - Giấu trong appendix
+  answer: 1
+  explanation: Unbacked branches are hypotheses.
+  explanation_vi: Nhánh chưa có backup là giả thuyết.
+- prompt: 'Recommendations at the end should be:'
+  prompt_vi: 'Đề xuất ở cuối nên:'
+  options:
+  - One long unsorted list
+  - Grouped by type of solution or team in charge
+  - Removed
+  - Written in the tagline of slide 1
+  options_vi:
+  - Một danh sách dài không phân nhóm
+  - Nhóm theo loại giải pháp hoặc team phụ trách
+  - Bỏ đi
+  - Ghi vào tagline slide 1
+  answer: 1
+  explanation: Grouping gives each action an owner.
+  explanation_vi: Phân nhóm giúp mỗi hành động có người phụ trách.
+- prompt: 'Before making slides, the lesson suggests writing:'
+  prompt_vi: 'Trước khi làm slide, bài học gợi ý viết:'
+  options:
+  - The appendix
+  - A one-minute story and a big idea
+  - The colour palette
+  - The thank-you slide
+  options_vi:
+  - Appendix
+  - Câu chuyện một phút và big idea
+  - Bảng màu
+  - Slide cảm ơn
+  answer: 1
+  explanation: Begin with the goal.
+  explanation_vi: Bắt đầu từ mục tiêu.

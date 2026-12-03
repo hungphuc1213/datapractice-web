@@ -1,0 +1,27 @@
+slug: python-508-stack-mobile-and-tv-concat
+title: "Combine Mobile and TV Reports (concat)"
+title_vi: "Gộp báo cáo mobile và TV (concat)"
+type: python
+difficulty: easy
+tags: [concat, assign]
+timeout_s: 10
+tables:
+  watch_sessions:
+    session_id: INTEGER
+    user_id: INTEGER
+    title_id: INTEGER
+    watch_date: DATE
+    minutes_watched: INTEGER
+    device: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

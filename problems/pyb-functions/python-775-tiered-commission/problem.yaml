@@ -1,0 +1,34 @@
+slug: python-775-tiered-commission
+title: "Tiered Commission"
+title_vi: "Hoa hồng lũy tiến"
+type: python
+difficulty: medium
+tags:
+- functions
+- helpers
+timeout_s: 5
+tables:
+  sales:
+    sale: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: tiered_commissions
+    args:
+      sales: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

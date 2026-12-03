@@ -1,0 +1,69 @@
+# problems/pyi-functions/quizzes/pyi-functions-quiz-2.yaml
+slug: pyi-functions-quiz-2
+title: 'Practice: functions that build functions'
+title_vi: 'Luyện tập: hàm tạo ra hàm'
+questions:
+- kind: order
+  prompt: Order the lines of a closure factory.
+  prompt_vi: Sắp xếp các dòng của một hàm tạo closure.
+  items:
+  - 'def make_discount(pct):'
+  - '    def apply(price):'
+  - '        return round(price * (1 - pct / 100))'
+  - '    return apply'
+  code: true
+  explanation: Define the inner function, then return it (no brackets).
+  explanation_vi: Định nghĩa hàm bên trong, rồi return nó (không có ngoặc).
+- kind: order
+  prompt: Order the lines that fix the shared-default bug.
+  prompt_vi: Sắp xếp các dòng sửa lỗi giá trị mặc định dùng chung.
+  items:
+  - 'def book(seat, booked=None):'
+  - '    if booked is None:'
+  - '        booked = []'
+  - '    booked.append(seat)'
+  - '    return booked'
+  code: true
+  explanation: Use None as the default and create a new list inside the function.
+  explanation_vi: Dùng None làm mặc định và tạo list mới trong hàm.
+- prompt: '`apply_rule([100, 200], lambda p: p - 10)` with `return [rule(p) for p in prices]` gives:'
+  prompt_vi: '`apply_rule([100, 200], lambda p: p - 10)` với `return [rule(p) for p in prices]` cho ra:'
+  options:
+  - '[90, 190]'
+  - '[100, 200]'
+  - '[-10, -10]'
+  - a lambda
+  options_vi:
+  - '[90, 190]'
+  - '[100, 200]'
+  - '[-10, -10]'
+  - một lambda
+  answer: 0
+  explanation: The rule is called once per price.
+  explanation_vi: Quy tắc được gọi một lần cho mỗi giá.
+- prompt: '`{**b, ''total'': 5}` does what to `b`?'
+  prompt_vi: '`{**b, ''total'': 5}` làm gì với `b`?'
+  options:
+  - Adds 'total' to b
+  - 'Nothing: it builds a new dict'
+  - Deletes b
+  - Raises an error
+  options_vi:
+  - Thêm 'total' vào b
+  - 'Không gì cả: nó tạo dict mới'
+  - Xóa b
+  - Báo lỗi
+  answer: 1
+  explanation: Unpacking copies the pairs into a new dict; b is untouched.
+  explanation_vi: Unpacking sao chép các cặp sang dict mới; b giữ nguyên.
+- prompt: 'Promotions 10% then 20% applied in order to 100,000 give:'
+  prompt_vi: 'Khuyến mãi 10% rồi 20% áp lần lượt lên 100.000 cho ra:'
+  options: &id001
+  - 70,000
+  - 72,000
+  - 80,000
+  - 90,000
+  options_vi: *id001
+  answer: 1
+  explanation: '100,000 × 0.9 × 0.8 = 72,000: each percent applies to the current price.'
+  explanation_vi: '100.000 × 0,9 × 0,8 = 72.000: mỗi phần trăm áp trên giá hiện tại.'

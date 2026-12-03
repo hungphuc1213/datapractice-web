@@ -1,0 +1,13 @@
+route_code,origin,destination,distance_km,region
+HAN-SGN,HAN,SGN,1160,Domestic
+SGN-DAD,SGN,DAD,610,Domestic
+HAN-DAD,HAN,DAD,630,Domestic
+SGN-PQC,SGN,PQC,300,Domestic
+HAN-BKK,HAN,BKK,980,International
+SGN-SIN,SGN,SIN,1090,International
+HAN-ICN,HAN,ICN,2730,International
+SGN-NRT,SGN,NRT,4310,International
+DAD-ICN,DAD,ICN,2950,International
+HAN-VCA,HAN,VCA,800,Domestic
+SGN-HKG,SGN,HKG,1500,International
+SGN-SYD,SGN,SYD,7020,International

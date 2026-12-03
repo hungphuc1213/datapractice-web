@@ -1,0 +1,37 @@
+slug: python-727-invoice-lines
+title: "Build Invoice Lines"
+title_vi: "Tạo các dòng hóa đơn"
+type: python
+difficulty: hard
+tags:
+- strings
+- f-string
+- loops
+timeout_s: 5
+tables:
+  items:
+    name: TEXT
+    qty: INTEGER
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: invoice_lines
+    args:
+      items: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

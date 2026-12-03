@@ -1,0 +1,37 @@
+slug: sql-913-fact-to-comparison
+title: Turn a Fact into a Comparison
+title_vi: Biến fact thành phép so sánh
+type: sql
+difficulty: easy
+tags:
+- storytelling
+- fact-vs-insight
+- comparison
+- filter
+dialect: postgres
+timeout_s: 5
+tables:
+  store_weekly:
+    week_start: DATE
+    store: TEXT
+    revenue: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

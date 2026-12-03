@@ -1,0 +1,43 @@
+slug: sql-955-churned-players-profile
+title: Who Churned from the Mini-game?
+title_vi: Ai đã rời bỏ mini-game?
+type: sql
+difficulty: hard
+tags:
+- storytelling
+- churn
+- segmentation
+- insight
+dialect: postgres
+timeout_s: 5
+tables:
+  players:
+    player_id: INTEGER
+    channel: TEXT
+    join_date: DATE
+    level_reached: INTEGER
+    is_payer: BOOLEAN
+    last_active_date: DATE
+  report_settings:
+    snapshot_date: DATE
+    churn_days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

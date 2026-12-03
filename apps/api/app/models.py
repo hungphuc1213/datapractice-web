@@ -27,7 +27,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.dialects.postgresql import JSON, JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 VERDICTS = "('AC', 'WA', 'RE', 'TLE', 'MLE', 'CE', 'SE')"
@@ -47,27 +47,48 @@ class User(Base):
         UniqueConstraint("email", name="uq_users_email"),
         CheckConstraint("email = lower(email)", name="ck_users_email_lower"),
         CheckConstraint("role IN ('student', 'admin')", name="ck_users_role"),
+        CheckConstraint("plan IN ('free', 'premium')", name="ck_users_plan"),
     )
 
-    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()"))
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
     email: Mapped[str] = mapped_column(Text, nullable=False)
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
     full_name: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # Public name shown to other learners (migration 0022); "" = derived from full_name (services/names.py).
+    display_name: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    name_confirmed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))  # NULL = ask at sign-in
     role: Mapped[str] = mapped_column(Text, nullable=False, server_default="student")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     created_at: Mapped[dt.datetime] = _now()
     last_login_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    plan: Mapped[str] = mapped_column(Text, nullable=False, server_default="free")
+    premium_until: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))  # NULL + premium = no expiry
+    # Session tokens issued before this moment are rejected (password reset / change signs out other devices).
+    password_changed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Topic(Base):
     __tablename__ = "topics"
-    __table_args__ = (UniqueConstraint("slug", name="uq_topics_slug"), Index("ix_topics_ord", "ord"))
+    __table_args__ = (
+        UniqueConstraint("slug", name="uq_topics_slug"),
+        Index("ix_topics_ord", "ord"),
+        Index("ix_topics_course_ord", "course", "ord"),
+        CheckConstraint("course IN ('sql', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git')", name="ck_topics_course"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
     slug: Mapped[str] = mapped_column(Text, nullable=False)
     title: Mapped[str] = mapped_column(Text, nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     ord: Mapped[int] = mapped_column(Integer, nullable=False)
+    course: Mapped[str] = mapped_column(Text, nullable=False, server_default="sql")
+    title_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")  # "" = show English
+    description_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # Theory lesson (problems/<topic>/lesson.md, lesson.vi.md); "" = no lesson / no translation
+    lesson_md: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    lesson_md_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     synced_at: Mapped[dt.datetime] = _now()
 
@@ -78,7 +99,7 @@ class Problem(Base):
     __tablename__ = "problems"
     __table_args__ = (
         UniqueConstraint("slug", name="uq_problems_slug"),
-        CheckConstraint("type IN ('sql', 'python', 'excel')", name="ck_problems_type"),
+        CheckConstraint("type IN ('sql', 'python', 'excel', 'git')", name="ck_problems_type"),
         CheckConstraint("difficulty IN ('easy', 'medium', 'hard')", name="ck_problems_difficulty"),
         CheckConstraint("timeout_s > 0", name="ck_problems_timeout"),
         Index("ix_problems_topic_slug", "topic_id", "slug"),
@@ -93,9 +114,19 @@ class Problem(Base):
     difficulty: Mapped[str] = mapped_column(Text, nullable=False)
     tags: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, server_default="{}")
     statement_md: Mapped[str] = mapped_column(Text, nullable=False)
+    editorial_md: Mapped[str] = mapped_column(Text, nullable=False, server_default="")  # learner-facing explanation
+    insight_question: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # Vietnamese versions ("" = show English)
+    title_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    statement_md_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    editorial_md_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    insight_question_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    # What each test checks (bug notes of the wrong solutions it catches): no data, safe for hidden tests
+    tests_info: Mapped[list[Any]] = mapped_column(JSONB, nullable=False, server_default=text("'[]'::jsonb"))
     starter: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     checker_config: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
-    tables_schema: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, server_default="{}")
+    # json (not jsonb): keeps the column order of each table (migration 0002)
+    tables_schema: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, server_default="{}")
     visible_data_key: Mapped[str] = mapped_column(Text, nullable=False)
     timeout_s: Mapped[int] = mapped_column(Integer, nullable=False)
     is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
@@ -135,7 +166,9 @@ class Submission(Base):
         Index("ix_submissions_user_problem_created", "user_id", "problem_id", text("created_at DESC")),
     )
 
-    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()"))
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()")
+    )
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", name="fk_submissions_user", ondelete="CASCADE"), nullable=False
     )
@@ -150,6 +183,7 @@ class Submission(Base):
     score: Mapped[float | None] = mapped_column(Double)
     runtime_ms: Mapped[int | None] = mapped_column(Integer)
     error: Mapped[str | None] = mapped_column(Text)
+    diagnosis: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # WA explanation (visible test only)
     created_at: Mapped[dt.datetime] = _now()
     started_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
@@ -175,6 +209,8 @@ class SubmissionTestResult(Base):
     runtime_ms: Mapped[int | None] = mapped_column(Integer)
     output: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     error: Mapped[str | None] = mapped_column(Text)
+    # grader.explain {code, params}: why the test passed / failed, without any test data (hidden too)
+    reason: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
 
 
 class UserProblemProgress(Base):
@@ -209,4 +245,356 @@ class Bookmark(Base):
     problem_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("problems.id", name="fk_bookmarks_problem"), primary_key=True
     )
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class ProblemTimer(Base):
+    """Active time on a problem page (visible tab, heartbeats); frozen into solve_ms at the first AC."""
+
+    __tablename__ = "problem_timers"
+    __table_args__ = (
+        CheckConstraint("active_ms >= 0", name="problem_timers_active_ms_check"),
+        CheckConstraint("solve_ms IS NULL OR solve_ms >= 0", name="problem_timers_solve_ms_check"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="problem_timers_user_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    problem_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("problems.id", name="problem_timers_problem_id_fkey"), primary_key=True
+    )
+    active_ms: Mapped[int] = mapped_column(BigInteger, nullable=False, server_default=text("0"))
+    solve_ms: Mapped[int | None] = mapped_column(BigInteger)
+    solved_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class CourseEnrollment(Base):
+    """A learner enrolled in a course (Enroll button); counts and "X just enrolled" notices (migration 0016)."""
+
+    __tablename__ = "course_enrollments"
+    __table_args__ = (
+        CheckConstraint(
+            "course IN ('sql', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git')",
+            name="ck_course_enrollments_course",
+        ),
+        Index("ix_course_enrollments_recent", "course", "enrolled_at"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="course_enrollments_user_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    course: Mapped[str] = mapped_column(Text, primary_key=True)
+    enrolled_at: Mapped[dt.datetime] = _now()
+
+
+class SolutionReveal(Base):
+    """Official solution opened before the problem was solved: the problem is worth fewer ranking points (0016)."""
+
+    __tablename__ = "solution_reveals"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="solution_reveals_user_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    problem_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("problems.id", name="solution_reveals_problem_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    revealed_at: Mapped[dt.datetime] = _now()
+
+
+class Quiz(Base):
+    """problems/<topic>/quizzes/<slug>.yaml. `questions` holds the answer key: never returned as is."""
+
+    __tablename__ = "quizzes"
+    __table_args__ = (
+        UniqueConstraint("slug", name="quizzes_slug_key"),
+        Index("ix_quizzes_topic", "topic_id", "ord"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    slug: Mapped[str] = mapped_column(Text, nullable=False)
+    topic_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("topics.id", name="quizzes_topic_id_fkey"), nullable=False)
+    ord: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    title_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    questions: Mapped[list[Any]] = mapped_column(JSONB, nullable=False)
+    is_published: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    synced_at: Mapped[dt.datetime] = _now()
+
+
+class LessonProgress(Base):
+    __tablename__ = "lesson_progress"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="lesson_progress_user_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    topic_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("topics.id", name="lesson_progress_topic_id_fkey"), primary_key=True
+    )
+    learned_at: Mapped[dt.datetime] = _now()
+
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+    __table_args__ = (
+        CheckConstraint("best_score BETWEEN 0 AND 100", name="quiz_attempts_best_score_check"),
+        CheckConstraint("last_score BETWEEN 0 AND 100", name="quiz_attempts_last_score_check"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="quiz_attempts_user_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    quiz_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("quizzes.id", name="quiz_attempts_quiz_id_fkey", ondelete="CASCADE"), primary_key=True
+    )
+    best_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    last_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("1"))
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class LessonComment(Base):
+    __tablename__ = "lesson_comments"
+    __table_args__ = (
+        CheckConstraint("char_length(body) BETWEEN 1 AND 5000", name="lesson_comments_body_check"),
+        Index("ix_lesson_comments_topic", "topic_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    topic_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("topics.id", name="lesson_comments_topic_id_fkey"), nullable=False
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="lesson_comments_user_id_fkey", ondelete="CASCADE"), nullable=False
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class DiscussPost(Base):
+    __tablename__ = "discuss_posts"
+    __table_args__ = (
+        CheckConstraint("category IN ('announcement', 'bug', 'idea', 'problem')", name="ck_discuss_posts_category"),
+        CheckConstraint("char_length(title) BETWEEN 1 AND 200", name="ck_discuss_posts_title"),
+        CheckConstraint("char_length(body) BETWEEN 1 AND 10000", name="ck_discuss_posts_body"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_discuss_posts_user", ondelete="CASCADE"), nullable=False
+    )
+    category: Mapped[str] = mapped_column(Text, nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    problem_slug: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = _now()
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class DiscussComment(Base):
+    __tablename__ = "discuss_comments"
+    __table_args__ = (CheckConstraint("char_length(body) BETWEEN 1 AND 5000", name="ck_discuss_comments_body"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    post_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("discuss_posts.id", name="fk_discuss_comments_post", ondelete="CASCADE"), nullable=False
+    )
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_discuss_comments_user", ondelete="CASCADE"), nullable=False
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+    __table_args__ = (
+        CheckConstraint("kind IN ('announcement', 'reply', 'system')", name="ck_notifications_kind"),
+        Index("ix_notifications_user_created", "user_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_notifications_user", ondelete="CASCADE"), nullable=False
+    )
+    kind: Mapped[str] = mapped_column(Text, nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    link: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = _now()
+    read_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class UserNote(Base):
+    __tablename__ = "user_notes"
+    __table_args__ = (
+        CheckConstraint("char_length(body) BETWEEN 1 AND 20000", name="ck_user_notes_body"),
+        Index("ix_user_notes_user_updated", "user_id", "updated_at"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_user_notes_user", ondelete="CASCADE"), primary_key=True
+    )
+    problem_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("problems.id", name="fk_user_notes_problem"), primary_key=True
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class ProblemMistake(Base):
+    """Known wrong solution of a problem version (worker-only: never mapped to an API schema)."""
+
+    __tablename__ = "problem_mistakes"
+
+    problem_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("problems.id", name="fk_problem_mistakes_problem"), primary_key=True
+    )
+    problem_version: Mapped[str] = mapped_column(Text, primary_key=True)
+    name: Mapped[str] = mapped_column(Text, primary_key=True)
+    bug: Mapped[str] = mapped_column(Text, nullable=False)
+    bug_vi: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
+    output_key: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class UserInsight(Base):
+    __tablename__ = "user_insights"
+    __table_args__ = (
+        CheckConstraint("char_length(body) BETWEEN 1 AND 2000", name="ck_user_insights_body"),
+        CheckConstraint("score IS NULL OR score BETWEEN 0 AND 100", name="ck_user_insights_score"),
+        Index("ix_user_insights_user_graded", "user_id", "graded_at"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_user_insights_user", ondelete="CASCADE"), primary_key=True
+    )
+    problem_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("problems.id", name="fk_user_insights_problem"), primary_key=True
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    score: Mapped[int | None] = mapped_column(Integer)
+    feedback: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    graded_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    graded_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class PasswordResetToken(Base):
+    """One emailed reset link. Only the SHA-256 of the token is stored (migration 0007)."""
+
+    __tablename__ = "password_reset_tokens"
+    __table_args__ = (
+        UniqueConstraint("token_hash", name="uq_password_reset_tokens_hash"),
+        Index("ix_password_reset_tokens_user_created", "user_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_password_reset_tokens_user", ondelete="CASCADE"), nullable=False
+    )
+    token_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class AiTutorMessage(Base):
+    """One message of a learner's AI tutor conversation on a problem (migration 0018). Quota = role 'user' rows."""
+
+    __tablename__ = "ai_tutor_messages"
+    __table_args__ = (
+        CheckConstraint("role IN ('user', 'assistant')", name="ck_ai_tutor_messages_role"),
+        CheckConstraint("char_length(body) BETWEEN 1 AND 8000", name="ck_ai_tutor_messages_body"),
+        Index("ix_ai_tutor_messages_thread", "user_id", "problem_id", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    problem_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("problems.id", ondelete="CASCADE"), nullable=False)
+    role: Mapped[str] = mapped_column(Text, nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class PaymentOrder(Base):
+    """Premium bought by bank transfer (migration 0019). Confirmed by an admin once the money arrives."""
+
+    __tablename__ = "payment_orders"
+    __table_args__ = (
+        UniqueConstraint("code", name="uq_payment_orders_code"),
+        CheckConstraint("audience IN ('individual', 'student')", name="ck_payment_orders_audience"),
+        CheckConstraint("months IN (1, 3, 6, 12)", name="ck_payment_orders_months"),
+        CheckConstraint("amount > 0", name="ck_payment_orders_amount"),
+        CheckConstraint(
+            "status IN ('pending', 'transferred', 'paid', 'rejected', 'cancelled')", name="ck_payment_orders_status"
+        ),
+        Index("ix_payment_orders_user_created", "user_id", "created_at"),
+        Index("ix_payment_orders_status_created", "status", "created_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    code: Mapped[str] = mapped_column(Text, nullable=False)  # transfer memo, e.g. LYD7K2QXM
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    audience: Mapped[str] = mapped_column(Text, nullable=False)
+    months: Mapped[int] = mapped_column(Integer, nullable=False)
+    amount: Mapped[int] = mapped_column(Integer, nullable=False)  # VND
+    bank_code: Mapped[str] = mapped_column(Text, nullable=False)
+    student_proof: Mapped[str | None] = mapped_column(Text)  # school email / student ID (student plan)
+    # Registration form filled in before paying (migration 0020; NULL on older orders).
+    buyer_name: Mapped[str | None] = mapped_column(Text)
+    buyer_email: Mapped[str | None] = mapped_column(Text)
+    buyer_phone: Mapped[str | None] = mapped_column(Text)
+    buyer_occupation: Mapped[str | None] = mapped_column(Text)
+    buyer_goal: Mapped[str | None] = mapped_column(Text)  # "goal when joining the program" (migration 0021)
+    status: Mapped[str] = mapped_column(Text, nullable=False, server_default="pending")
+    note: Mapped[str | None] = mapped_column(Text)  # admin note (reason when rejected)
+    created_at: Mapped[dt.datetime] = _now()
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    transferred_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_by: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+
+
+class StudentEmailOtp(Base):
+    """6-digit code sent to a school email to unlock the Student price (migration 0021). Stored hashed."""
+
+    __tablename__ = "student_email_otps"
+    __table_args__ = (Index("ix_student_email_otps_user_created", "user_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    email: Mapped[str] = mapped_column(Text, nullable=False)  # lower-case
+    code_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    created_at: Mapped[dt.datetime] = _now()
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    verified_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+
+class Certificate(Base):
+    """Issued certificate, checkable by anyone at /verify/<id> (migration 0023)."""
+
+    __tablename__ = "certificates"
+    __table_args__ = (
+        UniqueConstraint("user_id", "kind", "ref", name="uq_certificates_user_ref"),
+        CheckConstraint("kind IN ('course', 'topic')", name="certificates_kind_check"),
+    )
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True)  # e.g. LY-7K3M9QX2
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    kind: Mapped[str] = mapped_column(Text, nullable=False)  # course | topic
+    ref: Mapped[str] = mapped_column(Text, nullable=False)  # course key or topic slug
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    issued_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[dt.datetime] = _now()

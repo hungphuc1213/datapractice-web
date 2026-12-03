@@ -1,0 +1,5 @@
+{
+  "bug": "Does not sort -> UNIQUE keeps the order of first appearance; the list must be A→Z",
+  "bug_vi": "Không sắp xếp -> UNIQUE giữ thứ tự xuất hiện đầu tiên; danh sách phải theo A→Z",
+  "A2": "=UNIQUE(sales!B2:B21)"
+}

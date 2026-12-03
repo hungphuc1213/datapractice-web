@@ -1,0 +1,24 @@
+slug: python-921-revenue-stability-sd-cv
+title: "Which Store Has the Most Stable Revenue?"
+title_vi: "Cửa hàng nào có doanh thu ổn định nhất?"
+type: python
+difficulty: easy
+tags: [standard-deviation, coefficient-of-variation, groupby]
+timeout_s: 10
+tables:
+  daily_revenue:
+    day: DATE
+    store: TEXT
+    revenue: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

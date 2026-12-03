@@ -1,0 +1,36 @@
+slug: python-836-split-good-and-bad-rows
+title: "Split Valid and Invalid Rows"
+title_vi: "Tách dòng hợp lệ và dòng lỗi"
+type: python
+difficulty: medium
+tags:
+- validation
+- try-except
+timeout_s: 5
+tables:
+  rows:
+    row_id: TEXT
+    amount: TEXT
+    currency: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: check_rows
+    args:
+      rows: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

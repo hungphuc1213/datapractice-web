@@ -1,0 +1,3 @@
+{
+  "A2": "=LET(d,SEQUENCE(settings!$E$2,1,settings!$D$2,1),HSTACK(d,SUMIFS(sales!E2:E21,sales!F2:F21,d)))"
+}

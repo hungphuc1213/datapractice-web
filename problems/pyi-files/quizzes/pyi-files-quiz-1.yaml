@@ -1,0 +1,76 @@
+# problems/pyi-files/quizzes/pyi-files-quiz-1.yaml
+slug: pyi-files-quiz-1
+title: CSV & JSON
+title_vi: CSV & JSON
+questions:
+- prompt: What type is `row['qty']` from `csv.DictReader`?
+  prompt_vi: '`row[''qty'']` từ `csv.DictReader` có kiểu gì?'
+  options:
+  - int
+  - float
+  - str
+  - it depends
+  options_vi:
+  - int
+  - float
+  - str
+  - tùy dữ liệu
+  answer: 2
+  explanation: DictReader returns every value as text; convert numbers yourself.
+  explanation_vi: DictReader trả mọi giá trị dạng chữ; bạn phải tự chuyển số.
+- prompt: Why not `line.split(',')` for CSV?
+  prompt_vi: Vì sao không dùng `line.split(',')` cho CSV?
+  options:
+  - It is slower
+  - Quoted fields may contain commas
+  - It drops the header
+  - It returns ints
+  options_vi:
+  - Vì chậm hơn
+  - Ô trong ngoặc kép có thể chứa dấu phẩy
+  - Nó bỏ dòng tiêu đề
+  - Nó trả về int
+  answer: 1
+  explanation: The csv module handles quoting correctly.
+  explanation_vi: Module csv xử lý ngoặc kép đúng cách.
+- prompt: 'JSON `null` becomes in Python:'
+  prompt_vi: 'JSON `null` trở thành gì trong Python:'
+  options: &id001
+  - '''null'''
+  - '0'
+  - None
+  - 'False'
+  options_vi: *id001
+  answer: 2
+  explanation: null ↔ None, true ↔ True.
+  explanation_vi: null ↔ None, true ↔ True.
+- prompt: '`json.dumps({''b'': 1, ''a'': 2}, sort_keys=True)` returns:'
+  prompt_vi: '`json.dumps({''b'': 1, ''a'': 2}, sort_keys=True)` trả về:'
+  options:
+  - '''{"a": 2, "b": 1}'''
+  - '{''a'': 2, ''b'': 1}'
+  - '''{"b": 1, "a": 2}'''
+  - a dict
+  options_vi:
+  - '''{"a": 2, "b": 1}'''
+  - '{''a'': 2, ''b'': 1}'
+  - '''{"b": 1, "a": 2}'''
+  - một dict
+  answer: 0
+  explanation: dumps returns text; sort_keys orders the keys A→Z.
+  explanation_vi: dumps trả về chữ; sort_keys sắp khóa A→Z.
+- prompt: Looking up restaurants with `lookup[row['id']]` when some ids are missing behaves like
+  prompt_vi: Tra nhà hàng bằng `lookup[row['id']]` khi thiếu vài id hoạt động như
+  options:
+  - a LEFT JOIN
+  - a crash or (if filtered) an INNER JOIN
+  - a FULL JOIN
+  - a UNION
+  options_vi:
+  - LEFT JOIN
+  - lỗi dừng chương trình hoặc (nếu lọc) INNER JOIN
+  - FULL JOIN
+  - UNION
+  answer: 1
+  explanation: Use `.get(id, {})` to keep every order, like a LEFT JOIN.
+  explanation_vi: Dùng `.get(id, {})` để giữ mọi đơn, giống LEFT JOIN.

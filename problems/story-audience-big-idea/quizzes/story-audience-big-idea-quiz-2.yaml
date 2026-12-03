@@ -1,0 +1,80 @@
+# problems/story-audience-big-idea/quizzes/story-audience-big-idea-quiz-2.yaml
+slug: story-audience-big-idea-quiz-2
+title: 'Practice: match and write'
+title_vi: 'Luyện tập: ghép cặp và viết'
+questions:
+- prompt: 'The marketing lead needs:'
+  prompt_vi: 'Trưởng marketing cần:'
+  options:
+  - Server logs
+  - Performance by channel and where to move budget
+  - Payroll
+  - Table schemas
+  options_vi:
+  - Log máy chủ
+  - Hiệu quả theo kênh và nên chuyển ngân sách đi đâu
+  - Bảng lương
+  - Schema của bảng
+  answer: 1
+  explanation: 'The correct answer is: Performance by channel and where to move budget.'
+  explanation_vi: 'Đáp án đúng: Hiệu quả theo kênh và nên chuyển ngân sách đi đâu.'
+- prompt: 'The engineer on call needs:'
+  prompt_vi: 'Kỹ sư trực cần:'
+  options:
+  - Brand strategy
+  - What broke, when, on which version, how to reproduce
+  - Quarterly OKRs
+  - A slogan
+  options_vi:
+  - Chiến lược thương hiệu
+  - Cái gì hỏng, khi nào, ở phiên bản nào, cách tái hiện
+  - OKR quý
+  - Một slogan
+  answer: 1
+  explanation: 'The correct answer is: What broke, when, on which version, how to reproduce.'
+  explanation_vi: 'Đáp án đúng: Cái gì hỏng, khi nào, ở phiên bản nào, cách tái hiện.'
+- prompt: Which big idea meets all three criteria?
+  prompt_vi: Big idea nào đạt cả ba tiêu chí?
+  options:
+  - Register and DAU analysis
+  - DAU is interesting
+  - 'Registrations beat the KPI but DAU is 15% below, so we are buying users who do not stay: shift budget to activation.'
+  - What about DAU?
+  options_vi:
+  - Phân tích Register và DAU
+  - DAU rất thú vị
+  - 'Lượt đăng ký vượt KPI nhưng DAU thấp hơn 15%, nghĩa là ta đang mua người dùng không ở lại: chuyển ngân sách sang activation.'
+  - Còn DAU thì sao?
+  answer: 2
+  explanation: 'The correct answer is: Registrations beat the KPI but DAU is 15% below, so we are buying users who do not stay: shift budget to activation..'
+  explanation_vi: 'Đáp án đúng: Lượt đăng ký vượt KPI nhưng DAU thấp hơn 15%, nghĩa là ta đang mua người dùng không ở lại: chuyển ngân sách sang activation..'
+- prompt: '"p < 0.05" for a manager:'
+  prompt_vi: '"p < 0,05" cho sếp:'
+  options:
+  - Statistically significant at alpha 5%
+  - The difference is very unlikely to be chance
+  - p is small
+  - The test passed
+  options_vi:
+  - Có ý nghĩa thống kê ở alpha 5%
+  - Khác biệt này rất khó là do ngẫu nhiên
+  - p nhỏ
+  - Kiểm định đã qua
+  answer: 1
+  explanation: 'The correct answer is: The difference is very unlikely to be chance.'
+  explanation_vi: 'Đáp án đúng: Khác biệt này rất khó là do ngẫu nhiên.'
+- prompt: 'You cannot write your big idea yet. You should:'
+  prompt_vi: 'Bạn chưa viết được big idea. Bạn nên:'
+  options:
+  - Start the slides anyway
+  - Go back to the analysis until the message is clear
+  - Copy last month's
+  - Ask the audience to decide
+  options_vi:
+  - Cứ làm slide
+  - Quay lại phân tích đến khi thông điệp rõ ràng
+  - Chép của tháng trước
+  - Nhờ người nghe tự quyết
+  answer: 1
+  explanation: 'The correct answer is: Go back to the analysis until the message is clear.'
+  explanation_vi: 'Đáp án đúng: Quay lại phân tích đến khi thông điệp rõ ràng.'

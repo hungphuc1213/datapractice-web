@@ -1,0 +1,76 @@
+# problems/pyi-numpy-pipeline/quizzes/pyi-numpy-pipeline-quiz-1.yaml
+slug: pyi-numpy-pipeline-quiz-1
+title: NumPy
+title_vi: NumPy
+questions:
+- prompt: '`np.array([1, 2, 3]) * 2` returns:'
+  prompt_vi: '`np.array([1, 2, 3]) * 2` trả về:'
+  options:
+  - array([2, 4, 6])
+  - '[1, 2, 3, 1, 2, 3]'
+  - an error
+  - '6'
+  options_vi:
+  - array([2, 4, 6])
+  - '[1, 2, 3, 1, 2, 3]'
+  - một lỗi
+  - '6'
+  answer: 0
+  explanation: Arithmetic applies to every element (a list would repeat).
+  explanation_vi: Phép tính áp cho từng phần tử (list sẽ bị lặp lại).
+- prompt: Which mask selects readings below 2 OR above 8?
+  prompt_vi: Mặt nạ nào chọn số đo dưới 2 HOẶC trên 8?
+  options: &id001
+  - t < 2 or t > 8
+  - (t < 2) | (t > 8)
+  - (t < 2) & (t > 8)
+  - t < 2 | t > 8
+  options_vi: *id001
+  answer: 1
+  explanation: Use | with parentheses; `or` does not work element-wise.
+  explanation_vi: Dùng | kèm dấu ngoặc; `or` không hoạt động theo từng phần tử.
+- prompt: For a matrix with rows = warehouses, `grid.mean(axis=1)` gives
+  prompt_vi: Với ma trận có dòng = kho, `grid.mean(axis=1)` cho ra
+  options:
+  - one mean per warehouse
+  - one mean per hour
+  - one number
+  - an error
+  options_vi:
+  - mỗi kho một trung bình
+  - mỗi giờ một trung bình
+  - một số
+  - một lỗi
+  answer: 0
+  explanation: axis=1 collapses the columns, leaving one value per row.
+  explanation_vi: axis=1 gộp các cột, còn mỗi dòng một giá trị.
+- prompt: '`np.array([4.0, np.nan]).mean()` returns:'
+  prompt_vi: '`np.array([4.0, np.nan]).mean()` trả về:'
+  options:
+  - '4.0'
+  - '2.0'
+  - nan
+  - an error
+  options_vi:
+  - '4.0'
+  - '2.0'
+  - nan
+  - một lỗi
+  answer: 2
+  explanation: Any NaN makes the result NaN; use np.nanmean.
+  explanation_vi: Có NaN thì kết quả là NaN; hãy dùng np.nanmean.
+- prompt: Why not replace missing temperatures with 0?
+  prompt_vi: Vì sao không thay nhiệt độ bị thiếu bằng 0?
+  options:
+  - 0 is not a float
+  - '0 °C is a real reading: it creates false alerts and lowers the mean'
+  - NumPy forbids it
+  - It is slower
+  options_vi:
+  - 0 không phải số thực
+  - '0 °C là số đo thật: tạo cảnh báo giả và kéo trung bình xuống'
+  - NumPy cấm điều đó
+  - Vì chậm hơn
+  answer: 1
+  explanation: Missing must stay missing (NaN) and be counted separately.
+  explanation_vi: Giá trị thiếu phải giữ là thiếu (NaN) và đếm riêng.

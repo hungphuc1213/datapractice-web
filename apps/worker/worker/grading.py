@@ -23,9 +23,12 @@ from pathlib import Path
 from typing import Any
 
 from grader.compare import compare_frames
+from grader.diagnose import hidden_hints, matches_output, visible_hints
+from grader.excel.compare import missing_functions, required_functions_explanation
+from grader.explain import explain
 from grader.io import read_result_arrow
 from grader.normalize import frame_rows
-from grader.spec import CheckerConfig
+from grader.spec import CheckerConfig, with_arg_order
 from grader.verdict import TestResult, Verdict, aggregate
 from worker import repo
 from worker.config import WorkerSettings
@@ -63,9 +66,18 @@ def output_payload(df: Any, limit: int) -> dict[str, Any]:
 
 
 def judge(
-    test: repo.TestRow, outcome: SandboxResult, expected_path: Path, cfg: CheckerConfig, store_rows: int
+    test: repo.TestRow,
+    outcome: SandboxResult,
+    expected_path: Path,
+    cfg: CheckerConfig,
+    store_rows: int,
+    missing_required: list[str] | None = None,
 ) -> tuple[TestResult, dict[str, Any] | None]:
-    """Verdict for one test + the learner output to store (visible tests only)."""
+    """Verdict for one test + the learner output to store (visible tests only).
+
+    `missing_required` (excel): required functions the answer never calls; right values without them
+    are still WA, with the reason `required_functions` (function names only, safe for hidden tests).
+    """
     if outcome.status != "ok" or outcome.result_path is None:
         verdict = _STATUS_TO_VERDICT.get(outcome.status, Verdict.SE)
         error = None if verdict is Verdict.SE else outcome.error
@@ -76,7 +88,50 @@ def judge(
     expected = read_result_arrow(expected_path)
     verdict, reason = compare_frames(actual, expected, cfg, include_details=not test.hidden)
     payload = None if test.hidden else output_payload(actual, store_rows)
-    return TestResult(test.test_id, test.hidden, test.weight, verdict, outcome.runtime_ms, reason=reason), payload
+    # Learner-facing reason (column names / direction only, never data): shown for hidden tests too.
+    explanation = explain(actual, expected, cfg)
+    if missing_required and verdict is Verdict.AC:
+        verdict = Verdict.WA
+        reason = f"required functions not used: {', '.join(missing_required)}"
+        explanation = required_functions_explanation(missing_required)
+    return (
+        TestResult(
+            test.test_id, test.hidden, test.weight, verdict, outcome.runtime_ms, reason=reason, explanation=explanation
+        ),
+        payload,
+    )
+
+
+def diagnose_visible(
+    deps: Deps,
+    actual_path: Path,
+    expected_path: Path,
+    cfg: CheckerConfig,
+    mistakes: list[repo.MistakeRow],
+    problem_type: str = "sql",
+) -> dict[str, Any]:
+    """Explain a WA on the VISIBLE test: known mistake (author's bug note) + plain-language hints.
+
+    Hints are SQL- or pandas-flavoured (problem_type). Author notes are stored in both languages.
+    """
+    actual = read_result_arrow(actual_path)
+    expected = read_result_arrow(expected_path)
+    matched: repo.MistakeRow | None = None
+    for m in mistakes:
+        try:
+            if matches_output(actual, read_result_arrow(deps.store.expected_path(m.output_key)), cfg):
+                matched = m
+                break
+        except Exception:  # a missing / unreadable mistake output must never break grading
+            log.warning("mistake output %s unavailable", m.output_key)
+    hints = [h.as_dict() for h in visible_hints(actual, expected, cfg, problem_type)]
+    return {
+        "kind": "mistake" if matched else "visible",
+        "mistake": matched.bug if matched else None,
+        "mistake_vi": (matched.bug_vi or None) if matched else None,
+        "hints": hints,
+        "pitfalls": [],
+    }
 
 
 def _run_one(
@@ -87,22 +142,63 @@ def _run_one(
     work: Path,
     lim: SandboxLimits,
     cfg: CheckerConfig,
-) -> tuple[TestResult, dict[str, Any] | None]:
+    mistakes: list[repo.MistakeRow] | None = None,
+) -> tuple[TestResult, dict[str, Any] | None, dict[str, Any] | None]:
     try:
         data_dir = deps.store.test_input_dir(test.data_key, sub.tables_schema.keys())
         expected_path = deps.store.expected_path(test.expected_key)
     except GradingDataMissing:
         log.exception("grading data missing for %s/%s test %s", sub.slug, sub.problem_version, test.test_id)
-        return TestResult(test.test_id, test.hidden, test.weight, Verdict.SE, None, reason="data missing"), None
+        return TestResult(test.test_id, test.hidden, test.weight, Verdict.SE, None, reason="data missing"), None, None
     out_dir = work / f"out-{test.test_id}-{uuid.uuid4().hex[:8]}"
     outcome = deps.sandbox.run(sub.type, job_dir, data_dir, out_dir, lim)
     try:
-        return judge(test, outcome, expected_path, cfg, deps.settings.stored_output_rows)
+        missing = missing_functions(sub.code, cfg.required_functions) if cfg.required_functions else None
+        result, payload = judge(test, outcome, expected_path, cfg, deps.settings.stored_output_rows, missing)
     except Exception:
         log.exception("judging failed for %s test %s", sub.slug, test.test_id)
-        return TestResult(
-            test.test_id, test.hidden, test.weight, Verdict.SE, outcome.runtime_ms, reason="judge error"
-        ), None
+        return (
+            TestResult(test.test_id, test.hidden, test.weight, Verdict.SE, outcome.runtime_ms, reason="judge error"),
+            None,
+            None,
+        )
+    diagnosis = None
+    # Diagnosis: submit mode, Test 1 only (the mistake outputs were computed on it), wrong answer.
+    if (
+        mistakes is not None
+        and test.test_id == "visible"
+        and result.verdict is Verdict.WA
+        and outcome.result_path is not None
+    ):
+        try:
+            flavor = hint_flavor(sub.type, cfg)
+            diagnosis = diagnose_visible(deps, outcome.result_path, expected_path, cfg, mistakes, flavor)
+        except Exception:
+            log.exception("diagnosis failed for %s", sub.slug)
+    return result, payload, diagnosis
+
+
+def hint_flavor(problem_type: str, cfg: CheckerConfig) -> str:
+    """Diagnosis wording: "pyfunc" for python problems graded by calling a plain function."""
+    return "pyfunc" if problem_type == "python" and cfg.function is not None else problem_type
+
+
+def hidden_only_diagnosis(
+    results: list[TestResult], mistakes: list[repo.MistakeRow], problem_type: str = "sql"
+) -> dict[str, Any] | None:
+    """Visible test passed but a hidden one did not: a generic edge-case checklist + this problem's
+    common pitfalls (author notes). Nothing about the hidden data itself."""
+    visible_ok = all(r.verdict is Verdict.AC for r in results if not r.hidden)
+    hidden_bad = [r for r in results if r.hidden and r.verdict not in (Verdict.AC, Verdict.SE)]
+    if not visible_ok or not hidden_bad:
+        return None
+    return {
+        "kind": "hidden",
+        "mistake": None,
+        "hints": [h.as_dict() for h in hidden_hints(problem_type)],
+        "pitfalls": [m.bug for m in mistakes],
+        "pitfalls_vi": [m.bug_vi for m in mistakes],
+    }
 
 
 def grade_submission(deps: Deps, submission_id: uuid.UUID) -> str | None:
@@ -132,24 +228,39 @@ def _grade(deps: Deps, conn: Any, sub: repo.ClaimedSubmission) -> str:
     tests = repo.load_tests(conn, sub)
     if not tests:
         raise RuntimeError(f"no tests for {sub.slug}@{sub.problem_version} (mode={sub.mode})")
-    cfg = CheckerConfig.model_validate(sub.checker_config)
+    # with_arg_order: JSONB re-sorts function.args, the positional order comes back from tables_schema.
+    cfg = CheckerConfig.model_validate(with_arg_order(sub.checker_config, sub.tables_schema))
     lim = limits_for(sub.type, sub.timeout_s, deps.settings)
 
-    work = Path(tempfile.mkdtemp(prefix="grade-"))
+    # In the worker container the job files must live in the shared sandbox volume (see config.py).
+    tmp_root = deps.settings.sandbox_volume_root if deps.settings.sandbox_volume else None
+    if tmp_root:
+        Path(tmp_root).mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="grade-", dir=tmp_root))
     try:
         job_dir = work / "job"
         job_dir.mkdir()
         (job_dir / "code").write_text(sub.code, encoding="utf-8")
         (job_dir / "tables.json").write_text(json.dumps(sub.tables_schema), encoding="utf-8")
+        if cfg.function is not None:  # python "pyfunc" mode: entry function + argument kinds
+            (job_dir / "function.json").write_text(cfg.function.model_dump_json(), encoding="utf-8")
+        if cfg.git is not None:  # git: repository checks (the starting repository comes from /data/setup.csv)
+            (job_dir / "git.json").write_text(cfg.git.model_dump_json(), encoding="utf-8")
+        if sub.type == "excel":  # Answer sheet layout + answer range (never expected output)
+            excel_job = {"template": json.loads(sub.starter or "{}"), "target_cells": list(cfg.target_cells)}
+            (job_dir / "excel.json").write_text(json.dumps(excel_job), encoding="utf-8")
         _make_readable(work, job_dir, *job_dir.iterdir())
 
+        mistakes = repo.load_mistakes(conn, sub) if sub.mode == "submit" else None
+        diagnosis: dict[str, Any] | None = None
         results: list[TestResult] = []
         outputs: dict[str, dict[str, Any] | None] = {}
-        for test in tests:  # yaml order, no early stop (score uses every weight)
-            result, payload = _run_one(deps, sub, test, job_dir, work, lim, cfg)
+        for test in tests:  # yaml order, no early stop (score = share of passed tests)
+            result, payload, diag = _run_one(deps, sub, test, job_dir, work, lim, cfg, mistakes)
             if result.verdict is Verdict.SE:  # infrastructure hiccup: retry this test once
                 log.warning("SE on %s test %s, retrying once", sub.slug, test.test_id)
-                result, payload = _run_one(deps, sub, test, job_dir, work, lim, cfg)
+                result, payload, diag = _run_one(deps, sub, test, job_dir, work, lim, cfg, mistakes)
+            diagnosis = diagnosis or diag
             results.append(result)
             outputs[test.test_id] = payload
             log.info("submission %s test %s: %s (%s)", sub.id, test.test_id, result.verdict, result.reason)
@@ -160,9 +271,22 @@ def _grade(deps: Deps, conn: Any, sub: repo.ClaimedSubmission) -> str:
     visible_errors = [r.error for r in results if not r.hidden and r.error]
     error = SE_MESSAGE if agg.verdict is Verdict.SE else (visible_errors[0] if visible_errors else None)
     stored = [
-        repo.StoredResult(r.test_id, r.hidden, r.verdict.value, r.runtime_ms, outputs.get(r.test_id), r.error)
+        repo.StoredResult(
+            r.test_id, r.hidden, r.verdict.value, r.runtime_ms, outputs.get(r.test_id), r.error, r.explanation
+        )
         for r in results
     ]
     runtime_ms = sum(r.runtime_ms or 0 for r in results)
-    repo.save(conn, sub, stored, verdict=agg.verdict.value, score=agg.score, runtime_ms=runtime_ms, error=error)
+    if diagnosis is None and mistakes is not None:
+        diagnosis = hidden_only_diagnosis(results, mistakes, hint_flavor(sub.type, cfg))
+    repo.save(
+        conn,
+        sub,
+        stored,
+        verdict=agg.verdict.value,
+        score=agg.score,
+        runtime_ms=runtime_ms,
+        error=error,
+        diagnosis=diagnosis,
+    )
     return agg.verdict.value

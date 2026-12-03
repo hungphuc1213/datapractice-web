@@ -1,0 +1,84 @@
+# problems/joins-and-unions/quizzes/joins-quiz-1.yaml
+slug: joins-quiz-1
+title: Choosing the right join
+title_vi: Chọn đúng loại JOIN
+questions:
+- prompt: You need every rider, including riders with no rides, with their ride count. Which join?
+  prompt_vi: Cần mọi rider, kể cả người chưa đi chuyến nào, kèm số chuyến. Dùng join nào?
+  options:
+  - riders INNER JOIN rides
+  - riders LEFT JOIN rides
+  - rides LEFT JOIN riders
+  - riders CROSS JOIN rides
+  options_vi:
+  - riders INNER JOIN rides
+  - riders LEFT JOIN rides
+  - rides LEFT JOIN riders
+  - riders CROSS JOIN rides
+  answer: 1
+  explanation: LEFT JOIN from the table whose rows must all survive (riders).
+  explanation_vi: LEFT JOIN từ bảng mà mọi dòng phải được giữ (riders).
+- prompt: After `riders LEFT JOIN rides`, a rider with no rides gets COUNT(*) = ?
+  prompt_vi: Sau `riders LEFT JOIN rides`, rider không có chuyến nào có COUNT(*) = ?
+  options:
+  - '0'
+  - '1'
+  - 'NULL'
+  - Error
+  options_vi:
+  - '0'
+  - '1'
+  - 'NULL'
+  - Lỗi
+  answer: 1
+  explanation: The unmatched rider still produces one row (with NULL ride columns). Use COUNT(rides.ride_id) to
+    get 0.
+  explanation_vi: Rider không khớp vẫn tạo một dòng (các cột rides là NULL). Dùng COUNT(rides.ride_id) để ra 0.
+- prompt: '`riders r LEFT JOIN rides d ON … WHERE d.status = ''completed''` behaves like…'
+  prompt_vi: '`riders r LEFT JOIN rides d ON … WHERE d.status = ''completed''` hoạt động giống…'
+  options:
+  - a LEFT JOIN
+  - an INNER JOIN
+  - a FULL JOIN
+  - a CROSS JOIN
+  options_vi:
+  - LEFT JOIN
+  - INNER JOIN
+  - FULL JOIN
+  - CROSS JOIN
+  answer: 1
+  explanation: Riders without rides have status NULL and are removed by WHERE. Move the condition into ON.
+  explanation_vi: Rider không có chuyến có status NULL nên bị WHERE loại. Hãy chuyển điều kiện vào ON.
+- prompt: Which query lists riders who never completed a ride?
+  prompt_vi: Query nào liệt kê rider chưa từng hoàn thành chuyến nào?
+  options:
+  - riders JOIN rides ON … WHERE status <> 'completed'
+  - riders LEFT JOIN rides ON … AND status = 'completed' WHERE ride_id IS NULL
+  - riders LEFT JOIN rides ON … WHERE status IS NULL
+  - rides WHERE status <> 'completed'
+  options_vi:
+  - riders JOIN rides ON … WHERE status <> 'completed'
+  - riders LEFT JOIN rides ON … AND status = 'completed' WHERE ride_id IS NULL
+  - riders LEFT JOIN rides ON … WHERE status IS NULL
+  - rides WHERE status <> 'completed'
+  answer: 1
+  explanation: 'Anti-join: keep completed rides in ON, then keep riders with no match. Option 1 still returns riders
+    who also had a completed ride.'
+  explanation_vi: 'Anti-join: giữ chuyến completed trong ON rồi lấy rider không có cặp. Phương án 1 vẫn trả về rider
+    từng có chuyến completed.'
+- prompt: '`SELECT ... WHERE id NOT IN (SELECT rider_id FROM rides)` returns no rows. Most likely cause?'
+  prompt_vi: '`SELECT ... WHERE id NOT IN (SELECT rider_id FROM rides)` không ra dòng nào. Nguyên nhân thường gặp
+    nhất?'
+  options:
+  - rides is empty
+  - rides.rider_id contains a NULL
+  - NOT IN needs DISTINCT
+  - id is not indexed
+  options_vi:
+  - rides rỗng
+  - rides.rider_id có giá trị NULL
+  - NOT IN cần DISTINCT
+  - id chưa có index
+  answer: 1
+  explanation: x NOT IN (…, NULL) is never true. Use NOT EXISTS.
+  explanation_vi: x NOT IN (…, NULL) không bao giờ đúng. Dùng NOT EXISTS.

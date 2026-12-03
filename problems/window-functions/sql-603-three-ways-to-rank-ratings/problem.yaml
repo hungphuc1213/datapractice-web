@@ -1,0 +1,33 @@
+slug: sql-603-three-ways-to-rank-ratings
+title: "ROW_NUMBER vs RANK vs DENSE_RANK"
+title_vi: "So sánh ROW_NUMBER, RANK và DENSE_RANK"
+type: sql
+difficulty: easy
+tags: [window-function, row-number, rank, dense-rank, ties, inner-join]
+dialect: postgres
+timeout_s: 5
+tables:
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+  ratings:
+    track_id: INTEGER
+    avg_score: NUMERIC(3,1)
+    votes: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

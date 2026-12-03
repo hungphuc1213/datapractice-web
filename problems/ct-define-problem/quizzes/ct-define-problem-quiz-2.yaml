@@ -1,0 +1,72 @@
+# problems/ct-define-problem/quizzes/ct-define-problem-quiz-2.yaml
+slug: ct-define-problem-quiz-2
+title: 'Practice: sharpen the question'
+title_vi: 'Luyện tập: làm sắc câu hỏi'
+questions:
+- prompt: 'A manager says ''Sales are bad, look into it.'' Your first clarifying question:'
+  prompt_vi: 'Quản lý nói ''Doanh số tệ, xem thử đi.'' Câu hỏi làm rõ đầu tiên của bạn:'
+  options:
+  - Which chart type do you like?
+  - Bad compared with what — target, last year? Which products/regions, since when?
+  - Can I use Python?
+  - How many slides?
+  options_vi:
+  - Anh thích loại biểu đồ nào?
+  - Tệ so với cái gì — mục tiêu, năm ngoái? Sản phẩm/khu vực nào, từ khi nào?
+  - Em dùng Python được không?
+  - Bao nhiêu slide?
+  answer: 1
+  explanation: Establish the gap, scope and timing.
+  explanation_vi: Xác định khoảng cách, phạm vi và thời điểm.
+- prompt: '''What is the meaning of our brand?'' fails which criterion?'
+  prompt_vi: '''Ý nghĩa thương hiệu của chúng ta là gì?'' không đạt tiêu chí nào?'
+  options:
+  - Interesting
+  - Answerable
+  - Actionable only
+  - None
+  options_vi:
+  - Đáng quan tâm
+  - Trả lời được
+  - Chỉ hành động được
+  - Không tiêu chí nào
+  answer: 1
+  explanation: No data can answer it in a measurable way.
+  explanation_vi: Không dữ liệu nào trả lời được một cách đo lường.
+- prompt: 'Target 1,000 sign-ups/day, actual 650/day. The gap is:'
+  prompt_vi: 'Mục tiêu 1.000 đăng ký/ngày, thực tế 650/ngày. Khoảng cách là:'
+  options: &id001
+  - −35%
+  - −65%
+  - +35%
+  - −53.8%
+  options_vi: *id001
+  answer: 0
+  explanation: (650 − 1000) / 1000 = −35%.
+  explanation_vi: (650 − 1000) / 1000 = −35%.
+- prompt: '''Customers acquired via TikTok ads'' answers which W?'
+  prompt_vi: '''Khách hàng đến từ quảng cáo TikTok'' trả lời W nào?'
+  options: &id002
+  - What
+  - Who
+  - Where
+  - Why
+  options_vi: *id002
+  answer: 1
+  explanation: The affected group is Who.
+  explanation_vi: Nhóm bị ảnh hưởng là Who.
+- prompt: Which question is most actionable for a marketing budget decision?
+  prompt_vi: Câu hỏi nào hành động được nhất cho quyết định ngân sách marketing?
+  options:
+  - How many users opened the app yesterday?
+  - Which channel brings customers with the highest 90-day value per đồng spent?
+  - Do people like our logo?
+  - What is the history of our company?
+  options_vi:
+  - Hôm qua bao nhiêu người mở app?
+  - Kênh nào mang lại khách có giá trị 90 ngày cao nhất trên mỗi đồng chi?
+  - Mọi người có thích logo không?
+  - Lịch sử công ty là gì?
+  answer: 1
+  explanation: Its answer directly reallocates budget.
+  explanation_vi: Câu trả lời trực tiếp giúp phân bổ lại ngân sách.

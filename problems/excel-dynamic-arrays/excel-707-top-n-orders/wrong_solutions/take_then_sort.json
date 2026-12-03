@@ -1,0 +1,5 @@
+{
+  "bug": "Takes the first rows before sorting -> those are the first orders of the sheet, not the biggest",
+  "bug_vi": "Lấy các dòng đầu trước khi sắp xếp -> đó là các đơn đầu sheet, không phải đơn lớn nhất",
+  "A2": "=SORT(TAKE(sales!A2:E21,settings!$C$2),5,-1)"
+}

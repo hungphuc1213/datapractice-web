@@ -1,0 +1,35 @@
+slug: python-752-fix-the-sort
+title: "Fix the Sort"
+title_vi: "Sửa lỗi sắp xếp"
+type: python
+difficulty: easy
+tags:
+- lists
+- sorting
+- debugging
+timeout_s: 5
+tables:
+  titles:
+    title: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: sorted_titles
+    args:
+      titles: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

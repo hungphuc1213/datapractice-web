@@ -1,0 +1,16 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM kpi_daily;' > 'dashboard.sql'
+git add -A
+git commit -q -m 'Add dashboard query'
+git switch -q -c old-experiment
+printf '%s\n' 'SELECT 1;' > 'experiment.sql'
+git add 'experiment.sql'
+git commit -q -m 'Prototype cohort view'
+git switch -q main
+git merge -q --no-edit old-experiment
+git switch -q -c fix-typo
+printf '%s\n' 'SELECT * FROM kpi_daily ORDER BY day;' > 'dashboard.sql'
+git add 'dashboard.sql'
+git commit -q -m 'Fix dashboard filter'
+git switch -q main

@@ -1,0 +1,7 @@
+{
+  "bug": "Rounds to 2 decimals -> keep 4 decimals (0.4731 = 47.31%)",
+  "bug_vi": "Làm tròn 2 chữ số -> giữ 4 chữ số thập phân (0.4731 = 47.31%)",
+  "A2": "=LARGE(stores!$C$2:$C$9,1)+LARGE(stores!$C$2:$C$9,2)+LARGE(stores!$C$2:$C$9,3)",
+  "B2": "=SUM(stores!$C$2:$C$9)",
+  "C2": "=ROUND(A2/B2,2)"
+}

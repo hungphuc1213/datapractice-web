@@ -1,0 +1,10 @@
+import numpy as np
+import pandas as pd
+
+
+def solve(class_attendance):
+    ct = pd.crosstab(class_attendance["gym"], class_attendance["class_type"], values=class_attendance["visits"],
+                     aggfunc="sum", normalize="index").fillna(0)
+    ct = (ct * 100).round(1)
+    ct.columns.name = None
+    return ct.reset_index().sort_values("gym")

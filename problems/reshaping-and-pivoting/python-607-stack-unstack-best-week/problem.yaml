@@ -1,0 +1,26 @@
+slug: python-607-stack-unstack-best-week
+title: "Best Week per Class (unstack / stack)"
+title_vi: "Tuần tốt nhất của mỗi lớp (unstack / stack)"
+type: python
+difficulty: hard
+tags: [unstack, stack, idxmax]
+timeout_s: 10
+tables:
+  class_attendance:
+    member_id: INTEGER
+    gym: TEXT
+    class_type: TEXT
+    week_start: DATE
+    visits: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

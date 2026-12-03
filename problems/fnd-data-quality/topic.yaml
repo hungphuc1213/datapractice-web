@@ -1,0 +1,8 @@
+# problems/fnd-data-quality/topic.yaml
+slug: fnd-data-quality
+title: Data Quality & Governance
+order: 307
+course: foundations
+description: Six dimensions of data quality, data owners and the data dictionary.
+title_vi: Chất lượng dữ liệu & governance
+description_vi: Sáu chiều chất lượng dữ liệu, data owner và data dictionary.

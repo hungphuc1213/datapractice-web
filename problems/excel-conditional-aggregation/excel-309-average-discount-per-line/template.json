@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product_line",
+    "B1": "avg_discount",
+    "A2": "Apparel",
+    "A3": "Shoes",
+    "A4": "Gear"
+  },
+  "editable": [
+    "B2:B4"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

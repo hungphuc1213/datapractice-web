@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "booking_id",
+    "B1": "month_start",
+    "C1": "weekday_no",
+    "D1": "day_type"
+  },
+  "editable": [
+    "A2:D16"
+  ],
+  "columns": {
+    "B": {
+      "format": "date"
+    }
+  }
+}

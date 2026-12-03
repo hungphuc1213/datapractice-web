@@ -1,0 +1,7 @@
+slug: eda-and-business-case-studies
+title: "Business Case Studies: EDA, Cohort & RFM"
+order: 108
+course: python
+description: "Exploratory analysis end to end: describe and quantiles, IQR outliers, correlation, cohort retention matrices, RFM scoring with qcut, conversion funnels and repeat-purchase analysis."
+title_vi: "Case study kinh doanh: EDA, cohort & RFM"
+description_vi: "Phân tích khám phá từ đầu đến cuối: describe và phân vị, ngoại lai theo IQR, tương quan, ma trận cohort giữ chân, chấm điểm RFM bằng qcut, phễu chuyển đổi và phân tích mua lặp lại."

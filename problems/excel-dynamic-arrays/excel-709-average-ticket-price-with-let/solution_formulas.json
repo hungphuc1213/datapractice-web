@@ -1,0 +1,4 @@
+{
+  "A2": "=settings!$A$2",
+  "B2": "=LET(f,sales!C2:C21=settings!$A$2,ROUND(SUM(FILTER(sales!E2:E21,f))/SUM(FILTER(sales!D2:D21,f)),2))"
+}

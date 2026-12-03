@@ -1,0 +1,8 @@
+# problems/pyb-dicts/topic.yaml
+slug: pyb-dicts
+title: Dictionaries & Sets
+order: 706
+course: pyb
+description: Lookups with get, counting and grouping with dicts, nested dicts, sorting dicts and set operations.
+title_vi: Dictionary & set
+description_vi: Tra cứu bằng get, đếm và gom nhóm bằng dict, dict lồng nhau, sắp xếp dict và phép toán trên set.

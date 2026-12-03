@@ -1,0 +1,38 @@
+slug: sql-854-clean-success-rate
+title: Success Rate without Test and Retry Noise
+title_vi: Success rate loại bỏ giao dịch test và thử lại
+type: sql
+difficulty: medium
+tags:
+- kpi
+- metric-definition
+- deduplication
+dialect: postgres
+timeout_s: 5
+tables:
+  payment_attempts:
+    attempt_id: INTEGER
+    request_id: TEXT
+    merchant: TEXT
+    status: TEXT
+    is_test: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

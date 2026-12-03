@@ -1,0 +1,80 @@
+# problems/fnd-data-systems/quizzes/fnd-data-systems-quiz.yaml
+slug: fnd-data-systems-quiz
+title: Databases, warehouses & pipelines
+title_vi: Database, warehouse & pipeline
+questions:
+- prompt: Which system is built to save each order and payment as it happens in the app?
+  prompt_vi: Hệ thống nào được xây để lưu từng đơn hàng, thanh toán ngay khi xảy ra trong app?
+  options:
+  - Data lake
+  - BI tool
+  - Data warehouse
+  - Operational database (OLTP)
+  options_vi:
+  - Data lake
+  - BI tool
+  - Data warehouse
+  - Database vận hành (OLTP)
+  answer: 3
+  explanation: The operational (OLTP) database records transactions for the running application.
+  explanation_vi: Database vận hành (OLTP) ghi nhận giao dịch cho ứng dụng đang chạy.
+- prompt: '"Revenue by month and region for the last 3 years" is a typical query for…'
+  prompt_vi: '"Doanh thu theo tháng và khu vực trong 3 năm" là câu query điển hình của…'
+  options:
+  - a data dictionary
+  - a pipeline
+  - OLAP
+  - OLTP
+  options_vi:
+  - data dictionary
+  - pipeline
+  - OLAP
+  - OLTP
+  answer: 2
+  explanation: Reading and aggregating millions of rows for analysis is OLAP.
+  explanation_vi: Đọc và tổng hợp hàng triệu dòng để phân tích là OLAP.
+- prompt: Raw data is loaded into the warehouse first, then cleaned with SQL inside it. This is…
+  prompt_vi: Dữ liệu thô được nạp vào warehouse trước, rồi làm sạch bằng SQL ngay trong đó. Đây là…
+  options:
+  - Data masking
+  - ELT
+  - OLTP
+  - ETL
+  options_vi:
+  - Data masking
+  - ELT
+  - OLTP
+  - ETL
+  answer: 1
+  explanation: 'Extract → Load → Transform: ELT.'
+  explanation_vi: 'Extract → Load → Transform: ELT.'
+- prompt: At 8:00 the dashboard still has no orders for today. The most likely reason is…
+  prompt_vi: 8 giờ sáng dashboard vẫn chưa có đơn hôm nay. Lý do có khả năng nhất là…
+  options:
+  - the scheduled pipeline has not loaded today's data yet
+  - the BI tool cannot show dates
+  - the data lake deleted it
+  - OLAP cannot store today's data
+  options_vi:
+  - pipeline theo lịch chưa nạp dữ liệu hôm nay
+  - BI tool không hiển thị được ngày
+  - data lake đã xóa nó
+  - OLAP không lưu được dữ liệu hôm nay
+  answer: 0
+  explanation: Pipelines run on schedules (hourly / daily), so recent data can lag.
+  explanation_vi: Pipeline chạy theo lịch (theo giờ / ngày), nên dữ liệu mới có thể trễ.
+- prompt: Storing call recordings, images and JSON files cheaply in their raw form fits best in a…
+  prompt_vi: Lưu file ghi âm cuộc gọi, ảnh và file JSON ở dạng thô với chi phí rẻ phù hợp nhất với…
+  options:
+  - BI dashboard
+  - operational database
+  - data lake
+  - dimension table
+  options_vi:
+  - dashboard BI
+  - database vận hành
+  - data lake
+  - bảng dimension
+  answer: 2
+  explanation: A data lake keeps large volumes of raw data in any format.
+  explanation_vi: Data lake lưu khối lượng lớn dữ liệu thô ở mọi định dạng.

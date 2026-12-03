@@ -1,0 +1,34 @@
+slug: git-603-rebase-and-tag
+title: Rebase, Fast-forward and Tag a Release
+title_vi: Rebase, fast-forward và gắn tag phát hành
+type: git
+difficulty: hard
+tags:
+- rebase
+- tag
+- merge
+timeout_s: 10
+tables:
+  setup:
+    step: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  git:
+    checks:
+    - head
+    - log:main
+    - parents:main
+    - tags
+    - log:v1.2
+    - merged:main
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

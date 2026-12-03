@@ -1,0 +1,80 @@
+# problems/git-history-tools/quizzes/git-history-tools-quiz-1.yaml
+slug: git-history-tools-quiz-1
+title: 'Rebase, stash, cherry-pick & tags: concepts'
+title_vi: 'Rebase, stash, cherry-pick & tag: khái niệm'
+questions:
+- prompt: What is the difference between `git stash pop` and `git stash apply`?
+  prompt_vi: '`git stash pop` và `git stash apply` khác nhau thế nào?'
+  options:
+  - pop re-applies and removes the entry; apply re-applies and keeps it
+  - They are identical
+  - apply removes the entry; pop keeps it
+  - pop deletes the changes
+  options_vi:
+  - pop áp dụng lại và xóa mục đó; apply áp dụng lại và giữ mục đó
+  - Hai lệnh giống hệt nhau
+  - apply xóa mục; pop giữ mục
+  - pop xóa các thay đổi
+  answer: 0
+  explanation: Use pop for the usual park-and-return flow.
+  explanation_vi: Dùng pop cho quy trình cất tạm rồi lấy lại thông thường.
+- prompt: What does `git cherry-pick a3f9c2e` do?
+  prompt_vi: '`git cherry-pick a3f9c2e` làm gì?'
+  options:
+  - Applies the changes of that commit to the current branch as a new commit
+  - Moves the commit to another branch and deletes it from the original
+  - Merges the whole branch of that commit
+  - Tags the commit
+  options_vi:
+  - Áp dụng thay đổi của commit đó lên nhánh hiện tại dưới dạng một commit mới
+  - Chuyển commit sang nhánh khác và xóa khỏi nhánh gốc
+  - Merge cả nhánh chứa commit đó
+  - Gắn tag cho commit
+  answer: 0
+  explanation: The original stays where it was; the copy has a new hash.
+  explanation_vi: Commit gốc vẫn ở chỗ cũ; bản chép có hash mới.
+- prompt: On `feature`, what does `git rebase main` do?
+  prompt_vi: Đứng ở `feature`, `git rebase main` làm gì?
+  options:
+  - Replays the feature commits on top of the current main (new hashes)
+  - Merges feature into main
+  - Deletes main
+  - Copies main into a new branch
+  options_vi:
+  - Áp dụng lại các commit của feature lên trên main hiện tại (hash mới)
+  - Merge feature vào main
+  - Xóa main
+  - Sao chép main sang một nhánh mới
+  answer: 0
+  explanation: Afterwards main can fast-forward to feature.
+  explanation_vi: Sau đó main có thể fast-forward tới feature.
+- prompt: Which commits is it safe to rebase?
+  prompt_vi: Rebase những commit nào là an toàn?
+  options:
+  - Commits that only exist on your side (not pushed / not shared)
+  - Any commit on main
+  - Commits teammates already pulled
+  - Tagged release commits
+  options_vi:
+  - Commit chỉ có ở phía bạn (chưa push / chưa chia sẻ)
+  - Bất kỳ commit nào trên main
+  - Commit đồng đội đã pull về
+  - Commit phát hành đã gắn tag
+  answer: 0
+  explanation: 'Rebase rewrites history: never rewrite what others have.'
+  explanation_vi: 'Rebase viết lại lịch sử: không bao giờ viết lại thứ người khác đã có.'
+- prompt: What is the main difference between a tag and a branch?
+  prompt_vi: Khác biệt chính giữa tag và nhánh là gì?
+  options:
+  - A tag stays on one commit; a branch moves forward with new commits
+  - A tag can hold uncommitted changes
+  - A branch cannot be pushed
+  - There is no difference
+  options_vi:
+  - Tag luôn đứng yên ở một commit; nhánh tiến lên theo commit mới
+  - Tag có thể chứa thay đổi chưa commit
+  - Nhánh không push được
+  - Không có khác biệt
+  answer: 0
+  explanation: That is why tags mark releases.
+  explanation_vi: Vì vậy tag được dùng để đánh dấu bản phát hành.

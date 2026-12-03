@@ -1,0 +1,80 @@
+# problems/viz-slide-anatomy/quizzes/viz-slide-anatomy-quiz-1.yaml
+slug: viz-slide-anatomy-quiz-1
+title: Parts of a slide
+title_vi: Các phần của slide
+questions:
+- prompt: Which is the best tagline?
+  prompt_vi: Đâu là tagline tốt nhất?
+  options:
+  - Revenue analysis
+  - Revenue increased
+  - Revenue +18% MoM to 12.4B, 70% of growth from the app
+  - This slide shows revenue for June compared with May across channels and regions
+  options_vi:
+  - Phân tích doanh thu
+  - Doanh thu tăng
+  - Doanh thu +18% MoM lên 12,4 tỷ, 70% mức tăng đến từ app
+  - Slide này thể hiện doanh thu tháng 6 so với tháng 5 theo kênh và khu vực
+  answer: 2
+  explanation: One line, keywords, a number and a driver.
+  explanation_vi: Một dòng, từ khóa, có số và có động lực.
+- prompt: 'Supporting ideas should:'
+  prompt_vi: 'Supporting ideas nên:'
+  options:
+  - Repeat every number on the chart
+  - Add benchmark, hypothesis or recommendation in ≤100 words
+  - Be a full paragraph
+  - Be omitted
+  options_vi:
+  - Lặp lại mọi con số trên biểu đồ
+  - Bổ sung benchmark, giả thuyết hoặc đề xuất trong ≤100 từ
+  - Là một đoạn văn dài
+  - Bỏ qua
+  answer: 1
+  explanation: Bullets add what the chart cannot show.
+  explanation_vi: Bullet bổ sung điều biểu đồ không thể hiện.
+- prompt: 'Maximum number of charts/tables recommended per slide:'
+  prompt_vi: 'Số biểu đồ/bảng tối đa nên có trên một slide:'
+  options:
+  - '1'
+  - '2'
+  - '4'
+  - No limit
+  options_vi:
+  - '1'
+  - '2'
+  - '4'
+  - Không giới hạn
+  answer: 1
+  explanation: At most two, aligned to the grid.
+  explanation_vi: Tối đa hai, căn theo lưới.
+- prompt: Where should a complex metric like 'contribution margin' be explained?
+  prompt_vi: Nên giải thích chỉ số phức tạp như 'contribution margin' ở đâu?
+  options:
+  - In a glossary at the end only
+  - In a short note on the slide where it appears
+  - Nowhere
+  - In the email
+  options_vi:
+  - Chỉ ở glossary cuối deck
+  - Trong ghi chú ngắn ngay trên slide nơi nó xuất hiện
+  - Không cần giải thích
+  - Trong email
+  answer: 1
+  explanation: Explain on the slide so the reader does not have to search.
+  explanation_vi: Giải thích trên slide để người đọc không phải tìm.
+- prompt: Which elements tell the reader where the numbers come from and when?
+  prompt_vi: Thành phần nào cho người đọc biết số liệu từ đâu và khi nào?
+  options:
+  - Topic and tagline
+  - Period and source
+  - Legend and axis
+  - Appendix title
+  options_vi:
+  - Topic và tagline
+  - Period và source
+  - Chú giải và trục
+  - Tiêu đề appendix
+  answer: 1
+  explanation: Period = time range; source = data origin.
+  explanation_vi: Period = khoảng thời gian; source = nguồn dữ liệu.

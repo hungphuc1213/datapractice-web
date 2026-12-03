@@ -1,0 +1,80 @@
+# problems/stats-distributions/quizzes/stats-distributions-quiz-2.yaml
+slug: stats-distributions-quiz-2
+title: 'Practice: skewness and the 68-95-99.7 rule'
+title_vi: 'Luyện tập: độ lệch và quy tắc 68-95-99,7'
+questions:
+- prompt: Customer income has a long tail to the right. Which is true?
+  prompt_vi: Thu nhập khách hàng có đuôi dài về bên phải. Điều nào đúng?
+  options:
+  - Left-skewed, mean < median
+  - Symmetric, mean = median
+  - Right-skewed, mean < median
+  - Right-skewed, mean > median
+  options_vi:
+  - Lệch trái, mean < median
+  - Đối xứng, mean = median
+  - Lệch phải, mean < median
+  - Lệch phải, mean > median
+  answer: 3
+  explanation: A tail of large values pulls the mean above the median.
+  explanation_vi: Đuôi các giá trị lớn kéo mean lên cao hơn median.
+- prompt: On an easy test most students score 8–10 and a few score 2–4. The distribution is…
+  prompt_vi: Trong một bài kiểm tra dễ, phần lớn học viên đạt 8–10 và vài người được 2–4. Phân phối là…
+  options:
+  - right-skewed
+  - uniform
+  - left-skewed
+  - symmetric
+  options_vi:
+  - lệch phải
+  - đều
+  - lệch trái
+  - đối xứng
+  answer: 2
+  explanation: The long tail is on the low side.
+  explanation_vi: Đuôi dài nằm ở phía giá trị thấp.
+- prompt: Delivery times are roughly normal, mean 30 and SD 5 minutes. About what share of orders take 20–40 minutes?
+  prompt_vi: Thời gian giao gần chuẩn, mean 30 và SD 5 phút. Khoảng bao nhiêu phần trăm đơn mất 20–40 phút?
+  options:
+  - 95%
+  - 99.7%
+  - 68%
+  - 90%
+  options_vi:
+  - 95%
+  - 99,7%
+  - 68%
+  - 90%
+  answer: 0
+  explanation: 20–40 is mean ± 2 SD, about 95%.
+  explanation_vi: 20–40 là mean ± 2 SD, khoảng 95%.
+- prompt: 'Same delivery times (mean 30, SD 5): about what share take more than 40 minutes?'
+  prompt_vi: 'Cùng dữ liệu (mean 30, SD 5): khoảng bao nhiêu phần trăm đơn mất hơn 40 phút?'
+  options:
+  - 16%
+  - 2.5%
+  - 0.15%
+  - 5%
+  options_vi:
+  - 16%
+  - 2,5%
+  - 0,15%
+  - 5%
+  answer: 1
+  explanation: '5% lie outside mean ± 2 SD, split equally between the two tails: 2.5% above 40.'
+  explanation_vi: '5% nằm ngoài mean ± 2 SD, chia đều cho hai đuôi: 2,5% trên 40 phút.'
+- prompt: P90 of delivery time is 45 minutes. What does it mean?
+  prompt_vi: P90 của thời gian giao là 45 phút. Nghĩa là gì?
+  options:
+  - 10% of orders are delivered within 45 minutes
+  - Orders take 90% of 45 minutes on average
+  - 90% of orders are delivered within 45 minutes
+  - The average delivery takes 45 minutes
+  options_vi:
+  - 10% đơn được giao trong vòng 45 phút
+  - Trung bình đơn mất 90% của 45 phút
+  - 90% đơn được giao trong vòng 45 phút
+  - Thời gian giao trung bình là 45 phút
+  answer: 2
+  explanation: The 90th percentile is the value with 90% of observations at or below it.
+  explanation_vi: Percentile 90 là giá trị mà 90% quan sát bằng hoặc thấp hơn nó.

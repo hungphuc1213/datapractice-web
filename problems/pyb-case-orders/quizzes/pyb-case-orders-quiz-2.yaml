@@ -1,0 +1,83 @@
+# problems/pyb-case-orders/quizzes/pyb-case-orders-quiz-2.yaml
+slug: pyb-case-orders-quiz-2
+title: 'Practice: case steps'
+title_vi: 'Luyện tập: các bước giải case'
+questions:
+- kind: order
+  prompt: Put the steps of a case analysis in order.
+  prompt_vi: Sắp xếp các bước giải một câu hỏi case.
+  items:
+  - Define every metric (what counts, which denominator)
+  - Clean the fields used to filter and group
+  - Filter the rows that count
+  - Accumulate totals and counts
+  - Divide, round, sort, pick the top
+  - Check the result on the example
+  code: false
+  explanation: Definition → clean → filter → accumulate → finish → check.
+  explanation_vi: Định nghĩa → làm sạch → lọc → tích lũy → hoàn thiện → kiểm tra.
+  items_vi:
+  - Định nghĩa từng chỉ số (tính gì, mẫu số nào)
+  - Làm sạch các trường dùng để lọc và gom nhóm
+  - Lọc các dòng được tính
+  - Cộng dồn tổng và số đếm
+  - Chia, làm tròn, sắp xếp, chọn phần tử đứng đầu
+  - Kiểm tra kết quả trên ví dụ
+- kind: order
+  prompt: Order the lines that sum revenue while skipping bad prices.
+  prompt_vi: Sắp xếp các dòng cộng doanh thu và bỏ qua giá lỗi.
+  items:
+  - 'def safe_total(orders):'
+  - '    total, bad = 0, 0'
+  - '    for o in orders:'
+  - '        try:'
+  - '            price = int(o["price"])'
+  - '        except (ValueError, TypeError):'
+  - '            bad += 1'
+  - '            continue'
+  - '        total += o["qty"] * price'
+  - '    return (total, bad)'
+  code: true
+  explanation: Only the conversion is inside try; bad rows are counted and skipped.
+  explanation_vi: Chỉ phép chuyển kiểu nằm trong try; dòng lỗi được đếm và bỏ qua.
+- prompt: AOV = revenue / ?
+  prompt_vi: AOV = doanh thu / ?
+  options:
+  - number of completed orders
+  - number of items
+  - number of customers
+  - all orders
+  options_vi:
+  - số đơn hoàn thành
+  - số món
+  - số khách
+  - tổng số đơn
+  answer: 0
+  explanation: Average order value is revenue per completed order.
+  explanation_vi: Giá trị đơn trung bình là doanh thu trên mỗi đơn hoàn thành.
+- prompt: 'Two products tie on revenue. With `key=lambda kv: (-kv[1], kv[0])` the first is'
+  prompt_vi: 'Hai sản phẩm bằng doanh thu. Với `key=lambda kv: (-kv[1], kv[0])` sản phẩm đứng trước là'
+  options:
+  - the one seen first in the data
+  - the one whose name comes first A→Z
+  - random
+  - the one with more orders
+  options_vi:
+  - sản phẩm xuất hiện trước trong dữ liệu
+  - sản phẩm có tên đứng trước theo A→Z
+  - ngẫu nhiên
+  - sản phẩm có nhiều đơn hơn
+  answer: 1
+  explanation: The second element of the key breaks the tie by name.
+  explanation_vi: Phần tử thứ hai của khóa phân định theo tên.
+- prompt: Which line normalises cities ' hcm', 'HCM ', 'Hcm' to one value?
+  prompt_vi: Dòng nào chuẩn hóa ' hcm', 'HCM ', 'Hcm' về một giá trị?
+  options: &id001
+  - c.upper()
+  - c.strip()
+  - c.strip().upper()
+  - c.title()
+  options_vi: *id001
+  answer: 2
+  explanation: Remove the spaces and unify the case.
+  explanation_vi: Bỏ khoảng trắng và thống nhất chữ hoa.

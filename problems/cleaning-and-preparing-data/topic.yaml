@@ -1,0 +1,7 @@
+slug: cleaning-and-preparing-data
+title: "Data Cleaning with pandas"
+order: 104
+course: python
+description: "Missing values (isna, fillna, dropna), duplicates, astype and to_numeric(errors='coerce'), the .str accessor (strip, replace, extract, split) and replace / map for messy categories."
+title_vi: "Làm sạch dữ liệu với pandas"
+description_vi: "Giá trị thiếu (isna, fillna, dropna), dữ liệu trùng, astype và to_numeric(errors='coerce'), bộ hàm .str (strip, replace, extract, split) và replace / map cho nhóm giá trị lộn xộn."

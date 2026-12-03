@@ -1,0 +1,2 @@
+json_text
+"{""order_id"": ""F7288"", ""restaurant_id"": ""R03"", ""customer"": {""name"": ""Binh"", ""address"": {""city"": ""HN"", ""district"": ""D1""}}, ""items"": [{""dish"": ""goi cuon"", ""qty"": 1, ""price"": 35000}], ""voucher"": null}"

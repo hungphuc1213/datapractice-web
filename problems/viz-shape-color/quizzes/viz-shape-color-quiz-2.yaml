@@ -1,0 +1,80 @@
+# problems/viz-shape-color/quizzes/viz-shape-color-quiz-2.yaml
+slug: viz-shape-color-quiz-2
+title: 'Practice: fix the colours'
+title_vi: 'Luyện tập: sửa màu'
+questions:
+- prompt: 'A bar chart of 12 months uses 12 different colours, and the tagline is about March missing KPI. Best fix:'
+  prompt_vi: 'Biểu đồ cột 12 tháng dùng 12 màu khác nhau, tagline nói về tháng 3 không đạt KPI. Cách sửa tốt nhất:'
+  options:
+  - Keep 12 colours, add a legend
+  - All bars grey, March in the accent colour with a label
+  - Make March bar 3D
+  - Use a rainbow gradient
+  options_vi:
+  - Giữ 12 màu, thêm chú giải
+  - Tất cả cột màu xám, tháng 3 màu nhấn kèm nhãn
+  - Cho cột tháng 3 dạng 3D
+  - Dùng gradient cầu vồng
+  answer: 1
+  explanation: Highlight only what the tagline talks about.
+  explanation_vi: Chỉ làm nổi bật điều tagline nói tới.
+- prompt: On slide 3 'App' is blue; on slide 5 'App' is orange and 'Web' is blue. Which rule is broken?
+  prompt_vi: Ở slide 3 'App' màu xanh; ở slide 5 'App' màu cam và 'Web' màu xanh. Quy tắc nào bị vi phạm?
+  options:
+  - Consistent colour code
+  - Zero baseline
+  - Horizontal labels
+  - Direct labelling
+  options_vi:
+  - Quy ước màu nhất quán
+  - Baseline 0
+  - Nhãn nằm ngang
+  - Gắn nhãn trực tiếp
+  answer: 0
+  explanation: A category keeps the same colour across the deck.
+  explanation_vi: Một nhóm giữ nguyên màu trong cả bộ slide.
+- prompt: A KPI table colours 'profit growth +12%' in red. Problem?
+  prompt_vi: Bảng KPI tô màu đỏ cho 'lợi nhuận tăng +12%'. Vấn đề là gì?
+  options:
+  - None
+  - Red conventionally means bad; it contradicts the meaning
+  - Red is too light
+  - Should be bold
+  options_vi:
+  - Không có
+  - Đỏ theo quy ước nghĩa là xấu; mâu thuẫn với ý nghĩa
+  - Đỏ quá nhạt
+  - Nên in đậm
+  answer: 1
+  explanation: 'Respect colour meanings: green/neutral for good, red for bad.'
+  explanation_vi: 'Tôn trọng ý nghĩa màu: xanh/trung tính cho tốt, đỏ cho xấu.'
+- prompt: 'A chart uses only red vs green to show pass/fail, and some managers are colour-blind. Best addition:'
+  prompt_vi: 'Biểu đồ chỉ dùng đỏ và xanh lá để thể hiện đạt/không đạt, và vài quản lý bị mù màu. Nên bổ sung:'
+  options:
+  - More shades of green
+  - Labels or icons (✓ / ✗)
+  - A darker background
+  - Nothing
+  options_vi:
+  - Thêm sắc xanh lá
+  - Nhãn hoặc icon (✓ / ✗)
+  - Nền tối hơn
+  - Không cần gì
+  answer: 1
+  explanation: Never rely on red/green alone.
+  explanation_vi: Đừng chỉ dựa vào đỏ/xanh lá.
+- prompt: 'A line chart has 9 product lines in 9 similar pastel colours. Best fix:'
+  prompt_vi: 'Biểu đồ đường có 9 dòng sản phẩm với 9 màu pastel gần giống nhau. Cách sửa tốt nhất:'
+  options:
+  - Highlight the 1–2 lines that matter, grey out the rest, label directly
+  - Add 9 more colours
+  - Use thicker lines for all
+  - Switch to a pie
+  options_vi:
+  - Nhấn 1–2 đường quan trọng, làm xám phần còn lại, gắn nhãn trực tiếp
+  - Thêm 9 màu nữa
+  - Làm dày tất cả các đường
+  - Đổi sang pie
+  answer: 0
+  explanation: Too many similar colours cannot be told apart; focus and label.
+  explanation_vi: Quá nhiều màu giống nhau không phân biệt được; hãy tập trung và gắn nhãn.

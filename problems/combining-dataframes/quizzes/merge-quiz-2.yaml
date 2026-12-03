@@ -1,0 +1,80 @@
+# problems/combining-dataframes/quizzes/merge-quiz-2.yaml
+slug: merge-quiz-2
+title: Fan-out, concat & combine_first
+title_vi: Fan-out, concat & combine_first
+questions:
+- prompt: Minutes for every title, 0 for titles nobody watched. Correct order?
+  prompt_vi: Số phút của mọi title, title chưa ai xem là 0. Thứ tự đúng?
+  options:
+  - merge sessions into titles, then sum
+  - sum sessions per title, left-merge onto titles, fillna(0)
+  - inner merge then fillna
+  - concat titles and sessions
+  options_vi:
+  - merge sessions vào titles rồi sum
+  - sum sessions theo title, left-merge vào titles, fillna(0)
+  - inner merge rồi fillna
+  - concat titles với sessions
+  answer: 1
+  explanation: Aggregate first, keep the full title list with a left merge, then fill zeros.
+  explanation_vi: Tổng hợp trước, giữ đủ danh sách title bằng left merge, rồi điền 0.
+- prompt: '`validate=''many_to_one''` in a merge…'
+  prompt_vi: '`validate=''many_to_one''` trong merge…'
+  options:
+  - drops duplicate keys
+  - raises an error if the right table has duplicate keys
+  - sorts the result
+  - turns the merge into inner
+  options_vi:
+  - bỏ khóa trùng
+  - báo lỗi nếu bảng bên phải có khóa trùng
+  - sắp xếp kết quả
+  - biến merge thành inner
+  answer: 1
+  explanation: It protects you from silent fan-out.
+  explanation_vi: Nó bảo vệ bạn khỏi fan-out âm thầm.
+- prompt: Both tables have a column rating. After merge you get…
+  prompt_vi: Cả hai bảng có cột rating. Sau khi merge bạn nhận được…
+  options:
+  - one rating column
+  - rating_x and rating_y (unless you set suffixes)
+  - an error
+  - the left one only
+  options_vi:
+  - một cột rating
+  - rating_x và rating_y (trừ khi đặt suffixes)
+  - lỗi
+  - chỉ cột bên trái
+  answer: 1
+  explanation: suffixes=('_title', '_genre') gives meaningful names.
+  explanation_vi: suffixes=('_title', '_genre') cho tên có nghĩa.
+- prompt: '`pd.concat([mobile, tv])` without ignore_index…'
+  prompt_vi: '`pd.concat([mobile, tv])` không có ignore_index…'
+  options:
+  - fails
+  - keeps the original indexes, so index values repeat
+  - removes duplicates
+  - joins on index
+  options_vi:
+  - bị lỗi
+  - giữ index gốc nên giá trị index bị lặp
+  - bỏ dòng trùng
+  - join theo index
+  answer: 1
+  explanation: Use ignore_index=True for a clean 0..n-1 index.
+  explanation_vi: Dùng ignore_index=True để có index sạch 0..n-1.
+- prompt: '`crm.plan.combine_first(billing.plan)` returns…'
+  prompt_vi: '`crm.plan.combine_first(billing.plan)` trả về…'
+  options:
+  - billing values everywhere
+  - crm values, with NaN filled from billing
+  - the average of both
+  - only rows present in both
+  options_vi:
+  - giá trị billing ở mọi nơi
+  - giá trị crm, NaN được lấp từ billing
+  - trung bình của hai bên
+  - chỉ các dòng có ở cả hai
+  answer: 1
+  explanation: The caller wins; gaps come from the argument; the index is the union.
+  explanation_vi: Đối tượng gọi được ưu tiên; chỗ trống lấy từ đối số; index là hợp của hai bên.

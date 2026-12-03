@@ -1,0 +1,5 @@
+{
+  "B2": "=IFERROR(ROUND(AVERAGEIFS(sales!$I$2:$I$31,sales!$E$2:$E$31,$A2),4),0)",
+  "B3": "=IFERROR(ROUND(AVERAGEIFS(sales!$I$2:$I$31,sales!$E$2:$E$31,$A3),4),0)",
+  "B4": "=IFERROR(ROUND(AVERAGEIFS(sales!$I$2:$I$31,sales!$E$2:$E$31,$A4),4),0)"
+}

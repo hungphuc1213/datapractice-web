@@ -1,0 +1,26 @@
+slug: python-995-novelty-effect-by-week
+title: "Novelty Effect: Does the Uplift Fade Week by Week?"
+title_vi: "Novelty effect: uplift có giảm dần theo từng tuần không?"
+type: python
+difficulty: medium
+tags: [ab-testing, novelty-effect, uplift]
+timeout_s: 10
+tables:
+  daily:
+    date: DATE
+    week: INTEGER
+    variant: TEXT
+    users: INTEGER
+    conversions: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

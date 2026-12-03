@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts ascending -> the biggest orders must come first (-1)",
+  "bug_vi": "Sắp tăng dần -> đơn lớn nhất phải đứng đầu (-1)",
+  "A2": "=SORT(sales!A2:E21,5)"
+}

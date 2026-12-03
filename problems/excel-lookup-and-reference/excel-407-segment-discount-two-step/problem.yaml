@@ -1,0 +1,56 @@
+slug: excel-407-segment-discount-two-step
+title: Segment Discount (Two-step Lookup)
+title_vi: Chiết khấu theo phân khúc (tra cứu hai bước)
+type: excel
+difficulty: hard
+tags:
+- xlookup
+- nested-lookup
+- ifna
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    product_code: TEXT
+    qty: INTEGER
+    zone: TEXT
+    weight_band: TEXT
+    order_date: DATE
+  customers:
+    customer_id: INTEGER
+    customer_name: TEXT
+    city: TEXT
+    segment: TEXT
+  segment_rates:
+    segment: TEXT
+    discount_pct: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - XLOOKUP
+  - IFNA
+  target_cells:
+  - A1:B21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - one_step
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - no_ifna
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - wrong_inner_column

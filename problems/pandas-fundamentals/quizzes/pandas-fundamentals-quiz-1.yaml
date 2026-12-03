@@ -1,0 +1,80 @@
+# problems/pandas-fundamentals/quizzes/pandas-fundamentals-quiz-1.yaml
+slug: pandas-fundamentals-quiz-1
+title: Selecting & filtering
+title_vi: Chọn cột & lọc dòng
+questions:
+- prompt: Which returns a DataFrame with columns name and price?
+  prompt_vi: Biểu thức nào trả về DataFrame gồm cột name và price?
+  options:
+  - df['name', 'price']
+  - df[['name', 'price']]
+  - df.name.price
+  - df.loc['name', 'price']
+  options_vi:
+  - df['name', 'price']
+  - df[['name', 'price']]
+  - df.name.price
+  - df.loc['name', 'price']
+  answer: 1
+  explanation: A list of column names inside [] selects several columns.
+  explanation_vi: Truyền một list tên cột trong [] để chọn nhiều cột.
+- prompt: Coffee items cheaper than 50000. Which mask is correct?
+  prompt_vi: Món coffee giá dưới 50000. Mask nào đúng?
+  options:
+  - df[df.category == 'coffee' and df.price < 50000]
+  - df[(df.category == 'coffee') & (df.price < 50000)]
+  - df[df.category == 'coffee' & df.price < 50000]
+  - df.where('coffee', 50000)
+  options_vi:
+  - df[df.category == 'coffee' and df.price < 50000]
+  - df[(df.category == 'coffee') & (df.price < 50000)]
+  - df[df.category == 'coffee' & df.price < 50000]
+  - df.where('coffee', 50000)
+  answer: 1
+  explanation: Use & with parentheses; `and` raises an error on Series and & without parentheses is evaluated first.
+  explanation_vi: Dùng & và ngoặc; `and` báo lỗi với Series, còn & không có ngoặc sẽ được tính trước.
+- prompt: How do you keep rows where calories is missing?
+  prompt_vi: Làm sao giữ các dòng thiếu calories?
+  options:
+  - df[df.calories == None]
+  - df[df.calories == np.nan]
+  - df[df.calories.isna()]
+  - df.dropna()
+  options_vi:
+  - df[df.calories == None]
+  - df[df.calories == np.nan]
+  - df[df.calories.isna()]
+  - df.dropna()
+  answer: 2
+  explanation: NaN never equals anything, including NaN. dropna() does the opposite.
+  explanation_vi: NaN không bằng gì cả, kể cả NaN. dropna() làm điều ngược lại.
+- prompt: 'df.loc[0:2] vs df.iloc[0:2] on a default index: how many rows each?'
+  prompt_vi: 'df.loc[0:2] và df.iloc[0:2] trên index mặc định: mỗi cái ra bao nhiêu dòng?'
+  options:
+  - 2 and 2
+  - 3 and 2
+  - 2 and 3
+  - 3 and 3
+  options_vi:
+  - 2 và 2
+  - 3 và 2
+  - 2 và 3
+  - 3 và 3
+  answer: 1
+  explanation: loc slices by label and includes the end; iloc slices by position and excludes it.
+  explanation_vi: loc cắt theo nhãn và lấy cả đầu cuối; iloc cắt theo vị trí và không lấy đầu cuối.
+- prompt: '`df.name.str.contains(''Latte'')` raises an error because some names are NaN. Fix?'
+  prompt_vi: '`df.name.str.contains(''Latte'')` báo lỗi vì vài tên là NaN. Sửa thế nào?'
+  options:
+  - str.contains('Latte', na=False)
+  - str.contains('Latte', case=False)
+  - str.contains('Latte', regex=True)
+  - fillna before every filter is impossible
+  options_vi:
+  - str.contains('Latte', na=False)
+  - str.contains('Latte', case=False)
+  - str.contains('Latte', regex=True)
+  - không thể fillna trước khi lọc
+  answer: 0
+  explanation: na=False treats missing names as 'no match'.
+  explanation_vi: na=False coi tên bị thiếu là 'không khớp'.

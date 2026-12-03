@@ -1,0 +1,13 @@
+step
+git init -q -b main
+printf '%s\n' 'threshold: 0.10' > 'config.yml'
+git add -A
+git commit -q -m 'Add alert config'
+git switch -q -c feature/alert-threshold
+printf '%s\n' 'threshold: 0.12' > 'config.yml'
+git add 'config.yml'
+git commit -q -m 'Tune alert threshold'
+git switch -q main
+printf '%s\n' 'threshold: 0.15' > 'config.yml'
+git add 'config.yml'
+git commit -q -m 'Raise alert threshold'

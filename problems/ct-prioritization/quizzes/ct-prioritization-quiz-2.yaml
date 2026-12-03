@@ -1,0 +1,68 @@
+# problems/ct-prioritization/quizzes/ct-prioritization-quiz-2.yaml
+slug: ct-prioritization-quiz-2
+title: 'Practice: choose and justify'
+title_vi: 'Luyện tập: chọn và giải thích'
+questions:
+- prompt: 'Weights: impact 40%, cost 30%, time 20%, risk 10%. Ratings 4, 2, 5, 3. Weighted score:'
+  prompt_vi: 'Trọng số: impact 40%, chi phí 30%, thời gian 20%, rủi ro 10%. Điểm 4, 2, 5, 3. Điểm có trọng số:'
+  options:
+  - '3.5'
+  - '3.4'
+  - '3.0'
+  - '14'
+  options_vi:
+  - 3,5
+  - 3,4
+  - 3,0
+  - '14'
+  answer: 0
+  explanation: 0.4×4 + 0.3×2 + 0.2×5 + 0.1×3 = 1.6 + 0.6 + 1.0 + 0.3 = 3.5.
+  explanation_vi: 0,4×4 + 0,3×2 + 0,2×5 + 0,1×3 = 1,6 + 0,6 + 1,0 + 0,3 = 3,5.
+- prompt: 'Rebuilding the whole recommendation engine: large expected lift, 6 months of work. Quadrant:'
+  prompt_vi: 'Xây lại toàn bộ recommendation engine: kỳ vọng tăng lớn, mất 6 tháng. Ô nào:'
+  options: &id001
+  - Quick win
+  - Big bet
+  - Fill-in
+  - Money pit
+  options_vi: *id001
+  answer: 1
+  explanation: High impact, high effort → big bet.
+  explanation_vi: Impact cao, effort cao → big bet.
+- prompt: 'Fixing a typo in a rarely visited help page: tiny impact, 5 minutes. Quadrant:'
+  prompt_vi: 'Sửa lỗi chính tả ở trang trợ giúp ít người xem: impact rất nhỏ, 5 phút. Ô nào:'
+  options: *id001
+  options_vi: *id001
+  answer: 2
+  explanation: Low impact, low effort → fill-in.
+  explanation_vi: Impact thấp, effort thấp → fill-in.
+- prompt: 'Options ranked by impact: 50%, 25%, 10%, 8%, 7% of total lift. With capacity for two, pick:'
+  prompt_vi: 'Các phương án xếp theo impact: 50%, 25%, 10%, 8%, 7% tổng mức tăng. Đủ nguồn lực cho hai, chọn:'
+  options:
+  - The top two (75%)
+  - The last two
+  - A random two
+  - None
+  options_vi:
+  - Hai cái đầu (75%)
+  - Hai cái cuối
+  - Hai cái ngẫu nhiên
+  - Không chọn
+  answer: 0
+  explanation: '80/20: the vital few.'
+  explanation_vi: '80/20: số ít quan trọng nhất.'
+- prompt: Which recommendation is most credible?
+  prompt_vi: Đề xuất nào đáng tin nhất?
+  options:
+  - '''Do A, it has no downside.'''
+  - '''Do A: highest score on revenue and speed; trade-off is higher cost; we''d switch to B if CAC rises above X.'''
+  - '''Do everything.'''
+  - '''The CEO prefers A.'''
+  options_vi:
+  - '''Làm A, không có nhược điểm.'''
+  - '''Làm A: điểm cao nhất về doanh thu và tốc độ; đánh đổi là chi phí cao hơn; sẽ chuyển sang B nếu CAC vượt X.'''
+  - '''Làm tất cả.'''
+  - '''CEO thích A.'''
+  answer: 1
+  explanation: States criteria, trade-off and what would change the decision.
+  explanation_vi: Nêu tiêu chí, đánh đổi và điều sẽ thay đổi quyết định.

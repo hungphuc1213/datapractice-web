@@ -1,0 +1,43 @@
+slug: excel-101-weekly-revenue-totals
+title: Weekly Revenue Totals
+title_vi: Tổng doanh thu theo tuần
+type: excel
+difficulty: easy
+tags:
+- sum
+- operators
+timeout_s: 10
+tables:
+  weekly_sales:
+    week: INTEGER
+    online: NUMERIC(10,2)
+    in_store: NUMERIC(10,2)
+    returns: NUMERIC(10,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUM
+  target_cells:
+  - A1:D2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - range_misses_last_week
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - net_online_only
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - adds_returns

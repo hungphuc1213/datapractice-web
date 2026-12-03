@@ -1,0 +1,28 @@
+slug: sql-008-above-average-fare
+title: "Rides Above the Average Fare"
+title_vi: "Chuyến có cước cao hơn mức trung bình"
+type: sql
+difficulty: easy
+tags: [scalar-subquery, where]
+dialect: postgres
+timeout_s: 5
+tables:
+  rides:
+    ride_id: INTEGER
+    rider_id: INTEGER
+    station_id: INTEGER
+    ride_date: DATE
+    fare: INTEGER
+    ride_status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

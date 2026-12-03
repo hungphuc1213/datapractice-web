@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product_line",
+    "B1": "max_sale",
+    "C1": "min_sale",
+    "D1": "big_sales",
+    "A2": "Apparel",
+    "A3": "Shoes",
+    "A4": "Gear"
+  },
+  "editable": [
+    "B2:D4"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

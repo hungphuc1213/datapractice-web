@@ -1,0 +1,12 @@
+course_id,title,track,instructor,list_price
+1,SQL Foundations,Data,Hana Ito,60
+2,Dashboard Storytelling,Data,Marco Bellini,150
+3,Python for Analysts,Data,Priya Raman,120
+4,Figma Essentials,Design,Lea Dubois,45
+5,Color Theory Lab,Design,Tomas Herrera,30
+6,UX Research Sprint,Design,Lea Dubois,90
+7,SEO Playbook,Marketing,Grace Lim,25
+8,Email Funnels,Marketing,Owen Fitzgerald,35
+9,Git and Terminal Basics,Coding,Samir Haddad,40
+10,JavaScript Mini Projects,Coding,Samir Haddad,55
+11,Business English Express,Language,Fiona Clarke,70

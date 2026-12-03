@@ -1,0 +1,76 @@
+# problems/pyi-numpy-pipeline/quizzes/pyi-numpy-pipeline-quiz-2.yaml
+slug: pyi-numpy-pipeline-quiz-2
+title: 'Practice: a mini pipeline'
+title_vi: 'Luyện tập: một pipeline nhỏ'
+questions:
+- kind: order
+  prompt: Order the steps of the cold-chain pipeline.
+  prompt_vi: Sắp xếp các bước của pipeline chuỗi lạnh.
+  items:
+  - Load the raw readings
+  - Mark missing temperatures as NaN
+  - Group readings by warehouse
+  - Compute KPIs with masks and NaN-aware functions
+  - Report one sorted row per warehouse
+  code: false
+  explanation: Load → clean → group → compute → report.
+  explanation_vi: Load → làm sạch → gom nhóm → tính toán → báo cáo.
+  items_vi:
+  - Nạp số đo thô
+  - Đánh dấu nhiệt độ thiếu là NaN
+  - Gom số đo theo kho
+  - Tính KPI bằng mặt nạ và hàm xử lý NaN
+  - Báo cáo mỗi kho một dòng đã sắp xếp
+- kind: order
+  prompt: Order the lines of a warehouse summary.
+  prompt_vi: Sắp xếp các dòng tóm tắt một kho.
+  items:
+  - 'def summary(arr):'
+  - '    missing = int(np.isnan(arr).sum())'
+  - '    ok = arr[~np.isnan(arr)]'
+  - '    alerts = int(((ok < 2) | (ok > 8)).sum())'
+  - '    return (missing, round(float(ok.mean()), 2), alerts)'
+  code: true
+  explanation: Count NaN, keep the available values, then compute on them.
+  explanation_vi: Đếm NaN, giữ giá trị có sẵn, rồi tính trên chúng.
+- prompt: '`np.where(t > 8, ''warning'', ''ok'')` returns'
+  prompt_vi: '`np.where(t > 8, ''warning'', ''ok'')` trả về'
+  options:
+  - one label
+  - an array of labels
+  - the indexes above 8
+  - True / False
+  options_vi:
+  - một nhãn
+  - một mảng nhãn
+  - các chỉ số trên 8
+  - True / False
+  answer: 1
+  explanation: One label per element.
+  explanation_vi: Mỗi phần tử một nhãn.
+- prompt: '`(np.array([1, 5, 9]) > 4).sum()` returns:'
+  prompt_vi: '`(np.array([1, 5, 9]) > 4).sum()` trả về:'
+  options: &id001
+  - '2'
+  - '14'
+  - '3'
+  - 'True'
+  options_vi: *id001
+  answer: 0
+  explanation: 'True counts as 1: two values are above 4.'
+  explanation_vi: 'True tính là 1: có hai giá trị lớn hơn 4.'
+- prompt: 'Nested labels: which condition must be checked first?'
+  prompt_vi: 'Gắn nhãn lồng nhau: điều kiện nào phải kiểm trước?'
+  options:
+  - the most common
+  - the most severe (alert)
+  - ok
+  - any order works
+  options_vi:
+  - phổ biến nhất
+  - nghiêm trọng nhất (alert)
+  - ok
+  - thứ tự nào cũng được
+  answer: 1
+  explanation: An alert reading is also outside 2-8; checking warning first would hide it.
+  explanation_vi: Số đo alert cũng nằm ngoài 2-8; kiểm warning trước sẽ che mất nó.

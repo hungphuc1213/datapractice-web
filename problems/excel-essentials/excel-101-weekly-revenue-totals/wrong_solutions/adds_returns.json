@@ -1,0 +1,8 @@
+{
+  "bug": "Adds the returns to the net revenue -> refunds must be subtracted",
+  "bug_vi": "Cộng tiền hoàn trả vào doanh thu thuần -> tiền hoàn trả phải bị trừ",
+  "A2": "=SUM(weekly_sales!B2:B9)",
+  "B2": "=SUM(weekly_sales!C2:C9)",
+  "C2": "=SUM(weekly_sales!D2:D9)",
+  "D2": "=A2+B2+C2"
+}

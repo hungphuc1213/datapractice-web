@@ -1,0 +1,24 @@
+slug: python-982-pearson-vs-spearman-outlier
+title: "Pearson or Spearman When There Is an Outlier"
+title_vi: "Pearson hay Spearman khi dữ liệu có outlier"
+type: python
+difficulty: medium
+tags: [correlation, spearman, outliers, rank]
+timeout_s: 10
+tables:
+  stores:
+    store_id: INTEGER
+    staff: INTEGER
+    revenue: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

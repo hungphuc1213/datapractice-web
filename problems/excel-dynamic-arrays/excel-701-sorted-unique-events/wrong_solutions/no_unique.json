@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts the column without UNIQUE -> every event appears once per order",
+  "bug_vi": "Sắp xếp cột mà không có UNIQUE -> mỗi sự kiện xuất hiện một lần cho mỗi đơn",
+  "A2": "=SORT(sales!B2:B21)"
+}

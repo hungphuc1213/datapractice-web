@@ -1,0 +1,81 @@
+# problems/kpi-metric-frameworks/quizzes/kpi-metric-frameworks-quiz-2.yaml
+slug: kpi-metric-frameworks-quiz-2
+title: 'North Star, inputs & guardrails: applied cases'
+title_vi: 'North Star, input & guardrail: tình huống'
+questions:
+- prompt: A video app proposes "total minutes watched" as its North Star. Which risk should you raise first?
+  prompt_vi: Một app video đề xuất "tổng số phút xem" làm North Star. Rủi ro nào cần nêu đầu tiên?
+  options:
+  - It can be inflated with aggressive autoplay without users getting more value
+  - It cannot be measured
+  - It is a financial metric
+  - It changes too slowly
+  options_vi:
+  - Nó có thể bị thổi phồng bằng autoplay dồn dập mà người dùng không nhận thêm giá trị
+  - Nó không đo được
+  - Nó là chỉ số tài chính
+  - Nó thay đổi quá chậm
+  answer: 0
+  explanation: A North Star that can rise while value falls is the wrong one. Restricting it to paying subscribers or to intentional plays reduces the risk.
+  explanation_vi: North Star có thể tăng trong khi giá trị giảm là North Star sai. Giới hạn ở thuê bao trả phí hoặc lượt xem chủ động sẽ giảm rủi ro này.
+- prompt: Marketing wants to raise orders with deeper discounts. Which guardrail should be agreed before launch?
+  prompt_vi: Marketing muốn tăng số đơn bằng cách giảm giá sâu hơn. Nên thống nhất guardrail nào trước khi triển khai?
+  options:
+  - Gross margin per order
+  - Number of banners designed
+  - Website page views
+  - Number of discount codes created
+  options_vi:
+  - Biên lợi nhuận gộp mỗi đơn
+  - Số banner đã thiết kế
+  - Lượt xem trang web
+  - Số mã giảm giá đã tạo
+  answer: 0
+  explanation: Discounts can buy orders at a loss; margin per order shows whether the extra orders are worth it.
+  explanation_vi: Giảm giá có thể "mua" thêm đơn bằng cách chịu lỗ; biên lợi nhuận mỗi đơn cho thấy các đơn tăng thêm có đáng không.
+- prompt: 'Every department proposes its own "North Star": revenue, NPS, uptime and headcount. What is the problem?'
+  prompt_vi: 'Mỗi phòng ban đề xuất một "North Star" riêng: doanh thu, NPS, uptime và số nhân sự. Vấn đề ở đây là gì?'
+  options:
+  - This is a list of KPIs, not a single North Star that aligns everyone
+  - Four North Stars are always better than one
+  - NPS cannot be measured
+  - Uptime is a vanity metric
+  options_vi:
+  - Đây là danh sách KPI, không phải một North Star duy nhất giúp mọi người cùng hướng
+  - Bốn North Star luôn tốt hơn một
+  - NPS không đo được
+  - Uptime là vanity metric
+  answer: 0
+  explanation: The North Star aligns teams around one expression of customer value; the other numbers stay as KPIs or guardrails.
+  explanation_vi: North Star giúp các team cùng hướng về một thước đo giá trị khách hàng; các con số còn lại giữ vai trò KPI hoặc guardrail.
+- prompt: An A/B test variant raises checkout conversion by 4% but also raises the refund rate from 2% to 5%. How should you report it?
+  prompt_vi: Một phiên bản trong A/B test tăng checkout conversion thêm 4% nhưng cũng làm tỷ lệ hoàn tiền tăng từ 2% lên 5%. Nên báo cáo thế nào?
+  options:
+  - 'Not a clear win: the refund-rate guardrail was broken, so evaluate net impact before shipping'
+  - A clear win, ship it
+  - Ignore refunds, they are not part of the test
+  - Stop the test and delete the data
+  options_vi:
+  - 'Chưa phải thắng rõ ràng: guardrail tỷ lệ hoàn tiền đã bị vi phạm, cần đánh giá tác động ròng trước khi triển khai'
+  - Thắng rõ ràng, triển khai luôn
+  - Bỏ qua hoàn tiền vì không thuộc thử nghiệm
+  - Dừng thử nghiệm và xóa dữ liệu
+  answer: 0
+  explanation: A variant that wins the main metric while breaking a guardrail is not a win until the net effect is positive.
+  explanation_vi: Một phiên bản thắng ở metric chính nhưng vi phạm guardrail chưa thể coi là thắng cho tới khi tác động ròng dương.
+- kind: order
+  prompt: Order the metric hierarchy from the broadest level to the most operational level.
+  prompt_vi: Sắp xếp hệ thống phân cấp metric từ cấp rộng nhất đến cấp vận hành nhất.
+  items:
+  - North Star Metric
+  - Input metrics of a product area
+  - A team's OMTM
+  - Daily operational metrics
+  code: false
+  explanation: The company North Star is decomposed into input metrics; each team focuses on one OMTM and watches operational metrics daily.
+  explanation_vi: North Star của công ty được phân rã thành input metric; mỗi team tập trung vào một OMTM và theo dõi metric vận hành hằng ngày.
+  items_vi:
+  - North Star Metric
+  - Input metric của một mảng sản phẩm
+  - OMTM của một team
+  - Metric vận hành hằng ngày

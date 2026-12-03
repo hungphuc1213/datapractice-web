@@ -1,0 +1,3 @@
+{
+  "A2": "=LET(e,SORT(UNIQUE(sales!B2:B21)),HSTACK(e,SUMIFS(sales!E2:E21,sales!B2:B21,e)))"
+}

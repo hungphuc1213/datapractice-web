@@ -1,0 +1,80 @@
+# problems/story-visual-storytelling/quizzes/story-visual-storytelling-quiz-1.yaml
+slug: story-visual-storytelling-quiz-1
+title: Visual storytelling
+title_vi: Visual storytelling
+questions:
+- prompt: 'To focus attention on one line in a chart with 6 lines:'
+  prompt_vi: 'Để hướng sự chú ý vào một đường trong biểu đồ có 6 đường:'
+  options:
+  - Use 6 bright colours
+  - Colour it and make the others grey
+  - Make it 3-D
+  - Add a legend
+  options_vi:
+  - Dùng 6 màu sáng
+  - Tô màu đường đó, các đường khác màu xám
+  - Làm 3D
+  - Thêm chú giải
+  answer: 1
+  explanation: 'The correct answer is: Colour it and make the others grey.'
+  explanation_vi: 'Đáp án đúng: Tô màu đường đó, các đường khác màu xám.'
+- prompt: Which is a message title?
+  prompt_vi: Đâu là tiêu đề thông điệp?
+  options:
+  - Revenue by month, 2026
+  - Revenue recovered in June after two months of decline
+  - Chart 3
+  - Monthly data
+  options_vi:
+  - Doanh thu theo tháng, 2026
+  - Doanh thu phục hồi trong tháng 6 sau hai tháng giảm
+  - Biểu đồ 3
+  - Dữ liệu tháng
+  answer: 1
+  explanation: 'The correct answer is: Revenue recovered in June after two months of decline.'
+  explanation_vi: 'Đáp án đúng: Doanh thu phục hồi trong tháng 6 sau hai tháng giảm.'
+- prompt: Which element is clutter to remove first?
+  prompt_vi: 'Thành phần rối mắt nên bỏ trước tiên:'
+  options:
+  - Data labels on the key point
+  - Heavy background grid and 3-D effect
+  - The title
+  - The axis of the key metric
+  options_vi:
+  - Nhãn dữ liệu ở điểm quan trọng
+  - Lưới nền đậm và hiệu ứng 3D
+  - Tiêu đề
+  - Trục của metric chính
+  answer: 1
+  explanation: 'The correct answer is: Heavy background grid and 3-D effect.'
+  explanation_vi: 'Đáp án đúng: Lưới nền đậm và hiệu ứng 3D.'
+- prompt: 'A bar chart''s y-axis starts at 95 instead of 0. Effect:'
+  prompt_vi: 'Trục y của biểu đồ cột bắt đầu từ 95 thay vì 0. Tác động:'
+  options:
+  - More honest
+  - Small differences look huge
+  - No effect
+  - Easier to read
+  options_vi:
+  - Trung thực hơn
+  - Khác biệt nhỏ trông rất lớn
+  - Không ảnh hưởng
+  - Dễ đọc hơn
+  answer: 1
+  explanation: 'The correct answer is: Small differences look huge.'
+  explanation_vi: 'Đáp án đúng: Khác biệt nhỏ trông rất lớn.'
+- prompt: 'Annotations are most useful to:'
+  prompt_vi: 'Chú thích hữu ích nhất để:'
+  options:
+  - Fill empty space
+  - Explain a spike or event right where it happens
+  - Repeat the title
+  - Show the data source only
+  options_vi:
+  - Lấp chỗ trống
+  - Giải thích điểm đột biến hoặc sự kiện ngay tại chỗ
+  - Lặp lại tiêu đề
+  - Chỉ ghi nguồn dữ liệu
+  answer: 1
+  explanation: 'The correct answer is: Explain a spike or event right where it happens.'
+  explanation_vi: 'Đáp án đúng: Giải thích điểm đột biến hoặc sự kiện ngay tại chỗ.'

@@ -1,0 +1,80 @@
+# problems/fnd-data-types/quizzes/fnd-data-types-quiz.yaml
+slug: fnd-data-types-quiz
+title: Classify the data
+title_vi: Phân loại dữ liệu
+questions:
+- prompt: Customer reviews written as free text are…
+  prompt_vi: Đánh giá của khách hàng viết dạng văn bản tự do là dữ liệu…
+  options:
+  - semi-structured
+  - ordinal
+  - unstructured
+  - structured
+  options_vi:
+  - bán cấu trúc
+  - thứ bậc
+  - phi cấu trúc
+  - có cấu trúc
+  answer: 2
+  explanation: Free text has no predefined fields, so it is unstructured.
+  explanation_vi: Văn bản tự do không có trường định sẵn nên là phi cấu trúc.
+- prompt: 'An app event stored as JSON `{"event": "login", "device": "ios"}` is…'
+  prompt_vi: 'Một event của app lưu dạng JSON `{"event": "login", "device": "ios"}` là dữ liệu…'
+  options:
+  - continuous
+  - structured
+  - unstructured
+  - semi-structured
+  options_vi:
+  - liên tục
+  - có cấu trúc
+  - phi cấu trúc
+  - bán cấu trúc
+  answer: 3
+  explanation: 'JSON has keys but no fixed table shape: semi-structured.'
+  explanation_vi: 'JSON có key nhưng không có hình dạng bảng cố định: bán cấu trúc.'
+- prompt: Membership tier (Silver, Gold, Platinum) is measured on which level?
+  prompt_vi: Hạng thành viên (Silver, Gold, Platinum) thuộc thang đo nào?
+  options:
+  - Nominal
+  - Ordinal
+  - Discrete
+  - Continuous
+  options_vi:
+  - Nominal
+  - Ordinal
+  - Discrete
+  - Continuous
+  answer: 1
+  explanation: Categories with a natural order are ordinal.
+  explanation_vi: Các nhóm có thứ tự tự nhiên thuộc thang ordinal.
+- prompt: Which column is quantitative?
+  prompt_vi: Cột nào là định lượng?
+  options:
+  - delivery_minutes = 37.5
+  - phone = 0909123456
+  - customer_id = 10234
+  - postcode = 700000
+  options_vi:
+  - delivery_minutes = 37.5
+  - phone = 0909123456
+  - customer_id = 10234
+  - postcode = 700000
+  answer: 0
+  explanation: IDs, postcodes and phone numbers are labels written with digits. Delivery time is a real measurement.
+  explanation_vi: ID, mã bưu chính và số điện thoại là nhãn viết bằng chữ số. Thời gian giao hàng mới là số đo thật.
+- prompt: Sales data that a brand selling on your platform shares directly with you is…
+  prompt_vi: Dữ liệu bán hàng mà một thương hiệu bán trên sàn của bạn chia sẻ trực tiếp cho bạn là…
+  options:
+  - third-party data
+  - unstructured data
+  - first-party data
+  - second-party data
+  options_vi:
+  - third-party data
+  - dữ liệu phi cấu trúc
+  - first-party data
+  - second-party data
+  answer: 3
+  explanation: A partner's own data shared with you is second-party.
+  explanation_vi: Dữ liệu của chính đối tác chia sẻ cho bạn là second-party.

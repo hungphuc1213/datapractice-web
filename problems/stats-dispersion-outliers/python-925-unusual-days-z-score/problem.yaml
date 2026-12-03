@@ -1,0 +1,24 @@
+slug: python-925-unusual-days-z-score
+title: "Flag Unusual Revenue Days with z-scores per Store"
+title_vi: "Gắn cờ ngày doanh thu bất thường bằng z-score theo cửa hàng"
+type: python
+difficulty: medium
+tags: [z-score, outliers, transform]
+timeout_s: 10
+tables:
+  daily_revenue:
+    store: TEXT
+    date: DATE
+    revenue_m: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

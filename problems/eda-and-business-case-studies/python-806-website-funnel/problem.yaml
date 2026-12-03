@@ -1,0 +1,24 @@
+slug: python-806-website-funnel
+title: "Website Conversion Funnel"
+title_vi: "Phễu chuyển đổi website"
+type: python
+difficulty: medium
+tags: [funnel, nunique, shift]
+timeout_s: 10
+tables:
+  events:
+    user_id: INTEGER
+    event_name: TEXT
+    event_time: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

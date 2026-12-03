@@ -1,0 +1,33 @@
+slug: python-842-extract-order-codes
+title: "Extract Order Codes With Regex"
+title_vi: "Trích xuất mã đơn bằng regex"
+type: python
+difficulty: easy
+tags:
+- regex
+timeout_s: 5
+tables:
+  messages:
+    message: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: order_codes
+    args:
+      messages: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

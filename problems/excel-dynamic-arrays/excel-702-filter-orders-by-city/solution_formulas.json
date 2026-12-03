@@ -1,0 +1,3 @@
+{
+  "A2": "=FILTER(sales!A2:E21,sales!C2:C21=settings!$A$2,\"None\")"
+}

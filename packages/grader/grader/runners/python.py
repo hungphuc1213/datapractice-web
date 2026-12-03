@@ -1,7 +1,10 @@
 # packages/grader/grader/runners/python.py
-"""Python runner: harness for `solve(df) -> pd.DataFrame` (architecture §7).
+"""Python runner: harness for `solve(<tables>) -> pd.DataFrame` (architecture §7).
 
-  - exactly one input table (multi-table signature is Open decision #3 -> NotImplementedError)
+  - input tables are passed as parameters named after the tables: `def solve(users, orders)`.
+    A problem with a single table also accepts any one parameter name: `def solve(df)`.
+    Tables the function does not ask for are not passed. (Decision 2026-11-17, Open decision #3.)
+  - tables are loaded like `pd.read_csv` would (grader.io.load_table_pandas)
   - SyntaxError or a banned import/builtin (static AST check) => CE
   - exception at import or inside solve(), missing solve, non-DataFrame result => RE
   - the DataFrame index is ignored; only columns are compared (call reset_index() to keep it)
@@ -13,6 +16,7 @@ sandbox (no network, read-only FS, non-root, resource limits).
 from __future__ import annotations
 
 import ast
+import inspect
 import signal
 import threading
 import traceback
@@ -23,7 +27,7 @@ from types import FrameType
 
 import pandas as pd
 
-from grader.io import load_table
+from grader.io import load_table_pandas
 from grader.normalize import normalize_frame
 from grader.runners import (
     MAX_OUTPUT_ROWS,
@@ -66,6 +70,10 @@ BANNED_CALLS: frozenset[str] = frozenset(
     {"__import__", "eval", "exec", "compile", "open", "input", "breakpoint", "globals", "vars"}
 )
 
+# Dunder methods learners legitimately call (super().__init__(...) in OOP exercises). Escape routes such as
+# __class__, __dict__, __globals__, __subclasses__, __builtins__ and __code__ stay blocked.
+SAFE_DUNDER_ATTRIBUTES = frozenset({"__init__", "__post_init__", "__repr__", "__str__", "__eq__", "__lt__", "__len__"})
+
 
 def check_python_source(code: str) -> ast.Module:
     """Parse learner code and reject banned imports/builtins. Raises UserCompileError."""
@@ -87,7 +95,8 @@ def check_python_source(code: str) -> ast.Module:
                 raise UserCompileError(f"Importing module '{module}' is not allowed in this problem.")
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in BANNED_CALLS:
             raise UserCompileError(f"Calling {node.func.id}() is not allowed in this problem.")
-        if isinstance(node, ast.Attribute) and node.attr.startswith("__") and node.attr.endswith("__"):
+        if (isinstance(node, ast.Attribute) and node.attr.startswith("__") and node.attr.endswith("__")
+                and node.attr not in SAFE_DUNDER_ATTRIBUTES):
             raise UserCompileError(f"Accessing attribute '{node.attr}' is not allowed.")
     return tree
 
@@ -127,6 +136,28 @@ def _format_exception(exc: BaseException) -> str:
     return f"{type(exc).__name__}{location}: {exc}"
 
 
+def solve_arguments(solve: object, tables: Mapping[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
+    """Map solve()'s parameters to input tables. Raises UserRuntimeError with a clear message."""
+    names = list(tables)
+    try:
+        params = list(inspect.signature(solve).parameters.values())  # type: ignore[arg-type]
+    except (TypeError, ValueError) as exc:
+        raise UserRuntimeError("solve must be a normal Python function: def solve(...):") from exc
+    kinds_ok = all(p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY) for p in params)
+    expected = f"def solve({', '.join(names)}):"
+    if not kinds_ok or not params:
+        raise UserRuntimeError(f"solve() must take the input tables as parameters: {expected}")
+    if len(names) == 1 and len(params) == 1 and params[0].kind is params[0].POSITIONAL_OR_KEYWORD:
+        return {params[0].name: tables[names[0]].copy()}
+    unknown = [p.name for p in params if p.name not in tables and p.default is p.empty]
+    if unknown:
+        raise UserRuntimeError(
+            f"solve() parameter(s) {', '.join(unknown)} do not match any input table. "
+            f"Name the parameters after the tables: {expected}"
+        )
+    return {p.name: tables[p.name].copy() for p in params if p.name in tables}
+
+
 def run_solve(
     code: str,
     tables: Mapping[str, Mapping[str, str]],
@@ -135,15 +166,9 @@ def run_solve(
     timeout_s: float | None = None,
     max_rows: int = MAX_OUTPUT_ROWS,
 ) -> pd.DataFrame:
-    """Load the single input table, run `solve(df)` and return the normalized result."""
+    """Load the input tables, run `solve(...)` and return the normalized result."""
     schema = validate_tables_schema({k: dict(v) for k, v in tables.items()})
-    if len(schema) != 1:
-        raise NotImplementedError(
-            "Python problems with more than one input table are not supported yet: the solve() "
-            "signature for multiple tables is Open decision #3 in architecture.md."
-        )
-    ((table, columns),) = schema.items()
-    df = load_table(Path(input_dir) / f"{table}.csv", columns)
+    frames = {name: load_table_pandas(Path(input_dir) / f"{name}.csv", columns) for name, columns in schema.items()}
 
     tree = check_python_source(code)
     compiled = compile(tree, "solution.py", "exec")
@@ -157,16 +182,29 @@ def run_solve(
             raise UserRuntimeError(_format_exception(exc)) from exc
         solve = namespace.get(SOLVE_FUNCTION)
         if not callable(solve):
-            raise UserRuntimeError("Function solve(df) was not found.")
+            raise UserRuntimeError(f"Function solve({', '.join(schema)}) was not found.")
+        kwargs = solve_arguments(solve, frames)
         try:
-            result = solve(df.copy())
+            result = solve(**kwargs)
         except UserTimeoutError:
             raise
         except (Exception, SystemExit) as exc:
             raise UserRuntimeError(_format_exception(exc)) from exc
 
+    if isinstance(result, pd.Series):
+        raise UserRuntimeError(
+            "solve() returned a pandas.Series. Return a DataFrame: use .reset_index() or .to_frame()."
+        )
     if not isinstance(result, pd.DataFrame):
-        raise UserRuntimeError(f"solve(df) must return a pandas.DataFrame, got {type(result).__name__}.")
+        raise UserRuntimeError(f"solve() must return a pandas.DataFrame, got {type(result).__name__}.")
     if len(result) > max_rows:
         raise OutputTooLargeError(f"output_too_large: the result has more than {max_rows} rows.")
-    return normalize_frame(result.reset_index(drop=True))
+    return normalize_frame(_flatten(result))
+
+
+def _flatten(result: pd.DataFrame) -> pd.DataFrame:
+    """Index is ignored (reset_index(drop=True)); MultiIndex columns become 'a_b' strings."""
+    out = result.reset_index(drop=True)
+    if isinstance(out.columns, pd.MultiIndex):
+        out.columns = ["_".join(str(x) for x in col if str(x) != "") for col in out.columns]
+    return out

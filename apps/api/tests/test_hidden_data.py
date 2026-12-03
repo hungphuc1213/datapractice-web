@@ -20,10 +20,34 @@ def test_openapi_has_no_forbidden_fields(anon: Any) -> None:
 
 @pytest.mark.parametrize(
     "path",
-    ["/api/topics", "/api/topics/joins-and-unions", "/api/problems", "/api/problems/sql-001-revenue",
-     "/api/problems/sql-001-revenue/visible-data", "/api/auth/me"],
+    [
+        "/api/topics",
+        "/api/topics/joins-and-unions",
+        "/api/problems",
+        "/api/problems/sql-001-revenue",
+        "/api/problems/sql-001-revenue/visible-data",
+        "/api/auth/me",
+    ],
 )
 def test_responses_contain_no_hidden_data(client: Any, path: str) -> None:
     body = client.get(path).text
     for value in FORBIDDEN_FIELDS + FORBIDDEN_VALUES:
         assert value not in body, f"{value!r} leaked by {path}"
+
+
+def test_public_samples_never_list_hidden_tests() -> None:
+    from app.services.catalog import public_samples
+
+    info = [
+        {"test_id": "visible", "hidden": False},
+        {"test_id": "sample_2", "hidden": False},
+        {"test_id": "sample_3", "hidden": False},
+        {"test_id": "hidden_1", "hidden": True},
+        {"test_id": "../evil", "hidden": False},
+        {"test_id": "no_flag"},  # missing flag = treated as hidden
+    ]
+    assert public_samples("problems/p/v1/visible/", info) == [
+        (2, "problems/p/v1/samples/sample_2/"),
+        (3, "problems/p/v1/samples/sample_3/"),
+    ]
+    assert public_samples("weird-key", info) == []

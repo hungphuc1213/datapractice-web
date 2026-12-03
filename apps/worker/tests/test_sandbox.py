@@ -22,6 +22,9 @@ class FakeContainer:
         self.attrs: dict[str, Any] = {"State": {"OOMKilled": scenario == "oom"}}
 
     def _out(self) -> Path:
+        if "mounts" in self.opts:  # volume mode: the test volume root is <tmp>/jobs
+            m = next(m for m in self.opts["mounts"] if m["Target"] == "/out")
+            return self.root / m["VolumeOptions"]["Subpath"]
         return next(Path(host) for host, bind in self.opts["volumes"].items() if bind["bind"] == "/out")
 
     def wait(self, timeout: float) -> dict[str, int]:
@@ -57,12 +60,14 @@ class FakeClient:
     def __init__(self, scenario: str) -> None:
         self.scenario = scenario
         self.created: list[FakeContainer] = []
+        self.root = Path("/")  # set by volume-mode tests
         self.containers = self
 
     def run(self, **opts: Any) -> FakeContainer:
         if self.scenario == "no_image":
             raise RuntimeError("image not found")
         container = FakeContainer(opts, self.scenario)
+        container.root = self.root
         self.created.append(container)
         return container
 
@@ -101,7 +106,15 @@ def test_container_options_lock_everything_down(lim: Any, dirs: tuple[Path, Path
 
 def test_unknown_problem_type_has_no_sandbox() -> None:
     with pytest.raises(NotImplementedError):
-        limits_for("excel", 3, WorkerSettings(database_url="postgresql://x/y"))
+        limits_for("r", 3, WorkerSettings(database_url="postgresql://x/y"))
+
+
+def test_excel_sandbox_limits() -> None:
+    settings = WorkerSettings(database_url="postgresql://x/y")
+    lim = limits_for("excel", 3, settings)
+    assert lim.image == settings.sandbox_image_excel == "practice-sandbox-excel:latest"
+    assert lim.overhead_s == settings.sandbox_overhead_s_excel
+    assert lim.tmp_mb == settings.sandbox_tmp_mb_excel
 
 
 @pytest.mark.parametrize(
@@ -133,3 +146,51 @@ def test_outcomes(
 def test_docker_failure_is_system_error(lim: Any, dirs: tuple[Path, Path, Path]) -> None:
     result = DockerSandbox(FakeClient("no_image")).run("sql", *dirs, lim)
     assert result.status == "se" and result.error is None
+
+
+def test_volume_mode_mounts_only_this_jobs_subpaths(lim: Any, tmp_path: Path) -> None:
+    root = tmp_path / "jobs"
+    job, data, out = root / "grade-1" / "job", root / "grade-1" / "data", root / "grade-1" / "out"
+    for d in (job, data):
+        d.mkdir(parents=True)
+    opts = container_options("sql", job, data, out, lim, volume="practice-jobs", volume_root=root)
+    assert "volumes" not in opts
+    assert opts["mounts"] == [
+        {
+            "Type": "volume",
+            "Source": "practice-jobs",
+            "Target": "/job",
+            "ReadOnly": True,
+            "VolumeOptions": {"Subpath": "grade-1/job"},
+        },
+        {
+            "Type": "volume",
+            "Source": "practice-jobs",
+            "Target": "/data",
+            "ReadOnly": True,
+            "VolumeOptions": {"Subpath": "grade-1/data"},
+        },
+        {
+            "Type": "volume",
+            "Source": "practice-jobs",
+            "Target": "/out",
+            "ReadOnly": False,
+            "VolumeOptions": {"Subpath": "grade-1/out"},
+        },
+    ]
+
+
+def test_volume_mode_stages_input_outside_the_volume(lim: Any, tmp_path: Path) -> None:
+    root = tmp_path / "jobs"
+    job, out = root / "grade-1" / "job", root / "grade-1" / "out-visible"
+    job.mkdir(parents=True)
+    grading = tmp_path / "grading" / "visible"  # e.g. GRADING_DATA_DIR, not inside the volume
+    grading.mkdir(parents=True)
+    (grading / "t.csv").write_text("id\n1\n")
+    client = FakeClient("ok")
+    client.root = root
+    result = DockerSandbox(client, volume="practice-jobs", volume_root=root).run("sql", job, grading, out, lim)
+    assert result.status == "ok"
+    data_mount = client.created[0].opts["mounts"][1]
+    assert data_mount["Target"] == "/data" and data_mount["VolumeOptions"]["Subpath"].startswith("grade-1/data-")
+    assert not list((root / "grade-1").glob("data-*"))  # staged copy removed afterwards

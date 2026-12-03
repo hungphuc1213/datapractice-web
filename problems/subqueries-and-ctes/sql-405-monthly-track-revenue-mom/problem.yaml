@@ -1,0 +1,29 @@
+slug: sql-405-monthly-track-revenue-mom
+title: "MoM Revenue Growth by Track"
+title_vi: "Tăng trưởng doanh thu MoM theo mảng"
+type: sql
+difficulty: hard
+tags: [multiple-cte, lag, generate-series, date-functions]
+dialect: postgres
+timeout_s: 5
+tables:
+  enrollments:
+    enrollment_id: INTEGER
+    learner_id: INTEGER
+    course_id: INTEGER
+    track: TEXT
+    paid_amount: INTEGER
+    enrolled_on: DATE
+    status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

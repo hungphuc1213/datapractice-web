@@ -1,0 +1,7 @@
+{
+  "bug": "Divides the total by the top 3 -> the share is top 3 ÷ total (below 1)",
+  "bug_vi": "Lấy tổng chia cho top 3 -> tỷ trọng là top 3 ÷ tổng (nhỏ hơn 1)",
+  "A2": "=LARGE(stores!$C$2:$C$9,1)+LARGE(stores!$C$2:$C$9,2)+LARGE(stores!$C$2:$C$9,3)",
+  "B2": "=SUM(stores!$C$2:$C$9)",
+  "C2": "=ROUND(B2/A2,4)"
+}

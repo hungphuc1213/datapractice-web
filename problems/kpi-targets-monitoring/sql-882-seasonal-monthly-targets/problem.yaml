@@ -1,0 +1,39 @@
+slug: sql-882-seasonal-monthly-targets
+title: Monthly Targets from Last Year's Seasonality
+title_vi: Target tháng theo mùa vụ năm trước
+type: sql
+difficulty: medium
+tags:
+- kpi
+- target-setting
+- seasonality
+- window-function
+dialect: postgres
+timeout_s: 5
+tables:
+  sales_2025:
+    month: DATE
+    revenue: BIGINT
+  annual_target:
+    year: INTEGER
+    target: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

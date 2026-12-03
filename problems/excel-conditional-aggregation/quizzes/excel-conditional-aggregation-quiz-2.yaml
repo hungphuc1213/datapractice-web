@@ -1,0 +1,76 @@
+# problems/excel-conditional-aggregation/quizzes/excel-conditional-aggregation-quiz-2.yaml
+slug: excel-conditional-aggregation-quiz-2
+title: Cross-tabs, dates & OR
+title_vi: Bảng chéo, ngày & HOẶC
+questions:
+- prompt: In a cross-tab (regions in column A, product lines in row 1) which criteria pair goes in B2 before filling right and down?
+  prompt_vi: Trong bảng chéo (vùng ở cột A, dòng sản phẩm ở dòng 1), cặp điều kiện nào đặt ở B2 trước khi kéo sang phải và xuống?
+  options:
+  - A2 and B1
+  - $A$2 and $B$1
+  - $A2 and B$1
+  - A$2 and $B1
+  options_vi:
+  - A2 và B1
+  - $A$2 và $B$1
+  - $A2 và B$1
+  - A$2 và $B1
+  answer: 2
+  explanation: The region label must stay in column A ($A2) and the product label in row 1 (B$1).
+  explanation_vi: Nhãn vùng phải nằm yên ở cột A ($A2) và nhãn sản phẩm ở dòng 1 (B$1).
+- prompt: A2 holds 2026-02-01. Which pair of criteria selects every date of February 2026?
+  prompt_vi: A2 chứa 2026-02-01. Cặp điều kiện nào chọn mọi ngày của tháng 2/2026?
+  options:
+  - '">"&A2 and "<"&EOMONTH(A2,0)'
+  - '">="&A2 and "<="&EOMONTH(A2,0)'
+  - '">="&A2 and "<="&A2+30'
+  - '"="&MONTH(A2)'
+  options_vi:
+  - '">"&A2 và "<"&EOMONTH(A2,0)'
+  - '">="&A2 và "<="&EOMONTH(A2,0)'
+  - '">="&A2 và "<="&A2+30'
+  - '"="&MONTH(A2)'
+  answer: 1
+  explanation: Both ends are included; EOMONTH gives the 28th here, A2+30 would run into March.
+  explanation_vi: Tính cả hai đầu; EOMONTH cho ngày 28 ở đây, còn A2+30 sẽ lấn sang tháng 3.
+- prompt: What does =SUMIFS(H:H,C:C,"North",C:C,"East") return?
+  prompt_vi: =SUMIFS(H:H,C:C,"North",C:C,"East") trả về gì?
+  options:
+  - Revenue of North and East
+  - Revenue of North only
+  - '0'
+  - '#VALUE!'
+  options_vi:
+  - Doanh thu của North và East
+  - Chỉ doanh thu North
+  - '0'
+  - '#VALUE!'
+  answer: 2
+  explanation: Both conditions must hold on the same row; no row is in two regions. Add two SUMIFS instead.
+  explanation_vi: Hai điều kiện phải đúng trên cùng một dòng; không dòng nào thuộc hai vùng. Hãy cộng hai SUMIFS.
+- prompt: Shares by region must add up to 100%. Kept sales exclude returns. Which denominator is right?
+  prompt_vi: Tỷ trọng theo vùng phải cộng lại bằng 100%. Doanh thu giữ lại loại hàng trả. Mẫu số nào đúng?
+  options: &id001
+  - SUM(H2:H31)
+  - SUMIFS(H2:H31,J2:J31,"No")
+  - COUNTIFS(J2:J31,"No")
+  - SUMIFS(H2:H31,C2:C31,$A2)
+  options_vi: *id001
+  answer: 1
+  explanation: The denominator uses the same filter as the numerators (kept sales) and no region condition.
+  explanation_vi: Mẫu số dùng cùng bộ lọc với tử số (giao dịch giữ lại) và không có điều kiện vùng.
+- prompt: MINIFS(H2:H31,E2:E31,"Shoes") should ignore returned sales. What do you add?
+  prompt_vi: MINIFS(H2:H31,E2:E31,"Shoes") cần bỏ qua giao dịch bị trả. Bạn thêm gì?
+  options:
+  - ',J2:J31,"No"'
+  - ',J2:J31,"Yes"'
+  - -J2:J31
+  - Nothing, MINIFS ignores returns
+  options_vi:
+  - ',J2:J31,"No"'
+  - ',J2:J31,"Yes"'
+  - -J2:J31
+  - Không cần, MINIFS tự bỏ hàng trả
+  answer: 0
+  explanation: Add a criteria pair on the returned column, equal to "No".
+  explanation_vi: Thêm một cặp điều kiện trên cột returned, bằng "No".

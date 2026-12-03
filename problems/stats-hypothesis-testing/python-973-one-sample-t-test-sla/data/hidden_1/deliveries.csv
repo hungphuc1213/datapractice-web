@@ -1,0 +1,185 @@
+delivery_id,city,minutes
+1,Da Nang,16.7
+2,Da Nang,23.7
+3,Da Nang,35.2
+4,Da Nang,30.5
+5,Da Nang,33.3
+6,Da Nang,27.2
+7,Da Nang,32.9
+8,Da Nang,40.7
+9,Da Nang,37.5
+10,Da Nang,43.2
+11,Da Nang,27.0
+12,Da Nang,25.1
+13,Da Nang,42.2
+14,Da Nang,43.1
+15,Da Nang,31.7
+16,Da Nang,51.9
+17,Da Nang,35.9
+18,Da Nang,35.3
+19,Da Nang,46.6
+20,Da Nang,29.9
+21,Da Nang,25.0
+22,Da Nang,23.6
+23,Da Nang,26.3
+24,Da Nang,21.5
+25,Da Nang,21.1
+26,Da Nang,44.2
+27,Da Nang,36.9
+28,Da Nang,21.2
+29,Da Nang,15.8
+30,Da Nang,37.2
+31,Da Nang,31.6
+32,Da Nang,37.5
+33,Da Nang,28.4
+34,Da Nang,36.4
+35,Da Nang,20.7
+36,Da Nang,30.2
+37,Da Nang,30.5
+38,Da Nang,26.2
+39,Da Nang,30.3
+40,Da Nang,20.1
+41,Da Nang,30.7
+42,Da Nang,40.3
+43,Da Nang,32.2
+44,Da Nang,21.3
+45,Da Nang,39.8
+46,Da Nang,26.1
+47,Hanoi,29.4
+48,Hanoi,14.9
+49,Hanoi,25.3
+50,Hanoi,27.0
+51,Hanoi,32.9
+52,Hanoi,35.0
+53,Hanoi,29.7
+54,Hanoi,27.1
+55,Hanoi,17.6
+56,Hanoi,40.0
+57,Hanoi,24.5
+58,Hanoi,33.1
+59,Hanoi,31.5
+60,Hanoi,34.6
+61,Hanoi,29.5
+62,Hanoi,26.0
+63,Hanoi,25.9
+64,Hanoi,35.7
+65,Hanoi,22.4
+66,Hanoi,27.4
+67,Hanoi,35.6
+68,Hanoi,23.9
+69,Hanoi,29.1
+70,Hanoi,21.5
+71,Hanoi,28.7
+72,Hanoi,28.3
+73,Hanoi,34.4
+74,Hanoi,33.5
+75,Hanoi,27.6
+76,Hanoi,27.6
+77,Hanoi,23.1
+78,Hanoi,38.6
+79,Hanoi,31.3
+80,Hanoi,30.0
+81,Hanoi,24.8
+82,Hanoi,34.9
+83,Hanoi,36.9
+84,Hanoi,24.0
+85,Hanoi,16.6
+86,Hanoi,23.6
+87,Hanoi,37.0
+88,Hanoi,33.7
+89,Hanoi,22.8
+90,Hanoi,42.6
+91,Hanoi,30.1
+92,Hanoi,36.1
+93,HCMC,35.7
+94,HCMC,29.1
+95,HCMC,24.9
+96,HCMC,39.9
+97,HCMC,32.5
+98,HCMC,29.2
+99,HCMC,45.8
+100,HCMC,38.0
+101,HCMC,37.1
+102,HCMC,36.5
+103,HCMC,39.8
+104,HCMC,24.7
+105,HCMC,27.5
+106,HCMC,23.9
+107,HCMC,45.3
+108,HCMC,23.8
+109,HCMC,29.9
+110,HCMC,30.7
+111,HCMC,40.9
+112,HCMC,31.2
+113,HCMC,27.2
+114,HCMC,23.7
+115,HCMC,23.8
+116,HCMC,33.9
+117,HCMC,27.3
+118,HCMC,40.6
+119,HCMC,37.9
+120,HCMC,35.7
+121,HCMC,24.0
+122,HCMC,24.3
+123,HCMC,38.9
+124,HCMC,33.6
+125,HCMC,32.0
+126,HCMC,21.6
+127,HCMC,29.8
+128,HCMC,26.1
+129,HCMC,26.7
+130,HCMC,34.9
+131,HCMC,27.1
+132,HCMC,19.9
+133,HCMC,30.1
+134,HCMC,35.0
+135,HCMC,24.7
+136,HCMC,34.2
+137,HCMC,34.2
+138,HCMC,35.6
+139,Hue,35.6
+140,Hue,14.0
+141,Hue,19.3
+142,Hue,19.8
+143,Hue,28.2
+144,Hue,25.7
+145,Hue,30.3
+146,Hue,41.4
+147,Hue,34.4
+148,Hue,31.2
+149,Hue,40.4
+150,Hue,25.3
+151,Hue,40.2
+152,Hue,32.9
+153,Hue,23.5
+154,Hue,30.8
+155,Hue,24.7
+156,Hue,27.0
+157,Hue,23.2
+158,Hue,37.0
+159,Hue,35.2
+160,Hue,31.3
+161,Hue,34.6
+162,Hue,33.2
+163,Hue,15.1
+164,Hue,33.0
+165,Hue,31.4
+166,Hue,32.9
+167,Hue,33.8
+168,Hue,22.5
+169,Hue,26.7
+170,Hue,23.5
+171,Hue,31.9
+172,Hue,20.8
+173,Hue,32.7
+174,Hue,23.1
+175,Hue,38.4
+176,Hue,26.4
+177,Hue,30.7
+178,Hue,26.9
+179,Hue,34.4
+180,Hue,28.0
+181,Hue,33.4
+182,Hue,24.6
+183,Hue,22.5
+184,Hue,35.3

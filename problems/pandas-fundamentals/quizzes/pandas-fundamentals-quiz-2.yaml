@@ -1,0 +1,80 @@
+# problems/pandas-fundamentals/quizzes/pandas-fundamentals-quiz-2.yaml
+slug: pandas-fundamentals-quiz-2
+title: Columns, sorting & dates
+title_vi: Cột mới, sắp xếp & ngày tháng
+questions:
+- prompt: '`df[''total''] = df[''price''] * df[''qty'']` is…'
+  prompt_vi: '`df[''total''] = df[''price''] * df[''qty'']` là…'
+  options:
+  - a slow row loop
+  - a vectorized column operation
+  - invalid pandas
+  - only valid for integers
+  options_vi:
+  - vòng lặp từng dòng, chậm
+  - phép tính vectorized trên cả cột
+  - pandas không hợp lệ
+  - chỉ đúng với số nguyên
+  answer: 1
+  explanation: Arithmetic between Series is element-wise and needs no loop.
+  explanation_vi: Phép tính giữa các Series thực hiện theo từng phần tử, không cần vòng lặp.
+- prompt: Prices 90, 80, 80, 70. `df.nlargest(2, 'price', keep='all')` returns how many rows?
+  prompt_vi: Giá 90, 80, 80, 70. `df.nlargest(2, 'price', keep='all')` trả về bao nhiêu dòng?
+  options:
+  - '2'
+  - '3'
+  - '4'
+  - '1'
+  options_vi:
+  - '2'
+  - '3'
+  - '4'
+  - '1'
+  answer: 1
+  explanation: keep='all' keeps every row tied with the 2nd value (both 80s).
+  explanation_vi: keep='all' giữ mọi dòng bằng giá trị thứ 2 (cả hai số 80).
+- prompt: 'Sort by category A→Z, then price high→low:'
+  prompt_vi: 'Sắp category A→Z, rồi price cao→thấp:'
+  options:
+  - sort_values(['category','price'], ascending=False)
+  - sort_values(['category','price'], ascending=[True, False])
+  - sort_values('category').sort_values('price')
+  - sort_index()
+  options_vi:
+  - sort_values(['category','price'], ascending=False)
+  - sort_values(['category','price'], ascending=[True, False])
+  - sort_values('category').sort_values('price')
+  - sort_index()
+  answer: 1
+  explanation: Pass one direction per column. Two separate sorts lose the first order.
+  explanation_vi: Truyền một chiều cho mỗi cột. Sắp hai lần riêng biệt sẽ mất thứ tự lần đầu.
+- prompt: ordered_at is text like '2026-02-05 10:00'. Before filtering by date you should…
+  prompt_vi: ordered_at là chuỗi kiểu '2026-02-05 10:00'. Trước khi lọc theo ngày bạn nên…
+  options:
+  - nothing
+  - pd.to_datetime(df.ordered_at)
+  - df.ordered_at.astype(int)
+  - df.ordered_at.str.len()
+  options_vi:
+  - không cần gì
+  - pd.to_datetime(df.ordered_at)
+  - df.ordered_at.astype(int)
+  - df.ordered_at.str.len()
+  answer: 1
+  explanation: Convert to datetime so comparisons and .dt accessors work on real dates.
+  explanation_vi: Chuyển sang datetime để phép so sánh và .dt chạy trên ngày thật.
+- prompt: price / calories where calories = 0 gives…
+  prompt_vi: price / calories khi calories = 0 cho ra…
+  options:
+  - '0'
+  - NaN
+  - inf
+  - an exception
+  options_vi:
+  - '0'
+  - NaN
+  - inf
+  - lỗi exception
+  answer: 2
+  explanation: pandas returns inf for x / 0; replace([np.inf, -np.inf], np.nan) if needed.
+  explanation_vi: pandas trả về inf khi x / 0; dùng replace([np.inf, -np.inf], np.nan) nếu cần.

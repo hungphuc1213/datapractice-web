@@ -1,0 +1,24 @@
+slug: python-953-poisson-over-capacity
+title: "Poisson: How Often Does a Kitchen Get More Orders Than It Can Cook?"
+title_vi: "Poisson: bếp bị quá tải thường xuyên đến mức nào?"
+type: python
+difficulty: medium
+tags: [poisson, probability, capacity]
+timeout_s: 10
+tables:
+  kitchens:
+    kitchen: TEXT
+    avg_orders_per_hour: NUMERIC
+    capacity_per_hour: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

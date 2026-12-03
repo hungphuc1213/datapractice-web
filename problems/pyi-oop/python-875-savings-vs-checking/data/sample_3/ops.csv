@@ -1,0 +1,12 @@
+account,op,amount
+checking,withdraw,200000
+checking,withdraw,1200000
+savings,withdraw,700000
+checking,withdraw,300000
+savings,withdraw,1300000
+checking,withdraw,700000
+checking,deposit,400000
+checking,withdraw,1300000
+checking,deposit,1800000
+savings,deposit,1000000
+checking,deposit,1600000

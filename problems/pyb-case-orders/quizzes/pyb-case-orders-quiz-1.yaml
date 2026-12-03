@@ -1,0 +1,72 @@
+# problems/pyb-case-orders/quizzes/pyb-case-orders-quiz-1.yaml
+slug: pyb-case-orders-quiz-1
+title: Working with order records
+title_vi: Làm việc với bản ghi đơn hàng
+questions:
+- prompt: '`''2026-03-15''[:7]` is:'
+  prompt_vi: '`''2026-03-15''[:7]` là:'
+  options: &id001
+  - '''2026-03'''
+  - '''2026-03-'''
+  - '''03-15'''
+  - '''2026'''
+  options_vi: *id001
+  answer: 0
+  explanation: 'The first 7 characters: year and month.'
+  explanation_vi: '7 ký tự đầu: năm và tháng.'
+- prompt: 'Return rate = returned orders divided by:'
+  prompt_vi: 'Tỷ lệ trả hàng = số đơn trả hàng chia cho:'
+  options:
+  - completed orders
+  - all orders
+  - cancelled orders
+  - customers
+  options_vi:
+  - số đơn hoàn thành
+  - tổng số đơn
+  - số đơn hủy
+  - số khách
+  answer: 1
+  explanation: The rate is measured over every order placed.
+  explanation_vi: Tỷ lệ được đo trên mọi đơn đã đặt.
+- prompt: '`int(''n/a'')` raises:'
+  prompt_vi: '`int(''n/a'')` gây lỗi:'
+  options: &id002
+  - TypeError
+  - ValueError
+  - KeyError
+  - nothing
+  options_vi: *id002
+  answer: 1
+  explanation: 'The text cannot be read as a number: ValueError (int(None) gives TypeError).'
+  explanation_vi: 'Chuỗi không đọc được thành số: ValueError (int(None) cho TypeError).'
+- prompt: Why clean `status` with `.strip().lower()` before filtering?
+  prompt_vi: Vì sao làm sạch `status` bằng `.strip().lower()` trước khi lọc?
+  options:
+  - To make the code faster
+  - Hand-typed values vary in case and spaces
+  - Python requires lower case
+  - To sort the orders
+  options_vi:
+  - Để code chạy nhanh hơn
+  - Giá trị nhập tay khác nhau về hoa thường và khoảng trắng
+  - Python bắt buộc chữ thường
+  - Để sắp xếp đơn
+  answer: 1
+  explanation: '''Completed '' and ''completed'' must count as the same status.'
+  explanation_vi: '''Completed '' và ''completed'' phải được tính là cùng một trạng thái.'
+- prompt: 'ISO date strings like ''2026-03'' sort:'
+  prompt_vi: 'Chuỗi ngày ISO như ''2026-03'' được sắp:'
+  options:
+  - randomly
+  - in chronological order
+  - by day only
+  - only after conversion
+  options_vi:
+  - ngẫu nhiên
+  - đúng thứ tự thời gian
+  - chỉ theo ngày
+  - chỉ sau khi chuyển kiểu
+  answer: 1
+  explanation: 'Year, then month, with leading zeros: text order = time order.'
+  explanation_vi: 'Năm rồi tháng, có số 0 đứng đầu: thứ tự chữ = thứ tự thời gian.'

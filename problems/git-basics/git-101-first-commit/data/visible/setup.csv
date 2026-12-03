@@ -1,0 +1,5 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT SUM(amount) AS revenue FROM orders;' > 'report.sql'
+printf '%s\n' '# Revenue report' > 'README.md'
+"printf '%s\n' 'temp notes, do not commit' > 'scratch.txt'"

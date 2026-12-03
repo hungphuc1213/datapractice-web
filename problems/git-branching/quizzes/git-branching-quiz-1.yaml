@@ -1,0 +1,76 @@
+# problems/git-branching/quizzes/git-branching-quiz-1.yaml
+slug: git-branching-quiz-1
+title: 'Branches: concepts'
+title_vi: 'Làm việc với nhánh: khái niệm'
+questions:
+- prompt: What is a git branch?
+  prompt_vi: Nhánh (branch) trong git là gì?
+  options:
+  - A movable name that points to a commit
+  - A full copy of the project folder
+  - A separate repository
+  - A backup on the server
+  options_vi:
+  - Một cái tên di chuyển được, trỏ tới một commit
+  - Một bản sao đầy đủ của thư mục dự án
+  - Một repository riêng
+  - Một bản sao lưu trên server
+  answer: 0
+  explanation: Creating a branch copies nothing; it only writes a pointer.
+  explanation_vi: Tạo nhánh không sao chép gì; git chỉ ghi một con trỏ.
+- prompt: Which command creates the branch `feature/churn` and switches to it?
+  prompt_vi: Lệnh nào tạo nhánh `feature/churn` và chuyển sang nhánh đó?
+  options:
+  - git switch -c feature/churn
+  - git branch feature/churn
+  - git switch feature/churn (when it does not exist)
+  - git merge feature/churn
+  options_vi:
+  - git switch -c feature/churn
+  - git branch feature/churn
+  - git switch feature/churn (khi nhánh chưa tồn tại)
+  - git merge feature/churn
+  answer: 0
+  explanation: '`git branch <name>` creates without switching; `switch -c` does both.'
+  explanation_vi: '`git branch <tên>` tạo mà không chuyển; `switch -c` làm cả hai.'
+- prompt: What does `git branch -d old-experiment` do if the branch was never merged?
+  prompt_vi: '`git branch -d old-experiment` làm gì nếu nhánh chưa từng được merge?'
+  options:
+  - Refuses, to protect the unmerged commits
+  - Deletes it anyway
+  - Merges it first
+  - Renames it
+  options_vi:
+  - Từ chối, để bảo vệ các commit chưa merge
+  - Vẫn xóa
+  - Merge nó trước
+  - Đổi tên nó
+  answer: 0
+  explanation: -d is the safe delete; -D forces it.
+  explanation_vi: -d là xóa an toàn; -D là xóa cưỡng bức.
+- prompt: When is `git merge feature` a fast-forward?
+  prompt_vi: Khi nào `git merge feature` là fast-forward?
+  options:
+  - When the current branch has no new commits since feature was created
+  - Always
+  - When feature has only one commit
+  - When both branches changed different files
+  options_vi:
+  - Khi nhánh hiện tại không có commit mới nào kể từ khi tạo feature
+  - Luôn luôn
+  - Khi feature chỉ có một commit
+  - Khi hai nhánh sửa các file khác nhau
+  answer: 0
+  explanation: Then git only moves the pointer forward; no merge commit is needed.
+  explanation_vi: Khi đó git chỉ dời con trỏ lên trước; không cần merge commit.
+- prompt: Which branch name follows a common convention for a bug fix?
+  prompt_vi: Tên nhánh nào theo quy ước phổ biến cho một bản sửa lỗi?
+  options: &id001
+  - fix/revenue-double-count
+  - Revenue Fix FINAL
+  - my_branch_2
+  - main-fix
+  options_vi: *id001
+  answer: 0
+  explanation: A prefix (fix/, feature/, hotfix/) plus a short lowercase description.
+  explanation_vi: Tiền tố (fix/, feature/, hotfix/) cộng mô tả ngắn viết thường.

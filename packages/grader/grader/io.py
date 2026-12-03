@@ -145,6 +145,37 @@ def load_table(path: Path, columns: Mapping[str, str]) -> pd.DataFrame:
     return pd.DataFrame(data, index=pd.RangeIndex(len(raw)))
 
 
+def _read_csv_like_series(values: list[Any], col_type: str) -> pd.Series:
+    t = canonical_type(col_type)
+    has_null = any(v is None for v in values)
+    if t in INTEGER_TYPES:
+        if has_null:  # like pd.read_csv: a missing value turns an integer column into float64 + NaN
+            return pd.Series([float("nan") if v is None else float(v) for v in values], dtype="float64")
+        return pd.Series(values, dtype="int64")
+    if t in FLOAT_TYPES or is_numeric_type(t):
+        return pd.Series([float("nan") if v is None else float(v) for v in values], dtype="float64")
+    if t == "BOOLEAN":
+        return pd.Series(values, dtype=object if has_null else bool)
+    if t in ("DATE", "TIMESTAMP"):
+        return pd.Series(pd.to_datetime(pd.Series(values, dtype=object)), dtype="datetime64[ns]")
+    return pd.Series([None if v is None else v for v in values], dtype=object)
+
+
+def load_table_pandas(path: Path, columns: Mapping[str, str]) -> pd.DataFrame:
+    """Load one CSV with the dtypes a learner gets from `pd.read_csv(..., parse_dates=[...])`.
+
+    Used for Python problems: int64 (float64 + NaN when the column has missing values), float64,
+    bool (object when missing values), datetime64[ns] for DATE/TIMESTAMP, object (str / None) for TEXT.
+    Plain numpy dtypes avoid pd.NA surprises (e.g. `np.where` on a nullable column).
+    """
+    raw = read_csv_rows(path, columns)
+    data: dict[str, pd.Series] = {}
+    for i, (col, col_type) in enumerate(columns.items()):
+        values = [None if r[i] is None else parse_cell(r[i], col_type) for r in raw]  # type: ignore[arg-type]
+        data[col] = _read_csv_like_series(values, col_type)
+    return pd.DataFrame(data, index=pd.RangeIndex(len(raw)))
+
+
 def load_table_raw(path: Path, columns: Mapping[str, str]) -> pd.DataFrame:
     """Load one CSV as object columns of validated strings / None."""
     raw = read_csv_rows(path, columns)

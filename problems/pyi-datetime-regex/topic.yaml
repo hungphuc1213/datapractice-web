@@ -1,0 +1,8 @@
+# problems/pyi-datetime-regex/topic.yaml
+slug: pyi-datetime-regex
+title: Dates, Times & Regular Expressions
+order: 804
+course: pyi
+description: datetime parsing and formatting, timedelta, ISO weeks, business days and regex for extracting and cleaning text.
+title_vi: Ngày giờ & biểu thức chính quy
+description_vi: Đọc và định dạng datetime, timedelta, tuần ISO, ngày làm việc và regex để trích xuất, làm sạch văn bản.

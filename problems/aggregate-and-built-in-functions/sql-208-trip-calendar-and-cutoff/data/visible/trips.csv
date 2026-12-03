@@ -1,0 +1,26 @@
+trip_id,city,service_tier,driver_id,requested_at,status,distance_km,eta_min,duration_min,fare,tip,rating,promo_code
+1,Lumora,Car,101,2026-01-03 08:15:00,completed,5.20,15,17,11.50,1.00,5,
+2,Lumora,Bike,102,2026-01-04 18:40:00,completed,2.10,8,7,3.20,0.00,4,
+3,Lumora,Car,101,2026-01-31 23:50:00,completed,12.80,25,31,19.90,2.00,,ZIP10
+4,Lumora,Car,,2026-02-02 07:05:00,cancelled,,12,,,,,
+5,Lumora,Car XL,103,2026-02-14 12:30:00,completed,8.00,20,20,24.00,0.00,3,
+6,Lumora,Car,101,2026-02-28 09:00:00,completed,,18,16,12.60,0.50,4,
+7,Lumora,Bike,102,2026-03-02 00:10:00,no_show,,9,,,,,
+8,Lumora,Car,104,2026-03-15 17:45:00,completed,3.00,10,12,8.40,0.00,5,ZIP10
+9,Lumora,Car,101,2026-03-20 19:20:00,completed,15.00,30,28,14.00,3.00,5,
+10,Lumora,Car XL,103,2026-03-31 13:00:00,cancelled,,22,,,,,
+11,Brightwater,Car,104,2026-01-10 10:00:00,completed,7.50,18,18,15.60,1.50,5,
+12,Brightwater,Car,104,2026-01-12 11:30:00,completed,4.40,12,15,12.00,0.00,4,
+13,Brightwater,Bike,106,2026-01-15 08:00:00,completed,2.90,10,9,3.80,0.00,,
+14,Brightwater,Car,105,2026-02-01 21:15:00,completed,9.10,22,19,21.30,2.00,5,RIDE5
+15,Brightwater,Car,105,2026-02-03 06:45:00,cancelled,,14,,,,,
+16,Brightwater,Car,105,2026-02-20 16:10:00,completed,6.00,14,14,18.70,1.00,4,
+17,Brightwater,Car XL,107,2026-02-21 15:00:00,no_show,,25,,,,,
+18,Brightwater,Car XL,107,2026-03-05 09:40:00,completed,15.00,35,41,33.50,5.00,2,
+19,Brightwater,Bike,,2026-03-08 12:00:00,cancelled,,11,,,,,
+20,Kessel Bay,Bike,108,2026-01-20 07:30:00,completed,1.80,6,6,2.60,0.00,5,
+21,Kessel Bay,Bike,108,2026-01-22 08:10:00,completed,3.40,12,14,4.70,0.00,3,
+22,Kessel Bay,Car XL,,2026-02-07 20:00:00,cancelled,,28,,,,,RIDE5
+23,Kessel Bay,Car,106,2026-02-11 18:30:00,completed,16.20,32,30,22.40,0.00,1,
+24,Kessel Bay,Car,102,2026-03-10 22:05:00,completed,10.00,24,26,16.80,1.20,4,
+25,Kessel Bay,Bike,108,2026-03-28 23:59:00,no_show,,7,,,,,

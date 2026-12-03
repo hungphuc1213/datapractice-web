@@ -1,0 +1,33 @@
+slug: python-501-sessions-with-title-details
+title: "Add Title Details to Watch Sessions"
+title_vi: "Bổ sung thông tin nội dung vào phiên xem"
+type: python
+difficulty: easy
+tags: [merge, inner-join]
+timeout_s: 10
+tables:
+  watch_sessions:
+    session_id: INTEGER
+    user_id: INTEGER
+    title_id: INTEGER
+    watch_date: DATE
+    minutes_watched: INTEGER
+    device: TEXT
+  titles:
+    title_id: INTEGER
+    title_name: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    content_type: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

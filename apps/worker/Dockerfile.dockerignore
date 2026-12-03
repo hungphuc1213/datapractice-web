@@ -1,0 +1,12 @@
+# apps/worker/Dockerfile.dockerignore (BuildKit: overrides the root .dockerignore for this Dockerfile)
+**
+!packages/grader/
+!apps/worker/
+!apps/api/
+!sandboxes/excel/package.json
+!sandboxes/excel/run.mjs
+!sandboxes/excel/functions.mjs
+**/tests/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/

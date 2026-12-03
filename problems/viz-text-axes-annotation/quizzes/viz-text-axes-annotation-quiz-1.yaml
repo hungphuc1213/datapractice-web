@@ -1,0 +1,80 @@
+# problems/viz-text-axes-annotation/quizzes/viz-text-axes-annotation-quiz-1.yaml
+slug: viz-text-axes-annotation-quiz-1
+title: Lines, text & axes
+title_vi: Đường nét, chữ & trục
+questions:
+- prompt: 'A dashed line on a revenue chart conventionally represents:'
+  prompt_vi: 'Đường nét đứt trên biểu đồ doanh thu thường thể hiện:'
+  options:
+  - Actual values
+  - A target, forecast or benchmark
+  - An error
+  - The most important series
+  options_vi:
+  - Giá trị thực tế
+  - Mục tiêu, dự báo hoặc mốc so sánh
+  - Một lỗi
+  - Chuỗi quan trọng nhất
+  answer: 1
+  explanation: Solid for actuals, dashed for targets/forecasts.
+  explanation_vi: Nét liền cho thực tế, nét đứt cho mục tiêu/dự báo.
+- prompt: Which element has the highest level of text hierarchy?
+  prompt_vi: Thành phần nào có cấp bậc chữ cao nhất?
+  options:
+  - Legend
+  - Axis labels
+  - Chart title
+  - Source note
+  options_vi:
+  - Chú giải
+  - Nhãn trục
+  - Tiêu đề biểu đồ
+  - Ghi chú nguồn
+  answer: 2
+  explanation: Title highest; axis labels and legend lowest.
+  explanation_vi: Tiêu đề cao nhất; nhãn trục và chú giải thấp nhất.
+- prompt: 'Bar charts must start at zero because:'
+  prompt_vi: 'Biểu đồ cột phải bắt đầu từ 0 vì:'
+  options:
+  - Bar length encodes value; a raised baseline exaggerates differences
+  - BI tools require it
+  - It looks better
+  - Lines cannot start at zero
+  options_vi:
+  - Độ dài cột mã hóa giá trị; baseline nâng lên phóng đại chênh lệch
+  - BI tool bắt buộc
+  - Trông đẹp hơn
+  - Đường không thể bắt đầu từ 0
+  answer: 0
+  explanation: Length must be proportional to value.
+  explanation_vi: Độ dài phải tỷ lệ với giá trị.
+- prompt: 'Category labels are long and you rotated them 90°. Better option:'
+  prompt_vi: 'Nhãn nhóm dài và bạn đã xoay 90°. Phương án tốt hơn:'
+  options:
+  - Rotate 45°
+  - Switch to horizontal bars so labels stay horizontal
+  - Remove labels
+  - Use smaller font
+  options_vi:
+  - Xoay 45°
+  - Đổi sang bar ngang để nhãn nằm ngang
+  - Bỏ nhãn
+  - Dùng font nhỏ hơn
+  answer: 1
+  explanation: Keep text horizontal.
+  explanation_vi: Giữ chữ nằm ngang.
+- prompt: Why replace a legend with direct labels?
+  prompt_vi: Vì sao nên thay chú giải bằng nhãn trực tiếp?
+  options:
+  - Legends are forbidden
+  - Readers no longer need to look back and forth
+  - Direct labels use less colour
+  - It hides the data
+  options_vi:
+  - Chú giải bị cấm
+  - Người đọc không phải nhìn qua nhìn lại
+  - Nhãn trực tiếp dùng ít màu hơn
+  - Nó giấu dữ liệu
+  answer: 1
+  explanation: Direct labels put meaning next to the data.
+  explanation_vi: Nhãn trực tiếp đặt ý nghĩa ngay cạnh dữ liệu.

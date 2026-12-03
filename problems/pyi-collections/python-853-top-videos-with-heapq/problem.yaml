@@ -1,0 +1,39 @@
+slug: python-853-top-videos-with-heapq
+title: "Top 5 Without Sorting Everything (heapq)"
+title_vi: "Top 5 mà không sắp xếp toàn bộ (heapq)"
+type: python
+difficulty: medium
+tags:
+- heapq
+timeout_s: 5
+tables:
+  videos:
+    title: TEXT
+    views: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: top_videos
+    args:
+      videos: records
+    required_constructs:
+    - call:.nlargest
+    forbidden_constructs:
+    - call:sorted
+    - call:.sort
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

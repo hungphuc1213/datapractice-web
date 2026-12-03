@@ -1,0 +1,13 @@
+order_id,customer_tier,order_value,items,delivery_km,rating,status,promised_min,actual_min
+7088,Basic,78.83,6,5.5,1,Delivered,40,52
+7089,Gold,88.97,8,3.3,5,Delivered,35,34
+7090,Gold,14.19,6,9.4,4,Delivered,40,42
+7091,Silver,30.34,7,2.6,,Delivered,45,63
+7092,Gold,54.95,6,7.1,1,Delivered,60,72
+7093,Silver,105.92,9,12.4,,Delivered,35,46
+7094,Silver,101.12,8,5.2,3,Delivered,60,78
+7095,Basic,44.21,8,13.9,4,Delivered,60,67
+7096,Basic,76.36,5,5.8,,Delivered,30,48
+7097,Silver,88.09,1,7.1,5,Delivered,40,37
+7098,Silver,168.31,5,9.6,,Cancelled,35,32
+7099,Gold,65.01,9,2.8,5,Delivered,50,49

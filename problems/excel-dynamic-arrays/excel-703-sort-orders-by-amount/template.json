@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "order_id",
+    "B1": "event",
+    "C1": "city",
+    "D1": "tickets",
+    "E1": "amount"
+  },
+  "editable": [
+    "A2:E21"
+  ],
+  "columns": {
+    "E": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

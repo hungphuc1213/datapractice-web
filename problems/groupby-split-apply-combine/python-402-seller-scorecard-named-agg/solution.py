@@ -1,0 +1,13 @@
+import numpy as np
+import pandas as pd
+
+
+def solve(orders):
+    out = orders.groupby("seller_id", as_index=False).agg(
+        orders=("order_id", "count"),
+        customers=("customer_id", "nunique"),
+        avg_items=("items", "mean"),
+        max_order=("gross_amount", "max"),
+    )
+    out["avg_items"] = out["avg_items"].round(2)
+    return out

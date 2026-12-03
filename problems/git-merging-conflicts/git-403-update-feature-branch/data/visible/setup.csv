@@ -1,0 +1,17 @@
+step
+git init -q -b main
+printf '%s\n' 'active_user: opened app' > 'metrics.yml'
+git add -A
+git commit -q -m 'Add metric definitions'
+git switch -q -c feature/new-metrics
+printf '%s\n' 'active_user: made a payment' > 'metrics.yml'
+git add 'metrics.yml'
+git commit -q -m 'Redefine active user'
+git switch -q main
+printf '%s\n' 'active_users: opened app' > 'metrics.yml'
+git add 'metrics.yml'
+git commit -q -m 'Rename metric'
+printf '%s\n' '# Metrics' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Add README'
+git switch -q feature/new-metrics

@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts by amount only -> the list must be grouped by city first",
+  "bug_vi": "Chỉ sắp theo số tiền -> danh sách phải được nhóm theo thành phố trước",
+  "A2": "=SORTBY(sales!A2:B21,sales!E2:E21,-1)"
+}

@@ -1,0 +1,7 @@
+slug: combining-dataframes
+title: "Combining Tables: merge, join & concat"
+order: 105
+course: python
+description: "merge with how / on / left_on / right_on / suffixes / indicator / validate, anti-joins, many-to-many pitfalls, concat to stack tables and combine_first to fill gaps."
+title_vi: "Kết hợp bảng: merge, join & concat"
+description_vi: "merge với how / on / left_on / right_on / suffixes / indicator / validate, anti-join, bẫy nhiều-nhiều, concat để nối bảng và combine_first để lấp chỗ trống."

@@ -1,0 +1,35 @@
+slug: python-723-fix-the-phone-mask
+title: "Fix the Phone Number Mask"
+title_vi: "Sửa lỗi che số điện thoại"
+type: python
+difficulty: easy
+tags:
+- strings
+- slicing
+- debugging
+timeout_s: 5
+tables:
+  phones:
+    phone: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: mask_phones
+    args:
+      phones: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,68 @@
+# problems/excel-conditional-aggregation/quizzes/excel-conditional-aggregation-quiz-1.yaml
+slug: excel-conditional-aggregation-quiz-1
+title: SUMIFS, COUNTIFS & criteria
+title_vi: SUMIFS, COUNTIFS & điều kiện
+questions:
+- prompt: Which formula sums revenue (H2:H31) of the region written in A2?
+  prompt_vi: Công thức nào cộng doanh thu (H2:H31) của vùng ghi ở A2?
+  options: &id001
+  - =SUMIFS($C$2:$C$31,$H$2:$H$31,$A2)
+  - =SUMIFS($H$2:$H$31,$C$2:$C$31,$A2)
+  - =SUMIFS($H$2:$H$31,$A2,$C$2:$C$31)
+  - =SUM($H$2:$H$31,$C$2:$C$31=$A2)
+  options_vi: *id001
+  answer: 1
+  explanation: SUMIFS starts with the range to add, then (criteria_range, criteria) pairs.
+  explanation_vi: SUMIFS bắt đầu bằng vùng cần cộng, sau đó là các cặp (vùng điều kiện, điều kiện).
+- prompt: The threshold is in settings!C2. Which criteria counts revenues of at least that value?
+  prompt_vi: Ngưỡng nằm ở settings!C2. Điều kiện nào đếm các doanh thu ít nhất bằng giá trị đó?
+  options: &id002
+  - '">=settings!C2"'
+  - '">="&settings!$C$2'
+  - '">="settings!$C$2'
+  - =settings!$C$2
+  options_vi: *id002
+  answer: 1
+  explanation: The operator is text joined to the cell with &. Inside the quotes, settings!C2 is only text.
+  explanation_vi: Toán tử là chữ, được nối với ô bằng &. Nằm trong ngoặc kép thì settings!C2 chỉ là chữ.
+- prompt: Which criteria matches every SKU starting with NOVA-?
+  prompt_vi: Điều kiện nào khớp mọi SKU bắt đầu bằng NOVA-?
+  options: &id003
+  - '"NOVA-"'
+  - '"*NOVA-"'
+  - '"NOVA-*"'
+  - '"NOVA-?"'
+  options_vi: *id003
+  answer: 2
+  explanation: '* stands for any characters after the prefix. ? would match exactly one character.'
+  explanation_vi: '* thay cho ký tự bất kỳ sau tiền tố. ? chỉ khớp đúng một ký tự.'
+- prompt: B2 holds =SUMIFS(sales!H2:H31,sales!C2:C31,$A2). What happens when you fill it down to B3?
+  prompt_vi: B2 chứa =SUMIFS(sales!H2:H31,sales!C2:C31,$A2). Chuyện gì xảy ra khi kéo xuống B3?
+  options:
+  - Nothing changes
+  - The ranges become H3:H32 and C3:C32, missing row 2
+  - Only $A2 changes to $A3
+  - 'Excel shows #REF!'
+  options_vi:
+  - Không có gì thay đổi
+  - Các vùng thành H3:H32 và C3:C32, bỏ sót dòng 2
+  - Chỉ $A2 đổi thành $A3
+  - 'Excel hiện #REF!'
+  answer: 1
+  explanation: Relative ranges slide with the formula. Data ranges in a report must be absolute ($H$2:$H$31).
+  explanation_vi: Vùng tương đối trượt theo công thức. Vùng dữ liệu trong báo cáo phải tuyệt đối ($H$2:$H$31).
+- prompt: AVERAGEIFS(D2:D31,E2:E31,"Gear") — how are blank cells of D2:D31 handled?
+  prompt_vi: AVERAGEIFS(D2:D31,E2:E31,"Gear") — ô trống trong D2:D31 được xử lý thế nào?
+  options:
+  - Counted as 0
+  - Ignored
+  - 'They cause #VALUE!'
+  - Counted as 1
+  options_vi:
+  - Tính là 0
+  - Bị bỏ qua
+  - 'Gây lỗi #VALUE!'
+  - Tính là 1
+  answer: 1
+  explanation: AVERAGEIFS averages only the numbers of the matching rows; blanks are skipped.
+  explanation_vi: AVERAGEIFS chỉ lấy trung bình các số của dòng khớp; ô trống bị bỏ qua.

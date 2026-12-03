@@ -1,0 +1,80 @@
+# problems/stats-correlation-regression/quizzes/stats-correlation-regression-quiz-2.yaml
+slug: stats-correlation-regression-quiz-2
+title: 'Practice: interpret correlation and regression'
+title_vi: 'Luyện tập: diễn giải tương quan và hồi quy'
+questions:
+- prompt: Ice-cream sales and drownings are strongly correlated. The most likely explanation is…
+  prompt_vi: Doanh số kem và số vụ đuối nước tương quan mạnh. Giải thích hợp lý nhất là…
+  options:
+  - drowning causes ice-cream sales
+  - 'a confounder: hot weather increases both'
+  - a data error
+  - ice cream causes drowning
+  options_vi:
+  - đuối nước làm tăng doanh số kem
+  - 'biến gây nhiễu: thời tiết nóng làm cả hai cùng tăng'
+  - lỗi dữ liệu
+  - ăn kem gây đuối nước
+  answer: 1
+  explanation: A third variable drives both; correlation alone does not show causation.
+  explanation_vi: Một biến thứ ba tác động lên cả hai; chỉ tương quan thì không chứng minh nhân quả.
+- prompt: Stores with more staff have higher revenue (r = 0.8). What can you conclude?
+  prompt_vi: Cửa hàng nhiều nhân viên hơn có doanh thu cao hơn (r = 0,8). Bạn có thể kết luận gì?
+  options:
+  - They move together; busy stores may get more staff, so causation is not shown
+  - There is no relationship
+  - Staff explains 80% of revenue
+  - Hiring more staff will raise revenue by 80%
+  options_vi:
+  - Hai biến biến động cùng nhau; cửa hàng đông khách có thể được thêm người, nên chưa chứng minh nhân quả
+  - Không có quan hệ
+  - Số nhân viên giải thích 80% doanh thu
+  - Tuyển thêm nhân viên sẽ tăng doanh thu 80%
+  answer: 0
+  explanation: Reverse causation is plausible; r² = 0.64, not 80%, would be the share explained.
+  explanation_vi: Nhân quả ngược là khả năng hợp lý; r² = 0,64 chứ không phải 80% mới là tỷ lệ được giải thích.
+- prompt: A regression gives revenue = 400 + 3.2 × budget (million VND). How do you explain the slope to a manager?
+  prompt_vi: Hồi quy cho kết quả doanh thu = 400 + 3,2 × ngân sách (triệu đồng). Bạn giải thích độ dốc cho quản lý thế nào?
+  options:
+  - With no budget revenue is 3.2 million
+  - Budget explains 3.2% of revenue
+  - Each extra million of budget goes with about 3.2 million more revenue
+  - Revenue is 3.2 times the budget
+  options_vi:
+  - Không có ngân sách thì doanh thu là 3,2 triệu
+  - Ngân sách giải thích 3,2% doanh thu
+  - Mỗi triệu ngân sách tăng thêm đi kèm khoảng 3,2 triệu doanh thu tăng thêm
+  - Doanh thu bằng 3,2 lần ngân sách
+  answer: 2
+  explanation: The slope is the expected change in y per unit of x; 400 is the intercept.
+  explanation_vi: Độ dốc là thay đổi kỳ vọng của y cho mỗi đơn vị x; 400 là hệ số chặn.
+- prompt: The model's R² is 0.64. What does it mean?
+  prompt_vi: R² của mô hình là 0,64. Nghĩa là gì?
+  options:
+  - 64% of months are above the line
+  - The forecast is right 64% of the time
+  - The slope is 0.64
+  - 64% of the variation in revenue is explained by the budget
+  options_vi:
+  - 64% số tháng nằm trên đường hồi quy
+  - Dự báo đúng 64% số lần
+  - Độ dốc là 0,64
+  - 64% biến động của doanh thu được giải thích bởi ngân sách
+  answer: 3
+  explanation: R² is the share of variance explained; here r = 0.8.
+  explanation_vi: R² là tỷ lệ phương sai được giải thích; ở đây r = 0,8.
+- prompt: One airport store has 5 times the revenue of others. Pearson r = 0.15, Spearman = 0.85. Which describes most stores better?
+  prompt_vi: Một cửa hàng sân bay có doanh thu gấp 5 lần các cửa hàng khác. Pearson r = 0,15, Spearman = 0,85. Hệ số nào mô tả phần lớn cửa hàng tốt hơn?
+  options:
+  - Their average, 0.5
+  - 'Pearson: it uses the actual values'
+  - 'Spearman: the outlier distorts Pearson'
+  - Neither, both are wrong
+  options_vi:
+  - Trung bình của hai hệ số, 0,5
+  - 'Pearson: vì dùng giá trị thật'
+  - 'Spearman: outlier làm lệch hệ số Pearson'
+  - Không hệ số nào, cả hai đều sai
+  answer: 2
+  explanation: Ranks limit the outlier's influence, so Spearman reflects the typical pattern.
+  explanation_vi: Dùng hạng hạn chế ảnh hưởng của outlier, nên Spearman phản ánh quy luật chung.

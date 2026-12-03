@@ -1,0 +1,13 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM events;' > 'query.sql'
+git add -A
+git commit -q -m 'Add event query'
+git switch -q -c develop
+printf '%s\n' 'SELECT 1;' > 'wip.sql'
+git add 'wip.sql'
+git commit -q -m 'Experiment with cohorts'
+"printf '%s\n' 'SET timezone = '""'""'Asia/Ho_Chi_Minh'""'""';' > 'timezone.sql'"
+git add 'timezone.sql'
+git commit -q -m 'Convert timestamps to UTC+7'
+git switch -q main

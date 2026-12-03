@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product_id",
+    "B1": "markup_pct",
+    "C1": "margin_pct"
+  },
+  "editable": [
+    "A2:C11"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# problems/eda-and-business-case-studies/quizzes/case-studies-quiz-2.yaml
+slug: case-studies-quiz-2
+title: Cohorts, RFM & funnels
+title_vi: Cohort, RFM & funnel
+questions:
+- prompt: Retention matrix `active` (cohort × age). Retention rates are…
+  prompt_vi: Ma trận `active` (cohort × age). Tỷ lệ retention là…
+  options:
+  - active / active.sum()
+  - active.div(active[0], axis=0)
+  - active.pct_change()
+  - active / len(orders)
+  options_vi:
+  - active / active.sum()
+  - active.div(active[0], axis=0)
+  - active.pct_change()
+  - active / len(orders)
+  answer: 1
+  explanation: Each row is divided by its cohort size (age 0).
+  explanation_vi: Mỗi dòng chia cho quy mô cohort của nó (age 0).
+- prompt: '`pd.qcut(frequency, 5)` fails with ''Bin edges must be unique''. Why?'
+  prompt_vi: '`pd.qcut(frequency, 5)` báo ''Bin edges must be unique''. Vì sao?'
+  options:
+  - frequency has NaN
+  - many customers share the same frequency, so quantile edges coincide
+  - 5 is too large always
+  - qcut needs labels
+  options_vi:
+  - frequency có NaN
+  - nhiều khách cùng frequency nên các mốc phân vị trùng nhau
+  - 5 luôn quá lớn
+  - qcut cần labels
+  answer: 1
+  explanation: Rank first (rank(method='first')) or use duplicates='drop', as the statement defines.
+  explanation_vi: Xếp hạng trước (rank(method='first')) hoặc dùng duplicates='drop', theo định nghĩa của đề.
+- prompt: Funnel counts from groupby('step') come out in the order add_to_cart, checkout, purchase, visit… Fix?
+  prompt_vi: Funnel từ groupby('step') ra thứ tự add_to_cart, checkout, purchase, visit… Sửa thế nào?
+  options:
+  - sort_values
+  - reindex(steps) with the business order
+  - sort_index(ascending=False)
+  - nothing
+  options_vi:
+  - sort_values
+  - reindex(steps) theo thứ tự nghiệp vụ
+  - sort_index(ascending=False)
+  - không cần
+  answer: 1
+  explanation: groupby sorts keys alphabetically; reindex imposes the funnel order.
+  explanation_vi: groupby sắp khóa theo bảng chữ cái; reindex áp thứ tự funnel.
+- prompt: To judge acquisition channel quality, attribute each customer to…
+  prompt_vi: Để đánh giá chất lượng kênh thu hút, gán mỗi khách cho…
+  options:
+  - their most frequent channel
+  - the channel of their first order
+  - every channel they used
+  - the last channel
+  options_vi:
+  - kênh họ dùng nhiều nhất
+  - kênh của đơn đầu tiên
+  - mọi kênh họ từng dùng
+  - kênh gần nhất
+  answer: 1
+  explanation: Acquisition = how they first arrived; then measure what they did afterwards.
+  explanation_vi: Thu hút = cách họ đến lần đầu; sau đó đo hành vi tiếp theo.
+- prompt: '`groupby(''customer_id'').cumcount()` on sorted orders returns…'
+  prompt_vi: '`groupby(''customer_id'').cumcount()` trên các đơn đã sắp xếp trả về…'
+  options:
+  - the number of orders per customer
+  - 0, 1, 2… order sequence within each customer
+  - a cumulative sum of amount
+  - a boolean
+  options_vi:
+  - số đơn của mỗi khách
+  - số thứ tự 0, 1, 2… trong từng khách
+  - tổng lũy kế amount
+  - boolean
+  answer: 1
+  explanation: Add 1 to get 1st, 2nd… order numbers.
+  explanation_vi: Cộng 1 để có số thứ tự đơn 1, 2…

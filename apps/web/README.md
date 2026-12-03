@@ -35,7 +35,7 @@ Cần Node.js 20 LTS trở lên (`node -v`). API và worker chạy như hướng
 ```powershell
 cd "D:\Web - Practice SQL\apps\web"
 npm install          # lần đầu, tạo package-lock.json (commit file này)
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3100
 ```
 
 Bị chặn `npm.ps1` / `npm.exe` bởi policy: dùng `npm.cmd install`, `npm.cmd run dev`.

@@ -1,0 +1,72 @@
+# problems/ct-mece-hypothesis/quizzes/ct-mece-hypothesis-quiz-2.yaml
+slug: ct-mece-hypothesis-quiz-2
+title: 'Practice: break it down'
+title_vi: 'Luyện tập: chia nhỏ'
+questions:
+- prompt: 'Split of customers: ''Male / Takeaway''. Verdict:'
+  prompt_vi: 'Cách chia khách: ''Nam / Mang đi''. Đánh giá:'
+  options: &id001
+  - ME only
+  - CE only
+  - Both ME and CE
+  - Neither
+  options_vi: &id002
+  - Chỉ ME
+  - Chỉ CE
+  - Cả ME và CE
+  - Không đạt cả hai
+  answer: 3
+  explanation: Overlap (a man can order takeaway) and gaps (women dining in).
+  explanation_vi: Chồng lấn (nam có thể mua mang đi) và bỏ sót (nữ ăn tại chỗ).
+- prompt: 'Split: ''Online / Takeaway / Dine-in / Other''. Verdict:'
+  prompt_vi: 'Cách chia: ''Online / Mang đi / Tại chỗ / Khác''. Đánh giá:'
+  options: *id001
+  options_vi: *id002
+  answer: 2
+  explanation: Distinct channels covering everything.
+  explanation_vi: Các kênh tách biệt và bao phủ toàn bộ.
+- prompt: 'Break down TikTok Shop revenue with a formula:'
+  prompt_vi: 'Phân rã doanh thu TikTok Shop bằng công thức:'
+  options:
+  - Buyers × Orders per buyer × AOV
+  - Buyers + Sellers + Videos
+  - Likes × Shares
+  - Revenue / Revenue
+  options_vi:
+  - Người mua × Số đơn mỗi người × AOV
+  - Người mua + Người bán + Video
+  - Likes × Shares
+  - Doanh thu / Doanh thu
+  answer: 0
+  explanation: A multiplicative driver tree is MECE.
+  explanation_vi: Cây driver dạng nhân là MECE.
+- prompt: 'Usage segments ''0–1, 1–3, 3–5 cups/day'' have a problem:'
+  prompt_vi: 'Phân khúc mức dùng ''0–1, 1–3, 3–5 ly/ngày'' có vấn đề:'
+  options:
+  - Overlap at 1 and 3, and >5 is missing
+  - Too few segments
+  - Wrong units only
+  - No problem
+  options_vi:
+  - Chồng lấn ở 1 và 3, và thiếu >5
+  - Quá ít phân khúc
+  - Chỉ sai đơn vị
+  - Không có vấn đề
+  answer: 0
+  explanation: Boundaries overlap and the range is incomplete.
+  explanation_vi: Ranh giới chồng lấn và thiếu khoảng.
+- prompt: 'Key question: ''Why did repeat rate fall?'' Which is a well-formed hypothesis?'
+  prompt_vi: 'Câu hỏi chính: ''Vì sao tỷ lệ mua lại giảm?'' Đâu là giả thuyết tốt?'
+  options:
+  - Things got worse
+  - Delivery got slower since August; check delivery time by week
+  - Customers are strange
+  - We need AI
+  options_vi:
+  - Mọi thứ tệ đi
+  - Giao hàng chậm hơn từ tháng 8; kiểm tra thời gian giao theo tuần
+  - Khách hàng kỳ lạ
+  - Cần AI
+  answer: 1
+  explanation: Specific, testable, with the data needed.
+  explanation_vi: Cụ thể, kiểm chứng được, có dữ liệu cần thiết.

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "top3_revenue",
+    "B1": "total_revenue",
+    "C1": "top3_share"
+  },
+  "editable": [
+    "A2:C2"
+  ],
+  "columns": {
+    "A": {
+      "format": "number",
+      "decimals": 2
+    },
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

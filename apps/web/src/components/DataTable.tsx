@@ -1,10 +1,14 @@
 // apps/web/src/components/DataTable.tsx
+"use client";
+
 import type { TableData } from "@/lib/api/models";
+import { useI18n } from "@/lib/i18n";
 
 export function DataTable({ data, maxRows }: { data: TableData; maxRows?: number }) {
+  const { t } = useI18n();
   const rows = maxRows ? data.rows.slice(0, maxRows) : data.rows;
   const hidden = data.rows.length - rows.length;
-  if (data.columns.length === 0) return <p className="text-sm text-slate-500">(no columns)</p>;
+  if (data.columns.length === 0) return <p className="text-sm text-stone-500">{t("table.noColumns")}</p>;
   return (
     <div className="max-w-full overflow-x-auto scroll-thin">
       <table className="data-table">
@@ -19,7 +23,7 @@ export function DataTable({ data, maxRows }: { data: TableData; maxRows?: number
           {rows.length === 0 ? (
             <tr>
               <td colSpan={data.columns.length} className="null">
-                (0 rows)
+                {t("table.zeroRows")}
               </td>
             </tr>
           ) : (
@@ -40,8 +44,8 @@ export function DataTable({ data, maxRows }: { data: TableData; maxRows?: number
         </tbody>
       </table>
       {(hidden > 0 || data.truncated) && (
-        <p className="mt-1 text-xs text-slate-500">
-          {hidden > 0 ? `${hidden} more row(s) not shown.` : "Output truncated."}
+        <p className="mt-1 text-xs text-stone-500">
+          {hidden > 0 ? t("table.more", { n: hidden }) : t("table.truncated")}
         </p>
       )}
     </div>
@@ -50,12 +54,13 @@ export function DataTable({ data, maxRows }: { data: TableData; maxRows?: number
 
 /** Column name / type table for a problem's input table. */
 export function SchemaTable({ columns }: { columns: Record<string, string> }) {
+  const { t } = useI18n();
   return (
     <table className="data-table">
       <thead>
         <tr>
-          <th className="min-w-[160px]">Column Name</th>
-          <th className="min-w-[90px]">Type</th>
+          <th className="min-w-[160px]">{t("table.column")}</th>
+          <th className="min-w-[90px]">{t("table.type")}</th>
         </tr>
       </thead>
       <tbody>

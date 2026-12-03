@@ -1,0 +1,6 @@
+survey,expected_rate,margin_pct
+NPS pulse,0.84,3.0
+Price survey,0.53,3.0
+Feature poll,0.54,1.0
+Churn survey,0.74,4.0
+Brand recall,0.9,1.0

@@ -1,0 +1,35 @@
+slug: python-824-discount-factory
+title: "Discount Function Factory (Closure)"
+title_vi: "Hàm tạo hàm giảm giá (closure)"
+type: python
+difficulty: medium
+tags:
+- closures
+timeout_s: 5
+tables:
+  offers:
+    pct: INTEGER
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_offers
+    args:
+      offers: records
+    harness: "def run_offers(offers):\n    return [make_discount(o[\"pct\"])(o[\"price\"]) for o in offers]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

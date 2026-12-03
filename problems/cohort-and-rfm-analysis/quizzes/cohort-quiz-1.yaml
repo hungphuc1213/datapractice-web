@@ -1,0 +1,80 @@
+# problems/cohort-and-rfm-analysis/quizzes/cohort-quiz-1.yaml
+slug: cohort-quiz-1
+title: Cohort retention
+title_vi: Cohort retention
+questions:
+- prompt: A user's cohort month is usually…
+  prompt_vi: Tháng cohort của một user thường là…
+  options:
+  - the month of their latest order
+  - the month of their first qualifying event
+  - the current month
+  - the month with most orders
+  options_vi:
+  - tháng của đơn gần nhất
+  - tháng của sự kiện đủ điều kiện đầu tiên
+  - tháng hiện tại
+  - tháng có nhiều đơn nhất
+  answer: 1
+  explanation: e.g. DATE_TRUNC('month', MIN(paid_at)) over paid orders.
+  explanation_vi: Ví dụ DATE_TRUNC('month', MIN(paid_at)) trên các đơn đã trả tiền.
+- prompt: Cohort = January. Activity on February 2nd is month number…
+  prompt_vi: Cohort = tháng 1. Hoạt động ngày 2/2 là tháng thứ…
+  options:
+  - '0'
+  - '1'
+  - '2'
+  - depends on the number of days
+  options_vi:
+  - '0'
+  - '1'
+  - '2'
+  - tùy số ngày
+  answer: 1
+  explanation: 'Calendar months: Feb − Jan = 1, regardless of days elapsed.'
+  explanation_vi: 'Tháng lịch: tháng 2 − tháng 1 = 1, bất kể bao nhiêu ngày đã qua.'
+- prompt: Month-2 retention of a cohort is…
+  prompt_vi: Retention tháng 2 của một cohort là…
+  options:
+  - users active in month 2 / users active in month 1
+  - users active in month 2 / cohort size (month 0)
+  - orders in month 2 / orders in month 0
+  - users active in month 2
+  options_vi:
+  - user hoạt động tháng 2 / user hoạt động tháng 1
+  - user hoạt động tháng 2 / quy mô cohort (tháng 0)
+  - số đơn tháng 2 / số đơn tháng 0
+  - số user hoạt động tháng 2
+  answer: 1
+  explanation: Retention is always relative to the starting cohort size.
+  explanation_vi: Retention luôn so với quy mô cohort ban đầu.
+- prompt: A user paid 3 times in March. In the March column of the retention matrix they count as…
+  prompt_vi: Một user trả tiền 3 lần trong tháng 3. Ở cột tháng 3 của ma trận retention, họ được tính là…
+  options:
+  - '3'
+  - '1'
+  - '0'
+  - depends on the amounts
+  options_vi:
+  - '3'
+  - '1'
+  - '0'
+  - tùy số tiền
+  answer: 1
+  explanation: Count DISTINCT users per month, not payments.
+  explanation_vi: Đếm DISTINCT user mỗi tháng, không đếm số lần thanh toán.
+- prompt: Why compute the month number from YEAR*12 + MONTH instead of (date − cohort_date) / 30?
+  prompt_vi: Vì sao tính số tháng bằng YEAR*12 + MONTH thay vì (ngày − ngày cohort) / 30?
+  options:
+  - It is faster
+  - 'Days/30 drifts: months have 28–31 days and Jan 31 → Feb 1 must be month 1'
+  - /30 is not allowed in SQL
+  - No reason
+  options_vi:
+  - Chạy nhanh hơn
+  - 'Chia 30 bị lệch: tháng có 28–31 ngày và 31/1 → 1/2 phải là tháng 1'
+  - SQL không cho chia 30
+  - Không có lý do
+  answer: 1
+  explanation: Cohort tables use calendar months.
+  explanation_vi: Bảng cohort dùng tháng lịch.

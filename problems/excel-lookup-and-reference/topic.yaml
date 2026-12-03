@@ -1,0 +1,7 @@
+slug: excel-lookup-and-reference
+title: Lookup & Reference
+order: 204
+course: excel
+description: 'VLOOKUP, XLOOKUP, INDEX/MATCH, XMATCH: exact and approximate matches, missing keys, left and two-way lookups, last match, wildcards.'
+title_vi: Tra cứu & tham chiếu
+description_vi: 'VLOOKUP, XLOOKUP, INDEX/MATCH, XMATCH: khớp chính xác và gần đúng, khóa không tồn tại, tra cứu sang trái và hai chiều, khớp cuối cùng, ký tự đại diện.'

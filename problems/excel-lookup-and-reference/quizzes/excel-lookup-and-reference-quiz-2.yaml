@@ -1,0 +1,68 @@
+# problems/excel-lookup-and-reference/quizzes/excel-lookup-and-reference-quiz-2.yaml
+slug: excel-lookup-and-reference-quiz-2
+title: Approximate, two-way & missing keys
+title_vi: Gần đúng, hai chiều & khóa không tồn tại
+questions:
+- prompt: Thresholds 1 / 5 / 10 / 20 with rates 0% / 5% / 10% / 15%. What does an approximate match give for qty = 12?
+  prompt_vi: Các ngưỡng 1 / 5 / 10 / 20 với mức 0% / 5% / 10% / 15%. Khớp gần đúng cho kết quả gì với qty = 12?
+  options: &id001
+  - 5%
+  - 10%
+  - 15%
+  - '#N/A'
+  options_vi: *id001
+  answer: 1
+  explanation: Approximate match returns the largest threshold <= 12, which is 10.
+  explanation_vi: Khớp gần đúng trả về ngưỡng lớn nhất <= 12, tức là 10.
+- prompt: What must be true for VLOOKUP(…, TRUE) to work?
+  prompt_vi: Điều gì phải đúng để VLOOKUP(…, TRUE) chạy đúng?
+  options:
+  - The first column is sorted ascending
+  - The first column is sorted descending
+  - The key exists exactly
+  - The table has 2 columns
+  options_vi:
+  - Cột đầu sắp tăng dần
+  - Cột đầu sắp giảm dần
+  - Khóa tồn tại chính xác
+  - Bảng có 2 cột
+  answer: 0
+  explanation: Approximate matching walks a sorted list and stops before the first value greater than the key.
+  explanation_vi: Khớp gần đúng đi dọc danh sách đã sắp xếp và dừng trước giá trị đầu tiên lớn hơn khóa.
+- prompt: Zones are in A2:A5, weight bands in B1:D1, rates in B2:D5. Which formula is right?
+  prompt_vi: Vùng ở A2:A5, nhóm cân nặng ở B1:D1, phí ở B2:D5. Công thức nào đúng?
+  options: &id002
+  - =INDEX(B2:D5,MATCH(band,B1:D1,0),MATCH(zone,A2:A5,0))
+  - =INDEX(B2:D5,MATCH(zone,A2:A5,0),MATCH(band,B1:D1,0))
+  - =INDEX(A1:D5,MATCH(zone,A2:A5,0),MATCH(band,B1:D1,0))
+  - =VLOOKUP(zone,A2:D5,band,FALSE)
+  options_vi: *id002
+  answer: 1
+  explanation: INDEX takes the row first, then the column; both MATCH ranges line up with B2:D5.
+  explanation_vi: INDEX nhận số dòng trước rồi số cột; hai vùng MATCH thẳng hàng với B2:D5.
+- prompt: Why prefer IFNA to IFERROR around a lookup?
+  prompt_vi: Vì sao nên dùng IFNA thay vì IFERROR quanh một phép tra cứu?
+  options:
+  - IFNA is faster
+  - IFNA only hides "not found" and leaves other mistakes visible
+  - IFERROR does not work with XLOOKUP
+  - IFNA also fixes typos
+  options_vi:
+  - IFNA nhanh hơn
+  - IFNA chỉ che lỗi "không tìm thấy" và để lộ các lỗi khác
+  - IFERROR không chạy với XLOOKUP
+  - IFNA còn sửa được lỗi gõ
+  answer: 1
+  explanation: A wrong sheet name or range gives another error that you want to see.
+  explanation_vi: Sai tên sheet hay sai vùng gây ra lỗi khác mà bạn cần nhìn thấy.
+- prompt: settings!A2 holds "Desk". Which lookup value finds "LED Desk Lamp" with XLOOKUP match_mode 2?
+  prompt_vi: settings!A2 chứa "Desk". Giá trị tìm nào tìm được "LED Desk Lamp" với XLOOKUP match_mode 2?
+  options: &id003
+  - settings!A2
+  - settings!A2&"*"
+  - '"*"&settings!A2&"*"'
+  - '"?"&settings!A2'
+  options_vi: *id003
+  answer: 2
+  explanation: The word is in the middle of the name, so * is needed on both sides.
+  explanation_vi: Từ nằm giữa tên nên cần * ở cả hai phía.

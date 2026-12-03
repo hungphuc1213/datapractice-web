@@ -1,0 +1,80 @@
+# problems/kpi-metric-definitions/quizzes/kpi-metric-definitions-quiz-2.yaml
+slug: kpi-metric-definitions-quiz-2
+title: 'Defining metrics precisely: applied cases'
+title_vi: 'Định nghĩa metric chuẩn: tình huống'
+questions:
+- prompt: Marketing reports conversion 3.1%, Product reports 7.4% for the same week. What should the analyst do first?
+  prompt_vi: Marketing báo conversion 3,1%, Product báo 7,4% cho cùng một tuần. Analyst nên làm gì đầu tiên?
+  options:
+  - Compare the two definitions (numerator, denominator, grain, filters) and label them explicitly
+  - Average them to 5.25%
+  - Report the higher number
+  - Ask both teams to rerun their queries
+  options_vi:
+  - So sánh hai định nghĩa (tử số, mẫu số, grain, bộ lọc) và gắn nhãn rõ ràng cho từng cái
+  - Lấy trung bình thành 5,25%
+  - Báo cáo con số cao hơn
+  - Yêu cầu hai team chạy lại query
+  answer: 0
+  explanation: Both numbers can be correct for different definitions (for example per session vs per user). Mixing them is the problem.
+  explanation_vi: Cả hai con số có thể đều đúng với hai định nghĩa khác nhau (ví dụ theo phiên và theo người dùng). Trộn lẫn chúng mới là vấn đề.
+- prompt: A retention query starts from the `events` table, so users with no activity after install never appear. What is the effect?
+  prompt_vi: Câu query retention bắt đầu từ bảng `events`, nên người dùng không có hoạt động nào sau khi cài app không xuất hiện. Hệ quả là gì?
+  options:
+  - They drop out of the denominator and retention looks better than it is
+  - Retention becomes 0%
+  - Nothing changes
+  - The query fails
+  options_vi:
+  - Họ bị loại khỏi mẫu số và retention trông tốt hơn thực tế
+  - Retention thành 0%
+  - Không có gì thay đổi
+  - Câu query báo lỗi
+  answer: 0
+  explanation: Start from the cohort (installs) and LEFT JOIN the activity, so users who never came back stay in the denominator.
+  explanation_vi: Hãy bắt đầu từ cohort (danh sách cài app) rồi LEFT JOIN dữ liệu hoạt động, để người dùng không quay lại vẫn nằm trong mẫu số.
+- prompt: On 15 June, a dashboard shows June revenue 48% below May. What is the most likely explanation?
+  prompt_vi: Ngày 15/6, dashboard cho thấy doanh thu tháng 6 thấp hơn tháng 5 tới 48%. Giải thích khả dĩ nhất là gì?
+  options:
+  - 'June is only half over: an incomplete month is compared with a complete one'
+  - A severe business crisis
+  - A definition change
+  - Seasonality
+  options_vi:
+  - 'Tháng 6 mới qua một nửa: đang so một tháng chưa trọn vẹn với một tháng đã trọn vẹn'
+  - Khủng hoảng kinh doanh nghiêm trọng
+  - Thay đổi định nghĩa
+  - Tính mùa vụ
+  answer: 0
+  explanation: Compare complete periods, or month-to-date with the same days of the previous month.
+  explanation_vi: Hãy so các kỳ đã trọn vẹn, hoặc so lũy kế tháng này với cùng số ngày của tháng trước.
+- prompt: An order is placed on 31 March (23:30, Vietnam time) and paid on 1 April. The KPI is defined by order date in UTC+7. Which month does it belong to?
+  prompt_vi: Một đơn được đặt lúc 23:30 ngày 31/3 (giờ Việt Nam) và thanh toán ngày 1/4. KPI được định nghĩa theo ngày đặt đơn, múi giờ UTC+7. Đơn thuộc tháng nào?
+  options:
+  - March
+  - April
+  - Both months
+  - Neither
+  options_vi:
+  - Tháng 3
+  - Tháng 4
+  - Cả hai tháng
+  - Không tháng nào
+  answer: 0
+  explanation: The definition fixes both the attribution date (order date) and the time zone; under it, the order is in March.
+  explanation_vi: Định nghĩa đã cố định cả ngày quy kỳ (ngày đặt đơn) lẫn múi giờ; theo đó đơn thuộc tháng 3.
+- prompt: A team changes the D7 retention definition from exact to rolling, and retention jumps from 18% to 41%. How should this be reported?
+  prompt_vi: Một team đổi định nghĩa retention D7 từ đúng ngày sang rolling, và retention nhảy từ 18% lên 41%. Nên báo cáo thế nào?
+  options:
+  - 'As a definition change: version it in the metric dictionary, recompute history and annotate the dashboard'
+  - As a product improvement
+  - Keep it quiet
+  - Delete the old data
+  options_vi:
+  - 'Là thay đổi định nghĩa: đánh phiên bản trong metric dictionary, tính lại lịch sử và ghi chú trên dashboard'
+  - Là cải thiện sản phẩm
+  - Không nói gì
+  - Xóa dữ liệu cũ
+  answer: 0
+  explanation: A jump caused by a definition change is not performance.
+  explanation_vi: Bước nhảy do đổi định nghĩa không phải là thành tích.

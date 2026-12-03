@@ -1,0 +1,80 @@
+# problems/pyi-oop/quizzes/pyi-oop-quiz-1.yaml
+slug: pyi-oop-quiz-1
+title: Classes & objects
+title_vi: Class & đối tượng
+questions:
+- prompt: What is `self` in a method?
+  prompt_vi: '`self` trong phương thức là gì?'
+  options:
+  - The class
+  - The object the method is called on
+  - A keyword for return
+  - The module
+  options_vi:
+  - Class
+  - Đối tượng mà phương thức được gọi trên đó
+  - Từ khóa để return
+  - Module
+  answer: 1
+  explanation: '`acc.deposit(5)` passes acc as self.'
+  explanation_vi: '`acc.deposit(5)` truyền acc làm self.'
+- prompt: When does `__init__` run?
+  prompt_vi: '`__init__` chạy khi nào?'
+  options:
+  - When the class is defined
+  - When an object is created
+  - When the object is printed
+  - Never automatically
+  options_vi:
+  - Khi định nghĩa class
+  - Khi tạo đối tượng
+  - Khi in đối tượng
+  - Không tự động chạy
+  answer: 1
+  explanation: '`Account(''An'')` calls __init__.'
+  explanation_vi: '`Account(''An'')` gọi __init__.'
+- prompt: '`history = []` written in the class body is'
+  prompt_vi: '`history = []` viết trong thân class là'
+  options:
+  - one list per object
+  - one list shared by every object
+  - a local variable
+  - an error
+  options_vi:
+  - mỗi đối tượng một list
+  - một list dùng chung cho mọi đối tượng
+  - biến cục bộ
+  - một lỗi
+  answer: 1
+  explanation: Class attributes are shared; create mutable attributes in __init__.
+  explanation_vi: Thuộc tính class được dùng chung; hãy tạo thuộc tính khả biến trong __init__.
+- prompt: In `class SavingsAccount(Account)`, what does `super().__init__(owner, balance)` do?
+  prompt_vi: Trong `class SavingsAccount(Account)`, `super().__init__(owner, balance)` làm gì?
+  options:
+  - Creates a second object
+  - Runs Account's __init__ on this object
+  - Deletes the parent
+  - Copies the class
+  options_vi:
+  - Tạo đối tượng thứ hai
+  - Chạy __init__ của Account trên đối tượng này
+  - Xóa class cha
+  - Sao chép class
+  answer: 1
+  explanation: The parent sets owner and balance; the child adds its own attributes.
+  explanation_vi: Class cha gán owner và balance; class con thêm thuộc tính riêng.
+- prompt: '`@dataclass` writes which methods for you?'
+  prompt_vi: '`@dataclass` tự viết những phương thức nào?'
+  options:
+  - __init__, __repr__, __eq__
+  - only __init__
+  - deposit and withdraw
+  - none
+  options_vi:
+  - __init__, __repr__, __eq__
+  - chỉ __init__
+  - deposit và withdraw
+  - không có
+  answer: 0
+  explanation: order=True also adds comparison methods.
+  explanation_vi: order=True thêm cả các phương thức so sánh.

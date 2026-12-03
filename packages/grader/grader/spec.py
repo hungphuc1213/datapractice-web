@@ -9,14 +9,14 @@ from __future__ import annotations
 
 import re
 from enum import StrEnum
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 VISIBLE_TEST_ID = "visible"
 
 IDENTIFIER_RE = re.compile(r"^[a-z_][a-z0-9_]*$")
-SLUG_RE = re.compile(r"^(sql|python|excel)-\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+SLUG_RE = re.compile(r"^(sql|python|excel|git)-\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOPIC_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TEST_ID_RE = re.compile(r"^[a-z0-9_]+$")
 _NUMERIC_RE = re.compile(r"^(?:NUMERIC|DECIMAL)\s*\(\s*(\d{1,4})\s*,\s*(\d{1,4})\s*\)$")
@@ -103,6 +103,7 @@ class ProblemType(StrEnum):
     SQL = "sql"
     PYTHON = "python"
     EXCEL = "excel"
+    GIT = "git"
 
 
 class Difficulty(StrEnum):
@@ -116,6 +117,107 @@ class _StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+ARG_KINDS = ("records", "list", "scalar", "mapping", "keyed", "rows", "array", "matrix")
+CONSTRUCT_RE = re.compile(r"^(?:[a-z_]+|import:[A-Za-z_][A-Za-z0-9_]*|call:\.?[A-Za-z_][A-Za-z0-9_]*)$")
+PY_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+class FunctionSpec(_StrictModel):
+    """`checker.function` of a python problem graded by calling a plain function ("pyfunc" mode).
+
+    The runner (grader/runners/function.py) converts each input table to a Python value of the
+    declared kind, calls `entry(*args)` in the declared order and turns the return value into a table.
+    """
+
+    entry: str
+    args: dict[str, Literal["records", "list", "scalar", "mapping", "keyed", "rows", "array", "matrix"]]
+    catch: list[str] = Field(default_factory=list)  # exception names returned as "raises <Name>"
+    check_mutation: bool = False  # RE when the function modifies one of its arguments
+    required_constructs: list[str] = Field(default_factory=list)  # e.g. comprehension, call:sorted
+    forbidden_constructs: list[str] = Field(default_factory=list)  # e.g. for, nested_for, import:pandas
+    harness: str = ""  # trusted author code run after the learner code (may define `entry`)
+    # Positional order of the arguments. Filled from `args` when the yaml is loaded; kept as a list because
+    # the DB stores checker_config as JSONB, which re-sorts object keys (args) and would swap the arguments.
+    arg_order: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _fix_arg_order(cls, data: Any) -> Any:
+        if not isinstance(data, dict) or not isinstance(data.get("args"), dict):
+            return data
+        args = data["args"]
+        order = list(data.get("arg_order") or [])
+        if not order:
+            return {**data, "arg_order": list(args)}
+        if sorted(order) != sorted(args):
+            raise ValueError(f"checker.function.arg_order {order} must list exactly the args {list(args)}")
+        return {**data, "args": {name: args[name] for name in order}}
+
+    @model_validator(mode="after")
+    def _check(self) -> FunctionSpec:
+        names = [self.entry, *self.args, *self.catch]
+        bad = [n for n in names if not PY_NAME_RE.match(n)]
+        if bad:
+            raise ValueError(f"invalid Python names in checker.function: {bad}")
+        bad = [c for c in [*self.required_constructs, *self.forbidden_constructs] if not CONSTRUCT_RE.match(c)]
+        if bad:
+            raise ValueError(f"invalid construct names: {bad}")
+        return self
+
+
+def with_arg_order(checker_config: Any, tables_schema: Any) -> Any:
+    """checker_config read back from the DB, with `function.arg_order` restored when it is missing.
+
+    Rows synced before arg_order existed come from JSONB, which re-sorts `function.args` (shortest key
+    first), so `order_total(price, qty)` was called as `order_total(qty, price)`. `tables_schema` is
+    stored as plain JSON (order kept) and every problem declares its tables in argument order, so the
+    tables give the original order back.
+    """
+    if not isinstance(checker_config, dict):
+        return checker_config
+    fn = checker_config.get("function")
+    if not isinstance(fn, dict) or fn.get("arg_order") or not isinstance(fn.get("args"), dict):
+        return checker_config
+    args = fn["args"]
+    tables = [t for t in (tables_schema or {}) if t in args] if isinstance(tables_schema, dict) else []
+    order = tables + [a for a in args if a not in tables]
+    return {**checker_config, "function": {**fn, "arg_order": order}}
+
+
+GIT_SETUP_TABLES = {"setup": {"step": "TEXT"}}
+_GIT_REF = r"[A-Za-z0-9._/~^-]+"
+GIT_CHECK_RE = re.compile(
+    rf"^(?:head|branches|tags|status|stash|worktree"
+    rf"|(?:log|files|parents|merged):{_GIT_REF}"
+    rf"|(?:remote|upstream):[A-Za-z0-9._/-]+"
+    rf"|file:[A-Za-z0-9._/-]+"
+    rf"|config:[a-z]+\.[A-Za-z0-9.]+)$"
+)
+
+
+def git_check_column(check: str) -> str:
+    """Column name of one git check: "log:main" -> "log_main", "file:README.md" -> "file_readme_md"."""
+    name = re.sub(r"[^a-z0-9]+", "_", check.lower()).strip("_")
+    return name if name[:1].isalpha() else f"c_{name}"
+
+
+class GitSpec(_StrictModel):
+    """`checker.git` of a git problem (grader/runners/git.py): the repository state compared after the
+    learner script ran. Each check becomes one column of a one-row result table, in this order."""
+
+    checks: Annotated[list[str], Field(min_length=1, max_length=20)]
+
+    @model_validator(mode="after")
+    def _check(self) -> GitSpec:
+        bad = [c for c in self.checks if not GIT_CHECK_RE.match(c)]
+        if bad:
+            raise ValueError(f"invalid git checks: {bad}")
+        columns = [git_check_column(c) for c in self.checks]
+        if len(set(columns)) != len(columns):
+            raise ValueError("git checks must be different (after naming them as columns)")
+        return self
+
+
 class CheckerConfig(_StrictModel):
     order_matters: bool = False
     check_column_names: bool = True
@@ -124,6 +226,8 @@ class CheckerConfig(_StrictModel):
     null_equals_zero: bool = False
     required_functions: list[str] = Field(default_factory=list)  # excel only
     target_cells: list[str] = Field(default_factory=list)  # excel only
+    function: FunctionSpec | None = None  # python only: grade a plain function instead of solve(df)
+    git: GitSpec | None = None  # git only: repository state checked after the learner's commands
 
 
 class TestSpec(_StrictModel):
@@ -132,6 +236,11 @@ class TestSpec(_StrictModel):
     id: str
     hidden: bool
     weight: Annotated[float, Field(gt=0)] = 1.0
+    # Optional explicit focus of this test case (shown to learners as "Rule checked" / "Traps"):
+    # `focus` = 1-based index of a "## Requirements" bullet, `traps` = wrong_solutions stems this test
+    # must catch. Without them, grader.testcases picks a rule and spreads the traps automatically.
+    focus: Annotated[int, Field(ge=1)] | None = None
+    traps: list[str] = Field(default_factory=list)
 
     @field_validator("id")
     @classmethod
@@ -148,6 +257,18 @@ class TopicSpec(_StrictModel):
     title: Annotated[str, Field(min_length=1)]
     order: Annotated[int, Field(ge=0)]
     description: str = ""
+    # Course the topic belongs to; every problem in the folder must have this type.
+    # "foundations" (Data Foundations) is theory-only: lesson + quizzes, no problems.
+    # "viz" (Data Visualization) and "ct" (Critical Thinking & Problem Solving) are theory-only like foundations.
+    # "pyb" / "pyi" (Python for Beginner / Intermediate) hold python problems graded as functions
+    # (checker.function); "kpi" (KPI Metrics) and "story" (Data Storytelling) hold sql problems, and their
+    # topics may have no problem (lesson + quizzes only).
+    # "stats" (Statistics) holds python problems (python-9TN, T = topic position) + lessons and quizzes.
+    # "git" (Git for Data Analysts, decision 2026-12-01) holds git problems + lessons and quizzes.
+    course: Literal["sql", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git"] = "sql"
+    # Vietnamese UI (optional; the English text is shown when missing).
+    title_vi: str | None = None
+    description_vi: str | None = None
 
     @field_validator("slug")
     @classmethod
@@ -160,6 +281,7 @@ class TopicSpec(_StrictModel):
 class ProblemSpec(_StrictModel):
     slug: str
     title: Annotated[str, Field(min_length=1)]
+    title_vi: str | None = None  # Vietnamese title (statement.vi.md / editorial.vi.md hold the rest)
     type: ProblemType
     difficulty: Difficulty
     tags: list[str] = Field(default_factory=list)
@@ -201,18 +323,56 @@ class ProblemSpec(_StrictModel):
         duplicates = sorted({i for i in ids if ids.count(i) > 1})
         if duplicates:
             raise ValueError(f"duplicate test ids: {duplicates}")
-        public = [t for t in self.tests if not t.hidden]
-        if len(public) != 1 or public[0].id != VISIBLE_TEST_ID:
-            raise ValueError(f"exactly one test must have hidden: false and it must be id '{VISIBLE_TEST_ID}'")
+        # Public tests (decision 2026-11-18): 'visible' (Test 1) plus optional public samples whose
+        # data, expected output and learner output are shown after a submit; at least one hidden test
+        # (private data) stops answers hard-coded from the public expecteds. Public tests come first.
+        if self.tests[0].id != VISIBLE_TEST_ID or self.tests[0].hidden:
+            raise ValueError(f"the first test must be '{VISIBLE_TEST_ID}' with hidden: false")
+        flags = [t.hidden for t in self.tests]
+        if flags != sorted(flags):
+            raise ValueError("public tests (hidden: false) must be listed before hidden tests")
+        # Excel (decision 2026-11-18, revised): 3 public tests are enough, since one set of formulas is
+        # recalculated on three datasets of the same layout and typed numbers cannot match all of them.
+        # Git (decision 2026-12-01): hidden tests are optional; each test starts from its own repository.
+        if self.type not in (ProblemType.EXCEL, ProblemType.GIT) and not any(flags):
+            raise ValueError("at least one test must be hidden (it catches hard-coded answers)")
         if self.tests[0].id != VISIBLE_TEST_ID:
             raise ValueError(f"test '{VISIBLE_TEST_ID}' must be listed first (tests run in yaml order)")
         if self.type is not ProblemType.EXCEL and (self.checker.required_functions or self.checker.target_cells):
             raise ValueError("checker.required_functions / target_cells are only valid for excel")
+        if self.checker.function is not None:
+            if self.type is not ProblemType.PYTHON:
+                raise ValueError("checker.function is only valid for python problems")
+            missing = [a for a in self.checker.function.args if a not in self.tables]
+            extra = [t for t in self.tables if t not in self.checker.function.args]
+            if missing or extra:
+                raise ValueError(
+                    f"checker.function.args must name every table exactly once (missing tables: {missing}, "
+                    f"tables without an argument: {extra})"
+                )
+        if (self.type is ProblemType.GIT) != (self.checker.git is not None):
+            raise ValueError("checker.git is required for git problems and only valid for them")
+        if self.type is ProblemType.GIT:
+            if {t: dict(c) for t, c in self.tables.items()} != GIT_SETUP_TABLES:
+                raise ValueError("git problems declare exactly `tables: {setup: {step: TEXT}}`")
+            if not self.checker.order_matters:
+                raise ValueError("git problems compare a one-row state table: set checker.order_matters: true")
+        if self.type is ProblemType.EXCEL:
+            if len(self.checker.target_cells) != 1:
+                raise ValueError("excel problems declare exactly one checker.target_cells range, e.g. ['A1:B6']")
+            bad = [f for f in self.checker.required_functions if not re.fullmatch(r"[A-Z][A-Z0-9.]*", f)]
+            if bad:
+                raise ValueError(f"checker.required_functions must be upper-case function names: {bad}")
         return self
 
     @property
     def visible_test(self) -> TestSpec:
         return self.tests[0]
+
+    @property
+    def public_tests(self) -> list[TestSpec]:
+        """Tests whose data / expected / learner output may be shown (Test 1, 2, 3)."""
+        return [t for t in self.tests if not t.hidden]
 
     def test(self, test_id: str) -> TestSpec:
         for t in self.tests:

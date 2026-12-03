@@ -1,0 +1,80 @@
+# problems/stats-distributions/quizzes/stats-distributions-quiz-1.yaml
+slug: stats-distributions-quiz-1
+title: Histograms and shapes
+title_vi: Histogram và hình dạng phân phối
+questions:
+- prompt: '`pd.cut(prices, bins=[0, 100, 200], right=False)`: which bin gets a price of exactly 100?'
+  prompt_vi: '`pd.cut(prices, bins=[0, 100, 200], right=False)`: giá đúng bằng 100 rơi vào bin nào?'
+  options:
+  - '[0, 100)'
+  - '[100, 200)'
+  - Both
+  - Neither, it becomes NaN
+  options_vi:
+  - '[0, 100)'
+  - '[100, 200)'
+  - Cả hai
+  - Không bin nào, thành NaN
+  answer: 1
+  explanation: With right=False each bin includes its left (lower) edge.
+  explanation_vi: Với right=False mỗi bin chứa cận trái (cận dưới).
+- prompt: A histogram has two clear peaks. What should you consider first?
+  prompt_vi: Histogram có hai đỉnh rõ rệt. Bạn nên cân nhắc điều gì trước?
+  options:
+  - Remove one of the peaks as outliers
+  - Use wider bins until one peak remains
+  - Use the mean, it balances the peaks
+  - Two groups may be mixed; split the data before summarising
+  options_vi:
+  - Loại một đỉnh vì là outlier
+  - Tăng độ rộng bin cho đến khi còn một đỉnh
+  - Dùng mean vì nó cân bằng hai đỉnh
+  - Có thể hai nhóm đang trộn vào nhau; tách dữ liệu trước khi tóm tắt
+  answer: 3
+  explanation: Bimodal data usually mixes segments (weekday / weekend, two customer types).
+  explanation_vi: Dữ liệu hai đỉnh thường trộn các phân khúc (ngày thường / cuối tuần, hai loại khách hàng).
+- prompt: For normal data, about what share of values lies within mean ± 2 SD?
+  prompt_vi: Với dữ liệu chuẩn, khoảng bao nhiêu phần trăm giá trị nằm trong mean ± 2 SD?
+  options:
+  - 50%
+  - 68%
+  - 95%
+  - 99.7%
+  options_vi:
+  - 50%
+  - 68%
+  - 95%
+  - 99,7%
+  answer: 2
+  explanation: '68–95–99.7: about 95% within two standard deviations.'
+  explanation_vi: '68–95–99,7: khoảng 95% nằm trong hai độ lệch chuẩn.'
+- prompt: What is the difference between a percentile and a percentage?
+  prompt_vi: Percentile và phần trăm khác nhau thế nào?
+  options:
+  - A percentile is a value of the data; a percentage is a share
+  - A percentage is a value of the data
+  - They are the same thing
+  - A percentile is always between 0 and 1
+  options_vi:
+  - Percentile là một giá trị của dữ liệu; phần trăm là một tỷ lệ
+  - Phần trăm là một giá trị của dữ liệu
+  - Hai thứ là một
+  - Percentile luôn nằm trong khoảng 0 đến 1
+  answer: 0
+  explanation: P90 = 45 minutes is a value; '90%' is the share of orders at or below it.
+  explanation_vi: P90 = 45 phút là một giá trị; '90%' là tỷ lệ đơn bằng hoặc dưới giá trị đó.
+- prompt: Why are delivery service targets usually written as 'P90 under 45 minutes' rather than an average?
+  prompt_vi: Vì sao mục tiêu dịch vụ giao hàng thường viết là 'P90 dưới 45 phút' thay vì một con số trung bình?
+  options:
+  - Delivery times are skewed; a percentile describes what most customers experience
+  - Averages cannot be computed for times
+  - P90 is always lower than the mean
+  - Percentiles are easier to compute in Excel
+  options_vi:
+  - Thời gian giao bị lệch; percentile mô tả trải nghiệm của phần lớn khách hàng
+  - Không tính được trung bình cho thời gian
+  - P90 luôn thấp hơn mean
+  - Percentile dễ tính trong Excel hơn
+  answer: 0
+  explanation: With a long tail the mean is pulled up; a percentile states a guarantee for most orders.
+  explanation_vi: Khi có đuôi dài, mean bị kéo lên; percentile nêu được cam kết cho phần lớn đơn hàng.

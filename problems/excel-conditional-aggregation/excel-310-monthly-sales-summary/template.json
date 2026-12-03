@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "revenue",
+    "C1": "orders",
+    "A2": 46023,
+    "A3": 46054,
+    "A4": 46082
+  },
+  "editable": [
+    "B2:C4"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

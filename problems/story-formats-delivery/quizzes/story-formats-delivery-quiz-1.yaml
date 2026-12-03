@@ -1,0 +1,80 @@
+# problems/story-formats-delivery/quizzes/story-formats-delivery-quiz-1.yaml
+slug: story-formats-delivery-quiz-1
+title: Formats & delivery
+title_vi: Hình thức & trình bày
+questions:
+- prompt: 'Weekly KPI status for the team:'
+  prompt_vi: 'Tình hình KPI hằng tuần cho team:'
+  options:
+  - A 30-slide deck
+  - A short update message
+  - A printed book
+  - A video
+  options_vi:
+  - Bộ slide 30 trang
+  - Một tin nhắn cập nhật ngắn
+  - Một cuốn sách in
+  - Một video
+  answer: 1
+  explanation: 'The correct answer is: A short update message.'
+  explanation_vi: 'Đáp án đúng: Một tin nhắn cập nhật ngắn.'
+- prompt: 'Recurring monitoring where users explore by themselves:'
+  prompt_vi: 'Theo dõi định kỳ, người dùng tự khám phá:'
+  options:
+  - Dashboard
+  - Memo
+  - Single chart
+  - Speech
+  options_vi:
+  - Dashboard
+  - Memo
+  - Một biểu đồ
+  - Bài phát biểu
+  answer: 0
+  explanation: 'The correct answer is: Dashboard.'
+  explanation_vi: 'Đáp án đúng: Dashboard.'
+- prompt: 'Complex reasoning read alone and kept as a record:'
+  prompt_vi: 'Lập luận phức tạp để đọc riêng và lưu hồ sơ:'
+  options:
+  - Written report / memo
+  - Slack emoji
+  - Dashboard
+  - Single KPI tile
+  options_vi:
+  - Báo cáo viết / memo
+  - Emoji trên Slack
+  - Dashboard
+  - Một ô KPI
+  answer: 0
+  explanation: 'The correct answer is: Written report / memo.'
+  explanation_vi: 'Đáp án đúng: Báo cáo viết / memo.'
+- prompt: 'A good KPI update message follows:'
+  prompt_vi: 'Tin nhắn cập nhật KPI tốt theo thứ tự:'
+  options:
+  - Greeting → history → numbers
+  - Number → comparison → reason → next step
+  - Reason → greeting
+  - Charts only
+  options_vi:
+  - Chào hỏi → lịch sử → con số
+  - Con số → so sánh → lý do → bước tiếp theo
+  - Lý do → chào hỏi
+  - Chỉ biểu đồ
+  answer: 1
+  explanation: 'The correct answer is: Number → comparison → reason → next step.'
+  explanation_vi: 'Đáp án đúng: Con số → so sánh → lý do → bước tiếp theo.'
+- prompt: 'Asked a question you cannot answer in the meeting:'
+  prompt_vi: 'Được hỏi một câu không trả lời được trong buổi họp:'
+  options:
+  - Guess confidently
+  - Admit it and promise a follow-up with a date
+  - Change the topic
+  - Blame the data team
+  options_vi:
+  - Đoán một cách tự tin
+  - Thừa nhận và hứa cập nhật kèm thời hạn
+  - Đổi chủ đề
+  - Đổ lỗi cho team dữ liệu
+  answer: 1
+  explanation: 'The correct answer is: Admit it and promise a follow-up with a date.'
+  explanation_vi: 'Đáp án đúng: Thừa nhận và hứa cập nhật kèm thời hạn.'

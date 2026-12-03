@@ -1,0 +1,79 @@
+# problems/git-merging-conflicts/quizzes/git-merging-conflicts-quiz-2.yaml
+slug: git-merging-conflicts-quiz-2
+title: 'Merging & conflicts: applied cases'
+title_vi: 'Merge & conflict: tình huống'
+questions:
+- prompt: A file contains `<<<<<<< HEAD`, `=======` and `>>>>>>> feature`. You commit it as it is. What is wrong?
+  prompt_vi: Một file chứa `<<<<<<< HEAD`, `=======` và `>>>>>>> feature`. Bạn commit nguyên như vậy. Điều gì sai?
+  options:
+  - The conflict markers are committed and the file is broken
+  - Nothing, git removes the markers on commit
+  - Git keeps only the HEAD part
+  - Git keeps only the feature part
+  options_vi:
+  - Conflict marker bị commit và file bị hỏng
+  - Không sai gì, git tự xóa marker khi commit
+  - Git chỉ giữ phần HEAD
+  - Git chỉ giữ phần feature
+  answer: 0
+  explanation: Remove the markers and write the final content before `git add`.
+  explanation_vi: Hãy xóa marker và viết nội dung cuối cùng trước khi `git add`.
+- prompt: You are on `feature/new-metrics` and run `git merge main`. You want to keep your branch's version of `metrics.yml`. Which command?
+  prompt_vi: Bạn đang ở `feature/new-metrics` và chạy `git merge main`. Bạn muốn giữ phiên bản `metrics.yml` của nhánh mình. Dùng lệnh nào?
+  options: &id001
+  - git checkout --ours metrics.yml
+  - git checkout --theirs metrics.yml
+  - git restore --staged metrics.yml
+  - git merge --abort
+  options_vi: *id001
+  answer: 0
+  explanation: Here ours = feature/new-metrics (the branch you are on).
+  explanation_vi: Ở đây ours = feature/new-metrics (nhánh bạn đang đứng).
+- prompt: In the middle of a merge with many conflicts you decide to start over. Which command?
+  prompt_vi: Đang merge dở với nhiều conflict, bạn quyết định làm lại từ đầu. Dùng lệnh nào?
+  options:
+  - git merge --abort
+  - git reset --hard origin/main
+  - git push --force
+  - Delete the conflicted files
+  options_vi:
+  - git merge --abort
+  - git reset --hard origin/main
+  - git push --force
+  - Xóa các file bị conflict
+  answer: 0
+  explanation: It returns to the state before the merge, without touching other work.
+  explanation_vi: Lệnh này đưa về trạng thái trước khi merge mà không đụng tới công việc khác.
+- kind: order
+  prompt: Order the steps to resolve a merge conflict.
+  prompt_vi: Sắp xếp các bước xử lý một merge conflict.
+  items:
+  - git merge feature
+  - Open the file and read both versions
+  - Write the final content, without markers
+  - git add <file>
+  - git commit
+  code: false
+  explanation: Merge, understand both sides, write the result, mark it resolved, finish the merge.
+  explanation_vi: Merge, hiểu cả hai phía, viết kết quả, đánh dấu đã xử lý, hoàn tất merge.
+  items_vi:
+  - git merge feature
+  - Mở file và đọc cả hai phiên bản
+  - Viết nội dung cuối cùng, không còn marker
+  - git add <file>
+  - git commit
+- prompt: Two analysts changed the definition of `active_user` differently, causing a conflict. What is the best way to resolve it?
+  prompt_vi: Hai analyst định nghĩa lại `active_user` theo hai cách khác nhau, gây conflict. Cách xử lý tốt nhất là gì?
+  options:
+  - Talk to the other author and agree on the business definition before resolving
+  - Always keep your own version
+  - Always keep the newest commit
+  - Delete the metric
+  options_vi:
+  - Trao đổi với người viết kia và thống nhất định nghĩa nghiệp vụ trước khi xử lý
+  - Luôn giữ phiên bản của mình
+  - Luôn giữ commit mới nhất
+  - Xóa metric đó
+  answer: 0
+  explanation: A conflict on a metric definition is often a real disagreement, not a text problem.
+  explanation_vi: Conflict về định nghĩa metric thường là bất đồng thật sự, không chỉ là chuyện văn bản.

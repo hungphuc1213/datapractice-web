@@ -1,0 +1,26 @@
+product_id,product_name,brand,pet_type,category,price,weight_g,rating,stock_qty,launch_year,origin_city,discount_code
+201,CAT BED DELUXE,Velvet Paw,Cat,Habitat,54.00,2300,4.7,8,2022,Bremen,
+202,cat collar with bell,Velvet Paw,Cat,Accessories,7.80,40,,,2021,,STAFF50
+203,Catapult Ball Launcher,Tailwind,Dog,Toys,64.90,1900,4.8,5,2020,Austin,
+204,Cats Cradle Teaser,Whisker & Co,Cat,Toys,5.10,35,4.2,70,2019,Lyon,CLEAR90
+205,Cat-Proof Cable Guard,Whisker Works,Cat,Accessories,12.00,300,3.8,44,2023,Osaka,
+206,Cat Toy Mega bundle,Whisker & Co,Cat,Toys,19.99,600,4.5,15,2021,Lyon,
+207,Big Cat Climber,Velvet Paw,Cat,Habitat,149.00,21000,4.9,3,2024,Bremen,
+208,Cat Dental Treats,Nibble Nook,Cat,Treats,6.25,90,4.4,,2020,Tampere,SPRING10
+209,Cockatiel Pellets,Fin & Feather,Bird,Food,9.40,1200,4.3,60,2022,Valencia,
+210,Finch Nest Pouch,Fin & Feather,Bird,Habitat,6.60,80,,20,2023,Valencia,STAFF50
+211,Koi Pond Pellets,Fin & Feather,Fish,Food,22.00,3000,4.1,,2018,Osaka,
+212,Fish Tank Heater,Coral Cove,Fish,Health,28.50,400,4.6,12,2016,Tampere,CLEAR90
+213,Shrimp Moss Ball,Coral Cove,Fish,Habitat,3.20,20,4.0,200,2020,,
+214,Guinea Pig Fleece Liner,Nibble Nook,Small Pet,Habitat,16.00,500,4.5,0,2022,Bremen,CLEAR90
+215,Chinchilla Dust Bath,Furrow Farms,Small Pet,Grooming,10.50,1500,,9,2019,Denver,WELCOME5
+216,Dog Puzzle Feeder,Tailwind,Dog,Toys,18.00,800,4.8,25,2019,Austin,
+217,Dog Winter Jacket,Hearthound,Dog,Accessories,45.00,350,4.8,11,2023,Tampere,SPRING10
+218,Dog Lick Mat,Tailwind,Dog,Toys,18.00,200,4.8,40,2021,Austin,
+219,Dog Joint Supplement,Hearthound,Dog,Health,31.00,250,,,2022,Denver,
+220,Dog Training Clicker,Tailwind,Dog,Accessories,4.99,20,4.7,150,2018,Austin,
+221,Dog Chew Antler,Furrow Farms,Dog,Treats,16.40,180,4.7,33,2023,,
+222,Dog Rain Boots,Hearthound,Dog,Accessories,22.00,160,4.7,,2020,Zurich,CLEAR90
+223,Dog Snuffle Mat,Tailwind,Dog,Toys,24.50,420,4.9,7,2024,Austin,
+224,Parrot Rope Ladder,Fin & Feather,Bird,Toys,13.00,260,4.4,,2021,Zurich,
+225,Hamster Wheel Silent,Nibble Nook,Small Pet,Toys,19.20,700,4.6,14,2021,Zurich,

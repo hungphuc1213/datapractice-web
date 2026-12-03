@@ -1,0 +1,28 @@
+slug: sql-104-large-suppliers-outside-coastal
+title: "Large Suppliers Outside the Coastal Region"
+title_vi: "Nhà cung cấp lớn ngoài vùng Coastal"
+type: sql
+difficulty: easy
+tags: [where, comparison-operators, and]
+dialect: postgres
+timeout_s: 5
+tables:
+  suppliers:
+    supplier_id: INTEGER
+    supplier_name: TEXT
+    city: TEXT
+    region: TEXT
+    founded_year: INTEGER
+    employees: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

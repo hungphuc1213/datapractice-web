@@ -1,4 +1,6 @@
 slug: subqueries-and-ctes
 title: "Subqueries & CTEs"
-order: 2
+order: 4
 description: "Scalar and correlated subqueries, multi-step logic with WITH (CTEs), and ranking with window functions."
+title_vi: "Subquery & CTE"
+description_vi: "Subquery vô hướng và tương quan, logic nhiều bước với WITH (CTE), và xếp hạng bằng window function."

@@ -1,0 +1,34 @@
+slug: git-601-stash-for-a-hotfix
+title: Stash Your Work for a Hotfix
+title_vi: Cất tạm công việc để làm hotfix
+type: git
+difficulty: easy
+tags:
+- stash
+- branch
+timeout_s: 10
+tables:
+  setup:
+    step: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  git:
+    checks:
+    - head
+    - branches
+    - log:hotfix/divide-by-zero
+    - files:hotfix/divide-by-zero
+    - stash
+    - status
+    - file:report.sql
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

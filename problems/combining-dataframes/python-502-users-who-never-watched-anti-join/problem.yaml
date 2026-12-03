@@ -1,0 +1,32 @@
+slug: python-502-users-who-never-watched-anti-join
+title: "Users Who Never Watched (Anti-Join)"
+title_vi: "Người dùng chưa từng xem (anti-join)"
+type: python
+difficulty: easy
+tags: [merge, indicator, anti-join]
+timeout_s: 10
+tables:
+  users:
+    user_id: INTEGER
+    country: TEXT
+    signup_date: DATE
+    plan: TEXT
+  watch_sessions:
+    session_id: INTEGER
+    user_id: INTEGER
+    title_id: INTEGER
+    watch_date: DATE
+    minutes_watched: INTEGER
+    device: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,35 @@
+slug: python-815-flatten-order-lines
+title: "Flatten Order Lines"
+title_vi: "Tách dòng sản phẩm của đơn hàng"
+type: python
+difficulty: medium
+tags:
+- nested-comprehension
+- split
+timeout_s: 5
+tables:
+  orders:
+    order_id: TEXT
+    items: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: order_lines
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

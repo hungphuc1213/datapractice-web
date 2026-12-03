@@ -1,0 +1,80 @@
+# problems/story-audience-big-idea/quizzes/story-audience-big-idea-quiz-1.yaml
+slug: story-audience-big-idea-quiz-1
+title: Audience & big idea
+title_vi: Audience & big idea
+questions:
+- prompt: 'A CEO mostly cares about:'
+  prompt_vi: 'CEO chủ yếu quan tâm:'
+  options:
+  - SQL query details
+  - Revenue, risk and strategic options
+  - Chart fonts
+  - Column names
+  options_vi:
+  - Chi tiết câu SQL
+  - Doanh thu, rủi ro và lựa chọn chiến lược
+  - Phông chữ biểu đồ
+  - Tên cột
+  answer: 1
+  explanation: 'The correct answer is: Revenue, risk and strategic options.'
+  explanation_vi: 'Đáp án đúng: Doanh thu, rủi ro và lựa chọn chiến lược.'
+- prompt: 'A big idea must:'
+  prompt_vi: 'Big idea phải:'
+  options:
+  - Be a topic like "Q2 retention"
+  - State a point of view and what is at stake, in one complete sentence
+  - Contain 5 numbers
+  - Be a question
+  options_vi:
+  - Là chủ đề như "Retention Q2"
+  - Nêu quan điểm và điều bị đe dọa, trong một câu hoàn chỉnh
+  - Chứa 5 con số
+  - Là một câu hỏi
+  answer: 1
+  explanation: 'The correct answer is: State a point of view and what is at stake, in one complete sentence.'
+  explanation_vi: 'Đáp án đúng: Nêu quan điểm và điều bị đe dọa, trong một câu hoàn chỉnh.'
+- prompt: '"D7 retention 22%" in business language:'
+  prompt_vi: '"Retention D7 22%" bằng ngôn ngữ kinh doanh:'
+  options:
+  - Retention is 22
+  - About 1 in 5 new users still uses the app a week later
+  - 22 users stayed
+  - D7 is low
+  options_vi:
+  - Retention là 22
+  - Cứ 5 người dùng mới thì khoảng 1 người vẫn dùng app sau một tuần
+  - 22 người ở lại
+  - D7 thấp
+  answer: 1
+  explanation: 'The correct answer is: About 1 in 5 new users still uses the app a week later.'
+  explanation_vi: 'Đáp án đúng: Cứ 5 người dùng mới thì khoảng 1 người vẫn dùng app sau một tuần.'
+- prompt: 'The one-minute story contains:'
+  prompt_vi: 'One-minute story gồm:'
+  options:
+  - All the charts
+  - Context, the key finding with one number, the recommendation
+  - The methodology
+  - Only questions
+  options_vi:
+  - Mọi biểu đồ
+  - Bối cảnh, phát hiện chính kèm một con số, đề xuất
+  - Phương pháp luận
+  - Chỉ các câu hỏi
+  answer: 1
+  explanation: 'The correct answer is: Context, the key finding with one number, the recommendation.'
+  explanation_vi: 'Đáp án đúng: Bối cảnh, phát hiện chính kèm một con số, đề xuất.'
+- prompt: Who should you present options to?
+  prompt_vi: Nên trình bày các lựa chọn cho ai?
+  options:
+  - Anyone available
+  - The person who can decide
+  - Only analysts
+  - Nobody
+  options_vi:
+  - Bất kỳ ai rảnh
+  - Người có quyền quyết định
+  - Chỉ analyst
+  - Không ai
+  answer: 1
+  explanation: 'The correct answer is: The person who can decide.'
+  explanation_vi: 'Đáp án đúng: Người có quyền quyết định.'

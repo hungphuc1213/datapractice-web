@@ -1,0 +1,13 @@
+step
+git init -q -b main
+printf '%s\n' '# Funnel' > 'README.md'
+git add -A
+git commit -q -m 'Initial commit'
+git init -q --bare ../remote.git
+git remote add origin ../remote.git
+git push -q -u origin main
+git clone -q ../remote.git ../teammate
+"cd ../teammate && printf '%s\n' 'SELECT step, users FROM funnel;' > 'funnel.sql' && git add 'funnel.sql' && git -c user.name=Teammate -c user.email=mate@lydata.local commit -q -m 'Add signup funnel' && git push -q origin main"
+printf '%s\n' 'Funnel dashboard notes' > 'dashboard.md'
+git add 'dashboard.md'
+git commit -q -m 'Add dashboard notes'

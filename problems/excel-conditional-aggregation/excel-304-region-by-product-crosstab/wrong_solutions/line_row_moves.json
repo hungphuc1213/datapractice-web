@@ -1,0 +1,16 @@
+{
+  "bug": "Writes B1 instead of B$1 -> filled down the product-line criteria becomes B2, B3 (numbers)",
+  "bug_vi": "Viết B1 thay vì B$1 -> khi kéo xuống điều kiện dòng sản phẩm thành B2, B3 (là số)",
+  "B2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$E$2:$E$31,B1,sales!$J$2:$J$31,\"No\")",
+  "C2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$E$2:$E$31,C1,sales!$J$2:$J$31,\"No\")",
+  "D2": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$E$2:$E$31,D1,sales!$J$2:$J$31,\"No\")",
+  "B3": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$E$2:$E$31,B2,sales!$J$2:$J$31,\"No\")",
+  "C3": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$E$2:$E$31,C2,sales!$J$2:$J$31,\"No\")",
+  "D3": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$E$2:$E$31,D2,sales!$J$2:$J$31,\"No\")",
+  "B4": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$E$2:$E$31,B3,sales!$J$2:$J$31,\"No\")",
+  "C4": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$E$2:$E$31,C3,sales!$J$2:$J$31,\"No\")",
+  "D4": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$E$2:$E$31,D3,sales!$J$2:$J$31,\"No\")",
+  "B5": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$E$2:$E$31,B4,sales!$J$2:$J$31,\"No\")",
+  "C5": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$E$2:$E$31,C4,sales!$J$2:$J$31,\"No\")",
+  "D5": "=SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$E$2:$E$31,D4,sales!$J$2:$J$31,\"No\")"
+}

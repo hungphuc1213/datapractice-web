@@ -1,0 +1,7 @@
+slug: excel-text-functions-data-cleaning
+title: Text Functions & Data Cleaning
+order: 205
+course: excel
+description: 'TRIM, PROPER, UPPER/LOWER, LEFT/RIGHT/MID, FIND, SUBSTITUTE, TEXTBEFORE/TEXTAFTER, TEXTJOIN, VALUE: clean names, emails and phones, split codes, convert text to numbers.'
+title_vi: Hàm văn bản & làm sạch dữ liệu
+description_vi: 'TRIM, PROPER, UPPER/LOWER, LEFT/RIGHT/MID, FIND, SUBSTITUTE, TEXTBEFORE/TEXTAFTER, TEXTJOIN, VALUE: làm sạch tên, email, số điện thoại, tách mã, đổi chữ thành số.'

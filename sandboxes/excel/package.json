@@ -1,0 +1,16 @@
+{
+  "name": "practice-excel-engine",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Univer formula engine (headless) for Excel grading: run.mjs evaluates a workbook, functions.mjs lists supported functions. Keep the @univerjs/* version equal to apps/web/package.json.",
+  "type": "module",
+  "dependencies": {
+    "@univerjs/core": "1.5.2",
+    "@univerjs/docs": "1.5.2",
+    "@univerjs/engine-formula": "1.5.2",
+    "@univerjs/engine-render": "1.5.2",
+    "@univerjs/sheets": "1.5.2",
+    "@univerjs/sheets-formula": "1.5.2",
+    "rxjs": "^7.8.1"
+  }
+}

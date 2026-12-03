@@ -1,0 +1,8 @@
+# problems/stats-central-tendency/topic.yaml
+slug: stats-central-tendency
+title: Central Tendency
+order: 401
+course: stats
+description: 'Mean, median, mode, weighted average and trimmed mean: which one describes a typical value.'
+title_vi: Xu hướng trung tâm
+description_vi: 'Mean, median, mode, trung bình có trọng số và trimmed mean: thước đo nào mô tả giá trị điển hình.'

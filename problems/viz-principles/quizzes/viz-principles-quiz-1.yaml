@@ -1,0 +1,59 @@
+# problems/viz-principles/quizzes/viz-principles-quiz-1.yaml
+slug: viz-principles-quiz-1
+title: The 3 principles
+title_vi: 3 nguyên tắc
+questions:
+- prompt: 'Data visualization is best described as:'
+  prompt_vi: 'Data visualization được mô tả đúng nhất là:'
+  options:
+  - Information design + knowledge compression
+  - Decoration that makes a report look modern
+  - A table with colours
+  - A replacement for analysis
+  options_vi:
+  - Information design + knowledge compression
+  - Trang trí cho báo cáo trông hiện đại
+  - Một bảng có tô màu
+  - Thứ thay thế cho phân tích
+  answer: 0
+  explanation: It designs information and compresses dense data into a picture built for a decision.
+  explanation_vi: Nó thiết kế thông tin và nén dữ liệu dày đặc thành hình ảnh phục vụ một quyết định.
+- prompt: Which principle is about never distorting the data (honest axes, no cut baselines)?
+  prompt_vi: Nguyên tắc nào nói về việc không bao giờ bóp méo dữ liệu (trục trung thực, không cắt baseline)?
+  options: &id001
+  - Accurate
+  - Helpful
+  - Scalable
+  options_vi: *id001
+  answer: 0
+  explanation: 'Accurate: prioritise accuracy, clarity and integrity.'
+  explanation_vi: 'Accurate: ưu tiên chính xác, rõ ràng và trung thực.'
+- prompt: Adding context such as benchmarks and event annotations to guide comparison follows which principle?
+  prompt_vi: Thêm ngữ cảnh như mốc so sánh và chú thích sự kiện để dẫn dắt phép so sánh theo nguyên tắc nào?
+  options: *id001
+  options_vi: *id001
+  answer: 1
+  explanation: 'Helpful: help users navigate the data with context.'
+  explanation_vi: 'Helpful: giúp người xem đi qua dữ liệu với ngữ cảnh.'
+- prompt: A dashboard chart that still reads on a phone and moves details into tooltips follows which principle?
+  prompt_vi: Biểu đồ dashboard vẫn đọc được trên điện thoại và đưa chi tiết vào tooltip theo nguyên tắc nào?
+  options: *id001
+  options_vi: *id001
+  answer: 2
+  explanation: 'Scalable: adapt to screen sizes and to users'' needs for depth.'
+  explanation_vi: 'Scalable: thích nghi với kích thước màn hình và nhu cầu về độ sâu.'
+- prompt: Which is NOT one of the costs of a poor chart listed in the lesson?
+  prompt_vi: Điều nào KHÔNG nằm trong các hậu quả của biểu đồ kém được nêu trong bài?
+  options:
+  - Limited engagement
+  - Difficulty in making connections
+  - Lack of credibility
+  - Slower database queries
+  options_vi:
+  - Người xem ít tương tác
+  - Khó liên kết thông tin
+  - Thiếu độ tin cậy
+  - Truy vấn database chậm hơn
+  answer: 3
+  explanation: The three costs are engagement, connections and credibility; query speed is unrelated.
+  explanation_vi: Ba hậu quả là tương tác, liên kết thông tin và độ tin cậy; tốc độ truy vấn không liên quan.

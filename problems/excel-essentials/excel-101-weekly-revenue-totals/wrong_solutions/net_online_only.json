@@ -1,0 +1,8 @@
+{
+  "bug": "Builds the net revenue from the online total only -> in-store sales are part of the revenue",
+  "bug_vi": "Tính doanh thu thuần chỉ từ tổng online -> doanh thu trực tiếp cũng là doanh thu",
+  "A2": "=SUM(weekly_sales!B2:B9)",
+  "B2": "=SUM(weekly_sales!C2:C9)",
+  "C2": "=SUM(weekly_sales!D2:D9)",
+  "D2": "=A2-C2"
+}

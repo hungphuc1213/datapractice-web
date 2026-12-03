@@ -1,0 +1,6 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM orders;' > 'report.sql'
+git add -A
+git commit -q -m 'Add order report'
+"printf '%s\n' 'SELECT order_id, amount FROM orders' > 'report.sql'"

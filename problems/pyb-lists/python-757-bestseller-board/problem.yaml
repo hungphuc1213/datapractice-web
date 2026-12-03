@@ -1,0 +1,37 @@
+slug: python-757-bestseller-board
+title: "Bestseller Board"
+title_vi: "Bảng sách bán chạy"
+type: python
+difficulty: hard
+tags:
+- lists
+- sorting
+- tuples
+timeout_s: 5
+tables:
+  books:
+    title: TEXT
+    sold: INTEGER
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: bestseller_board
+    args:
+      books: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

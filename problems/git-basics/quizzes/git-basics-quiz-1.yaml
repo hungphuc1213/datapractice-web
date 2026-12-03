@@ -1,0 +1,72 @@
+# problems/git-basics/quizzes/git-basics-quiz-1.yaml
+slug: git-basics-quiz-1
+title: 'Git basics: concepts'
+title_vi: 'Git cơ bản: khái niệm'
+questions:
+- prompt: Where does a change go after `git add report.sql`?
+  prompt_vi: Sau `git add report.sql`, thay đổi nằm ở đâu?
+  options:
+  - In the staging area, ready for the next commit
+  - In the history, as a new commit
+  - On the remote repository
+  - Nowhere until you push
+  options_vi:
+  - Trong staging area, chờ commit tiếp theo
+  - Trong lịch sử, thành một commit mới
+  - Trên remote repository
+  - Không ở đâu cho tới khi push
+  answer: 0
+  explanation: '`git add` stages the change; only `git commit` records it in the history.'
+  explanation_vi: '`git add` chỉ stage thay đổi; phải `git commit` thì nó mới vào lịch sử.'
+- prompt: '`git status` shows `?? notes.txt`. What does it mean?'
+  prompt_vi: '`git status` hiển thị `?? notes.txt`. Điều đó có nghĩa là gì?'
+  options:
+  - 'notes.txt is untracked: git has never recorded it'
+  - notes.txt is staged
+  - notes.txt has a conflict
+  - notes.txt was deleted
+  options_vi:
+  - 'notes.txt là untracked: git chưa từng ghi nhận nó'
+  - notes.txt đã được stage
+  - notes.txt đang bị conflict
+  - notes.txt đã bị xóa
+  answer: 0
+  explanation: '`??` marks untracked files.'
+  explanation_vi: '`??` đánh dấu file untracked.'
+- prompt: Which command shows the changes that will go into the next commit?
+  prompt_vi: Lệnh nào cho thấy các thay đổi sẽ đi vào commit tiếp theo?
+  options: &id001
+  - git diff --staged
+  - git diff
+  - git log
+  - git show HEAD
+  options_vi: *id001
+  answer: 0
+  explanation: '`git diff` alone shows unstaged changes; `--staged` shows what is staged.'
+  explanation_vi: '`git diff` không kèm tùy chọn cho thấy thay đổi chưa stage; `--staged` cho thấy những gì đã stage.'
+- prompt: Which commit message follows good practice?
+  prompt_vi: Commit message nào theo đúng thực hành tốt?
+  options: &id002
+  - Exclude test accounts from conversion rate
+  - update
+  - fixed some stuff
+  - final version 2
+  options_vi: *id002
+  answer: 0
+  explanation: Imperative mood, specific about what changed.
+  explanation_vi: Viết ở thể mệnh lệnh, nêu cụ thể cái gì thay đổi.
+- prompt: '`secrets.env` was committed last week. You now add `.env` patterns to `.gitignore`. What happens to the committed file?'
+  prompt_vi: '`secrets.env` đã bị commit từ tuần trước. Giờ bạn thêm pattern `.env` vào `.gitignore`. File đã commit sẽ ra sao?'
+  options:
+  - It stays tracked and in the history; you also need `git rm --cached` and should rotate the secret
+  - It disappears from the history automatically
+  - It is deleted from disk
+  - Git refuses to commit the .gitignore
+  options_vi:
+  - Nó vẫn được theo dõi và nằm trong lịch sử; cần thêm `git rm --cached` và nên đổi secret
+  - Nó tự biến mất khỏi lịch sử
+  - Nó bị xóa khỏi ổ đĩa
+  - Git từ chối commit file .gitignore
+  answer: 0
+  explanation: .gitignore only affects untracked files, and a committed secret must be considered leaked.
+  explanation_vi: .gitignore chỉ có tác dụng với file untracked, và secret đã commit phải coi như đã lộ.

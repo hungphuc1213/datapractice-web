@@ -11,6 +11,7 @@ PostgreSQL locally (Linux/macOS). See grader.sql.pg_server.
 Prints the verdict of every test, the overall verdict and the score.
 For the visible test it also prints the learner's output (first rows).
 """
+
 from __future__ import annotations
 
 import argparse

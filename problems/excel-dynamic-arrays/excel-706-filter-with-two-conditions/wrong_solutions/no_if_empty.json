@@ -1,0 +1,5 @@
+{
+  "bug": "Has no 3rd argument -> no match gives #CALC! instead of \"None\"",
+  "bug_vi": "Thiếu đối số thứ 3 -> không có dòng khớp sẽ cho #CALC! thay vì \"None\"",
+  "A2": "=FILTER(sales!A2:D21,(sales!C2:C21=settings!$A$2)*(sales!D2:D21>=settings!$B$2))"
+}

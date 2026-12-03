@@ -1,0 +1,41 @@
+slug: sql-843-mrr-churn-arpu
+title: MRR, Churn Rate and ARPU
+title_vi: MRR, churn rate và ARPU
+type: sql
+difficulty: medium
+tags:
+- kpi
+- mrr
+- churn
+- subscription
+dialect: postgres
+timeout_s: 5
+tables:
+  subscriptions:
+    sub_id: INTEGER
+    user_id: TEXT
+    monthly_price: INTEGER
+    start_date: DATE
+    end_date: DATE
+  months:
+    month_start: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

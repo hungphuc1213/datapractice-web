@@ -1,0 +1,29 @@
+slug: python-209-status-message-apply
+title: "Build Passenger Status Messages (apply)"
+title_vi: "Tạo thông báo trạng thái cho hành khách (apply)"
+type: python
+difficulty: medium
+tags: [apply, lambda, string-format]
+timeout_s: 10
+tables:
+  flights:
+    flight_id: INTEGER
+    route_code: TEXT
+    flight_date: DATE
+    aircraft: TEXT
+    seats: INTEGER
+    passengers: INTEGER
+    revenue_usd: NUMERIC(12,2)
+    delay_min: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,42 @@
+slug: python-784-skip-bad-rows
+title: "Skip Invalid Rows"
+title_vi: "Bỏ qua dòng dữ liệu lỗi"
+type: python
+difficulty: medium
+tags:
+- case
+- try-except
+timeout_s: 5
+tables:
+  orders:
+    order_id: TEXT
+    customer: TEXT
+    city: TEXT
+    category: TEXT
+    product: TEXT
+    qty: INTEGER
+    price: TEXT
+    status: TEXT
+    order_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: safe_revenue
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

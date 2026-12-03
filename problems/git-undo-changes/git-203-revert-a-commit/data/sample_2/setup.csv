@@ -1,0 +1,11 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT SUM(net_amount) FROM orders;' > 'revenue.sql'
+git add -A
+git commit -q -m 'Add revenue query'
+printf '%s\n' 'SELECT SUM(gross_amount) FROM orders;' > 'revenue.sql'
+git add 'revenue.sql'
+git commit -q -m 'Switch revenue to gross amount'
+printf '%s\n' 'Revenue uses net amount.' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Document the revenue query'

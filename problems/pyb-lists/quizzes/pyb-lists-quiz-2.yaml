@@ -1,0 +1,68 @@
+# problems/pyb-lists/quizzes/pyb-lists-quiz-2.yaml
+slug: pyb-lists-quiz-2
+title: 'Practice: list recipes'
+title_vi: 'Luyện tập: công thức với list'
+questions:
+- kind: order
+  prompt: Order the lines that merge two catalogs without duplicates, keeping the first position.
+  prompt_vi: Sắp xếp các dòng gộp hai danh mục không trùng, giữ vị trí xuất hiện đầu tiên.
+  items:
+  - 'def merge(a, b):'
+  - '    merged = []'
+  - '    for t in a + b:'
+  - '        if t not in merged:'
+  - '            merged.append(t)'
+  - '    return merged'
+  code: true
+  explanation: Only append a title that is not in the result yet.
+  explanation_vi: Chỉ thêm tên sách chưa có trong kết quả.
+- kind: order
+  prompt: Order the lines of `median_price(prices)`.
+  prompt_vi: Sắp xếp các dòng của `median_price(prices)`.
+  items:
+  - 'def median_price(prices):'
+  - '    s = sorted(prices)'
+  - '    mid = len(s) // 2'
+  - '    if len(s) % 2 == 1:'
+  - '        return s[mid]'
+  - '    return (s[mid - 1] + s[mid]) / 2'
+  code: true
+  explanation: Sort, find the middle, handle odd and even counts.
+  explanation_vi: Sắp xếp, tìm vị trí giữa, xử lý trường hợp lẻ và chẵn.
+- prompt: Which key sorts books by revenue (high first) then title (A→Z)?
+  prompt_vi: Khóa nào sắp sách theo doanh thu (cao trước) rồi theo tên (A→Z)?
+  options: &id001
+  - 'key=lambda r: (r[1], r[0])'
+  - 'key=lambda r: (-r[1], r[0])'
+  - 'key=lambda r: (r[0], -r[1])'
+  - 'key=lambda r: -r[0]'
+  options_vi: *id001
+  answer: 1
+  explanation: Minus reverses the numbers only; the title stays ascending.
+  explanation_vi: Dấu trừ chỉ đảo chiều số; tên vẫn tăng dần.
+- prompt: 'Removing items from a list while looping over it:'
+  prompt_vi: 'Xóa phần tử khỏi list khi đang duyệt nó:'
+  options:
+  - is the fastest way to filter
+  - can skip the next item
+  - raises an error every time
+  - is required
+  options_vi:
+  - là cách lọc nhanh nhất
+  - có thể bỏ qua phần tử kế tiếp
+  - luôn báo lỗi
+  - là bắt buộc
+  answer: 1
+  explanation: Items shift left after a removal, so the loop jumps over one.
+  explanation_vi: Các phần tử dịch sang trái sau khi xóa nên vòng lặp nhảy qua một phần tử.
+- prompt: '`[129000, 89000][-1]` is:'
+  prompt_vi: '`[129000, 89000][-1]` là:'
+  options: &id002
+  - '129000'
+  - '89000'
+  - an error
+  - '-1'
+  options_vi: *id002
+  answer: 1
+  explanation: -1 is the last item.
+  explanation_vi: -1 là phần tử cuối.

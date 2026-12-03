@@ -1,0 +1,91 @@
+## Hướng làm
+
+1. Loại trùng trước: `ROW_NUMBER() OVER (PARTITION BY guest_id, hotel_id ORDER BY created_at, booking_id)` và giữ `rn = 1` (lượt đặt sớm nhất của mỗi khách ở mỗi khách sạn).
+2. Làm sạch từng cột bằng kỹ thuật của các bài trước: tên với TRIM / INITCAP / COALESCE, quốc tịch với CASE ánh xạ, trạng thái với CASE từ đồng nghĩa, giá không hợp lệ → 0.
+3. Đọc ngày nhận phòng (ở đây có hai định dạng) bằng cách tách năm / tháng / ngày và kiểm tra chúng trước khi gọi `make_date`.
+4. Chia công việc thành các CTE (loại trùng → chuẩn bị → đọc ngày → select cuối) giúp mỗi bước dễ kiểm tra.
+
+## Câu truy vấn mẫu
+
+```sql
+WITH first_booking AS (
+    -- 1) keep the earliest created record per (guest_id, hotel_id)
+    SELECT
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY guest_id, hotel_id
+            ORDER BY created_at ASC, booking_id ASC
+        ) AS rn
+    FROM bookings
+    WHERE guest_id IS NOT NULL
+      AND hotel_id IS NOT NULL
+),
+
+prepared AS (
+    SELECT
+        *,
+        TRIM(check_in) AS t,
+        CASE
+            WHEN TRIM(check_in) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN 'ymd'
+            WHEN TRIM(check_in) ~ '^[0-9]{2}/[0-9]{2}/[0-9]{4}$' THEN 'dmy'
+        END AS fmt
+    FROM first_booking
+    WHERE rn = 1
+),
+
+date_parts AS (
+    SELECT
+        *,
+        CASE fmt WHEN 'ymd' THEN substr(t, 1, 4)::INT WHEN 'dmy' THEN substr(t, 7, 4)::INT END AS y,
+        CASE fmt WHEN 'ymd' THEN substr(t, 6, 2)::INT WHEN 'dmy' THEN substr(t, 4, 2)::INT END AS m,
+        CASE fmt WHEN 'ymd' THEN substr(t, 9, 2)::INT WHEN 'dmy' THEN substr(t, 1, 2)::INT END AS d
+    FROM prepared
+)
+
+SELECT
+    booking_id,
+    guest_id,
+    -- 2) names
+    COALESCE(INITCAP(NULLIF(TRIM(guest_name), '')), 'Unknown Guest') AS guest_name,
+    -- 3) nationality
+    CASE
+        WHEN NULLIF(TRIM(nationality), '') IS NULL THEN 'Unknown'
+        WHEN LOWER(REPLACE(TRIM(nationality), '.', ''))
+             IN ('vietnam', 'viet nam', 'vn')                                THEN 'Vietnam'
+        WHEN LOWER(REPLACE(TRIM(nationality), '.', ''))
+             IN ('south korea', 'korea, south', 'republic of korea', 'kr')   THEN 'South Korea'
+        WHEN LOWER(REPLACE(TRIM(nationality), '.', ''))
+             IN ('japan', 'jp')                                              THEN 'Japan'
+        ELSE TRIM(nationality)
+    END AS nationality,
+    hotel_id,
+    -- 4) status
+    CASE
+        WHEN NULLIF(TRIM(booking_status), '') IS NULL                       THEN 'Unknown'
+        WHEN LOWER(TRIM(booking_status)) IN ('confirmed', 'confirm')        THEN 'Confirmed'
+        WHEN LOWER(TRIM(booking_status)) IN ('cancelled', 'canceled')       THEN 'Cancelled'
+        WHEN LOWER(TRIM(booking_status)) IN ('no-show', 'no show')          THEN 'No-Show'
+        WHEN LOWER(TRIM(booking_status)) IN ('checked out', 'checked-out')  THEN 'Checked Out'
+        ELSE INITCAP(TRIM(booking_status))
+    END AS booking_status,
+    -- 5) rates
+    CASE WHEN nightly_rate IS NULL OR nightly_rate < 0 THEN 0 ELSE nightly_rate END AS nightly_rate,
+    -- 6) dates (nested CASE so make_date never sees an impossible date)
+    CASE
+        WHEN y IS NULL                                             THEN NULL
+        WHEN y NOT BETWEEN 2000 AND 2099 OR m NOT BETWEEN 1 AND 12 THEN NULL
+        WHEN d BETWEEN 1 AND EXTRACT(DAY FROM make_date(y, m, 1) + INTERVAL '1 month - 1 day')
+            THEN make_date(y, m, d)
+    END AS check_in
+FROM date_parts;
+```
+
+## Lỗi thường gặp
+
+- Giữ booking_id nhỏ nhất thay vì created_at sớm nhất
+- Chỉ dùng COALESCE(nightly_rate, 0) → giá âm không được thay bằng 0
+- Loại trùng theo khách thay vì theo (khách, khách sạn) → mất các khách sạn khác mà cùng khách đã đặt
+
+## Tự làm lại
+
+Đóng tab này, tự viết lại câu truy vấn trong trình soạn thảo mà không nhìn lời giải, rồi bấm **Chạy thử** trên dữ liệu mẫu và **Nộp bài**. Đọc hiểu lời giải chưa có nghĩa là tự viết được.

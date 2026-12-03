@@ -1,0 +1,8 @@
+{
+  "bug": "Uses relative ranges (sales!H2:H31) -> filled down they slide to H3:H32… and miss the first sales",
+  "bug_vi": "Dùng vùng tương đối (sales!H2:H31) -> khi kéo xuống chúng trượt thành H3:H32… và bỏ sót các giao dịch đầu",
+  "B2": "=SUMIFS(sales!H2:H31,sales!C2:C31,$A2,sales!J2:J31,\"No\")",
+  "B3": "=SUMIFS(sales!H3:H32,sales!C3:C32,$A3,sales!J3:J32,\"No\")",
+  "B4": "=SUMIFS(sales!H4:H33,sales!C4:C33,$A4,sales!J4:J33,\"No\")",
+  "B5": "=SUMIFS(sales!H5:H34,sales!C5:C34,$A5,sales!J5:J34,\"No\")"
+}

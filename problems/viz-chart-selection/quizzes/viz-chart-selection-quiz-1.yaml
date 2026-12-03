@@ -1,0 +1,76 @@
+# problems/viz-chart-selection/quizzes/viz-chart-selection-quiz-1.yaml
+slug: viz-chart-selection-quiz-1
+title: Chart families
+title_vi: Các nhóm biểu đồ
+questions:
+- prompt: Which chart family answers 'how are values spread?'
+  prompt_vi: Nhóm biểu đồ nào trả lời 'giá trị trải ra thế nào?'
+  options: &id001
+  - Comparison
+  - Distribution
+  - Flow
+  - Connections
+  options_vi: *id001
+  answer: 1
+  explanation: Distribution charts (histogram, box plot) show spread and shape.
+  explanation_vi: Biểu đồ phân phối (histogram, box plot) thể hiện độ trải và hình dạng.
+- prompt: When should you prefer horizontal bars over columns?
+  prompt_vi: Khi nào nên dùng bar ngang thay vì column?
+  options:
+  - When category names are long or there are many categories
+  - When the x-axis is time
+  - When showing a single total
+  - Never
+  options_vi:
+  - Khi tên nhóm dài hoặc có nhiều nhóm
+  - Khi trục x là thời gian
+  - Khi thể hiện một tổng duy nhất
+  - Không bao giờ
+  answer: 0
+  explanation: Horizontal bars keep long labels readable and are easy to rank.
+  explanation_vi: Bar ngang giữ nhãn dài dễ đọc và dễ xếp hạng.
+- prompt: 'To compare the channel mix of revenue across 6 regions, the best chart is:'
+  prompt_vi: 'Để so sánh cơ cấu doanh thu theo kênh giữa 6 khu vực, biểu đồ tốt nhất là:'
+  options:
+  - 6 pie charts
+  - A 100% stacked bar chart
+  - A scatter plot
+  - A Sankey diagram
+  options_vi:
+  - 6 biểu đồ pie
+  - Biểu đồ 100% stacked bar
+  - Scatter plot
+  - Sankey
+  answer: 1
+  explanation: Comparing shares across groups is easier with stacked bar lengths than with angles.
+  explanation_vi: So sánh tỷ trọng giữa các nhóm dễ hơn với độ dài stacked bar so với góc.
+- prompt: 'A bubble chart is justified when:'
+  prompt_vi: 'Bubble chart hợp lý khi:'
+  options:
+  - You want the chart to look richer
+  - A third numeric variable matters and is shown as size
+  - There are only two categories
+  - The data is a time series
+  options_vi:
+  - Muốn biểu đồ trông phong phú hơn
+  - Có biến số thứ ba quan trọng được thể hiện bằng kích thước
+  - Chỉ có hai nhóm
+  - Dữ liệu là chuỗi thời gian
+  answer: 1
+  explanation: Bubbles add a third variable; sizes are imprecise, so use them only when it matters.
+  explanation_vi: Bubble thêm biến thứ ba; kích thước khó so chính xác nên chỉ dùng khi cần.
+- prompt: 'Line vs area: which statement is correct?'
+  prompt_vi: 'Line và area: phát biểu nào đúng?'
+  options:
+  - Area is best for comparing many series precisely
+  - Line is best for exact trends and several series; area emphasises volume
+  - They are always interchangeable
+  - Area cannot show time
+  options_vi:
+  - Area tốt nhất để so chính xác nhiều chuỗi
+  - Line tốt nhất cho xu hướng chính xác và nhiều chuỗi; area nhấn mạnh khối lượng
+  - Luôn thay thế được cho nhau
+  - Area không thể thể hiện thời gian
+  answer: 1
+  explanation: Lines for precise trends; areas for volume or cumulative totals.
+  explanation_vi: Line cho xu hướng chính xác; area cho khối lượng hoặc tổng lũy kế.

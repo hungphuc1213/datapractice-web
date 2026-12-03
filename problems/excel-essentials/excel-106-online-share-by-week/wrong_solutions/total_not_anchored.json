@@ -1,0 +1,20 @@
+{
+  "bug": "Forgets the $ on the total range -> SUM(B2:B9) slides to B3:B10, B4:B11... and the shares do not add up to 100%",
+  "bug_vi": "Quên $ ở vùng tổng -> SUM(B2:B9) trượt thành B3:B10, B4:B11... nên các tỷ trọng không cộng lại thành 100%",
+  "A2": "=weekly_sales!A2",
+  "A3": "=weekly_sales!A3",
+  "A4": "=weekly_sales!A4",
+  "A5": "=weekly_sales!A5",
+  "A6": "=weekly_sales!A6",
+  "A7": "=weekly_sales!A7",
+  "A8": "=weekly_sales!A8",
+  "A9": "=weekly_sales!A9",
+  "B2": "=ROUND(weekly_sales!B2/SUM(weekly_sales!B2:B9),4)",
+  "B3": "=ROUND(weekly_sales!B3/SUM(weekly_sales!B3:B10),4)",
+  "B4": "=ROUND(weekly_sales!B4/SUM(weekly_sales!B4:B11),4)",
+  "B5": "=ROUND(weekly_sales!B5/SUM(weekly_sales!B5:B12),4)",
+  "B6": "=ROUND(weekly_sales!B6/SUM(weekly_sales!B6:B13),4)",
+  "B7": "=ROUND(weekly_sales!B7/SUM(weekly_sales!B7:B14),4)",
+  "B8": "=ROUND(weekly_sales!B8/SUM(weekly_sales!B8:B15),4)",
+  "B9": "=ROUND(weekly_sales!B9/SUM(weekly_sales!B9:B16),4)"
+}

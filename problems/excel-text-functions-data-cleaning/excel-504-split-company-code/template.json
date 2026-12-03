@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "lead_id",
+    "B1": "country",
+    "C1": "city",
+    "D1": "branch_no"
+  },
+  "editable": [
+    "A2:D16"
+  ]
+}

@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -31,6 +31,8 @@ class TestResult:
     `reason` is internal (worker logs / scripts) and must never be sent to the frontend for a
     hidden test. `error` is the learner-facing CE/RE message; only expose it for visible tests.
     `output` is the learner's normalized output; grade_local only fills it for visible tests.
+    `explanation` is the learner-facing {code, params} from grader.explain: safe for hidden tests
+    (no values, counts or row numbers), so it is shown for every test.
     """
 
     __test__ = False  # keep pytest from collecting this class
@@ -43,6 +45,7 @@ class TestResult:
     reason: str = ""
     error: str | None = None
     output: pd.DataFrame | None = field(default=None, repr=False, compare=False)
+    explanation: dict[str, Any] | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -62,7 +65,8 @@ def aggregate(results: Sequence[TestResult]) -> AggregateResult:
       2. any CE  -> CE
       3. all AC  -> AC
       4. otherwise the verdict of the first non-AC test, in order.
-    score = 100 * sum(weight of AC tests) / sum(weight), rounded to 2 decimals.
+    score = floor(100 * passed tests / all tests): every test counts the same (decision 2026-11-17),
+    e.g. 2 of 3 -> 66, 1 of 3 -> 33. `weight` in problem.yaml is kept but no longer used for the score.
     """
     if not results:
         raise ValueError("aggregate() needs at least one test result")
@@ -77,9 +81,6 @@ def aggregate(results: Sequence[TestResult]) -> AggregateResult:
     else:
         overall = next(v for v in verdicts if v is not Verdict.AC)
 
-    total_weight = sum(r.weight for r in results)
-    if total_weight <= 0:
-        raise ValueError("sum of test weights must be > 0")
-    ac_weight = sum(r.weight for r in results if r.verdict is Verdict.AC)
-    score = round(100.0 * ac_weight / total_weight, 2)
+    passed = sum(1 for r in results if r.verdict is Verdict.AC)
+    score = float(100 * passed // len(results))
     return AggregateResult(verdict=overall, score=score, tests=tuple(results))

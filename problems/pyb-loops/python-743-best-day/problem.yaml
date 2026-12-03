@@ -1,0 +1,35 @@
+slug: python-743-best-day
+title: "Best Sales Day"
+title_vi: "Ngày bán tốt nhất"
+type: python
+difficulty: easy
+tags:
+- loops
+- enumerate
+- max
+timeout_s: 5
+tables:
+  sales:
+    sale: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: best_day
+    args:
+      sales: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

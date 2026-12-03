@@ -1,0 +1,24 @@
+slug: python-911-cups-mean-median-mode
+title: "Cups per Day: Mean, Median and Mode"
+title_vi: "Số ly mỗi ngày: mean, median và mode"
+type: python
+difficulty: easy
+tags: [mean, median, mode, groupby]
+timeout_s: 10
+tables:
+  daily_sales:
+    day: DATE
+    store: TEXT
+    cups: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

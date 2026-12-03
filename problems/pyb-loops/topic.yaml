@@ -1,0 +1,8 @@
+# problems/pyb-loops/topic.yaml
+slug: pyb-loops
+title: Loops
+order: 704
+course: pyb
+description: for and range, enumerate, the accumulator pattern, while, break / continue and early return.
+title_vi: Vòng lặp
+description_vi: for và range, enumerate, mẫu tích lũy, while, break / continue và return sớm.

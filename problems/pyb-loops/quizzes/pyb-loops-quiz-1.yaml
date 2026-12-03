@@ -1,0 +1,68 @@
+# problems/pyb-loops/quizzes/pyb-loops-quiz-1.yaml
+slug: pyb-loops-quiz-1
+title: Loops
+title_vi: Vòng lặp
+questions:
+- prompt: '`list(range(3))` is:'
+  prompt_vi: '`list(range(3))` là:'
+  options: &id001
+  - '[1, 2, 3]'
+  - '[0, 1, 2]'
+  - '[0, 1, 2, 3]'
+  - '[3]'
+  options_vi: *id001
+  answer: 1
+  explanation: range(n) starts at 0 and stops before n.
+  explanation_vi: range(n) bắt đầu từ 0 và dừng trước n.
+- prompt: "What is printed?\n```\ntotal = 0\nfor s in [5, 10, 20]:\n    total = 0\n    total += s\nprint(total)\n```"
+  prompt_vi: "In ra gì?\n```\ntotal = 0\nfor s in [5, 10, 20]:\n    total = 0\n    total += s\nprint(total)\n```"
+  options: &id002
+  - '35'
+  - '20'
+  - '0'
+  - '5'
+  options_vi: *id002
+  answer: 1
+  explanation: total is reset inside the loop, so only the last item remains.
+  explanation_vi: total bị đặt lại trong vòng lặp nên chỉ còn phần tử cuối.
+- prompt: '`for i, s in enumerate([7, 9], start=1)` gives the pairs:'
+  prompt_vi: '`for i, s in enumerate([7, 9], start=1)` cho các cặp:'
+  options: &id003
+  - (0, 7), (1, 9)
+  - (1, 7), (2, 9)
+  - (7, 1), (9, 2)
+  - (1, 9), (2, 7)
+  options_vi: *id003
+  answer: 1
+  explanation: start=1 numbers the items from 1.
+  explanation_vi: start=1 đánh số từ 1.
+- prompt: 'A `while` loop never ends when:'
+  prompt_vi: 'Vòng lặp `while` chạy mãi khi:'
+  options:
+  - it uses break
+  - nothing inside changes the condition
+  - it is inside a function
+  - it counts down
+  options_vi:
+  - có break
+  - không có gì bên trong làm thay đổi điều kiện
+  - nằm trong hàm
+  - đếm ngược
+  answer: 1
+  explanation: The body must move towards making the condition false.
+  explanation_vi: Thân vòng lặp phải tiến dần đến khi điều kiện sai.
+- prompt: 'Finding the best day with `if v > best:` keeps, on ties:'
+  prompt_vi: 'Tìm ngày tốt nhất bằng `if v > best:` thì khi bằng nhau sẽ giữ:'
+  options:
+  - the first best day
+  - the last best day
+  - both
+  - none
+  options_vi:
+  - ngày tốt nhất đầu tiên
+  - ngày tốt nhất cuối cùng
+  - cả hai
+  - không ngày nào
+  answer: 0
+  explanation: A later equal value is not strictly greater, so the first one stays.
+  explanation_vi: Giá trị bằng nhau xuất hiện sau không lớn hơn hẳn nên ngày đầu được giữ.

@@ -1,0 +1,6 @@
+{
+  "bug": "Uses every order -> only the orders of the city count",
+  "bug_vi": "Dùng mọi đơn -> chỉ tính các đơn của thành phố đó",
+  "A2": "=settings!$A$2",
+  "B2": "=ROUND(SUM(sales!E2:E21)/SUM(sales!D2:D21),2)"
+}

@@ -1,0 +1,80 @@
+# problems/kpi-business-models/quizzes/kpi-business-models-quiz-1.yaml
+slug: kpi-business-models-quiz-1
+title: 'KPIs by business model: concepts'
+title_vi: 'KPI theo mô hình kinh doanh: khái niệm'
+questions:
+- prompt: 200,000 sessions, a 2.5% conversion rate and an AOV of 350,000 VND. What is the revenue?
+  prompt_vi: 200.000 phiên, conversion rate 2,5% và AOV 350.000 đồng. Doanh thu là bao nhiêu?
+  options:
+  - 1.75B VND
+  - 175M VND
+  - 17.5B VND
+  - 7B VND
+  options_vi:
+  - 1,75 tỷ đồng
+  - 175 triệu đồng
+  - 17,5 tỷ đồng
+  - 7 tỷ đồng
+  answer: 0
+  explanation: 200,000 × 2.5% = 5,000 orders; 5,000 × 350,000 = 1.75B.
+  explanation_vi: 200.000 × 2,5% = 5.000 đơn; 5.000 × 350.000 = 1,75 tỷ.
+- prompt: In a subscription business, what is the denominator of the monthly customer churn rate?
+  prompt_vi: Trong mô hình subscription, mẫu số của customer churn rate theo tháng là gì?
+  options:
+  - Subscriptions active at the start of the month
+  - All customers who ever subscribed
+  - New subscriptions of the month
+  - Subscriptions active at the end of the month
+  options_vi:
+  - Số gói đang hoạt động đầu tháng
+  - Toàn bộ khách từng đăng ký
+  - Số gói mới trong tháng
+  - Số gói đang hoạt động cuối tháng
+  answer: 0
+  explanation: 'Churn asks: of the customers we had at the start, what share left during the month?'
+  explanation_vi: 'Churn trả lời câu hỏi: trong số khách có ở đầu kỳ, bao nhiêu % đã rời đi trong tháng?'
+- prompt: ARPU = 120,000 VND, gross margin = 80%, monthly churn = 4%. What is the predictive LTV?
+  prompt_vi: ARPU = 120.000 đồng, biên lợi nhuận gộp = 80%, churn tháng = 4%. LTV dạng dự báo là bao nhiêu?
+  options:
+  - 2.4M VND
+  - 3M VND
+  - 96,000 VND
+  - 480,000 VND
+  options_vi:
+  - 2,4 triệu đồng
+  - 3 triệu đồng
+  - 96.000 đồng
+  - 480.000 đồng
+  answer: 0
+  explanation: LTV = ARPU × margin / churn = 120,000 × 0.8 / 0.04 = 2,400,000.
+  explanation_vi: LTV = ARPU × biên lợi nhuận / churn = 120.000 × 0,8 / 0,04 = 2.400.000.
+- prompt: For an e-wallet, what is the take rate?
+  prompt_vi: Với ví điện tử, take rate là gì?
+  options:
+  - Revenue from fees / total payment volume (TPV)
+  - Successful payments / payment requests
+  - Users with a payment / all users
+  - TPV / number of users
+  options_vi:
+  - Doanh thu từ phí / tổng giá trị thanh toán (TPV)
+  - Số giao dịch thành công / số yêu cầu thanh toán
+  - Số người dùng có giao dịch / tổng người dùng
+  - TPV / số người dùng
+  answer: 0
+  explanation: Take rate is the share of processed volume the wallet keeps as revenue; the second option is the success rate.
+  explanation_vi: Take rate là phần giá trị giao dịch mà ví giữ lại làm doanh thu; lựa chọn thứ hai là success rate.
+- prompt: An ad channel has CPC = 5,000 VND and a click-to-purchase conversion rate (CVR) of 2%. What is the CPA?
+  prompt_vi: Một kênh quảng cáo có CPC = 5.000 đồng và tỷ lệ chuyển đổi từ click sang mua hàng (CVR) là 2%. CPA là bao nhiêu?
+  options:
+  - 250,000 VND
+  - 100 VND
+  - 10,000 VND
+  - 2,500 VND
+  options_vi:
+  - 250.000 đồng
+  - 100 đồng
+  - 10.000 đồng
+  - 2.500 đồng
+  answer: 0
+  explanation: 'CPA = CPC / CVR = 5,000 / 0.02: 50 clicks are needed per purchase.'
+  explanation_vi: 'CPA = CPC / CVR = 5.000 / 0,02: cần 50 click cho mỗi lượt mua.'

@@ -1,0 +1,5 @@
+{
+  "bug": "Tests sales!C1:C20 -> the condition is one row above the data, so the wrong orders come out",
+  "bug_vi": "Kiểm tra sales!C1:C20 -> điều kiện lệch lên một dòng so với dữ liệu nên lọc ra sai đơn",
+  "A2": "=FILTER(sales!A2:E21,sales!C1:C20=settings!$A$2,\"None\")"
+}

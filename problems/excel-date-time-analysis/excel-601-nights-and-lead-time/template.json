@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "booking_id",
+    "B1": "nights",
+    "C1": "lead_days",
+    "D1": "stay_revenue"
+  },
+  "editable": [
+    "A2:D16"
+  ],
+  "columns": {
+    "D": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

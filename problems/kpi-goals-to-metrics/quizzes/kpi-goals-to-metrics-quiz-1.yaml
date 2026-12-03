@@ -1,0 +1,80 @@
+# problems/kpi-goals-to-metrics/quizzes/kpi-goals-to-metrics-quiz-1.yaml
+slug: kpi-goals-to-metrics-quiz-1
+title: 'From goals to metrics: concepts'
+title_vi: 'Từ mục tiêu đến metric: khái niệm'
+questions:
+- prompt: 'A manager asks: "Can you pull the payment numbers?" What should the analyst clarify first?'
+  prompt_vi: 'Quản lý nhờ: "Em kéo giúp anh số liệu thanh toán nhé." Analyst nên làm rõ điều gì đầu tiên?'
+  options:
+  - Which decision the numbers will support, and by when
+  - Which chart colours to use
+  - Which SQL editor to use
+  - How many rows to export
+  options_vi:
+  - Số liệu sẽ phục vụ quyết định gì, và cần trước khi nào
+  - Dùng màu gì cho biểu đồ
+  - Dùng SQL editor nào
+  - Xuất bao nhiêu dòng
+  answer: 0
+  explanation: Starting from the decision tells you which question to answer and which metrics matter.
+  explanation_vi: Bắt đầu từ quyết định giúp biết cần trả lời câu hỏi gì và metric nào quan trọng.
+- prompt: In GQM (Goal → Question → Metric), which item is a "question" for the goal "make checkout effortless"?
+  prompt_vi: Trong GQM (Goal → Question → Metric), mục nào là một "question" cho mục tiêu "giúp thanh toán nhanh gọn"?
+  options:
+  - Do users need to retry their payments?
+  - Payment success rate
+  - The payments table
+  - A target of 98.5%
+  options_vi:
+  - Người dùng có phải thử lại khi thanh toán không?
+  - Payment success rate
+  - Bảng payments
+  - Target 98,5%
+  answer: 0
+  explanation: Questions describe what you need to know; metrics are the numbers that answer them; tables are data; 98.5% is part of the evaluation.
+  explanation_vi: Question mô tả điều cần biết; metric là con số trả lời câu hỏi; bảng dữ liệu là data; 98,5% thuộc bước evaluation.
+- prompt: Which objective is written in the form "[action] evidenced by [metric]"?
+  prompt_vi: Objective nào được viết theo mẫu "[hành động] thể hiện qua [metric]"?
+  options:
+  - Make checkout effortless, evidenced by a success rate of at least 98.5% and a median time-to-pay under 20 seconds by end of Q3
+  - Make checkout effortless
+  - Success rate 98.5%
+  - Build a new checkout page
+  options_vi:
+  - Giúp thanh toán nhanh gọn, thể hiện qua success rate tối thiểu 98,5% và thời gian thanh toán trung vị dưới 20 giây vào cuối Q3
+  - Giúp thanh toán nhanh gọn
+  - Success rate 98,5%
+  - Xây trang checkout mới
+  answer: 0
+  explanation: The template joins the intent with measurable evidence, a number and a deadline.
+  explanation_vi: Mẫu này kết hợp ý định với bằng chứng đo được, con số và hạn chót.
+- prompt: From 15 candidate metrics, which one should be dropped first?
+  prompt_vi: Trong 15 metric ứng viên, metric nào nên loại đầu tiên?
+  options:
+  - A metric that is 97% correlated with another chosen metric and adds no new information
+  - The metric closest to the goal
+  - A metric that measures quality while the others measure volume
+  - A metric with an owner and reliable data
+  options_vi:
+  - Metric tương quan 97% với một metric đã chọn và không thêm thông tin mới
+  - Metric gần với mục tiêu nhất
+  - Metric đo chất lượng trong khi các metric khác đo khối lượng
+  - Metric có owner và dữ liệu đáng tin
+  answer: 0
+  explanation: 'Independence is a selection criterion: a duplicate metric costs attention without adding information.'
+  explanation_vi: 'Tính độc lập là một tiêu chí lựa chọn: metric trùng lặp tốn sự chú ý mà không thêm thông tin.'
+- prompt: In the multiplicative tree Revenue = Sessions × Conversion rate × AOV, which team mainly owns the AOV branch?
+  prompt_vi: Trong cây dạng nhân Doanh thu = Số phiên × Conversion rate × AOV, team nào chủ yếu sở hữu nhánh AOV?
+  options:
+  - Merchandising and pricing
+  - Server infrastructure
+  - HR
+  - Legal
+  options_vi:
+  - Ngành hàng và định giá
+  - Hạ tầng máy chủ
+  - Nhân sự
+  - Pháp chế
+  answer: 0
+  explanation: Basket size depends on assortment, bundles and prices; sessions belong mostly to marketing, conversion to product/UX.
+  explanation_vi: Giá trị giỏ hàng phụ thuộc vào cơ cấu sản phẩm, combo và giá; số phiên chủ yếu thuộc marketing, conversion thuộc product/UX.

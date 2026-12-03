@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "channel",
+    "B1": "orders",
+    "C1": "avg_ticket",
+    "A2": "Online",
+    "A3": "Store"
+  },
+  "editable": [
+    "B2:C3"
+  ],
+  "columns": {
+    "C": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

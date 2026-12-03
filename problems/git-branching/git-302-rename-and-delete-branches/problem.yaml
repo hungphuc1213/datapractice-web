@@ -1,0 +1,29 @@
+slug: git-302-rename-and-delete-branches
+title: Rename and Clean Up Branches
+title_vi: Đổi tên và dọn dẹp nhánh
+type: git
+difficulty: medium
+tags:
+- branch
+timeout_s: 10
+tables:
+  setup:
+    step: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  git:
+    checks:
+    - head
+    - branches
+    - log:fix/dashboard-typo
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

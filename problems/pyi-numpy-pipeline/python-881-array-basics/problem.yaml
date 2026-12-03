@@ -1,0 +1,33 @@
+slug: python-881-array-basics
+title: "NumPy Array Basics"
+title_vi: "Cơ bản về mảng NumPy"
+type: python
+difficulty: easy
+tags:
+- numpy
+timeout_s: 5
+tables:
+  temps:
+    temp: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: temp_stats
+    args:
+      temps: array
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

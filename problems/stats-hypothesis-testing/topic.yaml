@@ -1,0 +1,8 @@
+# problems/stats-hypothesis-testing/topic.yaml
+slug: stats-hypothesis-testing
+title: Hypothesis Testing
+order: 407
+course: stats
+description: H0 / H1, p-values, significance level, type I / II errors, t-test and chi-square test.
+title_vi: Kiểm định giả thuyết
+description_vi: H0 / H1, p-value, mức ý nghĩa, sai lầm loại I / II, t-test và kiểm định chi-square.

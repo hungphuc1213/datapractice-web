@@ -1,0 +1,78 @@
+# problems/kpi-metric-kpi-okr/quizzes/kpi-metric-kpi-okr-quiz-1.yaml
+slug: kpi-metric-kpi-okr-quiz-1
+title: 'Metric, KPI & OKR: concepts'
+title_vi: 'Metric, KPI & OKR: khái niệm'
+questions:
+- prompt: The analytics team tracks "number of app opens per day". No goal, target or owner is attached to it. What is it?
+  prompt_vi: Team analytics theo dõi "số lần mở app mỗi ngày". Con số này chưa gắn với mục tiêu, target hay owner nào. Nó là gì?
+  options:
+  - A metric
+  - A KPI
+  - A key result
+  options_vi:
+  - Một metric
+  - Một KPI
+  - Một key result
+  answer: 0
+  explanation: Any consistently measured quantity is a metric. It becomes a KPI only when it is tied to a key goal, an owner and a target.
+  explanation_vi: Mọi đại lượng đo được một cách nhất quán đều là metric. Nó chỉ trở thành KPI khi gắn với mục tiêu trọng yếu, có owner và target.
+- prompt: Which statement about KPIs and metrics is correct?
+  prompt_vi: Phát biểu nào về KPI và metric là đúng?
+  options:
+  - Every KPI is a metric, but most metrics are not KPIs
+  - Every metric is a KPI
+  - KPIs and metrics never overlap
+  - A KPI does not need a target
+  options_vi:
+  - Mọi KPI đều là metric, nhưng phần lớn metric không phải KPI
+  - Mọi metric đều là KPI
+  - KPI và metric không bao giờ trùng nhau
+  - KPI không cần target
+  answer: 0
+  explanation: KPIs are the few metrics selected to track key goals, each with an owner and a target.
+  explanation_vi: KPI là số ít metric được chọn để theo dõi mục tiêu trọng yếu, mỗi KPI có owner và target.
+- prompt: 'Objective: "Make the payment flow reliable enough that users never need to retry." Which line is a well-written key result for it?'
+  prompt_vi: 'Objective: "Nâng độ ổn định của luồng thanh toán để người dùng không phải thanh toán lại." Dòng nào là một key result viết đúng?'
+  options:
+  - Launch automatic retry for card payments
+  - Raise the payment success rate from 98.0% to 99.0% by 31 Dec
+  - Improve payment reliability
+  - Hold a weekly payment review meeting
+  options_vi:
+  - Ra mắt tính năng tự động thử lại cho thanh toán thẻ
+  - Tăng payment success rate từ 98,0% lên 99,0% trước 31/12
+  - Cải thiện độ ổn định thanh toán
+  - Tổ chức họp review thanh toán hằng tuần
+  answer: 1
+  explanation: A key result measures an outcome with a baseline, a target and a deadline. Launching a feature or holding meetings are initiatives (work), not results.
+  explanation_vi: Key result đo kết quả, có baseline, target và hạn chót. Ra mắt tính năng hay tổ chức họp là initiative (công việc), không phải kết quả.
+- prompt: A KPI and a key result can use the same metric. What is the main difference between them?
+  prompt_vi: KPI và key result có thể dùng cùng một metric. Khác biệt chính giữa chúng là gì?
+  options:
+  - A KPI monitors ongoing health; a key result drives a specific change within one period
+  - A KPI is always financial; a key result is always about product
+  - A key result has no number; a KPI has one
+  - There is no difference
+  options_vi:
+  - KPI theo dõi sức khỏe kinh doanh liên tục; key result nhắm tới một thay đổi cụ thể trong một giai đoạn
+  - KPI luôn là chỉ số tài chính; key result luôn về sản phẩm
+  - Key result không có con số; KPI thì có
+  - Không có khác biệt
+  answer: 0
+  explanation: 'Example: KPI "success rate ≥ 98.5%" runs continuously; KR "success rate from 98.0% to 99.0% by 31 Dec" ends with the quarter.'
+  explanation_vi: 'Ví dụ: KPI "success rate ≥ 98,5%" được theo dõi liên tục; KR "success rate từ 98,0% lên 99,0% trước 31/12" kết thúc cùng quý.'
+- prompt: Which metric is a leading indicator of next quarter's subscription revenue?
+  prompt_vi: Metric nào là leading indicator của doanh thu subscription quý sau?
+  options:
+  - Revenue of the last quarter
+  - Number of free-trial sign-ups this month
+  - Churn rate of last year
+  - Total registered users since launch
+  options_vi:
+  - Doanh thu quý trước
+  - Số lượt đăng ký dùng thử miễn phí trong tháng này
+  - Churn rate năm ngoái
+  - Tổng số người đăng ký từ ngày ra mắt
+  answer: 1
+  explanation: Trials happen before payments and predict future revenue. The other options describe the past or only accumulate.
+  explanation_vi: Dùng thử xảy ra trước khi trả tiền và dự báo doanh thu tương lai. Các lựa chọn còn lại mô tả quá khứ hoặc chỉ cộng dồn.

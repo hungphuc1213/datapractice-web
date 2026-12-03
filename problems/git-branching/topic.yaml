@@ -1,0 +1,8 @@
+# problems/git-branching/topic.yaml
+slug: git-branching
+title: "Working with Branches"
+order: 1103
+course: git
+description: Create, switch, rename and delete branches; HEAD; fast-forward merges and branch naming.
+title_vi: "Làm việc với nhánh (branch)"
+description_vi: Tạo, chuyển, đổi tên và xóa nhánh; HEAD; fast-forward merge và quy ước đặt tên nhánh.

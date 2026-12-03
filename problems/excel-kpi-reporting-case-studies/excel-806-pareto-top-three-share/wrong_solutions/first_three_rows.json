@@ -1,0 +1,7 @@
+{
+  "bug": "Adds the first three rows -> the list is not sorted; use LARGE(…, 1), (…, 2), (…, 3)",
+  "bug_vi": "Cộng ba dòng đầu -> danh sách không được sắp xếp; hãy dùng LARGE(…, 1), (…, 2), (…, 3)",
+  "A2": "=SUM(stores!$C$2:$C$4)",
+  "B2": "=SUM(stores!$C$2:$C$9)",
+  "C2": "=ROUND(A2/B2,4)"
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "cac",
+    "C1": "roas",
+    "D1": "decision"
+  },
+  "editable": [
+    "A2:D13"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

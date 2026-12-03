@@ -1,0 +1,6 @@
+{
+  "A2": "=SUM(products!F2:F11)",
+  "B2": "=SUMPRODUCT(products!F2:F11,products!D2:D11)",
+  "C2": "=ROUND(AVERAGE(products!E2:E11),2)",
+  "D2": "=ROUND(B2/A2,2)"
+}

@@ -1,0 +1,34 @@
+order_id,customer,city,category,product,qty,price,status,order_date
+O0001,K004,"dn ",bathroom,Shower Rack,3,320000,"Completed ",2026-04-14
+O0002,K004,"Hcm ",kitchen,Knife Set,1,930000,completed,2026-02-08
+O0003,K004,"dn ",living,Wall Clock,4,970000,cancelled,2026-03-07
+O0004,K017,"dn ",kitchen,Rice Cooker,4,310000,completed,2026-02-13
+O0005,K003," Hn",living,Desk Lamp,3,990000,returned,2026-02-28
+O0006,K018,hn,living,Wall Clock,3,410000,completed,2026-01-24
+O0007,K003,HCM,kitchen,Knife Set,2,220000,returned,2026-01-20
+O0008,K003,DN,living,Cushion,2,150000,returned,2026-01-24
+O0009,K009,"dn ",bathroom,Bath Towel,3,310000,cancelled,2026-03-01
+O0010,K013,"Hcm ",living,Cushion,3,150000,completed,2026-02-01
+O0011,K010,DN,storage,Storage Box,2,500000,cancelled,2026-02-24
+O0012,K007," Hn",living,Wall Clock,4,1190000,returned,2026-03-04
+O0013,K016,HN,bathroom,Shower Rack,1,260000,completed,2026-02-09
+O0014,K009,"Hcm ",bathroom,Bath Towel,1,820000,completed,2026-01-17
+O0015,K008,hcm,living,Wall Clock,2,470000,completed,2026-02-28
+O0016,K001,hcm,living,Wall Clock,2,790000,cancelled,2026-02-10
+O0017,K013,"dn ",kitchen,Glass Jar,4,730000,completed,2026-03-02
+O0018,K007," Hn",bathroom,Bath Towel,4,360000,"Completed ",2026-03-08
+O0019,K018,hcm,living,Wall Clock,3,600000,returned,2026-02-06
+O0020,K012,"dn ",living,Wall Clock,1,780000,completed,2026-02-13
+O0021,K016," Hn",living,Desk Lamp,3,460000,cancelled,2026-03-04
+O0022,K003,hn,kitchen,Glass Jar,4,390000,cancelled,2026-02-01
+O0023,K004,"dn ",bathroom,Bath Towel,2,100000,completed,2026-01-16
+O0024,K011,DN,kitchen,Rice Cooker,1,460000,cancelled,2026-04-13
+O0025,K004,HN,living,Desk Lamp,2,410000,completed,2026-03-25
+O0026,K015,HN,kitchen,Knife Set,1,700000,"Completed ",2026-01-15
+O0027,K002," Hn",living,Wall Clock,4,1020000,"Completed ",2026-02-18
+O0028,K001,hcm,living,Wall Clock,2,490000,completed,2026-02-19
+O0029,K004,"Hcm ",bathroom,Bath Towel,2,330000,completed,2026-02-13
+O0030,K016,DN,storage,Storage Box,1,170000,returned,2026-03-12
+O0031,K010,HN,living,Desk Lamp,3,520000,completed,2026-04-22
+O0032,K003,"dn ",living,Desk Lamp,3,930000,completed,2026-03-28
+O0033,K003," Hn",bathroom,Shower Rack,4,440000,"Completed ",2026-04-17

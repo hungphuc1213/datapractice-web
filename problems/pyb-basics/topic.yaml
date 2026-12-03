@@ -1,0 +1,8 @@
+# problems/pyb-basics/topic.yaml
+slug: pyb-basics
+title: 'Python Basics: Variables, Types & Operators'
+order: 701
+course: pyb
+description: Values, variables, int / float / str / bool, type conversion, arithmetic, rounding and your first functions.
+title_vi: 'Python cơ bản: biến, kiểu dữ liệu & toán tử'
+description_vi: Giá trị, biến, int / float / str / bool, chuyển kiểu, phép tính, làm tròn và những hàm đầu tiên.

@@ -1,0 +1,13 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM staging;' > 'etl.sql'
+git add -A
+git commit -q -m 'Add ETL query'
+git switch -q -c feature/dedupe
+printf '%s\n' 'SELECT DISTINCT * FROM staging;' > 'dedupe.sql'
+git add 'dedupe.sql'
+git commit -q -m 'Drop exact duplicates'
+printf '%s\n' 'SELECT COUNT(*) FROM staging;' > 'tests.sql'
+git add 'tests.sql'
+git commit -q -m 'Add null checks'
+git switch -q main

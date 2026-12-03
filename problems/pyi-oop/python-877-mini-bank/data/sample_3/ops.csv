@@ -1,0 +1,11 @@
+op,a,b,amount
+open,An,,2300000
+open,Binh,,2000000
+open,Chi,,1700000
+transfer,Binh,Chi,2300000
+transfer,Chi,An,800000
+deposit,Binh,Chi,900000
+deposit,An,Binh,1100000
+deposit,Chi,Binh,900000
+transfer,An,Binh,2000000
+transfer,An,Zoe,100000

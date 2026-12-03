@@ -1,0 +1,26 @@
+track_id,artist_id,track_title,genre,release_year,length_sec,monthly_streams
+201,14,Sakura Signal,Pop,2015,201,5000000
+202,14,Paper Lantern Kiss,Pop,2015,214,3200000
+203,14,Osaka Overdrive,Pop,2015,201,3200000
+204,14,Late Train Ballad,Pop,,260,9000000
+205,18,Lone Ember,Pop,2019,190,750000
+206,14,Unreleased Demo,Pop,2024,,
+207,11,Glacier Code,Electronic,2012,402,410000
+208,11,Northern Relay,Electronic,2017,402,410000
+209,11,Ice Choir,Electronic,2017,288,
+210,11,Magnet North,Electronic,2025,288,15000
+211,12,Monsoon Brass,Jazz,2010,355,61000
+212,12,Chai at Midnight,Jazz,2013,298,47000
+213,13,Pine Hollow,Folk,2008,241,33000
+214,13,Smoke Signals,Folk,2021,199,33000
+215,13,Kettle Song,Folk,2021,199,
+216,15,Grey Mondays,Indie,2019,222,280000
+217,15,Bus Shelter Sonnet,Indie,2020,205,190000
+218,15,Leeds by Night,Indie,,233,95000
+219,16,Luna Roja,Indie,2022,244,520000
+220,16,Bogota Rain,Indie,2022,211,520000
+221,17,Cold Cash Winter,Hip-Hop,2018,168,2700000
+222,17,Six Rings,Hip-Hop,2023,185,2700000
+223,17,Skit (Interlude),,2023,45,12000000
+224,99,Ghost Feature,Pop,2021,180,1500000
+225,19,Echo Ward Theme,Indie,2016,210,60000

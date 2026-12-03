@@ -1,0 +1,35 @@
+slug: python-733-shipping-fee-by-zone
+title: "Shipping Fee by Zone"
+title_vi: "Phí ship theo khu vực"
+type: python
+difficulty: easy
+tags:
+- conditions
+- elif
+timeout_s: 5
+tables:
+  orders:
+    zone: TEXT
+    weight: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: zone_fees
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

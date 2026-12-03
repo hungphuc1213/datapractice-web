@@ -1,0 +1,80 @@
+# problems/stats-central-tendency/quizzes/stats-central-tendency-quiz-1.yaml
+slug: stats-central-tendency-quiz-1
+title: Mean, median, mode
+title_vi: Mean, median, mode
+questions:
+- prompt: One order of 50 million VND is added to a day of small orders. Which measure changes the most?
+  prompt_vi: Thêm một đơn 50 triệu đồng vào một ngày toàn đơn nhỏ. Thước đo nào thay đổi nhiều nhất?
+  options:
+  - None of them
+  - Mode
+  - Median
+  - Mean
+  options_vi:
+  - Không thước đo nào
+  - Mode
+  - Median
+  - Mean
+  answer: 3
+  explanation: The mean uses every value, so one extreme value pulls it a lot; the median and mode barely move.
+  explanation_vi: Mean dùng mọi giá trị nên một giá trị cực đoan kéo nó đi rất xa; median và mode gần như không đổi.
+- prompt: Which measure can describe the most common payment method (card, wallet, cash)?
+  prompt_vi: Thước đo nào mô tả được phương thức thanh toán phổ biến nhất (thẻ, ví, tiền mặt)?
+  options:
+  - Mean
+  - Mode
+  - Median
+  - Standard deviation
+  options_vi:
+  - Mean
+  - Mode
+  - Median
+  - Độ lệch chuẩn
+  answer: 1
+  explanation: Categories have no numeric value or order, so only the mode applies.
+  explanation_vi: Dữ liệu phân loại không có giá trị số hay thứ tự, nên chỉ dùng được mode.
+- prompt: Order values have a mean of 420k and a median of 260k. What does that suggest?
+  prompt_vi: Giá trị đơn có mean 420 nghìn và median 260 nghìn. Điều đó gợi ý gì?
+  options:
+  - There must be a calculation error
+  - The distribution is symmetric
+  - The distribution is right-skewed (a tail of large orders)
+  - The distribution is left-skewed
+  options_vi:
+  - Chắc chắn có lỗi tính toán
+  - Phân phối đối xứng
+  - Phân phối lệch phải (có đuôi các đơn lớn)
+  - Phân phối lệch trái
+  answer: 2
+  explanation: 'Mean > median means a few large values pull the mean up: a right-skewed distribution.'
+  explanation_vi: 'Mean > median nghĩa là vài giá trị lớn kéo mean lên: phân phối lệch phải.'
+- prompt: What is the median of 9, 10, 12, 20?
+  prompt_vi: Median của 9, 10, 12, 20 là bao nhiêu?
+  options:
+  - '11'
+  - '10'
+  - '12'
+  - '12.75'
+  options_vi:
+  - '11'
+  - '10'
+  - '12'
+  - 12,75
+  answer: 0
+  explanation: 'With an even count the median is the average of the two middle values: (10 + 12) / 2 = 11.'
+  explanation_vi: 'Số phần tử chẵn thì median là trung bình hai giá trị ở giữa: (10 + 12) / 2 = 11.'
+- prompt: When should you use a weighted average instead of a plain average?
+  prompt_vi: Khi nào nên dùng trung bình có trọng số thay vì trung bình cộng?
+  options:
+  - When the data is categorical
+  - When averaging the averages of groups of different sizes
+  - Only when there are outliers
+  - Whenever the data has decimals
+  options_vi:
+  - Khi dữ liệu là dữ liệu phân loại
+  - Khi lấy trung bình các giá trị trung bình của những nhóm có quy mô khác nhau
+  - Chỉ khi có outlier
+  - Mỗi khi dữ liệu có số thập phân
+  answer: 1
+  explanation: Groups of different size must count in proportion to their size, otherwise small groups weigh too much.
+  explanation_vi: Các nhóm có quy mô khác nhau phải được tính theo quy mô, nếu không nhóm nhỏ sẽ nặng ký quá mức.

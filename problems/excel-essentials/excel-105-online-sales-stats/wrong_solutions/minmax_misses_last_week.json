@@ -1,0 +1,8 @@
+{
+  "bug": "Uses rows 2-8 for MAX / MIN -> the last week (row 9) is ignored",
+  "bug_vi": "Dùng dòng 2-8 cho MAX / MIN -> bỏ qua tuần cuối (dòng 9)",
+  "A2": "=ROUND(AVERAGE(weekly_sales!B2:B9),2)",
+  "B2": "=MAX(weekly_sales!B2:B8)",
+  "C2": "=MIN(weekly_sales!B2:B8)",
+  "D2": "=COUNT(weekly_sales!B2:B9)"
+}

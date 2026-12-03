@@ -1,0 +1,80 @@
+# problems/git-remote/quizzes/git-remote-quiz-1.yaml
+slug: git-remote-quiz-1
+title: 'Remotes: concepts'
+title_vi: 'Remote: khái niệm'
+questions:
+- prompt: What is `origin/main`?
+  prompt_vi: '`origin/main` là gì?'
+  options:
+  - Your local, read-only picture of main on the remote, updated by fetch / pull
+  - The main branch on your computer
+  - A branch you can commit on directly
+  - The remote server itself
+  options_vi:
+  - Hình ảnh chỉ đọc trên máy bạn của nhánh main trên remote, được cập nhật khi fetch / pull
+  - Nhánh main trên máy bạn
+  - Một nhánh có thể commit trực tiếp
+  - Chính server remote
+  answer: 0
+  explanation: It does not change until you fetch or pull.
+  explanation_vi: Nó không thay đổi cho tới khi bạn fetch hoặc pull.
+- prompt: What is the difference between `git fetch` and `git pull`?
+  prompt_vi: '`git fetch` và `git pull` khác nhau thế nào?'
+  options:
+  - fetch only downloads; pull downloads and integrates into the current branch
+  - They are identical
+  - pull only downloads; fetch integrates
+  - fetch uploads your commits
+  options_vi:
+  - fetch chỉ tải về; pull tải về và tích hợp vào nhánh hiện tại
+  - Hai lệnh giống hệt nhau
+  - pull chỉ tải về; fetch thì tích hợp
+  - fetch đẩy commit của bạn lên
+  answer: 0
+  explanation: fetch is always safe; pull changes your branch.
+  explanation_vi: fetch luôn an toàn; pull thay đổi nhánh của bạn.
+- prompt: What does `-u` do in `git push -u origin feature/retention`?
+  prompt_vi: '`-u` trong `git push -u origin feature/retention` có tác dụng gì?'
+  options:
+  - Sets origin/feature/retention as the upstream of the local branch
+  - Undoes the last push
+  - Updates all branches
+  - Pushes untracked files
+  options_vi:
+  - Đặt origin/feature/retention làm upstream của nhánh local
+  - Hoàn tác lần push trước
+  - Cập nhật mọi nhánh
+  - Push các file untracked
+  answer: 0
+  explanation: Later `git push` / `git pull` work without arguments.
+  explanation_vi: Các lần `git push` / `git pull` sau không cần tham số.
+- prompt: Your push to `main` is rejected with "fetch first". Why?
+  prompt_vi: Lần push lên `main` bị từ chối với thông báo "fetch first". Vì sao?
+  options:
+  - origin/main has commits you do not have yet
+  - Your password expired
+  - main is protected forever
+  - You have untracked files
+  options_vi:
+  - origin/main có commit mà bạn chưa có
+  - Mật khẩu đã hết hạn
+  - main bị khóa vĩnh viễn
+  - Bạn có file untracked
+  answer: 0
+  explanation: Integrate the remote commits (pull) before pushing.
+  explanation_vi: Hãy tích hợp commit trên remote (pull) trước khi push.
+- prompt: What does `git pull --rebase` do when both you and the remote have new commits?
+  prompt_vi: '`git pull --rebase` làm gì khi cả bạn và remote đều có commit mới?'
+  options:
+  - Replays your local commits on top of the remote ones, without a merge commit
+  - Creates a merge commit
+  - Deletes your local commits
+  - Pushes your commits first
+  options_vi:
+  - Đặt lại các commit local của bạn lên trên commit của remote, không tạo merge commit
+  - Tạo merge commit
+  - Xóa các commit local
+  - Push commit của bạn trước
+  answer: 0
+  explanation: History stays linear.
+  explanation_vi: Lịch sử giữ được tuyến tính.

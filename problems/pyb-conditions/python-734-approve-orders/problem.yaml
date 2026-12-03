@@ -1,0 +1,36 @@
+slug: python-734-approve-orders
+title: "Approve Orders"
+title_vi: "Duyệt đơn hàng"
+type: python
+difficulty: medium
+tags:
+- conditions
+- boolean
+timeout_s: 5
+tables:
+  orders:
+    paid: BOOLEAN
+    in_stock: BOOLEAN
+    backorder_ok: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: approve
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,35 @@
+slug: python-205-revenue-per-seat-km-map-series
+title: "Revenue per Available Seat-km (RASK)"
+title_vi: "Doanh thu trên mỗi ghế-km khả dụng (RASK)"
+type: python
+difficulty: medium
+tags: [map, set-index, vectorized]
+timeout_s: 10
+tables:
+  flights:
+    flight_id: INTEGER
+    route_code: TEXT
+    flight_date: DATE
+    aircraft: TEXT
+    seats: INTEGER
+    passengers: INTEGER
+    revenue_usd: NUMERIC(12,2)
+    delay_min: INTEGER
+  routes:
+    route_code: TEXT
+    origin: TEXT
+    destination: TEXT
+    distance_km: INTEGER
+    region: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,68 @@
+# problems/excel-conditional-logic/quizzes/excel-conditional-logic-quiz-2.yaml
+slug: excel-conditional-logic-quiz-2
+title: AND, OR, blanks & errors
+title_vi: AND, OR, ô trống & lỗi
+questions:
+- prompt: Priority = Gold customer AND basket >= 100. Which order is Priority?
+  prompt_vi: Priority = khách Gold VÀ giỏ hàng >= 100. Đơn nào là Priority?
+  options: &id001
+  - Gold, 80 USD
+  - Silver, 150 USD
+  - Gold, 100 USD
+  - Basic, 100 USD
+  options_vi: *id001
+  answer: 2
+  explanation: 'AND needs both: Gold and at least 100 (100 itself counts).'
+  explanation_vi: 'AND cần cả hai: Gold và ít nhất 100 (bằng 100 cũng tính).'
+- prompt: F2 (rating) is blank. What is =F2<=2?
+  prompt_vi: F2 (đánh giá) đang trống. =F2<=2 cho kết quả gì?
+  options:
+  - 'TRUE'
+  - 'FALSE'
+  - '#VALUE!'
+  - Blank
+  options_vi:
+  - 'TRUE'
+  - 'FALSE'
+  - '#VALUE!'
+  - Trống
+  answer: 0
+  explanation: A blank cell compares like 0, and 0 <= 2. Guard with AND(F2<>"",F2<=2).
+  explanation_vi: Ô trống được so như 0, và 0 <= 2. Hãy chặn bằng AND(F2<>"",F2<=2).
+- prompt: What does =SWITCH(B2,"Gold",0.1,"Silver",0.05,0) return when B2 is "Basic"?
+  prompt_vi: =SWITCH(B2,"Gold",0.1,"Silver",0.05,0) trả về gì khi B2 là "Basic"?
+  options: &id002
+  - '0.1'
+  - '0.05'
+  - '0'
+  - '#N/A'
+  options_vi: *id002
+  answer: 2
+  explanation: Basic matches neither value, so SWITCH returns the last argument, the default 0.
+  explanation_vi: Basic không khớp giá trị nào nên SWITCH trả về đối số cuối, giá trị mặc định 0.
+- prompt: Why is =IFERROR(C2/D2,0) risky on a report?
+  prompt_vi: Vì sao =IFERROR(C2/D2,0) có rủi ro trong báo cáo?
+  options:
+  - It is slower than C2/D2
+  - It also hides real mistakes and the 0s pull averages down
+  - It only works on numbers
+  - It rounds the result
+  options_vi:
+  - Nó chậm hơn C2/D2
+  - Nó che cả lỗi thật và các số 0 kéo trung bình xuống
+  - Nó chỉ chạy với số
+  - Nó làm tròn kết quả
+  answer: 1
+  explanation: IFERROR swallows every error, and a fallback 0 is a number that AVERAGE will count.
+  explanation_vi: IFERROR nuốt mọi lỗi, và số 0 thay thế là một con số mà AVERAGE sẽ tính vào.
+- prompt: Which test is TRUE when at least one of C2:E2 is empty?
+  prompt_vi: Điều kiện nào TRUE khi có ít nhất một ô trong C2:E2 bị trống?
+  options: &id003
+  - COUNTBLANK(C2:E2)>0
+  - COUNT(C2:E2)>0
+  - COUNTA(C2:E2)=3
+  - ISBLANK(C2:E2)
+  options_vi: *id003
+  answer: 0
+  explanation: COUNTBLANK counts empty cells; more than 0 means something is missing. COUNTA(C2:E2)=3 is the opposite test.
+  explanation_vi: COUNTBLANK đếm ô trống; lớn hơn 0 nghĩa là có ô thiếu. COUNTA(C2:E2)=3 là phép thử ngược lại.

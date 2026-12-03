@@ -53,7 +53,9 @@ def test_basic_select_and_types(data_dir: Path) -> None:
 
 
 def test_declared_types_are_used(data_dir: Path) -> None:
-    sql = "SELECT pg_typeof(id)::text, pg_typeof(d)::text, pg_typeof(amount)::text, pg_typeof(name)::text FROM t LIMIT 1"
+    sql = (
+        "SELECT pg_typeof(id)::text, pg_typeof(d)::text, pg_typeof(amount)::text, pg_typeof(name)::text FROM t LIMIT 1"
+    )
     assert frame_rows(run_sql(sql, TABLES, data_dir)) == [("integer", "date", "bigint", "text")]
 
 

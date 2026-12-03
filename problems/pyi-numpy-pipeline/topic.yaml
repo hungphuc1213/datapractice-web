@@ -1,0 +1,8 @@
+# problems/pyi-numpy-pipeline/topic.yaml
+slug: pyi-numpy-pipeline
+title: NumPy & a Mini Data Pipeline
+order: 808
+course: pyi
+description: Arrays, vectorized arithmetic, boolean masks, np.where, axis aggregation, NaN and an end-to-end pipeline.
+title_vi: NumPy & một pipeline dữ liệu nhỏ
+description_vi: Mảng, phép tính vector hóa, mặt nạ boolean, np.where, tổng hợp theo trục, NaN và một pipeline trọn vẹn.

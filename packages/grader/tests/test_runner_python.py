@@ -38,7 +38,7 @@ def solve(df):
     return pd.DataFrame({"dtypes": [str(t) for t in df.dtypes]})
 """
     out = run_solve(code, TABLES, visible_dir)
-    assert [r[0] for r in frame_rows(out)] == ["Int64", "object", "datetime64[ns]", "Int64"]
+    assert [r[0] for r in frame_rows(out)] == ["int64", "object", "datetime64[ns]", "int64"]  # like pd.read_csv
 
 
 def test_index_is_ignored(visible_dir: Path) -> None:
@@ -68,10 +68,10 @@ def test_compile_errors(visible_dir: Path, code: str) -> None:
     ("code", "fragment"),
     [
         ("def solve(df):\n    return df['missing']\n", "KeyError"),
-        ("def solve(df):\n    return df['amount']\n", "pandas.DataFrame"),
+        ("def solve(df):\n    return df['amount']\n", "Return a DataFrame"),
         ("def solve(df):\n    return [1, 2]\n", "pandas.DataFrame"),
         ("x = 1 / 0\n", "ZeroDivisionError"),
-        ("def other(df):\n    return df\n", "solve(df)"),
+        ("def other(df):\n    return df\n", "solve(sales)"),
         ("def solve(df):\n    raise SystemExit(1)\n", "SystemExit"),
     ],
 )
@@ -103,10 +103,54 @@ def test_timeout(visible_dir: Path) -> None:
         run_solve(code, TABLES, visible_dir, timeout_s=0.3)
 
 
-def test_multi_table_not_supported(visible_dir: Path) -> None:
-    tables = {**TABLES, "other": {"x": "INTEGER"}}
-    with pytest.raises(NotImplementedError, match="Open decision #3"):
-        run_solve(PY_SOLUTION, tables, visible_dir)
+def _two_tables(tmp_path: Path) -> tuple[dict[str, dict[str, str]], Path]:
+    tables = {
+        "users": {"user_id": "INTEGER", "country": "TEXT"},
+        "orders": {"order_id": "INTEGER", "user_id": "INTEGER", "amount": "INTEGER"},
+    }
+    (tmp_path / "users.csv").write_text("user_id,country\n1,VN\n2,US\n", encoding="utf-8")
+    (tmp_path / "orders.csv").write_text("order_id,user_id,amount\n10,1,5\n11,1,\n12,2,7\n", encoding="utf-8")
+    return tables, tmp_path
+
+
+def test_multi_table_parameters_named_after_tables(tmp_path: Path) -> None:
+    tables, data = _two_tables(tmp_path)
+    code = (
+        "def solve(orders, users):\n"
+        "    m = orders.merge(users, on='user_id')\n"
+        "    return m.groupby('country', as_index=False)['amount'].sum()\n"
+    )
+    out = run_solve(code, tables, data)
+    assert sorted(frame_rows(out)) == [("US", 7.0), ("VN", 5.0)]
+
+
+def test_multi_table_may_ask_for_a_subset(tmp_path: Path) -> None:
+    tables, data = _two_tables(tmp_path)
+    out = run_solve("def solve(users):\n    return users\n", tables, data)
+    assert len(out) == 2
+
+
+def test_multi_table_unknown_parameter_is_explained(tmp_path: Path) -> None:
+    tables, data = _two_tables(tmp_path)
+    with pytest.raises(UserRuntimeError, match=r"def solve\(users, orders\)"):
+        run_solve("def solve(df):\n    return df\n", tables, data)
+
+
+def test_missing_integer_becomes_float_nan(tmp_path: Path) -> None:
+    tables, data = _two_tables(tmp_path)
+    code = "import pandas as pd\ndef solve(orders):\n    return pd.DataFrame({'t': [str(orders['amount'].dtype)]})\n"
+    assert frame_rows(run_solve(code, tables, data)) == [("float64",)]
+
+
+def test_series_result_is_rejected_with_hint(visible_dir: Path) -> None:
+    with pytest.raises(UserRuntimeError, match="reset_index"):
+        run_solve("def solve(df):\n    return df.groupby('region')['amount'].sum()\n", TABLES, visible_dir)
+
+
+def test_multiindex_columns_are_flattened(visible_dir: Path) -> None:
+    code = "def solve(df):\n    return df.groupby('region').agg({'amount': ['sum', 'max']}).reset_index()\n"
+    out = run_solve(code, TABLES, visible_dir)
+    assert list(out.columns) == ["region", "amount_sum", "amount_max"]
 
 
 def test_check_python_source_allows_pandas_numpy() -> None:
@@ -133,7 +177,7 @@ def test_grade_local_wrong_solution_is_wa_on_hidden_only(make_python_problem: Ca
     assert [r.verdict for r in results] == [Verdict.AC, Verdict.WA]
     agg = aggregate(results)
     assert agg.verdict is Verdict.WA
-    assert agg.score == 25.0  # weights 1 (AC) / 3 (WA)
+    assert agg.score == 50.0  # 1 of 2 tests pass
     hidden = results[1]
     assert hidden.error is None
     assert hidden.reason == "row count mismatch"  # generic, no counts

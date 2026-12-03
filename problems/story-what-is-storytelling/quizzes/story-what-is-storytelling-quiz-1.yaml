@@ -1,0 +1,80 @@
+# problems/story-what-is-storytelling/quizzes/story-what-is-storytelling-quiz-1.yaml
+slug: story-what-is-storytelling-quiz-1
+title: What is data storytelling
+title_vi: Data storytelling là gì
+questions:
+- prompt: 'The three ingredients of data storytelling:'
+  prompt_vi: 'Ba thành phần của data storytelling:'
+  options:
+  - Data, narrative, visuals
+  - SQL, Python, Excel
+  - Charts, colours, fonts
+  - Facts, numbers, tables
+  options_vi:
+  - Data, narrative, visuals
+  - SQL, Python, Excel
+  - Biểu đồ, màu sắc, phông chữ
+  - Fact, con số, bảng
+  answer: 0
+  explanation: 'The correct answer is: Data, narrative, visuals.'
+  explanation_vi: 'Đáp án đúng: Data, narrative, visuals.'
+- prompt: 'Data + visuals without narrative tends to:'
+  prompt_vi: 'Data + visuals mà không có narrative thường:'
+  options:
+  - Drive change
+  - Enlighten but leave the meaning to the audience
+  - Mislead always
+  - Be unreadable
+  options_vi:
+  - Tạo ra thay đổi
+  - Giúp khai sáng nhưng để người xem tự hiểu ý nghĩa
+  - Luôn gây hiểu lầm
+  - Không đọc được
+  answer: 1
+  explanation: Narrative supplies the 'so what'.
+  explanation_vi: Narrative mang lại phần 'so what'.
+- prompt: Which is an insight, not just a fact?
+  prompt_vi: Câu nào là insight, không chỉ là fact?
+  options:
+  - Mobile conversion is 1.7%.
+  - Mobile converts at a third of desktop because checkout needs 7 steps, so mobile growth is not becoming revenue.
+  - We had 12,000 sessions.
+  - June had 30 days.
+  options_vi:
+  - Conversion mobile là 1,7%.
+  - Mobile chỉ chuyển đổi bằng một phần ba desktop vì thanh toán cần 7 bước, nên tăng trưởng mobile không thành doanh thu.
+  - Có 12.000 phiên.
+  - Tháng 6 có 30 ngày.
+  answer: 1
+  explanation: It connects facts, explains and implies a consequence.
+  explanation_vi: Nó kết nối fact, giải thích và hàm ý hệ quả.
+- prompt: When should you NOT build a story?
+  prompt_vi: Khi nào KHÔNG nên kể chuyện?
+  options:
+  - Asking for budget
+  - A colleague asks for yesterday's order count in chat
+  - Proposing a product change
+  - Explaining a churn spike to the CEO
+  options_vi:
+  - Xin ngân sách
+  - Đồng nghiệp hỏi số đơn hôm qua qua chat
+  - Đề xuất thay đổi sản phẩm
+  - Giải thích churn tăng với CEO
+  answer: 1
+  explanation: A quick lookup needs the number, not drama.
+  explanation_vi: Tra cứu nhanh cần con số, không cần kịch tính.
+- prompt: 'Storytelling is:'
+  prompt_vi: 'Storytelling là:'
+  options:
+  - Pure art
+  - Pure science
+  - 'Both: correct data plus choices of order and words'
+  - Decoration
+  options_vi:
+  - Thuần nghệ thuật
+  - Thuần khoa học
+  - 'Cả hai: dữ liệu đúng cộng với lựa chọn thứ tự và câu chữ'
+  - Trang trí
+  answer: 2
+  explanation: 'The correct answer is: Both: correct data plus choices of order and words.'
+  explanation_vi: 'Đáp án đúng: Cả hai: dữ liệu đúng cộng với lựa chọn thứ tự và câu chữ.'

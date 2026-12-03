@@ -1,0 +1,62 @@
+# problems/pyb-strings/quizzes/pyb-strings-quiz-2.yaml
+slug: pyb-strings-quiz-2
+title: 'Practice: clean and format text'
+title_vi: 'Luyện tập: làm sạch và định dạng chuỗi'
+questions:
+- kind: order
+  prompt: Order the lines to clean a list of names (one space between words, capitalised words).
+  prompt_vi: Sắp xếp các dòng để làm sạch danh sách tên (một khoảng trắng giữa các từ, viết hoa chữ đầu).
+  items:
+  - 'def clean_names(names):'
+  - '    cleaned = []'
+  - '    for name in names:'
+  - '        one_space = " ".join(name.split())'
+  - '        cleaned.append(one_space.title())'
+  - '    return cleaned'
+  code: true
+  explanation: Create the result list, loop, clean each name, append it, and return after the loop.
+  explanation_vi: Tạo list kết quả, duyệt, làm sạch từng tên, thêm vào list và return sau vòng lặp.
+- kind: order
+  prompt: Order the lines to extract the lower-case domain of each email.
+  prompt_vi: Sắp xếp các dòng để lấy tên miền (chữ thường) của từng email.
+  items:
+  - 'def domains(emails):'
+  - '    result = []'
+  - '    for e in emails:'
+  - '        domain = e.strip().lower().split("@")[1]'
+  - '        result.append(domain)'
+  - '    return result'
+  code: true
+  explanation: Clean the email, split on @, keep the part after it.
+  explanation_vi: Làm sạch email, tách theo @, giữ phần phía sau.
+- prompt: '`"ThreadLine".lower().count("e")` returns:'
+  prompt_vi: '`"ThreadLine".lower().count("e")` trả về:'
+  options: &id001
+  - '1'
+  - '2'
+  - '3'
+  - '0'
+  options_vi: *id001
+  answer: 1
+  explanation: '''threadline'' contains two ''e''.'
+  explanation_vi: '''threadline'' có hai chữ ''e''.'
+- prompt: Which expression masks '0912345678' as '*******678'?
+  prompt_vi: Biểu thức nào che '0912345678' thành '*******678'?
+  options: &id002
+  - '''*'' * 7 + p[:3]'
+  - '''*'' * (len(p) - 3) + p[-3:]'
+  - p.replace(p[:7], '*')
+  - '''***'' + p[-3:]'
+  options_vi: *id002
+  answer: 1
+  explanation: Repeat '*' for every digit except the last 3, then add the last 3 digits.
+  explanation_vi: Lặp '*' cho mọi chữ số trừ 3 số cuối, rồi thêm 3 số cuối.
+- prompt: '`"Completed " == "completed"` is:'
+  prompt_vi: '`"Completed " == "completed"` là:'
+  options: &id003
+  - 'True'
+  - 'False'
+  options_vi: *id003
+  answer: 1
+  explanation: Case and the trailing space differ; normalise with .strip().lower() before comparing.
+  explanation_vi: Khác chữ hoa và khoảng trắng cuối; hãy chuẩn hóa bằng .strip().lower() trước khi so sánh.

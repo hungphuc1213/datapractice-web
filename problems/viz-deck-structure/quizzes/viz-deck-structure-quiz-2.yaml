@@ -1,0 +1,76 @@
+# problems/viz-deck-structure/quizzes/viz-deck-structure-quiz-2.yaml
+slug: viz-deck-structure-quiz-2
+title: 'Practice: plan the deck'
+title_vi: 'Luyện tập: lên kế hoạch deck'
+questions:
+- prompt: 'Your audience is the CEO (decision maker, knowledge level 1 on marketing attribution). Best adjustment:'
+  prompt_vi: 'Người nghe là CEO (người quyết định, mức hiểu biết 1 về marketing attribution). Điều chỉnh tốt nhất:'
+  options:
+  - Use more technical metrics
+  - Lead with revenue/profit impact and add short notes on complex metrics
+  - Skip the recommendation
+  - Show raw SQL
+  options_vi:
+  - Dùng nhiều chỉ số kỹ thuật hơn
+  - Dẫn bằng tác động doanh thu/lợi nhuận và thêm ghi chú ngắn cho chỉ số phức tạp
+  - Bỏ đề xuất
+  - Hiện SQL gốc
+  answer: 1
+  explanation: Match metrics and depth to the decision maker.
+  explanation_vi: Chọn chỉ số và độ sâu phù hợp người quyết định.
+- prompt: '''Revenue Aug 40B / only 80% of KPI / YTD gap 25B, annual target at risk'' is an example of:'
+  prompt_vi: '''Doanh thu T8 40 tỷ / chỉ đạt 80% KPI / hụt lũy kế 25 tỷ, mục tiêu năm có rủi ro'' là ví dụ của:'
+  options: &id001
+  - SCQA
+  - PPI
+  - 5W1H
+  - Pareto
+  options_vi: *id001
+  answer: 1
+  explanation: Position / Problem / Impact.
+  explanation_vi: Position / Problem / Impact.
+- prompt: 'Your deck follows the order you ran the queries. Better order for the middle section:'
+  prompt_vi: 'Deck của bạn đi theo thứ tự bạn đã chạy query. Thứ tự tốt hơn cho phần thân:'
+  options:
+  - Alphabetical
+  - By branches of the issue tree
+  - By chart type
+  - Random
+  options_vi:
+  - Theo bảng chữ cái
+  - Theo các nhánh của issue tree
+  - Theo loại biểu đồ
+  - Ngẫu nhiên
+  answer: 1
+  explanation: Structure the middle by the issue tree.
+  explanation_vi: Cấu trúc phần thân theo issue tree.
+- prompt: 'Key takeaways should be built from:'
+  prompt_vi: 'Key takeaways nên được xây từ:'
+  options:
+  - New facts not shown earlier
+  - The strongest taglines of the core slides
+  - The appendix
+  - The outline
+  options_vi:
+  - Thông tin mới chưa xuất hiện
+  - Các tagline mạnh nhất của core slides
+  - Appendix
+  - Outline
+  answer: 1
+  explanation: A summary reuses, never introduces.
+  explanation_vi: Tóm tắt dùng lại, không đưa thông tin mới.
+- prompt: 'Building a deck is compared to building an apartment block. The ''frame'' corresponds to:'
+  prompt_vi: 'Làm deck được so với xây chung cư. ''Khung nhà'' tương ứng với:'
+  options:
+  - The colour palette
+  - Structuring the story with an issue tree
+  - The thank-you slide
+  - Fonts
+  options_vi:
+  - Bảng màu
+  - Cấu trúc câu chuyện bằng issue tree
+  - Slide cảm ơn
+  - Font chữ
+  answer: 1
+  explanation: Problem & scope → structure (issue tree) → core slides → complement slides.
+  explanation_vi: Vấn đề & phạm vi → cấu trúc (issue tree) → core slides → complement slides.

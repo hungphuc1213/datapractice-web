@@ -1,0 +1,5 @@
+{
+  "bug": "Computes the totals on a second, unsorted UNIQUE list -> each total sits next to the wrong event; reuse e",
+  "bug_vi": "Tính tổng trên một danh sách UNIQUE khác chưa sắp xếp -> mỗi tổng nằm cạnh sai sự kiện; hãy dùng lại e",
+  "A2": "=LET(e,SORT(UNIQUE(sales!B2:B21)),HSTACK(e,SUMIFS(sales!E2:E21,sales!B2:B21,UNIQUE(sales!B2:B21))))"
+}

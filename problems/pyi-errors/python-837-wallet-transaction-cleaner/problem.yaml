@@ -1,0 +1,37 @@
+slug: python-837-wallet-transaction-cleaner
+title: "Wallet Transaction Cleaner"
+title_vi: "Làm sạch giao dịch ví điện tử"
+type: python
+difficulty: hard
+tags:
+- validation
+- case
+timeout_s: 5
+tables:
+  txns:
+    txn_id: TEXT
+    user: TEXT
+    type: TEXT
+    amount: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: clean_summary
+    args:
+      txns: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

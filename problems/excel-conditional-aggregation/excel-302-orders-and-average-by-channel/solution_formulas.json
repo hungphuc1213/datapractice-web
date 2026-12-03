@@ -1,0 +1,6 @@
+{
+  "B2": "=COUNTIFS(sales!$D$2:$D$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "C2": "=ROUND(AVERAGEIFS(sales!$H$2:$H$31,sales!$D$2:$D$31,$A2,sales!$J$2:$J$31,\"No\"),2)",
+  "B3": "=COUNTIFS(sales!$D$2:$D$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "C3": "=ROUND(AVERAGEIFS(sales!$H$2:$H$31,sales!$D$2:$D$31,$A3,sales!$J$2:$J$31,\"No\"),2)"
+}

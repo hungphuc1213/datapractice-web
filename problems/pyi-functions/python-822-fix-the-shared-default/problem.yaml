@@ -1,0 +1,36 @@
+slug: python-822-fix-the-shared-default
+title: "Fix the Shared Default Argument"
+title_vi: "Sửa lỗi tham số mặc định dùng chung"
+type: python
+difficulty: medium
+tags:
+- default-arguments
+- mutability
+- debugging
+timeout_s: 5
+tables:
+  seats:
+    seat: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_bookings
+    args:
+      seats: list
+    harness: "def run_bookings(seats):\n    return [list(book(s)) for s in seats]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

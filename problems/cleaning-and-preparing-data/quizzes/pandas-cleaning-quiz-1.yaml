@@ -1,0 +1,80 @@
+# problems/cleaning-and-preparing-data/quizzes/pandas-cleaning-quiz-1.yaml
+slug: pandas-cleaning-quiz-1
+title: Duplicates & missing values
+title_vi: Trùng lặp & giá trị thiếu
+questions:
+- prompt: Keep the latest re-sent version of each booking (column sent_at). Which code?
+  prompt_vi: Giữ phiên bản gửi lại mới nhất của mỗi booking (cột sent_at). Code nào?
+  options:
+  - df.drop_duplicates()
+  - df.sort_values('sent_at').drop_duplicates('booking_id', keep='last')
+  - df.drop_duplicates('booking_id')
+  - df.groupby('booking_id').max()
+  options_vi:
+  - df.drop_duplicates()
+  - df.sort_values('sent_at').drop_duplicates('booking_id', keep='last')
+  - df.drop_duplicates('booking_id')
+  - df.groupby('booking_id').max()
+  answer: 1
+  explanation: Sort by time, then keep the last row per key. groupby.max() mixes columns from different rows.
+  explanation_vi: Sắp theo thời gian rồi giữ dòng cuối mỗi khóa. groupby.max() trộn cột từ nhiều dòng khác nhau.
+- prompt: Fill missing ratings with the mean rating of the same service. Which code?
+  prompt_vi: Điền rating thiếu bằng rating trung bình của cùng dịch vụ. Code nào?
+  options:
+  - df.rating.fillna(df.rating.mean())
+  - df.rating.fillna(df.groupby('service').rating.transform('mean'))
+  - df.groupby('service').rating.mean()
+  - df.rating.fillna(0)
+  options_vi:
+  - df.rating.fillna(df.rating.mean())
+  - df.rating.fillna(df.groupby('service').rating.transform('mean'))
+  - df.groupby('service').rating.mean()
+  - df.rating.fillna(0)
+  answer: 1
+  explanation: transform returns one value per row, aligned with the original index.
+  explanation_vi: transform trả về một giá trị cho mỗi dòng, khớp với index gốc.
+- prompt: '`df.drop_duplicates(keep=False)` …'
+  prompt_vi: '`df.drop_duplicates(keep=False)` …'
+  options:
+  - keeps all rows
+  - removes every copy of duplicated rows, including the first
+  - keeps the first copy
+  - raises an error
+  options_vi:
+  - giữ mọi dòng
+  - bỏ mọi bản sao của dòng trùng, kể cả bản đầu tiên
+  - giữ bản đầu tiên
+  - báo lỗi
+  answer: 1
+  explanation: keep=False drops all rows that have a duplicate.
+  explanation_vi: keep=False bỏ mọi dòng có bản trùng.
+- prompt: Which shows how many values are missing in each column?
+  prompt_vi: Câu nào cho biết mỗi cột thiếu bao nhiêu giá trị?
+  options:
+  - df.count()
+  - df.isna().sum()
+  - df.info(False)
+  - df.nunique()
+  options_vi:
+  - df.count()
+  - df.isna().sum()
+  - df.info(False)
+  - df.nunique()
+  answer: 1
+  explanation: isna() gives True/False; summing counts the True values per column.
+  explanation_vi: isna() cho True/False; cộng lại là đếm số True mỗi cột.
+- prompt: '`pd.to_numeric(s, errors=''coerce'')` on ''abc'' returns…'
+  prompt_vi: '`pd.to_numeric(s, errors=''coerce'')` với ''abc'' trả về…'
+  options:
+  - '0'
+  - NaN
+  - '''abc'''
+  - an exception
+  options_vi:
+  - '0'
+  - NaN
+  - '''abc'''
+  - exception
+  answer: 1
+  explanation: coerce turns unparsable values into NaN instead of raising.
+  explanation_vi: coerce biến giá trị không đọc được thành NaN thay vì báo lỗi.

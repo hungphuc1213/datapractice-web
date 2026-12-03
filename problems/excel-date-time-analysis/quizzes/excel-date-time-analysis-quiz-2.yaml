@@ -1,0 +1,64 @@
+# problems/excel-date-time-analysis/quizzes/excel-date-time-analysis-quiz-2.yaml
+slug: excel-date-time-analysis-quiz-2
+title: Month ends, differences & intervals
+title_vi: Cuối tháng, khoảng cách & khoảng thời gian
+questions:
+- prompt: What does =EOMONTH(DATE(2026,1,20),1) return?
+  prompt_vi: =EOMONTH(DATE(2026,1,20),1) trả về gì?
+  options: &id001
+  - '2026-01-31'
+  - '2026-02-20'
+  - '2026-02-28'
+  - '2026-03-01'
+  options_vi: *id001
+  answer: 2
+  explanation: 'EOMONTH(…,1) is the last day of the next month: February 2026 has 28 days.'
+  explanation_vi: 'EOMONTH(…,1) là ngày cuối của tháng sau: tháng 2/2026 có 28 ngày.'
+- prompt: Member since 2024-10-01, report date 2026-07-15. How many complete years?
+  prompt_vi: Thành viên từ 2024-10-01, ngày báo cáo 2026-07-15. Bao nhiêu năm tròn?
+  options: &id002
+  - '1'
+  - '2'
+  - '3'
+  - '0'
+  options_vi: *id002
+  answer: 0
+  explanation: 'DATEDIF(…,"Y") = 1: the 2nd anniversary is in October 2026. YEAR difference would wrongly say 2.'
+  explanation_vi: 'DATEDIF(…,"Y") = 1: kỷ niệm 2 năm rơi vào tháng 10/2026. Lấy năm trừ năm sẽ sai thành 2.'
+- prompt: Fiscal year runs April-March and is named by the year it ends. Which formula gives the fiscal year of d?
+  prompt_vi: Năm tài chính chạy từ tháng 4 tới tháng 3 và đặt tên theo năm kết thúc. Công thức nào cho năm tài chính của d?
+  options: &id003
+  - =YEAR(d)
+  - =YEAR(EDATE(d,9))
+  - =YEAR(EDATE(d,-3))
+  - =YEAR(d)+1
+  options_vi: *id003
+  answer: 1
+  explanation: Moving +9 months pushes April-December into the next year and keeps January-March in the same year.
+  explanation_vi: Dịch +9 tháng đẩy tháng 4-12 sang năm sau và giữ tháng 1-3 ở cùng năm.
+- prompt: A guest stays from check_in to check_out. Which test says the guest sleeps in the hotel on night D?
+  prompt_vi: Khách ở từ check_in tới check_out. Điều kiện nào cho biết khách ngủ ở khách sạn đêm D?
+  options:
+  - check_in < D and check_out > D
+  - check_in <= D and check_out > D
+  - check_in <= D and check_out >= D
+  - check_in >= D and check_out <= D
+  options_vi:
+  - check_in < D và check_out > D
+  - check_in <= D và check_out > D
+  - check_in <= D và check_out >= D
+  - check_in >= D và check_out <= D
+  answer: 1
+  explanation: Arrival day counts as a night, departure day does not.
+  explanation_vi: Ngày tới được tính là một đêm, ngày đi thì không.
+- prompt: A stay from Jul 29 to Aug 3. How many nights fall inside August (Aug 1 to Sep 1 exclusive)?
+  prompt_vi: Kỳ ở từ 29/7 tới 3/8. Bao nhiêu đêm nằm trong tháng 8 (từ 1/8 tới 1/9, không tính 1/9)?
+  options: &id004
+  - '2'
+  - '3'
+  - '5'
+  - '0'
+  options_vi: *id004
+  answer: 0
+  explanation: MAX(0, MIN(Aug 3, Sep 1) − MAX(Jul 29, Aug 1)) = Aug 3 − Aug 1 = 2 nights (Aug 1 and Aug 2).
+  explanation_vi: MAX(0, MIN(3/8, 1/9) − MAX(29/7, 1/8)) = 3/8 − 1/8 = 2 đêm (đêm 1/8 và 2/8).

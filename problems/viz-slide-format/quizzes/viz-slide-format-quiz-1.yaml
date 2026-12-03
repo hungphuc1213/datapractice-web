@@ -1,0 +1,68 @@
+# problems/viz-slide-format/quizzes/viz-slide-format-quiz-1.yaml
+slug: viz-slide-format-quiz-1
+title: Gestalt & layout
+title_vi: Gestalt & bố cục
+questions:
+- prompt: Placing each chart right next to its own bullets uses which principle?
+  prompt_vi: Đặt mỗi biểu đồ ngay cạnh bullet của nó dùng nguyên tắc nào?
+  options: &id001
+  - Proximity
+  - Closure
+  - Enclosure
+  - Continuity
+  options_vi: *id001
+  answer: 0
+  explanation: Close items are seen as a group.
+  explanation_vi: Những thứ gần nhau được xem là một nhóm.
+- prompt: 'Using a dashed partial frame instead of a full box around a chart relies on:'
+  prompt_vi: 'Dùng khung nét đứt một phần thay vì đóng hộp kín quanh biểu đồ dựa vào:'
+  options: &id002
+  - Similarity
+  - Closure
+  - Proximity
+  - Distribute
+  options_vi: *id002
+  answer: 1
+  explanation: The eye completes incomplete shapes.
+  explanation_vi: Mắt tự hoàn thiện hình chưa khép.
+- prompt: In the F-layout, where does the text for chart 1 go?
+  prompt_vi: Trong F-layout, phần chữ cho biểu đồ 1 đặt ở đâu?
+  options:
+  - Position 1 (top-left)
+  - Position 2 (top-right)
+  - Position 3 (bottom-left)
+  - Position 4 (bottom-right)
+  options_vi:
+  - Vị trí 1 (trên trái)
+  - Vị trí 2 (trên phải)
+  - Vị trí 3 (dưới trái)
+  - Vị trí 4 (dưới phải)
+  answer: 1
+  explanation: Chart 1 at 1, its text at 2, chart 2 at 3, its text at 4.
+  explanation_vi: Biểu đồ 1 ở vị trí 1, chữ ở 2, biểu đồ 2 ở 3, chữ ở 4.
+- prompt: '''Distribute horizontally'' needs at least how many objects?'
+  prompt_vi: '''Distribute horizontally'' cần ít nhất bao nhiêu đối tượng?'
+  options: &id003
+  - '1'
+  - '2'
+  - '3'
+  - '5'
+  options_vi: *id003
+  answer: 2
+  explanation: Equal gaps need three or more objects.
+  explanation_vi: Khoảng cách đều cần từ ba đối tượng.
+- prompt: 'Chart backgrounds on a slide should be:'
+  prompt_vi: 'Nền biểu đồ trên slide nên:'
+  options:
+  - White boxes
+  - Transparent
+  - Dark grey
+  - Patterned
+  options_vi:
+  - Hộp trắng
+  - Trong suốt
+  - Xám đậm
+  - Có họa tiết
+  answer: 1
+  explanation: Transparent backgrounds let charts sit on the slide.
+  explanation_vi: Nền trong suốt giúp biểu đồ nằm trên slide.

@@ -1,0 +1,6 @@
+{
+  "bug": "Keeps returned sales -> returned goods are not revenue",
+  "bug_vi": "Giữ cả giao dịch bị trả -> hàng bị trả lại không phải doanh thu",
+  "A2": "=SUMIFS(sales!$H$2:$H$31,sales!$F$2:$F$31,settings!$D$2&\"*\")",
+  "B2": "=COUNTIFS(sales!$F$2:$F$31,settings!$D$2&\"*\")"
+}

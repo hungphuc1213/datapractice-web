@@ -1,0 +1,49 @@
+slug: excel-403-left-lookup-index-match
+title: Left Lookup with INDEX / MATCH
+title_vi: Tra cứu sang trái với INDEX / MATCH
+type: excel
+difficulty: medium
+tags:
+- index
+- match
+- left-lookup
+timeout_s: 10
+tables:
+  tickets:
+    ticket_id: INTEGER
+    customer_name: TEXT
+    issue: TEXT
+  customers:
+    customer_id: INTEGER
+    customer_name: TEXT
+    city: TEXT
+    segment: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - INDEX
+  - MATCH
+  target_cells:
+  - A1:B11
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - returns_name
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - misaligned
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ranges_not_anchored

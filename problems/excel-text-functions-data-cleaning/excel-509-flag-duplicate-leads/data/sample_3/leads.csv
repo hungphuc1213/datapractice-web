@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+7434,dung Bui,dung.bui83@outlook.com,0921 797 122,VN-DN-0065,192.49 USD,webinar,b2b,,source=email|campaign=retarget|medium=social,Paid order #30086 by card
+7441,Quan Le,quan.le32@techcorp.io,0962 296 871,VN-HN-0906,389.14 USD,newsletter,vip,,source=email|campaign=retarget|medium=cpc,Paid order #20084 by card
+7448,mINH Dang,minh.dang35@acme.vn,0905 608 039,VN-HCM-0341,847.41 USD,vip,webinar,,source=facebook|campaign=webinar9|medium=organic,Paid order #55656 by card
+7455,NAM Le,dung.bui83@outlook.com,0961 558 209,VN-HN-0294,712.64 USD,newsletter,vip,trial,source=facebook|campaign=webinar9|medium=cpc,Paid order #61381 by card
+7462,LAN Hoang,lan.hoang50@lotus.com.vn,0945 833 894,TH-BKK-0863,203.49 USD,newsletter,,,source=linkedin|campaign=summer26|medium=cpc,Paid order #34276 by card
+7469,An DO,quan.le32@techcorp.io,0976 472 827,VN-HN-0467,191.14 USD,newsletter,webinar,b2b,source=linkedin|campaign=launch|medium=social,Paid order #15027 by card
+7476,Minh nGUYEN,minh.nguyen93@lotus.com.vn,0942 884 333,SG-SGN-0196,622.12 USD,webinar,newsletter,,source=facebook|campaign=retarget|medium=newsletter,Paid order #92424 by card
+7483,NAM Hoang,nam.hoang60@techcorp.io,0970 683 925,TH-BKK-0186,478.91 USD,vip,newsletter,trial,source=facebook|campaign=summer26|medium=newsletter,Paid order #54955 by card
+7490,nam Nguyen,nam.nguyen53@techcorp.io,0969 476 877,SG-SGN-0324,216.49 USD,webinar,newsletter,trial,source=google|campaign=webinar9|medium=cpc,Paid order #37105 by card
+7497,Khanh Tran,khanh.tran21@lotus.com.vn,0905 794 569,VN-HCM-0463,531.04 USD,b2b,trial,,source=email|campaign=summer26|medium=social,Paid order #85731 by card
+7504,vY hoang,vy.hoang10@gmail.com,0985 429 020,SG-SGN-0776,451.14 USD,b2b,newsletter,,source=tiktok|campaign=retarget|medium=cpc,Paid order #33702 by card
+7511,nam Ngo,nam.hoang60@techcorp.io,0996 309 627,VN-HN-0221,543.45 USD,trial,vip,newsletter,source=tiktok|campaign=retarget|medium=social,Paid order #98617 by card
+7518,kHANH dang,khanh.dang28@techcorp.io,0951 009 945,VN-DN-0533,714.38 USD,newsletter,,trial,source=facebook|campaign=blackfriday|medium=newsletter,Paid order #18938 by card
+7525,hAI dANG,nam.nguyen53@techcorp.io,0989 048 044,VN-HCM-0855,832.89 USD,b2b,,,source=google|campaign=webinar9|medium=organic,Paid order #74951 by card
+7532,binh hOANG,binh.hoang96@techcorp.io,0960 707 017,VN-HN-0532,897.34 USD,b2b,vip,webinar,source=linkedin|campaign=launch|medium=organic,Paid order #78635 by card

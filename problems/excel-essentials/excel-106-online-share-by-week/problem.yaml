@@ -1,0 +1,45 @@
+slug: excel-106-online-share-by-week
+title: Each Week's Share of Online Revenue
+title_vi: Tỷ trọng doanh thu online của từng tuần
+type: excel
+difficulty: medium
+tags:
+- absolute-reference
+- share-of-total
+- round
+timeout_s: 10
+tables:
+  weekly_sales:
+    week: INTEGER
+    online: NUMERIC(10,2)
+    in_store: NUMERIC(10,2)
+    returns: NUMERIC(10,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUM
+  - ROUND
+  target_cells:
+  - A1:B9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - share_of_all_channels
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - total_not_anchored
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - percent_times_100

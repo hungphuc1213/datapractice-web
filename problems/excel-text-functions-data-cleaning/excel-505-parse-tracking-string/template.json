@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "lead_id",
+    "B1": "source",
+    "C1": "campaign"
+  },
+  "editable": [
+    "A2:C16"
+  ],
+  "columns": {
+    "B": {
+      "width": 120
+    },
+    "C": {
+      "width": 120
+    }
+  }
+}

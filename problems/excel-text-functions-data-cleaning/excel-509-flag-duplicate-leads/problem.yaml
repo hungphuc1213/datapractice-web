@@ -1,0 +1,51 @@
+slug: excel-509-flag-duplicate-leads
+title: Flag Duplicate Leads
+title_vi: Đánh dấu lead bị trùng
+type: excel
+difficulty: medium
+tags:
+- countif
+- expanding-range
+- deduplication
+timeout_s: 10
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    company_code: TEXT
+    amount_text: TEXT
+    tag1: TEXT
+    tag2: TEXT
+    tag3: TEXT
+    ref: TEXT
+    notes: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - COUNTIF
+  target_cells:
+  - A1:C16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - whole_column
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - start_not_anchored
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ge_one

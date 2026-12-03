@@ -1,0 +1,80 @@
+# problems/stats-random-variables/quizzes/stats-random-variables-quiz-1.yaml
+slug: stats-random-variables-quiz-1
+title: Random variables and expectation
+title_vi: Biến ngẫu nhiên và kỳ vọng
+questions:
+- prompt: Which is a continuous random variable?
+  prompt_vi: Đâu là biến ngẫu nhiên liên tục?
+  options:
+  - Delivery time of the next order
+  - Number of conversions out of 20 visitors
+  - Whether a user clicks
+  - Number of orders next hour
+  options_vi:
+  - Thời gian giao của đơn tiếp theo
+  - Số người chuyển đổi trong 20 người ghé thăm
+  - Người dùng có bấm hay không
+  - Số đơn trong giờ tới
+  answer: 0
+  explanation: Time can take any value in a range; the others are counts or yes/no.
+  explanation_vi: Thời gian có thể nhận bất kỳ giá trị nào trong một khoảng; các lựa chọn còn lại là số đếm hoặc có/không.
+- prompt: 'Profit per customer: +80k with probability 0.15, −20k with 0.25, 0 with 0.60. What is the expected profit?'
+  prompt_vi: 'Lợi nhuận mỗi khách: +80 nghìn với xác suất 0,15, −20 nghìn với 0,25, 0 với 0,60. Lợi nhuận kỳ vọng là bao nhiêu?'
+  options:
+  - 12k
+  - 7k
+  - 20k
+  - −5k
+  options_vi:
+  - 12 nghìn
+  - 7 nghìn
+  - 20 nghìn
+  - −5 nghìn
+  answer: 1
+  explanation: 0.15 × 80 + 0.25 × (−20) + 0.60 × 0 = 12 − 5 = 7k.
+  explanation_vi: 0,15 × 80 + 0,25 × (−20) + 0,60 × 0 = 12 − 5 = 7 nghìn.
+- prompt: For a Poisson distribution, how do the mean and the variance compare?
+  prompt_vi: Với phân phối Poisson, mean và phương sai quan hệ thế nào?
+  options:
+  - The mean is always 0
+  - The variance is the square of the mean
+  - The variance is always 1
+  - They are equal (both λ)
+  options_vi:
+  - Mean luôn bằng 0
+  - Phương sai bằng bình phương mean
+  - Phương sai luôn bằng 1
+  - Bằng nhau (đều là λ)
+  answer: 3
+  explanation: Poisson has mean = variance = λ; a much larger variance in data suggests bursty events.
+  explanation_vi: Poisson có mean = phương sai = λ; phương sai trong dữ liệu lớn hơn nhiều gợi ý sự kiện xảy ra dồn cục.
+- prompt: What are the mean and variance of a Binomial(n = 20, p = 0.1)?
+  prompt_vi: Mean và phương sai của Binomial(n = 20, p = 0,1) là bao nhiêu?
+  options:
+  - Mean 2, variance 2
+  - Mean 20, variance 2
+  - Mean 2, variance 1.8
+  - Mean 0.1, variance 0.09
+  options_vi:
+  - Mean 2, phương sai 2
+  - Mean 20, phương sai 2
+  - Mean 2, phương sai 1,8
+  - Mean 0,1, phương sai 0,09
+  answer: 2
+  explanation: np = 2 and np(1 − p) = 20 × 0.1 × 0.9 = 1.8.
+  explanation_vi: np = 2 và np(1 − p) = 20 × 0,1 × 0,9 = 1,8.
+- prompt: Two campaigns have the same expected profit. What else should you compare?
+  prompt_vi: Hai chiến dịch có cùng lợi nhuận kỳ vọng. Bạn nên so sánh thêm điều gì?
+  options:
+  - Only the best outcome
+  - Nothing, they are equivalent
+  - The variance (risk) of the outcomes
+  - The number of outcomes
+  options_vi:
+  - Chỉ kết quả tốt nhất
+  - Không cần, hai chiến dịch tương đương
+  - Phương sai (rủi ro) của các kết quả
+  - Số lượng kết quả có thể
+  answer: 2
+  explanation: Equal expectations can hide very different spreads of outcomes.
+  explanation_vi: Cùng kỳ vọng có thể che giấu mức phân tán kết quả rất khác nhau.

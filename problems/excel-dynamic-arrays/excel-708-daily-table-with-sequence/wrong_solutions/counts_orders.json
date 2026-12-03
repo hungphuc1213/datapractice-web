@@ -1,0 +1,5 @@
+{
+  "bug": "Counts the orders (COUNTIFS) -> the table shows revenue, the sum of amount",
+  "bug_vi": "Đếm số đơn (COUNTIFS) -> bảng hiển thị doanh thu, tức tổng số tiền",
+  "A2": "=LET(d,SEQUENCE(settings!$E$2,1,settings!$D$2,1),HSTACK(d,COUNTIFS(sales!F2:F21,d)))"
+}

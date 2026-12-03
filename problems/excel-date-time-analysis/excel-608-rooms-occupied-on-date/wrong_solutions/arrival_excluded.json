@@ -1,0 +1,8 @@
+{
+  "bug": "Uses \"<\"&date for check_in -> guests arriving that day sleep there too",
+  "bug_vi": "Dùng \"<\"&ngày cho check_in -> khách tới trong ngày đó cũng ngủ lại",
+  "B2": "=COUNTIFS(bookings!$C$2:$C$16,\"<\"&$A2,bookings!$D$2:$D$16,\">\"&$A2,bookings!$F$2:$F$16,\"Confirmed\")",
+  "B3": "=COUNTIFS(bookings!$C$2:$C$16,\"<\"&$A3,bookings!$D$2:$D$16,\">\"&$A3,bookings!$F$2:$F$16,\"Confirmed\")",
+  "B4": "=COUNTIFS(bookings!$C$2:$C$16,\"<\"&$A4,bookings!$D$2:$D$16,\">\"&$A4,bookings!$F$2:$F$16,\"Confirmed\")",
+  "B5": "=COUNTIFS(bookings!$C$2:$C$16,\"<\"&$A5,bookings!$D$2:$D$16,\">\"&$A5,bookings!$F$2:$F$16,\"Confirmed\")"
+}

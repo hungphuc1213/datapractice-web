@@ -1,0 +1,35 @@
+slug: python-722-order-code-parts
+title: "Split Order Codes"
+title_vi: "Tách mã đơn hàng"
+type: python
+difficulty: easy
+tags:
+- strings
+- split
+- tuple
+timeout_s: 5
+tables:
+  codes:
+    code: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: code_parts
+    args:
+      codes: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

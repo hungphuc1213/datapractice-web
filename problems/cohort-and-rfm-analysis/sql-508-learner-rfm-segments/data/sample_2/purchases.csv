@@ -1,0 +1,44 @@
+purchase_id,learner_id,plan,purchased_at,amount,payment_status
+7001,2001,Annual,2024-11-04,89.99,paid
+7002,2002,Lifetime,2024-11-10,249.00,failed
+7003,2003,Monthly,2024-11-28,0.00,paid
+7005,2005,Booster Pack,2024-11-15,4.99,paid
+7006,2005,Booster Pack,2024-11-15,4.99,paid
+7007,2001,Booster Pack,2024-12-15,7.99,paid
+7008,2002,Annual,2024-12-01,59.99,paid
+7009,2006,Annual,2024-12-20,-59.99,paid
+7010,2006,Annual,2024-12-22,89.99,paid
+7011,2007,Booster Pack,2024-12-09,4.99,paid
+7012,2007,Booster Pack,2024-12-09,7.99,paid
+7013,2007,Monthly,2024-12-09,12.99,paid
+7014,2003,Monthly,2024-12-31,12.99,paid
+7015,2003,Booster Pack,2025-01-01,4.99,paid
+7016,2001,Monthly,2025-01-03,12.99,paid
+7017,2008,Lifetime,2025-01-05,249.00,paid
+7018,2009,Monthly,2025-01-12,9.99,paid
+7019,2009,Monthly,2025-01-12,9.99,failed
+7020,2007,Annual,2025-01-20,89.99,refunded
+7021,2010,Monthly,2025-01-25,12.99,paid
+7022,2002,Monthly,2025-01-31,12.99,paid
+7023,2002,Booster Pack,2025-02-01,7.99,paid
+7024,2011,Monthly,2025-02-02,9.99,paid
+7025,2001,Booster Pack,2025-02-10,4.99,paid
+7026,2008,Booster Pack,2025-02-14,7.99,paid
+7027,2012,Annual,2025-02-18,89.99,refunded
+7028,2010,Monthly,2025-02-25,12.99,paid
+7029,2011,Monthly,2025-02-27,12.99,paid
+7030,2005,Lifetime,2025-03-03,199.00,paid
+7031,2006,Booster Pack,2025-03-05,4.99,paid
+7032,2013,Annual,2025-03-09,89.99,paid
+7033,2013,Booster Pack,2025-03-09,4.99,paid
+7034,2010,Monthly,2025-03-25,12.99,paid
+7035,2006,Monthly,2025-03-30,12.99,refunded
+7036,2014,Monthly,2025-03-31,12.99,paid
+7037,2014,Booster Pack,2025-04-01,7.99,paid
+7038,2009,Booster Pack,2025-04-02,4.99,paid
+7039,2015,Monthly,2025-04-10,-12.99,paid
+7040,2001,Monthly,2025-04-22,12.99,paid
+7041,2010,Monthly,2025-04-25,12.99,paid
+7042,2016,Booster Pack,2025-04-27,4.99,paid
+7043,,Lifetime,2025-04-29,249.00,paid
+7044,2008,Annual,2025-04-30,89.99,failed

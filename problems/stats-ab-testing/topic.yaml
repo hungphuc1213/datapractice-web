@@ -1,0 +1,8 @@
+# problems/stats-ab-testing/topic.yaml
+slug: stats-ab-testing
+title: Applied A/B Testing
+order: 409
+course: stats
+description: Experiment design, sample size, uplift, significance, guardrail metrics and common pitfalls.
+title_vi: A/B testing ứng dụng
+description_vi: Thiết kế thí nghiệm, cỡ mẫu, uplift, mức ý nghĩa, guardrail metric và các lỗi thường gặp.

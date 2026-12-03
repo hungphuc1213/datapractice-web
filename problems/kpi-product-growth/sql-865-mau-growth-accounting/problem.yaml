@@ -1,0 +1,36 @@
+slug: sql-865-mau-growth-accounting
+title: MAU = New + Retained + Resurrected
+title_vi: MAU = mới + giữ chân + quay lại
+type: sql
+difficulty: hard
+tags:
+- kpi
+- growth-accounting
+- mau
+- window-function
+dialect: postgres
+timeout_s: 5
+tables:
+  monthly_active:
+    user_id: TEXT
+    month: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

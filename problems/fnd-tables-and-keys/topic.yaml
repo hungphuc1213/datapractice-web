@@ -1,0 +1,8 @@
+# problems/fnd-tables-and-keys/topic.yaml
+slug: fnd-tables-and-keys
+title: Reading a Data Table
+order: 306
+course: foundations
+description: Rows, columns, data types, primary and foreign keys, fact vs dimension tables and grain, at an introductory level.
+title_vi: Đọc hiểu bảng dữ liệu
+description_vi: Dòng, cột, kiểu dữ liệu, primary key và foreign key, bảng fact và dimension, grain ở mức giới thiệu.

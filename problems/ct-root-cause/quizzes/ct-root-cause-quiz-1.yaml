@@ -1,0 +1,76 @@
+# problems/ct-root-cause/quizzes/ct-root-cause-quiz-1.yaml
+slug: ct-root-cause-quiz-1
+title: Root-cause tools
+title_vi: Công cụ tìm nguyên nhân gốc
+questions:
+- prompt: '''The dashboard is missing yesterday''s data'' is a:'
+  prompt_vi: '''Dashboard thiếu dữ liệu ngày hôm qua'' là:'
+  options:
+  - Root cause
+  - Symptom
+  - Solution
+  - Hypothesis tree
+  options_vi:
+  - Nguyên nhân gốc
+  - Triệu chứng
+  - Giải pháp
+  - Cây giả thuyết
+  answer: 1
+  explanation: It is what you observe, not why it happens.
+  explanation_vi: Đó là điều quan sát được, không phải lý do.
+- prompt: '5WHY stops when:'
+  prompt_vi: '5WHY dừng khi:'
+  options:
+  - You have asked exactly five times
+  - You reach a cause you can control and fix with a process change
+  - Someone gets annoyed
+  - You find a person to blame
+  options_vi:
+  - Đã hỏi đúng năm lần
+  - Gặp nguyên nhân có thể kiểm soát và sửa bằng thay đổi quy trình
+  - Có người bực mình
+  - Tìm được người để đổ lỗi
+  answer: 1
+  explanation: Five is a guide, not a rule.
+  explanation_vi: Năm lần là gợi ý, không phải quy tắc.
+- prompt: 'The 6M of a fishbone diagram include:'
+  prompt_vi: '6M của biểu đồ xương cá gồm:'
+  options:
+  - Man, Machine, Method, Material, Measurement, Mother nature
+  - Market, Money, Media, Mobile, Margin, Model
+  - Monday to Saturday
+  - Six managers
+  options_vi:
+  - Man, Machine, Method, Material, Measurement, Mother nature
+  - Market, Money, Media, Mobile, Margin, Model
+  - Thứ Hai đến thứ Bảy
+  - Sáu người quản lý
+  answer: 0
+  explanation: People, machines, methods, materials, measurement, environment.
+  explanation_vi: Con người, máy móc, phương pháp, vật tư, đo lường, môi trường.
+- prompt: 'Pareto analysis tells you:'
+  prompt_vi: 'Phân tích Pareto cho biết:'
+  options:
+  - Why a cause happens
+  - 'Where to focus: the vital few causes behind most of the effect'
+  - The exact solution
+  - The sample size
+  options_vi:
+  - Vì sao nguyên nhân xảy ra
+  - 'Tập trung vào đâu: số ít nguyên nhân gây ra phần lớn hệ quả'
+  - Giải pháp chính xác
+  - Cỡ mẫu
+  answer: 1
+  explanation: Pareto ranks; 5WHY/fishbone explain.
+  explanation_vi: Pareto xếp hạng; 5WHY/xương cá giải thích.
+- prompt: '''Delivery time measured from shipping, not from order'' belongs to which bone?'
+  prompt_vi: '''Thời gian giao tính từ lúc xuất kho, không phải từ lúc đặt'' thuộc xương nào?'
+  options: &id001
+  - Man
+  - Machine
+  - Method
+  - Measurement
+  options_vi: *id001
+  answer: 3
+  explanation: How it is measured → Measurement.
+  explanation_vi: Cách đo → Measurement.

@@ -1,0 +1,5 @@
+survey,expected_rate,margin_pct
+NPS pulse,0.64,4.0
+Price survey,0.71,1.0
+Feature poll,0.89,5.0
+Churn survey,0.54,5.0

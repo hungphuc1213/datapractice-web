@@ -1,0 +1,5 @@
+name,priority,kind,value
+STUDENT,4,pct,20
+MEMBER,2,pct,10
+COMBO,3,fixed,20000
+WEEKDAY,1,pct,15

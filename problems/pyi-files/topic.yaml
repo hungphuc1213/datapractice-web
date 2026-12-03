@@ -1,0 +1,8 @@
+# problems/pyi-files/topic.yaml
+slug: pyi-files
+title: "Working with CSV & JSON Files"
+order: 806
+course: pyi
+description: csv.DictReader, json.loads / dumps, flattening nested JSON, exploding line items and joining two sources.
+title_vi: "Làm việc với file CSV & JSON"
+description_vi: csv.DictReader, json.loads / dumps, làm phẳng JSON lồng nhau, tách từng dòng món và ghép hai nguồn dữ liệu.

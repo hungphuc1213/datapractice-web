@@ -1,0 +1,37 @@
+slug: python-713-fix-the-discount
+title: "Fix the Discount Calculation"
+title_vi: "Sửa lỗi tính giảm giá"
+type: python
+difficulty: easy
+tags:
+- operators
+- debugging
+timeout_s: 5
+tables:
+  price:
+    price: INTEGER
+  pct:
+    pct: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: price_after_discount
+    args:
+      price: scalar
+      pct: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

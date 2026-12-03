@@ -1,0 +1,31 @@
+slug: sql-702-standardize-booking-status
+title: "Standardize Booking Status"
+title_vi: "Chuẩn hóa trạng thái đặt phòng"
+type: sql
+difficulty: easy
+tags: [data-cleaning, case-when, trim, lower, initcap, group-by]
+dialect: postgres
+timeout_s: 5
+tables:
+  bookings:
+    booking_id: INTEGER
+    guest_id: INTEGER
+    guest_name: TEXT
+    nationality: TEXT
+    hotel_id: INTEGER
+    booking_status: TEXT
+    nightly_rate: INTEGER
+    check_in: TEXT
+    created_at: TIMESTAMP
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

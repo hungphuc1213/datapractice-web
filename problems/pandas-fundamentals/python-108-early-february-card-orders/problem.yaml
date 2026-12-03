@@ -1,0 +1,27 @@
+slug: python-108-early-february-card-orders
+title: "Multi-Cup Orders in Early February"
+title_vi: "Đơn nhiều ly đầu tháng 2"
+type: python
+difficulty: medium
+tags: [between, isin, datetime-filter]
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    store_id: INTEGER
+    item_id: INTEGER
+    quantity: INTEGER
+    order_date: DATE
+    payment_method: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

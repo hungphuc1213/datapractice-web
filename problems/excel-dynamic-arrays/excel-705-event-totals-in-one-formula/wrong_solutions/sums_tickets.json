@@ -1,0 +1,5 @@
+{
+  "bug": "Adds the tickets -> revenue is the amount column",
+  "bug_vi": "Cộng số vé -> doanh thu là cột số tiền",
+  "A2": "=LET(e,SORT(UNIQUE(sales!B2:B21)),HSTACK(e,SUMIFS(sales!D2:D21,sales!B2:B21,e)))"
+}

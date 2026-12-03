@@ -1,0 +1,37 @@
+slug: sql-301-revenue-for-every-district
+title: "Revenue for Every District"
+title_vi: "Doanh thu của mọi quận (kể cả quận chưa có doanh thu)"
+type: sql
+difficulty: medium
+tags: [multi-table-join, right-join, coalesce, group-by]
+dialect: postgres
+timeout_s: 5
+tables:
+  districts:
+    district_id: INTEGER
+    district_name: TEXT
+    city: TEXT
+  stations:
+    station_id: INTEGER
+    station_name: TEXT
+    station_type: TEXT
+    district_id: INTEGER
+  rides:
+    ride_id: INTEGER
+    rider_id: INTEGER
+    station_id: INTEGER
+    ride_date: DATE
+    fare: INTEGER
+    ride_status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

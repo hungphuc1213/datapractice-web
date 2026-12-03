@@ -1,6 +1,7 @@
 # apps/api/app/schemas/auth.py
 from __future__ import annotations
 
+import datetime as dt
 import uuid
 from typing import Literal
 
@@ -16,4 +17,33 @@ class UserOut(BaseModel):
     id: uuid.UUID
     email: str
     full_name: str
+    display_name: str = ""  # chosen public name ("" = derived)
+    public_name: str = ""  # what other learners see (rankings, Discuss): display_name or "Thảo N."
+    name_confirmed: bool = True  # False until the learner checked their names once (first sign-in prompt)
     role: Literal["student", "admin"]
+    plan: Literal["free", "premium"] = "free"
+    premium_until: dt.datetime | None = None
+    has_premium: bool = False  # premium plan still valid, or admin
+    has_password: bool = True  # False for Google / GitHub accounts
+    created_at: dt.datetime | None = None
+
+
+class ProvidersOut(BaseModel):
+    google: bool
+    github: bool
+
+
+class ForgotPasswordIn(BaseModel):
+    email: EmailStr
+
+
+class ResetTokenIn(BaseModel):
+    token: str = Field(min_length=1, max_length=128)
+
+
+class ResetPasswordIn(ResetTokenIn):
+    new_password: str = Field(min_length=8, max_length=256)
+
+
+class ResetTokenStatus(BaseModel):
+    valid: bool  # unknown, used and expired links all answer False

@@ -1,0 +1,8 @@
+# problems/git-remote/topic.yaml
+slug: git-remote
+title: 'Remote Repositories: push, pull & fetch'
+order: 1105
+course: git
+description: origin, clone, push with upstream, fetch vs pull, pull --rebase and keeping a shared branch linear.
+title_vi: 'Remote repository: push, pull & fetch'
+description_vi: origin, clone, push kèm upstream, fetch và pull, pull --rebase và giữ lịch sử nhánh chung tuyến tính.

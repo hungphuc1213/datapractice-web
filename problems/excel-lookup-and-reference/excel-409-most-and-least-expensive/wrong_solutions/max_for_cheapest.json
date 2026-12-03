@@ -1,0 +1,7 @@
+{
+  "bug": "Uses MAX for the cheapest product -> the cheapest is MIN",
+  "bug_vi": "Dùng MAX cho sản phẩm rẻ nhất -> rẻ nhất là MIN",
+  "A2": "=INDEX(products!$B$2:$B$11,MATCH(MAX(products!$D$2:$D$11),products!$D$2:$D$11,0))",
+  "B2": "=MAX(products!$D$2:$D$11)",
+  "C2": "=INDEX(products!$B$2:$B$11,MATCH(MAX(products!$D$2:$D$11),products!$D$2:$D$11,0))"
+}

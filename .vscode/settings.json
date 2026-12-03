@@ -1,3 +1,8 @@
 {
-    "python-envs.defaultEnvManager": "ms-python.python:system"
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    // npm scripts/tasks run in cmd.exe: PowerShell blocks the unsigned npm.ps1 on this machine
+    "terminal.integrated.automationProfile.windows": {
+        "path": "C:\\Windows\\System32\\cmd.exe"
+    },
+    "python.terminal.useEnvFile": true
 }

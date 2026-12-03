@@ -1,0 +1,80 @@
+# problems/ct-guesstimate/quizzes/ct-guesstimate-quiz-2.yaml
+slug: ct-guesstimate-quiz-2
+title: 'Practice: estimate it'
+title_vi: 'Luyện tập: ước lượng'
+questions:
+- prompt: 9.5M people × 50% coffee drinkers × 1.2 cups/day ≈
+  prompt_vi: 9,5 triệu dân × 50% người uống cà phê × 1,2 ly/ngày ≈
+  options:
+  - 0.57M cups/day
+  - 5.7M cups/day
+  - 57M cups/day
+  - 11.4M cups/day
+  options_vi:
+  - 0,57 triệu ly/ngày
+  - 5,7 triệu ly/ngày
+  - 57 triệu ly/ngày
+  - 11,4 triệu ly/ngày
+  answer: 1
+  explanation: 9.5 × 0.5 × 1.2 = 5.7M.
+  explanation_vi: 9,5 × 0,5 × 1,2 = 5,7 triệu.
+- prompt: 'An estimate gives 30 cups per person per day for a city. This fails:'
+  prompt_vi: 'Một ước lượng cho ra 30 ly mỗi người mỗi ngày cho một thành phố. Nó không qua được:'
+  options:
+  - The per-person plausibility check
+  - MECE
+  - The F-layout
+  - Pareto
+  options_vi:
+  - Kiểm tra hợp lý theo đầu người
+  - MECE
+  - F-layout
+  - Pareto
+  answer: 0
+  explanation: Nobody drinks 30 cups a day; an assumption or a zero is wrong.
+  explanation_vi: Không ai uống 30 ly mỗi ngày; có giả định hoặc số 0 bị sai.
+- prompt: 'Bubble-tea revenue fell 15%. The best first structure:'
+  prompt_vi: 'Doanh thu trà sữa giảm 15%. Cấu trúc đầu tiên tốt nhất:'
+  options:
+  - Stores × Orders per store × AOV
+  - Colours × Fonts
+  - Staff names
+  - A list of competitors only
+  options_vi:
+  - Số cửa hàng × Số đơn mỗi cửa hàng × AOV
+  - Màu × Font
+  - Tên nhân viên
+  - Chỉ danh sách đối thủ
+  answer: 0
+  explanation: A MECE driver formula.
+  explanation_vi: Một công thức driver MECE.
+- prompt: In the bubble-tea case, 'Is it vs target or vs last year? Which stores?' belongs to which step?
+  prompt_vi: Trong case trà sữa, 'So với mục tiêu hay cùng kỳ? Cửa hàng nào?' thuộc bước nào?
+  options:
+  - Define
+  - Structure
+  - Prioritise
+  - Synthesise
+  options_vi:
+  - Định nghĩa
+  - Cấu trúc
+  - Ưu tiên
+  - Tổng hợp
+  answer: 0
+  explanation: Clarifying the gap and scope is defining.
+  explanation_vi: Làm rõ khoảng cách và phạm vi là định nghĩa.
+- prompt: 'A shop sells ~300 cups/day and there are ~20,000 shops and carts. Bottom-up estimate:'
+  prompt_vi: 'Một quán bán ~300 ly/ngày và có ~20.000 quán và xe đẩy. Ước lượng bottom-up:'
+  options:
+  - 600K cups/day
+  - 6M cups/day
+  - 60M cups/day
+  - 300K cups/day
+  options_vi:
+  - 600 nghìn ly/ngày
+  - 6 triệu ly/ngày
+  - 60 triệu ly/ngày
+  - 300 nghìn ly/ngày
+  answer: 1
+  explanation: 300 × 20,000 = 6,000,000.
+  explanation_vi: 300 × 20.000 = 6.000.000.

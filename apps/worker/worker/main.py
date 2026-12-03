@@ -50,7 +50,7 @@ async def startup(ctx: dict[str, Any]) -> None:
         settings=settings,
         connect=_connect_factory(settings.database_url),
         store=make_store(settings),
-        sandbox=DockerSandbox(),
+        sandbox=DockerSandbox(volume=settings.sandbox_volume, volume_root=settings.sandbox_volume_root),
     )
     ctx["deps"] = deps
     # Recover after a crash: running too long -> queued again, then make sure every queued job is enqueued.
@@ -62,7 +62,31 @@ async def startup(ctx: dict[str, Any]) -> None:
     for sid in queued:
         # Same job id as the API uses: arq ignores it if the job is already queued.
         await ctx["redis"].enqueue_job(JOB_NAME, str(sid), _job_id=f"grade:{sid}")
-    log.info("worker ready (concurrency=%d, images: sql=%s)", settings.worker_concurrency, settings.sandbox_image_sql)
+    _check_sandbox_images(
+        deps.sandbox,
+        (settings.sandbox_image_sql, settings.sandbox_image_python, settings.sandbox_image_excel, settings.sandbox_image_git),
+    )
+    log.info(
+        "worker ready (concurrency=%d, images: sql=%s, python=%s, excel=%s, git=%s)",
+        settings.worker_concurrency,
+        settings.sandbox_image_sql,
+        settings.sandbox_image_python,
+        settings.sandbox_image_excel,
+        settings.sandbox_image_git,
+    )
+
+
+def _check_sandbox_images(sandbox: DockerSandbox, images: tuple[str, ...]) -> None:
+    """A missing sandbox image turns every submission of that type into SE: say so loudly at start-up."""
+    for image in images:
+        try:
+            sandbox.client.images.get(image)
+        except Exception:
+            log.error(
+                "sandbox image %s not found: every submission of this type will be SE. "
+                "Build it with scripts/update_local.cmd (or docker build -f sandboxes/<type>/Dockerfile).",
+                image,
+            )
 
 
 class WorkerSettings:

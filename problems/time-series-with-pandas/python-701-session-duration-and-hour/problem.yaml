@@ -1,0 +1,28 @@
+slug: python-701-session-duration-and-hour
+title: "Charging Session Duration and Start Hour"
+title_vi: "Thời lượng phiên sạc và giờ bắt đầu"
+type: python
+difficulty: easy
+tags: [timedelta, dt-accessor]
+timeout_s: 10
+tables:
+  charging_sessions:
+    session_id: INTEGER
+    station_id: INTEGER
+    vehicle_id: TEXT
+    start_time: TIMESTAMP
+    end_time: TIMESTAMP
+    energy_kwh: NUMERIC(8,2)
+    cost_usd: NUMERIC(8,2)
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

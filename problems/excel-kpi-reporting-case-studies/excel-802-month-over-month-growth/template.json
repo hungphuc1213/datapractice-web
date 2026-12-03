@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "mom_growth"
+  },
+  "editable": [
+    "A2:B12"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# problems/stats-probability/quizzes/stats-probability-quiz-1.yaml
+slug: stats-probability-quiz-1
+title: Rules of probability
+title_vi: Các quy tắc xác suất
+questions:
+- prompt: 30% of users pay by card, 50% by e-wallet and 10% used both. What share used at least one?
+  prompt_vi: 30% người dùng trả bằng thẻ, 50% bằng ví điện tử và 10% dùng cả hai. Bao nhiêu phần trăm dùng ít nhất một trong hai?
+  options:
+  - 90%
+  - 80%
+  - 60%
+  - 70%
+  options_vi:
+  - 90%
+  - 80%
+  - 60%
+  - 70%
+  answer: 3
+  explanation: 'Addition rule: 30 + 50 − 10 = 70%; subtract the overlap counted twice.'
+  explanation_vi: 'Quy tắc cộng: 30 + 50 − 10 = 70%; trừ phần giao bị đếm hai lần.'
+- prompt: P(payment fails) = 0.04. What is P(payment does not fail)?
+  prompt_vi: P(thanh toán thất bại) = 0,04. P(thanh toán không thất bại) là bao nhiêu?
+  options:
+  - '0.40'
+  - '0.96'
+  - '1.04'
+  - '0.04'
+  options_vi:
+  - 0,40
+  - 0,96
+  - 1,04
+  - 0,04
+  answer: 1
+  explanation: 'Complement rule: 1 − 0.04 = 0.96.'
+  explanation_vi: 'Quy tắc biến cố bù: 1 − 0,04 = 0,96.'
+- prompt: Which formula defines P(A | B)?
+  prompt_vi: Công thức nào định nghĩa P(A | B)?
+  options:
+  - P(A) + P(B)
+  - P(A and B) / P(A)
+  - P(A and B) / P(B)
+  - P(A) × P(B)
+  options_vi:
+  - P(A) + P(B)
+  - P(A và B) / P(A)
+  - P(A và B) / P(B)
+  - P(A) × P(B)
+  answer: 2
+  explanation: Conditional probability restricts the sample space to the cases where B happened.
+  explanation_vi: Xác suất có điều kiện thu hẹp không gian mẫu về các trường hợp B đã xảy ra.
+- prompt: A and B are independent when…
+  prompt_vi: A và B độc lập khi…
+  options:
+  - P(A and B) = P(A) × P(B)
+  - P(A or B) = 1
+  - P(A and B) = 0
+  - P(A) = P(B)
+  options_vi:
+  - P(A và B) = P(A) × P(B)
+  - P(A hoặc B) = 1
+  - P(A và B) = 0
+  - P(A) = P(B)
+  answer: 0
+  explanation: Independence means knowing B does not change the probability of A.
+  explanation_vi: Độc lập nghĩa là biết B không làm thay đổi xác suất của A.
+- prompt: A 'repeat purchase rate' is computed as repeat customers / number of orders. What is wrong?
+  prompt_vi: '''Tỷ lệ mua lại'' được tính bằng số khách mua lại / số đơn hàng. Sai ở đâu?'
+  options:
+  - It should be multiplied by 100
+  - The denominator should be the number of customers (the sample space)
+  - Repeat customers should be divided by repeat orders
+  - Nothing, both are counts
+  options_vi:
+  - Phải nhân với 100
+  - Mẫu số phải là số khách hàng (không gian mẫu)
+  - Phải chia số khách mua lại cho số đơn mua lại
+  - Không sai, cả hai đều là số đếm
+  answer: 1
+  explanation: The question is about customers, so the sample space is the set of customers.
+  explanation_vi: Câu hỏi nói về khách hàng, nên không gian mẫu là tập khách hàng.

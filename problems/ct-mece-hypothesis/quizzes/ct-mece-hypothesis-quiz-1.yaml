@@ -1,0 +1,80 @@
+# problems/ct-mece-hypothesis/quizzes/ct-mece-hypothesis-quiz-1.yaml
+slug: ct-mece-hypothesis-quiz-1
+title: MECE & hypotheses
+title_vi: MECE & giả thuyết
+questions:
+- prompt: 'ME means:'
+  prompt_vi: 'ME nghĩa là:'
+  options:
+  - No gaps
+  - No overlap between parts
+  - Many examples
+  - Most expensive
+  options_vi:
+  - Không bỏ sót
+  - Các phần không chồng lấn
+  - Nhiều ví dụ
+  - Đắt nhất
+  answer: 1
+  explanation: Mutually exclusive = no overlap.
+  explanation_vi: Mutually exclusive = không chồng lấn.
+- prompt: 'Split ''Online / Takeaway customers'' for a restaurant is:'
+  prompt_vi: 'Cách chia ''Khách online / Khách mang đi'' cho nhà hàng là:'
+  options:
+  - ME only
+  - CE only
+  - Both ME and CE
+  - Neither
+  options_vi:
+  - Chỉ ME
+  - Chỉ CE
+  - Cả ME và CE
+  - Không đạt cả hai
+  answer: 0
+  explanation: No overlap, but dine-in customers are missing.
+  explanation_vi: Không chồng lấn nhưng thiếu khách ăn tại chỗ.
+- prompt: Which split is MECE by construction?
+  prompt_vi: Cách chia nào tự nó đã MECE?
+  options:
+  - Profit = Revenue − Cost
+  - Young / Rich customers
+  - Good / Popular products
+  - Hanoi / Vietnam
+  options_vi:
+  - Lợi nhuận = Doanh thu − Chi phí
+  - Khách trẻ / Khách giàu
+  - Sản phẩm tốt / phổ biến
+  - Hà Nội / Việt Nam
+  answer: 0
+  explanation: A formula decomposes without overlap or gap.
+  explanation_vi: Công thức phân rã không chồng lấn, không bỏ sót.
+- prompt: '''Internal factors / External factors'' is which way of building MECE?'
+  prompt_vi: '''Yếu tố bên trong / bên ngoài'' là cách tạo MECE nào?'
+  options:
+  - Formula
+  - Opposites
+  - Segments
+  - Brainstorm
+  options_vi:
+  - Công thức
+  - Từ trái nghĩa
+  - Phân khúc
+  - Brainstorm
+  answer: 1
+  explanation: Antonym pairs.
+  explanation_vi: Cặp từ trái nghĩa.
+- prompt: Which statement about hypotheses is true?
+  prompt_vi: Phát biểu nào về giả thuyết là đúng?
+  options:
+  - They must be proven before analysis starts
+  - They are allowed to be wrong and are adjusted with findings
+  - They make the problem more complicated
+  - Only managers can make them
+  options_vi:
+  - Phải được chứng minh trước khi phân tích
+  - Được phép sai và điều chỉnh theo phát hiện
+  - Làm vấn đề phức tạp hơn
+  - Chỉ quản lý mới được đặt
+  answer: 1
+  explanation: Hypotheses focus work and are meant to be tested.
+  explanation_vi: Giả thuyết giúp tập trung và là để kiểm chứng.

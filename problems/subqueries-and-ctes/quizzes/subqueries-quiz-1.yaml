@@ -1,0 +1,80 @@
+# problems/subqueries-and-ctes/quizzes/subqueries-quiz-1.yaml
+slug: subqueries-quiz-1
+title: Subqueries
+title_vi: Subquery
+questions:
+- prompt: Rows with fare above the overall average. Which WHERE works?
+  prompt_vi: Lấy dòng có fare trên mức trung bình toàn bảng. WHERE nào chạy đúng?
+  options:
+  - WHERE fare > AVG(fare)
+  - WHERE fare > (SELECT AVG(fare) FROM rides)
+  - HAVING fare > AVG(fare)
+  - WHERE AVG(fare) < fare
+  options_vi:
+  - WHERE fare > AVG(fare)
+  - WHERE fare > (SELECT AVG(fare) FROM rides)
+  - HAVING fare > AVG(fare)
+  - WHERE AVG(fare) < fare
+  answer: 1
+  explanation: Aggregates are not allowed in WHERE; compute the average in a scalar subquery.
+  explanation_vi: WHERE không dùng được hàm tổng hợp; tính trung bình bằng scalar subquery.
+- prompt: What makes a subquery 'correlated'?
+  prompt_vi: Điều gì làm subquery trở thành 'correlated'?
+  options:
+  - It uses GROUP BY
+  - It references a column of the outer query
+  - It is placed in FROM
+  - It returns several rows
+  options_vi:
+  - Nó có GROUP BY
+  - Nó tham chiếu cột của query bên ngoài
+  - Nó nằm trong FROM
+  - Nó trả về nhiều dòng
+  answer: 1
+  explanation: e.g. WHERE x.rider_id = e.rider_id links it to each outer row.
+  explanation_vi: Ví dụ WHERE x.rider_id = e.rider_id gắn nó với từng dòng bên ngoài.
+- prompt: '''Learners who never paid for a design course'' is best written with…'
+  prompt_vi: '''Learner chưa từng trả tiền cho khóa design'' nên viết bằng…'
+  options:
+  - INNER JOIN
+  - NOT EXISTS (… design … paid > 0)
+  - WHERE track <> 'design'
+  - GROUP BY track
+  options_vi:
+  - INNER JOIN
+  - NOT EXISTS (… design … paid > 0)
+  - WHERE track <> 'design'
+  - GROUP BY track
+  answer: 1
+  explanation: track <> 'design' still returns learners who also paid for design in another row.
+  explanation_vi: track <> 'design' vẫn trả về learner từng trả tiền khóa design ở một dòng khác.
+- prompt: A subquery in FROM must…
+  prompt_vi: Subquery đặt trong FROM bắt buộc phải…
+  options:
+  - return one row
+  - have an alias
+  - use DISTINCT
+  - be correlated
+  options_vi:
+  - trả về một dòng
+  - có alias
+  - dùng DISTINCT
+  - là correlated
+  answer: 1
+  explanation: 'FROM (SELECT …) AS t: PostgreSQL requires the alias.'
+  explanation_vi: 'FROM (SELECT …) AS t: PostgreSQL bắt buộc có alias.'
+- prompt: '''Average number of courses per learner'' needs…'
+  prompt_vi: '''Số khóa trung bình mỗi learner'' cần…'
+  options:
+  - AVG(COUNT(*))
+  - COUNT per learner in a subquery/CTE, then AVG outside
+  - COUNT(*) / COUNT(*)
+  - AVG(course_id)
+  options_vi:
+  - AVG(COUNT(*))
+  - COUNT theo learner trong subquery/CTE, rồi AVG bên ngoài
+  - COUNT(*) / COUNT(*)
+  - AVG(course_id)
+  answer: 1
+  explanation: Aggregates cannot be nested directly; aggregate in two steps.
+  explanation_vi: Không lồng trực tiếp hàm tổng hợp; phải tổng hợp hai bước.

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "total_online",
+    "B1": "total_in_store",
+    "C1": "total_returns",
+    "D1": "net_revenue"
+  },
+  "editable": [
+    "A2:D2"
+  ]
+}

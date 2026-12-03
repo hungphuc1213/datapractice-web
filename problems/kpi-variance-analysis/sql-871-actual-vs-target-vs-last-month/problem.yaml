@@ -1,0 +1,40 @@
+slug: sql-871-actual-vs-target-vs-last-month
+title: Actual vs Target vs Last Month
+title_vi: Thực tế so với target và tháng trước
+type: sql
+difficulty: easy
+tags:
+- kpi
+- variance
+- lag
+dialect: postgres
+timeout_s: 5
+tables:
+  monthly_revenue:
+    month: DATE
+    region: TEXT
+    revenue: BIGINT
+  targets:
+    month: DATE
+    region: TEXT
+    target: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

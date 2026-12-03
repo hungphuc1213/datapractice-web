@@ -1,0 +1,16 @@
+lead_id,full_name,email,phone,company_code,amount_text,tag1,tag2,tag3,ref,notes
+6795,Minh Bui,minh.bui52@acme.vn,0925 427 592,VN-HCM-0641,786.23 USD,trial,newsletter,vip,source=google|campaign=blackfriday|medium=social,Paid order #89317 by card
+6802,Vy Le,vy.le6@acme.vn,0936 614 959,VN-DN-0446,704.86 USD,trial,webinar,,source=email|campaign=summer26|medium=newsletter,Paid order #71763 by card
+6809,DUNG Bui,dung.bui48@gmail.com,0902 210 338,VN-HCM-0612,396.88 USD,newsletter,webinar,trial,source=linkedin|campaign=summer26|medium=organic,Paid order #37674 by card
+6816,bINH Hoang,binh.hoang94@outlook.com,0943 586 935,VN-DN-0201,836.06 USD,trial,,,source=facebook|campaign=webinar9|medium=social,Paid order #57472 by card
+6823,giang Dang,giang.dang8@gmail.com,0947 967 080,VN-HN-0665,564.57 USD,newsletter,webinar,trial,source=linkedin|campaign=retarget|medium=social,Paid order #12801 by card
+6830,tUAN lE,tuan.le41@techcorp.io,0960 023 246,VN-HCM-0040,604.74 USD,vip,b2b,,source=linkedin|campaign=webinar9|medium=social,Paid order #45639 by card
+6837,Dung NGO,dung.ngo79@techcorp.io,0932 390 729,TH-BKK-0395,533.27 USD,vip,newsletter,webinar,source=google|campaign=launch|medium=newsletter,Paid order #41452 by card
+6844,pHUONG nGUYEN,phuong.nguyen92@lotus.com.vn,0902 874 641,VN-HCM-0615,407.75 USD,newsletter,vip,,source=tiktok|campaign=summer26|medium=organic,Paid order #85913 by card
+6851,tuan tRAN,tuan.tran18@techcorp.io,0940 675 263,VN-DN-0356,384.71 USD,newsletter,b2b,,source=email|campaign=summer26|medium=cpc,Paid order #46821 by card
+6858,TUAN Do,tuan.do83@outlook.com,0945 972 757,VN-HN-0151,937.73 USD,webinar,trial,,source=facebook|campaign=blackfriday|medium=cpc,Paid order #30425 by card
+6865,An pham,an.pham81@outlook.com,0979 119 227,VN-HCM-0713,685.75 USD,vip,,,source=linkedin|campaign=summer26|medium=newsletter,Paid order #54534 by card
+6872,HAI Le,hai.le24@gmail.com,0968 539 087,VN-HCM-0086,545.49 USD,trial,webinar,newsletter,source=email|campaign=blackfriday|medium=organic,Paid order #94888 by card
+6879,Hai ngo,hai.ngo7@acme.vn,0928 990 123,VN-HCM-0344,498.37 USD,b2b,,trial,source=facebook|campaign=summer26|medium=social,Paid order #89077 by card
+6886,gIANG Bui,giang.bui33@gmail.com,0922 610 286,VN-HN-0890,821.96 USD,vip,trial,newsletter,source=email|campaign=blackfriday|medium=newsletter,Paid order #66238 by card
+6893,Nam Nguyen,nam.nguyen24@techcorp.io,0955 906 026,VN-HCM-0707,543.53 USD,b2b,newsletter,webinar,source=tiktok|campaign=retarget|medium=cpc,Paid order #99840 by card

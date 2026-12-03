@@ -1,0 +1,24 @@
+slug: python-974-paired-t-test-layout
+title: "Paired t-Test: Did the New Store Layout Raise Basket Size?"
+title_vi: "Kiểm định t cặp: bố cục cửa hàng mới có làm tăng giá trị giỏ hàng không?"
+type: python
+difficulty: medium
+tags: [paired-t-test, before-after, t-distribution]
+timeout_s: 10
+tables:
+  store_baskets:
+    store: TEXT
+    basket_before_k: NUMERIC
+    basket_after_k: NUMERIC
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

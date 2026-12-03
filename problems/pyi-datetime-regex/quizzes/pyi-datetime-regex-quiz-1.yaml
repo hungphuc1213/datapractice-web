@@ -1,0 +1,68 @@
+# problems/pyi-datetime-regex/quizzes/pyi-datetime-regex-quiz-1.yaml
+slug: pyi-datetime-regex-quiz-1
+title: Dates & regex
+title_vi: Ngày giờ & regex
+questions:
+- prompt: Which format reads '15/03/2026'?
+  prompt_vi: Định dạng nào đọc được '15/03/2026'?
+  options: &id001
+  - '%m/%d/%Y'
+  - '%d/%m/%Y'
+  - '%Y-%m-%d'
+  - '%d/%m/%y'
+  options_vi: *id001
+  answer: 1
+  explanation: Day, month, 4-digit year (%y is a 2-digit year).
+  explanation_vi: Ngày, tháng, năm 4 chữ số (%y là năm 2 chữ số).
+- prompt: '`''03/03/2026'' > ''28/02/2026''` is:'
+  prompt_vi: '`''03/03/2026'' > ''28/02/2026''` là:'
+  options:
+  - 'True'
+  - 'False'
+  - an error
+  - None
+  options_vi:
+  - 'True'
+  - 'False'
+  - một lỗi
+  - None
+  answer: 1
+  explanation: 'Strings compare character by character: ''0'' < ''2''. Parse dates before comparing.'
+  explanation_vi: 'Chuỗi so sánh từng ký tự: ''0'' < ''2''. Hãy đọc thành ngày trước khi so sánh.'
+- prompt: '`date(2026, 3, 14).weekday()` is 5. What day is it?'
+  prompt_vi: '`date(2026, 3, 14).weekday()` là 5. Đó là thứ mấy?'
+  options:
+  - Friday
+  - Saturday
+  - Sunday
+  - Thursday
+  options_vi:
+  - Thứ Sáu
+  - Thứ Bảy
+  - Chủ nhật
+  - Thứ Năm
+  answer: 1
+  explanation: 0 = Monday ... 5 = Saturday, 6 = Sunday.
+  explanation_vi: 0 = thứ Hai ... 5 = thứ Bảy, 6 = Chủ nhật.
+- prompt: Which pattern matches exactly six digits as a whole word?
+  prompt_vi: Mẫu nào khớp đúng sáu chữ số như một từ trọn vẹn?
+  options: &id002
+  - \d+
+  - \d{6}
+  - \b\d{6}\b
+  - '[0-6]'
+  options_vi: *id002
+  answer: 2
+  explanation: '`\b` stops a 7-digit number from matching its first six digits.'
+  explanation_vi: '`\b` ngăn số 7 chữ số khớp sáu chữ số đầu.'
+- prompt: '`re.sub(r''\D'', '''', ''+84 912-345'')` returns:'
+  prompt_vi: '`re.sub(r''\D'', '''', ''+84 912-345'')` trả về:'
+  options: &id003
+  - '''84912345'''
+  - '''+84912345'''
+  - ''' -'''
+  - '''912345'''
+  options_vi: *id003
+  answer: 0
+  explanation: '`\D` matches every non-digit, which is replaced by nothing.'
+  explanation_vi: '`\D` khớp mọi ký tự không phải chữ số và thay bằng chuỗi rỗng.'

@@ -1,0 +1,50 @@
+slug: excel-208-late-delivery-voucher
+title: Late Delivery Voucher
+title_vi: Voucher bù giao trễ
+type: excel
+difficulty: medium
+tags:
+- nested-if
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_tier: TEXT
+    order_value: NUMERIC(8,2)
+    items: INTEGER
+    delivery_km: NUMERIC(8,2)
+    rating: INTEGER
+    status: TEXT
+    promised_min: INTEGER
+    actual_min: INTEGER
+  settings:
+    free_ship_min: NUMERIC(8,2)
+    big_order_min: NUMERIC(8,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  target_cells:
+  - A1:B13
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - everyone
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - amounts_swapped
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - not_delivered

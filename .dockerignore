@@ -1,5 +1,8 @@
-# .dockerignore — sandbox images only need packages/grader
+# .dockerignore — sandbox images only need packages/grader (+ the Excel engine files)
 **
 !packages/grader/
 packages/grader/tests/
 **/__pycache__/
+!sandboxes/excel/package.json
+!sandboxes/excel/run.mjs
+!sandboxes/excel/functions.mjs

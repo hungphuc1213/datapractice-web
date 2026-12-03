@@ -1,0 +1,35 @@
+slug: python-833-catch-the-right-error
+title: "Catch the Right Exception"
+title_vi: "Bắt đúng loại exception"
+type: python
+difficulty: medium
+tags:
+- try-except
+- debugging
+timeout_s: 5
+tables:
+  txns:
+    txn_id: TEXT
+    amount: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: parse_txn_amounts
+    args:
+      txns: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

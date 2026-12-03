@@ -2,54 +2,69 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Bookmark, ChevronLeft, ChevronRight } from "lucide-react";
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, LayoutList } from "lucide-react";
 import clsx from "clsx";
 import type { ProblemDetail } from "@/lib/api/models";
+import { topicHref } from "@/lib/courses";
+import { useI18n } from "@/lib/i18n";
 import { Logo } from "../Logo";
-import { UserMenu } from "../UserMenu";
+import { HeaderActions } from "../header/HeaderActions";
+import type { SolveTimer } from "@/lib/useProblemTimer";
+import { lessonHref } from "./TheoryLink";
 import { Timer } from "./Timer";
 
 interface Props {
   problem: ProblemDetail;
+  timer: SolveTimer;
   onToggleBookmark: () => void;
 }
 
-export function WorkspaceBar({ problem, onToggleBookmark }: Props) {
+export function WorkspaceBar({ problem, timer, onToggleBookmark }: Props) {
+  const { t } = useI18n();
   const topic = problem.topic.slug;
   const nav = (slug: string | null, children: React.ReactNode, title: string) =>
     slug ? (
-      <Link href={`/problems/${topic}/${slug}`} className="px-2.5 py-1.5 hover:bg-slate-50" title={title}>
+      <Link href={`/problems/${topic}/${slug}`} className="nav-link grid h-7 w-7 place-items-center !px-0 after:!left-1.5 after:!right-1.5" title={title}>
         {children}
       </Link>
     ) : (
-      <span className="cursor-not-allowed px-2.5 py-1.5 text-slate-300" title={title}>
+      <span className="grid h-7 w-7 cursor-not-allowed place-items-center text-white/35" title={title}>
         {children}
       </span>
     );
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-5">
-      <div className="flex items-center gap-4">
-        <Logo />
-        <div className="flex items-center rounded-lg border border-slate-200 text-sm font-semibold">
-          <Link href={`/problems/${topic}`} className="flex items-center gap-1.5 px-3 py-1.5 hover:bg-slate-50">
-            <ArrowLeft className="h-4 w-4" /> All questions
+    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between bg-brand-gradient px-4 text-white shadow-md shadow-brand-900/20">
+      <div className="flex items-center gap-5">
+        <Logo dark />
+        <span className="h-5 w-px bg-white/25" />
+        <div className="flex items-center gap-1 text-sm font-medium">
+          <Link href={topicHref(problem.topic.course, topic)} className="nav-link flex items-center gap-1.5 px-3 py-1">
+            <LayoutList className="h-4 w-4" /> {t("ws.problemList")}
           </Link>
-          <span className="flex border-l border-slate-200">{nav(problem.prev_slug, <ChevronLeft className="h-4 w-4" />, "Previous problem")}</span>
-          <span className="flex border-l border-slate-200">{nav(problem.next_slug, <ChevronRight className="h-4 w-4" />, "Next problem")}</span>
+          <a href={lessonHref(problem)} target="_blank" rel="noopener" className="nav-link flex items-center gap-1.5 px-3 py-1" title={t("ws.theoryNewTab")}>
+            <BookOpen className="h-4 w-4" /> <span className="hidden lg:inline">{t("ws.theory")}</span>
+          </a>
+          {nav(problem.prev_slug, <ChevronLeft className="h-4 w-4" />, t("ws.prev"))}
+          {nav(problem.next_slug, <ChevronRight className="h-4 w-4" />, t("ws.next"))}
         </div>
-        <Timer resetKey={problem.slug} />
       </div>
-      <div className="flex items-center gap-3">
+
+      <div className="absolute left-1/2 -translate-x-1/2">
+        <Timer timer={timer} solved={problem.status === "solved"} />
+      </div>
+
+      <div className="flex items-center gap-2">
         <button
           onClick={onToggleBookmark}
-          className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
-          title={problem.bookmarked ? "Remove bookmark" : "Bookmark"}
+          data-active={problem.bookmarked}
+          className="nav-link flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium"
+          title={problem.bookmarked ? t("ws.unbookmark") : t("ws.bookmark")}
         >
-          <Bookmark className={clsx("h-4 w-4", problem.bookmarked && "fill-amber-400 text-amber-400")} />
-          {problem.bookmarked ? "Saved" : "Save"}
+          <Bookmark className={clsx("h-4 w-4", problem.bookmarked && "fill-white")} />
+          <span className="hidden xl:inline">{problem.bookmarked ? t("ws.saved") : t("ws.save")}</span>
         </button>
-        <UserMenu />
+        <HeaderActions inlineSearch={false} />
       </div>
     </header>
   );

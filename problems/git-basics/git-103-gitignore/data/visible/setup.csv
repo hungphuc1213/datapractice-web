@@ -1,0 +1,8 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM sales;' > 'query.sql'
+git add -A
+git commit -q -m 'Add sales query'
+"mkdir -p 'data' && printf '%s\n' 'id,amount' '1,100' > 'data/raw_sales.csv'"
+"printf '%s\n' 'id,amount' '2,250' > 'export.csv'"
+printf '%s\n' 'DB_PASSWORD=secret' > '.env'

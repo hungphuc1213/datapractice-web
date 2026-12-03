@@ -1,0 +1,80 @@
+# problems/kpi-metric-definitions/quizzes/kpi-metric-definitions-quiz-1.yaml
+slug: kpi-metric-definitions-quiz-1
+title: 'Defining metrics precisely: concepts'
+title_vi: 'Định nghĩa metric chuẩn: khái niệm'
+questions:
+- prompt: One user visits a shop 4 times and buys once. What are the conversion rates per session and per user?
+  prompt_vi: Một người dùng vào cửa hàng 4 lần và mua 1 lần. Conversion rate theo phiên và theo người dùng lần lượt là bao nhiêu?
+  options:
+  - 25% per session, 100% per user
+  - 100% per session, 25% per user
+  - 25% for both
+  - 100% for both
+  options_vi:
+  - 25% theo phiên, 100% theo người dùng
+  - 100% theo phiên, 25% theo người dùng
+  - Cả hai đều 25%
+  - Cả hai đều 100%
+  answer: 0
+  explanation: 'Per session: 1 purchase / 4 sessions. Per user: 1 buyer / 1 user.'
+  explanation_vi: 'Theo phiên: 1 lần mua / 4 phiên. Theo người dùng: 1 người mua / 1 người dùng.'
+- prompt: '"D7 retention (exact)" counts users who:'
+  prompt_vi: '"Retention D7 (đúng ngày)" đếm những người dùng:'
+  options:
+  - Are active on day 7 after install itself
+  - Are active at least once during days 1-7
+  - Install on day 7 of the month
+  - Are active 7 days in a row
+  options_vi:
+  - Hoạt động vào chính ngày thứ 7 sau khi cài app
+  - Hoạt động ít nhất một lần trong ngày 1-7
+  - Cài app vào ngày 7 của tháng
+  - Hoạt động 7 ngày liên tiếp
+  answer: 0
+  explanation: The rolling version (any day 1-7) is a different and much higher metric.
+  explanation_vi: Phiên bản rolling (bất kỳ ngày nào trong 1-7) là một metric khác và cao hơn nhiều.
+- prompt: A payment request fails twice and succeeds on the third attempt. What is its success rate per attempt and per request?
+  prompt_vi: Một yêu cầu thanh toán thất bại hai lần và thành công ở lần thử thứ ba. Success rate theo lần thử và theo yêu cầu là bao nhiêu?
+  options:
+  - 33% per attempt, 100% per request
+  - 100% per attempt, 33% per request
+  - 67% for both
+  - 33% for both
+  options_vi:
+  - 33% theo lần thử, 100% theo yêu cầu
+  - 100% theo lần thử, 33% theo yêu cầu
+  - Cả hai đều 67%
+  - Cả hai đều 33%
+  answer: 0
+  explanation: 'Per attempt: 1 / 3. Per request with retries collapsed: 1 / 1, which reflects what the customer experienced.'
+  explanation_vi: 'Theo lần thử: 1 / 3. Theo yêu cầu (gộp các lần thử lại): 1 / 1, phản ánh đúng trải nghiệm của khách.'
+- prompt: Which item does NOT belong to a metric definition?
+  prompt_vi: Mục nào KHÔNG thuộc định nghĩa của một metric?
+  options:
+  - The colour of the chart
+  - The denominator
+  - The time window
+  - The exclusion filters
+  options_vi:
+  - Màu của biểu đồ
+  - Mẫu số
+  - Khoảng thời gian
+  - Bộ lọc loại trừ
+  answer: 0
+  explanation: 'A definition fixes what is computed: numerator, denominator, grain, window, filters, attribution date, unit. Chart styling is presentation.'
+  explanation_vi: 'Định nghĩa quy định cái được tính: tử số, mẫu số, grain, khoảng thời gian, bộ lọc, ngày quy kỳ, đơn vị. Màu biểu đồ thuộc phần trình bày.'
+- prompt: Why should test accounts be excluded in the definition of a KPI rather than "when someone remembers"?
+  prompt_vi: Vì sao phải quy định loại tài khoản test ngay trong định nghĩa KPI thay vì "khi nào nhớ thì loại"?
+  options:
+  - Otherwise different reports exclude different rows and the numbers stop being comparable
+  - Test accounts are illegal
+  - SQL cannot filter them later
+  - It makes the query faster
+  options_vi:
+  - Nếu không, mỗi báo cáo loại một kiểu và các con số không còn so sánh được với nhau
+  - Tài khoản test là bất hợp pháp
+  - SQL không lọc được chúng về sau
+  - Để query chạy nhanh hơn
+  answer: 0
+  explanation: Cleaning rules change numbers by several points; they must be written down once and applied everywhere.
+  explanation_vi: Quy tắc làm sạch làm số thay đổi vài điểm %; chúng phải được ghi lại một lần và áp dụng ở mọi nơi.

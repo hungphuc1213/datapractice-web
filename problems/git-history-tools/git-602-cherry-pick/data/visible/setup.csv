@@ -1,0 +1,13 @@
+step
+git init -q -b main
+printf '%s\n' 'SELECT * FROM events;' > 'query.sql'
+git add -A
+git commit -q -m 'Add event query'
+git switch -q -c develop
+printf '%s\n' 'SELECT 1;' > 'wip.sql'
+git add 'wip.sql'
+git commit -q -m 'Start new dashboard'
+"printf '%s\n' 'SET timezone = '""'""'Asia/Ho_Chi_Minh'""'""';' > 'timezone.sql'"
+git add 'timezone.sql'
+git commit -q -m 'Fix report time zone'
+git switch -q main

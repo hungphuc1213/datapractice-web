@@ -1,0 +1,80 @@
+# problems/fnd-analysis-process/quizzes/fnd-analysis-process-quiz.yaml
+slug: fnd-analysis-process-quiz
+title: Process & types of analytics
+title_vi: Quy trình & loại phân tích
+questions:
+- prompt: Removing test accounts and duplicate orders belongs to which step?
+  prompt_vi: Loại bỏ tài khoản test và đơn trùng thuộc bước nào?
+  options:
+  - Ask
+  - Prepare
+  - Process
+  - Share
+  options_vi:
+  - Ask
+  - Prepare
+  - Process
+  - Share
+  answer: 2
+  explanation: Cleaning and transforming the data is the Process step.
+  explanation_vi: Làm sạch và biến đổi dữ liệu là bước Process.
+- prompt: '"Who will use the answer and what decision will it change?" is asked in which step?'
+  prompt_vi: '"Ai dùng câu trả lời và nó thay đổi quyết định nào?" được hỏi ở bước nào?'
+  options:
+  - Ask
+  - Analyze
+  - Share
+  - Act
+  options_vi:
+  - Ask
+  - Analyze
+  - Share
+  - Act
+  answer: 0
+  explanation: Defining the decision and its user is the Ask step, and it shapes every later step.
+  explanation_vi: Xác định quyết định và người dùng là bước Ask, và nó định hướng mọi bước sau.
+- prompt: '"Why did sign-ups fall after the app update?" is which type of analytics?'
+  prompt_vi: '"Vì sao lượt đăng ký giảm sau bản cập nhật app?" thuộc loại phân tích nào?'
+  options:
+  - Descriptive
+  - Diagnostic
+  - Predictive
+  - Prescriptive
+  options_vi:
+  - Descriptive
+  - Diagnostic
+  - Predictive
+  - Prescriptive
+  answer: 1
+  explanation: Explaining why something happened is diagnostic.
+  explanation_vi: Giải thích vì sao một việc xảy ra là diagnostic.
+- prompt: '"Which channel should get next quarter''s marketing budget?" is which type?'
+  prompt_vi: '"Quý sau nên dồn ngân sách marketing cho kênh nào?" thuộc loại nào?'
+  options:
+  - Descriptive
+  - Diagnostic
+  - Predictive
+  - Prescriptive
+  options_vi:
+  - Descriptive
+  - Diagnostic
+  - Predictive
+  - Prescriptive
+  answer: 3
+  explanation: Recommending what to do is prescriptive.
+  explanation_vi: Đề xuất nên làm gì là prescriptive.
+- prompt: In the Analyze step you find that one day of orders is missing. What should you do?
+  prompt_vi: Ở bước Analyze, bạn phát hiện thiếu đơn hàng của một ngày. Bạn nên làm gì?
+  options:
+  - Ignore it, one day does not matter
+  - Jump to Share and present the result
+  - Restart from Ask with a new question
+  - Go back to Process / Prepare and fix or document the gap
+  options_vi:
+  - Bỏ qua, một ngày không quan trọng
+  - Chuyển sang Share và trình bày kết quả
+  - Làm lại từ Ask với câu hỏi mới
+  - Quay lại Process / Prepare để sửa hoặc ghi chú phần thiếu
+  answer: 3
+  explanation: 'The process is a loop: data problems found later send you back to earlier steps.'
+  explanation_vi: 'Quy trình là vòng lặp: phát hiện lỗi dữ liệu thì quay lại các bước trước.'

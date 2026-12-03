@@ -1,0 +1,7 @@
+slug: reshaping-and-pivoting
+title: "Pivot Tables & Reshaping"
+order: 106
+course: python
+description: "Long vs wide data: pivot, pivot_table (aggfunc, fill_value, margins), melt, stack / unstack, crosstab (normalize), explode and get_dummies."
+title_vi: "Pivot table & đổi cấu trúc bảng"
+description_vi: "Dữ liệu dạng dài và dạng rộng: pivot, pivot_table (aggfunc, fill_value, margins), melt, stack / unstack, crosstab (normalize), explode và get_dummies."

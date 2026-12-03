@@ -1,0 +1,68 @@
+# problems/excel-kpi-reporting-case-studies/quizzes/excel-kpi-reporting-case-studies-quiz-2.yaml
+slug: excel-kpi-reporting-case-studies-quiz-2
+title: Aggregates, ranking & decisions
+title_vi: Tổng hợp, xếp hạng & quyết định
+questions:
+- prompt: 'Month A: 100 orders / 10,000 visitors. Month B: 10 orders / 100 visitors. What is the conversion rate of the two months together?'
+  prompt_vi: 'Tháng A: 100 đơn / 10,000 lượt truy cập. Tháng B: 10 đơn / 100 lượt. Tỷ lệ chuyển đổi gộp của hai tháng là bao nhiêu?'
+  options: &id001
+  - 5.5%
+  - 1.09%
+  - 10%
+  - 1%
+  options_vi: *id001
+  answer: 1
+  explanation: 110 ÷ 10,100 = 1.09%. Averaging 1% and 10% (5.5%) gives the quiet month the same weight as the busy one.
+  explanation_vi: 110 ÷ 10,100 = 1.09%. Lấy trung bình 1% và 10% (5.5%) khiến tháng vắng nặng ký như tháng đông.
+- prompt: Which formula ranks C2 among C2:C9 with 1 = highest, ready to fill down?
+  prompt_vi: Công thức nào xếp hạng C2 trong C2:C9 với 1 = cao nhất, sẵn sàng kéo xuống?
+  options: &id002
+  - =RANK.EQ(C2,C2:C9,0)
+  - =RANK.EQ(C2,$C$2:$C$9,1)
+  - =RANK.EQ(C2,$C$2:$C$9,0)
+  - =RANK.EQ($C$2,C2:C9,0)
+  options_vi: *id002
+  answer: 2
+  explanation: The range must be absolute and order 0 ranks the biggest as 1.
+  explanation_vi: Vùng phải tuyệt đối và thứ tự 0 xếp số lớn nhất là hạng 1.
+- prompt: Revenue is in D2:D13, months in A2:A13. Which formula returns the month of the highest revenue?
+  prompt_vi: Doanh thu ở D2:D13, tháng ở A2:A13. Công thức nào trả về tháng có doanh thu cao nhất?
+  options: &id003
+  - =MAX(D2:D13)
+  - =INDEX(A2:A13,MATCH(MAX(D2:D13),D2:D13,0))
+  - =MATCH(MAX(D2:D13),A2:A13,0)
+  - =INDEX(D2:D13,MAX(A2:A13))
+  options_vi: *id003
+  answer: 1
+  explanation: MATCH finds the position of the maximum, INDEX returns the month at that position.
+  explanation_vi: MATCH tìm vị trí của giá trị lớn nhất, INDEX trả về tháng ở vị trí đó.
+- prompt: A store opened this year has a blank last_year_revenue. What should a YoY column show?
+  prompt_vi: Một cửa hàng mới mở năm nay có last_year_revenue trống. Cột tăng trưởng năm nên hiển thị gì?
+  options:
+  - 0%
+  - 100%
+  - A label such as "New"
+  - '#DIV/0!'
+  options_vi:
+  - 0%
+  - 100%
+  - Một nhãn như "New"
+  - '#DIV/0!'
+  answer: 2
+  explanation: There is no base to compare with; a label is honest, 0% or 100% would be invented numbers.
+  explanation_vi: Không có gốc để so sánh; một nhãn là trung thực, còn 0% hay 100% là con số bịa ra.
+- prompt: Scale the budget only if CAC <= 40 and ROAS >= 3. A month has CAC 35 and ROAS 2.4. Decision?
+  prompt_vi: Chỉ tăng ngân sách nếu CAC <= 40 và ROAS >= 3. Một tháng có CAC 35 và ROAS 2.4. Quyết định là gì?
+  options:
+  - Scale
+  - Fix
+  - Scale only half
+  - Not enough data
+  options_vi:
+  - Scale
+  - Fix
+  - Tăng một nửa
+  - Chưa đủ dữ liệu
+  answer: 1
+  explanation: Both conditions must hold (AND); ROAS 2.4 is below 3.
+  explanation_vi: Cả hai điều kiện phải thỏa (AND); ROAS 2.4 thấp hơn 3.

@@ -1,0 +1,5 @@
+station_id,city,opened_date,num_ports,operator
+1,Ho Chi Minh City,2024-04-25,4,VoltCharge
+2,Hanoi,2024-08-19,4,GreenPlug
+3,Da Nang,2025-03-03,4,VoltCharge
+4,Ho Chi Minh City,2024-05-27,8,VoltCharge

@@ -1,0 +1,26 @@
+station_id,station_name,station_type
+6001,Esposito Hub,Campus
+6002,Iwata Corner,Transit Hub
+6003,Dvorak Corner,Highway Exit
+6004,Abara Dock,Shopping Street
+6005,Kowal Dock,Hospital
+6006,Lindqvist Corner,Nightlife
+6007,Dvorak Dock,Business District
+6008,Hollis Hub,Campus
+6009,Hollis Hub,Transit Hub
+6010,Brennan Corner,Highway Exit
+6011,Esposito Dock,Shopping Street
+6012,Falk Station,Hospital
+6013,Hollis Hub,Nightlife
+6014,Iwata Dock,Business District
+6015,Gunnarsson Corner,Campus
+6016,Hollis Dock,Transit Hub
+6017,Esposito Dock,Highway Exit
+6018,Jarvik Corner,Shopping Street
+6019,Hollis Corner,Hospital
+6020,Kowal Hub,Nightlife
+6021,Abara Station,Business District
+6022,Kowal Dock,Campus
+6023,Dvorak Hub,Transit Hub
+6024,Hollis Station,Highway Exit
+6025,Volt Tower,Office Park

@@ -1,0 +1,72 @@
+# problems/git-branching/quizzes/git-branching-quiz-2.yaml
+slug: git-branching-quiz-2
+title: 'Branches: applied cases'
+title_vi: 'Làm việc với nhánh: tình huống'
+questions:
+- prompt: You committed a new query on `main` by mistake, then ran `git branch feature/churn`. Where is the commit?
+  prompt_vi: Bạn lỡ commit một query mới lên `main`, rồi mới chạy `git branch feature/churn`. Commit đó nằm ở đâu?
+  options:
+  - 'On both main and feature/churn: main still contains it'
+  - Only on feature/churn
+  - Nowhere, it was lost
+  - Only on origin
+  options_vi:
+  - 'Trên cả main và feature/churn: main vẫn chứa nó'
+  - Chỉ trên feature/churn
+  - Không ở đâu, nó đã mất
+  - Chỉ trên origin
+  answer: 0
+  explanation: The new branch starts at the current commit, which already includes your commit. Create the branch before committing.
+  explanation_vi: Nhánh mới bắt đầu tại commit hiện tại, vốn đã chứa commit của bạn. Hãy tạo nhánh trước khi commit.
+- prompt: You want to rename the branch `fix-typo` to `fix/dashboard-typo` and keep its commits. Which command?
+  prompt_vi: Bạn muốn đổi tên nhánh `fix-typo` thành `fix/dashboard-typo` và giữ các commit của nó. Dùng lệnh nào?
+  options: &id001
+  - git branch -m fix-typo fix/dashboard-typo
+  - git branch fix/dashboard-typo
+  - git switch -c fix/dashboard-typo main
+  - git branch -D fix-typo
+  options_vi: *id001
+  answer: 0
+  explanation: -m renames the pointer; the other options create a new branch or delete the work.
+  explanation_vi: -m đổi tên con trỏ; các lựa chọn khác tạo nhánh mới hoặc xóa mất công việc.
+- prompt: '`git switch main` fails because your uncommitted edits to `report.sql` would be overwritten. Which is NOT a valid way forward?'
+  prompt_vi: '`git switch main` thất bại vì chỉnh sửa chưa commit trong `report.sql` sẽ bị ghi đè. Cách nào KHÔNG hợp lệ?'
+  options:
+  - Delete the .git folder
+  - Commit the edits on the current branch
+  - Stash the edits with git stash
+  - Discard the edits with git restore report.sql
+  options_vi:
+  - Xóa thư mục .git
+  - Commit chỉnh sửa trên nhánh hiện tại
+  - Cất tạm chỉnh sửa bằng git stash
+  - Hủy chỉnh sửa bằng git restore report.sql
+  answer: 0
+  explanation: Deleting .git destroys the whole history; the other three are normal options.
+  explanation_vi: Xóa .git là phá hủy toàn bộ lịch sử; ba cách còn lại đều là lựa chọn bình thường.
+- kind: order
+  prompt: Order the steps to finish a feature with a fast-forward.
+  prompt_vi: Sắp xếp các bước hoàn tất một feature bằng fast-forward.
+  items:
+  - git switch main
+  - git merge --ff-only feature/dedupe
+  - git branch -d feature/dedupe
+  - git log --oneline
+  code: false
+  explanation: Stand on the receiving branch, fast-forward, delete the merged branch, check the history.
+  explanation_vi: Đứng ở nhánh nhận, fast-forward, xóa nhánh đã merge, kiểm tra lịch sử.
+- prompt: '`git status` says `HEAD detached at a3f9c2e` and you made one commit there. How do you keep it?'
+  prompt_vi: '`git status` báo `HEAD detached at a3f9c2e` và bạn đã tạo một commit ở đó. Làm sao giữ commit này?'
+  options:
+  - git switch -c rescue-work
+  - git push
+  - git stash
+  - 'Nothing: detached commits are always kept on main'
+  options_vi:
+  - git switch -c rescue-work
+  - git push
+  - git stash
+  - 'Không cần làm gì: commit ở trạng thái detached luôn được giữ trên main'
+  answer: 0
+  explanation: Creating a branch gives the commit a name so it is not lost.
+  explanation_vi: Tạo nhánh để commit có tên, không bị mất.

@@ -1,0 +1,40 @@
+slug: python-825-dont-mutate-the-input
+title: "Don't Mutate the Input"
+title_vi: "Không sửa dữ liệu đầu vào"
+type: python
+difficulty: medium
+tags:
+- pure-functions
+- mutability
+- debugging
+timeout_s: 5
+tables:
+  bookings:
+    booking_id: TEXT
+    price: INTEGER
+    tickets: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_with_fee
+    args:
+      bookings: records
+    harness: "import copy\n\n\ndef run_with_fee(bookings):\n    before = copy.deepcopy(bookings)\n    rows = with_fee(bookings)\n\
+      \    return {\"rows\": [(r[\"booking_id\"], r[\"price\"], r[\"total\"]) for r in rows], \"input_unchanged\"\
+      : bookings == before}\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

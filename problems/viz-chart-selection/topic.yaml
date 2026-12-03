@@ -1,0 +1,8 @@
+# problems/viz-chart-selection/topic.yaml
+slug: viz-chart-selection
+title: Chart Selection
+order: 502
+course: viz
+description: 'The 8 chart families and the classic choices: bar vs column, line vs area, pie vs stacked bar, bubble vs scatter.'
+title_vi: Chọn biểu đồ
+description_vi: '8 nhóm biểu đồ và các lựa chọn kinh điển: bar hay column, line hay area, pie hay stacked bar, bubble hay scatter.'

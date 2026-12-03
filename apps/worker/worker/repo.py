@@ -18,7 +18,7 @@ SET status = 'running', started_at = now()
 FROM problems p
 WHERE s.id = %(id)s AND s.status = 'queued' AND p.id = s.problem_id
 RETURNING s.id, s.user_id, s.problem_id, s.problem_version, s.mode, s.code,
-          p.slug, p.type, p.checker_config, p.tables_schema, p.timeout_s
+          p.slug, p.type, p.checker_config, p.tables_schema, p.timeout_s, p.starter
 """
 
 TESTS_SQL = """
@@ -30,18 +30,31 @@ ORDER BY ord, test_id
 """
 
 INSERT_RESULT_SQL = """
-INSERT INTO submission_test_results (submission_id, test_id, hidden, verdict, runtime_ms, output, error)
-VALUES (%(submission_id)s, %(test_id)s, %(hidden)s, %(verdict)s, %(runtime_ms)s, %(output)s, %(error)s)
+INSERT INTO submission_test_results (submission_id, test_id, hidden, verdict, runtime_ms, output, error, reason)
+VALUES (%(submission_id)s, %(test_id)s, %(hidden)s, %(verdict)s, %(runtime_ms)s, %(output)s, %(error)s, %(reason)s)
 ON CONFLICT (submission_id, test_id) DO UPDATE SET
     hidden = EXCLUDED.hidden, verdict = EXCLUDED.verdict, runtime_ms = EXCLUDED.runtime_ms,
-    output = EXCLUDED.output, error = EXCLUDED.error
+    output = EXCLUDED.output, error = EXCLUDED.error, reason = EXCLUDED.reason
 """
 
 FINISH_SQL = """
 UPDATE submissions
 SET status = %(status)s, verdict = %(verdict)s, score = %(score)s, runtime_ms = %(runtime_ms)s,
-    error = %(error)s, finished_at = now()
+    error = %(error)s, diagnosis = %(diagnosis)s, finished_at = now()
 WHERE id = %(id)s
+"""
+
+# Solve timer (decision 2026-11-17): the first Accepted submit freezes the active time into solve_ms.
+FREEZE_TIMER_SQL = """
+UPDATE problem_timers SET solve_ms = active_ms, solved_at = now(), updated_at = now()
+WHERE user_id = %(user_id)s AND problem_id = %(problem_id)s AND solve_ms IS NULL
+"""
+
+# Known wrong solutions of this version (wrong-answer diagnosis, visible test only).
+MISTAKES_SQL = """
+SELECT name, bug, bug_vi, output_key FROM problem_mistakes
+WHERE problem_id = %(problem_id)s AND problem_version = %(version)s
+ORDER BY name
 """
 
 # Submit only, never for SE (architecture §4.3 step 5). best_score only goes up; once solved,
@@ -89,6 +102,7 @@ class ClaimedSubmission:
     checker_config: dict[str, Any]
     tables_schema: dict[str, dict[str, str]]
     timeout_s: int
+    starter: str = ""  # excel: template.json of the Answer sheet (sandbox input); unused otherwise
 
 
 @dataclass(frozen=True)
@@ -110,6 +124,7 @@ class StoredResult:
     runtime_ms: int | None
     output: dict[str, Any] | None
     error: str | None
+    reason: dict[str, Any] | None = None  # grader.explain {code, params}: no test data, kept for hidden tests
 
 
 def claim(conn: Any, submission_id: uuid.UUID) -> ClaimedSubmission | None:
@@ -119,6 +134,19 @@ def claim(conn: Any, submission_id: uuid.UUID) -> ClaimedSubmission | None:
     if row is None:
         return None
     return ClaimedSubmission(*row)
+
+
+@dataclass(frozen=True)
+class MistakeRow:
+    name: str
+    bug: str
+    bug_vi: str  # "" when the author wrote no Vietnamese note
+    output_key: str
+
+
+def load_mistakes(conn: Any, sub: ClaimedSubmission) -> list[MistakeRow]:
+    rows = conn.execute(MISTAKES_SQL, {"problem_id": sub.problem_id, "version": sub.problem_version}).fetchall()
+    return [MistakeRow(*r) for r in rows]
 
 
 def load_tests(conn: Any, sub: ClaimedSubmission) -> list[TestRow]:
@@ -135,6 +163,7 @@ def save(
     score: float,
     runtime_ms: int,
     error: str | None,
+    diagnosis: dict[str, Any] | None = None,
 ) -> None:
     """Store per-test results + the submission verdict (+ progress for submit) in one transaction."""
     with conn.transaction():
@@ -151,6 +180,7 @@ def save(
                     # Hidden tests: never output or error text (also enforced by a CHECK constraint).
                     "output": None if hidden or r.output is None else Jsonb(r.output),
                     "error": None if hidden else r.error,
+                    "reason": None if r.reason is None else Jsonb(r.reason),
                 },
             )
         conn.execute(
@@ -162,6 +192,7 @@ def save(
                 "score": score,
                 "runtime_ms": runtime_ms,
                 "error": error,
+                "diagnosis": None if diagnosis is None else Jsonb(diagnosis),
             },
         )
         if sub.mode == "submit" and verdict != "SE":
@@ -175,6 +206,8 @@ def save(
                     "submission_id": sub.id,
                 },
             )
+            if verdict == "AC":
+                conn.execute(FREEZE_TIMER_SQL, {"user_id": sub.user_id, "problem_id": sub.problem_id})
 
 
 def mark_failed(conn: Any, submission_id: uuid.UUID, error: str) -> None:

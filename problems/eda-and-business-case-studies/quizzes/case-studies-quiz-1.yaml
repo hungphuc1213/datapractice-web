@@ -1,0 +1,80 @@
+# problems/eda-and-business-case-studies/quizzes/case-studies-quiz-1.yaml
+slug: case-studies-quiz-1
+title: 'EDA: distributions, outliers & correlation'
+title_vi: 'EDA: phân phối, ngoại lai & tương quan'
+questions:
+- prompt: Order amounts have mean 900k and median 300k. This suggests…
+  prompt_vi: Giá trị đơn có mean 900k và median 300k. Điều này cho thấy…
+  options:
+  - a symmetric distribution
+  - a right-skewed distribution with a few very large orders
+  - a data error for sure
+  - the median is wrong
+  options_vi:
+  - phân phối đối xứng
+  - phân phối lệch phải với vài đơn rất lớn
+  - chắc chắn lỗi dữ liệu
+  - median bị sai
+  answer: 1
+  explanation: Large values pull the mean up; the median stays robust.
+  explanation_vi: Giá trị lớn kéo mean lên; median vẫn ổn định.
+- prompt: Q1 = 200, Q3 = 600. With the 1.5 × IQR rule, the upper fence is…
+  prompt_vi: Q1 = 200, Q3 = 600. Theo quy tắc 1.5 × IQR, ngưỡng trên là…
+  options:
+  - '900'
+  - '1200'
+  - '1000'
+  - '600'
+  options_vi:
+  - '900'
+  - '1200'
+  - '1000'
+  - '600'
+  answer: 1
+  explanation: IQR = 400; 600 + 1.5 × 400 = 1200.
+  explanation_vi: IQR = 400; 600 + 1.5 × 400 = 1200.
+- prompt: Correlation between ad spend and revenue is 0.85. You can conclude…
+  prompt_vi: Tương quan giữa chi phí quảng cáo và doanh thu là 0.85. Bạn có thể kết luận…
+  options:
+  - ads cause revenue
+  - they move together strongly (linearly); causation is not proven
+  - revenue causes ads
+  - nothing
+  options_vi:
+  - quảng cáo gây ra doanh thu
+  - chúng biến động cùng chiều mạnh (tuyến tính); chưa chứng minh nhân quả
+  - doanh thu gây ra quảng cáo
+  - không kết luận được gì
+  answer: 1
+  explanation: Correlation ≠ causation; seasonality could drive both.
+  explanation_vi: Tương quan ≠ nhân quả; yếu tố mùa vụ có thể tác động cả hai.
+- prompt: With heavily skewed metrics and outliers, the safer correlation is…
+  prompt_vi: Với chỉ số lệch mạnh và có ngoại lai, hệ số tương quan an toàn hơn là…
+  options:
+  - Pearson
+  - Spearman (rank-based)
+  - covariance
+  - R²
+  options_vi:
+  - Pearson
+  - Spearman (theo thứ hạng)
+  - covariance
+  - R²
+  answer: 1
+  explanation: Spearman uses ranks, so one extreme value has less influence.
+  explanation_vi: Spearman dùng thứ hạng nên một giá trị cực đoan ít ảnh hưởng hơn.
+- prompt: Should flagged IQR outliers always be deleted?
+  prompt_vi: Có nên luôn xóa các điểm ngoại lai theo IQR không?
+  options:
+  - 'Yes'
+  - 'No: investigate; they can be real (VIP) or errors, follow the statement'
+  - Only on Mondays
+  - Only if negative
+  options_vi:
+  - Có
+  - 'Không: cần kiểm tra; có thể là thật (VIP) hoặc lỗi, làm theo đề'
+  - Chỉ vào thứ Hai
+  - Chỉ khi âm
+  answer: 1
+  explanation: Flag first, decide with business context.
+  explanation_vi: Đánh dấu trước, quyết định dựa trên bối cảnh kinh doanh.

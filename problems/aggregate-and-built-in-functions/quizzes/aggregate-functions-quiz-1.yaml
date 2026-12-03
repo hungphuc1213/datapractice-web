@@ -1,0 +1,80 @@
+# problems/aggregate-and-built-in-functions/quizzes/aggregate-functions-quiz-1.yaml
+slug: aggregate-functions-quiz-1
+title: Aggregates, GROUP BY & HAVING
+title_vi: Hàm tổng hợp, GROUP BY & HAVING
+questions:
+- prompt: fare = 100, 200, NULL. What does AVG(fare) return?
+  prompt_vi: fare = 100, 200, NULL. AVG(fare) trả về bao nhiêu?
+  options:
+  - '100'
+  - '150'
+  - 'NULL'
+  - Error
+  options_vi:
+  - '100'
+  - '150'
+  - 'NULL'
+  - Lỗi
+  answer: 1
+  explanation: 'AVG skips NULL: (100 + 200) / 2 = 150. Use AVG(COALESCE(fare, 0)) to count NULL as 0 (= 100).'
+  explanation_vi: 'AVG bỏ qua NULL: (100 + 200) / 2 = 150. Dùng AVG(COALESCE(fare, 0)) để tính NULL là 0 (= 100).'
+- prompt: Which counts only rows where fare is filled in?
+  prompt_vi: Biểu thức nào chỉ đếm các dòng có fare?
+  options:
+  - COUNT(*)
+  - COUNT(fare)
+  - COUNT(1)
+  - SUM(1)
+  options_vi:
+  - COUNT(*)
+  - COUNT(fare)
+  - COUNT(1)
+  - SUM(1)
+  answer: 1
+  explanation: COUNT(col) skips NULL; COUNT(*), COUNT(1) and SUM(1) count every row.
+  explanation_vi: COUNT(col) bỏ qua NULL; COUNT(*), COUNT(1) và SUM(1) đếm mọi dòng.
+- prompt: To keep only cities with at least 100 completed trips you use…
+  prompt_vi: Để chỉ giữ thành phố có ít nhất 100 chuyến completed, bạn dùng…
+  options:
+  - WHERE COUNT(*) >= 100
+  - WHERE status = 'completed' … HAVING COUNT(*) >= 100
+  - HAVING status = 'completed' AND COUNT(*) >= 100 without WHERE
+  - GROUP BY COUNT(*)
+  options_vi:
+  - WHERE COUNT(*) >= 100
+  - WHERE status = 'completed' … HAVING COUNT(*) >= 100
+  - HAVING status = 'completed' AND COUNT(*) >= 100 mà không có WHERE
+  - GROUP BY COUNT(*)
+  answer: 1
+  explanation: Row condition in WHERE, aggregate condition in HAVING. Aggregates are not allowed in WHERE.
+  explanation_vi: Điều kiện dòng ở WHERE, điều kiện trên hàm tổng hợp ở HAVING. WHERE không dùng được hàm tổng hợp.
+- prompt: In PostgreSQL, `SELECT 3 / 4` returns…
+  prompt_vi: Trong PostgreSQL, `SELECT 3 / 4` trả về…
+  options:
+  - '0.75'
+  - '0'
+  - '1'
+  - Error
+  options_vi:
+  - '0.75'
+  - '0'
+  - '1'
+  - Lỗi
+  answer: 1
+  explanation: Integer / integer truncates. Write 3::numeric / 4 or 1.0 * 3 / 4.
+  explanation_vi: Số nguyên chia số nguyên sẽ cắt phần thập phân. Viết 3::numeric / 4 hoặc 1.0 * 3 / 4.
+- prompt: '`SELECT city, tier, COUNT(*) FROM trips GROUP BY city` fails because…'
+  prompt_vi: '`SELECT city, tier, COUNT(*) FROM trips GROUP BY city` lỗi vì…'
+  options:
+  - COUNT(*) needs a column
+  - tier is neither grouped nor aggregated
+  - GROUP BY must list COUNT(*)
+  - city must come last
+  options_vi:
+  - COUNT(*) cần tên cột
+  - tier không nằm trong GROUP BY cũng không trong hàm tổng hợp
+  - GROUP BY phải có COUNT(*)
+  - city phải đứng cuối
+  answer: 1
+  explanation: Every selected column must be grouped or aggregated.
+  explanation_vi: Mọi cột được select phải nằm trong GROUP BY hoặc trong hàm tổng hợp.

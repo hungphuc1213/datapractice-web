@@ -1,0 +1,6 @@
+{
+  "bug": "Puts * only after the keyword -> that means 'starts with'; a word in the middle of the name is missed",
+  "bug_vi": "Chỉ đặt * sau từ khóa -> nghĩa là 'bắt đầu bằng'; từ nằm giữa tên bị bỏ sót",
+  "A2": "=XLOOKUP(settings!$A$2&\"*\",products!$B$2:$B$11,products!$A$2:$A$11,\"Not found\",2)",
+  "B2": "=XLOOKUP(settings!$A$2&\"*\",products!$B$2:$B$11,products!$D$2:$D$11,\"Not found\",2)"
+}

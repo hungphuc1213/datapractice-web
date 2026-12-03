@@ -1,0 +1,35 @@
+slug: sql-205-high-earning-car-drivers
+title: "High-Earning Car Drivers (WHERE vs HAVING)"
+title_vi: "Tài xế ô tô có thu nhập cao (WHERE vs HAVING)"
+type: sql
+difficulty: medium
+tags: [group-by, having, where, avg]
+dialect: postgres
+timeout_s: 5
+tables:
+  trips:
+    trip_id: INTEGER
+    city: TEXT
+    service_tier: TEXT
+    driver_id: INTEGER
+    requested_at: TIMESTAMP
+    status: TEXT
+    distance_km: NUMERIC(8,2)
+    eta_min: INTEGER
+    duration_min: INTEGER
+    fare: NUMERIC(8,2)
+    tip: NUMERIC(8,2)
+    rating: INTEGER
+    promo_code: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

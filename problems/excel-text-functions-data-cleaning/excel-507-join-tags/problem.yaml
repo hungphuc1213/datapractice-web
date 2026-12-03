@@ -1,0 +1,50 @@
+slug: excel-507-join-tags
+title: Join Tags into One Cell
+title_vi: Gộp các thẻ vào một ô
+type: excel
+difficulty: easy
+tags:
+- textjoin
+- counta
+timeout_s: 10
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    company_code: TEXT
+    amount_text: TEXT
+    tag1: TEXT
+    tag2: TEXT
+    tag3: TEXT
+    ref: TEXT
+    notes: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - TEXTJOIN
+  target_cells:
+  - A1:B16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_delimiter
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - keeps_empty
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - no_fallback

@@ -1,0 +1,5 @@
+{
+  "bug": "Uses > min_tickets -> an order of exactly min_tickets is included",
+  "bug_vi": "Dùng > min_tickets -> đơn có đúng min_tickets vé vẫn được tính",
+  "A2": "=FILTER(sales!A2:D21,(sales!C2:C21=settings!$A$2)*(sales!D2:D21>settings!$B$2),\"None\")"
+}

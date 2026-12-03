@@ -1,0 +1,86 @@
+# problems/story-formats-delivery/quizzes/story-formats-delivery-quiz-2.yaml
+slug: story-formats-delivery-quiz-2
+title: 'Practice: deliver the story'
+title_vi: 'Luyện tập: truyền tải câu chuyện'
+questions:
+- kind: order
+  prompt: Order the update message parts.
+  prompt_vi: Sắp xếp các phần của tin nhắn cập nhật.
+  items:
+  - Payment success 97.1%
+  - −0.8 pp vs last week, below the 98% target
+  - Bank timeout on Android since Tuesday
+  - Fix ships Thursday; we watch Android daily
+  code: false
+  explanation: Number → comparison → reason → next step.
+  explanation_vi: Con số → so sánh → lý do → bước tiếp theo.
+  items_vi:
+  - Success rate thanh toán 97,1%
+  - −0,8 điểm % so với tuần trước, dưới target 98%
+  - Lỗi timeout ngân hàng trên Android từ thứ Ba
+  - Bản sửa phát hành thứ Năm; theo dõi Android hằng ngày
+- kind: order
+  prompt: Order the steps to build a full story from data.
+  prompt_vi: Sắp xếp các bước xây câu chuyện hoàn chỉnh từ dữ liệu.
+  items:
+  - Write the big idea
+  - Choose the structure (SCQA or pyramid)
+  - Write 4-6 message titles
+  - Make one chart per title
+  - Add the recommendation with owners
+  - Put details in the appendix
+  code: false
+  explanation: Message first, structure, titles, charts, action, appendix.
+  explanation_vi: Thông điệp trước, cấu trúc, tiêu đề, biểu đồ, hành động, phụ lục.
+  items_vi:
+  - Viết big idea
+  - Chọn cấu trúc (SCQA hoặc pyramid)
+  - Viết 4-6 tiêu đề thông điệp
+  - Mỗi tiêu đề một biểu đồ
+  - Thêm đề xuất kèm người phụ trách
+  - Đưa chi tiết vào phụ lục
+- prompt: 'A CEO asks "Is this difference real or noise?" The best prepared answer:'
+  prompt_vi: 'CEO hỏi "Khác biệt này là thật hay nhiễu?" Câu trả lời đã chuẩn bị tốt nhất:'
+  options:
+  - '"Trust me."'
+  - '"It held for 6 weeks on 40k users each; a test shows it is very unlikely to be chance."'
+  - '"Maybe."'
+  - '"Data is always noisy."'
+  options_vi:
+  - '"Hãy tin tôi."'
+  - '"Nó duy trì trong 6 tuần trên 40 nghìn người dùng mỗi nhóm; kiểm định cho thấy rất khó là do ngẫu nhiên."'
+  - '"Có thể."'
+  - '"Dữ liệu lúc nào cũng nhiễu."'
+  answer: 1
+  explanation: 'The correct answer is: "It held for 6 weeks on 40k users each; a test shows it is very unlikely to be chance.".'
+  explanation_vi: 'Đáp án đúng: "Nó duy trì trong 6 tuần trên 40 nghìn người dùng mỗi nhóm; kiểm định cho thấy rất khó là do ngẫu nhiên.".'
+- prompt: 'A one-chart message in a chat should have:'
+  prompt_vi: 'Thông điệp một biểu đồ trong chat nên có:'
+  options:
+  - No title
+  - A message title and one highlighted point
+  - 10 series
+  - A legend only
+  options_vi:
+  - Không tiêu đề
+  - Tiêu đề thông điệp và một điểm được làm nổi bật
+  - 10 chuỗi dữ liệu
+  - Chỉ chú giải
+  answer: 1
+  explanation: 'The correct answer is: A message title and one highlighted point.'
+  explanation_vi: 'Đáp án đúng: Tiêu đề thông điệp và một điểm được làm nổi bật.'
+- prompt: 'During a live presentation you should:'
+  prompt_vi: 'Khi trình bày trực tiếp bạn nên:'
+  options:
+  - Read every slide
+  - Open with the big idea and pause after the key chart
+  - Show all 40 charts
+  - Skip the recommendation
+  options_vi:
+  - Đọc từng slide
+  - Mở đầu bằng big idea và dừng lại sau biểu đồ quan trọng
+  - Chiếu cả 40 biểu đồ
+  - Bỏ qua đề xuất
+  answer: 1
+  explanation: 'The correct answer is: Open with the big idea and pause after the key chart.'
+  explanation_vi: 'Đáp án đúng: Mở đầu bằng big idea và dừng lại sau biểu đồ quan trọng.'

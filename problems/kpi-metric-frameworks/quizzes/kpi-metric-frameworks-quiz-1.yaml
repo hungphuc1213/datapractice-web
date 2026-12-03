@@ -1,0 +1,80 @@
+# problems/kpi-metric-frameworks/quizzes/kpi-metric-frameworks-quiz-1.yaml
+slug: kpi-metric-frameworks-quiz-1
+title: 'North Star, inputs & guardrails: concepts'
+title_vi: 'North Star, input & guardrail: khái niệm'
+questions:
+- prompt: What should a North Star Metric express?
+  prompt_vi: North Star Metric nên thể hiện điều gì?
+  options:
+  - The value customers get from the product, leading to long-term revenue
+  - This month's revenue
+  - The number of employees
+  - The marketing budget
+  options_vi:
+  - Giá trị khách hàng nhận được từ sản phẩm, dẫn dắt doanh thu dài hạn
+  - Doanh thu tháng này
+  - Số lượng nhân viên
+  - Ngân sách marketing
+  answer: 0
+  explanation: Revenue is the result of delivering value; the North Star measures the value itself.
+  explanation_vi: Doanh thu là kết quả của việc mang lại giá trị; North Star đo chính giá trị đó.
+- prompt: Which is the best North Star for a food-delivery app?
+  prompt_vi: Đâu là North Star tốt nhất cho một app giao đồ ăn?
+  options:
+  - Total app downloads
+  - Orders delivered on time per week
+  - Number of push notifications sent
+  - Total registered restaurants since launch
+  options_vi:
+  - Tổng lượt tải app
+  - Số đơn giao đúng giờ mỗi tuần
+  - Số push notification đã gửi
+  - Tổng số nhà hàng đăng ký từ ngày ra mắt
+  answer: 1
+  explanation: On-time delivery is the value customers pay for, it is measured weekly and many teams can influence it.
+  explanation_vi: Giao đúng giờ là giá trị khách trả tiền để có, đo được hằng tuần và nhiều team cùng tác động được.
+- prompt: A team sends more push notifications to raise daily sessions. Which guardrail metric fits best?
+  prompt_vi: Một team gửi nhiều push notification hơn để tăng số phiên mỗi ngày. Guardrail metric nào phù hợp nhất?
+  options:
+  - Number of notifications sent
+  - App uninstall rate
+  - Daily sessions
+  - Number of app releases
+  options_vi:
+  - Số thông báo đã gửi
+  - Tỷ lệ gỡ app
+  - Số phiên mỗi ngày
+  - Số bản phát hành app
+  answer: 1
+  explanation: 'Annoying notifications push users to uninstall: that is what could break while sessions go up.'
+  explanation_vi: 'Thông báo gây phiền khiến người dùng gỡ app: đó là thứ có thể hỏng trong khi số phiên tăng.'
+- prompt: How does an OMTM (One Metric That Matters) differ from the North Star?
+  prompt_vi: OMTM (One Metric That Matters) khác North Star thế nào?
+  options:
+  - The OMTM is one team's focus for its current bottleneck and changes over time; the North Star is company-wide and stable for years
+  - The OMTM is always revenue
+  - They are the same metric
+  - The OMTM never changes
+  options_vi:
+  - OMTM là trọng tâm của một team cho điểm nghẽn hiện tại và thay đổi theo thời gian; North Star áp dụng toàn công ty và ổn định nhiều năm
+  - OMTM luôn là doanh thu
+  - Chúng là cùng một metric
+  - OMTM không bao giờ thay đổi
+  answer: 0
+  explanation: During onboarding work a team may focus on activation; after a pricing change, on trial-to-paid conversion.
+  explanation_vi: Khi làm onboarding, team có thể tập trung vào activation; sau khi đổi giá, tập trung vào tỷ lệ chuyển từ dùng thử sang trả phí.
+- prompt: 'E-wallet North Star: successful payments per monthly active user. Which input metric belongs to the "frequency" dimension?'
+  prompt_vi: 'North Star của ví điện tử: số giao dịch thành công trên mỗi MAU. Input metric nào thuộc chiều "frequency" (tần suất)?'
+  options:
+  - Monthly transacting users
+  - Payments per transacting user per month
+  - Payment success rate
+  - Merchants accepting the wallet
+  options_vi:
+  - Số người dùng có giao dịch trong tháng
+  - Số giao dịch mỗi người dùng có giao dịch trong tháng
+  - Payment success rate
+  - Số merchant chấp nhận ví
+  answer: 1
+  explanation: Frequency = how often each user gets value. Transacting users is breadth; success rate is quality; merchants is supply.
+  explanation_vi: Tần suất = mỗi người dùng nhận giá trị thường xuyên đến đâu. Số người dùng có giao dịch là breadth; success rate là quality; số merchant là phía cung.

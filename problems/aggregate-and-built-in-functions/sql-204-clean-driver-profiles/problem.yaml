@@ -1,0 +1,29 @@
+slug: sql-204-clean-driver-profiles
+title: "Clean Up Driver Profiles"
+title_vi: "Làm sạch hồ sơ tài xế"
+type: sql
+difficulty: easy
+tags: [string-functions, trim, initcap, replace, coalesce]
+dialect: postgres
+timeout_s: 5
+tables:
+  drivers:
+    driver_id: INTEGER
+    full_name: TEXT
+    plate_number: TEXT
+    vehicle_model: TEXT
+    home_city: TEXT
+    joined_date: DATE
+    birth_year: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,53 @@
+slug: excel-405-shipping-rate-matrix
+title: Shipping Rate from a Matrix
+title_vi: Phí giao hàng từ bảng ma trận
+type: excel
+difficulty: medium
+tags:
+- index
+- match
+- two-way-lookup
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    product_code: TEXT
+    qty: INTEGER
+    zone: TEXT
+    weight_band: TEXT
+    order_date: DATE
+  rates:
+    zone: TEXT
+    w_0_1kg: NUMERIC(8,2)
+    w_1_5kg: NUMERIC(8,2)
+    w_5_20kg: NUMERIC(8,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - INDEX
+  - MATCH
+  target_cells:
+  - A1:B21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - swapped
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - header_misaligned
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ranges_not_anchored

@@ -1,0 +1,5 @@
+{
+  "bug": "Types 7 days -> the number of days is settings!E2 and changes between tests",
+  "bug_vi": "Gõ tay 7 ngày -> số ngày là settings!E2 và thay đổi giữa các test",
+  "A2": "=LET(d,SEQUENCE(7,1,settings!$D$2,1),HSTACK(d,SUMIFS(sales!E2:E21,sales!F2:F21,d)))"
+}

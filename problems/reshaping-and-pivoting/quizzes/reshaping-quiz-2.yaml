@@ -1,0 +1,80 @@
+# problems/reshaping-and-pivoting/quizzes/reshaping-quiz-2.yaml
+slug: reshaping-quiz-2
+title: melt, crosstab & dummies
+title_vi: melt, crosstab & dummies
+questions:
+- prompt: Columns member_id, score_staff, score_clean → long format with aspect and score. Use…
+  prompt_vi: Các cột member_id, score_staff, score_clean → dạng dài với aspect và score. Dùng…
+  options:
+  - pivot
+  - melt(id_vars='member_id', var_name='aspect', value_name='score')
+  - stack only
+  - get_dummies
+  options_vi:
+  - pivot
+  - melt(id_vars='member_id', var_name='aspect', value_name='score')
+  - chỉ stack
+  - get_dummies
+  answer: 1
+  explanation: melt turns columns into rows (wide → long).
+  explanation_vi: melt biến cột thành dòng (rộng → dài).
+- prompt: '`pd.crosstab(df.gym, df.main_class, normalize=''index'')`: each row sums to…'
+  prompt_vi: '`pd.crosstab(df.gym, df.main_class, normalize=''index'')`: mỗi dòng cộng lại bằng…'
+  options:
+  - the row count
+  - '1'
+  - 100 always
+  - the grand total
+  options_vi:
+  - số dòng
+  - '1'
+  - luôn 100
+  - tổng toàn bảng
+  answer: 1
+  explanation: normalize='index' gives shares within each row.
+  explanation_vi: normalize='index' cho tỷ trọng trong từng dòng.
+- prompt: 'goals = ''yoga, cardio''. One 0/1 column per goal:'
+  prompt_vi: 'goals = ''yoga, cardio''. Mỗi mục tiêu một cột 0/1:'
+  options:
+  - df.goals.str.get_dummies(sep=', ')
+  - pd.get_dummies(df.goals) on the raw text
+  - df.goals.explode()
+  - df.goals.value_counts()
+  options_vi:
+  - df.goals.str.get_dummies(sep=', ')
+  - pd.get_dummies(df.goals) trên chuỗi gốc
+  - df.goals.explode()
+  - df.goals.value_counts()
+  answer: 0
+  explanation: pd.get_dummies on the raw text would create a column 'yoga, cardio'.
+  explanation_vi: pd.get_dummies trên chuỗi gốc sẽ tạo cột 'yoga, cardio'.
+- prompt: '`s.unstack()` on a Series indexed by (gym, week)…'
+  prompt_vi: '`s.unstack()` trên Series có index (gym, week)…'
+  options:
+  - moves week into columns
+  - moves gym into columns
+  - sorts the values
+  - removes NaN
+  options_vi:
+  - đưa week thành cột
+  - đưa gym thành cột
+  - sắp xếp giá trị
+  - bỏ NaN
+  answer: 0
+  explanation: unstack pivots the last index level by default.
+  explanation_vi: unstack mặc định xoay tầng index cuối cùng.
+- prompt: 'Count goals across members when each cell holds several goals:'
+  prompt_vi: 'Đếm mục tiêu trên toàn bộ member khi mỗi ô chứa nhiều mục tiêu:'
+  options:
+  - value_counts on the raw column
+  - split, explode, strip, then value_counts
+  - pivot_table
+  - melt
+  options_vi:
+  - value_counts trên cột gốc
+  - split, explode, strip rồi value_counts
+  - pivot_table
+  - melt
+  answer: 1
+  explanation: Each goal needs its own row before counting.
+  explanation_vi: Mỗi mục tiêu cần một dòng riêng trước khi đếm.

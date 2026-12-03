@@ -1,0 +1,76 @@
+# problems/viz-slide-anatomy/quizzes/viz-slide-anatomy-quiz-2.yaml
+slug: viz-slide-anatomy-quiz-2
+title: 'Practice: review a slide'
+title_vi: 'Luyện tập: review slide'
+questions:
+- prompt: A slide has the tagline 'Sale performance'. What is wrong?
+  prompt_vi: Một slide có tagline 'Sale performance'. Sai ở đâu?
+  options:
+  - Nothing
+  - It is a topic, not a conclusion with a number
+  - It is too short to fit
+  - It should be in red
+  options_vi:
+  - Không sai gì
+  - Đó là topic, không phải kết luận có số liệu
+  - Quá ngắn
+  - Nên dùng màu đỏ
+  answer: 1
+  explanation: The tagline must state the conclusion with data backup.
+  explanation_vi: Tagline phải nêu kết luận có số liệu backup.
+- prompt: 'Bullets read: ''May revenue 10.5B. June revenue 12.4B.'' — the chart already shows both. Better bullet:'
+  prompt_vi: 'Bullet ghi: ''Doanh thu T5 10,5 tỷ. Doanh thu T6 12,4 tỷ.'' — biểu đồ đã thể hiện cả hai. Bullet tốt hơn:'
+  options:
+  - '''Revenue changed between May and June.'''
+  - '''Highest month since launch while the market grew only 5%.'''
+  - '''See chart.'''
+  - '''Data is in the system.'''
+  options_vi:
+  - '''Doanh thu thay đổi giữa T5 và T6.'''
+  - '''Tháng cao nhất từ khi ra mắt trong khi thị trường chỉ tăng 5%.'''
+  - '''Xem biểu đồ.'''
+  - '''Dữ liệu có trong hệ thống.'''
+  answer: 1
+  explanation: Add a benchmark instead of repeating the chart.
+  explanation_vi: Thêm benchmark thay vì lặp lại biểu đồ.
+- prompt: 'A slide holds 4 charts and a 300-word paragraph. First fix:'
+  prompt_vi: 'Một slide có 4 biểu đồ và đoạn văn 300 từ. Sửa gì trước:'
+  options:
+  - Shrink everything to fit
+  - Keep the 1–2 charts that prove the tagline, move the rest to the appendix, cut text to ≤100 words
+  - Add more colour
+  - Split the paragraph into two columns
+  options_vi:
+  - Thu nhỏ mọi thứ cho vừa
+  - Giữ 1–2 biểu đồ chứng minh tagline, chuyển phần còn lại sang appendix, cắt chữ còn ≤100 từ
+  - Thêm màu
+  - Chia đoạn văn thành hai cột
+  answer: 1
+  explanation: ≤2 charts, ≤100 words; backup goes to the appendix.
+  explanation_vi: ≤2 biểu đồ, ≤100 từ; backup để ở appendix.
+- prompt: 'Match: ''Data from Jan–Jun 2026'' is the slide''s…'
+  prompt_vi: 'Ghép: ''Dữ liệu từ T1–T6/2026'' là thành phần nào của slide…'
+  options: &id001
+  - Topic
+  - Tagline
+  - Period
+  - Source
+  options_vi: *id001
+  answer: 2
+  explanation: The time range is the period.
+  explanation_vi: Khoảng thời gian là period.
+- prompt: A detailed 30-row table supports one claim on the slide. Where should it go?
+  prompt_vi: Một bảng chi tiết 30 dòng hỗ trợ một luận điểm trên slide. Nên đặt ở đâu?
+  options:
+  - On the slide, small font
+  - In the appendix, linked from the slide
+  - Deleted
+  - In the tagline
+  options_vi:
+  - Trên slide, font nhỏ
+  - Trong appendix, có link từ slide
+  - Xóa đi
+  - Trong tagline
+  answer: 1
+  explanation: Appendix holds backup data not shown on the slide.
+  explanation_vi: Appendix chứa dữ liệu backup không hiện trên slide.

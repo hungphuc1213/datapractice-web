@@ -1,0 +1,40 @@
+slug: python-856-stream-with-a-generator
+title: "Process a Stream With a Generator"
+title_vi: "Xử lý dữ liệu dạng luồng bằng generator"
+type: python
+difficulty: hard
+tags:
+- generators
+- yield
+timeout_s: 5
+tables:
+  values:
+    value: INTEGER
+  size:
+    size: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_batches
+    args:
+      values: list
+      size: scalar
+    required_constructs:
+    - yield
+    harness: "def run_batches(values, size):\n    return [(len(b), sum(b)) for b in batches(values, size)]\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

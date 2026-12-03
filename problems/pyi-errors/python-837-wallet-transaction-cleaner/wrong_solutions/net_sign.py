@@ -1,0 +1,19 @@
+# Expected verdict: WA
+# Bug: net = topup + pay + refund
+# Bug (vi): net = topup + pay + refund
+def clean_summary(txns):
+    out = {"clean": 0, "bad_type": 0, "bad_amount": 0, "topup": 0, "pay": 0, "refund": 0}
+    for t in txns:
+        kind = t["type"].strip().lower()
+        if kind not in ("topup", "pay", "refund"):
+            out["bad_type"] += 1
+            continue
+        try:
+            amount = int(t["amount"])
+        except (ValueError, TypeError):
+            out["bad_amount"] += 1
+            continue
+        out["clean"] += 1
+        out[kind] += amount
+    out["net"] = out["topup"] + out["pay"] + out["refund"]
+    return out

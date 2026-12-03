@@ -1,0 +1,33 @@
+slug: python-841-parse-delivery-dates
+title: "Parse Delivery Dates"
+title_vi: "Chuyển ngày giao hàng sang datetime"
+type: python
+difficulty: easy
+tags:
+- datetime
+timeout_s: 5
+tables:
+  dates:
+    date: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: to_iso
+    args:
+      dates: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

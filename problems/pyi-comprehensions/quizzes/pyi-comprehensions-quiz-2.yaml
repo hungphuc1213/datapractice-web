@@ -1,0 +1,71 @@
+# problems/pyi-comprehensions/quizzes/pyi-comprehensions-quiz-2.yaml
+slug: pyi-comprehensions-quiz-2
+title: 'Practice: write it the Pythonic way'
+title_vi: 'Luyện tập: viết theo kiểu Python'
+questions:
+- kind: order
+  prompt: Order the parts of a comprehension that flattens 'SKU:qty;SKU:qty' order lines.
+  prompt_vi: Sắp xếp các phần của comprehension tách dòng 'SKU:qty;SKU:qty'.
+  items:
+  - 'def order_lines(orders):'
+  - '    return ['
+  - '        (o["order_id"], item.split(":")[0], int(item.split(":")[1]))'
+  - '        for o in orders'
+  - '        for item in o["items"].split(";")'
+  - '    ]'
+  code: true
+  explanation: Expression first, then the for clauses in the same order as nested loops.
+  explanation_vi: Biểu thức trước, rồi các mệnh đề for theo đúng thứ tự vòng lặp lồng.
+- kind: order
+  prompt: Order the lines of the end-of-day audit.
+  prompt_vi: Sắp xếp các dòng của bước kiểm tra cuối ngày.
+  items:
+  - 'def audit(orders):'
+  - '    return {'
+  - '        "all_paid": all(o["paid"] for o in orders),'
+  - '        "any_unshipped": any(not o["shipped"] for o in orders),'
+  - '    }'
+  code: true
+  explanation: A dict literal whose values are any() / all() over generators.
+  explanation_vi: Một dict có giá trị là any() / all() trên các generator.
+- prompt: '`dict(zip([''G1'', ''G2'', ''G3''], [10, 20]))` returns:'
+  prompt_vi: '`dict(zip([''G1'', ''G2'', ''G3''], [10, 20]))` trả về:'
+  options:
+  - '{''G1'': 10, ''G2'': 20}'
+  - '{''G1'': 10, ''G2'': 20, ''G3'': None}'
+  - an error
+  - '{''G1'': 10, ''G2'': 20, ''G3'': 20}'
+  options_vi:
+  - '{''G1'': 10, ''G2'': 20}'
+  - '{''G1'': 10, ''G2'': 20, ''G3'': None}'
+  - một lỗi
+  - '{''G1'': 10, ''G2'': 20, ''G3'': 20}'
+  answer: 0
+  explanation: 'zip stops at the shorter list: check lengths when the data matters.'
+  explanation_vi: 'zip dừng ở list ngắn hơn: hãy kiểm tra độ dài khi dữ liệu quan trọng.'
+- prompt: Which builds the set of brands that have a product rated 4+?
+  prompt_vi: Dòng nào tạo set các thương hiệu có sản phẩm đạt từ 4 điểm?
+  options: &id001
+  - '{p[''brand''] for p in products if p[''rating''] >= 4}'
+  - '[p[''brand''] for p in products if p[''rating''] >= 4]'
+  - '{p[''brand'']: p[''rating''] >= 4 for p in products}'
+  - set(p for p in products if p['rating'] >= 4)
+  options_vi: *id001
+  answer: 0
+  explanation: Curly braces with a single expression make a set comprehension.
+  explanation_vi: Ngoặc nhọn với một biểu thức là set comprehension.
+- prompt: When is a normal for loop better than a comprehension?
+  prompt_vi: Khi nào vòng lặp for thường tốt hơn comprehension?
+  options:
+  - Always
+  - When the body has several steps, side effects or try / except
+  - Never
+  - When the list has more than 100 items
+  options_vi:
+  - Luôn luôn
+  - Khi thân vòng lặp có nhiều bước, có tác dụng phụ hoặc try / except
+  - Không bao giờ
+  - Khi list có hơn 100 phần tử
+  answer: 1
+  explanation: Comprehensions are for building one collection from a simple expression.
+  explanation_vi: Comprehension dùng để tạo một tập dữ liệu từ một biểu thức đơn giản.

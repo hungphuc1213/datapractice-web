@@ -1,0 +1,81 @@
+# problems/git-remote/quizzes/git-remote-quiz-2.yaml
+slug: git-remote-quiz-2
+title: 'Remotes: applied cases'
+title_vi: 'Remote: tình huống'
+questions:
+- prompt: Your push to the shared `main` is rejected. A colleague suggests `git push --force`. Why is that wrong?
+  prompt_vi: Lần push lên `main` dùng chung bị từ chối. Một đồng nghiệp gợi ý `git push --force`. Vì sao làm vậy là sai?
+  options:
+  - It overwrites origin/main and deletes your teammates' commits
+  - It is slower
+  - It only works on GitHub
+  - It creates a merge commit
+  options_vi:
+  - Nó ghi đè origin/main và xóa commit của đồng đội
+  - Nó chậm hơn
+  - Nó chỉ chạy trên GitHub
+  - Nó tạo merge commit
+  answer: 0
+  explanation: Pull (or pull --rebase) first, then push normally.
+  explanation_vi: Hãy pull (hoặc pull --rebase) trước, rồi push bình thường.
+- prompt: A teammate pushed to `main`; you have no local commits. What does `git pull` do?
+  prompt_vi: Đồng đội đã push lên `main`; bạn không có commit local nào. `git pull` làm gì?
+  options:
+  - Fast-forwards your main to origin/main
+  - Creates a merge commit
+  - Fails with a conflict
+  - Deletes the teammate's commit
+  options_vi:
+  - Fast-forward main của bạn tới origin/main
+  - Tạo merge commit
+  - Báo lỗi conflict
+  - Xóa commit của đồng đội
+  answer: 0
+  explanation: With no local commits there is nothing to merge.
+  explanation_vi: Không có commit local thì không có gì cần merge.
+- kind: order
+  prompt: Order a safe routine for starting and sharing a new piece of work.
+  prompt_vi: Sắp xếp quy trình an toàn để bắt đầu và chia sẻ một đầu việc mới.
+  items:
+  - git switch main
+  - git pull
+  - git switch -c feature/funnel
+  - Edit, add, commit
+  - git push -u origin feature/funnel
+  - Open a pull request
+  code: false
+  explanation: Start from the latest main, work on a branch, publish it, ask for review.
+  explanation_vi: Bắt đầu từ main mới nhất, làm trên nhánh riêng, đăng nhánh lên, nhờ review.
+  items_vi:
+  - git switch main
+  - git pull
+  - git switch -c feature/funnel
+  - Sửa file, add, commit
+  - git push -u origin feature/funnel
+  - Mở pull request
+- prompt: You want to see what teammates pushed before changing your branch. Which commands?
+  prompt_vi: Bạn muốn xem đồng đội đã push gì trước khi thay đổi nhánh của mình. Dùng lệnh nào?
+  options: &id001
+  - git fetch, then git log --oneline main..origin/main
+  - git pull
+  - git push
+  - git reset --hard origin/main
+  options_vi: *id001
+  answer: 0
+  explanation: fetch updates origin/main without touching your branch; the log lists the new commits.
+  explanation_vi: fetch cập nhật origin/main mà không đụng tới nhánh của bạn; log liệt kê các commit mới.
+- prompt: Why do data teams review SQL changes through pull requests?
+  prompt_vi: Vì sao data team review thay đổi SQL qua pull request?
+  options:
+  - To catch wrong joins, double counting and definition drift before they reach dashboards
+  - Because git cannot merge without one
+  - To make history longer
+  - To avoid writing commit messages
+  options_vi:
+  - Để bắt lỗi JOIN sai, đếm trùng và định nghĩa bị lệch trước khi lên dashboard
+  - Vì git không merge được nếu thiếu pull request
+  - Để lịch sử dài hơn
+  - Để khỏi phải viết commit message
+  answer: 0
+  explanation: Review is a quality gate for analytics logic.
+  explanation_vi: Review là cửa kiểm soát chất lượng cho logic phân tích.

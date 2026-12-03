@@ -1,0 +1,2 @@
+json_text
+"{""order_id"": ""F5189"", ""restaurant_id"": ""R04"", ""customer"": {""name"": ""Binh"", ""address"": {""city"": ""HCM"", ""district"": ""D8""}}, ""items"": [{""dish"": ""che thai"", ""qty"": 2, ""price"": 70000}, {""dish"": ""goi cuon"", ""qty"": 2, ""price"": 40000}, {""dish"": ""bun cha"", ""qty"": 3, ""price"": 65000}, {""dish"": ""pho bo"", ""qty"": 1, ""price"": 20000}], ""voucher"": null}"

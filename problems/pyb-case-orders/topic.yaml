@@ -1,0 +1,8 @@
+# problems/pyb-case-orders/topic.yaml
+slug: pyb-case-orders
+title: "Case Study: Order Data"
+order: 708
+course: pyb
+description: 'A list of order records: clean, filter, group, rank and handle bad rows with try / except.'
+title_vi: "Case study: dữ liệu đơn hàng"
+description_vi: 'Danh sách bản ghi đơn hàng: làm sạch, lọc, gom nhóm, xếp hạng và xử lý dòng lỗi bằng try / except.'

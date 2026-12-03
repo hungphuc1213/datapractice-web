@@ -1,0 +1,4 @@
+{
+  "A2": "=SUMIFS(sales!$H$2:$H$31,sales!$F$2:$F$31,settings!$D$2&\"*\",sales!$J$2:$J$31,\"No\")",
+  "B2": "=COUNTIFS(sales!$F$2:$F$31,settings!$D$2&\"*\",sales!$J$2:$J$31,\"No\")"
+}

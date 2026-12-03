@@ -54,12 +54,20 @@ def submit(client: Any, mode: str = "submit", slug: str = "sql-001-revenue", cod
 def finish_as_worker(db: Any, sid: str) -> None:
     """What the worker writes for a WA: visible output kept, hidden test without output/error."""
     db.execute(
-        "INSERT INTO submission_test_results (submission_id, test_id, hidden, verdict, runtime_ms, output, error) "
-        "VALUES (%s, 'visible', false, 'AC', 12, %s, NULL), (%s, 'hidden_1', true, 'WA', 9, NULL, NULL)",
-        (sid, '{"columns": ["id"], "rows": [[1], [null]], "truncated": false}', sid),
+        "INSERT INTO submission_test_results "
+        "(submission_id, test_id, hidden, verdict, runtime_ms, output, error, reason) "
+        "VALUES (%s, 'visible', false, 'AC', 12, %s, NULL, '{\"code\": \"ok\", \"params\": {}}'), "
+        "(%s, 'hidden_1', true, 'WA', 9, NULL, NULL, %s)",
+        (
+            sid,
+            '{"columns": ["id"], "rows": [[1], [null]], "truncated": false}',
+            sid,
+            # a param outside the whitelist must never reach the client
+            '{"code": "values", "params": {"columns": ["revenue"], "hint": "", "row": 7}}',
+        ),
     )
     db.execute(
-        "UPDATE submissions SET status = 'done', verdict = 'WA', score = 33.33, runtime_ms = 21, "
+        "UPDATE submissions SET status = 'done', verdict = 'WA', score = 50, runtime_ms = 21, "
         "started_at = now(), finished_at = now() WHERE id = %s",
         (sid,),
     )
@@ -78,7 +86,7 @@ def test_submit_queues_and_polls(client: Any, queue: FakeQueue, db: Any) -> None
 
     finish_as_worker(db, body["id"])
     done = client.get(f"/api/submissions/{body['id']}").json()
-    assert done["status"] == "done" and done["verdict"] == "WA" and done["score"] == 33.33
+    assert done["status"] == "done" and done["verdict"] == "WA" and done["score"] == 50
     assert done["poll_after_ms"] is None and done["code"] == "SELECT 1"
     visible, hidden = done["tests"]
     assert visible["output"] == {"columns": ["id"], "rows": [["1"], [None]], "truncated": False}
@@ -89,7 +97,11 @@ def test_submit_queues_and_polls(client: Any, queue: FakeQueue, db: Any) -> None
         "runtime_ms": 9,
         "output": None,
         "error": None,
+        "reason": {"code": "values", "params": {"columns": ["revenue"], "hint": ""}},
+        "number": 2,
+        "checks": [{"kind": "trap", "text": "Uses INNER JOIN"}],
     }
+    assert visible["reason"] == {"code": "ok", "params": {}}
 
 
 def test_one_pending_submission_per_problem(client: Any, queue: FakeQueue, db: Any) -> None:
@@ -164,3 +176,47 @@ def test_history(client: Any, queue: FakeQueue, db: Any) -> None:
     ).json()
     assert [i["id"] for i in older] == [first]
     assert len(client.get("/api/submissions", params={"limit": 1}).json()) == 1
+
+
+def test_run_is_not_graded(client: Any, queue: FakeQueue, db: Any) -> None:
+    """Run only executes the query: AC/WA and the score are hidden, execution errors are not."""
+    sid = submit(client, mode="run").json()["id"]
+    db.execute(
+        "INSERT INTO submission_test_results (submission_id, test_id, hidden, verdict, runtime_ms, output, error) "
+        "VALUES (%s, 'visible', false, 'WA', 8, %s, NULL)",
+        (sid, '{"columns": ["id"], "rows": [[1]], "truncated": false}'),
+    )
+    db.execute(
+        "UPDATE submissions SET status = 'done', verdict = 'WA', score = 0, finished_at = now() WHERE id = %s", (sid,)
+    )
+    run = client.get(f"/api/submissions/{sid}").json()
+    assert run["verdict"] is None and run["score"] is None
+    assert run["tests"][0]["verdict"] is None and run["tests"][0]["output"]["rows"] == [["1"]]
+    listed = next(i for i in client.get("/api/submissions", params={"mode": "run"}).json() if i["id"] == sid)
+    assert listed["verdict"] is None and listed["score"] is None
+
+    sid2 = submit(client, mode="run", slug="sql-002-anti-join", code="SELECT 1/0").json()["id"]
+    db.execute(
+        "UPDATE submissions SET status = 'done', verdict = 'RE', error = 'division by zero' WHERE id = %s", (sid2,)
+    )
+    errored = client.get(f"/api/submissions/{sid2}").json()
+    assert errored["verdict"] == "RE" and errored["error"] == "division by zero"
+
+
+def test_problem_detail_returns_latest_accepted_code(client: Any, queue: FakeQueue, db: Any) -> None:
+    assert client.get("/api/problems/sql-004-self-join").json()["accepted_code"] is None
+    old = submit(client, slug="sql-004-self-join", code="SELECT 'first AC'").json()["id"]
+    db.execute(
+        "UPDATE submissions SET status = 'done', verdict = 'AC', finished_at = now() - interval '1 day' WHERE id = %s",
+        (old,),
+    )
+    new = submit(client, slug="sql-004-self-join", code="SELECT 'latest AC'").json()["id"]
+    db.execute("UPDATE submissions SET status = 'done', verdict = 'AC', finished_at = now() WHERE id = %s", (new,))
+    wa = submit(client, slug="sql-004-self-join", code="SELECT 'wrong'").json()["id"]
+    db.execute("UPDATE submissions SET status = 'done', verdict = 'WA', finished_at = now() WHERE id = %s", (wa,))
+    run = submit(client, mode="run", slug="sql-004-self-join", code="SELECT 'run'").json()["id"]
+    db.execute("UPDATE submissions SET status = 'done', verdict = 'AC', finished_at = now() WHERE id = %s", (run,))
+
+    detail = client.get("/api/problems/sql-004-self-join").json()
+    assert detail["accepted_code"] == "SELECT 'latest AC'"  # runs and wrong answers never count
+    assert detail["accepted_at"] is not None

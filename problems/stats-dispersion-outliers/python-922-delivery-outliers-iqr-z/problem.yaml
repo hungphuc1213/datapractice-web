@@ -1,0 +1,23 @@
+slug: python-922-delivery-outliers-iqr-z
+title: "Flag Delivery Outliers with IQR and z-score"
+title_vi: "Gắn cờ outlier thời gian giao bằng IQR và z-score"
+type: python
+difficulty: medium
+tags: [outliers, iqr, z-score, quantile]
+timeout_s: 10
+tables:
+  deliveries:
+    order_id: INTEGER
+    minutes: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

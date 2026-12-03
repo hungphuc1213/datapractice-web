@@ -1,0 +1,53 @@
+slug: excel-607-arrival-times
+title: Arrival Date and Time
+title_vi: Ngày và giờ khách tới
+type: excel
+difficulty: medium
+tags:
+- timestamps
+- hour
+- int
+timeout_s: 10
+tables:
+  bookings:
+    booking_id: INTEGER
+    booked_on: DATE
+    check_in: DATE
+    check_out: DATE
+    nightly_rate: NUMERIC(8,2)
+    status: TEXT
+    arrival_at: TIMESTAMP
+    member_since: DATE
+  settings:
+    report_date: DATE
+    cancel_days: INTEGER
+    month_start: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - INT
+  - HOUR
+  target_cells:
+  - A1:D16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - rounds_date
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - fractional_hour
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - strict_night

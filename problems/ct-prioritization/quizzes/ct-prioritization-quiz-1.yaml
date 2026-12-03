@@ -1,0 +1,68 @@
+# problems/ct-prioritization/quizzes/ct-prioritization-quiz-1.yaml
+slug: ct-prioritization-quiz-1
+title: Prioritisation
+title_vi: Ưu tiên
+questions:
+- prompt: 'High impact, low effort options are:'
+  prompt_vi: 'Phương án impact cao, effort thấp là:'
+  options: &id001
+  - Quick win
+  - Big bet
+  - Fill-in
+  - Money pit
+  options_vi: *id001
+  answer: 0
+  explanation: Do quick wins first.
+  explanation_vi: Làm quick wins trước.
+- prompt: 'Low impact, high effort options are:'
+  prompt_vi: 'Phương án impact thấp, effort cao là:'
+  options: *id001
+  options_vi: *id001
+  answer: 3
+  explanation: Avoid money pits.
+  explanation_vi: Tránh money pits.
+- prompt: Which impact estimate is most useful?
+  prompt_vi: Ước lượng impact nào hữu ích nhất?
+  options:
+  - '''High impact'''
+  - '''Recovers ~3% of orders ≈ 400M/month'''
+  - '''Very important'''
+  - '''Everyone wants it'''
+  options_vi:
+  - '''Impact cao'''
+  - '''Thu hồi ~3% đơn ≈ 400 triệu/tháng'''
+  - '''Rất quan trọng'''
+  - '''Ai cũng muốn'''
+  answer: 1
+  explanation: Quantify where possible.
+  explanation_vi: Lượng hóa khi có thể.
+- prompt: 'The main value of a weighted decision table is:'
+  prompt_vi: 'Giá trị chính của bảng quyết định có trọng số là:'
+  options:
+  - Precise decimals
+  - Making criteria and their importance explicit and agreed
+  - Making slides longer
+  - Avoiding decisions
+  options_vi:
+  - Số lẻ chính xác
+  - Làm rõ và thống nhất tiêu chí cùng mức quan trọng
+  - Làm slide dài hơn
+  - Tránh ra quyết định
+  answer: 1
+  explanation: Transparency of criteria.
+  explanation_vi: Minh bạch tiêu chí.
+- prompt: '''Vouchers grow orders but cut margin'' describes a:'
+  prompt_vi: '''Voucher tăng đơn nhưng giảm biên lợi nhuận'' mô tả một:'
+  options:
+  - Trade-off
+  - Root cause
+  - Fallacy
+  - Symptom
+  options_vi:
+  - Đánh đổi
+  - Nguyên nhân gốc
+  - Ngụy biện
+  - Triệu chứng
+  answer: 0
+  explanation: Every choice gives something up.
+  explanation_vi: Mọi lựa chọn đều hy sinh điều gì đó.

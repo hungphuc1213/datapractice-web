@@ -1,0 +1,62 @@
+# problems/ct-critical-thinking/quizzes/ct-critical-thinking-quiz-1.yaml
+slug: ct-critical-thinking-quiz-1
+title: Critical thinking basics
+title_vi: Cơ bản về tư duy phản biện
+questions:
+- prompt: 'Critical thinking has two components:'
+  prompt_vi: 'Tư duy phản biện gồm hai thành phần:'
+  options:
+  - Skills and the habit of using them
+  - Intelligence and luck
+  - Tools and templates
+  - Speed and memory
+  options_vi:
+  - Kỹ năng và thói quen sử dụng chúng
+  - Trí thông minh và may mắn
+  - Công cụ và template
+  - Tốc độ và trí nhớ
+  answer: 0
+  explanation: A set of information-processing skills plus the habit of using them to guide behaviour.
+  explanation_vi: Một bộ kỹ năng xử lý thông tin cộng với thói quen dùng chúng để định hướng hành động.
+- prompt: What is the correct order of the six steps?
+  prompt_vi: Thứ tự đúng của sáu bước là gì?
+  options: &id001
+  - Question → Clarify → Create → Identify → Analyse → Evaluate
+  - Clarify → Question → Identify → Analyse → Evaluate → Create
+  - Create → Evaluate → Analyse → Identify → Question → Clarify
+  - Identify → Clarify → Analyse → Question → Create → Evaluate
+  options_vi: *id001
+  answer: 1
+  explanation: Clarify, Question, Identify, Analyse, Evaluate, Create.
+  explanation_vi: Clarify, Question, Identify, Analyse, Evaluate, Create.
+- prompt: '''What question or goal am I addressing?'' belongs to which step?'
+  prompt_vi: '''Tôi đang trả lời câu hỏi hay mục tiêu nào?'' thuộc bước nào?'
+  options: &id002
+  - Clarify
+  - Question
+  - Identify
+  - Analyse
+  - Evaluate
+  - Create
+  options_vi: *id002
+  answer: 0
+  explanation: Clarify the purpose and context.
+  explanation_vi: 'Clarify: làm rõ mục đích và bối cảnh.'
+- prompt: Eliminating outdated or fake sources is the goal of which step?
+  prompt_vi: Loại bỏ nguồn lỗi thời hoặc giả mạo là mục tiêu của bước nào?
+  options: *id002
+  options_vi: *id002
+  answer: 1
+  explanation: Question your sources of information.
+  explanation_vi: 'Question: chất vấn nguồn thông tin.'
+- prompt: In problem solving, 'questioning claims, alternative thinking, drawing conclusions' is which critical-thinking skill?
+  prompt_vi: Trong giải quyết vấn đề, 'chất vấn luận điểm, nghĩ phương án khác, rút ra kết luận' là kỹ năng nào?
+  options: &id003
+  - Interpretation
+  - Analysis
+  - Evaluation
+  - Inference
+  options_vi: *id003
+  answer: 3
+  explanation: Inference supports the conclusion step.
+  explanation_vi: Inference hỗ trợ bước kết luận.

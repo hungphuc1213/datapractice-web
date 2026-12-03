@@ -1,0 +1,75 @@
+# problems/viz-principles/quizzes/viz-principles-quiz-2.yaml
+slug: viz-principles-quiz-2
+title: 'Practice: spot the broken principle'
+title_vi: 'Luyện tập: tìm nguyên tắc bị vi phạm'
+questions:
+- prompt: A column chart of two stores' revenue (980M vs 1,010M) has its y-axis starting at 950M, so one bar looks twice as tall. Which principle is broken?
+  prompt_vi: Biểu đồ cột doanh thu hai cửa hàng (980 triệu và 1.010 triệu) có trục y bắt đầu từ 950 triệu, khiến một cột trông cao gấp đôi. Nguyên tắc nào bị vi phạm?
+  options: &id001
+  - Accurate
+  - Helpful
+  - Scalable
+  options_vi: *id001
+  answer: 0
+  explanation: 'Cutting the baseline exaggerates a 3% difference: an accuracy problem.'
+  explanation_vi: 'Cắt baseline phóng đại chênh lệch 3%: lỗi về độ chính xác.'
+- prompt: A monthly revenue chart shows a sudden dip with no note; readers assume the business failed, but it was a national holiday. What is missing?
+  prompt_vi: Biểu đồ doanh thu theo tháng có một cú tụt đột ngột không kèm ghi chú; người xem nghĩ kinh doanh thất bại, thực ra đó là ngày nghỉ lễ. Điều gì còn thiếu?
+  options:
+  - 'Accurate: the numbers are wrong'
+  - 'Helpful: context / annotation'
+  - 'Scalable: mobile layout'
+  - Nothing, the chart is fine
+  options_vi:
+  - 'Accurate: số liệu sai'
+  - 'Helpful: ngữ cảnh / annotation'
+  - 'Scalable: bố cục mobile'
+  - Không thiếu gì, biểu đồ ổn
+  answer: 1
+  explanation: The data is right but lacks context; an annotation makes it helpful.
+  explanation_vi: Số liệu đúng nhưng thiếu ngữ cảnh; một annotation sẽ giúp biểu đồ hữu ích.
+- prompt: 'A 40-category bar chart is unreadable on the sales team''s phones. The best fix is:'
+  prompt_vi: 'Biểu đồ cột 40 nhóm không đọc được trên điện thoại của team sales. Cách sửa tốt nhất là:'
+  options:
+  - Shrink the font to 6pt
+  - Show the top 8 and group the rest, with a drill-down for detail
+  - Switch to a 3D pie
+  - Remove the axis labels
+  options_vi:
+  - Giảm font xuống 6pt
+  - Hiện top 8, gộp phần còn lại, có drill-down để xem chi tiết
+  - Đổi sang pie 3D
+  - Bỏ nhãn trục
+  answer: 1
+  explanation: Scalable charts adapt to the screen and move depth into drill-downs.
+  explanation_vi: Biểu đồ scalable thích nghi màn hình và đưa chi tiết vào drill-down.
+- prompt: 'A line chart shows cumulative sign-ups without saying so, and the title reads ''Sign-ups keep growing''. The main issue is:'
+  prompt_vi: 'Biểu đồ đường thể hiện số đăng ký lũy kế nhưng không ghi rõ, tiêu đề là ''Đăng ký tăng liên tục''. Vấn đề chính là:'
+  options:
+  - 'Accuracy: a cumulative line always rises, hiding a possible slowdown'
+  - Too few colours
+  - The line should be dashed
+  - The chart should be a pie
+  options_vi:
+  - 'Độ chính xác: đường lũy kế luôn đi lên, che mất khả năng đang chậm lại'
+  - Quá ít màu
+  - Đường nên là nét đứt
+  - Biểu đồ nên là pie
+  answer: 0
+  explanation: Unlabelled cumulative totals mislead; show daily/weekly values or label it clearly.
+  explanation_vi: Số lũy kế không ghi rõ gây hiểu lầm; hãy hiện giá trị theo ngày/tuần hoặc ghi rõ.
+- prompt: Which is the first test before sharing a chart?
+  prompt_vi: Đâu là phép thử đầu tiên trước khi chia sẻ một biểu đồ?
+  options:
+  - Does it use at least five colours?
+  - Can someone state the main message in one sentence after 5 seconds?
+  - Does it fill the whole slide?
+  - Does it use 3D?
+  options_vi:
+  - Có dùng ít nhất năm màu không?
+  - Sau 5 giây, người xem có nói được thông điệp chính trong một câu không?
+  - Có lấp đầy cả slide không?
+  - Có dùng 3D không?
+  answer: 1
+  explanation: A good chart is understood in a few seconds.
+  explanation_vi: Biểu đồ tốt được hiểu trong vài giây.

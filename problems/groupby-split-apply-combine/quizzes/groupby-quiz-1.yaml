@@ -1,0 +1,81 @@
+# problems/groupby-split-apply-combine/quizzes/groupby-quiz-1.yaml
+slug: groupby-quiz-1
+title: agg, count & size
+title_vi: agg, count & size
+questions:
+- prompt: Which gives a DataFrame with columns seller and revenue?
+  prompt_vi: Câu nào cho DataFrame có cột seller và revenue?
+  options:
+  - df.groupby('seller').amount.sum()
+  - df.groupby('seller', as_index=False).agg(revenue=('amount', 'sum'))
+  - df.groupby('amount').seller.sum()
+  - df.sum('seller')
+  options_vi:
+  - df.groupby('seller').amount.sum()
+  - df.groupby('seller', as_index=False).agg(revenue=('amount', 'sum'))
+  - df.groupby('amount').seller.sum()
+  - df.sum('seller')
+  answer: 1
+  explanation: Named aggregation + as_index=False gives clean columns. Option 1 returns a Series indexed by seller.
+  explanation_vi: Named aggregation + as_index=False cho các cột gọn gàng. Phương án 1 trả về Series có index là
+    seller.
+- prompt: Seller S1 has 3 orders, only 1 with a voucher. `groupby('seller').voucher.count()` for S1 is…
+  prompt_vi: Seller S1 có 3 đơn, chỉ 1 đơn có voucher. `groupby('seller').voucher.count()` của S1 là…
+  options:
+  - '3'
+  - '1'
+  - '0'
+  - NaN
+  options_vi:
+  - '3'
+  - '1'
+  - '0'
+  - NaN
+  answer: 1
+  explanation: count skips NaN; size() would return 3.
+  explanation_vi: count bỏ qua NaN; size() mới trả về 3.
+- prompt: 'Number of different categories per seller:'
+  prompt_vi: 'Số category khác nhau của mỗi seller:'
+  options:
+  - ('category', 'count')
+  - ('category', 'nunique')
+  - ('category', 'size')
+  - ('category', 'unique')
+  options_vi:
+  - ('category', 'count')
+  - ('category', 'nunique')
+  - ('category', 'size')
+  - ('category', 'unique')
+  answer: 1
+  explanation: nunique counts distinct non-null values.
+  explanation_vi: nunique đếm số giá trị khác nhau không null.
+- prompt: Rows whose group key is NaN are, by default…
+  prompt_vi: Dòng có khóa nhóm là NaN, mặc định sẽ…
+  options:
+  - a separate group
+  - dropped
+  - merged into the first group
+  - an error
+  options_vi:
+  - thành một nhóm riêng
+  - bị bỏ
+  - gộp vào nhóm đầu
+  - báo lỗi
+  answer: 1
+  explanation: Pass dropna=False to keep them as their own group.
+  explanation_vi: Truyền dropna=False để giữ chúng thành nhóm riêng.
+- prompt: '`df.groupby([''category'',''month'']).amount.sum().unstack(fill_value=0)` produces…'
+  prompt_vi: '`df.groupby([''category'',''month'']).amount.sum().unstack(fill_value=0)` tạo ra…'
+  options:
+  - a long table
+  - a category × month grid with 0 for empty cells
+  - a Series
+  - an error
+  options_vi:
+  - bảng dạng dài
+  - lưới category × month với 0 ở ô trống
+  - một Series
+  - lỗi
+  answer: 1
+  explanation: unstack moves month into columns, like a pivot table.
+  explanation_vi: unstack chuyển month thành cột, giống pivot table.

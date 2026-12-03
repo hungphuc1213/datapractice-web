@@ -1,0 +1,72 @@
+# problems/pyi-functions/quizzes/pyi-functions-quiz-1.yaml
+slug: pyi-functions-quiz-1
+title: Functions in depth
+title_vi: Hàm nâng cao
+questions:
+- prompt: Inside `def f(*args):`, what is `args` for `f(1, 2, 3)`?
+  prompt_vi: Trong `def f(*args):`, `args` là gì khi gọi `f(1, 2, 3)`?
+  options: &id001
+  - '[1, 2, 3]'
+  - (1, 2, 3)
+  - '1'
+  - '{1, 2, 3}'
+  options_vi: *id001
+  answer: 1
+  explanation: '*args collects positional arguments into a tuple.'
+  explanation_vi: '*args gom các đối số vị trí vào một tuple.'
+- prompt: '`def add(x, items=[]): items.append(x); return items`. What does the second call `add(2)` return after `add(1)`?'
+  prompt_vi: '`def add(x, items=[]): items.append(x); return items`. Lần gọi thứ hai `add(2)` sau `add(1)` trả về gì?'
+  options:
+  - '[2]'
+  - '[1, 2]'
+  - '[1]'
+  - an error
+  options_vi:
+  - '[2]'
+  - '[1, 2]'
+  - '[1]'
+  - một lỗi
+  answer: 1
+  explanation: The default list is created once and shared by every call.
+  explanation_vi: List mặc định chỉ được tạo một lần và dùng chung cho mọi lần gọi.
+- prompt: '`make_discount(20)` should return:'
+  prompt_vi: '`make_discount(20)` nên trả về:'
+  options:
+  - a number
+  - a function that applies 20% off
+  - None
+  - a list of prices
+  options_vi:
+  - một số
+  - một hàm áp dụng giảm 20%
+  - None
+  - một list giá
+  answer: 1
+  explanation: A closure factory returns the inner function itself (without calling it).
+  explanation_vi: Hàm tạo closure trả về chính hàm bên trong (không gọi nó).
+- prompt: '`def f(base, *, member=False)`. Which call raises TypeError?'
+  prompt_vi: '`def f(base, *, member=False)`. Lời gọi nào báo TypeError?'
+  options: &id002
+  - f(10)
+  - f(10, member=True)
+  - f(10, True)
+  - f(base=10)
+  options_vi: *id002
+  answer: 2
+  explanation: After a bare *, parameters must be passed by name.
+  explanation_vi: Sau dấu * đứng riêng, tham số phải truyền theo tên.
+- prompt: Why should `with_fee(bookings)` not change the dicts it receives?
+  prompt_vi: Vì sao `with_fee(bookings)` không nên sửa các dict nó nhận vào?
+  options:
+  - It is slower
+  - Other code using the same data would see changed values
+  - Python forbids it
+  - Dicts cannot be changed
+  options_vi:
+  - Vì chậm hơn
+  - Code khác dùng cùng dữ liệu sẽ thấy giá trị bị thay đổi
+  - Python cấm điều đó
+  - Dict không thể thay đổi
+  answer: 1
+  explanation: Mutating inputs creates hidden side effects; return new objects instead.
+  explanation_vi: Sửa đầu vào tạo ra tác dụng phụ ẩn; hãy trả về đối tượng mới.

@@ -1,0 +1,29 @@
+slug: sql-608-longest-and-shortest-track
+title: "Longest and Shortest Track of the Artist"
+title_vi: "Bài dài nhất và ngắn nhất của nghệ sĩ"
+type: sql
+difficulty: medium
+tags: [window-function, first-value, last-value, window-frame, partition-by]
+dialect: postgres
+timeout_s: 5
+tables:
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

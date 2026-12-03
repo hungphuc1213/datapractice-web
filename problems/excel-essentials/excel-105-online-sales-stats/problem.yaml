@@ -1,0 +1,48 @@
+slug: excel-105-online-sales-stats
+title: Online Sales Statistics
+title_vi: Thống kê doanh thu online
+type: excel
+difficulty: easy
+tags:
+- average
+- min-max
+- count
+- blank-cells
+timeout_s: 10
+tables:
+  weekly_sales:
+    week: INTEGER
+    online: NUMERIC(10,2)
+    in_store: NUMERIC(10,2)
+    returns: NUMERIC(10,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - AVERAGE
+  - MAX
+  - MIN
+  - COUNT
+  target_cells:
+  - A1:D2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - divides_by_8
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - minmax_misses_last_week
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - counta_from_header

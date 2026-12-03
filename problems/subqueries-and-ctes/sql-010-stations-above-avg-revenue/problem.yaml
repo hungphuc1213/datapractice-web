@@ -1,0 +1,32 @@
+slug: sql-010-stations-above-avg-revenue
+title: "Stations Above the Average Revenue"
+title_vi: "Trạm có doanh thu trên trung bình"
+type: sql
+difficulty: medium
+tags: [cte, two-level-aggregation]
+dialect: postgres
+timeout_s: 5
+tables:
+  rides:
+    ride_id: INTEGER
+    rider_id: INTEGER
+    station_id: INTEGER
+    ride_date: DATE
+    fare: INTEGER
+    ride_status: TEXT
+  stations:
+    station_id: INTEGER
+    station_name: TEXT
+    station_type: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

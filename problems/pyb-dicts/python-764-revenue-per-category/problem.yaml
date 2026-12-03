@@ -1,0 +1,36 @@
+slug: python-764-revenue-per-category
+title: "Revenue per Category"
+title_vi: "Doanh thu theo nhóm hàng"
+type: python
+difficulty: medium
+tags:
+- dicts
+- grouping
+timeout_s: 5
+tables:
+  orders:
+    category: TEXT
+    qty: INTEGER
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: revenue_by_category
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

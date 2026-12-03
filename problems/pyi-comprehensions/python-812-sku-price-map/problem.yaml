@@ -1,0 +1,37 @@
+slug: python-812-sku-price-map
+title: "SKU-to-Price Lookup"
+title_vi: "Bảng tra cứu SKU → giá"
+type: python
+difficulty: easy
+tags:
+- zip
+- dict-comprehension
+timeout_s: 5
+tables:
+  skus:
+    sku: TEXT
+  prices:
+    price: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: price_map
+    args:
+      skus: list
+      prices: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

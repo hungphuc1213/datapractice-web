@@ -1,0 +1,7 @@
+{
+  "bug": "Averages the whole column -> the average is per product line",
+  "bug_vi": "Lấy trung bình cả cột -> trung bình phải theo từng dòng sản phẩm",
+  "B2": "=IFERROR(ROUND(AVERAGE(sales!$I$2:$I$31),4),0)",
+  "B3": "=IFERROR(ROUND(AVERAGE(sales!$I$2:$I$31),4),0)",
+  "B4": "=IFERROR(ROUND(AVERAGE(sales!$I$2:$I$31),4),0)"
+}

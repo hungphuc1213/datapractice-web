@@ -1,0 +1,7 @@
+{
+  "bug": "Uses MAX(prices) as the row number -> MAX gives a price, not a position; find the position with MATCH",
+  "bug_vi": "Dùng MAX(giá) làm số dòng -> MAX cho ra một mức giá, không phải vị trí; hãy tìm vị trí bằng MATCH",
+  "A2": "=INDEX(products!$B$2:$B$11,MAX(products!$D$2:$D$11))",
+  "B2": "=MAX(products!$D$2:$D$11)",
+  "C2": "=INDEX(products!$B$2:$B$11,MATCH(MIN(products!$D$2:$D$11),products!$D$2:$D$11,0))"
+}

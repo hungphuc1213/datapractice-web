@@ -1,0 +1,9 @@
+driver_id,full_name,plate_number,vehicle_model,home_city,joined_date,birth_year
+301,a,51a-1.1,mazda 3,Lumora,2024-01-01,1990
+302,   ELENA     VOSS   ,  51b-999.99  ,   ,Lumora,2023-03-03,
+303,	marco polo-diaz,51c-123.45,TOYOTA	INNOVA,Lumora,2022-02-02,1984
+304,Zed  Zed, 51d-000.01,,Lumora,2026-04-01,2004
+305,Ivy Chen,51e-222.22,hyundai i10,Brightwater,2021-12-12,1975
+306, grace  hopper ,  29f-777.70,   kia   carnival   ,Lumora,2025-05-05,1999
+307,NO MODEL,51G-404.04, ,Lumora,2025-07-07,
+308,Sam  O Neil,30h-1.00,Honda  City,Kessel Bay,2024-08-08,1991

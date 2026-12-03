@@ -1,0 +1,7 @@
+zone,weight
+outer,3.7
+remote,1.5
+outer,3.3
+inner,1.9
+inner,4.6
+inner,5.2

@@ -1,0 +1,23 @@
+track_id,artist_id,track_title,genre,release_year,length_sec,monthly_streams
+1,1,Golden Static,Pop,2019,204,1250000
+2,1,Paper Satellites,Pop,2021,188,2400000
+3,1,Night Bus Home,Pop,2021,231,980000
+4,2,Cardboard Kingdom,Indie,2018,245,610000
+5,2,Lighthouse Static,Indie,2022,199,455000
+6,3,Glass Tide,Electronic,2020,362,720000
+7,3,Orbit Sketch,Electronic,2023,298,
+8,4,Rain on Carver Street,Indie,2016,214,455000
+9,4,Slow Lanterns,Indie,2020,214,120000
+10,4,Lemon Sky Motel,Indie,,260,88000
+11,5,Concrete Psalm,Hip-Hop,2019,176,1900000
+12,5,Midnight Ledger,Hip-Hop,2019,192,1100000
+13,5,Blue Receipt,Hip-Hop,2024,,640000
+14,6,Fjord Pulse,Electronic,2021,415,260000
+15,6,Aurora Loop,Electronic,2021,330,720000
+16,7,Willow and Wire,Folk,2017,238,95000
+17,7,Turf Smoke,,2022,201,40000
+18,8,Neon Persimmon,Pop,2020,183,3100000
+19,8,Second Skin,Pop,2023,183,
+20,2,Harbor Lights Again,Indie,2022,207,150000
+21,9,Quiet Engine,Indie,2021,230,70000
+22,10,Low Tide Waltz,Jazz,2018,312,52000

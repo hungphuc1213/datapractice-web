@@ -1,0 +1,11 @@
+metric,p_value
+add_to_cart,0.0103
+aov,0.5287
+checkout_rate,0.2739
+conversion,0.0021
+coupon_use,0.7505
+pages_per_visit,0.0822
+refund_rate,0.0131
+repeat_rate,0.0134
+search_use,0.3694
+session_length,0.2895

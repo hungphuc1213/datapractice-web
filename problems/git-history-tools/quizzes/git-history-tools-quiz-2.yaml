@@ -1,0 +1,73 @@
+# problems/git-history-tools/quizzes/git-history-tools-quiz-2.yaml
+slug: git-history-tools-quiz-2
+title: 'Rebase, stash, cherry-pick & tags: applied cases'
+title_vi: 'Rebase, stash, cherry-pick & tag: tình huống'
+questions:
+- kind: order
+  prompt: You are mid-way through an edit when an urgent bug arrives. Order the steps.
+  prompt_vi: Bạn đang sửa dở thì có lỗi khẩn cấp. Sắp xếp các bước.
+  items:
+  - git stash
+  - git switch -c hotfix/null-check
+  - Fix, git add, git commit
+  - git switch main
+  - git stash pop
+  code: false
+  explanation: Park the work, fix on its own branch, come back, restore the work.
+  explanation_vi: Cất tạm công việc, sửa trên nhánh riêng, quay lại, lấy lại công việc.
+- prompt: '`develop` has an unfinished commit and, on top of it, a time-zone fix. Production (`main`) needs only the fix. Which command, on main?'
+  prompt_vi: '`develop` có một commit chưa xong và, nằm trên nó, một bản sửa múi giờ. Production (`main`) chỉ cần bản sửa. Dùng lệnh nào khi đứng ở main?'
+  options: &id001
+  - git cherry-pick develop
+  - git merge develop
+  - git rebase develop
+  - git cherry-pick develop~1
+  options_vi: *id001
+  answer: 0
+  explanation: '`develop` points to its latest commit, the fix; merging would bring the unfinished commit too.'
+  explanation_vi: '`develop` trỏ tới commit mới nhất là bản sửa; merge sẽ kéo theo cả commit chưa xong.'
+- prompt: A rebase stops with a conflict in `score.sql`. You fixed the file. What next?
+  prompt_vi: Rebase dừng lại vì conflict ở `score.sql`. Bạn đã sửa file. Bước tiếp theo là gì?
+  options:
+  - git add score.sql, then git rebase --continue
+  - git commit -m "fix" then git push --force
+  - git merge --continue
+  - git stash
+  options_vi:
+  - git add score.sql, rồi git rebase --continue
+  - git commit -m "fix" rồi git push --force
+  - git merge --continue
+  - git stash
+  answer: 0
+  explanation: '`git rebase --abort` would cancel the whole rebase instead.'
+  explanation_vi: Còn `git rebase --abort` sẽ hủy toàn bộ lần rebase.
+- prompt: You tag `v1.2` on `feature/scoring`, then rebase the branch onto main and fast-forward main. Where does `v1.2` point?
+  prompt_vi: Bạn gắn tag `v1.2` trên `feature/scoring`, rồi rebase nhánh lên main và fast-forward main. `v1.2` trỏ tới đâu?
+  options:
+  - The old pre-rebase commit, which is not on main
+  - The new tip of main
+  - 'Nowhere: tags are deleted by rebase'
+  - The first commit of the repository
+  options_vi:
+  - Commit cũ trước khi rebase, vốn không nằm trên main
+  - Đỉnh mới của main
+  - 'Không đâu cả: rebase xóa tag'
+  - Commit đầu tiên của repository
+  answer: 0
+  explanation: 'Tags never move: tag after the release commit is in place.'
+  explanation_vi: 'Tag không bao giờ di chuyển: hãy gắn tag sau khi commit phát hành đã ở đúng vị trí.'
+- prompt: Why tag the commit that produced a published quarterly dashboard?
+  prompt_vi: Vì sao nên gắn tag cho commit đã tạo ra một dashboard quý đã công bố?
+  options:
+  - To reproduce exactly the same numbers later from that version of the code
+  - To make the dashboard load faster
+  - Because tags back up the data
+  - To lock the main branch
+  options_vi:
+  - Để sau này tái tạo đúng các con số từ phiên bản code đó
+  - Để dashboard tải nhanh hơn
+  - Vì tag sao lưu dữ liệu
+  - Để khóa nhánh main
+  answer: 0
+  explanation: A tag gives a permanent name to the exact code version.
+  explanation_vi: Tag đặt một cái tên vĩnh viễn cho đúng phiên bản code đó.

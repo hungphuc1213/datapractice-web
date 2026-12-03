@@ -1,0 +1,11 @@
+metric,p_value
+add_to_cart,0.2656
+bounce_rate,0.0411
+checkout_rate,0.0884
+conversion,0.2261
+coupon_use,0.4354
+refund_rate,0.0035
+repeat_rate,0.0463
+search_use,0.0008
+session_length,0.7787
+time_to_buy,0.0299

@@ -1,0 +1,72 @@
+# problems/ct-arguments-bias/quizzes/ct-arguments-bias-quiz-2.yaml
+slug: ct-arguments-bias-quiz-2
+title: 'Practice: name the flaw'
+title_vi: 'Luyện tập: gọi tên lỗi'
+questions:
+- prompt: '''A survey of our app users shows 90% love the product, so all customers love it.'' The main flaw:'
+  prompt_vi: '''Khảo sát người dùng app cho thấy 90% yêu sản phẩm, vậy mọi khách hàng đều yêu nó.'' Lỗi chính:'
+  options: &id001
+  - Confirmation bias
+  - Survivorship bias
+  - Anchoring bias
+  - Selection bias
+  options_vi: *id001
+  answer: 3
+  explanation: App users are not representative of all customers.
+  explanation_vi: Người dùng app không đại diện cho mọi khách hàng.
+- prompt: '''Revenue fell right after the redesign, so the redesign caused it.'' This is:'
+  prompt_vi: '''Doanh thu giảm ngay sau khi đổi giao diện, vậy giao diện mới là nguyên nhân.'' Đây là:'
+  options:
+  - Post hoc fallacy
+  - False dilemma
+  - Appeal to authority
+  - Sound reasoning
+  options_vi:
+  - Ngụy biện post hoc
+  - Song đề giả
+  - Viện dẫn thẩm quyền
+  - Lập luận vững
+  answer: 0
+  explanation: Sequence alone is not cause; check what else changed.
+  explanation_vi: Trình tự thời gian chưa phải nhân quả; kiểm tra điều gì khác đã thay đổi.
+- prompt: '''Either we cut prices or we lose the market.'' This is:'
+  prompt_vi: '''Hoặc giảm giá, hoặc mất thị trường.'' Đây là:'
+  options:
+  - Hasty generalisation
+  - False dilemma
+  - Cherry-picking
+  - Survivorship bias
+  options_vi:
+  - Khái quát vội vàng
+  - Song đề giả
+  - Cherry-picking
+  - Survivorship bias
+  answer: 1
+  explanation: It ignores other options.
+  explanation_vi: Nó bỏ qua các lựa chọn khác.
+- prompt: 'An analyst shows the trend from the lowest week to the highest week to claim strong growth. This is:'
+  prompt_vi: 'Analyst chọn từ tuần thấp nhất đến tuần cao nhất để khẳng định tăng trưởng mạnh. Đây là:'
+  options: &id002
+  - Cherry-picking
+  - Anchoring
+  - Appeal to authority
+  - Closure
+  options_vi: *id002
+  answer: 0
+  explanation: Choosing the window that fits the story.
+  explanation_vi: Chọn khoảng thời gian hợp với câu chuyện.
+- prompt: 'To claim the new checkout caused a conversion lift, the strongest extra evidence is:'
+  prompt_vi: 'Để khẳng định checkout mới làm conversion tăng, bằng chứng bổ sung mạnh nhất là:'
+  options:
+  - The PM is confident
+  - An A/B test group without the change shows no lift
+  - Conversion is higher than ever
+  - Users said it looks nice
+  options_vi:
+  - PM rất tự tin
+  - Nhóm A/B không có thay đổi không thấy tăng
+  - Conversion cao nhất từ trước tới nay
+  - Người dùng nói trông đẹp
+  answer: 1
+  explanation: A comparison group rules out other causes.
+  explanation_vi: Nhóm đối chứng loại trừ các nguyên nhân khác.

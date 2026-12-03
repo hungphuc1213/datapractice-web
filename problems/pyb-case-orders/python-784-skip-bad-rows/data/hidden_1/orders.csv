@@ -1,0 +1,39 @@
+order_id,customer,city,category,product,qty,price,status,order_date
+O0001,K002," Hn",storage,Storage Box,2,400000,completed,2026-02-26
+O0002,K010,DN,bathroom,Bath Towel,2,670000,cancelled,2026-01-03
+O0003,K004,DN,bathroom,Shower Rack,4,410000,completed,2026-02-15
+O0004,K012," HCM",kitchen,Glass Jar,3,750000,"Completed ",2026-02-02
+O0005,K005," HCM",living,Wall Clock,4,TBD,"Completed ",2026-04-23
+O0006,K011,DN,living,Wall Clock,3,950000,completed,2026-02-03
+O0007,K005,hcm,living,Desk Lamp,1,n/a,completed,2026-02-17
+O0008,K001,"dn ",storage,Storage Box,3,700000,completed,2026-02-04
+O0009,K011,"Hcm ",kitchen,Knife Set,2,580000,completed,2026-02-28
+O0010,K011,hn,kitchen,Knife Set,4,860000,"Completed ",2026-03-24
+O0011,K001,"dn ",kitchen,Knife Set,3,900000,completed,2026-03-20
+O0012,K013,hn,bathroom,Shower Rack,1,220000,cancelled,2026-03-13
+O0013,K005," HCM",kitchen,Rice Cooker,3,340000,returned,2026-04-25
+O0014,K006,DN,storage,Storage Box,2,270000,"Completed ",2026-04-18
+O0015,K005,DN,living,Cushion,4,380000,returned,2026-04-24
+O0016,K005," HCM",bathroom,Bath Towel,1,210000,completed,2026-02-07
+O0017,K002,"dn ",storage,Storage Box,3,940000,completed,2026-03-12
+O0018,K001,hcm,storage,Storage Box,1,750000,"Completed ",2026-02-14
+O0019,K012,hcm,kitchen,Knife Set,3,210000,completed,2026-01-25
+O0020,K007," Hn",living,Desk Lamp,3,1080000,"Completed ",2026-01-13
+O0021,K010,hn,storage,Storage Box,1,1180000,completed,2026-02-27
+O0022,K003,"Hcm ",living,Wall Clock,3,TBD,completed,2026-03-13
+O0023,K011,hcm,living,Desk Lamp,1,1200000,completed,2026-03-27
+O0024,K016,"dn ",living,Desk Lamp,3,n/a,cancelled,2026-04-13
+O0025,K009,HCM,kitchen,Knife Set,1,TBD,"Completed ",2026-02-01
+O0026,K013,HN,kitchen,Knife Set,2,110000,"Completed ",2026-03-15
+O0027,K002,hn,kitchen,Glass Jar,1,260000,completed,2026-01-14
+O0028,K010,hn,bathroom,Shower Rack,1,TBD,"Completed ",2026-04-28
+O0029,K002,DN,storage,Storage Box,1,250000,completed,2026-02-13
+O0030,K006,hn,living,Desk Lamp,3,750000,completed,2026-03-02
+O0031,K011,"Hcm ",kitchen,Knife Set,4,340000,completed,2026-03-14
+O0032,K009,DN,kitchen,Glass Jar,3,n/a,completed,2026-02-14
+O0033,K001,HN,living,Cushion,1,400000,cancelled,2026-01-27
+O0034,K002,"dn ",kitchen,Glass Jar,3,990000,returned,2026-01-02
+O0035,K018,"dn ",living,Cushion,4,,completed,2026-04-17
+O0036,K012,"dn ",kitchen,Glass Jar,4,120000,completed,2026-03-04
+O0037,K003,"dn ",living,Wall Clock,3,470000,"Completed ",2026-02-20
+O0038,K015,DN,storage,Storage Box,1,1050000,completed,2026-03-02

@@ -1,0 +1,5 @@
+{
+  "bug": "Uses sales!B1:B21 -> the header 'event' becomes one of the events",
+  "bug_vi": "Dùng sales!B1:B21 -> tiêu đề 'event' trở thành một sự kiện",
+  "A2": "=SORT(UNIQUE(sales!B1:B21))"
+}

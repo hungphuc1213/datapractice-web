@@ -1,0 +1,43 @@
+slug: python-717-daily-sales-summary
+title: "Daily Sales Summary"
+title_vi: "Tổng kết doanh số ngày"
+type: python
+difficulty: hard
+tags:
+- variables
+- dict
+timeout_s: 5
+tables:
+  price:
+    price: INTEGER
+  cups:
+    cups: INTEGER
+  cost_per_cup:
+    cost_per_cup: INTEGER
+  vat_rate:
+    vat_rate: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: day_summary
+    args:
+      price: scalar
+      cups: scalar
+      cost_per_cup: scalar
+      vat_rate: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

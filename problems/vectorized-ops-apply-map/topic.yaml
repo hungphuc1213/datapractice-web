@@ -1,0 +1,7 @@
+slug: vectorized-ops-apply-map
+title: "Column Calculations & Conditional Logic"
+order: 102
+course: python
+description: "Column arithmetic, np.where and np.select, map with a dict or a Series, apply with lambda, cut / qcut binning, clip and fillna."
+title_vi: "Tính toán cột & logic điều kiện"
+description_vi: "Phép tính trên cả cột, np.where và np.select, map bằng dict hoặc Series, apply với lambda, chia nhóm bằng cut / qcut, clip và fillna."

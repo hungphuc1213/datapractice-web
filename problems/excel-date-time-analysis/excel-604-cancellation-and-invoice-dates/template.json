@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "booking_id",
+    "B1": "cancel_deadline",
+    "C1": "invoice_due"
+  },
+  "editable": [
+    "A2:C16"
+  ],
+  "columns": {
+    "B": {
+      "format": "date"
+    },
+    "C": {
+      "format": "date"
+    }
+  }
+}

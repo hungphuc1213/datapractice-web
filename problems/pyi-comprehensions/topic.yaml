@@ -1,0 +1,8 @@
+# problems/pyi-comprehensions/topic.yaml
+slug: pyi-comprehensions
+title: Comprehensions & Pythonic Iteration
+order: 801
+course: pyi
+description: List / dict / set comprehensions, zip, sorting with key functions, any / all and nested comprehensions.
+title_vi: Comprehension & cách lặp kiểu Python
+description_vi: List / dict / set comprehension, zip, sắp xếp bằng hàm key, any / all và comprehension lồng nhau.

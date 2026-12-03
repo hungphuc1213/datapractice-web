@@ -1,0 +1,25 @@
+item_id,item_name,category,size,price,calories,is_seasonal
+1,latte macchiato,Espresso,Small,3.95,0,false
+2,Matcha LATTE,Tea,Large,5.25,,true
+3,Peppermint Mocha,Seasonal,Large,7.1,520,true
+4,Cherry Blossom Latte,Seasonal,Large,6.8,,true
+5,Mango Tea Frappe,Seasonal,Large,6.8,380,true
+6,Cinnamon Roll,Bakery,One Size,4.1,401,false
+7,Espresso,Espresso,Small,4.49,5,false
+9,Gingerbread Latte,Seasonal,Large,6.8,470,true
+10,Lemon Ginger Tea,Tea,Large,3.1,,false
+11,Lemon Ginger Tea,Tea,Medium,4.0,110,true
+12,Chai Latte,Tea,Large,4.25,105,false
+14,PEACH OOLONG,Tea,Medium,3.5,35,false
+15,Classic Cold Brew,Cold Brew,Small,3.8,415,false
+17,Butter Croissant,Bakery,One Size,3.75,385,false
+20,Gingerbread Latte,Seasonal,Medium,5.45,365,true
+22,Honey Cold Brew,Cold Brew,Medium,4.65,120,false
+23,Almond Croissant,Bakery,One Size,2.6,10,false
+26,Decaf Latte,Espresso,Medium,4.3,340,false
+27,Jasmine Green Tea,Tea,Medium,4.0,380,false
+29,Butter Croissant,Bakery,One Size,3.35,245,false
+30,Ham Cheese Toastie,Bakery,One Size,3.75,315,false
+32,Cherry Blossom Latte,Seasonal,Large,5.95,320,true
+33,Banana Bread,Bakery,One Size,2.85,200,false
+34,Jasmine Green Tea,Tea,Small,3.65,300,false

@@ -1,0 +1,5 @@
+{
+  "bug": "Sorts the amounts ascending inside each city -> the biggest order of each city comes first",
+  "bug_vi": "Sắp số tiền tăng dần trong mỗi thành phố -> đơn lớn nhất của mỗi thành phố phải đứng đầu",
+  "A2": "=SORTBY(sales!A2:B21,sales!C2:C21,1,sales!E2:E21,1)"
+}

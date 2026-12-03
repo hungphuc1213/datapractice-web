@@ -1,0 +1,27 @@
+# docker-compose.override.yml
+# Merged automatically by `docker compose` (update_local.cmd, reset_password.cmd).
+# Forgot password emails. Put the values in the root .env file:
+#   SMTP_HOST=smtp.gmail.com
+#   SMTP_PORT=587
+#   SMTP_USERNAME=<your gmail address>
+#   SMTP_PASSWORD=<16-character Google App Password, not your normal password>
+#   SMTP_SECURITY=starttls        # starttls (587) | ssl (465) | none
+#   SMTP_FROM=LYDATA <your gmail address>
+# Empty SMTP_HOST: no email is sent; the reset link is printed in `docker compose logs api`.
+services:
+  api:
+    environment:
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_FROM: ${SMTP_FROM:-LYDATA <no-reply@localhost>}
+      PASSWORD_RESET_TTL_MIN: ${PASSWORD_RESET_TTL_MIN:-30}
+      # AI tutor (decision 2026-12-01): Gemini free tier. Key from https://aistudio.google.com/apikey
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TUTOR_PROVIDER: ${TUTOR_PROVIDER:-gemini}
+      TUTOR_MODEL: ${TUTOR_MODEL:-gemini-3.5-flash-lite}
+      PAYMENT_BANKS: ${PAYMENT_BANKS:-[]}
+      GOOGLE_SHEET_WEBHOOK_URL: ${GOOGLE_SHEET_WEBHOOK_URL:-}
+      GOOGLE_SHEET_SECRET: ${GOOGLE_SHEET_SECRET:-}

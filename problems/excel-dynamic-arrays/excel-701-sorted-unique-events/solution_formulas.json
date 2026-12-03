@@ -1,0 +1,3 @@
+{
+  "A2": "=SORT(UNIQUE(sales!B2:B21))"
+}

@@ -1,0 +1,8 @@
+{
+  "bug": "Divides by the revenue of every sale -> the total must also exclude returns, otherwise the shares do not add up to 1",
+  "bug_vi": "Chia cho doanh thu của mọi giao dịch -> tổng cũng phải loại hàng trả, nếu không các tỷ trọng cộng lại không bằng 1",
+  "B2": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$J$2:$J$31,\"No\")/SUM(sales!$H$2:$H$31),4)",
+  "B3": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$J$2:$J$31,\"No\")/SUM(sales!$H$2:$H$31),4)",
+  "B4": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$J$2:$J$31,\"No\")/SUM(sales!$H$2:$H$31),4)",
+  "B5": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$J$2:$J$31,\"No\")/SUM(sales!$H$2:$H$31),4)"
+}

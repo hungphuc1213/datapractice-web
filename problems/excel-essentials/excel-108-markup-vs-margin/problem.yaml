@@ -1,0 +1,46 @@
+slug: excel-108-markup-vs-margin
+title: "Markup vs Margin"
+title_vi: "Markup và margin"
+type: excel
+difficulty: medium
+tags:
+- operators
+- percent
+- round
+timeout_s: 10
+tables:
+  products:
+    product_id: INTEGER
+    product_name: TEXT
+    category: TEXT
+    unit_cost: NUMERIC(8,2)
+    unit_price: NUMERIC(8,2)
+    stock_qty: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  target_cells:
+  - A1:C11
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - swapped_denominators
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - missing_parentheses
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - percent_times_100

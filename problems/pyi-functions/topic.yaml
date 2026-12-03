@@ -1,0 +1,8 @@
+# problems/pyi-functions/topic.yaml
+slug: pyi-functions
+title: Functions in Depth
+order: 802
+course: pyi
+description: '*args, mutable defaults, functions as values, closures, pure functions and keyword-only parameters.'
+title_vi: Hàm nâng cao
+description_vi: '*args, giá trị mặc định khả biến, hàm là giá trị, closure, hàm thuần và tham số chỉ truyền theo tên.'

@@ -1,0 +1,64 @@
+# problems/excel-text-functions-data-cleaning/quizzes/excel-text-functions-data-cleaning-quiz-1.yaml
+slug: excel-text-functions-data-cleaning-quiz-1
+title: Spaces, case & extraction
+title_vi: Khoảng trắng, hoa thường & trích chuỗi
+questions:
+- prompt: What does =TRIM("  lan   le ") return?
+  prompt_vi: =TRIM("  lan   le ") trả về gì?
+  options: &id001
+  - '"lan le"'
+  - '"lanle"'
+  - '"lan   le"'
+  - '"Lan Le"'
+  options_vi: *id001
+  answer: 0
+  explanation: TRIM removes spaces at both ends and turns runs of spaces into one; it does not change case.
+  explanation_vi: TRIM bỏ khoảng trắng ở hai đầu và gộp nhiều khoảng trắng thành một; không đổi hoa thường.
+- prompt: An email was typed as "lan.le @acme.vn". Which formula cleans it?
+  prompt_vi: Một email bị gõ thành "lan.le @acme.vn". Công thức nào làm sạch nó?
+  options: &id002
+  - =TRIM(C2)
+  - =LOWER(SUBSTITUTE(C2," ",""))
+  - =PROPER(C2)
+  - =CLEAN(C2)
+  options_vi: *id002
+  answer: 1
+  explanation: The space is inside the text, so TRIM keeps it; SUBSTITUTE removes every space.
+  explanation_vi: Khoảng trắng nằm bên trong chuỗi nên TRIM vẫn giữ; SUBSTITUTE bỏ mọi khoảng trắng.
+- prompt: B2 = "Minh Tran". Which formula returns "Minh"?
+  prompt_vi: B2 = "Minh Tran". Công thức nào trả về "Minh"?
+  options: &id003
+  - =LEFT(B2,FIND(" ",B2))
+  - =LEFT(B2,FIND(" ",B2)-1)
+  - =MID(B2,1,FIND(" ",B2)+1)
+  - =RIGHT(B2,4)
+  options_vi: *id003
+  answer: 1
+  explanation: FIND gives the position of the space (5); the first name has 5-1 = 4 characters.
+  explanation_vi: FIND cho vị trí khoảng trắng (5); tên có 5-1 = 4 ký tự.
+- prompt: Codes look like VN-HN-0012 and VN-HCM-0042. Which formula returns the city?
+  prompt_vi: Mã có dạng VN-HN-0012 và VN-HCM-0042. Công thức nào trả về thành phố?
+  options: &id004
+  - =MID(E2,4,3)
+  - =MID(E2,4,2)
+  - =TEXTBEFORE(TEXTAFTER(E2,"-"),"-")
+  - =TEXTAFTER(E2,"-")
+  options_vi: *id004
+  answer: 2
+  explanation: City codes have 2 or 3 letters, so cut between the dashes instead of counting characters.
+  explanation_vi: Mã thành phố có 2 hoặc 3 chữ, nên hãy cắt giữa các dấu gạch thay vì đếm ký tự.
+- prompt: ref = "campaign=launch|source=google". Why does =TEXTBEFORE(TEXTAFTER(ref,"source="),"|") fail?
+  prompt_vi: ref = "campaign=launch|source=google". Vì sao =TEXTBEFORE(TEXTAFTER(ref,"source="),"|") bị lỗi?
+  options:
+  - source= is not found
+  - There is no | after google
+  - TEXTAFTER needs a number
+  - The keys must be sorted
+  options_vi:
+  - Không tìm thấy source=
+  - Không có dấu | sau google
+  - TEXTAFTER cần một con số
+  - Các key phải được sắp xếp
+  answer: 1
+  explanation: 'source is the last key, so TEXTBEFORE finds no delimiter. Append "|" first: TEXTAFTER(…)&"|".'
+  explanation_vi: 'source là key cuối nên TEXTBEFORE không tìm thấy dấu phân cách. Hãy nối thêm "|" trước: TEXTAFTER(…)&"|".'

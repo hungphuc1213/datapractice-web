@@ -1,0 +1,184 @@
+# docker-compose.prod.yml — production on the Linux server (docs/deploy-server.md).
+# Web = Vercel (apps/web); everything else runs here: postgres, redis, api, grading worker, caddy (HTTPS), backups.
+# Always run through scripts/server/deploy.sh, or by hand from the repo root:
+#   docker compose -f docker-compose.prod.yml --env-file .env.production <command>
+# Secrets come from .env.production (created by deploy.sh, chmod 600, never committed).
+name: lydata
+
+x-app-image: &app-image
+  image: lydata-app:latest
+  build:
+    context: .
+    dockerfile: apps/worker/Dockerfile
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: practice
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: practice
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U practice -d practice"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    # No published port: only the containers on this compose network reach the database.
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    <<: *app-image
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers", "--forwarded-allow-ips", "*"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://practice:${POSTGRES_PASSWORD}@postgres:5432/practice
+      REDIS_URL: redis://redis:6379/0
+      PUBLIC_DATA_DIR: /public
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env.production}
+      COOKIE_SECURE: "true"
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?set PUBLIC_BASE_URL in .env.production}
+      CORS_ORIGINS: '["${PUBLIC_BASE_URL}"]'
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_FROM: ${SMTP_FROM:-LYDATA <no-reply@localhost>}
+      PASSWORD_RESET_TTL_MIN: ${PASSWORD_RESET_TTL_MIN:-30}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      INSIGHT_MODEL: ${INSIGHT_MODEL:-claude-haiku-5-5}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TUTOR_PROVIDER: ${TUTOR_PROVIDER:-gemini}
+      TUTOR_MODEL: ${TUTOR_MODEL:-gemini-3.5-flash-lite}
+      PAYMENT_BANKS: ${PAYMENT_BANKS:-[]}
+      GOOGLE_SHEET_WEBHOOK_URL: ${GOOGLE_SHEET_WEBHOOK_URL:-}
+      GOOGLE_SHEET_SECRET: ${GOOGLE_SHEET_SECRET:-}
+    volumes:
+      - ./build/practice-public:/public:ro   # visible data only; hidden tests are never mounted here
+    restart: unless-stopped
+
+  # Grading worker: one sandbox container per test through the Docker socket (network none, memory/CPU/pid limits).
+  worker:
+    <<: *app-image
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://practice:${POSTGRES_PASSWORD}@postgres:5432/practice
+      REDIS_URL: redis://redis:6379/0
+      GRADING_DATA_DIR: /grading
+      SANDBOX_VOLUME: practice-jobs
+      SANDBOX_VOLUME_ROOT: /jobs
+      SANDBOX_RUNTIME: ${SANDBOX_RUNTIME:-runc}   # runsc once gVisor is installed (docs/deploy-server.md §8)
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - jobs:/jobs
+      - ./build/practice-grading:/grading:ro
+    restart: unless-stopped
+
+  # HTTPS in front of the API. API_DOMAIN = api.<ip-with-dashes>.sslip.io until a real domain is bought.
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - api
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?set API_DOMAIN in .env.production}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+  # Nightly pg_dump of the app database: 7 daily, 4 weekly, 6 monthly copies in the volume lydata-backups.
+  backup:
+    image: prodrigestivill/postgres-backup-local:16
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: practice
+      POSTGRES_USER: practice
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_EXTRA_OPTS: "-Fc"
+      BACKUP_SUFFIX: ".dump"
+      SCHEDULE: "0 3 * * *"
+      TZ: Asia/Ho_Chi_Minh
+      BACKUP_KEEP_DAYS: 7
+      BACKUP_KEEP_WEEKS: 4
+      BACKUP_KEEP_MONTHS: 6
+    volumes:
+      - backups:/backups
+    restart: unless-stopped
+
+  # One-off commands (migrations, problem sync): docker compose ... --profile tools run --rm tools <cmd>
+  tools:
+    <<: *app-image
+    profiles: ["tools"]
+    working_dir: /repo
+    depends_on:
+      postgres:
+        condition: service_healthy
+      grader-postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://practice:${POSTGRES_PASSWORD}@postgres:5432/practice
+      GRADER_PG_DSN: postgresql://grader:grader@grader-postgres:5432/postgres
+    volumes:
+      - .:/repo
+
+  # Throwaway PostgreSQL used only by `tools` to run trusted SQL solutions during sync. tmpfs, never the app DB.
+  grader-postgres:
+    image: postgres:16-alpine
+    profiles: ["tools"]
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    environment:
+      POSTGRES_USER: grader
+      POSTGRES_PASSWORD: grader
+      POSTGRES_DB: postgres
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grader -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
+  redisdata:
+  caddy_data:
+  caddy_config:
+  backups:
+    name: lydata-backups
+  jobs:
+    name: practice-jobs   # fixed name: the worker passes it to the sandbox containers

@@ -1,0 +1,5 @@
+model,fraud_rate,sensitivity,false_positive_rate
+RuleSet v1,0.01,0.95,0.005
+RuleSet v2,0.01,0.99,0.05
+ML Basic,0.001,0.95,0.05
+ML Pro,0.002,0.95,0.05

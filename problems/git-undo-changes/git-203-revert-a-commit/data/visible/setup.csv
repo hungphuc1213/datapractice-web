@@ -1,0 +1,11 @@
+step
+git init -q -b main
+"printf '%s\n' 'SELECT SUM(amount) FROM orders WHERE status = '""'""'paid'""'""';' > 'revenue.sql'"
+git add -A
+git commit -q -m 'Add revenue query'
+printf '%s\n' 'SELECT SUM(amount) FROM orders;' > 'revenue.sql'
+git add 'revenue.sql'
+git commit -q -m 'Count all orders in revenue'
+printf '%s\n' 'Revenue counts paid orders.' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Document the revenue query'

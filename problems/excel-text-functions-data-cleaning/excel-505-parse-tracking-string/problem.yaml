@@ -1,0 +1,52 @@
+slug: excel-505-parse-tracking-string
+title: "Parse the Tracking String"
+title_vi: "Tách chuỗi mã vận chuyển"
+type: excel
+difficulty: hard
+tags:
+- textafter
+- textbefore
+- parsing
+timeout_s: 10
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    company_code: TEXT
+    amount_text: TEXT
+    tag1: TEXT
+    tag2: TEXT
+    tag3: TEXT
+    ref: TEXT
+    notes: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - TEXTAFTER
+  - TEXTBEFORE
+  target_cells:
+  - A1:C16
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - first_value
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - no_end_marker
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - campaign_tail

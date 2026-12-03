@@ -1,0 +1,29 @@
+slug: sql-601-streams-vs-catalog-average
+title: "Each Song's Streams vs the Catalog Average"
+title_vi: "Lượt nghe của mỗi bài so với trung bình toàn danh mục"
+type: sql
+difficulty: easy
+tags: [window-function, over-empty, avg, min-max]
+dialect: postgres
+timeout_s: 5
+tables:
+  tracks:
+    track_id: INTEGER
+    artist_id: INTEGER
+    track_title: TEXT
+    genre: TEXT
+    release_year: INTEGER
+    length_sec: INTEGER
+    monthly_streams: BIGINT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

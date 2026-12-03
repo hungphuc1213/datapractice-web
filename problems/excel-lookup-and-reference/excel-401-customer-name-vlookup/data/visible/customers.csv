@@ -1,0 +1,13 @@
+customer_id,customer_name,city,segment
+317,Nam Tran,Can Tho,Business
+338,Nam Vo,Hai Phong,Consumer
+348,Thao Nguyen,Hai Phong,Consumer
+250,Hai Dang,HCMC,Consumer
+258,Binh Pham,Da Nang,Education
+313,Nam Pham,Can Tho,Business
+238,Vy Dang,Hanoi,Consumer
+223,Dung Dang,Hai Phong,Business
+245,Minh Tran,Can Tho,Consumer
+260,Vy Hoang,HCMC,Business
+325,Quan Vo,Da Nang,Consumer
+134,Khanh Hoang,Da Nang,Education

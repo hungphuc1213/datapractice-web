@@ -1,0 +1,68 @@
+# problems/excel-text-functions-data-cleaning/quizzes/excel-text-functions-data-cleaning-quiz-2.yaml
+slug: excel-text-functions-data-cleaning-quiz-2
+title: Numbers in text, joining & duplicates
+title_vi: Số trong chữ, nối chuỗi & bản trùng
+questions:
+- prompt: F2 = "1,250.50 USD". Which formula returns the number 1250.5?
+  prompt_vi: F2 = "1,250.50 USD". Công thức nào trả về số 1250.5?
+  options: &id001
+  - =VALUE(F2)
+  - =SUBSTITUTE(SUBSTITUTE(F2," USD",""),",","")
+  - =VALUE(SUBSTITUTE(SUBSTITUTE(F2," USD",""),",",""))
+  - =LEFT(F2,8)*1
+  options_vi: *id001
+  answer: 2
+  explanation: Remove the unit and the thousands separator, then convert with VALUE. The second option is still text.
+  explanation_vi: Bỏ đơn vị và dấu phân cách hàng nghìn rồi đổi bằng VALUE. Phương án thứ hai vẫn là chữ.
+- prompt: Why should a cleaned phone number like 0901234567 stay as text?
+  prompt_vi: Vì sao số điện thoại đã làm sạch như 0901234567 nên giữ dạng chữ?
+  options:
+  - Text is faster
+  - As a number the leading 0 is lost
+  - VALUE cannot read phone numbers
+  - Excel cannot store 10 digits
+  options_vi:
+  - Chữ chạy nhanh hơn
+  - Ở dạng số, số 0 đầu sẽ mất
+  - VALUE không đọc được số điện thoại
+  - Excel không lưu được 10 chữ số
+  answer: 1
+  explanation: 'Phone numbers and codes are identifiers, not quantities: 0901234567 as a number is 901234567.'
+  explanation_vi: 'Số điện thoại và mã là định danh, không phải đại lượng: 0901234567 ở dạng số là 901234567.'
+- prompt: G2 = "vip", H2 is blank, I2 = "b2b". What does =TEXTJOIN(", ",TRUE,G2:I2) return?
+  prompt_vi: G2 = "vip", H2 trống, I2 = "b2b". =TEXTJOIN(", ",TRUE,G2:I2) trả về gì?
+  options: &id002
+  - '"vip, , b2b"'
+  - '"vip, b2b"'
+  - '"vipb2b"'
+  - '"vip,b2b"'
+  options_vi: *id002
+  answer: 1
+  explanation: TRUE skips empty cells, so no double delimiter appears.
+  explanation_vi: TRUE bỏ qua ô trống nên không xuất hiện dấu phân cách kép.
+- prompt: Which formula in B2, filled down, numbers each occurrence of an email in column C (1 for the first entry)?
+  prompt_vi: Công thức nào ở B2, kéo xuống, đánh số từng lần xuất hiện của email ở cột C (1 cho lần nhập đầu)?
+  options: &id003
+  - =COUNTIF($C$2:$C$16,C2)
+  - =COUNTIF(C2:C2,C2)
+  - =COUNTIF($C$2:C2,C2)
+  - =COUNTIF(C$2:$C2,C2)
+  options_vi: *id003
+  answer: 2
+  explanation: 'The start is fixed and the end moves with the row: an expanding range.'
+  explanation_vi: 'Điểm đầu cố định, điểm cuối di chuyển theo dòng: vùng mở rộng dần.'
+- prompt: 'What does =MID("Paid #10234 ok",FIND("#","Paid #10234 ok")+1,5) return?'
+  prompt_vi: '=MID("Paid #10234 ok",FIND("#","Paid #10234 ok")+1,5) trả về gì?'
+  options:
+  - '"#1023"'
+  - '"10234" (text)'
+  - 10234 (number)
+  - '" ok"'
+  options_vi:
+  - '"#1023"'
+  - '"10234" (chữ)'
+  - 10234 (số)
+  - '" ok"'
+  answer: 1
+  explanation: 'MID starts right after the # and returns text; wrap it in VALUE for a number.'
+  explanation_vi: 'MID bắt đầu ngay sau dấu # và trả về chữ; bọc trong VALUE để có số.'

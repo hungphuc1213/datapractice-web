@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "ticket_id",
+    "B1": "customer_id"
+  },
+  "editable": [
+    "A2:B11"
+  ]
+}

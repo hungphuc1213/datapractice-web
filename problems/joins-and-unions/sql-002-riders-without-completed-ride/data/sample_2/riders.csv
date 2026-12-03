@@ -1,0 +1,13 @@
+rider_id,rider_name,home_district,joined_on,invited_by
+201,Tina Lopez,Old Quarter,2025-10-02,
+202,Peter Mills,Riverbend,2025-10-15,201
+203,Quinn Turner,Hillcrest,2025-10-30,201
+204,Sam Howard,Old Quarter,2025-11-11,77
+205,Tom Chase,Harbor Point,2025-11-29,202
+206,Uma Kelly,Old Quarter,2025-12-08,
+207,Vera Lane,Riverbend,2025-12-31,203
+208,Xavier Ortiz,Old Quarter,2026-01-01,
+209,Yara Malik,Hillcrest,2026-01-20,206
+210,Brandon Tate,Old Quarter,2026-02-03,209
+211,Chris Quinn,Riverbend,2026-02-17,
+212,Derek Lucas,Old Quarter,2026-03-01,211

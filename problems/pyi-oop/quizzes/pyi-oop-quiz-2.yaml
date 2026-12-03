@@ -1,0 +1,74 @@
+# problems/pyi-oop/quizzes/pyi-oop-quiz-2.yaml
+slug: pyi-oop-quiz-2
+title: 'Practice: build a class'
+title_vi: 'Luyện tập: viết một class'
+questions:
+- kind: order
+  prompt: Order the lines of the Account class.
+  prompt_vi: Sắp xếp các dòng của class Account.
+  items:
+  - 'class Account:'
+  - '    def __init__(self, owner, balance=0):'
+  - '        self.owner = owner'
+  - '        self.balance = balance'
+  - '    def deposit(self, amount):'
+  - '        self.balance += amount'
+  code: true
+  explanation: Class line, constructor with attributes, then methods at the same level as __init__.
+  explanation_vi: Dòng class, hàm khởi tạo với các thuộc tính, rồi các phương thức cùng cấp với __init__.
+- kind: order
+  prompt: Order the lines of a safe transfer.
+  prompt_vi: Sắp xếp các dòng của một lần chuyển khoản an toàn.
+  items:
+  - 'def transfer(self, a, b, amount):'
+  - '    if a not in self.accounts or b not in self.accounts:'
+  - '        return "unknown_account"'
+  - '    if self.accounts[a] < amount:'
+  - '        return "insufficient"'
+  - '    self.accounts[a] -= amount'
+  - '    self.accounts[b] += amount'
+  - '    return "ok"'
+  code: true
+  explanation: Validate everything before changing any balance.
+  explanation_vi: Kiểm tra mọi điều kiện trước khi đổi bất kỳ số dư nào.
+- prompt: '`f"{''An''!r}"` gives:'
+  prompt_vi: '`f"{''An''!r}"` cho ra:'
+  options: &id001
+  - An
+  - '''An'''
+  - '"An"'
+  - repr
+  options_vi: *id001
+  answer: 1
+  explanation: '!r uses repr(), which adds quotes to strings.'
+  explanation_vi: '!r dùng repr(), thêm dấu nháy cho chuỗi.'
+- prompt: A refused withdrawal should
+  prompt_vi: Một lần rút tiền bị từ chối nên
+  options:
+  - set the balance to 0
+  - leave the balance unchanged and say so
+  - raise SystemExit
+  - withdraw half
+  options_vi:
+  - đặt số dư về 0
+  - giữ nguyên số dư và báo lại
+  - raise SystemExit
+  - rút một nửa
+  answer: 1
+  explanation: Return False (or raise) without changing state.
+  explanation_vi: Trả về False (hoặc raise) mà không thay đổi trạng thái.
+- prompt: With `@dataclass(order=True)` and fields (txn_id, date, amount), sorting compares
+  prompt_vi: Với `@dataclass(order=True)` và các trường (txn_id, date, amount), sắp xếp so sánh
+  options:
+  - date first
+  - txn_id first
+  - amount first
+  - nothing
+  options_vi:
+  - date trước
+  - txn_id trước
+  - amount trước
+  - không gì cả
+  answer: 1
+  explanation: Fields are compared in declaration order; add a sort_key first or use compare=False.
+  explanation_vi: Các trường so sánh theo thứ tự khai báo; thêm sort_key lên đầu hoặc dùng compare=False.

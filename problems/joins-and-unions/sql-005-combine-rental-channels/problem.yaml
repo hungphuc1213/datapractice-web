@@ -1,0 +1,29 @@
+slug: sql-005-combine-rental-channels
+title: "Combine App and Kiosk Rentals"
+title_vi: "Gộp lượt thuê từ app và ki-ốt"
+type: sql
+difficulty: easy
+tags: [union-all]
+dialect: postgres
+timeout_s: 5
+tables:
+  app_rentals:
+    station_id: INTEGER
+    rent_date: DATE
+    fare: INTEGER
+  kiosk_rentals:
+    station_id: INTEGER
+    rent_date: DATE
+    fare: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,13 @@
+campaign,outcome,probability,profit
+Free shipping,redeem_and_buy,0.02,97.76
+Free shipping,redeem_no_profit,0.32,-32.7
+Free shipping,ignore,0.66,0.0
+10% off,redeem_and_buy,0.2,63.37
+10% off,redeem_no_profit,0.09,-22.32
+10% off,ignore,0.71,0.0
+Buy 1 get 1,redeem_and_buy,0.17,131.2
+Buy 1 get 1,redeem_no_profit,0.44,-31.84
+Buy 1 get 1,ignore,0.39,0.0
+Cashback 50k,redeem_and_buy,0.14,132.86
+Cashback 50k,redeem_no_profit,0.3,-24.63
+Cashback 50k,ignore,0.56,0.0

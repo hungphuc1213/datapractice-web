@@ -1,0 +1,15 @@
+customer,category,amount
+C03,grocery,355000
+C05,fresh,126000
+C06,drinks,584000
+C03,grocery,200000
+C05,fresh,390000
+C05,drinks,582000
+C01,grocery,580000
+C03,fresh,536000
+C01,household,219000
+C02,drinks,455000
+C01,household,212000
+C02,grocery,471000
+C02,fresh,110000
+C02,fresh,46000

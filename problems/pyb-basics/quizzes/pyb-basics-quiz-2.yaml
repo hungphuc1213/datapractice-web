@@ -1,0 +1,60 @@
+# problems/pyb-basics/quizzes/pyb-basics-quiz-2.yaml
+slug: pyb-basics-quiz-2
+title: 'Practice: build the function'
+title_vi: 'Luyện tập: ghép hàm'
+questions:
+- kind: order
+  prompt: Put the lines in order to compute the price after VAT, rounded to whole đồng.
+  prompt_vi: Sắp xếp các dòng để tính giá sau VAT, làm tròn đến đồng.
+  items:
+  - 'def add_vat(amount):'
+  - '    with_vat = amount * 1.08'
+  - '    rounded = round(with_vat)'
+  - '    return rounded'
+  code: true
+  explanation: Define the function, compute, round the final value, then return it.
+  explanation_vi: Định nghĩa hàm, tính toán, làm tròn giá trị cuối rồi return.
+- kind: order
+  prompt: Order the lines of `pack_cups(cups, box_size)`, which returns full boxes and leftover cups.
+  prompt_vi: Sắp xếp các dòng của `pack_cups(cups, box_size)`, hàm trả về số hộp đầy và số ly lẻ.
+  items:
+  - 'def pack_cups(cups, box_size):'
+  - '    full_boxes = cups // box_size'
+  - '    cups_left = cups % box_size'
+  - '    return (full_boxes, cups_left)'
+  code: true
+  explanation: '`//` gives the whole boxes, `%` the remainder; both are returned in a tuple.'
+  explanation_vi: '`//` cho số hộp đầy, `%` cho phần dư; cả hai được trả về trong một tuple.'
+- prompt: '`int("12") + int("30")` returns:'
+  prompt_vi: '`int("12") + int("30")` trả về:'
+  options: &id001
+  - '''1230'''
+  - '42'
+  - '''42'''
+  - '1230'
+  options_vi: *id001
+  answer: 1
+  explanation: Both texts are converted to numbers before adding.
+  explanation_vi: Cả hai chuỗi được đổi thành số trước khi cộng.
+- prompt: 'Fixed cost 10,000,000 đ, profit 30,000 đ per cup: how many cups to break even?'
+  prompt_vi: 'Chi phí cố định 10.000.000 đ, lãi 30.000 đ mỗi ly: cần bán bao nhiêu ly để hòa vốn?'
+  options: &id002
+  - '333'
+  - '333.33'
+  - '334'
+  - '300'
+  options_vi: *id002
+  answer: 2
+  explanation: 10,000,000 / 30,000 = 333.33; you must round up (math.ceil) to cover the cost.
+  explanation_vi: 10.000.000 / 30.000 = 333,33; phải làm tròn lên (math.ceil) mới đủ bù chi phí.
+- prompt: Which line rounds UP to the next whole number?
+  prompt_vi: Dòng nào làm tròn LÊN số nguyên kế tiếp?
+  options: &id003
+  - round(x)
+  - int(x)
+  - math.ceil(x)
+  - math.floor(x)
+  options_vi: *id003
+  answer: 2
+  explanation: '`math.ceil` always rounds up; `int` and `math.floor` round down; `round` goes to the nearest.'
+  explanation_vi: '`math.ceil` luôn làm tròn lên; `int` và `math.floor` làm tròn xuống; `round` làm tròn gần nhất.'

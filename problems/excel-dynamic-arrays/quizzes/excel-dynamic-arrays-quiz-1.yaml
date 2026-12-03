@@ -1,0 +1,72 @@
+# problems/excel-dynamic-arrays/quizzes/excel-dynamic-arrays-quiz-1.yaml
+slug: excel-dynamic-arrays-quiz-1
+title: Spilling, UNIQUE, SORT & FILTER
+title_vi: Tràn, UNIQUE, SORT & FILTER
+questions:
+- prompt: You type =UNIQUE(B2:B21) in A2 but A5 already holds a value. What happens?
+  prompt_vi: Bạn gõ =UNIQUE(B2:B21) ở A2 nhưng A5 đã có giá trị. Chuyện gì xảy ra?
+  options:
+  - The list stops at A4
+  - 'A2 shows #SPILL!'
+  - A5 is overwritten
+  - Excel skips A5
+  options_vi:
+  - Danh sách dừng ở A4
+  - 'A2 hiện #SPILL!'
+  - A5 bị ghi đè
+  - Excel bỏ qua A5
+  answer: 1
+  explanation: A spilled result never overwrites a cell; clear the blocking cell.
+  explanation_vi: Kết quả tràn không bao giờ ghi đè một ô; hãy xóa ô đang chắn.
+- prompt: What does A2# refer to?
+  prompt_vi: A2# tham chiếu tới gì?
+  options:
+  - Cell A2 only
+  - Column A
+  - The whole spill range starting in A2
+  - Row 2
+  options_vi:
+  - Chỉ ô A2
+  - Cột A
+  - Toàn bộ vùng tràn bắt đầu ở A2
+  - Dòng 2
+  answer: 2
+  explanation: 'The # spill operator follows the result size, so dependent formulas grow with it.'
+  explanation_vi: 'Toán tử tràn # đi theo kích thước kết quả, nên các công thức phụ thuộc cũng mở rộng theo.'
+- prompt: Which formula sorts A2:E21 by its 5th column, biggest first?
+  prompt_vi: Công thức nào sắp A2:E21 theo cột thứ 5, lớn nhất trước?
+  options: &id001
+  - =SORT(A2:E21,5)
+  - =SORT(A2:E21,-1,5)
+  - =SORT(A2:E21,5,-1)
+  - =SORTBY(A2:E21,5,-1)
+  options_vi: *id001
+  answer: 2
+  explanation: SORT(array, column inside the array, -1 for descending).
+  explanation_vi: SORT(mảng, cột trong mảng, -1 để giảm dần).
+- prompt: Which include argument keeps rows where city is HCMC AND tickets >= 4?
+  prompt_vi: Đối số điều kiện nào giữ các dòng có thành phố là HCMC VÀ số vé >= 4?
+  options: &id002
+  - AND(C2:C21="HCMC",D2:D21>=4)
+  - (C2:C21="HCMC")*(D2:D21>=4)
+  - (C2:C21="HCMC")+(D2:D21>=4)
+  - C2:C21="HCMC",D2:D21>=4
+  options_vi: *id002
+  answer: 1
+  explanation: Multiplying TRUE/FALSE arrays gives 1 only where both are TRUE; AND() would return a single value.
+  explanation_vi: Nhân các mảng TRUE/FALSE chỉ cho 1 ở nơi cả hai đều TRUE; AND() sẽ trả về một giá trị duy nhất.
+- prompt: FILTER finds no row and has no 3rd argument. What does it return?
+  prompt_vi: FILTER không tìm thấy dòng nào và không có đối số thứ 3. Nó trả về gì?
+  options:
+  - '0'
+  - An empty cell
+  - '#CALC!'
+  - '#N/A'
+  options_vi:
+  - '0'
+  - Một ô trống
+  - '#CALC!'
+  - '#N/A'
+  answer: 2
+  explanation: An empty array cannot be shown; give an if_empty value such as "None".
+  explanation_vi: Mảng rỗng không hiển thị được; hãy cho giá trị nếu_rỗng như "None".

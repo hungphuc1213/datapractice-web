@@ -3,6 +3,7 @@
 
     python -m app.cli create-user --email admin@example.com --name "Admin" --role admin
     python -m app.cli set-password --email student@example.com
+    python -m app.cli seed-discuss --admin-email admin@example.com     # starter Discuss posts (idempotent)
 
 Passwords are asked interactively (or read from --password for scripts). Uses DATABASE_URL.
 """
@@ -51,12 +52,73 @@ def create_user(email: str, name: str, role: str, password: str) -> None:
 
 
 def set_password(email: str, password: str) -> None:
+    """New password; signs the account out of every device (password_changed_at)."""
     with _connect() as conn:
         cur = conn.execute(
-            "UPDATE users SET password_hash = %s WHERE email = %s", (hash_password(password), email.strip().lower())
+            "UPDATE users SET password_hash = %s, password_changed_at = now() WHERE email = %s", (hash_password(password), email.strip().lower())
         )
         if cur.rowcount == 0:
             raise SystemExit(f"no user with email {email}")
+
+
+# Starter posts for an empty Discuss board (audit 2026-12-03). Written by an admin account; skipped when a post
+# with the same title already exists, so the command can be run again safely.
+SEED_POSTS: list[tuple[str, str, str]] = [
+    (
+        "announcement",
+        "Chào mừng đến LYDATA · Nội quy mục Thảo luận",
+        "Chào bạn! Đây là nơi hỏi đáp, góp ý và chia sẻ kinh nghiệm học Data Analytics.\n\n"
+        "Nội quy ngắn:\n"
+        "1. Tôn trọng mọi người, góp ý về bài làm chứ không về con người.\n"
+        "2. Không đăng lời giải hoàn chỉnh ở các mục chung. Muốn bàn lời giải, hãy dùng mục \"Bài tập\" và gắn đúng bài: "
+        "thread đó chỉ hiện với người đã giải xong bài.\n"
+        "3. Hỏi bài: ghi rõ bạn đã thử gì, lỗi nhận được là gì (dán thông báo lỗi, không cần dán toàn bộ code).\n"
+        "4. Không chia sẻ thông tin cá nhân (số điện thoại, email, tài khoản ngân hàng) trên diễn đàn.\n"
+        "5. Phát hiện lỗ hổng bảo mật? Đừng đăng ở đây: gửi email riêng theo địa chỉ ở trang Chính sách bảo vệ dữ liệu.\n\n"
+        "Chúc bạn học vui!",
+    ),
+    (
+        "idea",
+        "Hỏi đáp lộ trình: nên học khoá nào trước?",
+        "Lộ trình gợi ý cho người mới bắt đầu:\n\n"
+        "1. Excel for Data Analysis: làm quen dữ liệu dạng bảng, hàm, pivot.\n"
+        "2. SQL for Data Analysis: truy vấn, JOIN, GROUP BY, window function.\n"
+        "3. Python Beginner → Python Intermediate → Python for Data Analysis (pandas).\n"
+        "4. Statistics for Data Analysis: mô tả, phân phối, kiểm định.\n"
+        "5. Git for Data Analysis: quản lý phiên bản cho project.\n\n"
+        "Học song song: Data Foundations, Critical Thinking, Data Visualization, KPI Metrics, Data Storytelling.\n\n"
+        "Bạn đang ở bước nào, mục tiêu là gì (chuyển nghề, đi làm DA, làm báo cáo cho team…)? Bình luận bên dưới để được góp ý lộ trình riêng.",
+    ),
+    (
+        "announcement",
+        "Thử thách tuần #1: 3 bài SQL Easy",
+        "Thử thách tuần này: giải 3 bài Easy bất kỳ trong khoá SQL for Data Analysis (topic 1–3 miễn phí).\n\n"
+        "Cách tham gia:\n"
+        "• Nộp bài và đạt Accepted.\n"
+        "• Bình luận bên dưới: bài khó nhất với bạn là bài nào, bạn mắc kẹt ở đâu và gỡ ra sao (không dán code lời giải).\n\n"
+        "Điểm của các bài này được tính vào Bảng xếp hạng tuần.",
+    ),
+]
+
+
+def seed_discuss(admin_email: str) -> int:
+    with _connect() as conn:
+        row = conn.execute(
+            "SELECT id FROM users WHERE email = %s AND role = 'admin'", (admin_email.strip().lower(),)
+        ).fetchone()
+        if row is None:
+            raise SystemExit(f"no admin account with email {admin_email}")
+        added = 0
+        for category, title, body in SEED_POSTS:
+            exists = conn.execute("SELECT 1 FROM discuss_posts WHERE title = %s", (title,)).fetchone()
+            if exists:
+                continue
+            conn.execute(
+                "INSERT INTO discuss_posts (user_id, category, title, body) VALUES (%s, %s, %s, %s)",
+                (row[0], category, title, body),
+            )
+            added += 1
+        return added
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -70,7 +132,13 @@ def main(argv: list[str] | None = None) -> int:
     reset = sub.add_parser("set-password", help="reset a user's password")
     reset.add_argument("--email", required=True)
     reset.add_argument("--password")
+    seed = sub.add_parser("seed-discuss", help="add the starter Discuss posts (idempotent)")
+    seed.add_argument("--admin-email", required=True)
     args = parser.parse_args(argv)
+
+    if args.command == "seed-discuss":
+        print(f"added {seed_discuss(args.admin_email)} starter post(s)")
+        return 0
 
     password = _read_password(args.password)
     if args.command == "create-user":

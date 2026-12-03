@@ -1,0 +1,40 @@
+slug: sql-864-activation-rate-by-channel
+title: Activation Rate by Install Channel
+title_vi: Activation rate theo kênh cài đặt
+type: sql
+difficulty: medium
+tags:
+- kpi
+- activation
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  installs:
+    user_id: TEXT
+    channel: TEXT
+    install_date: DATE
+  events:
+    user_id: TEXT
+    event_name: TEXT
+    event_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

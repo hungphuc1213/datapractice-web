@@ -1,0 +1,7 @@
+slug: pandas-fundamentals
+title: "pandas Basics: Select, Filter & Sort"
+order: 101
+course: python
+description: "Series vs DataFrame, selecting columns, loc / iloc, boolean masks, isin, between, string filters, sorting, nlargest and new columns."
+title_vi: "pandas cơ bản: chọn, lọc & sắp xếp"
+description_vi: "Series và DataFrame, chọn cột, loc / iloc, boolean mask, isin, between, lọc chuỗi, sắp xếp, nlargest và tạo cột mới."

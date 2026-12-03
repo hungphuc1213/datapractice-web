@@ -1,0 +1,36 @@
+slug: python-737-best-voucher
+title: "Pick the Best Voucher"
+title_vi: "Chọn voucher có lợi nhất"
+type: python
+difficulty: hard
+tags:
+- conditions
+- max
+timeout_s: 5
+tables:
+  orders:
+    total: INTEGER
+    is_new: BOOLEAN
+    items: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: best_vouchers
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

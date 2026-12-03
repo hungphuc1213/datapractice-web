@@ -1,0 +1,39 @@
+slug: python-826-keyword-only-flags
+title: "Keyword-Only Flags"
+title_vi: "Tham số chỉ truyền theo tên (keyword-only)"
+type: python
+difficulty: medium
+tags:
+- keyword-only
+- functions
+timeout_s: 5
+tables:
+  customers:
+    base: INTEGER
+    member: BOOLEAN
+    student: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: run_prices
+    args:
+      customers: records
+    harness: "def run_prices(customers):\n    prices = [ticket_price(c[\"base\"], member=c[\"member\"], student=c[\"\
+      student\"]) for c in customers]\n    try:\n        ticket_price(90000, True)\n        keyword_only = False\n\
+      \    except TypeError:\n        keyword_only = True\n    return {\"prices\": prices, \"keyword_only\": keyword_only}\n"
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

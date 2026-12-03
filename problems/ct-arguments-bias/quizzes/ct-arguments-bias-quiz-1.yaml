@@ -1,0 +1,64 @@
+# problems/ct-arguments-bias/quizzes/ct-arguments-bias-quiz-1.yaml
+slug: ct-arguments-bias-quiz-1
+title: Arguments & biases
+title_vi: Lập luận & bias
+questions:
+- prompt: '''Conversion rose from 2.1% to 2.6%'' is which part of an argument?'
+  prompt_vi: '''Conversion tăng từ 2,1% lên 2,6%'' là phần nào của lập luận?'
+  options: &id001
+  - Claim
+  - Evidence
+  - Reasoning
+  - Recommendation
+  options_vi: *id001
+  answer: 1
+  explanation: Data supporting the claim is evidence.
+  explanation_vi: Dữ liệu hỗ trợ luận điểm là bằng chứng.
+- prompt: 'Studying only current loyal customers to learn why customers stay is:'
+  prompt_vi: 'Chỉ nghiên cứu khách trung thành hiện tại để hiểu vì sao khách ở lại là:'
+  options: &id002
+  - Confirmation bias
+  - Survivorship bias
+  - Anchoring bias
+  - Selection bias
+  options_vi: *id002
+  answer: 1
+  explanation: The churned customers (non-survivors) are missing.
+  explanation_vi: Thiếu nhóm đã rời bỏ (không sống sót).
+- prompt: 'Forecasting 20% growth simply because last year was 20% is:'
+  prompt_vi: 'Dự báo tăng 20% chỉ vì năm ngoái tăng 20% là:'
+  options: *id002
+  options_vi: *id002
+  answer: 2
+  explanation: Over-relying on the first number heard.
+  explanation_vi: Phụ thuộc quá mức vào con số nghe đầu tiên.
+- prompt: 'Ice-cream sales and drownings rise together. The best explanation:'
+  prompt_vi: 'Doanh số kem và số vụ đuối nước cùng tăng. Lời giải thích tốt nhất:'
+  options:
+  - Ice cream causes drowning
+  - A third factor (hot weather) drives both
+  - Drowning causes ice-cream sales
+  - Pure coincidence, ignore it
+  options_vi:
+  - Kem gây đuối nước
+  - Một yếu tố thứ ba (thời tiết nóng) tác động cả hai
+  - Đuối nước làm tăng doanh số kem
+  - Trùng hợp, bỏ qua
+  answer: 1
+  explanation: 'Correlation ≠ causation: look for confounders.'
+  explanation_vi: 'Tương quan ≠ nhân quả: tìm yếu tố gây nhiễu.'
+- prompt: 'The antidote to confirmation bias is:'
+  prompt_vi: 'Cách khắc phục confirmation bias là:'
+  options:
+  - Collect more data that supports you
+  - Write down what result would prove you wrong, then look for it
+  - Ask the CEO
+  - Use a bigger chart
+  options_vi:
+  - Thu thêm dữ liệu ủng hộ mình
+  - Viết ra kết quả nào sẽ chứng minh mình sai, rồi đi tìm nó
+  - Hỏi CEO
+  - Dùng biểu đồ to hơn
+  answer: 1
+  explanation: Actively seek disconfirming evidence.
+  explanation_vi: Chủ động tìm bằng chứng phản bác.

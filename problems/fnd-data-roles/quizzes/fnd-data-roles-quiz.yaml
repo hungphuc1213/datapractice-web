@@ -1,0 +1,80 @@
+# problems/fnd-data-roles/quizzes/fnd-data-roles-quiz.yaml
+slug: fnd-data-roles-quiz
+title: Who does what in data
+title_vi: Ai làm gì trong nghề data
+questions:
+- prompt: Payment success rate dropped. Who first checks whether the payment logs arrived complete in the warehouse?
+  prompt_vi: Tỷ lệ thanh toán thành công giảm. Ai là người đầu tiên kiểm tra log thanh toán đã về warehouse đầy đủ chưa?
+  options:
+  - Data Scientist
+  - BI Developer
+  - Data Engineer
+  - Business Analyst
+  options_vi:
+  - Data Scientist
+  - BI Developer
+  - Data Engineer
+  - Business Analyst
+  answer: 2
+  explanation: Data Engineers own pipelines; a broken pipeline can look exactly like a real drop.
+  explanation_vi: Data Engineer phụ trách pipeline; pipeline lỗi có thể trông y hệt sụt giảm thật.
+- prompt: '"Split the drop by bank and app version, find the cause and recommend a fix" is mainly the job of a…'
+  prompt_vi: '"Chia sụt giảm theo ngân hàng và phiên bản app, tìm nguyên nhân và đề xuất cách xử lý" chủ yếu là việc của…'
+  options:
+  - Data Engineer
+  - Data Analyst
+  - Business Analyst
+  - Data Scientist
+  options_vi:
+  - Data Engineer
+  - Data Analyst
+  - Business Analyst
+  - Data Scientist
+  answer: 1
+  explanation: Explaining what happened and why, then recommending an action, is the core of the DA role.
+  explanation_vi: Giải thích chuyện gì xảy ra, vì sao, rồi đề xuất hành động là cốt lõi của Data Analyst.
+- prompt: Writing requirements, process maps and acceptance criteria for the product team is typical of a…
+  prompt_vi: Viết tài liệu yêu cầu, sơ đồ quy trình và tiêu chí nghiệm thu cho team sản phẩm là việc điển hình của…
+  options:
+  - Data Engineer
+  - Data Scientist
+  - BI Developer
+  - Business Analyst
+  options_vi:
+  - Data Engineer
+  - Data Scientist
+  - BI Developer
+  - Business Analyst
+  answer: 3
+  explanation: A BA turns business needs into requirements and specifications.
+  explanation_vi: BA biến nhu cầu kinh doanh thành yêu cầu và đặc tả.
+- prompt: Building a model that predicts which transactions are likely to fail is closest to the work of a…
+  prompt_vi: Xây mô hình dự đoán giao dịch nào dễ thất bại gần nhất với công việc của…
+  options:
+  - Data Scientist
+  - BI Developer
+  - Data Analyst
+  - Business Analyst
+  options_vi:
+  - Data Scientist
+  - BI Developer
+  - Data Analyst
+  - Business Analyst
+  answer: 0
+  explanation: Prediction and automating decisions with models is the Data Scientist's focus.
+  explanation_vi: Dự báo và tự động hóa quyết định bằng mô hình là trọng tâm của Data Scientist.
+- prompt: Which skill is shared by almost every data role?
+  prompt_vi: Kỹ năng nào gần như mọi vai trò data đều cần?
+  options:
+  - Deep learning
+  - DAX
+  - Spark
+  - SQL
+  options_vi:
+  - Deep learning
+  - DAX
+  - Spark
+  - SQL
+  answer: 3
+  explanation: SQL is the common language for reading data across DA, BA, BI, DE and DS.
+  explanation_vi: SQL là ngôn ngữ chung để đọc dữ liệu ở DA, BA, BI, DE và DS.

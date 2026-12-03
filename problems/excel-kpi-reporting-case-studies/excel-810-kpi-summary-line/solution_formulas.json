@@ -1,0 +1,6 @@
+{
+  "A2": "=SUM(monthly!$D$2:$D$13)",
+  "B2": "=SUM(monthly!$D$11:$D$13)",
+  "C2": "=INDEX(monthly!$A$2:$A$13,MATCH(MAX(monthly!$D$2:$D$13),monthly!$D$2:$D$13,0))",
+  "D2": "=ROUND(SUM(monthly!$C$2:$C$13)/SUM(monthly!$B$2:$B$13),4)"
+}

@@ -1,0 +1,29 @@
+slug: python-207-fare-tier-np-select
+title: "Fare Tiers (np.select)"
+title_vi: "Phân hạng giá vé (np.select)"
+type: python
+difficulty: medium
+tags: [np-select, vectorized]
+timeout_s: 10
+tables:
+  flights:
+    flight_id: INTEGER
+    route_code: TEXT
+    flight_date: DATE
+    aircraft: TEXT
+    seats: INTEGER
+    passengers: INTEGER
+    revenue_usd: NUMERIC(12,2)
+    delay_min: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

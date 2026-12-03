@@ -1,0 +1,47 @@
+slug: excel-803-target-attainment
+title: "Target Attainment by Store"
+title_vi: "Tỷ lệ hoàn thành chỉ tiêu theo cửa hàng"
+type: excel
+difficulty: easy
+tags:
+- kpi
+- nested-if
+- boundaries
+timeout_s: 10
+tables:
+  stores:
+    store: TEXT
+    region: TEXT
+    revenue: NUMERIC(10,2)
+    target: NUMERIC(10,2)
+    cost: NUMERIC(10,2)
+    last_year_revenue: NUMERIC(10,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  - ROUND
+  target_cells:
+  - A1:C9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - reversed
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - strict_target
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - strict_close

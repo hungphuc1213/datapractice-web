@@ -1,0 +1,51 @@
+slug: excel-402-product-name-xlookup
+title: Product Name with XLOOKUP
+title_vi: Tên sản phẩm với XLOOKUP
+type: excel
+difficulty: easy
+tags:
+- xlookup
+- if-not-found
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    product_code: TEXT
+    qty: INTEGER
+    zone: TEXT
+    weight_band: TEXT
+    order_date: DATE
+  products:
+    product_code: TEXT
+    product_name: TEXT
+    category: TEXT
+    unit_price: NUMERIC(8,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - XLOOKUP
+  target_cells:
+  - A1:B21
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - wrong_return
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - no_if_not_found
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ranges_not_anchored

@@ -1,0 +1,80 @@
+# problems/groupby-split-apply-combine/quizzes/groupby-quiz-2.yaml
+slug: groupby-quiz-2
+title: transform, filter & idxmax
+title_vi: transform, filter & idxmax
+questions:
+- prompt: 'Each order''s share of its seller''s revenue:'
+  prompt_vi: 'Tỷ trọng của mỗi đơn trong doanh thu của seller đó:'
+  options:
+  - df.amount / df.groupby('seller').amount.sum()
+  - df.amount / df.groupby('seller').amount.transform('sum')
+  - df.amount / df.amount.sum()
+  - df.groupby('seller').amount.mean()
+  options_vi:
+  - df.amount / df.groupby('seller').amount.sum()
+  - df.amount / df.groupby('seller').amount.transform('sum')
+  - df.amount / df.amount.sum()
+  - df.groupby('seller').amount.mean()
+  answer: 1
+  explanation: transform keeps the original index, so the division lines up row by row.
+  explanation_vi: transform giữ index gốc nên phép chia khớp từng dòng.
+- prompt: 'Keep all orders of sellers with at least 3 orders:'
+  prompt_vi: 'Giữ mọi đơn của seller có ít nhất 3 đơn:'
+  options:
+  - 'df.groupby(''seller'').filter(lambda g: len(g) >= 3)'
+  - df.groupby('seller').size() >= 3
+  - df[df.seller.count() >= 3]
+  - df.groupby('seller').head(3)
+  options_vi:
+  - 'df.groupby(''seller'').filter(lambda g: len(g) >= 3)'
+  - df.groupby('seller').size() >= 3
+  - df[df.seller.count() >= 3]
+  - df.groupby('seller').head(3)
+  answer: 0
+  explanation: filter keeps or drops whole groups and returns the original rows. head(3) just takes 3 rows per seller.
+  explanation_vi: filter giữ/bỏ cả nhóm và trả về dòng gốc. head(3) chỉ lấy 3 dòng mỗi seller.
+- prompt: '`rev.groupby(''seller'').amount.idxmax()` returns…'
+  prompt_vi: '`rev.groupby(''seller'').amount.idxmax()` trả về…'
+  options:
+  - the maximum amount per seller
+  - the index label of the max row per seller
+  - the seller with most revenue
+  - a boolean mask
+  options_vi:
+  - amount lớn nhất mỗi seller
+  - nhãn index của dòng lớn nhất mỗi seller
+  - seller có doanh thu cao nhất
+  - boolean mask
+  answer: 1
+  explanation: Pass it to .loc to get the full rows.
+  explanation_vi: Đưa vào .loc để lấy nguyên dòng.
+- prompt: 'Top 2 categories per seller by revenue:'
+  prompt_vi: 'Top 2 category doanh thu cao nhất mỗi seller:'
+  options:
+  - rev.nlargest(2, 'amount')
+  - rev.sort_values(['seller','amount'], ascending=[True, False]).groupby('seller').head(2)
+  - rev.groupby('seller').max()
+  - rev.head(2)
+  options_vi:
+  - rev.nlargest(2, 'amount')
+  - rev.sort_values(['seller','amount'], ascending=[True, False]).groupby('seller').head(2)
+  - rev.groupby('seller').max()
+  - rev.head(2)
+  answer: 1
+  explanation: Sort within groups, then head(n) per group. nlargest alone gives the top 2 overall.
+  explanation_vi: Sắp trong nhóm rồi head(n) mỗi nhóm. nlargest đơn thuần cho top 2 toàn bảng.
+- prompt: 'Orders above their category average:'
+  prompt_vi: 'Đơn có amount cao hơn trung bình category của nó:'
+  options:
+  - df[df.amount > df.amount.mean()]
+  - df[df.amount > df.groupby('category').amount.transform('mean')]
+  - 'df.groupby(''category'').filter(lambda g: g.amount.mean())'
+  - df[df.groupby('category').amount.mean()]
+  options_vi:
+  - df[df.amount > df.amount.mean()]
+  - df[df.amount > df.groupby('category').amount.transform('mean')]
+  - 'df.groupby(''category'').filter(lambda g: g.amount.mean())'
+  - df[df.groupby('category').amount.mean()]
+  answer: 1
+  explanation: Compare each row to its own group's mean, aligned with transform.
+  explanation_vi: So từng dòng với trung bình của chính nhóm nó, căn chỉnh bằng transform.

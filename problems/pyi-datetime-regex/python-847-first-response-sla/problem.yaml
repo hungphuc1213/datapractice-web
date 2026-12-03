@@ -1,0 +1,36 @@
+slug: python-847-first-response-sla
+title: "First-Response SLA Report"
+title_vi: "Báo cáo SLA phản hồi đầu tiên"
+type: python
+difficulty: hard
+tags:
+- datetime
+- case
+timeout_s: 5
+tables:
+  messages:
+    ticket: TEXT
+    sender: TEXT
+    sent_at: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: sla_report
+    args:
+      messages: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

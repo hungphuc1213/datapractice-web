@@ -1,0 +1,37 @@
+slug: python-755-merge-two-catalogs
+title: "Merge Two Catalogs"
+title_vi: "Gộp hai danh mục sản phẩm"
+type: python
+difficulty: medium
+tags:
+- lists
+- dedupe
+timeout_s: 5
+tables:
+  store_a:
+    title: TEXT
+  store_b:
+    title: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: merge_catalogs
+    args:
+      store_a: list
+      store_b: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

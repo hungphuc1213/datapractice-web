@@ -1,0 +1,37 @@
+slug: python-765-returning-customers
+title: "Returning, New and Lost Customers"
+title_vi: "Khách quay lại, khách mới và khách rời bỏ"
+type: python
+difficulty: medium
+tags:
+- sets
+- set-operations
+timeout_s: 5
+tables:
+  march:
+    customer_id: TEXT
+  april:
+    customer_id: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: customer_flow
+    args:
+      march: list
+      april: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

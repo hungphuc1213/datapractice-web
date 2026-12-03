@@ -1,0 +1,8 @@
+# problems/pyi-errors/topic.yaml
+slug: pyi-errors
+title: Errors & Data Validation
+order: 803
+course: pyi
+description: try / except / else, catching the right exception, raising errors, custom exceptions and validating input rows.
+title_vi: Lỗi & kiểm tra dữ liệu
+description_vi: try / except / else, bắt đúng exception, raise lỗi, exception tự định nghĩa và kiểm tra dữ liệu đầu vào.

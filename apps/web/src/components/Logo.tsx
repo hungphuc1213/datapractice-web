@@ -1,15 +1,23 @@
 // apps/web/src/components/Logo.tsx
+// LYDATA logo (public/brand/lydata-logo-v3.svg: mark + wordmark + "FROM DATA TO IMPACT", white/grey artwork
+// on a transparent background). On light surfaces it is inverted to dark; on dark surfaces (dark mode,
+// `dark` prop) it stays white.
 import Link from "next/link";
-import { Database } from "lucide-react";
+import clsx from "clsx";
 import { BRAND } from "@/lib/format";
 
-export function Logo() {
+export function Logo({ dark = false, className }: { dark?: boolean; className?: string }) {
   return (
-    <Link href="/problems" className="flex items-center gap-2 text-[19px] font-bold tracking-tight text-slate-900">
-      <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-white">
-        <Database className="h-4 w-4" strokeWidth={2.5} />
-      </span>
-      {BRAND}
+    <Link href="/courses" className="flex shrink-0 items-center" aria-label={BRAND}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed */}
+      <img
+        src="/brand/lydata-logo-v3.svg"
+        alt={BRAND}
+        width={120}
+        height={40}
+        className={clsx("h-10 w-auto select-none", !dark && "invert dark:invert-0", className)}
+        draggable={false}
+      />
     </Link>
   );
 }

@@ -1,0 +1,42 @@
+order_id,customer,city,category,product,qty,price,status,order_date
+O0001,K004," Hn",living,Desk Lamp,2,710000,completed,2026-03-20
+O0002,K002,HCM,kitchen,Rice Cooker,4,960000,cancelled,2026-03-18
+O0003,K005,HN,bathroom,Bath Towel,4,470000,returned,2026-01-25
+O0004,K010,HCM,kitchen,Knife Set,2,740000,completed,2026-04-09
+O0005,K015,"dn ",kitchen,Glass Jar,4,100000,completed,2026-02-26
+O0006,K018,"dn ",kitchen,Rice Cooker,2,1170000,"Completed ",2026-03-04
+O0007,K001,hn,kitchen,Knife Set,4,750000,"Completed ",2026-02-21
+O0008,K004,hcm,living,Wall Clock,3,870000,completed,2026-01-01
+O0009,K016,hcm,storage,Storage Box,2,1060000,"Completed ",2026-03-03
+O0010,K003,hcm,living,Wall Clock,4,930000,cancelled,2026-01-14
+O0011,K012,HCM,bathroom,Bath Towel,3,430000,completed,2026-02-18
+O0012,K004,DN,kitchen,Glass Jar,3,820000,returned,2026-03-16
+O0013,K002," Hn",bathroom,Bath Towel,3,780000,completed,2026-04-14
+O0014,K006,"dn ",living,Cushion,1,750000,completed,2026-04-06
+O0015,K014,"Hcm ",living,Desk Lamp,1,710000,returned,2026-03-27
+O0016,K011,hcm,bathroom,Shower Rack,3,860000,completed,2026-03-27
+O0017,K006,"dn ",kitchen,Glass Jar,2,n/a,cancelled,2026-04-01
+O0018,K003," HCM",living,Cushion,3,420000,cancelled,2026-01-25
+O0019,K006,hn,kitchen,Rice Cooker,2,480000,completed,2026-01-02
+O0020,K001,DN,living,Wall Clock,3,970000,"Completed ",2026-04-03
+O0021,K002,HCM,bathroom,Bath Towel,4,820000,returned,2026-02-04
+O0022,K017,"dn ",bathroom,Shower Rack,3,1140000,"Completed ",2026-01-25
+O0023,K016,hcm,living,Desk Lamp,2,730000,"Completed ",2026-03-20
+O0024,K014,DN,storage,Storage Box,3,100000,cancelled,2026-04-05
+O0025,K001,hcm,kitchen,Knife Set,4,730000,completed,2026-03-15
+O0026,K003,"dn ",kitchen,Glass Jar,3,400000,cancelled,2026-01-12
+O0027,K015,HN,bathroom,Shower Rack,1,820000,completed,2026-02-26
+O0028,K006,"Hcm ",living,Desk Lamp,4,310000,"Completed ",2026-03-06
+O0029,K004,"dn ",living,Cushion,1,260000,completed,2026-02-15
+O0030,K012," Hn",kitchen,Rice Cooker,1,440000,completed,2026-03-05
+O0031,K010,"dn ",kitchen,Knife Set,1,800000,completed,2026-03-07
+O0032,K002,hcm,kitchen,Glass Jar,2,750000,"Completed ",2026-01-20
+O0033,K015," HCM",living,Cushion,2,330000,returned,2026-02-19
+O0034,K016,"dn ",bathroom,Shower Rack,2,830000,completed,2026-02-16
+O0035,K015,DN,kitchen,Glass Jar,1,1110000,"Completed ",2026-02-16
+O0036,K005,HCM,living,Cushion,4,300000,cancelled,2026-03-25
+O0037,K001," Hn",bathroom,Bath Towel,1,470000,"Completed ",2026-03-14
+O0038,K009,HCM,bathroom,Bath Towel,3,950000,"Completed ",2026-03-18
+O0039,K016,hn,storage,Storage Box,4,990000,completed,2026-01-26
+O0040,K016,HCM,living,Cushion,2,440000,returned,2026-03-09
+O0041,K008,DN,bathroom,Shower Rack,3,440000,cancelled,2026-04-24

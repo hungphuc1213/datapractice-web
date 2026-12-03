@@ -1,0 +1,25 @@
+slug: python-951-voucher-expected-profit
+title: "Expected Profit of Each Voucher Campaign"
+title_vi: "Lợi nhuận kỳ vọng của từng chiến dịch voucher"
+type: python
+difficulty: hard
+tags: [expected-value, random-variable, groupby]
+timeout_s: 10
+tables:
+  outcomes:
+    campaign: TEXT
+    outcome: TEXT
+    probability: NUMERIC
+    profit: NUMERIC
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

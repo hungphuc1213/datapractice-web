@@ -46,6 +46,23 @@ Thử end-to-end: http://localhost:8000/docs → `POST /api/auth/login` → `POS
 `{"problem_slug": "sql-001-...", "code": "SELECT ...", "mode": "run"}` → lấy `id` →
 `GET /api/submissions/{id}` đến khi `status` = `done`.
 
+## Chạy bằng Docker (khi Windows chặn thư viện Python)
+
+Trên máy có Application Control / Smart App Control, Windows có thể chặn DLL của `psycopg_binary`
+(lỗi `An Application Control policy has blocked this file`). Khi đó chạy API, worker và các script
+Python trong container Linux (cấu hình sẵn trong `docker-compose.yml`):
+
+```powershell
+docker compose up -d --build api worker                                   # API :8000 + worker
+docker compose run --rm -w /repo/apps/api tools alembic upgrade head      # migrate DB
+docker compose run --rm tools python scripts/sync_problems.py problems/ --db
+docker compose logs -f api worker                                          # xem log
+```
+
+Worker trong container tạo sandbox qua Docker socket. File của job nằm trong volume `practice-jobs`,
+mỗi sandbox chỉ mount đúng thư mục con của job đó (`VolumeOptions.Subpath`, cần Docker Engine ≥ 26).
+VS Code: **Terminal → Run Task** → `dev: all`, `db: migrate + sync problems`.
+
 ## Test
 
 ```powershell

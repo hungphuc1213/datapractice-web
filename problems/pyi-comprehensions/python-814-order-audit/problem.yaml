@@ -1,0 +1,36 @@
+slug: python-814-order-audit
+title: "Order Audit With any / all"
+title_vi: "Kiểm tra đơn hàng với any / all"
+type: python
+difficulty: medium
+tags:
+- any-all
+- comprehension
+timeout_s: 5
+tables:
+  orders:
+    order_id: TEXT
+    paid: BOOLEAN
+    shipped: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: audit
+    args:
+      orders: records
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,46 @@
+slug: excel-409-most-and-least-expensive
+title: Most and Least Expensive Products
+title_vi: Sản phẩm đắt nhất và rẻ nhất
+type: excel
+difficulty: medium
+tags:
+- index
+- match
+- max
+- min
+timeout_s: 10
+tables:
+  products:
+    product_code: TEXT
+    product_name: TEXT
+    category: TEXT
+    unit_price: NUMERIC(8,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - INDEX
+  - MATCH
+  target_cells:
+  - A1:C2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - max_as_position
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - index_misaligned
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - max_for_cheapest

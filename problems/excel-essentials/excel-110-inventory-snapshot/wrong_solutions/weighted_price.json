@@ -1,0 +1,8 @@
+{
+  "bug": "Weights the average price by stock -> avg_unit_price is the simple average of the price list",
+  "bug_vi": "Lấy trung bình giá có trọng số theo tồn kho -> avg_unit_price là trung bình cộng của bảng giá",
+  "A2": "=SUM(products!F2:F11)",
+  "B2": "=SUMPRODUCT(products!F2:F11,products!D2:D11)",
+  "C2": "=ROUND(SUMPRODUCT(products!F2:F11,products!E2:E11)/SUM(products!F2:F11),2)",
+  "D2": "=ROUND(B2/A2,2)"
+}

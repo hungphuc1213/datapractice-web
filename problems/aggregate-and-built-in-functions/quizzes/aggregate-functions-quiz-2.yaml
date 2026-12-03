@@ -1,0 +1,83 @@
+# problems/aggregate-and-built-in-functions/quizzes/aggregate-functions-quiz-2.yaml
+slug: aggregate-functions-quiz-2
+title: CASE, text & date functions
+title_vi: CASE, hàm chuỗi & ngày tháng
+questions:
+- prompt: distance = 5. `CASE WHEN distance < 5 THEN 'short' WHEN distance < 10 THEN 'medium' ELSE 'long' END` gives…
+  prompt_vi: distance = 5. `CASE WHEN distance < 5 THEN 'short' WHEN distance < 10 THEN 'medium' ELSE 'long' END`
+    cho ra…
+  options:
+  - short
+  - medium
+  - long
+  - 'NULL'
+  options_vi:
+  - short
+  - medium
+  - long
+  - 'NULL'
+  answer: 1
+  explanation: '5 < 5 is false, 5 < 10 is true: the first true branch wins.'
+  explanation_vi: '5 < 5 sai, 5 < 10 đúng: nhánh đúng đầu tiên thắng.'
+- prompt: Which expression counts cancelled trips per city in one row?
+  prompt_vi: Biểu thức nào đếm số chuyến cancelled của mỗi city trên một dòng?
+  options:
+  - COUNT(status = 'cancelled')
+  - SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)
+  - COUNT(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)
+  - MAX(status = 'cancelled')
+  options_vi:
+  - COUNT(status = 'cancelled')
+  - SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)
+  - COUNT(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)
+  - MAX(status = 'cancelled')
+  answer: 1
+  explanation: COUNT counts every non-NULL value, including false and 0, so it returns all rows. SUM of 1/0 counts
+    matches (or COUNT(*) FILTER (WHERE …)).
+  explanation_vi: COUNT đếm mọi giá trị khác NULL, kể cả false và 0, nên ra tổng số dòng. SUM của 1/0 mới đếm đúng
+    (hoặc COUNT(*) FILTER (WHERE …)).
+- prompt: '''Hanoi '', ''hanoi'' and ''HANOI'' should be one group. Group by…'
+  prompt_vi: '''Hanoi '', ''hanoi'' và ''HANOI'' phải vào một nhóm. Gom theo…'
+  options:
+  - city
+  - TRIM(city)
+  - LOWER(TRIM(city))
+  - LENGTH(city)
+  options_vi:
+  - city
+  - TRIM(city)
+  - LOWER(TRIM(city))
+  - LENGTH(city)
+  answer: 2
+  explanation: TRIM removes the spaces, LOWER unifies the case.
+  explanation_vi: TRIM bỏ khoảng trắng, LOWER thống nhất chữ hoa/thường.
+- prompt: DATE_TRUNC('month', TIMESTAMP '2026-03-17 10:00') returns…
+  prompt_vi: DATE_TRUNC('month', TIMESTAMP '2026-03-17 10:00') trả về…
+  options:
+  - '3'
+  - 2026-03-01 00:00
+  - 2026-03-31 23:59
+  - '''March'''
+  options_vi:
+  - '3'
+  - 2026-03-01 00:00
+  - 2026-03-31 23:59
+  - '''March'''
+  answer: 1
+  explanation: DATE_TRUNC rounds down to the start of the period. EXTRACT(MONTH …) would return 3.
+  explanation_vi: DATE_TRUNC làm tròn xuống đầu kỳ. EXTRACT(MONTH …) mới trả về 3.
+- prompt: Why write `SUM(fare) / NULLIF(SUM(distance_km), 0)`?
+  prompt_vi: Vì sao viết `SUM(fare) / NULLIF(SUM(distance_km), 0)`?
+  options:
+  - To round the result
+  - To return NULL instead of a division-by-zero error
+  - To skip NULL fares
+  - To cast to numeric
+  options_vi:
+  - Để làm tròn kết quả
+  - Để ra NULL thay vì lỗi chia cho 0
+  - Để bỏ qua fare NULL
+  - Để ép kiểu numeric
+  answer: 1
+  explanation: NULLIF(x, 0) turns 0 into NULL, and anything / NULL is NULL.
+  explanation_vi: NULLIF(x, 0) biến 0 thành NULL, và mọi số / NULL đều là NULL.

@@ -1,0 +1,68 @@
+# problems/excel-dynamic-arrays/quizzes/excel-dynamic-arrays-quiz-2.yaml
+slug: excel-dynamic-arrays-quiz-2
+title: SORTBY, TAKE, SEQUENCE & LET
+title_vi: SORTBY, TAKE, SEQUENCE & LET
+questions:
+- prompt: You want order IDs sorted by city, but the city must not appear in the result. Which function?
+  prompt_vi: Bạn muốn mã đơn sắp theo thành phố, nhưng thành phố không được xuất hiện trong kết quả. Dùng hàm nào?
+  options: &id001
+  - SORT
+  - SORTBY
+  - UNIQUE
+  - FILTER
+  options_vi: *id001
+  answer: 1
+  explanation: SORTBY sorts by ranges outside the returned array.
+  explanation_vi: SORTBY sắp theo các vùng nằm ngoài mảng được trả về.
+- prompt: Which formula returns the 3 biggest orders by amount (column 5)?
+  prompt_vi: Công thức nào trả về 3 đơn lớn nhất theo số tiền (cột 5)?
+  options: &id002
+  - =SORT(TAKE(A2:E21,3),5,-1)
+  - =TAKE(SORT(A2:E21,5,-1),3)
+  - =TAKE(A2:E21,3)
+  - =SORT(A2:E21,5,-1,3)
+  options_vi: *id002
+  answer: 1
+  explanation: 'Sort first, then cut: the inner function runs first.'
+  explanation_vi: 'Sắp trước rồi cắt: hàm bên trong chạy trước.'
+- prompt: settings!D2 holds 2026-10-03. What does =SEQUENCE(3,1,settings!D2,1) return (as dates)?
+  prompt_vi: settings!D2 chứa 2026-10-03. =SEQUENCE(3,1,settings!D2,1) trả về gì (hiển thị dạng ngày)?
+  options:
+  - 1, 2, 3
+  - Oct 3, Oct 4, Oct 5
+  - Oct 3, Oct 3, Oct 3
+  - Oct 3, Nov 3, Dec 3
+  options_vi:
+  - 1, 2, 3
+  - 3/10, 4/10, 5/10
+  - 3/10, 3/10, 3/10
+  - 3/10, 3/11, 3/12
+  answer: 1
+  explanation: 'Dates are numbers: start at the date, step 1 day.'
+  explanation_vi: 'Ngày là số: bắt đầu từ ngày đó, mỗi bước 1 ngày.'
+- prompt: Which A2 formula builds an event list (A→Z) with one total per event next to it, in one formula?
+  prompt_vi: Công thức nào ở A2 dựng danh sách sự kiện (A→Z) kèm mỗi sự kiện một tổng bên cạnh, trong một công thức?
+  options: &id003
+  - =LET(e,SORT(UNIQUE(B2:B21)),HSTACK(e,SUMIFS(E2:E21,B2:B21,e)))
+  - =HSTACK(SORT(UNIQUE(B2:B21)),SUMIFS(E2:E21,B2:B21,UNIQUE(B2:B21)))
+  - =SORT(UNIQUE(B2:B21))&SUMIFS(E2:E21,B2:B21,B2)
+  - =LET(e,UNIQUE(B2:B21),SUMIFS(E2:E21,B2:B21,e))
+  options_vi: *id003
+  answer: 0
+  explanation: The totals are computed on the same sorted list e, then HSTACK puts the two columns side by side. Option 2 sums an unsorted list, so totals no longer match their events.
+  explanation_vi: Tổng được tính trên chính danh sách đã sắp e, rồi HSTACK đặt hai cột cạnh nhau. Phương án 2 tính trên danh sách chưa sắp nên tổng không khớp sự kiện.
+- prompt: What is the main benefit of LET?
+  prompt_vi: Lợi ích chính của LET là gì?
+  options:
+  - It makes formulas spill
+  - It names an intermediate result so it is written and computed once
+  - It replaces FILTER
+  - 'It fixes #SPILL! errors'
+  options_vi:
+  - Nó làm công thức tràn
+  - Nó đặt tên cho kết quả trung gian để chỉ viết và tính một lần
+  - Nó thay thế FILTER
+  - 'Nó sửa lỗi #SPILL!'
+  answer: 1
+  explanation: LET shortens long formulas and avoids repeating the same sub-expression.
+  explanation_vi: LET làm công thức dài ngắn lại và tránh lặp cùng một biểu thức con.

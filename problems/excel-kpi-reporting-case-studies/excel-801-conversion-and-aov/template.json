@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "conversion",
+    "C1": "aov"
+  },
+  "editable": [
+    "A2:C13"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

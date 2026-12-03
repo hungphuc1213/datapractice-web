@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "brand_revenue",
+    "B1": "brand_orders"
+  },
+  "editable": [
+    "A2:B2"
+  ],
+  "columns": {
+    "A": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

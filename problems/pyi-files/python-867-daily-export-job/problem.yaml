@@ -1,0 +1,35 @@
+slug: python-867-daily-export-job
+title: "Daily Export Job"
+title_vi: "Job xuất dữ liệu hằng ngày"
+type: python
+difficulty: hard
+tags:
+- json
+- pagination
+- case
+timeout_s: 5
+tables:
+  pages_json:
+    pages_json: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: daily_csv
+    args:
+      pages_json: scalar
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

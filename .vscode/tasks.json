@@ -1,0 +1,70 @@
+{
+    // Terminal -> Run Task... : run the local stack without typing commands.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "debug: check psycopg",
+            "type": "process",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["-c", "import traceback,sys\ntry:\n import psycopg; print('psycopg OK', psycopg.pq.__impl__, sys.executable)\nexcept Exception:\n traceback.print_exc()"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "db: migrate",
+            "type": "process",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["-m", "alembic", "upgrade", "head"],
+            "options": { "cwd": "${workspaceFolder}\\apps\\api" },
+            "problemMatcher": []
+        },
+        {
+            "label": "db: migrate + sync problems",
+            "dependsOrder": "sequence",
+            "dependsOn": ["db: migrate", "sync: problems -> DB"],
+            "problemMatcher": []
+        },
+        {
+            "label": "sync: problems -> DB",
+            "type": "process",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["scripts/sync_problems.py", "problems/", "--db"],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": { "GRADER_PG_DSN": "postgresql://grader:grader@localhost:5433/postgres" }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "dev: api",
+            "type": "process",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["-m", "uvicorn", "app.main:app", "--reload"],
+            "options": { "cwd": "${workspaceFolder}\\apps\\api" },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "dev: worker",
+            "type": "process",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+            "args": ["-m", "arq", "worker.main.WorkerSettings"],
+            "options": { "cwd": "${workspaceFolder}\\apps\\worker" },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "dev: web",
+            "type": "shell",
+            "command": "npm.cmd run dev",
+            "options": { "cwd": "${workspaceFolder}\\apps\\web" },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "dev: all",
+            "dependsOn": ["dev: api", "dev: worker", "dev: web"],
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,72 @@
+# problems/story-insight-to-action/quizzes/story-insight-to-action-quiz-2.yaml
+slug: story-insight-to-action-quiz-2
+title: 'Practice: conclusions and recommendations'
+title_vi: 'Luyện tập: kết luận và đề xuất'
+questions:
+- prompt: '"Push-acquired players churn at 60% vs 21% for banner players (n = 120 and 140)."'
+  prompt_vi: '"Người chơi từ push rời bỏ 60% so với 21% người chơi từ banner (n = 120 và 140)."'
+  options:
+  - Conclusion
+  - Hypothesis
+  options_vi:
+  - Kết luận
+  - Giả thuyết
+  answer: 0
+  explanation: Supported by the data you have.
+  explanation_vi: Được dữ liệu hiện có hỗ trợ.
+- prompt: '"The new level design is probably too hard." (no data yet)'
+  prompt_vi: '"Thiết kế level mới có lẽ quá khó." (chưa có dữ liệu)'
+  options:
+  - Conclusion
+  - Hypothesis
+  options_vi:
+  - Kết luận
+  - Giả thuyết
+  answer: 1
+  explanation: 'The correct answer is: Hypothesis.'
+  explanation_vi: 'Đáp án đúng: Giả thuyết.'
+- prompt: Which recommendation is specific and measurable?
+  prompt_vi: Đề xuất nào cụ thể và đo được?
+  options:
+  - Improve onboarding.
+  - 'Growth team: shorten levels 1-4 by 15 July; success = early churn below 45% by end of August.'
+  - Think about churn.
+  - Be more customer-centric.
+  options_vi:
+  - Cải thiện onboarding.
+  - 'Team Growth: rút ngắn level 1-4 trước 15/7; thành công = churn nhóm đầu dưới 45% vào cuối tháng 8.'
+  - Suy nghĩ về churn.
+  - Lấy khách hàng làm trung tâm hơn.
+  answer: 1
+  explanation: 'The correct answer is: Growth team: shorten levels 1-4 by 15 July; success = early churn below 45% by end of August..'
+  explanation_vi: 'Đáp án đúng: Team Growth: rút ngắn level 1-4 trước 15/7; thành công = churn nhóm đầu dưới 45% vào cuối tháng 8..'
+- prompt: '"Rewrite the push copy for new players" belongs to which team?'
+  prompt_vi: '"Viết lại nội dung push cho người chơi mới" thuộc team nào?'
+  options:
+  - Growth / CRM
+  - Finance
+  - Legal
+  - Data engineering
+  options_vi:
+  - Growth / CRM
+  - Tài chính
+  - Pháp chế
+  - Data engineering
+  answer: 0
+  explanation: 'The correct answer is: Growth / CRM.'
+  explanation_vi: 'Đáp án đúng: Growth / CRM.'
+- prompt: '"Fix the crash on level 3 on Android 10" belongs to:'
+  prompt_vi: '"Sửa lỗi crash ở level 3 trên Android 10" thuộc team:'
+  options:
+  - Marketing
+  - Engineering
+  - Finance
+  - HR
+  options_vi:
+  - Marketing
+  - Kỹ thuật
+  - Tài chính
+  - Nhân sự
+  answer: 1
+  explanation: 'The correct answer is: Engineering.'
+  explanation_vi: 'Đáp án đúng: Kỹ thuật.'

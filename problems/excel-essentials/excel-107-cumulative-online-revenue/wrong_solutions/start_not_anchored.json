@@ -1,0 +1,20 @@
+{
+  "bug": "Does not anchor the start (B2:B2) -> after filling down each row sums only its own week",
+  "bug_vi": "Không khóa điểm đầu (B2:B2) -> khi kéo xuống, mỗi dòng chỉ cộng tuần của chính nó",
+  "A2": "=weekly_sales!A2",
+  "B2": "=SUM(weekly_sales!B2:B2)",
+  "A3": "=weekly_sales!A3",
+  "B3": "=SUM(weekly_sales!B3:B3)",
+  "A4": "=weekly_sales!A4",
+  "B4": "=SUM(weekly_sales!B4:B4)",
+  "A5": "=weekly_sales!A5",
+  "B5": "=SUM(weekly_sales!B5:B5)",
+  "A6": "=weekly_sales!A6",
+  "B6": "=SUM(weekly_sales!B6:B6)",
+  "A7": "=weekly_sales!A7",
+  "B7": "=SUM(weekly_sales!B7:B7)",
+  "A8": "=weekly_sales!A8",
+  "B8": "=SUM(weekly_sales!B8:B8)",
+  "A9": "=weekly_sales!A9",
+  "B9": "=SUM(weekly_sales!B9:B9)"
+}

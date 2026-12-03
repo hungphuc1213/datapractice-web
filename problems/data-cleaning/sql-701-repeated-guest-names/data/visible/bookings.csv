@@ -1,0 +1,21 @@
+booking_id,guest_id,guest_name,nationality,hotel_id,booking_status,nightly_rate,check_in,created_at
+1,501,Linh Pham,Vietnam,1,Confirmed,85,2025-03-07,2025-02-10 09:15:00
+2,502,jae-won choi,"Korea, South",2,CONFIRMED ,120,07/03/2025,2025-02-11 10:02:00
+3,503,  Aiko Tanaka ,Japan,3,confirm,95,2025.03.08,2025-02-12 18:30:00
+4,501,LINH PHAM,Viet Nam,4,Canceled,-85,9 Mar 2025,2025-02-13 20:00:00
+5,504,, vietnam ,2,cancelled,,TBD,2025-02-14 21:10:00
+6,505,   ,KR,3,No-Show,0,2025-02-30,2025-02-15 11:00:00
+7,502,Jae-won Choi,South Korea,5,no show,140,,2025-02-15 12:45:00
+8,506,marco bellini,VN,1, Confirmed,70,2025-03-11,2025-02-16 14:00:00
+9,503,Aiko Tanaka,Thailand,2,,110,11/03/2025,2025-02-12 18:30:00
+10,507,Sofia Reyes,japan,5,on hold,150,2025-03-12 ,2025-02-17 09:00:00
+11,,walk-in guest,Vietnam,1,Confirmed,60,  ,2025-02-17 10:00:00
+12,506,Marco Bellini,Vietnam,1,Confirmed,70,2025-03-11,2025-02-05 08:00:00
+13,508,Noor Haddad,Italia,2,confirmed,120,14 mar 2025,2025-02-18 19:00:00
+14,508,Noor Haddad,Italia,2,confirmed,120,14 mar 2025,2025-02-18 19:00:05
+15,504,, vietnam ,2,cancelled,,TBD,2025-02-14 21:11:00
+16,509,Chloe Park,K.R.,3,Confirmed,95,29/02/2024,2024-01-20 20:00:00
+17,510,Tomas Novak,   ,4,Confirm,130,Mar 15 2025,2025-02-19 17:20:00
+18,505,Hana Sato,jp,3,No-show,100,2025-13-01,2025-02-20 13:00:00
+19,507,sofia reyes,Japan,5,on hold,150,2025-03-12,2025-02-17 09:00:30
+20,511,Omar Diallo,Republic of Korea,5,CHECKED-OUT,-150,31/04/2025,2025-02-21 21:45:00

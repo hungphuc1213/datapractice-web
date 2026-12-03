@@ -1,0 +1,6 @@
+{
+  "B2": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A2,sales!$J$2:$J$31,\"No\")/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)",
+  "B3": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A3,sales!$J$2:$J$31,\"No\")/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)",
+  "B4": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A4,sales!$J$2:$J$31,\"No\")/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)",
+  "B5": "=ROUND(SUMIFS(sales!$H$2:$H$31,sales!$C$2:$C$31,$A5,sales!$J$2:$J$31,\"No\")/SUMIFS(sales!$H$2:$H$31,sales!$J$2:$J$31,\"No\"),4)"
+}

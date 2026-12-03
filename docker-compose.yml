@@ -1,6 +1,8 @@
-# docker-compose.yml — local infrastructure only.
+# docker-compose.yml — local development.
 # postgres = app database (apps/api, worker); grader-postgres = scratch server for running SQL locally.
-# api, web and worker services will be added in later phases (apps/api, apps/web, apps/worker).
+# api + worker = Python services in Linux containers; tools = one-off Python commands (profile "tools"):
+#   docker compose run --rm tools python scripts/sync_problems.py problems/ --db
+#   docker compose run --rm -w /repo/apps/api tools alembic upgrade head
 name: practice
 
 services:
@@ -50,6 +52,82 @@ services:
       timeout: 3s
       retries: 10
 
+  # API (apps/api) on http://localhost:8000. The web (apps/web, npm run dev) proxies /api/* here.
+  api:
+    image: practice-worker:dev
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://practice:practice@postgres:5432/practice
+      REDIS_URL: redis://redis:6379/0
+      PUBLIC_DATA_DIR: /public
+      # Sign in with Google / GitHub: set these in the repo .env (empty = button disabled).
+      # Public site (docs/deploy-public.md): PUBLIC_BASE_URL=https://<project>.vercel.app and COOKIE_SECURE=true.
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3100}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      # "Query to insight" AI feedback (empty = insights are saved, learners use the self-check rubric).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      INSIGHT_MODEL: ${INSIGHT_MODEL:-claude-haiku-5-5}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./build/practice-public:/public:ro
+    restart: unless-stopped
+
+  # Grading worker (apps/worker). Starts one sandbox container per test through the Docker socket.
+  # Job files live in the named volume `practice-jobs`; each sandbox mounts only its own sub-paths.
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    image: practice-worker:dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://practice:practice@postgres:5432/practice
+      REDIS_URL: redis://redis:6379/0
+      GRADING_DATA_DIR: /grading
+      SANDBOX_VOLUME: practice-jobs
+      SANDBOX_VOLUME_ROOT: /jobs
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - jobs:/jobs
+      - ./build/practice-grading:/grading:ro
+    restart: unless-stopped
+
+  # One-off Python commands with the repo mounted at /repo (same image as the worker).
+  tools:
+    image: practice-worker:dev
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    profiles: ["tools"]
+    working_dir: /repo
+    depends_on:
+      postgres:
+        condition: service_healthy
+      grader-postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://practice:practice@postgres:5432/practice
+      GRADER_PG_DSN: postgresql://grader:grader@grader-postgres:5432/postgres
+    volumes:
+      - .:/repo
+
   minio:
     image: minio/minio:latest
     command: server /data --console-address ":9001"
@@ -81,6 +159,20 @@ services:
       "
     restart: "no"
 
+
+  # Public HTTPS address for the API while it runs on this computer (docs/deploy-public.md).
+  # Cloudflare "quick tunnel": free, no account; the https://<random>.trycloudflare.com address changes
+  # every time this container restarts. Started only by scripts/go_public.cmd (profile "public").
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "--url", "http://api:8000"]
+    depends_on:
+      - api
+    profiles: ["public"]
+    restart: unless-stopped
+
 volumes:
   pgdata:
   miniodata:
+  jobs:
+    name: practice-jobs   # fixed name: the worker passes it to the sandbox containers

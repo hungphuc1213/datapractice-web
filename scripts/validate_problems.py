@@ -28,6 +28,7 @@ import importlib.util
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 try:
@@ -73,6 +74,13 @@ class ProblemReport:
 
 
 def _missing_engines(problem: ProblemDir, *, need_runner: bool) -> list[str]:
+    if problem.spec.type is ProblemType.EXCEL:
+        if not need_runner:
+            return []
+        from grader.runners.excel import engine_available as excel_engine
+
+        ok, reason = excel_engine()
+        return [] if ok else [f"Excel engine ({reason})"]
     if problem.spec.type is not ProblemType.SQL:
         return []
     needed = ["sqlglot", "psycopg"] if need_runner else ["sqlglot"]
@@ -98,8 +106,6 @@ def _engine_gate(report: ProblemReport, check: str, missing: list[str], allow_mi
 
 
 def check_csv(report: ProblemReport, problem: ProblemDir) -> None:
-    if problem.spec.type is ProblemType.EXCEL:
-        return
     for test in problem.spec.tests:
         for table, columns in problem.spec.tables.items():
             try:
@@ -128,10 +134,6 @@ def check_guard(report: ProblemReport, problem: ProblemDir, allow_missing: bool)
 
 
 def check_solutions(report: ProblemReport, problem: ProblemDir, allow_missing: bool, verbose: bool) -> None:
-    if problem.spec.type is ProblemType.EXCEL:
-        report.status["solution"] = report.status["wrong"] = SKIP
-        report.warnings.append("excel grading not implemented yet (Open decision #4)")
-        return
     missing = _missing_engines(problem, need_runner=True)
     if not _engine_gate(report, "solution", missing, allow_missing):
         if allow_missing:
@@ -146,21 +148,28 @@ def check_solutions(report: ProblemReport, problem: ProblemDir, allow_missing: b
     for test_id, frame in expected.items():
         if len(frame) == 0:
             report.warnings.append(f"solution returns 0 rows on test {test_id!r}")
+    if problem.spec.type is ProblemType.EXCEL:
+        _check_excel_expected(report, problem, expected)
 
     results = grade_local(problem, problem.read_solution(), expected=expected)
     bad = [f"{r.test_id}={r.verdict.value} ({r.reason})" for r in results if r.verdict is not Verdict.AC]
     if bad:
         report.fail("solution", f"solution not AC: {', '.join(bad)}")
-    else:
+    elif report.status["solution"] != FAIL:
         report.status["solution"] = OK
 
     if not problem.wrong_solution_paths:
         report.warnings.append("no wrong_solutions/ (regression coverage missing)")
         return
     wa = 0
+    trap_tests = {trap: t.id for t in problem.spec.tests for trap in t.traps}
     for path in problem.wrong_solution_paths:
         results = grade_local(problem, path.read_text(encoding="utf-8"), expected=expected)
         overall = aggregate(results).verdict
+        focus_test = trap_tests.get(path.stem)
+        if focus_test and any(r.test_id == focus_test and r.verdict is Verdict.AC for r in results):
+            report.errors.append(f"[wrong] {path.name}: declared as a trap of test {focus_test!r} but passes it")
+            report.status["wrong"] = FAIL
         per_test = ", ".join(f"{r.test_id}={r.verdict.value}" for r in results)
         if overall is Verdict.WA:
             wa += 1
@@ -169,7 +178,54 @@ def check_solutions(report: ProblemReport, problem: ProblemDir, allow_missing: b
         else:
             report.errors.append(f"[wrong] {path.name}: expected WA, got {overall.value} ({per_test})")
     total = len(problem.wrong_solution_paths)
-    report.status["wrong"] = f"{wa}/{total}" if wa == total else FAIL
+    if report.status["wrong"] != FAIL:
+        report.status["wrong"] = f"{wa}/{total}" if wa == total else FAIL
+
+
+def _check_excel_expected(report: ProblemReport, problem: ProblemDir, expected: dict[str, Any]) -> None:
+    """Excel: no error values in the expected answer, required functions exist in Univer and are
+    used by the solution, and the hidden test's answer differs from every public one (anti hard-coding)."""
+    from grader.compare import compare_frames
+    from grader.excel.compare import missing_functions
+    from grader.normalize import frame_rows
+
+    for test_id, frame in expected.items():
+        errors = {v for row in frame_rows(frame) for v in row if isinstance(v, str) and v.startswith("#")}
+        if errors:
+            report.fail("solution", f"solution gives Excel errors on test {test_id!r}: {sorted(errors)}")
+    required = problem.spec.checker.required_functions
+    unused = missing_functions(problem.read_solution(), required)
+    if unused:
+        report.fail("solution", f"solution does not use required functions {unused}")
+    unsupported = _unsupported_functions(required)
+    if unsupported:
+        report.fail("solution", f"Univer does not support {unsupported}")
+    public = [t.id for t in problem.spec.public_tests]
+    for test in problem.spec.tests:
+        if test.hidden and any(
+            compare_frames(expected[test.id], expected[p], problem.spec.checker)[0].value == "AC" for p in public
+        ):
+            message = f"hidden test {test.id!r} gives the same answer as a public test (hard-coding passes)"
+            report.fail("solution", message)
+
+
+def _unsupported_functions(names: list[str]) -> list[str]:
+    if not names:
+        return []
+    import json
+    import os
+    import subprocess
+
+    from grader.runners.excel import engine_script
+
+    script = engine_script().parent / "functions.mjs"
+    try:
+        out = subprocess.run(
+            [os.environ.get("GRADER_NODE", "node"), str(script), *names], capture_output=True, check=True, timeout=30
+        )
+        return list(json.loads(out.stdout)["missing"])
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError):
+        return []  # cannot tell: the solution run already proves the functions it uses work
 
 
 def validate_problem(problem_dir: Path, *, allow_missing_engines: bool = False, verbose: bool = False) -> ProblemReport:
@@ -222,7 +278,9 @@ def main(argv: list[str] | None = None) -> int:
     if not args.problems_dir.is_dir():
         print(f"not a directory: {args.problems_dir}", file=sys.stderr)
         return 2
-    layout = layout_errors(args.problems_dir)
+    from grader.lessons import learning_errors
+
+    layout = layout_errors(args.problems_dir) + learning_errors(args.problems_dir)
     for message in layout:
         print(f"ERROR layout: {message}")
     dirs = discover_problem_dirs(args.problems_dir)

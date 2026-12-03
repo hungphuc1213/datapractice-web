@@ -1,0 +1,77 @@
+# problems/story-structure/quizzes/story-structure-quiz-2.yaml
+slug: story-structure-quiz-2
+title: 'Practice: build the structure'
+title_vi: 'Luyện tập: dựng cấu trúc'
+questions:
+- kind: order
+  prompt: Order the SCQA opening.
+  prompt_vi: Sắp xếp đoạn mở đầu SCQA.
+  items:
+  - Bếp Nhà has 120 stores and grew 8% a year.
+  - This quarter, same-store sales fell 5% in the South.
+  - What is driving the decline, and what should we do?
+  - A new competitor's delivery app took our weekday customers; matching free delivery in 3 districts is the fastest fix.
+  code: false
+  explanation: Situation → Complication → Question → Answer.
+  explanation_vi: Situation → Complication → Question → Answer.
+  items_vi:
+  - Bếp Nhà có 120 cửa hàng và tăng trưởng 8% mỗi năm.
+  - Quý này, doanh số cùng cửa hàng ở miền Nam giảm 5%.
+  - Điều gì gây ra mức giảm, và ta nên làm gì?
+  - App giao hàng của đối thủ mới đã lấy khách ngày thường của ta; miễn phí giao hàng ở 3 quận là cách khắc phục nhanh nhất.
+- prompt: '"What caused it, and how fast can we fix it?" is the:'
+  prompt_vi: '"Nguyên nhân là gì, và sửa nhanh được đến đâu?" là phần:'
+  options: &id001
+  - Situation
+  - Complication
+  - Question
+  - Answer
+  options_vi: *id001
+  answer: 2
+  explanation: 'The correct answer is: Question.'
+  explanation_vi: 'Đáp án đúng: Question.'
+- prompt: In a pyramid, which is the governing thought?
+  prompt_vi: Trong pyramid, đâu là ý chủ đạo?
+  options:
+  - Android success rate fell 4 points
+  - We should roll back the bank SDK today
+  - Timeouts doubled
+  - Tickets rose 30%
+  options_vi:
+  - Success rate Android giảm 4 điểm
+  - Ta nên rollback SDK ngân hàng ngay hôm nay
+  - Timeout tăng gấp đôi
+  - Ticket tăng 30%
+  answer: 1
+  explanation: The others support it.
+  explanation_vi: Các ý còn lại hỗ trợ nó.
+- prompt: Which paragraph belongs in the middle?
+  prompt_vi: Đoạn nào thuộc phần thân bài?
+  options:
+  - Our goal this quarter is growth.
+  - Timeouts rose from 0.5% to 4% only on SDK 3.2, matching the drop day by day.
+  - Approve the rollback today.
+  - Thank you.
+  options_vi:
+  - Mục tiêu quý này là tăng trưởng.
+  - Timeout tăng từ 0,5% lên 4% chỉ ở SDK 3.2, khớp với mức giảm từng ngày.
+  - Hãy duyệt rollback hôm nay.
+  - Cảm ơn.
+  answer: 1
+  explanation: Evidence.
+  explanation_vi: Bằng chứng.
+- prompt: 'The best final slide:'
+  prompt_vi: 'Slide cuối tốt nhất:'
+  options:
+  - '"Questions?"'
+  - '"Approve the rollback today; payments team reports Friday. Expected: success rate back to 97%."'
+  - A thank-you photo
+  - The full dataset
+  options_vi:
+  - '"Có câu hỏi nào không?"'
+  - '"Duyệt rollback hôm nay; team thanh toán báo cáo thứ Sáu. Kỳ vọng: success rate về 97%."'
+  - Ảnh cảm ơn
+  - Toàn bộ dữ liệu
+  answer: 1
+  explanation: 'The correct answer is: "Approve the rollback today; payments team reports Friday. Expected: success rate back to 97%.".'
+  explanation_vi: 'Đáp án đúng: "Duyệt rollback hôm nay; team thanh toán báo cáo thứ Sáu. Kỳ vọng: success rate về 97%.".'

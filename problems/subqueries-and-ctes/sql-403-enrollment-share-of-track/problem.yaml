@@ -1,0 +1,29 @@
+slug: sql-403-enrollment-share-of-track
+title: "Each Enrollment's Share of Its Track"
+title_vi: "Tỉ trọng của mỗi lượt ghi danh trong mảng"
+type: sql
+difficulty: easy
+tags: [subquery-in-select, correlated-subquery, percentage]
+dialect: postgres
+timeout_s: 5
+tables:
+  enrollments:
+    enrollment_id: INTEGER
+    learner_id: INTEGER
+    course_id: INTEGER
+    track: TEXT
+    paid_amount: INTEGER
+    enrolled_on: DATE
+    status: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-6
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

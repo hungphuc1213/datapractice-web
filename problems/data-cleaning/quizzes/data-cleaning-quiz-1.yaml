@@ -1,0 +1,80 @@
+# problems/data-cleaning/quizzes/data-cleaning-quiz-1.yaml
+slug: data-cleaning-quiz-1
+title: Cleaning text & numbers
+title_vi: Làm sạch chuỗi & số
+questions:
+- prompt: 'status values: ''Confirmed'', '' confirmed'', ''CONFIRMED''. Which expression unifies them?'
+  prompt_vi: 'status có: ''Confirmed'', '' confirmed'', ''CONFIRMED''. Biểu thức nào thống nhất chúng?'
+  options:
+  - UPPER(status)
+  - TRIM(status)
+  - LOWER(TRIM(status))
+  - INITCAP(status)
+  options_vi:
+  - UPPER(status)
+  - TRIM(status)
+  - LOWER(TRIM(status))
+  - INITCAP(status)
+  answer: 2
+  explanation: 'You need both: TRIM for the leading space, LOWER for the case.'
+  explanation_vi: 'Cần cả hai: TRIM cho khoảng trắng đầu, LOWER cho hoa thường.'
+- prompt: Why is `COUNT(guest_name)` still 5 when two names are '' (empty)?
+  prompt_vi: Vì sao `COUNT(guest_name)` vẫn là 5 khi có hai tên là '' (rỗng)?
+  options:
+  - COUNT counts NULL
+  - An empty string is a value, not NULL
+  - COUNT ignores TRIM
+  - It is a bug
+  options_vi:
+  - COUNT có đếm NULL
+  - Chuỗi rỗng là một giá trị, không phải NULL
+  - COUNT bỏ qua TRIM
+  - Đó là lỗi
+  answer: 1
+  explanation: 'Turn blanks into NULL first: COUNT(NULLIF(TRIM(guest_name), '''')).'
+  explanation_vi: 'Biến ô trống thành NULL trước: COUNT(NULLIF(TRIM(guest_name), '''')).'
+- prompt: '`NULLIF(REGEXP_REPLACE(''$1,050'', ''[^0-9.]'', '''', ''g''), '''')::numeric` returns…'
+  prompt_vi: '`NULLIF(REGEXP_REPLACE(''$1,050'', ''[^0-9.]'', '''', ''g''), '''')::numeric` trả về…'
+  options:
+  - '1.050'
+  - '1050'
+  - 'NULL'
+  - Error
+  options_vi:
+  - '1.050'
+  - '1050'
+  - 'NULL'
+  - Lỗi
+  answer: 1
+  explanation: $ and the comma are removed, leaving '1050'.
+  explanation_vi: Dấu $ và dấu phẩy bị bỏ, còn lại '1050'.
+- prompt: What happens to `REGEXP_REPLACE('', '[^0-9.]', '', 'g')::numeric` without NULLIF?
+  prompt_vi: Điều gì xảy ra với `REGEXP_REPLACE('', '[^0-9.]', '', 'g')::numeric` nếu thiếu NULLIF?
+  options:
+  - Returns 0
+  - Returns NULL
+  - 'Fails: '''' is not a valid number'
+  - Returns ''
+  options_vi:
+  - Ra 0
+  - Ra NULL
+  - 'Lỗi: '''' không phải số hợp lệ'
+  - Ra ''
+  answer: 2
+  explanation: Casting an empty string to numeric raises an error; NULLIF(…, '') makes it NULL first.
+  explanation_vi: Ép chuỗi rỗng sang numeric sẽ báo lỗi; NULLIF(…, '') biến nó thành NULL trước.
+- prompt: Nationality has 'VN', 'Vietnam', 'viet nam'. The most maintainable fix for many variants is…
+  prompt_vi: Nationality có 'VN', 'Vietnam', 'viet nam'. Cách bảo trì tốt nhất khi có nhiều biến thể là…
+  options:
+  - Delete the odd rows
+  - A mapping table / VALUES list joined on LOWER(TRIM(…))
+  - LIKE '%viet%'
+  - Keep them separate
+  options_vi:
+  - Xóa các dòng lạ
+  - Bảng mapping / danh sách VALUES join theo LOWER(TRIM(…))
+  - LIKE '%viet%'
+  - Để riêng
+  answer: 1
+  explanation: A mapping keeps all variants in one place. LIKE '%viet%' may match unrelated text.
+  explanation_vi: Bảng mapping gom mọi biến thể một chỗ. LIKE '%viet%' có thể khớp nhầm.

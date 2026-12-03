@@ -1,0 +1,80 @@
+# problems/window-functions/quizzes/window-functions-quiz-1.yaml
+slug: window-functions-quiz-1
+title: Ranking & partitions
+title_vi: Xếp hạng & partition
+questions:
+- prompt: Main difference between `AVG(x) OVER (PARTITION BY g)` and `AVG(x) … GROUP BY g`?
+  prompt_vi: Khác biệt chính giữa `AVG(x) OVER (PARTITION BY g)` và `AVG(x) … GROUP BY g`?
+  options:
+  - The window version is faster
+  - The window version keeps every row
+  - GROUP BY ignores NULL
+  - No difference
+  options_vi:
+  - Bản window chạy nhanh hơn
+  - Bản window giữ nguyên mọi dòng
+  - GROUP BY bỏ qua NULL
+  - Không khác gì
+  answer: 1
+  explanation: Windows add a column per row; GROUP BY collapses to one row per group.
+  explanation_vi: Window thêm một cột cho từng dòng; GROUP BY gộp còn một dòng mỗi nhóm.
+- prompt: Scores 90, 90, 80 ordered DESC. RANK() gives…
+  prompt_vi: Điểm 90, 90, 80 sắp giảm dần. RANK() cho ra…
+  options:
+  - 1, 2, 3
+  - 1, 1, 2
+  - 1, 1, 3
+  - 1, 2, 2
+  options_vi:
+  - 1, 2, 3
+  - 1, 1, 2
+  - 1, 1, 3
+  - 1, 2, 2
+  answer: 2
+  explanation: RANK leaves a gap after ties; DENSE_RANK would give 1, 1, 2; ROW_NUMBER 1, 2, 3.
+  explanation_vi: RANK nhảy cách sau đồng hạng; DENSE_RANK cho 1, 1, 2; ROW_NUMBER cho 1, 2, 3.
+- prompt: You need exactly one row per genre (its single top track, ties broken by track_id). Use…
+  prompt_vi: Cần đúng một dòng mỗi genre (bài top, đồng hạng thì theo track_id). Dùng…
+  options:
+  - RANK() … = 1
+  - DENSE_RANK() … = 1
+  - ROW_NUMBER() OVER (PARTITION BY genre ORDER BY streams DESC, track_id) = 1
+  - MAX(streams)
+  options_vi:
+  - RANK() … = 1
+  - DENSE_RANK() … = 1
+  - ROW_NUMBER() OVER (PARTITION BY genre ORDER BY streams DESC, track_id) = 1
+  - MAX(streams)
+  answer: 2
+  explanation: RANK/DENSE_RANK keep all tied rows; ROW_NUMBER with a tie-break gives exactly one.
+  explanation_vi: RANK/DENSE_RANK giữ mọi dòng đồng hạng; ROW_NUMBER có tiêu chí phụ cho đúng một dòng.
+- prompt: '`OVER ()` with nothing inside means…'
+  prompt_vi: '`OVER ()` không có gì bên trong nghĩa là…'
+  options:
+  - an error
+  - the window is the whole result set
+  - the current row only
+  - the previous row
+  options_vi:
+  - lỗi
+  - window là toàn bộ tập kết quả
+  - chỉ dòng hiện tại
+  - dòng trước
+  answer: 1
+  explanation: e.g. AVG(streams) OVER () is the catalog average on every row.
+  explanation_vi: Ví dụ AVG(streams) OVER () là trung bình toàn catalog trên mọi dòng.
+- prompt: Can you rank genres by total streams in the same query as GROUP BY genre?
+  prompt_vi: Có xếp hạng genre theo tổng streams ngay trong query có GROUP BY genre được không?
+  options:
+  - No, never
+  - 'Yes: RANK() OVER (ORDER BY SUM(streams) DESC)'
+  - Only with HAVING
+  - Only with a recursive CTE
+  options_vi:
+  - Không bao giờ
+  - 'Có: RANK() OVER (ORDER BY SUM(streams) DESC)'
+  - Chỉ khi có HAVING
+  - Chỉ với CTE đệ quy
+  answer: 1
+  explanation: Window functions run after GROUP BY, so they can use aggregates.
+  explanation_vi: Window function chạy sau GROUP BY nên dùng được hàm tổng hợp.

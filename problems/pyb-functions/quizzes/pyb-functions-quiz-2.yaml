@@ -1,0 +1,65 @@
+# problems/pyb-functions/quizzes/pyb-functions-quiz-2.yaml
+slug: pyb-functions-quiz-2
+title: 'Practice: write helpers'
+title_vi: 'Luyện tập: viết hàm phụ'
+questions:
+- kind: order
+  prompt: Order the lines of `attainment(actual, target)` (None when the target is 0).
+  prompt_vi: Sắp xếp các dòng của `attainment(actual, target)` (None khi target bằng 0).
+  items:
+  - 'def attainment(actual, target):'
+  - '    if target == 0:'
+  - '        return None'
+  - '    return round(actual / target, 3)'
+  code: true
+  explanation: Guard clause first, then the normal case.
+  explanation_vi: Xử lý trường hợp đặc biệt trước, rồi đến trường hợp thường.
+- kind: order
+  prompt: Order the lines that compute the team total correctly.
+  prompt_vi: Sắp xếp các dòng tính đúng tổng doanh số của nhóm.
+  items:
+  - 'def team_sales(reps):'
+  - '    total = 0'
+  - '    for r in reps:'
+  - '        total += r["actual"]'
+  - '    return total'
+  code: true
+  explanation: return is after the loop, at the same indentation as for.
+  explanation_vi: return đặt sau vòng lặp, cùng thụt lề với for.
+- prompt: Progressive commission (3% to 50M, 5% from 50M to 100M) on 80,000,000 đ is
+  prompt_vi: Hoa hồng lũy tiến (3% đến 50 triệu, 5% từ 50 đến 100 triệu) trên 80.000.000 đ là
+  options: &id001
+  - 2,400,000
+  - 3,000,000
+  - 4,000,000
+  - 1,500,000
+  options_vi: *id001
+  answer: 1
+  explanation: '50M × 3% = 1.5M plus 30M × 5% = 1.5M: 3,000,000 đ.'
+  explanation_vi: '50 triệu × 3% = 1,5 triệu cộng 30 triệu × 5% = 1,5 triệu: 3.000.000 đ.'
+- prompt: '`def f(x): print(x * 2)` then `y = f(3)`. y is'
+  prompt_vi: '`def f(x): print(x * 2)` rồi `y = f(3)`. y là'
+  options: &id002
+  - '6'
+  - '''6'''
+  - None
+  - '3'
+  options_vi: *id002
+  answer: 2
+  explanation: The function prints 6 but returns None.
+  explanation_vi: Hàm in ra 6 nhưng trả về None.
+- prompt: '`sorted(rows, key=lambda x: (-x[1], x[0]))` sorts by'
+  prompt_vi: '`sorted(rows, key=lambda x: (-x[1], x[0]))` sắp theo'
+  options:
+  - x[1] ascending
+  - x[1] descending, then x[0] ascending
+  - x[0] descending
+  - x[0] then x[1]
+  options_vi:
+  - x[1] tăng dần
+  - x[1] giảm dần, rồi x[0] tăng dần
+  - x[0] giảm dần
+  - x[0] rồi x[1]
+  answer: 1
+  explanation: The minus sign reverses the first criterion only.
+  explanation_vi: Dấu trừ chỉ đảo chiều tiêu chí đầu tiên.

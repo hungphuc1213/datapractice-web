@@ -1,0 +1,53 @@
+slug: excel-809-cac-and-roas
+title: CAC, ROAS and the Scale Decision
+title_vi: CAC, ROAS và quyết định mở rộng
+type: excel
+difficulty: hard
+tags:
+- cac
+- roas
+- and
+timeout_s: 10
+tables:
+  monthly:
+    month: DATE
+    visitors: INTEGER
+    orders: INTEGER
+    revenue: NUMERIC(10,2)
+    marketing_cost: NUMERIC(10,2)
+    new_customers: INTEGER
+    active_start: INTEGER
+    churned: INTEGER
+  settings:
+    target_margin: NUMERIC(5,3)
+    max_cac: NUMERIC(8,2)
+    min_roas: NUMERIC(8,2)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - AND
+  - ROUND
+  target_cells:
+  - A1:D13
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - per_order
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - roas_reversed
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - or_instead_of_and

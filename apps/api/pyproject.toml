@@ -19,6 +19,8 @@ dependencies = [
     "boto3>=1.34",            # read-only access to the public bucket (visible data)
     "arq>=0.26",              # enqueue grading jobs (worker: apps/worker)
     "redis>=5.0",             # rate limiting
+    "tzdata",                 # IANA time zones for zoneinfo (Windows, slim images)
+    "httpx>=0.27",            # OAuth token / profile requests (Google, GitHub)
 ]
 
 [project.optional-dependencies]

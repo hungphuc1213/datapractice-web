@@ -1,0 +1,68 @@
+# problems/pyi-errors/quizzes/pyi-errors-quiz-2.yaml
+slug: pyi-errors-quiz-2
+title: 'Practice: validate and raise'
+title_vi: 'Luyện tập: kiểm tra và raise'
+questions:
+- kind: order
+  prompt: Order the lines of `withdraw` that raises errors.
+  prompt_vi: Sắp xếp các dòng của `withdraw` có raise lỗi.
+  items:
+  - 'def withdraw(balance, amount):'
+  - '    if amount <= 0:'
+  - '        raise ValueError("amount must be positive")'
+  - '    if amount > balance:'
+  - '        raise InsufficientBalance("not enough money")'
+  - '    return balance - amount'
+  code: true
+  explanation: Check each rule and raise; return only when everything is valid.
+  explanation_vi: Kiểm tra từng quy tắc và raise; chỉ return khi mọi thứ hợp lệ.
+- kind: order
+  prompt: Order the lines that turn an amount into an int or None.
+  prompt_vi: Sắp xếp các dòng đổi số tiền thành int hoặc None.
+  items:
+  - 'def to_int(text):'
+  - '    try:'
+  - '        return int(text)'
+  - '    except (ValueError, TypeError):'
+  - '        return None'
+  code: true
+  explanation: Only the conversion is inside try; both bad text and None are handled.
+  explanation_vi: Chỉ phép chuyển kiểu nằm trong try; xử lý cả chuỗi sai và None.
+- kind: order
+  prompt: Order the validation checks for an import row.
+  prompt_vi: Sắp xếp các bước kiểm tra một dòng dữ liệu nhập.
+  items:
+  - Is the amount present?
+  - Is it a number?
+  - Is it non-negative?
+  - Is the currency VND?
+  code: false
+  explanation: Check presence before converting, and convert before comparing.
+  explanation_vi: Kiểm tra có giá trị trước khi chuyển kiểu, chuyển kiểu trước khi so sánh.
+  items_vi:
+  - Có số tiền không?
+  - Có phải số không?
+  - Có không âm không?
+  - Loại tiền có phải VND không?
+- prompt: '`'',''.join([]) or ''ok''` returns:'
+  prompt_vi: '`'',''.join([]) or ''ok''` trả về:'
+  options: &id001
+  - ''''''
+  - '''ok'''
+  - ''','''
+  - None
+  options_vi: *id001
+  answer: 1
+  explanation: An empty string is falsy, so `or` returns 'ok'.
+  explanation_vi: Chuỗi rỗng là falsy, nên `or` trả về 'ok'.
+- prompt: 'A row passes all checks except the currency ''usd''. Its reason is:'
+  prompt_vi: 'Một dòng qua mọi bước trừ loại tiền ''usd''. Lý do là:'
+  options: &id002
+  - not_a_number
+  - currency
+  - negative
+  - ok
+  options_vi: *id002
+  answer: 1
+  explanation: Each row stops at its first failing rule.
+  explanation_vi: Mỗi dòng dừng ở quy tắc đầu tiên bị vi phạm.

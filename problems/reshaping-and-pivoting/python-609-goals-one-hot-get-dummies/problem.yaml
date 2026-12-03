@@ -1,0 +1,28 @@
+slug: python-609-goals-one-hot-get-dummies
+title: "One-Hot Encode Member Goals (get_dummies)"
+title_vi: "Mã hóa one-hot mục tiêu hội viên (get_dummies)"
+type: python
+difficulty: medium
+tags: [str-get-dummies, one-hot]
+timeout_s: 10
+tables:
+  member_survey:
+    member_id: INTEGER
+    gym: TEXT
+    score_trainers: INTEGER
+    score_equipment: INTEGER
+    score_cleanliness: INTEGER
+    score_value: INTEGER
+    goals: TEXT
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

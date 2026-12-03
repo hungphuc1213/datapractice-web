@@ -1,0 +1,34 @@
+slug: python-731-free-shipping
+title: "Free Shipping Eligibility"
+title_vi: "Kiểm tra điều kiện miễn phí ship"
+type: python
+difficulty: easy
+tags:
+- conditions
+- if-else
+timeout_s: 5
+tables:
+  order_values:
+    order_value: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  function:
+    entry: shipping_fees
+    args:
+      order_values: list
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

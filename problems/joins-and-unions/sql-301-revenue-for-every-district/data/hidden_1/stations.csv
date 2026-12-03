@@ -1,0 +1,41 @@
+station_id,station_name,station_type,district_id
+5001,Iwata Hub,Campus,24
+5002,Abara Hub,Nightlife,20
+5003,Lindqvist Dock,Shopping Street,21
+5004,Jarvik Hub,Shopping Street,21
+5005,Falk Dock,Nightlife,26
+5006,Dvorak Station,Transit Hub,24
+5007,Dvorak Station,Nightlife,25
+5008,Abara Hub,Highway Exit,23
+5009,Iwata Station,Transit Hub,24
+5010,Abara Dock,Shopping Street,21
+5011,Falk Station,Hospital,21
+5012,Hollis Dock,Highway Exit,23
+5013,Kowal Corner,Nightlife,26
+5014,Abara Station,Business District,26
+5015,Brennan Station,Business District,20
+5016,Lindqvist Hub,Transit Hub,24
+5017,Jarvik Dock,Transit Hub,24
+5018,Falk Station,Business District,21
+5019,Lindqvist Dock,Campus,22
+5020,Lindqvist Station,Campus,23
+5021,Kowal Hub,Highway Exit,26
+5022,Abara Hub,Highway Exit,20
+5023,Hollis Station,Transit Hub,24
+5024,Dvorak Hub,Business District,26
+5025,Castell Hub,Shopping Street,22
+5026,Iwata Dock,Highway Exit,20
+5027,Jarvik Hub,Highway Exit,25
+5028,Iwata Hub,Nightlife,98
+5029,Castell Station,Hospital,22
+5030,Kowal Hub,Highway Exit,25
+5031,Brennan Dock,Campus,21
+5032,Hollis Hub,Hospital,
+5033,Kowal Dock,Shopping Street,23
+5034,Abara Station,Hospital,21
+5035,Lindqvist Corner,Shopping Street,98
+5036,Iwata Corner,Hospital,26
+5037,Lindqvist Hub,Highway Exit,24
+5038,Falk Corner,Highway Exit,
+5039,Iwata Station,Highway Exit,25
+5040,Castell Corner,Highway Exit,26

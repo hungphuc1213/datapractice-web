@@ -1,0 +1,401 @@
+rider_id,rider_name,home_district,joined_on,invited_by
+10001,Isaac Moore,Hillcrest,2025-10-24,
+10002,Tyler Lewis,Old Quarter,2025-06-26,
+10003,Paige Smith,Hillcrest,2025-12-31,
+10004,Diana Davis,Old Quarter,2025-09-17,
+10005,Gavin Lewis,Stonebridge,2025-06-11,
+10006,Kyle Lewis,Harbor Point,2025-06-14,10003
+10007,Holly Lewis,Harbor Point,2025-09-06,
+10008,Xander Moore,Stonebridge,2025-12-25,10006
+10009,Gavin Walker,Hillcrest,2025-07-25,
+10010,Paige Brown,Stonebridge,2026-01-07,10004
+10011,Wendy Wilson,Greenfield,2025-09-24,10003
+10012,Owen Miller,Old Quarter,2025-11-23,
+10013,Adam Miller,Stonebridge,2025-11-19,
+10014,Caleb Walker,Stonebridge,2025-10-18,10009
+10015,Paige Garcia,Harbor Point,2025-08-08,
+10016,Wendy Wilson,Riverbend,2025-09-24,10001
+10017,Sara Davis,Stonebridge,2025-12-31,10001
+10018,Tyler Garcia,Riverbend,2025-07-20,10013
+10019,Ryan Lewis,Greenfield,2025-10-04,
+10020,Jade Miller,Old Quarter,2026-01-08,
+10021,Diana Lewis,Old Quarter,2025-10-27,10017
+10022,Victor Johnson,Riverbend,2025-09-18,
+10023,Fiona Moore,Old Quarter,2026-01-23,
+10024,Owen Lewis,Stonebridge,2025-08-02,10018
+10025,Jade Miller,Greenfield,2025-09-14,
+10026,Tyler Clark,Hillcrest,2025-11-18,10009
+10027,Holly Miller,Riverbend,2026-01-26,
+10028,Kyle Garcia,Old Quarter,2025-05-19,
+10029,Zoe Brown,Greenfield,2025-08-24,10014
+10030,Yvonne Clark,Greenfield,2025-05-15,10006
+10031,Zoe Lewis,Old Quarter,2026-01-11,10017
+10032,Jade Wilson,Greenfield,2025-09-08,
+10033,Adam Taylor,Stonebridge,2025-08-26,10006
+10034,Kyle Lewis,Greenfield,2026-02-13,
+10035,Victor Garcia,Riverbend,2026-02-12,
+10036,Lily Moore,Greenfield,2026-01-11,
+10037,Fiona Davis,Stonebridge,2026-01-17,10029
+10038,Mark Smith,Greenfield,2025-09-28,10029
+10039,Isaac Smith,Riverbend,2025-09-03,
+10040,Sara Miller,Hillcrest,2025-10-02,10003
+10041,Adam Taylor,Riverbend,2026-02-20,99999
+10042,Sara Garcia,Old Quarter,2025-11-19,
+10043,Paige Davis,Riverbend,2025-08-25,
+10044,Gavin Moore,Hillcrest,2025-09-13,
+10045,Zoe Brown,Stonebridge,2025-11-16,10003
+10046,Bella Garcia,Hillcrest,2025-08-13,99999
+10047,Gavin Davis,Old Quarter,2026-02-11,
+10048,Wendy Walker,Hillcrest,2025-12-23,10029
+10049,Kyle Lewis,Greenfield,2026-01-15,
+10050,Gavin Davis,Hillcrest,2025-06-14,
+10051,Isaac Garcia,Stonebridge,2026-02-18,
+10052,Gavin Garcia,Harbor Point,2025-08-03,
+10053,Xander Miller,Greenfield,2025-12-24,
+10054,Holly Walker,Stonebridge,2026-02-06,
+10055,Holly Walker,Greenfield,2025-10-04,
+10056,Diana Lewis,Riverbend,2026-01-31,10005
+10057,Paige Brown,Greenfield,2026-02-23,
+10058,Lily Moore,Old Quarter,2025-11-27,10046
+10059,Isaac Garcia,Harbor Point,2025-10-04,10023
+10060,Wendy Davis,Greenfield,2025-11-29,10009
+10061,Xander Moore,Hillcrest,2025-05-28,
+10062,Tyler Lewis,Old Quarter,2026-02-23,
+10063,Isaac Garcia,Greenfield,2025-11-01,99999
+10064,Caleb Smith,Riverbend,2025-06-07,
+10065,Jade Moore,Riverbend,2025-07-14,
+10066,Owen Clark,Stonebridge,2025-07-04,10039
+10067,Owen Taylor,Hillcrest,2025-12-13,
+10068,Tyler Lewis,Harbor Point,2026-01-01,
+10069,Kyle Smith,Old Quarter,2025-07-16,10061
+10070,Holly Moore,Greenfield,2025-07-01,
+10071,Ursula Johnson,Stonebridge,2025-05-09,10024
+10072,Kyle Brown,Harbor Point,2025-12-27,
+10073,Yvonne Johnson,Harbor Point,2025-06-05,10054
+10074,Tyler Smith,Greenfield,2025-11-20,
+10075,Yvonne Walker,Stonebridge,2025-09-16,
+10076,Lily Lewis,Riverbend,2025-07-14,99999
+10077,Nora Clark,Hillcrest,2025-07-11,10053
+10078,Yvonne Clark,Harbor Point,2025-06-10,
+10079,Caleb Davis,Old Quarter,2025-07-08,
+10080,Sara Miller,Greenfield,2025-08-15,
+10081,Jade Miller,Stonebridge,2025-10-07,10032
+10082,Gavin Wilson,Harbor Point,2025-09-25,
+10083,Mark Wilson,Greenfield,2025-06-23,
+10084,Tyler Smith,Stonebridge,2025-12-02,
+10085,Wendy Walker,Stonebridge,2025-11-15,10040
+10086,Paige Walker,Harbor Point,2025-06-26,
+10087,Adam Davis,Riverbend,2026-01-11,
+10088,Owen Miller,Greenfield,2026-01-31,10003
+10089,Diana Garcia,Old Quarter,2025-05-19,10057
+10090,Isaac Moore,Greenfield,2025-05-03,10088
+10091,Nora Smith,Hillcrest,2025-09-22,
+10092,Paige Smith,Greenfield,2026-02-07,
+10093,Gavin Walker,Riverbend,2025-05-08,
+10094,Xander Clark,Riverbend,2025-06-09,
+10095,Mark Davis,Riverbend,2025-10-07,
+10096,Zoe Wilson,Hillcrest,2025-05-11,10009
+10097,Ryan Davis,Old Quarter,2025-06-27,
+10098,Lily Smith,Stonebridge,2025-06-04,
+10099,Fiona Miller,Harbor Point,2025-11-23,
+10100,Lily Davis,Stonebridge,2025-09-08,10094
+10101,Caleb Wilson,Hillcrest,2025-07-10,10051
+10102,Kyle Brown,Harbor Point,2025-07-28,
+10103,Xander Davis,Riverbend,2025-07-09,
+10104,Ryan Wilson,Stonebridge,2026-02-10,
+10105,Ursula Johnson,Greenfield,2025-11-16,
+10106,Kyle Walker,Riverbend,2025-07-02,
+10107,Xander Johnson,Stonebridge,2026-01-28,
+10108,Tyler Garcia,Stonebridge,2025-06-11,
+10109,Wendy Walker,Harbor Point,2025-08-13,
+10110,Zoe Garcia,Old Quarter,2025-10-20,10105
+10111,Wendy Smith,Greenfield,2025-12-06,
+10112,Xander Davis,Stonebridge,2025-11-19,
+10113,Bella Taylor,Hillcrest,2025-07-19,
+10114,Adam Davis,Greenfield,2025-05-01,
+10115,Ryan Clark,Riverbend,2025-12-08,10101
+10116,Adam Garcia,Hillcrest,2025-06-13,
+10117,Nora Garcia,Riverbend,2025-08-28,
+10118,Wendy Smith,Hillcrest,2025-08-04,10038
+10119,Lily Smith,Riverbend,2025-10-12,
+10120,Adam Johnson,Old Quarter,2025-12-29,
+10121,Yvonne Taylor,Old Quarter,2025-05-06,
+10122,Mark Johnson,Old Quarter,2025-08-26,
+10123,Paige Lewis,Hillcrest,2025-10-28,10045
+10124,Yvonne Clark,Riverbend,2025-10-04,10034
+10125,Caleb Walker,Greenfield,2025-12-19,
+10126,Yvonne Garcia,Old Quarter,2026-02-19,99999
+10127,Bella Davis,Old Quarter,2025-06-23,
+10128,Paige Taylor,Greenfield,2025-09-15,10079
+10129,Holly Miller,Hillcrest,2025-11-06,10113
+10130,Paige Miller,Hillcrest,2025-07-11,
+10131,Fiona Davis,Old Quarter,2026-01-18,
+10132,Diana Taylor,Old Quarter,2026-02-08,
+10133,Mark Brown,Riverbend,2025-05-26,10056
+10134,Gavin Miller,Old Quarter,2025-11-28,10009
+10135,Ethan Garcia,Greenfield,2025-09-15,10098
+10136,Mark Taylor,Harbor Point,2025-09-20,
+10137,Gavin Miller,Old Quarter,2025-11-25,
+10138,Sara Garcia,Greenfield,2026-02-03,
+10139,Zoe Clark,Hillcrest,2025-12-11,10049
+10140,Lily Taylor,Stonebridge,2025-11-16,99999
+10141,Victor Smith,Hillcrest,2025-10-06,
+10142,Ethan Clark,Riverbend,2025-10-13,
+10143,Adam Taylor,Greenfield,2026-01-03,10006
+10144,Mark Walker,Stonebridge,2025-12-11,
+10145,Kyle Moore,Greenfield,2025-06-09,10051
+10146,Owen Wilson,Stonebridge,2025-11-25,
+10147,Bella Davis,Stonebridge,2025-11-09,10098
+10148,Zoe Smith,Greenfield,2025-07-19,99999
+10149,Fiona Smith,Harbor Point,2025-05-14,10001
+10150,Lily Clark,Old Quarter,2025-08-11,
+10151,Nora Clark,Harbor Point,2025-12-02,
+10152,Bella Clark,Old Quarter,2025-09-26,99999
+10153,Nora Brown,Hillcrest,2025-05-25,10119
+10154,Ursula Walker,Hillcrest,2026-01-21,
+10155,Yvonne Clark,Harbor Point,2025-11-21,
+10156,Wendy Brown,Greenfield,2026-02-02,10053
+10157,Adam Lewis,Stonebridge,2025-05-24,
+10158,Xander Davis,Harbor Point,2025-08-08,
+10159,Kyle Garcia,Greenfield,2025-06-08,99999
+10160,Diana Davis,Greenfield,2026-02-08,
+10161,Lily Miller,Stonebridge,2026-02-11,
+10162,Ursula Wilson,Old Quarter,2025-12-18,10022
+10163,Sara Walker,Riverbend,2025-09-24,
+10164,Caleb Smith,Greenfield,2025-12-06,
+10165,Lily Clark,Hillcrest,2026-01-09,
+10166,Bella Clark,Old Quarter,2025-08-18,
+10167,Xander Clark,Riverbend,2025-08-20,
+10168,Diana Lewis,Stonebridge,2025-09-24,10102
+10169,Isaac Clark,Stonebridge,2025-12-03,10121
+10170,Kyle Walker,Hillcrest,2026-02-03,
+10171,Owen Johnson,Harbor Point,2025-08-07,10152
+10172,Paige Wilson,Hillcrest,2025-11-13,10030
+10173,Ethan Brown,Harbor Point,2025-12-10,
+10174,Wendy Taylor,Harbor Point,2025-07-14,10168
+10175,Isaac Taylor,Greenfield,2025-09-30,
+10176,Holly Johnson,Riverbend,2025-09-07,10131
+10177,Sara Brown,Old Quarter,2025-08-27,
+10178,Gavin Garcia,Riverbend,2025-08-28,10051
+10179,Owen Lewis,Riverbend,2025-09-20,10073
+10180,Nora Johnson,Stonebridge,2025-06-18,
+10181,Ethan Lewis,Riverbend,2025-07-10,
+10182,Caleb Clark,Old Quarter,2025-07-26,
+10183,Owen Walker,Hillcrest,2025-05-05,
+10184,Caleb Walker,Old Quarter,2025-05-17,
+10185,Ryan Johnson,Old Quarter,2026-02-20,
+10186,Jade Johnson,Hillcrest,2025-05-07,10133
+10187,Victor Johnson,Stonebridge,2025-10-13,10016
+10188,Kyle Walker,Stonebridge,2025-08-24,10068
+10189,Victor Walker,Harbor Point,2025-08-09,10096
+10190,Adam Brown,Old Quarter,2025-05-23,
+10191,Xander Smith,Hillcrest,2025-08-05,
+10192,Isaac Smith,Hillcrest,2025-06-03,10181
+10193,Kyle Garcia,Harbor Point,2026-02-11,
+10194,Xander Johnson,Stonebridge,2025-11-21,10034
+10195,Ursula Davis,Greenfield,2025-06-14,10093
+10196,Ursula Taylor,Riverbend,2025-09-08,
+10197,Lily Garcia,Old Quarter,2026-01-22,
+10198,Fiona Clark,Old Quarter,2026-01-21,10102
+10199,Zoe Walker,Hillcrest,2025-11-26,99999
+10200,Caleb Brown,Harbor Point,2025-06-25,10112
+10201,Victor Garcia,Harbor Point,2025-09-08,
+10202,Bella Clark,Old Quarter,2026-01-07,10124
+10203,Ryan Johnson,Hillcrest,2026-01-28,
+10204,Paige Johnson,Riverbend,2025-10-26,10148
+10205,Wendy Garcia,Stonebridge,2025-05-05,10072
+10206,Nora Miller,Greenfield,2025-06-20,
+10207,Tyler Smith,Riverbend,2025-09-30,10018
+10208,Diana Moore,Stonebridge,2025-05-26,
+10209,Ursula Walker,Harbor Point,2025-10-31,
+10210,Ursula Wilson,Hillcrest,2025-07-29,
+10211,Tyler Davis,Riverbend,2026-02-16,
+10212,Fiona Johnson,Harbor Point,2025-07-13,99999
+10213,Ethan Lewis,Riverbend,2025-06-30,
+10214,Sara Wilson,Harbor Point,2025-09-22,
+10215,Mark Wilson,Riverbend,2026-02-25,
+10216,Sara Wilson,Old Quarter,2025-12-01,
+10217,Bella Walker,Stonebridge,2025-05-18,
+10218,Ethan Wilson,Harbor Point,2025-12-11,10033
+10219,Owen Moore,Hillcrest,2026-01-04,
+10220,Isaac Garcia,Riverbend,2026-01-15,
+10221,Caleb Wilson,Harbor Point,2025-10-18,
+10222,Gavin Smith,Greenfield,2025-10-31,
+10223,Adam Johnson,Stonebridge,2025-07-10,
+10224,Nora Brown,Stonebridge,2025-07-23,10016
+10225,Bella Miller,Riverbend,2025-12-03,10139
+10226,Bella Lewis,Harbor Point,2025-05-09,10156
+10227,Diana Wilson,Riverbend,2026-01-05,99999
+10228,Wendy Moore,Hillcrest,2026-01-09,
+10229,Caleb Johnson,Greenfield,2025-12-19,
+10230,Sara Davis,Harbor Point,2025-12-10,10021
+10231,Ryan Smith,Harbor Point,2025-08-28,
+10232,Bella Miller,Stonebridge,2025-09-20,
+10233,Nora Lewis,Hillcrest,2025-09-01,10023
+10234,Caleb Lewis,Riverbend,2025-05-21,
+10235,Ryan Lewis,Old Quarter,2026-01-30,
+10236,Mark Clark,Old Quarter,2025-06-07,10050
+10237,Caleb Walker,Hillcrest,2025-12-30,
+10238,Isaac Lewis,Riverbend,2025-07-26,
+10239,Bella Johnson,Harbor Point,2025-06-22,
+10240,Gavin Garcia,Greenfield,2025-09-20,
+10241,Victor Garcia,Greenfield,2025-06-12,
+10242,Ethan Brown,Stonebridge,2025-05-05,
+10243,Adam Wilson,Old Quarter,2025-06-30,10152
+10244,Ryan Walker,Greenfield,2025-09-27,10143
+10245,Nora Brown,Harbor Point,2025-05-07,
+10246,Diana Brown,Stonebridge,2025-09-09,
+10247,Fiona Taylor,Harbor Point,2025-07-19,
+10248,Xander Garcia,Riverbend,2025-05-28,99999
+10249,Yvonne Brown,Stonebridge,2025-08-29,
+10250,Ryan Wilson,Old Quarter,2025-07-28,10108
+10251,Ursula Garcia,Greenfield,2025-10-07,
+10252,Isaac Clark,Greenfield,2025-05-26,
+10253,Victor Wilson,Riverbend,2025-05-14,99999
+10254,Gavin Garcia,Riverbend,2026-01-23,
+10255,Isaac Garcia,Riverbend,2025-10-12,
+10256,Zoe Brown,Greenfield,2026-01-10,
+10257,Yvonne Lewis,Hillcrest,2025-10-08,
+10258,Adam Clark,Old Quarter,2025-06-24,
+10259,Zoe Taylor,Harbor Point,2025-09-30,
+10260,Ursula Smith,Hillcrest,2025-12-15,
+10261,Bella Wilson,Stonebridge,2025-10-24,
+10262,Fiona Moore,Old Quarter,2025-09-26,10113
+10263,Yvonne Lewis,Greenfield,2025-11-20,
+10264,Lily Brown,Riverbend,2025-11-06,10236
+10265,Paige Smith,Hillcrest,2025-06-09,10184
+10266,Kyle Brown,Harbor Point,2025-07-14,
+10267,Tyler Walker,Harbor Point,2025-09-20,99999
+10268,Mark Lewis,Harbor Point,2025-12-27,
+10269,Xander Wilson,Old Quarter,2025-05-29,
+10270,Wendy Lewis,Riverbend,2025-10-29,10254
+10271,Mark Smith,Harbor Point,2026-02-01,10062
+10272,Victor Smith,Greenfield,2025-12-22,
+10273,Caleb Clark,Greenfield,2025-11-20,
+10274,Jade Davis,Riverbend,2025-05-31,
+10275,Gavin Miller,Riverbend,2025-11-27,10136
+10276,Caleb Brown,Greenfield,2026-02-06,
+10277,Zoe Clark,Hillcrest,2025-09-05,
+10278,Tyler Smith,Hillcrest,2025-10-24,
+10279,Victor Johnson,Hillcrest,2025-06-15,10088
+10280,Victor Walker,Stonebridge,2025-05-19,10018
+10281,Ryan Johnson,Greenfield,2025-09-11,
+10282,Kyle Garcia,Old Quarter,2025-12-12,
+10283,Victor Clark,Stonebridge,2025-09-21,
+10284,Paige Moore,Hillcrest,2025-12-19,99999
+10285,Jade Smith,Riverbend,2025-11-20,
+10286,Adam Smith,Riverbend,2025-09-03,
+10287,Diana Miller,Harbor Point,2025-08-23,
+10288,Ethan Johnson,Hillcrest,2025-06-17,
+10289,Paige Johnson,Old Quarter,2025-10-27,
+10290,Paige Taylor,Stonebridge,2025-10-28,
+10291,Tyler Garcia,Riverbend,2026-02-01,
+10292,Caleb Taylor,Harbor Point,2025-12-28,
+10293,Yvonne Taylor,Harbor Point,2025-12-12,
+10294,Ursula Wilson,Riverbend,2025-06-04,10126
+10295,Wendy Garcia,Stonebridge,2025-07-10,10112
+10296,Caleb Brown,Harbor Point,2025-06-30,
+10297,Victor Brown,Riverbend,2025-05-03,
+10298,Lily Taylor,Greenfield,2025-05-24,10039
+10299,Bella Wilson,Hillcrest,2025-05-18,
+10300,Adam Brown,Greenfield,2025-11-10,
+10301,Caleb Clark,Hillcrest,2025-06-12,10168
+10302,Kyle Wilson,Stonebridge,2025-10-20,
+10303,Yvonne Davis,Hillcrest,2026-02-15,
+10304,Fiona Lewis,Greenfield,2025-10-29,
+10305,Paige Clark,Stonebridge,2025-11-19,10026
+10306,Xander Smith,Greenfield,2025-05-31,
+10307,Isaac Taylor,Stonebridge,2025-05-03,10045
+10308,Adam Moore,Harbor Point,2025-06-03,
+10309,Gavin Taylor,Greenfield,2025-11-29,
+10310,Caleb Miller,Old Quarter,2025-10-29,
+10311,Owen Miller,Greenfield,2026-02-06,
+10312,Sara Davis,Riverbend,2025-06-27,
+10313,Isaac Smith,Greenfield,2025-10-30,
+10314,Xander Lewis,Hillcrest,2025-10-11,10026
+10315,Sara Lewis,Harbor Point,2025-08-10,
+10316,Paige Moore,Harbor Point,2025-09-24,
+10317,Victor Garcia,Greenfield,2025-11-23,
+10318,Yvonne Miller,Hillcrest,2025-10-26,
+10319,Victor Taylor,Harbor Point,2025-10-19,
+10320,Tyler Lewis,Greenfield,2026-02-21,
+10321,Tyler Lewis,Stonebridge,2025-09-17,
+10322,Bella Miller,Riverbend,2026-01-24,
+10323,Caleb Moore,Riverbend,2025-07-24,
+10324,Tyler Brown,Greenfield,2025-11-28,10179
+10325,Tyler Taylor,Hillcrest,2025-08-04,
+10326,Yvonne Clark,Greenfield,2025-09-09,
+10327,Bella Davis,Hillcrest,2025-06-24,10010
+10328,Nora Davis,Greenfield,2025-08-25,10127
+10329,Fiona Clark,Hillcrest,2026-02-21,10190
+10330,Xander Johnson,Riverbend,2026-02-13,
+10331,Gavin Moore,Stonebridge,2025-09-28,10239
+10332,Owen Taylor,Hillcrest,2025-11-05,
+10333,Jade Walker,Harbor Point,2025-07-31,
+10334,Nora Miller,Riverbend,2025-06-26,99999
+10335,Lily Garcia,Hillcrest,2026-01-05,
+10336,Ethan Brown,Old Quarter,2026-01-20,10284
+10337,Caleb Moore,Stonebridge,2025-10-18,
+10338,Bella Brown,Greenfield,2026-01-26,
+10339,Xander Brown,Greenfield,2026-01-08,10029
+10340,Fiona Miller,Old Quarter,2025-07-27,
+10341,Wendy Miller,Harbor Point,2025-08-12,
+10342,Gavin Garcia,Hillcrest,2025-06-08,
+10343,Fiona Lewis,Greenfield,2025-08-15,10028
+10344,Tyler Wilson,Greenfield,2025-08-12,10153
+10345,Wendy Johnson,Hillcrest,2026-02-06,10157
+10346,Zoe Lewis,Hillcrest,2025-05-08,99999
+10347,Holly Lewis,Stonebridge,2025-06-22,
+10348,Holly Garcia,Stonebridge,2026-02-11,
+10349,Ursula Johnson,Hillcrest,2025-09-06,
+10350,Holly Lewis,Old Quarter,2025-11-04,
+10351,Ethan Walker,Harbor Point,2025-10-26,
+10352,Isaac Moore,Harbor Point,2025-05-01,
+10353,Zoe Clark,Harbor Point,2025-07-31,
+10354,Caleb Johnson,Stonebridge,2025-08-14,10153
+10355,Victor Davis,Riverbend,2025-06-25,10347
+10356,Ursula Clark,Greenfield,2025-06-02,
+10357,Kyle Garcia,Harbor Point,2025-12-23,99999
+10358,Zoe Clark,Harbor Point,2025-09-22,10112
+10359,Isaac Davis,Riverbend,2025-10-21,
+10360,Wendy Smith,Old Quarter,2025-10-25,
+10361,Gavin Moore,Harbor Point,2025-12-14,
+10362,Caleb Lewis,Old Quarter,2026-01-08,
+10363,Kyle Garcia,Stonebridge,2025-08-21,
+10364,Wendy Miller,Old Quarter,2025-08-06,
+10365,Jade Clark,Harbor Point,2026-02-12,
+10366,Mark Miller,Greenfield,2026-01-06,99999
+10367,Sara Smith,Stonebridge,2025-07-01,
+10368,Ursula Walker,Riverbend,2025-06-23,
+10369,Mark Lewis,Stonebridge,2025-12-20,
+10370,Jade Clark,Old Quarter,2025-12-29,10094
+10371,Xander Smith,Greenfield,2026-01-18,
+10372,Xander Clark,Old Quarter,2025-12-28,10165
+10373,Xander Walker,Hillcrest,2025-09-23,
+10374,Lily Brown,Greenfield,2026-01-16,
+10375,Ryan Miller,Stonebridge,2025-10-19,
+10376,Owen Clark,Stonebridge,2026-02-25,
+10377,Yvonne Clark,Harbor Point,2025-06-04,
+10378,Lily Moore,Greenfield,2026-02-01,10211
+10379,Tyler Davis,Old Quarter,2025-08-23,
+10380,Yvonne Wilson,Stonebridge,2025-08-23,
+10381,Jade Davis,Hillcrest,2025-12-24,
+10382,Zoe Taylor,Harbor Point,2025-12-17,10159
+10383,Caleb Miller,Hillcrest,2025-09-29,
+10384,Adam Taylor,Riverbend,2025-08-30,
+10385,Sara Miller,Stonebridge,2025-10-24,10158
+10386,Caleb Wilson,Riverbend,2025-08-15,
+10387,Gavin Miller,Harbor Point,2025-07-26,10125
+10388,Sara Garcia,Harbor Point,2026-01-23,
+10389,Nora Garcia,Hillcrest,2025-12-25,10361
+10390,Wendy Miller,Old Quarter,2025-09-21,
+10391,Isaac Wilson,Old Quarter,2025-12-11,
+10392,Lily Moore,Greenfield,2025-10-16,10081
+10393,Paige Wilson,Riverbend,2026-01-29,
+10394,Ryan Taylor,Stonebridge,2025-11-22,10357
+10395,Mark Garcia,Old Quarter,2025-08-30,
+10396,Lily Smith,Old Quarter,2025-12-30,
+10397,Paige Walker,Harbor Point,2025-10-29,10274
+10398,Lily Moore,Hillcrest,2026-02-02,
+10399,Ryan Lewis,Hillcrest,2025-07-05,
+10400,Yvonne Taylor,Stonebridge,2025-11-16,

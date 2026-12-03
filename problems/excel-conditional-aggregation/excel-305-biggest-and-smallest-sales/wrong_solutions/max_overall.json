@@ -1,0 +1,13 @@
+{
+  "bug": "Uses MAX over the whole sheet -> the maximum must be per product line (MAXIFS)",
+  "bug_vi": "Dùng MAX cho cả sheet -> giá trị lớn nhất phải theo từng dòng sản phẩm (MAXIFS)",
+  "B2": "=MAX(sales!$H$2:$H$31)",
+  "C2": "=MINIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A2,sales!$J$2:$J$31,\"No\")",
+  "D2": "=COUNTIFS(sales!$E$2:$E$31,$A2,sales!$H$2:$H$31,\">=\"&settings!$C$2,sales!$J$2:$J$31,\"No\")",
+  "B3": "=MAX(sales!$H$2:$H$31)",
+  "C3": "=MINIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A3,sales!$J$2:$J$31,\"No\")",
+  "D3": "=COUNTIFS(sales!$E$2:$E$31,$A3,sales!$H$2:$H$31,\">=\"&settings!$C$2,sales!$J$2:$J$31,\"No\")",
+  "B4": "=MAX(sales!$H$2:$H$31)",
+  "C4": "=MINIFS(sales!$H$2:$H$31,sales!$E$2:$E$31,$A4,sales!$J$2:$J$31,\"No\")",
+  "D4": "=COUNTIFS(sales!$E$2:$E$31,$A4,sales!$H$2:$H$31,\">=\"&settings!$C$2,sales!$J$2:$J$31,\"No\")"
+}

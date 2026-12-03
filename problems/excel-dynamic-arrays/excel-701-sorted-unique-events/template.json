@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "event"
+  },
+  "editable": [
+    "A2:A21"
+  ],
+  "columns": {
+    "A": {
+      "width": 170
+    }
+  }
+}

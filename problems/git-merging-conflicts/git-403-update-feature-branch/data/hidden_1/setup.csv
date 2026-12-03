@@ -1,0 +1,17 @@
+step
+git init -q -b main
+printf '%s\n' 'churn: no login in 30 days' > 'metrics.yml'
+git add -A
+git commit -q -m 'Add metric definitions'
+git switch -q -c feature/new-metrics
+printf '%s\n' 'churn: no payment in 60 days' > 'metrics.yml'
+git add 'metrics.yml'
+git commit -q -m 'Redefine active user'
+git switch -q main
+printf '%s\n' 'churn_rate: no login in 30 days' > 'metrics.yml'
+git add 'metrics.yml'
+git commit -q -m 'Rename metric'
+printf '%s\n' '# Metrics' > 'README.md'
+git add 'README.md'
+git commit -q -m 'Add README'
+git switch -q feature/new-metrics

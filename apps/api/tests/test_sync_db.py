@@ -129,11 +129,36 @@ def test_migration_downgrade_and_upgrade(database_url: str, seeded: Any) -> None
         run_alembic(other, "downgrade", "base")
         run_alembic(other, "upgrade", "head")
         with psycopg.connect(libpq_url(other)) as c:
-            tables = {r[0] for r in c.execute(
-                "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> 'alembic_version'"
-            ).fetchall()}
-        assert tables == {"users", "topics", "problems", "problem_tests", "submissions", "submission_test_results",
-                          "user_problem_progress", "bookmarks"}
+            tables = {
+                r[0]
+                for r in c.execute(
+                    "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> 'alembic_version'"
+                ).fetchall()
+            }
+        assert tables == {
+            "users",
+            "topics",
+            "problems",
+            "problem_tests",
+            "submissions",
+            "submission_test_results",
+            "user_problem_progress",
+            "bookmarks",
+        }
     finally:
         with psycopg.connect(_admin_url(database_url), autocommit=True) as admin:
             admin.execute("DROP DATABASE IF EXISTS practice_test_migrations WITH (FORCE)")
+
+
+def test_table_column_order_is_preserved(conn: Any) -> None:
+    """jsonb would sort keys (shorter first): the sandbox needs the declared column order (migration 0002)."""
+    import sync_db
+
+    manifest = make_manifest()
+    manifest["problems"]["sql-001-revenue"]["tables_schema"] = {
+        "merchants": {"merchant_id": "INTEGER", "merchant_name": "TEXT", "category": "TEXT"},
+        "t": {"id": "INTEGER", "name": "TEXT"},
+    }
+    sync_db.apply_manifest(conn, manifest)
+    raw = conn.execute("SELECT tables_schema::text FROM problems WHERE slug = 'sql-001-revenue'").fetchone()[0]
+    assert raw.index("merchant_id") < raw.index("merchant_name") < raw.index("category")

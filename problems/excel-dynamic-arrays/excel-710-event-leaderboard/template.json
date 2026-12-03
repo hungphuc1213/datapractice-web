@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "event",
+    "B1": "revenue"
+  },
+  "editable": [
+    "A2:B21"
+  ],
+  "columns": {
+    "A": {
+      "width": 170
+    },
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

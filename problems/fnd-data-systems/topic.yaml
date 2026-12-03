@@ -1,0 +1,8 @@
+# problems/fnd-data-systems/topic.yaml
+slug: fnd-data-systems
+title: Data Systems
+order: 305
+course: foundations
+description: Databases, data warehouses and data lakes, OLTP vs OLAP, ETL vs ELT, pipelines and BI tools.
+title_vi: Hệ thống dữ liệu
+description_vi: Database, data warehouse và data lake, OLTP và OLAP, ETL và ELT, pipeline và BI tool.
