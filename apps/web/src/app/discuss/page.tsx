@@ -63,7 +63,8 @@ function DiscussBoard() {
                 )}
               >
                 {t(c.key)}
-                <span className="text-xs text-stone-400">{n ?? ""}</span>
+                {/* A row of zeros makes the forum look dead: counts only when there is something (UI review 2026-12-07). */}
+                <span className="text-xs text-stone-400">{n ? n : ""}</span>
               </button>
             );
           })}

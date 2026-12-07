@@ -50,10 +50,7 @@ export function PracticeCalendar({ refreshKey = 0, courseKey }: { refreshKey?: n
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-stone-500">{t("cal.learnHint")}</p>
-        <Link href="/login" className="mt-3 inline-block rounded-lg bg-brand-gradient px-4 py-2 text-sm font-semibold text-white">
-          {t("header.signin")}
-        </Link>
+        {/* No sign-in button here: the hero's Enroll button is the single entry point (UI review 2026-12-07). */}
       </section>
     );
   }

@@ -2,6 +2,7 @@
 // Pricing section "What's included": every course with its access, filter "Free (whole course) / Partly free /
 // Premium only" (audit: the old All / Free / Premium tabs counted partly free courses twice), topic descriptions
 // that expand on click instead of being cut with "…". Replaces components/store/CourseAccess.tsx on /pricing.
+// `collapsible` (UI review 2026-12-07): only the heading + a "show details" button until the learner opens it.
 "use client";
 
 import Link from "next/link";
@@ -17,9 +18,10 @@ import { useI18n, type Key } from "@/lib/i18n";
 
 type Tab = "all" | CourseAccessMode;
 
-export function CoursePlans({ topics: given }: { topics?: TopicListItem[] | null }) {
+export function CoursePlans({ topics: given, collapsible = false }: { topics?: TopicListItem[] | null; collapsible?: boolean }) {
   const { t } = useI18n();
   const [tab, setTab] = useState<Tab>("all");
+  const [expanded, setExpanded] = useState(!collapsible);
   const [own, setOwn] = useState<TopicListItem[]>([]);
   const [openRows, setOpenRows] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -63,6 +65,17 @@ export function CoursePlans({ topics: given }: { topics?: TopicListItem[] | null
           <h2 className="text-xl font-extrabold tracking-tight text-stone-900">{t("store.access.title")}</h2>
           <p className="mt-1 text-sm text-stone-500">{t("store.access.subtitle")}</p>
         </div>
+        {collapsible && (
+          <button
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:border-brand-300 hover:text-brand-700"
+          >
+            {t(expanded ? "plans.includedHide" : "plans.includedShow")}
+            <ChevronDown className={clsx("h-4 w-4 transition-transform", expanded && "rotate-180")} aria-hidden="true" />
+          </button>
+        )}
+        {expanded && (
         <div className="flex max-w-full flex-wrap gap-1 rounded-xl bg-stone-100 p-1">
           {tabs.map((x) => (
             <button
@@ -78,8 +91,10 @@ export function CoursePlans({ topics: given }: { topics?: TopicListItem[] | null
             </button>
           ))}
         </div>
+        )}
       </div>
 
+      {expanded && (
       <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
         {courses
           .filter((c) => tab === "all" || c.info.mode === tab)
@@ -172,6 +187,7 @@ export function CoursePlans({ topics: given }: { topics?: TopicListItem[] | null
             </div>
           ))}
       </div>
+      )}
     </section>
   );
 }

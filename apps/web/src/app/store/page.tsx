@@ -1,19 +1,22 @@
 // apps/web/src/app/store/page.tsx
-// Pricing (decision 2026-12-01, reworked by the audit of 2026-12-03): concrete headline with live problem counts,
-// "current plan" banner for Premium learners, a two-column Free | Premium comparison (one benefit per row), the
-// durations with NO plan preselected, the pay button, an FAQ, then the per-course access list (CoursePlans).
+// Pricing (decision 2026-12-01, audit 2026-12-03, UI review 2026-12-07): headline, "current plan" banner for
+// Premium learners, the durations FIRST with 12 months preselected (owner's call 2026-12-07, replaces the audit's
+// "no preselection") and the pay button, a payment trust strip, a compact Free | Premium comparison (6 rows; two
+// stacked cards on phones), the per-course access list collapsed, then the FAQ. A floating button opens the
+// center's Zalo QR.
 // Paying opens the bank-transfer checkout (components/store/CheckoutDialog). Prices come from GET /payments/config.
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Check, Clock, Crown, Loader2, Mail, MessagesSquare, Minus, Plus } from "lucide-react";
+import { BellRing, Check, Clock, Crown, Landmark, Loader2, Mail, MessagesSquare, Minus, Plus, QrCode } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { useGate } from "@/components/AccessGate";
 import { CheckoutDialog } from "@/components/store/CheckoutDialog";
 import { CoursePlans } from "@/components/store/CoursePlans";
+import { ZaloFloatingButton } from "@/components/store/ZaloQrDialog";
 import { CONTACT_EMAIL } from "@/components/legal/LegalPage";
 import { api } from "@/lib/api/client";
 import type { PaymentConfig, PaymentOrder, PlanMonths, PlanPrice, TopicListItem } from "@/lib/api/models";
@@ -39,17 +42,21 @@ const BEST = 12;
 
 /** One benefit per row: true / false = ✓ / ✗, a Key = the text shown in that column. */
 type Cell = boolean | Key;
+// Only the rows where the plans differ, plus the two free-access rows; what both plans share is one line
+// under the table (plans.bothInclude: grading, unlimited Run / Submit, community).
 const COMPARE: { key: Key; free: Cell; premium: Cell }[] = [
   { key: "cmp.wholeFree", free: true, premium: true },
   { key: "cmp.freeTopics", free: true, premium: true },
   { key: "cmp.allTopics", free: false, premium: true },
-  { key: "cmp.premiumOnly", free: false, premium: true },
   { key: "cmp.lessons", free: "cmp.lessonsFree", premium: "cmp.lessonsAll" },
-  { key: "cmp.grading", free: true, premium: true },
-  { key: "cmp.submits", free: "cmp.submitsVal", premium: "cmp.submitsVal" },
   { key: "cmp.tutor", free: "cmp.tutorFree", premium: "cmp.tutorPremium" },
-  { key: "cmp.community", free: true, premium: true },
   { key: "cmp.newContent", free: false, premium: true },
+];
+
+const TRUST: { icon: typeof QrCode; key: Key }[] = [
+  { icon: QrCode, key: "plans.trust.qr" },
+  { icon: Landmark, key: "plans.trust.account" },
+  { icon: BellRing, key: "plans.trust.activate" },
 ];
 
 const FAQ: { q: Key; a: Key }[] = [
@@ -78,8 +85,9 @@ export default function StorePage() {
   const openGate = useGate();
   const [config, setConfig] = useState<PaymentConfig | null>(null);
   const audience = "individual" as const; // the Student price was withdrawn (2026-12-02)
-  // No plan is preselected (audit): the learner picks a duration, the button stays disabled until then.
-  const [months, setMonths] = useState<number | null>(null);
+  // 12 months (best value) is preselected so the pay button is always active (owner's call 2026-12-07).
+  const [months, setMonths] = useState<number | null>(BEST);
+  const [zaloOpen, setZaloOpen] = useState(false);
   const [topics, setTopics] = useState<TopicListItem[] | null>(null);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
   useEffect(() => {
@@ -170,48 +178,8 @@ export default function StorePage() {
           </div>
         )}
 
-        {/* Free | Premium, one benefit per row */}
-        <section className="mt-10 overflow-hidden rounded-[24px] border border-stone-200 bg-white shadow-sm">
-          <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-end border-b border-stone-200 bg-stone-50 text-center">
-            <div className="px-4 py-4 text-left text-sm font-semibold text-stone-500 sm:px-6">{t("cmp.benefit")}</div>
-            <div className="px-2 py-4">
-              <div className="text-base font-extrabold text-stone-900">{t("store.free")}</div>
-              <div className="text-xs text-stone-500">0 ₫</div>
-              {user && !user.has_premium && (
-                <span className="mt-1 inline-block rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-bold uppercase text-stone-600">{t("store.current")}</span>
-              )}
-            </div>
-            <div className="border-l border-brand-100 bg-brand-50/60 px-2 py-4">
-              <div className="flex items-center justify-center gap-1 text-base font-extrabold text-brand-800">
-                <Crown className="h-4 w-4 text-amber-500" aria-hidden="true" /> Premium
-              </div>
-              <div className="text-xs text-brand-700">{t("plans.from", { price: vnd(Math.round(Math.min(...plans.filter((p) => p.months > 0).map((p) => p.price / p.months)) / 1000) * 1000) })}</div>
-              {premiumActive && (
-                <span className="mt-1 inline-block rounded-full bg-brand-gradient px-2 py-0.5 text-[10px] font-bold uppercase text-white">{t("store.current")}</span>
-              )}
-            </div>
-          </div>
-          {COMPARE.map((row, i) => (
-            <div
-              key={row.key}
-              className={clsx(
-                "grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-center text-center",
-                i > 0 && "border-t border-stone-100",
-              )}
-            >
-              <div className="px-4 py-3 text-left text-sm text-stone-800 sm:px-6">{t(row.key)}</div>
-              <div className="px-2 py-3">
-                <CellValue value={row.free} />
-              </div>
-              <div className="h-full border-l border-brand-100 bg-brand-50/40 px-2 py-3">
-                <CellValue value={row.premium} premium />
-              </div>
-            </div>
-          ))}
-        </section>
-
-        {/* Durations: nothing preselected */}
-        <section className="mt-12">
+        {/* Durations first (UI review 2026-12-07): price and pay button without scrolling past the table. */}
+        <section className="mt-10">
           <h2 className="text-xl font-extrabold tracking-tight text-stone-900">{t("store.pickPlan")}</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label={t("store.pickPlan")}>
             {plans
@@ -280,7 +248,98 @@ export default function StorePage() {
             </button>
           </div>
           {payError && <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-right text-sm text-rose-700">{payError}</p>}
+          <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+            <p className="text-sm font-bold text-stone-900">{t("plans.trustTitle")}</p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              {TRUST.map((it) => (
+                <li key={it.key} className="flex items-start gap-2.5 text-[13px] leading-snug text-stone-600">
+                  <span className="grid h-8 w-8 flex-none place-items-center rounded-lg bg-brand-50 text-brand-700">
+                    <it.icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {t(it.key)}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
+
+        {/* Free | Premium: table from sm, two stacked cards on phones (a 3-column table wraps every cell at 375px). */}
+        <h2 className="mt-14 text-xl font-extrabold tracking-tight text-stone-900">{t("plans.compareTitle")}</h2>
+        <section className="mt-4 hidden overflow-hidden rounded-[24px] border border-stone-200 bg-white shadow-sm sm:block">
+          <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-end border-b border-stone-200 bg-stone-50 text-center">
+            <div className="px-4 py-4 text-left text-sm font-semibold text-stone-500 sm:px-6">{t("cmp.benefit")}</div>
+            <div className="px-2 py-4">
+              <div className="text-base font-extrabold text-stone-900">{t("store.free")}</div>
+              <div className="text-xs text-stone-500">0 ₫</div>
+              {user && !user.has_premium && (
+                <span className="mt-1 inline-block rounded-full bg-stone-200 px-2 py-0.5 text-[10px] font-bold uppercase text-stone-600">{t("store.current")}</span>
+              )}
+            </div>
+            <div className="border-l border-brand-100 bg-brand-50/60 px-2 py-4">
+              <div className="flex items-center justify-center gap-1 text-base font-extrabold text-brand-800">
+                <Crown className="h-4 w-4 text-amber-500" aria-hidden="true" /> Premium
+              </div>
+              <div className="text-xs text-brand-700">{t("plans.from", { price: vnd(Math.round(Math.min(...plans.filter((p) => p.months > 0).map((p) => p.price / p.months)) / 1000) * 1000) })}</div>
+              {premiumActive && (
+                <span className="mt-1 inline-block rounded-full bg-brand-gradient px-2 py-0.5 text-[10px] font-bold uppercase text-white">{t("store.current")}</span>
+              )}
+            </div>
+          </div>
+          {COMPARE.map((row, i) => (
+            <div
+              key={row.key}
+              className={clsx(
+                "grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-center text-center",
+                i > 0 && "border-t border-stone-100",
+              )}
+            >
+              <div className="px-4 py-3 text-left text-sm text-stone-800 sm:px-6">{t(row.key)}</div>
+              <div className="px-2 py-3">
+                <CellValue value={row.free} />
+              </div>
+              <div className="h-full border-l border-brand-100 bg-brand-50/40 px-2 py-3">
+                <CellValue value={row.premium} premium />
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <div className="mt-4 grid gap-3 sm:hidden">
+          {(["free", "premium"] as const).map((plan) => (
+            <div key={plan} className={clsx("rounded-2xl border p-4", plan === "premium" ? "border-brand-200 bg-brand-50/50" : "border-stone-200 bg-white")}>
+              <div className="flex items-center justify-between">
+                <span className={clsx("flex items-center gap-1 text-base font-extrabold", plan === "premium" ? "text-brand-800" : "text-stone-900")}>
+                  {plan === "premium" && <Crown className="h-4 w-4 text-amber-500" aria-hidden="true" />}
+                  {plan === "premium" ? "Premium" : t("store.free")}
+                </span>
+                <span className="text-xs font-semibold text-stone-500">
+                  {plan === "premium" ? t("plans.from", { price: vnd(Math.round(Math.min(...plans.filter((p) => p.months > 0).map((p) => p.price / p.months)) / 1000) * 1000) }) : "0 ₫"}
+                </span>
+              </div>
+              <ul className="mt-3 space-y-2">
+                {COMPARE.map((row) => {
+                  const v = row[plan];
+                  return (
+                    <li key={row.key} className={clsx("flex items-start gap-2 text-sm", v === false ? "text-stone-400" : "text-stone-800")}>
+                      {v === false ? (
+                        <Minus className="mt-0.5 h-4 w-4 flex-none text-stone-300" aria-hidden="true" />
+                      ) : (
+                        <Check className={clsx("mt-0.5 h-4 w-4 flex-none", plan === "premium" ? "text-brand-600" : "text-emerald-600")} strokeWidth={2.5} aria-hidden="true" />
+                      )}
+                      <span>
+                        {t(row.key)}
+                        {typeof v === "string" && <span className="font-semibold"> · {t(v)}</span>}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-stone-500">{t("plans.bothInclude")}</p>
+
+        <CoursePlans topics={topics} collapsible />
 
         {/* FAQ */}
         {/* FAQ (owner reference 2026-12-03): centred title + one-line intro; a brand-gradient contact card on the
@@ -321,16 +380,41 @@ export default function StorePage() {
               {FAQ.map((f, i) => {
                 const open = faqOpen === i;
                 return (
-                  <div key={f.q} className={clsx("rounded-2xl transition-colors", open ? "bg-brand-50 ring-1 ring-brand-100" : "bg-stone-100/80 hover:bg-stone-100")}>
+                  <div
+                    key={f.q}
+                    className={clsx(
+                      "overflow-hidden rounded-2xl border bg-white transition-all",
+                      open
+                        ? "border-brand-200 shadow-md shadow-brand-900/5 ring-1 ring-brand-100"
+                        : "border-stone-200 shadow-sm hover:-translate-y-px hover:border-brand-200 hover:shadow-md",
+                    )}
+                  >
                     <button
                       onClick={() => setFaqOpen(open ? null : i)}
                       aria-expanded={open}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-medium text-stone-900"
+                      className="flex w-full items-center gap-4 px-5 py-4 text-left"
                     >
-                      {t(f.q)}
-                      {open ? <Minus className="h-5 w-5 flex-none text-stone-700" /> : <Plus className="h-5 w-5 flex-none text-stone-700" />}
+                      <span
+                        className={clsx(
+                          "grid h-8 w-8 flex-none place-items-center rounded-lg text-xs font-bold tabular-nums transition-colors",
+                          open ? "bg-brand-gradient text-white" : "bg-brand-50 text-brand-700",
+                        )}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className={clsx("flex-1 text-[15px] font-semibold", open ? "text-brand-800" : "text-stone-900")}>{t(f.q)}</span>
+                      <span
+                        className={clsx(
+                          "grid h-8 w-8 flex-none place-items-center rounded-full transition-colors",
+                          open ? "bg-brand-600 text-white" : "bg-stone-100 text-stone-600",
+                        )}
+                      >
+                        {open ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                      </span>
                     </button>
-                    {open && <p className="px-5 pb-5 text-sm leading-relaxed text-stone-600">{t(f.a)}</p>}
+                    {open && (
+                      <p className="border-t border-brand-100 bg-brand-50/40 px-5 py-4 pl-[4.25rem] text-sm leading-relaxed text-stone-700">{t(f.a)}</p>
+                    )}
                   </div>
                 );
               })}
@@ -338,9 +422,9 @@ export default function StorePage() {
           </div>
         </section>
 
-        <CoursePlans topics={topics} />
       </main>
       <AppFooter />
+      <ZaloFloatingButton open={zaloOpen} onOpen={() => setZaloOpen(true)} onClose={() => setZaloOpen(false)} />
 
       {checkout && config && (
         <CheckoutDialog

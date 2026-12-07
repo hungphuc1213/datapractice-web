@@ -5,8 +5,10 @@
 // separate points card, no "N / M learners scored" line).
 // Rules (audit 2026-12-03): reveal penalty, tie-break fewer submits → less time → who scored first, every learner
 // a distinct rank, week falls back to All time when empty, avatars coloured by name, staff accounts not ranked.
+// UI review 2026-12-07: the top 3 always shows three places; an empty place invites the learner to solve a problem.
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChevronDown, Info, Star } from "lucide-react";
 import clsx from "clsx";
@@ -153,16 +155,30 @@ export default function RankingsPage() {
             ))}
           </div>
         )}
-        {data && entries.length === 0 && (
-          <div className="mt-6 rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center text-sm text-stone-500">{t("rank.empty")}</div>
-        )}
+        {data && entries.length === 0 && <p className="mt-6 text-center text-sm text-stone-500">{t("rank.empty")}</p>}
 
-        {/* Winners: the period's top 3 */}
-        {entries.length > 0 && (
+        {/* Winners: the period's top 3, always three places (empty ones invite to solve a problem) */}
+        {data && (
           <section className="mt-5">
             <h2 className="text-lg font-bold text-stone-800">{t("rank.winners")}</h2>
             <div className="mt-3 grid gap-4 sm:grid-cols-3">
-              {entries.slice(0, 3).map((e, i) => (
+              {[0, 1, 2].map((i) => entries[i] ?? i).map((e, i) =>
+                typeof e === "number" ? (
+                  <div key={`empty-${i}`} className="flex items-center gap-4 rounded-2xl border border-dashed border-stone-300 bg-white/60 p-5">
+                    <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full border-2 border-dashed border-stone-300 text-lg font-extrabold text-stone-300">
+                      {i + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold text-stone-500">{t("rank.podium.empty")}</p>
+                      <Link href="/courses" className="mt-2 inline-block text-sm font-bold text-brand-700 hover:underline">
+                        {t("rank.podium.cta")} →
+                      </Link>
+                    </div>
+                    <span className="opacity-30">
+                      <MedalIcon place={i} size={36} />
+                    </span>
+                  </div>
+                ) : (
                 <div key={e.name + e.rank} className="flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                   <Avatar entry={e} size={52} />
                   <div className="min-w-0 flex-1">
@@ -177,7 +193,8 @@ export default function RankingsPage() {
                   </div>
                   <MedalIcon place={i} size={36} />
                 </div>
-              ))}
+                ),
+              )}
             </div>
           </section>
         )}

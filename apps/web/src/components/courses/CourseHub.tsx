@@ -1,5 +1,6 @@
 // apps/web/src/components/courses/CourseHub.tsx
-// Course hub (SQL, Python, Excel, Statistics, Python Beginner/Intermediate, KPI, Storytelling): filters (left), topics as expandable lists (center), practice calendar (right).
+// Course hub (SQL, Python, Excel, Statistics, Python Beginner/Intermediate, KPI, Storytelling): filters (left), topics as expandable lists (center),
+// practice calendar (right, ≥ 1280px only: UI review 2026-12-07).
 "use client";
 
 import Link from "next/link";
@@ -101,7 +102,8 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
       <main className="page-container py-6 sm:py-8">
         <CourseHero courseKey={courseKey} topics={topics} theory={false} cta={cta} />
         <EnrollToast courseKey={courseKey} />
-        <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)_300px]">
+        {/* The right column (calendar / "what you will learn") needs ≥ 1280px; below that the topic list keeps its width. */}
+        <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_300px]">
         <FilterSidebar filters={filters} onChange={setFilters} counts={counts} />
 
         <section className="min-w-0">
@@ -238,7 +240,7 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
           </div>
         </section>
 
-        <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+        <aside className="hidden space-y-4 xl:sticky xl:top-20 xl:block xl:self-start">
           <PracticeCalendar courseKey={courseKey} />
         </aside>
         </div>

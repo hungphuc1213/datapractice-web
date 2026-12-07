@@ -1,15 +1,18 @@
 // apps/web/src/app/courses/page.tsx
-// Course catalog: "continue learning" + personal stats, a recommendation, then every course either as the
-// learning path (3 tracks) or as a uniform grid. Type filter, view and search are kept in the URL and in
-// localStorage (lib/useCatalogPrefs.ts). Light and dark themes come from globals.css (html.dark).
+// Course catalog: "continue learning" + personal stats (signed in) or one CTA + "Why LYDATA" (guest), a
+// recommendation, then every course as the learning path (3 tracks). UI review 2026-12-07: the search box and
+// the Roadmap / Grid toggle were removed (12 courses: the type chips are enough), guests get a single primary
+// CTA, and a first-run onboarding (components/onboarding) picks the suggested first course. The type filter is
+// kept in the URL and in localStorage (lib/useCatalogPrefs.ts). Light and dark themes come from globals.css.
 "use client";
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, LayoutGrid, RefreshCw, Route, Search, Sparkles, X } from "lucide-react";
+import { ArrowRight, Database, RefreshCw, Route, ShieldCheck, Sparkles, Users } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { CatalogSpotlight } from "@/components/courses/CatalogSpotlight";
+import { OnboardingDialog, clearOnboarding, readOnboarding, type OnboardingChoice } from "@/components/onboarding/OnboardingDialog";
 import { AppFooter } from "@/components/AppFooter";
 import { CourseCard, CourseCardSkeleton, type CourseProgress, courseStatus } from "@/components/courses/CourseCard";
 import { api } from "@/lib/api/client";
@@ -31,8 +34,7 @@ import { courseAccess } from "@/lib/access";
 import { useCountUp, withViewTransition } from "@/lib/motion";
 import { type CatalogPrefs, useCatalogPrefs } from "@/lib/useCatalogPrefs";
 import { useAuth } from "@/lib/useUser";
-
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+import { SOCIAL_PROOF_MIN, TESTIMONIALS } from "@/lib/testimonials";
 
 function progressOf(key: CourseKey, topics: TopicListItem[] | null): CourseProgress | null {
   if (!topics) return null;
@@ -72,12 +74,48 @@ function StatTile({ label, value, prefix = "", suffix = "", loading }: { label: 
   );
 }
 
-export default function CoursesPage() {
+/** Guest column next to the hero: three reasons, the catalog size and (when large enough) the learner count. */
+function WhyCard({ courses, problems, free, learners }: { courses: number; problems: number | null; free: number | null; learners: number | null }) {
   const { t } = useI18n();
+  const items: { icon: typeof Database; title: Key; body: Key }[] = [
+    { icon: Database, title: "why.data.t", body: "why.data.b" },
+    { icon: ShieldCheck, title: "why.grade.t", body: "why.grade.b" },
+    { icon: Route, title: "why.path.t", body: "why.path.b" },
+  ];
+  return (
+    <div className="flex flex-col gap-4 rounded-[26px] border border-stone-200 bg-white p-5 sm:p-6">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-600">{t("why.title")}</p>
+      <ul className="space-y-3.5">
+        {items.map((it) => (
+          <li key={it.title} className="flex gap-3">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-brand-50 text-brand-700">
+              <it.icon className="h-[18px] w-[18px]" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-sm font-bold text-stone-900">{t(it.title)}</span>
+              <span className="block text-[13px] leading-snug text-stone-500">{t(it.body)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto space-y-1.5 border-t border-stone-100 pt-3 text-xs font-semibold text-stone-500">
+        {problems !== null && free !== null && <p>{t("why.stats", { courses, problems, free })}</p>}
+        {learners !== null && learners >= SOCIAL_PROOF_MIN && (
+          <p className="flex items-center gap-1.5 text-brand-700">
+            <Users className="h-3.5 w-3.5" aria-hidden="true" /> {t("why.learners", { n: learners.toLocaleString("vi-VN") })}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function CoursesPage() {
+  const { t, lang } = useI18n();
   const { user, ready } = useAuth();
   const [prefs, setPrefsRaw] = useCatalogPrefs();
   // Filter / view changes animate the cards to their new place; typing in the search box does not.
-  const setPrefs = (patch: Partial<CatalogPrefs>) => ("q" in patch ? setPrefsRaw(patch) : withViewTransition(() => setPrefsRaw(patch)));
+  const setPrefs = (patch: Partial<CatalogPrefs>) => withViewTransition(() => setPrefsRaw(patch));
   const [topics, setTopics] = useState<TopicListItem[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [reload, setReload] = useState(0);
@@ -85,6 +123,8 @@ export default function CoursesPage() {
   const [streak, setStreak] = useState<number | null>(null);
   const [solvedAll, setSolvedAll] = useState<number | null>(null);
   const [rank, setRank] = useState<number | null>(null);
+  const [learners, setLearners] = useState<number | null>(null);
+  const [onboarding, setOnboarding] = useState<OnboardingChoice | null | undefined>(undefined); // undefined = not read yet
 
   useEffect(() => {
     setLoadError(false);
@@ -94,6 +134,19 @@ export default function CoursesPage() {
       .then(setTopics)
       .catch(() => setLoadError(true));
   }, [user?.id, reload]);
+
+  // Guests: learner count for the "Why LYDATA" card (shown only above SOCIAL_PROOF_MIN).
+  useEffect(() => {
+    if (!ready || user) return;
+    api
+      .rankings("all", Intl.DateTimeFormat().resolvedOptions().timeZone)
+      .then((r) => setLearners(r.total_learners))
+      .catch(() => setLearners(null));
+  }, [ready, user]);
+
+  useEffect(() => {
+    setOnboarding(user ? readOnboarding(user.id) : null);
+  }, [user]);
 
   useEffect(() => {
     if (!user) return;
@@ -114,7 +167,11 @@ export default function CoursesPage() {
     [topics],
   );
   const hasPremium = Boolean(user?.has_premium);
-  const recommended = topics ? recommend(progress) : null;
+  const started = topics ? PATH_ORDER.some((k) => courseStatus(progress[k]) !== "next") : true;
+  // Nothing started yet: the course picked in the onboarding wins over the path order.
+  const recommended = topics ? (!started && onboarding?.course ? onboarding.course : recommend(progress)) : null;
+  // First sign-in (name already confirmed, so the two dialogs never stack) and no progress: ask goal + level.
+  const showOnboarding = Boolean(user?.name_confirmed) && topics !== null && !started && onboarding === null;
 
   // "Continue learning": the started course with the most progress, at its first unfinished topic.
   const current = useMemo(() => {
@@ -139,13 +196,7 @@ export default function CoursesPage() {
   );
   const certificates = PATH_ORDER.filter((k) => courseStatus(progress[k]) === "done").length;
 
-  const q = norm(prefs.q.trim());
-  const matches = (key: CourseKey) => {
-    if (prefs.type !== "all" && !COURSE_META[key].types.includes(prefs.type)) return false;
-    if (!q) return true;
-    const text = courseText(t, COURSE[key]);
-    return norm(`${text.title} ${text.tagline} ${text.skills.join(" ")}`).includes(q);
-  };
+  const matches = (key: CourseKey) => prefs.type === "all" || COURSE_META[key].types.includes(prefs.type);
   const shown = PATH_ORDER.filter(matches);
   const countOf = (type: CourseType | "all") => (type === "all" ? PATH_ORDER.length : PATH_ORDER.filter((k) => COURSE_META[k].types.includes(type)).length);
 
@@ -185,40 +236,59 @@ export default function CoursesPage() {
               </>
             ) : (
               <>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d8c6f0]">{t("courses.eyebrow")}</p>
-                <h1 className="max-w-xl text-2xl font-extrabold leading-tight sm:text-3xl">{t("catalog.guestTitle")}</h1>
+                {user && onboarding?.course && recommended ? (
+                  <>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d8c6f0]">{t("catalog.suggestEyebrow")}</p>
+                    <h1 className="max-w-xl text-2xl font-extrabold leading-tight sm:text-3xl">
+                      {t("catalog.suggestTitle", { course: courseText(t, COURSE[recommended]).title })}
+                    </h1>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#d8c6f0]">{t("courses.eyebrow")}</p>
+                    <h1 className="max-w-xl text-2xl font-extrabold leading-tight sm:text-3xl">{t("catalog.guestTitle")}</h1>
+                  </>
+                )}
                 <p className="max-w-xl text-sm text-white/75">{t("courses.subtitle")}</p>
-                <div className="relative flex flex-wrap gap-3">
+                {/* One primary action; signing in is a quiet text link (UI review 2026-12-07). */}
+                <div className="relative flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Link href={courseHref(COURSE[recommended ?? "foundations"])} className="inline-flex items-center gap-2 catalog-cta rounded-xl px-5 py-3 text-sm font-bold">
                     {t("courses.start")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   {ready && !user && (
-                    <Link href="/login" className="inline-flex items-center rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white hover:bg-white/10">
-                      {t("catalog.signIn")}
-                    </Link>
+                    <span className="text-sm text-white/70">
+                      {t("catalog.haveAccount")}{" "}
+                      <Link href="/login" className="font-bold text-white underline-offset-4 hover:underline">
+                        {t("catalog.signInLink")}
+                      </Link>
+                    </span>
+                  )}
+                  {user && onboarding && (
+                    <button
+                      onClick={() => {
+                        clearOnboarding(user.id);
+                        setOnboarding(null);
+                      }}
+                      className="text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline"
+                    >
+                      {t("catalog.redoOnboarding")}
+                    </button>
                   )}
                 </div>
               </>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            {user ? (
-              <>
-                <StatTile label={t("catalog.streak")} value={streak} suffix={` ${t("catalog.days")}`} loading={!statsLoaded} />
-                <StatTile label={t("catalog.solvedAll")} value={solvedAll} loading={!statsLoaded} />
-                <StatTile label={t("catalog.rank")} value={rank} prefix="#" loading={!statsLoaded} />
-                <StatTile label={t("catalog.certs")} value={topics ? certificates : null} loading={!topics && !loadError} />
-              </>
-            ) : (
-              // Guests have no personal stats yet: show what the platform offers instead of four empty dashes.
-              <>
-                <StatTile label={t("catalog.g.courses")} value={PATH_ORDER.length} loading={false} />
-                <StatTile label={t("catalog.g.problems")} value={topics ? totals.problems : null} loading={!topics && !loadError} />
-                <StatTile label={t("catalog.g.quizzes")} value={topics ? totals.quizzes : null} loading={!topics && !loadError} />
-                <StatTile label={t("catalog.g.free")} value={topics ? totals.free : null} loading={!topics && !loadError} />
-              </>
-            )}
-          </div>
+          {user ? (
+            <div className="grid grid-cols-2 gap-3">
+              <StatTile label={t("catalog.streak")} value={streak} suffix={` ${t("catalog.days")}`} loading={!statsLoaded} />
+              <StatTile label={t("catalog.solvedAll")} value={solvedAll} loading={!statsLoaded} />
+              <StatTile label={t("catalog.rank")} value={rank} prefix="#" loading={!statsLoaded} />
+              <StatTile label={t("catalog.certs")} value={topics ? certificates : null} loading={!topics && !loadError} />
+            </div>
+          ) : (
+            // Guests: why this platform + its size in one line, instead of four big number tiles (UI review 2026-12-07).
+            <WhyCard courses={PATH_ORDER.length} problems={topics ? totals.problems : null} free={topics ? totals.free : null} learners={learners} />
+          )}
         </section>
 
         {/* ---------------------------------------------------------- recommendation */}
@@ -237,44 +307,30 @@ export default function CoursesPage() {
 
         <CatalogSpotlight topics={topics} />
 
+        {/* Real, consented quotes only (lib/testimonials.ts); hidden while the list is empty. */}
+        {TESTIMONIALS.length > 0 && (
+          <section className="mt-10">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">{t("testi.eyebrow")}</p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-stone-900">{t("testi.title")}</h2>
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {TESTIMONIALS.slice(0, 3).map((q) => (
+                <figure key={q.name} className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5">
+                  <blockquote className="text-sm leading-relaxed text-stone-700">“{q.quote[lang]}”</blockquote>
+                  <figcaption className="mt-auto text-xs">
+                    <span className="font-bold text-stone-900">{q.name}</span>
+                    <span className="text-stone-500"> · {q.role[lang]}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ---------------------------------------------------------- controls */}
-        <section className="mt-10 flex flex-wrap items-end justify-between gap-4">
+        <section className="mt-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-600">{t("catalog.pathEyebrow")}</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">{t("catalog.pathTitle")}</h2>
-          </div>
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-            <label className="flex h-11 min-w-0 basis-full items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 sm:w-64 sm:basis-auto sm:flex-none">
-              <Search className="h-4 w-4 flex-none text-stone-400" aria-hidden="true" />
-              <input
-                value={prefs.q}
-                onChange={(e) => setPrefs({ q: e.target.value })}
-                placeholder={t("catalog.search")}
-                aria-label={t("catalog.search")}
-                className="w-full bg-transparent text-sm text-stone-800 outline-none placeholder:text-stone-400"
-              />
-              {prefs.q && (
-                <button onClick={() => setPrefs({ q: "" })} aria-label={t("catalog.clear")} className="grid h-7 w-7 place-items-center rounded-md text-stone-400 hover:text-stone-700">
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </label>
-            <div role="group" aria-label={t("catalog.viewLabel")} className="catalog-soft flex rounded-xl p-1">
-              {(["roadmap", "grid"] as const).map((v) => (
-                <button
-                  key={v}
-                  onClick={() => setPrefs({ view: v })}
-                  aria-pressed={prefs.view === v}
-                  className={clsx(
-                    "flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-bold transition",
-                    prefs.view === v ? "bg-white text-stone-900 shadow-sm" : "text-stone-500 hover:text-stone-800",
-                  )}
-                >
-                  {v === "roadmap" ? <Route className="h-4 w-4" aria-hidden="true" /> : <LayoutGrid className="h-4 w-4" aria-hidden="true" />}
-                  {t(v === "roadmap" ? "catalog.viewRoadmap" : "catalog.viewGrid")}
-                </button>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -323,14 +379,14 @@ export default function CoursesPage() {
         {topics && shown.length === 0 && (
           <div className="mt-12 text-center text-sm text-stone-500">
             {t("catalog.empty")}{" "}
-            <button onClick={() => setPrefs({ type: "all", q: "" })} className="font-semibold text-brand-600 hover:underline">
+            <button onClick={() => setPrefs({ type: "all" })} className="font-semibold text-brand-600 hover:underline">
               {t("catalog.reset")}
             </button>
           </div>
         )}
 
         {/* ---------------------------------------------------------- courses */}
-        {!topics ? null : prefs.view === "roadmap" ? (
+        {topics &&
           TRACKS.map((track, i) => {
             const keys = track.courses.filter(matches);
             if (!keys.length) return null;
@@ -344,11 +400,9 @@ export default function CoursesPage() {
                 <div className="mt-4 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{keys.map(card)}</div>
               </section>
             );
-          })
-        ) : (
-          <div className="mt-7 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{shown.map(card)}</div>
-        )}
+          })}
       </main>
+      {showOnboarding && user && <OnboardingDialog userId={user.id} onDone={setOnboarding} />}
       <AppFooter />
     </>
   );

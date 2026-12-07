@@ -1,6 +1,8 @@
 // apps/web/src/components/courses/CatalogSpotlight.tsx
 // /courses row under the hero: today's challenge (one free problem, same for everyone on a given day) and the weekly top 5.
 // Both come from real data (GET /problems, GET /rankings); nothing is invented when the data is missing.
+// UI review 2026-12-07: the challenge rotates over the entry courses (Excel → SQL → Python Beginner, easy free
+// problems), and a week with fewer than 5 scorers shows an invitation instead of a near-empty list.
 "use client";
 
 import Link from "next/link";
@@ -12,10 +14,16 @@ import { DifficultyBadge } from "@/components/Badges";
 import { api } from "@/lib/api/client";
 import type { ProblemListItem, Rankings, TopicListItem } from "@/lib/api/models";
 import { avatarColor } from "@/lib/avatar";
+import type { CourseKey } from "@/lib/api/models";
 import { COURSE, courseText } from "@/lib/courses";
 import { useI18n } from "@/lib/i18n";
 import { POINTS } from "@/lib/points";
 import { useAuth } from "@/lib/useUser";
+
+/** Entry courses the daily challenge rotates over, in path order. */
+const INTRO_COURSES: CourseKey[] = ["excel", "sql", "pyb"];
+/** Below this many scorers the top list looks empty: show an invitation instead. */
+const TOP_MIN = 5;
 
 /** Local day number: the challenge changes at the learner's midnight. */
 function dayIndex(): number {
@@ -29,23 +37,39 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
   const openGate = useGate();
   const [problems, setProblems] = useState<ProblemListItem[] | null>(null);
   const [ranks, setRanks] = useState<Rankings | null | undefined>(undefined); // undefined = loading, null = unavailable
+  const [weekCount, setWeekCount] = useState(0);
 
   useEffect(() => {
     api.problems().then(setProblems).catch(() => setProblems([]));
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     api
       .rankings("week", tz)
-      // An empty week shows the all-time top instead (same rule as /rankings), labelled as such.
-      .then((r) => (r.entries.length ? r : api.rankings("all", tz)))
+      // A thin week shows the all-time top instead (labelled as such) when that one is full enough;
+      // otherwise the week is kept and the invitation below quotes its count.
+      .then(async (week) => {
+        setWeekCount(week.entries.length);
+        if (week.entries.length >= TOP_MIN) return week;
+        const all = await api.rankings("all", tz).catch(() => null);
+        return all && all.entries.length >= TOP_MIN ? all : week;
+      })
       .then(setRanks)
       .catch(() => setRanks(null));
   }, [user?.id]);
 
-  // Same free problem for everyone today (sorted by slug so the pick does not depend on API order).
+  // Same problem for everyone today (sorted by slug so the pick does not depend on API order): an easy free
+  // problem of one entry course, the course changing every day; any free problem if none qualifies.
   const challenge = useMemo(() => {
-    const free = (problems ?? []).filter((p) => p.access === "free").sort((a, b) => a.slug.localeCompare(b.slug));
-    return free.length ? free[dayIndex() % free.length] : null;
-  }, [problems]);
+    if (!problems || !topics) return null;
+    const courseOf = new Map(topics.map((tp) => [tp.slug, tp.course]));
+    const free = problems.filter((p) => p.access === "free").sort((a, b) => a.slug.localeCompare(b.slug));
+    const pools = INTRO_COURSES.map((c) => free.filter((p) => p.difficulty === "easy" && courseOf.get(p.topic_slug) === c)).filter((pool) => pool.length);
+    const day = dayIndex();
+    if (pools.length) {
+      const pool = pools[day % pools.length];
+      return pool[Math.floor(day / pools.length) % pool.length];
+    }
+    return free.length ? free[day % free.length] : null;
+  }, [problems, topics]);
   const topic = challenge && topics?.find((tp) => tp.slug === challenge.topic_slug);
   const href = challenge ? `/problems/${challenge.topic_slug}/${challenge.slug}` : "#";
 
@@ -58,7 +82,7 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
           <CalendarDays className="h-4 w-4" aria-hidden="true" /> {t("spot.daily")}
         </div>
-        {!problems ? (
+        {!problems || !topics ? (
           <div className="space-y-2" aria-hidden="true">
             <div className="catalog-soft h-6 w-2/3 animate-pulse rounded-md" />
             <div className="catalog-soft h-4 w-1/3 animate-pulse rounded-md" />
@@ -113,8 +137,19 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
               <div key={i} className="catalog-soft h-7 animate-pulse rounded-lg" />
             ))}
           </div>
-        ) : !ranks || ranks.entries.length === 0 ? (
-          <p className="text-sm text-stone-500">{t("spot.emptyTop")}</p>
+        ) : !ranks || ranks.entries.length < TOP_MIN ? (
+          // A board with 0-4 names reads as an empty site: invite instead (UI review 2026-12-07).
+          <div className="flex flex-1 flex-col justify-between gap-3 rounded-xl bg-brand-50/60 p-4">
+            <div>
+              <p className="text-sm font-bold text-stone-900">{t("spot.invite.title")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-stone-600">
+                {weekCount > 0 ? t("spot.invite.body", { n: weekCount }) : t("spot.invite.bodyZero")}
+              </p>
+            </div>
+            <Link href="/rankings" className="inline-flex w-fit items-center gap-1.5 text-sm font-bold text-brand-700 hover:text-brand-900">
+              {t("spot.invite.cta")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         ) : (
           <ol className="space-y-1.5">
             {ranks.entries.slice(0, 5).map((e) => (
@@ -141,7 +176,7 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
             ))}
           </ol>
         )}
-        {ranks?.me && ranks.me.rank > 5 && (
+        {ranks?.me && ranks.entries.length >= TOP_MIN && ranks.me.rank > 5 && (
           <p className="text-xs text-stone-500">
             {t("spot.you")} #{ranks.me.rank} · {ranks.me.points} {t("spot.points")}
           </p>

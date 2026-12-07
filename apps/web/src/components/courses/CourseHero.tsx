@@ -153,11 +153,14 @@ export function CourseHero({
           <div className="flex gap-5 sm:gap-8">
             <Fact value={units} label={t(theory ? "courses.lessons" : "courses.topics")} />
             {theory ? <Fact value={quizzes} label={t("catalog.quizzes")} /> : <Fact value={problems} label={t("courses.problems")} />}
-            <Fact value={topics ? pct : null} label={`% ${t("catalog.completed").toLowerCase()}`} />
+            {/* Progress means nothing to a guest (always 0 %): only signed-in learners see it. */}
+            {user && <Fact value={topics ? pct : null} label={`% ${t("catalog.completed").toLowerCase()}`} />}
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15 lg:w-64" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-white transition-[width] duration-700" style={{ width: `${pct}%` }} />
-          </div>
+          {user && (
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15 lg:w-64" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+              <div className="h-full rounded-full bg-white transition-[width] duration-700" style={{ width: `${pct}%` }} />
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-2 lg:justify-end">
             <button
               onClick={enroll}

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { NotebookPen, Search } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { DifficultyBadge } from "@/components/Badges";
-import { ErrorBox, PageLoading } from "@/components/ui/States";
+import { EmptyState, ErrorBox, PageLoading } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
 import type { NoteListItem } from "@/lib/api/models";
 import { timeAgo } from "@/lib/format";
@@ -51,10 +51,7 @@ export default function NotesPage() {
         {error && <ErrorBox message={error} />}
         {!notes && !error && <PageLoading />}
         {notes && notes.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center">
-            <NotebookPen className="mx-auto h-10 w-10 text-stone-300" />
-            <p className="mt-3 text-sm text-stone-500">{t("notes.empty")}</p>
-          </div>
+          <EmptyState icon={NotebookPen} title={t("empty.notesTitle")} body={t("notes.empty")} cta={{ label: t("sub.browse"), href: "/courses" }} />
         )}
         <ul className="space-y-3">
           {shown.map((n) => (

@@ -8,7 +8,7 @@ import { CheckCircle2, Clock, FileCode2, Play, Send, Target, Trophy } from "luci
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { DifficultyBadge, VerdictBadge } from "@/components/Badges";
-import { ErrorBox, PageLoading, Spinner } from "@/components/ui/States";
+import { EmptyState, ErrorBox, PageLoading, Spinner } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
 import type { SubmissionListItem, TopicListItem } from "@/lib/api/models";
 
@@ -135,16 +135,7 @@ export default function SubmissionsPage() {
         {error && <ErrorBox message={error} />}
         {!items && !error && <PageLoading />}
         {items && items.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center">
-            <FileCode2 className="mx-auto h-10 w-10 text-stone-300" />
-            <p className="mt-3 text-sm text-stone-500">{t("sub.empty")}</p>
-            <Link
-              href="/courses"
-              className="mt-4 inline-block rounded-xl bg-brand-gradient px-5 py-2 text-sm font-semibold text-white"
-            >
-              {t("sub.browse")}
-            </Link>
-          </div>
+          <EmptyState icon={FileCode2} title={t("empty.subsTitle")} body={t("sub.empty")} cta={{ label: t("sub.browse"), href: "/courses" }} />
         )}
         {items && items.length > 0 && (
           <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm">

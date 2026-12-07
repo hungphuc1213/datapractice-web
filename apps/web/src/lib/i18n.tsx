@@ -6,9 +6,10 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useState } from "react";
 import { EN_EXTRA, VI_EXTRA } from "./i18n-extra";
 import { EN_AUDIT, VI_AUDIT } from "./i18n-audit";
+import { EN_REVIEW, VI_REVIEW } from "./i18n-review";
 import { EN_LEARN, VI_LEARN } from "./i18n-learning";
 
-import { LANG_STORAGE_KEY as STORAGE_KEY, type Lang } from "./lang";
+import { DEFAULT_LANG, LANG_STORAGE_KEY as STORAGE_KEY, type Lang } from "./lang";
 
 export type { Lang };
 export { storedLang } from "./lang";
@@ -94,7 +95,7 @@ const EN_BASE = {
   "settings.plan": "Plan", "settings.premiumUntil": "Premium until", "settings.noExpiry": "no expiry",
 } as const;
 
-const EN = { ...EN_BASE, ...EN_EXTRA, ...EN_LEARN, ...EN_AUDIT };
+const EN = { ...EN_BASE, ...EN_EXTRA, ...EN_LEARN, ...EN_AUDIT, ...EN_REVIEW };
 export type Key = keyof typeof EN;
 
 const VI_BASE: Record<keyof typeof EN_BASE, string> = {
@@ -178,14 +179,14 @@ const VI_BASE: Record<keyof typeof EN_BASE, string> = {
   "settings.plan": "Gói học", "settings.premiumUntil": "Premium đến", "settings.noExpiry": "không giới hạn",
 };
 
-const VI: Record<Key, string> = { ...VI_BASE, ...VI_EXTRA, ...VI_LEARN, ...VI_AUDIT };
+const VI: Record<Key, string> = { ...VI_BASE, ...VI_EXTRA, ...VI_LEARN, ...VI_AUDIT, ...VI_REVIEW };
 const DICT: Record<Lang, Record<Key, string>> = { en: EN, vi: VI };
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Record<string, string | number>) => string };
-const I18nContext = createContext<Ctx>({ lang: "en", setLang: () => undefined, t: (k) => EN[k] });
+const I18nContext = createContext<Ctx>({ lang: DEFAULT_LANG, setLang: () => undefined, t: (k) => VI[k] ?? EN[k] });
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
   // Bumped when the learner switches language: the page remounts, so every component fetches its
   // data again in the new language (problem titles, statements, editorials come from the API).
   const [version, setVersion] = useState(0);

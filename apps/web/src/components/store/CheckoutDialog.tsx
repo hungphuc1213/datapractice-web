@@ -13,6 +13,7 @@ import type { BankAccount, BuyerInfo, PaymentOrder, PlanAudience, PlanMonths } f
 import { useI18n, type Key } from "@/lib/i18n";
 import { useUser } from "@/lib/useUser";
 import { Spinner } from "../ui/States";
+import { ZaloQrDialog } from "./ZaloQrDialog";
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`;
 
@@ -249,28 +250,7 @@ export function CheckoutDialog({
         </div>
       </div>
 
-      {zaloOpen && (
-        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/60 p-4" onClick={(e) => { e.stopPropagation(); setZaloOpen(false); }}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={t("pay.zalo.title")}
-            className="relative w-full max-w-xs rounded-3xl bg-gradient-to-b from-sky-500 to-blue-600 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setZaloOpen(false)}
-              className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-white/20 text-white hover:bg-white/30"
-              aria-label={t("pay.close")}
-            >
-              <X className="h-4 w-4" />
-            </button>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static image */}
-            <img src="/brand/zalo-qr.png" alt={t("pay.zalo.alt")} width={512} height={760} className="mt-6 w-full rounded-2xl bg-white" />
-            <p className="mt-3 text-center text-sm font-semibold text-white">{t("pay.zalo.hint")}</p>
-          </div>
-        </div>
-      )}
+      {zaloOpen && <ZaloQrDialog onClose={() => setZaloOpen(false)} />}
     </div>
   );
 }

@@ -38,7 +38,7 @@ export function WorkspaceBar({ problem, timer, onToggleBookmark }: Props) {
     <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-2 bg-brand-gradient px-2 text-white shadow-md shadow-brand-900/20 sm:px-4">
       <div className="flex min-w-0 items-center gap-2 sm:gap-5">
         <span className="hidden sm:block">
-          <Logo dark />
+          <Logo dark compact />
         </span>
         <span className="hidden h-5 w-px bg-white/25 sm:block" />
         <div className="flex items-center gap-0.5 text-sm font-medium sm:gap-1">
