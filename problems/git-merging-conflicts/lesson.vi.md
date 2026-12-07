@@ -27,6 +27,8 @@ Luôn merge **vào** nhánh bạn đang đứng: để đưa `feature` vào `mai
 
 Git so sánh ba phiên bản của mỗi file: **merge base** (commit chung gần nhất), nhánh hiện tại (**ours**) và nhánh đang được merge vào (**theirs**).
 
+![Một three-way merge](/lessons/git-merging-conflicts/three-way-merge.svg)
+
 - Chỉ một phía sửa → thay đổi đó được lấy tự động.
 - Cả hai phía cùng sửa nhưng ở **những chỗ khác nhau** → hai thay đổi được gộp tự động.
 - Cả hai phía cùng sửa **cùng những dòng** → **conflict**.
@@ -34,6 +36,8 @@ Git so sánh ba phiên bản của mỗi file: **merge base** (commit chung gầ
 ## 3. Cấu tạo của một conflict
 
 `git merge` dừng lại và báo:
+
+![Các dấu conflict trong file](/lessons/git-merging-conflicts/conflict-markers.svg)
 
 ```text
 CONFLICT (content): Merge conflict in config.yml

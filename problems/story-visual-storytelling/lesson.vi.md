@@ -10,6 +10,8 @@ Mắt bị hút về điểm khác biệt: màu sắc, kích thước, vị trí
 
 Bỏ những gì không giúp ích cho thông điệp: viền, lưới nền, hiệu ứng 3D, chú giải có thể thay bằng nhãn trực tiếp, nhãn trục thừa, số thập phân không cần thiết. Mỗi thành phần phải xứng đáng với vị trí của nó.
 
+![Loại bỏ rối mắt trên biểu đồ](/lessons/story-visual-storytelling/declutter.svg)
+
 ## 3. Tiêu đề nói lên thông điệp
 
 | Tiêu đề mô tả | Tiêu đề thông điệp |

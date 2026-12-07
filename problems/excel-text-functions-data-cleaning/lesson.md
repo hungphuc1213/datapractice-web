@@ -11,6 +11,8 @@ Data typed by people is messy: extra spaces, random capitals, codes packed into 
 | `UPPER(x)` / `LOWER(x)` | all capitals / all lower case |
 | `SUBSTITUTE(x," ","")` | removes **every** space (emails, phones) |
 
+![Text cleaning functions before and after](/lessons/excel-text-functions-data-cleaning/text-cleaning.svg)
+
 ```text
 =PROPER(TRIM(leads!B2))          "  an   NGUYEN " -> "An Nguyen"
 =LOWER(SUBSTITUTE(leads!C2," ",""))
@@ -38,6 +40,8 @@ Typical pattern: the first word is everything before the first space:
 Counting characters breaks when the pieces have variable lengths (HN vs HCM). Prefer delimiters.
 
 ## 3. Delimiter-based extraction
+
+![Extracting parts with delimiters](/lessons/excel-text-functions-data-cleaning/delimiters.svg)
 
 ```text
 =TEXTBEFORE(text, "-")              before the first "-"

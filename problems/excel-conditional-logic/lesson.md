@@ -19,6 +19,8 @@ Business rules are full of "if": free shipping **if** the basket is big enough, 
 
 When there are more than two outcomes, put an IF inside the "else" part:
 
+![Nested IF as a decision ladder](/lessons/excel-conditional-logic/nested-if-ladder.svg)
+
 ```text
 =IF(orders!I2<=orders!H2,"On time",IF(orders!I2-orders!H2<=10,"Slightly late","Late"))
 ```
@@ -66,6 +68,8 @@ A blank cell behaves like **0** in a comparison and like `""` in a text test. So
 Use it for lookups by exact label (tier -> rate, code -> name). For ranges of numbers (>= 100…) use IFS.
 
 ## 6. IFERROR and IFNA
+
+![IFERROR vs IFNA](/lessons/excel-conditional-logic/iferror-vs-ifna.svg)
 
 ```text
 =IFERROR(ROUND(orders!C2/orders!D2,2),0)     0 instead of #DIV/0! when items = 0

@@ -4,6 +4,8 @@ A list holds many values in order: the prices of a category, the titles in a bas
 
 ## 1. Creating and reading lists
 
+![List indexes and common operations](/lessons/pyb-lists/list-index.svg)
+
 ```python
 prices = [129000, 89000, 245000, 99000]
 prices[0]        # 129000 (first)
@@ -55,6 +57,8 @@ Never remove items from the list you are looping over: the loop skips the item t
 ## 5. Copies and aliases
 
 `b = a` does **not** copy a list; both names point to the same list, so changing `b` changes `a`. Use `a.copy()` or `list(a)` for a real copy. Functions should usually return a new list instead of modifying their argument.
+
+![Aliasing vs copying a list](/lessons/pyb-lists/alias-copy.svg)
 
 ## 6. Tuples
 

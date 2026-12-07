@@ -4,6 +4,8 @@ pandas DataFrames, datetime values and Counter are all objects: data plus the me
 
 ## 1. A class and its objects
 
+![A class and its objects](/lessons/pyi-oop/class-objects.svg)
+
 ```python
 class Account:
     def __init__(self, owner, balance=0):   # runs when you create an object
@@ -54,6 +56,8 @@ class Account:
 Mutable values (lists, dicts) belong in `__init__`.
 
 ## 5. Inheritance
+
+![Inheritance between classes](/lessons/pyi-oop/inheritance.svg)
 
 ```python
 class SavingsAccount(Account):

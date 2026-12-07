@@ -11,6 +11,7 @@ import { useGate } from "@/components/AccessGate";
 import { DifficultyBadge } from "@/components/Badges";
 import { api } from "@/lib/api/client";
 import type { ProblemListItem, Rankings, TopicListItem } from "@/lib/api/models";
+import { avatarColor } from "@/lib/avatar";
 import { COURSE, courseText } from "@/lib/courses";
 import { useI18n } from "@/lib/i18n";
 import { POINTS } from "@/lib/points";
@@ -31,8 +32,11 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
 
   useEffect(() => {
     api.problems().then(setProblems).catch(() => setProblems([]));
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     api
-      .rankings("week", Intl.DateTimeFormat().resolvedOptions().timeZone)
+      .rankings("week", tz)
+      // An empty week shows the all-time top instead (same rule as /rankings), labelled as such.
+      .then((r) => (r.entries.length ? r : api.rankings("all", tz)))
       .then(setRanks)
       .catch(() => setRanks(null));
   }, [user?.id]);
@@ -97,7 +101,7 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
       <div className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5">
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
-            <Trophy className="h-4 w-4" aria-hidden="true" /> {t("spot.top")}
+            <Trophy className="h-4 w-4" aria-hidden="true" /> {t(ranks && ranks.period === "all" ? "spot.topAll" : "spot.top")}
           </span>
           <Link href="/rankings" className="text-xs font-semibold text-stone-500 hover:text-brand-700">
             {t("spot.allRanks")} →
@@ -125,6 +129,9 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
                   )}
                 >
                   {e.rank}
+                </span>
+                <span className="grid h-6 w-6 flex-none place-items-center rounded-full text-[10px] font-bold text-white" style={{ background: avatarColor(e.name) }} aria-hidden="true">
+                  {e.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="min-w-0 flex-1 truncate font-semibold text-stone-800">{e.name}</span>
                 <span className="flex items-center gap-1 text-xs font-bold tabular-nums text-amber-700">

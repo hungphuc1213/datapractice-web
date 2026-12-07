@@ -4,6 +4,8 @@ Classic formulas return one value per cell, so a 20-row result needs 20 formulas
 
 ## 1. Spilling
 
+![A dynamic array formula spilling](/lessons/excel-dynamic-arrays/spill.svg)
+
 ```text
 A2: =SORT(UNIQUE(sales!B2:B21))
 ```
@@ -39,6 +41,8 @@ A2: =SORT(UNIQUE(sales!B2:B21))
 ## 4. Building reports that grow by themselves
 
 Build the whole report in **one** formula: name the list with `LET`, compute one value per item, glue the columns with `HSTACK`.
+
+![A report that extends itself](/lessons/excel-dynamic-arrays/growing-report.svg)
 
 ```text
 A2: =LET(e, SORT(UNIQUE(sales!B2:B21)), HSTACK(e, SUMIFS(sales!E2:E21, sales!B2:B21, e)))

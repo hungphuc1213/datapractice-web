@@ -16,6 +16,9 @@ from app.core.security import create_access_token, hash_password, verify_passwor
 from app.models import User
 from app.schemas.account import PasswordChange, ProfileUpdate
 from app.schemas.auth import (
+    AvatarIn,
+    CoverIn,
+    CoverTemplateIn,
     ForgotPasswordIn,
     LoginIn,
     ProvidersOut,
@@ -24,7 +27,7 @@ from app.schemas.auth import (
     ResetTokenStatus,
     UserOut,
 )
-from app.services import oauth, password_reset
+from app.services import avatars, covers, oauth, password_reset
 from app.services.access import has_premium
 from app.services.names import public_name
 from app.services.mailer import Mailer, get_mailer, password_reset_email
@@ -50,6 +53,9 @@ def _user_out(user: User) -> UserOut:
         has_premium=has_premium(user),
         has_password=not user.password_hash.startswith("!"),
         created_at=user.created_at,
+        avatar_version=int(user.avatar_updated_at.timestamp()) if user.avatar_updated_at else None,
+        cover_template=user.cover_template,  # type: ignore[arg-type]
+        cover_version=int(user.cover_updated_at.timestamp()) if user.cover_updated_at else None,
     )
 
 
@@ -103,6 +109,62 @@ async def update_me(body: ProfileUpdate, user: CurrentUser, session: SessionDep)
     await session.commit()
     await session.refresh(user)
     return _user_out(user)
+
+
+@router.put("/me/avatar", response_model=UserOut)
+async def upload_avatar(body: AvatarIn, user: CurrentUser, session: SessionDep) -> UserOut:
+    mime, raw = avatars.decode(body.image)
+    await avatars.save(session, user, mime, raw)
+    await session.refresh(user)
+    return _user_out(user)
+
+
+@router.delete("/me/avatar", response_model=UserOut)
+async def delete_avatar(user: CurrentUser, session: SessionDep) -> UserOut:
+    await avatars.remove(session, user)
+    await session.refresh(user)
+    return _user_out(user)
+
+
+@router.get("/me/avatar")
+async def get_avatar(user: CurrentUser, session: SessionDep) -> Response:
+    """The owner's photo. Private cache for a year: the URL carries ?v=<version>, so a new photo is a new URL."""
+    avatar = await avatars.load(session, user)
+    if avatar is None:
+        raise ApiError(404, "not_found", "No profile photo")
+    return Response(
+        content=avatar.image,
+        media_type=avatar.mime,
+        headers={"Cache-Control": "private, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"},
+    )
+
+
+@router.put("/me/cover", response_model=UserOut)
+async def upload_cover(body: CoverIn, user: CurrentUser, session: SessionDep) -> UserOut:
+    mime, raw = covers.decode(body.image)
+    await covers.save(session, user, mime, raw)
+    await session.refresh(user)
+    return _user_out(user)
+
+
+@router.put("/me/cover-template", response_model=UserOut)
+async def set_cover_template(body: CoverTemplateIn, user: CurrentUser, session: SessionDep) -> UserOut:
+    """Pick a drawn cover; an uploaded cover image is removed."""
+    await covers.use_template(session, user, body.template)
+    await session.refresh(user)
+    return _user_out(user)
+
+
+@router.get("/me/cover")
+async def get_cover(user: CurrentUser, session: SessionDep) -> Response:
+    cover = await covers.load(session, user)
+    if cover is None:
+        raise ApiError(404, "not_found", "No uploaded cover")
+    return Response(
+        content=cover.image,
+        media_type=cover.mime,
+        headers={"Cache-Control": "private, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @router.post("/password", status_code=204)

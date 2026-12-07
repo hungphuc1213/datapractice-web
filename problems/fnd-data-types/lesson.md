@@ -10,6 +10,8 @@ Before you analyse a column you need to know what kind of data it holds: it deci
 | **Semi-structured** | Has labels / keys but no fixed table shape | JSON from an app event, XML, email headers |
 | **Unstructured** | No predefined structure | Customer reviews, call recordings, product photos, PDFs |
 
+![Structured, semi-structured and unstructured data](/lessons/fnd-data-types/by-structure.svg)
+
 Most analyst work starts with structured data. Semi-structured data (for example an app event stored as JSON) is usually flattened into columns first.
 
 ## 2. Qualitative vs quantitative
@@ -27,6 +29,8 @@ A trap: a value written with digits is not always quantitative. Phone numbers, p
 | **Ordinal** | Qualitative | Order / rank as well | Membership tier (Silver < Gold < Platinum), 1–5 star rating, education level |
 | **Discrete** | Quantitative | Count whole units | Items in a basket, number of app logins, children in a household |
 | **Continuous** | Quantitative | Measure any value in a range | Revenue, weight, delivery time, temperature |
+
+![The four levels of measurement](/lessons/fnd-data-types/levels-of-measurement.svg)
 
 Ordinal values have an order, but the gaps between them are not necessarily equal: the step from 1 to 2 stars is not guaranteed to mean the same as 4 to 5 stars.
 

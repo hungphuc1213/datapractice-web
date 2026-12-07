@@ -22,6 +22,8 @@ Shapes can be playful and curvy or precise and high-fidelity. Match the **level 
 | **Highlighting specific data** | One strong colour, everything else grey | The month that missed KPI in red, other months grey |
 | **Expressing meaning** | Colours with an agreed meaning | Green = above target, red = below target |
 
+![Four uses of colour](/lessons/viz-shape-color/colour-uses.svg)
+
 ## 4. Rules for colour
 
 - **Use highlights sparingly.** Colour draws the eye only if most of the chart is neutral. A substantial amount of highlight colour distracts and hinders focus.
@@ -34,6 +36,8 @@ Shapes can be playful and curvy or precise and high-fidelity. Match the **level 
 ## 5. A quick makeover
 
 Before: ten coloured bars, a rainbow legend, a 3D effect. After: bars sorted, all grey except the one the tagline talks about, a direct label on it, no legend. Same data, a message visible in two seconds.
+
+![A chart makeover](/lessons/viz-shape-color/makeover.svg)
 
 ## Key takeaways
 

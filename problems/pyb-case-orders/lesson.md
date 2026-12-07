@@ -24,6 +24,8 @@ A list of dicts is exactly what one row of a table looks like in plain Python; l
 5. **Finish**: divide, round, sort, pick the top item.
 6. **Check** on the example: does the result make sense?
 
+![Five steps to solve a case question](/lessons/pyb-case-orders/case-method.svg)
+
 ## 3. Clean before you compare
 
 Hand-typed fields are messy: `"Completed "`, `"completed"`, `"HCM"`, `" hcm"`. Normalise once:
@@ -66,6 +68,8 @@ ISO dates (`YYYY-MM-DD`) sort correctly as text, so sorting the month keys gives
 ## 6. Rates need the right denominator
 
 "Return rate" = returned orders / **all** orders, not / completed orders. AOV = revenue / number of **completed** orders. Most wrong answers in case studies come from the wrong denominator, not from the code.
+
+![Choosing the denominator of a rate](/lessons/pyb-case-orders/denominator.svg)
 
 ## 7. One function, several helpers
 

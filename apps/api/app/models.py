@@ -22,6 +22,7 @@ from sqlalchemy import (
     Identity,
     Index,
     Integer,
+    LargeBinary,
     Text,
     UniqueConstraint,
     func,
@@ -48,6 +49,9 @@ class User(Base):
         CheckConstraint("email = lower(email)", name="ck_users_email_lower"),
         CheckConstraint("role IN ('student', 'admin')", name="ck_users_role"),
         CheckConstraint("plan IN ('free', 'premium')", name="ck_users_plan"),
+        CheckConstraint(
+            "cover_template IN ('mountains', 'waves', 'aurora', 'grid', 'sunset', 'confetti')", name="ck_users_cover_template"
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(
@@ -67,6 +71,35 @@ class User(Base):
     premium_until: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))  # NULL + premium = no expiry
     # Session tokens issued before this moment are rejected (password reset / change signs out other devices).
     password_changed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    # Profile photo version (migration 0025); NULL = no photo. The bytes live in user_avatars.
+    avatar_updated_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    # Profile cover (migration 0026): drawn template name, and the uploaded image version (NULL = template shown).
+    cover_template: Mapped[str] = mapped_column(Text, nullable=False, server_default="mountains")
+    cover_updated_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class UserCover(Base):
+    """Uploaded profile cover, one row per user (migration 0026). Re-encoded 3:1 image, ≤ 1.5 MB."""
+
+    __tablename__ = "user_covers"
+    __table_args__ = (CheckConstraint("mime IN ('image/jpeg', 'image/png', 'image/webp')", name="user_covers_mime_check"),)
+
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    mime: Mapped[str] = mapped_column(Text, nullable=False)
+    image: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    updated_at: Mapped[dt.datetime] = _now()
+
+
+class UserAvatar(Base):
+    """Profile photo bytes, one row per user (migration 0025). Re-encoded square image, ≤ 512 KB."""
+
+    __tablename__ = "user_avatars"
+    __table_args__ = (CheckConstraint("mime IN ('image/jpeg', 'image/png', 'image/webp')", name="user_avatars_mime_check"),)
+
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    mime: Mapped[str] = mapped_column(Text, nullable=False)
+    image: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    updated_at: Mapped[dt.datetime] = _now()
 
 
 class Topic(Base):
@@ -581,20 +614,20 @@ class StudentEmailOtp(Base):
 
 
 class Certificate(Base):
-    """Issued certificate, checkable by anyone at /verify/<id> (migration 0023)."""
+    """Issued course certificate, checkable by anyone at /verify/<id> (migrations 0023, 0024: courses only)."""
 
     __tablename__ = "certificates"
     __table_args__ = (
         UniqueConstraint("user_id", "kind", "ref", name="uq_certificates_user_ref"),
-        CheckConstraint("kind IN ('course', 'topic')", name="certificates_kind_check"),
+        CheckConstraint("kind = 'course'", name="certificates_kind_check"),
     )
 
     id: Mapped[str] = mapped_column(Text, primary_key=True)  # e.g. LY-7K3M9QX2
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
     )
-    kind: Mapped[str] = mapped_column(Text, nullable=False)  # course | topic
-    ref: Mapped[str] = mapped_column(Text, nullable=False)  # course key or topic slug
+    kind: Mapped[str] = mapped_column(Text, nullable=False)  # always "course" (topic certificates withdrawn)
+    ref: Mapped[str] = mapped_column(Text, nullable=False)  # course key
     title: Mapped[str] = mapped_column(Text, nullable=False)
     issued_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[dt.datetime] = _now()

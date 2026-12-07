@@ -6,6 +6,8 @@ Audiences remember what you asked them to do. This topic moves from "what we fou
 
 For every finding ask:
 
+![What, so what, now what](/lessons/story-insight-to-action/so-what-now-what.svg)
+
 - **What?** The fact: *churn among early-level players is 60%.*
 - **So what?** Why it matters: *most churn happens before players reach the fun part of the game, so acquisition money is wasted.*
 - **Now what?** The action: *shorten levels 1-4 and send a reward on day 2; target: early churn below 45% in 6 weeks.*

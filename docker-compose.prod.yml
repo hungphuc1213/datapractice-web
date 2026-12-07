@@ -42,7 +42,7 @@ services:
 
   api:
     <<: *app-image
-    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers", "--forwarded-allow-ips", "*"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "${API_WORKERS:-2}", "--proxy-headers", "--forwarded-allow-ips", "*"]
     depends_on:
       postgres:
         condition: service_healthy
@@ -75,6 +75,7 @@ services:
       PAYMENT_BANKS: ${PAYMENT_BANKS:-[]}
       GOOGLE_SHEET_WEBHOOK_URL: ${GOOGLE_SHEET_WEBHOOK_URL:-}
       GOOGLE_SHEET_SECRET: ${GOOGLE_SHEET_SECRET:-}
+      ADMIN_NOTIFY_EMAILS: ${ADMIN_NOTIFY_EMAILS:-}
     volumes:
       - ./build/practice-public:/public:ro   # visible data only; hidden tests are never mounted here
     restart: unless-stopped

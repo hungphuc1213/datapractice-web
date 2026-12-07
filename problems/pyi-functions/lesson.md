@@ -19,6 +19,8 @@ group_price(*[90000, 90000, 75000, 65000])   # * unpacks a list into arguments
 
 Default values are created **once**, when the function is defined:
 
+![The mutable default trap and its fix](/lessons/pyi-functions/mutable-default.svg)
+
 ```python
 def book(seat, booked=[]):    # BUG: every call shares this list
     booked.append(seat)
@@ -46,6 +48,8 @@ apply_rule(prices, lambda p: max(p - 10000, 0))
 `lambda x: ...` is a short, unnamed function, handy as a `key` or a rule.
 
 ## 4. Closures: functions that make functions
+
+![How a closure keeps outer variables](/lessons/pyi-functions/closure.svg)
 
 ```python
 def make_discount(pct):

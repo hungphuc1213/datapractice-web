@@ -4,6 +4,8 @@ Công thức cổ điển trả về một giá trị cho mỗi ô, nên kết q
 
 ## 1. Tràn (spill)
 
+![Công thức mảng động tràn kết quả](/lessons/excel-dynamic-arrays/spill.svg)
+
 ```text
 A2: =SORT(UNIQUE(sales!B2:B21))
 ```
@@ -39,6 +41,8 @@ A2: =SORT(UNIQUE(sales!B2:B21))
 ## 4. Báo cáo tự mở rộng
 
 Dựng cả báo cáo trong **một** công thức: đặt tên cho danh sách bằng `LET`, tính một giá trị cho mỗi phần tử, ghép các cột bằng `HSTACK`.
+
+![Báo cáo tự mở rộng](/lessons/excel-dynamic-arrays/growing-report.svg)
 
 ```text
 A2: =LET(e, SORT(UNIQUE(sales!B2:B21)), HSTACK(e, SUMIFS(sales!E2:E21, sales!B2:B21, e)))

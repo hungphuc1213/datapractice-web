@@ -41,6 +41,8 @@ FROM bookings;
 
 ## 3. Gom các biến thể về một giá trị
 
+![Gom các biến thể chính tả về một giá trị](/lessons/data-cleaning/map-variants.svg)
+
 ```sql
 SELECT CASE
          WHEN LOWER(TRIM(nationality)) IN ('vn', 'vietnam', 'viet nam') THEN 'VN'
@@ -123,6 +125,8 @@ FROM bookings;
 `~` là phép khớp biểu thức chính quy trong PostgreSQL. Kiểm tra mẫu trước khi chuyển đổi, nếu không một giá trị lỗi sẽ làm hỏng cả phép ép kiểu. `01/03` là 1 tháng 3 hay 3 tháng 1? Đề phải nói rõ; đừng bao giờ đoán.
 
 ## 8. Xây pipeline bằng CTE
+
+![Pipeline làm sạch xây bằng CTE](/lessons/data-cleaning/cleaning-pipeline.svg)
 
 ```sql
 WITH cleaned AS (

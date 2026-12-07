@@ -4,6 +4,8 @@ DataFrame của pandas, giá trị datetime hay Counter đều là đối tượ
 
 ## 1. Class và các đối tượng của nó
 
+![Class và các đối tượng](/lessons/pyi-oop/class-objects.svg)
+
 ```python
 class Account:
     def __init__(self, owner, balance=0):   # chạy khi tạo đối tượng
@@ -54,6 +56,8 @@ class Account:
 Giá trị khả biến (list, dict) nên đặt trong `__init__`.
 
 ## 5. Kế thừa
+
+![Kế thừa giữa các class](/lessons/pyi-oop/inheritance.svg)
 
 ```python
 class SavingsAccount(Account):

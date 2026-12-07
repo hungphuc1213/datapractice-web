@@ -10,6 +10,8 @@ Every dashboard is a list of numbers, but very few of them deserve a place in a 
 | **KPI** (Key Performance Indicator) | A metric chosen to track a **key** business goal | Tied to a goal **+ an owner + a target + a review cadence** | Monthly payment success rate ≥ 98.5%, owned by the Payments team, reviewed weekly |
 | **OKR** (Objectives and Key Results) | A goal-setting method for a fixed period (usually a quarter) | 1 qualitative **Objective** + 2-4 measurable **Key Results** with deadlines | See below |
 
+![Metric, KPI and OKR](/lessons/kpi-metric-kpi-okr/metric-kpi-okr.svg)
+
 **Every KPI is a metric, but only a few metrics are KPIs.** A company may track hundreds of metrics and still run on 10-15 KPIs.
 
 ### An OKR, written properly
@@ -84,6 +86,8 @@ Goals built on metrics should be **SMART**:
 
 - **Lagging** indicators report results after they happen: revenue, churn, quarterly NPS. They are what management ultimately cares about, but by the time they move it is too late to react.
 - **Leading** indicators move earlier and predict the lagging ones: trial sign-ups, activation rate, add-to-cart rate, number of qualified leads. They are easier to act on.
+
+![Leading vs lagging indicators](/lessons/kpi-metric-kpi-okr/leading-lagging.svg)
 
 They form a chain: **qualified leads (leading) → trials → paid conversions → revenue (lagging)**. A good dashboard pairs each lagging KPI with one or two leading indicators, so a drop is visible weeks before it reaches revenue.
 

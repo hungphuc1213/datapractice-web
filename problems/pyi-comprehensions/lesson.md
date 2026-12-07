@@ -4,6 +4,8 @@ In the Beginner course you built lists with a loop, an empty list and `append`. 
 
 ## 1. List comprehensions
 
+![Loop vs list comprehension](/lessons/pyi-comprehensions/comprehension.svg)
+
 ```python
 prices = [120000, 89000, 450000]
 
@@ -28,6 +30,8 @@ brands = {p["brand"] for p in products}                      # set: no duplicate
 ```
 
 ## 3. zip: walk two lists together
+
+![Pairing two lists with zip](/lessons/pyi-comprehensions/zip.svg)
 
 ```python
 skus = ["G001", "G002"]

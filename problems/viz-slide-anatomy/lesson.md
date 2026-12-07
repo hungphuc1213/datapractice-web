@@ -15,6 +15,8 @@ A good analysis slide can be read in 10 seconds from top to bottom: what it is a
 | 7 | **Source** | Where the data comes from ("Source: Orders DB, Finance") |
 | 8 | **Appendix link** | A reference to backup data not shown on the slide |
 
+![The parts of an analysis slide](/lessons/viz-slide-anatomy/slide-anatomy.svg)
+
 ## 2. The tagline is the slide
 
 If the audience reads only one line, it is the tagline. Compare:

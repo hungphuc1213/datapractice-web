@@ -15,6 +15,8 @@ In this topic your function receives the data already as a NumPy array.
 
 ## 2. Vectorization: no loops
 
+![Loop vs vectorized NumPy](/lessons/pyi-numpy-pipeline/vectorization.svg)
+
 ```python
 fahrenheit = temps * 9 / 5 + 32        # applies to every element
 np.round(fahrenheit, 1).tolist()
@@ -42,6 +44,8 @@ np.where(alert, "alert", np.where(warning, "warning", "ok"))   # nest from the m
 ## 5. Axes
 
 For a 2-D array (rows = warehouses, columns = hours):
+
+![NumPy axis 0 vs axis 1](/lessons/pyi-numpy-pipeline/axes.svg)
 
 ```python
 grid.mean(axis=1)   # one value per row (collapse the columns)

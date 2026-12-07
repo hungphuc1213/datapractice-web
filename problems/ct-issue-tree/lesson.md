@@ -34,6 +34,8 @@ Main issue
     - To attract candidates → more competitive job market; roles needing rarer skills
     - To select candidates → policy change (more interview rounds); moved from in-house to outsourced recruiting
 
+![An issue tree](/lessons/ct-issue-tree/issue-tree.svg)
+
 Each leaf is a hypothesis with a data check (attrition rate, headcount plan, cost per channel, interview rounds per hire).
 
 ## 4. Make the branching meaningful

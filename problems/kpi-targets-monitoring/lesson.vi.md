@@ -25,6 +25,8 @@ Thực tế, target là kết quả của đàm phán: tham vọng top-down gặ
 
 Đừng chia target năm cho 12 khi doanh số có tính mùa vụ. Hãy dùng **tỷ trọng của từng tháng trong tổng doanh số năm trước**:
 
+![Target theo tháng có tính mùa vụ](/lessons/kpi-targets-monitoring/seasonal-targets.svg)
+
 > target(tháng) = target năm × doanh số năm trước(tháng) / tổng doanh số năm trước
 
 **Ví dụ.** Target năm 120 tỷ đồng. Năm trước tháng 12 chiếm 15% doanh số cả năm → target tháng 12 = 120 tỷ × 0,15 = **18 tỷ**, không phải 10 tỷ.
@@ -66,6 +68,8 @@ FROM daily_kpis;
 ## 5. KPI scorecard
 
 Một bảng một trang mà mọi stakeholder đọc theo cùng một cách:
+
+![Một KPI scorecard](/lessons/kpi-targets-monitoring/scorecard.svg)
 
 | KPI | Công thức | Target | Thực tế | Trạng thái | Tần suất | Owner |
 |---|---|---|---|---|---|---|

@@ -15,6 +15,8 @@ Marketing reports a conversion rate of 3.1%; Product reports 7.4% for the same w
 | Cohort / attribution date | Which date assigns a record to a period? | Install date (not activity date) |
 | Unit and rounding | How is it shown? | %, 1 decimal |
 
+![A complete metric definition](/lessons/kpi-metric-definitions/definition-card.svg)
+
 If any row is left blank, two analysts will fill it differently.
 
 ## 2. Same name, different metric

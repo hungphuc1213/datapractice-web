@@ -24,6 +24,8 @@ Critical thinking has two components:
 | **5. Evaluate** | Judge the arguments of others | What are the strengths and limits? How well are claims supported? What needs more investigation? |
 | **6. Create** | Synthesise your own argument | What is my main claim? Which evidence and reasoning support it? How do I structure and refine it? |
 
+![Six steps of critical thinking](/lessons/ct-critical-thinking/six-steps.svg)
+
 Questioning sources lets you eliminate irrelevant or erroneous sources, select reliable ones, sharpen your focus and tell reliable from unreliable or fake information.
 
 Creating an argument has four steps: formulate a clear main claim, bring together evidence and reasoning, structure the argument logically, and refine it.

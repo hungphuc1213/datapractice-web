@@ -88,6 +88,7 @@ async def rankings(
             total_ms=None if r.total_ms is None else int(r.total_ms),
             submits=int(r.submits),
             revealed=int(r.revealed),
+            last_solved_at=r.last_solved_at,
             is_me=r.user_id == me,
         )
         if i < TOP_N:

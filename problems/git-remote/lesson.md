@@ -43,6 +43,8 @@ Never "fix" this with `git push --force` on a shared branch: it would delete you
 | `git pull` | `fetch` + integrate `origin/<branch>` into the current branch | Yes |
 | `git pull --rebase` | `fetch` + **rebase** your local commits on top of `origin/<branch>` | Yes |
 
+![fetch vs pull](/lessons/git-remote/fetch-vs-pull.svg)
+
 `git fetch` then `git log --oneline main..origin/main` shows what teammates pushed before you decide how to integrate it.
 
 ### What pull does in each situation
@@ -68,6 +70,8 @@ git push -u origin feature/funnel
 ## 5. Pull requests and code review
 
 On GitHub / GitLab you do not merge into `main` directly: you open a **pull request** (GitLab: merge request) from your branch. Teammates review the SQL, the metric logic and the tests, CI runs automated checks, and then the branch is merged (merge commit, squash or rebase, depending on the team's settings). For data teams, review catches wrong joins, double counting and definition drift before they reach a dashboard.
+
+![From branch to merged pull request](/lessons/git-remote/pull-request-flow.svg)
 
 Good pull requests are small, have a clear description (what changed, why, how it was tested, screenshots of the result), and link to the ticket.
 

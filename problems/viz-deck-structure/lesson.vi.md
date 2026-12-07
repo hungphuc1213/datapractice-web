@@ -22,12 +22,16 @@ Trước khi làm slide nào, hãy trả lời:
 |---|---|
 | Tagline, ghi chú, biểu đồ & bảng, insight | Background, outline, summary / key takeaways |
 
+![Core slides và complement slides](/lessons/viz-deck-structure/core-vs-complement.svg)
+
 - **Ghi chú** giải thích các chỉ số phức tạp ngay trên slide nơi chúng xuất hiện.
 - **Insight** phải được backup bằng một mini issue tree các bằng chứng. Nhánh chưa có dữ liệu vẫn chỉ là **giả thuyết** — hãy nói rõ. Cẩn thận với bias: tìm cả dữ liệu có thể bác bỏ bạn.
 
 ## 4. PPI: Position – Problem – Impact
 
 Lấy cảm hứng từ SPIN Selling, PPI giúp cấu trúc một thông điệp chính:
+
+![Position, problem, impact](/lessons/viz-deck-structure/ppi.svg)
 
 - **Position**: hiện tại ta đang ở đâu. "Doanh thu tháng 8: 40 tỷ."
 - **Problem**: khoảng cách hoặc vấn đề. "Chỉ đạt 80% KPI."

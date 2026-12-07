@@ -13,6 +13,8 @@ Ai cũng từng stage nhầm file, commit quá sớm hay làm hỏng một câu 
 | Bỏ các commit local, **chưa push** | `git reset` (xem bên dưới) | Dời con trỏ nhánh về phía sau. |
 | Hoàn tác commit **đã chia sẻ** | `git revert <commit>` | Thêm một commit mới áp dụng thay đổi ngược lại. Lịch sử được giữ nguyên. |
 
+![Chọn lệnh hoàn tác nào](/lessons/git-undo-changes/undo-map.svg)
+
 Tài liệu cũ dùng `git checkout -- <file>` thay cho `git restore <file>`, và `git reset HEAD <file>` thay cho `git restore --staged <file>`. Các lệnh này vẫn chạy được.
 
 ## 2. Amend commit gần nhất
@@ -48,6 +50,8 @@ git commit -m "Add churn dashboard"
 ## 4. revert: hoàn tác lịch sử dùng chung một cách an toàn
 
 Khi một commit đã nằm trên nhánh dùng chung (`main`, đã push), **đừng** reset: đồng đội đã có commit đó, và viết lại nó sẽ tạo ra các lịch sử rẽ nhánh và buộc phải force push. Hãy dùng revert:
+
+![reset và revert](/lessons/git-undo-changes/reset-vs-revert.svg)
 
 ```bash
 git revert HEAD~1             # hoàn tác commit ngay trước commit cuối

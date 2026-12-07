@@ -25,6 +25,8 @@ In practice, targets are negotiated: top-down ambition meets bottom-up feasibili
 
 Do not divide an annual target by 12 when sales are seasonal. Use each month's **share of last year's total**:
 
+![Seasonal monthly targets](/lessons/kpi-targets-monitoring/seasonal-targets.svg)
+
 > target(month) = annual target × last year's sales(month) / last year's total sales
 
 **Worked example.** Annual target 120B VND. Last year December was 15% of annual sales → December target = 120B × 0.15 = **18B**, not 10B.
@@ -66,6 +68,8 @@ FROM daily_kpis;
 ## 5. The KPI scorecard
 
 A one-page table that every stakeholder reads the same way:
+
+![A KPI scorecard](/lessons/kpi-targets-monitoring/scorecard.svg)
 
 | KPI | Formula | Target | Actual | Status | Frequency | Owner |
 |---|---|---|---|---|---|---|

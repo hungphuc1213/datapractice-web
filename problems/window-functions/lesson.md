@@ -14,6 +14,8 @@ Example table `tracks`:
 
 ## 1. Anatomy
 
+![GROUP BY collapses rows, a window keeps them](/lessons/window-functions/window-vs-group-by.svg)
+
 ```sql
 function(...) OVER (
   PARTITION BY ...   -- groups (optional): restart for each group
@@ -44,6 +46,8 @@ Share of group: `100.0 * streams / SUM(streams) OVER (PARTITION BY genre)`.
 ## 3. Ranking: ROW_NUMBER, RANK, DENSE_RANK
 
 Pop tracks by streams DESC (800, 800, 500):
+
+![ROW_NUMBER, RANK and DENSE_RANK on ties](/lessons/window-functions/ranking-ties.svg)
 
 | streams | ROW_NUMBER | RANK | DENSE_RANK |
 |---|---|---|---|

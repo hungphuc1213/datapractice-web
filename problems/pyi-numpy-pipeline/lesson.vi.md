@@ -15,6 +15,8 @@ Trong chủ đề này hàm của bạn nhận dữ liệu đã ở dạng mản
 
 ## 2. Vector hóa: không cần vòng lặp
 
+![Vòng lặp và NumPy vector hóa](/lessons/pyi-numpy-pipeline/vectorization.svg)
+
 ```python
 fahrenheit = temps * 9 / 5 + 32        # áp dụng cho mọi phần tử
 np.round(fahrenheit, 1).tolist()
@@ -42,6 +44,8 @@ np.where(alert, "alert", np.where(warning, "warning", "ok"))   # lồng từ m�
 ## 5. Trục (axis)
 
 Với mảng 2 chiều (dòng = kho, cột = giờ):
+
+![Trục 0 và trục 1 trong NumPy](/lessons/pyi-numpy-pipeline/axes.svg)
 
 ```python
 grid.mean(axis=1)   # mỗi dòng một giá trị (gộp các cột)

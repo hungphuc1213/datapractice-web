@@ -16,6 +16,8 @@ Bảng giao dịch chỉ lưu **mã** (customer_id, product_code); tên, giá v�
 
 ## 2. XLOOKUP
 
+![XLOOKUP tìm giá trị như thế nào](/lessons/excel-lookup-and-reference/xlookup.svg)
+
 ```text
 =XLOOKUP(khóa, vùng_tìm, vùng_trả, [nếu_không_thấy], [match_mode], [search_mode])
 =XLOOKUP(orders!C2, products!$A$2:$A$11, products!$B$2:$B$11, "Discontinued")
@@ -48,6 +50,8 @@ Tra cứu hai chiều (dòng và cột):
 ## 4. Khớp gần đúng cho bậc thang
 
 Với các bậc (chiết khấu theo số lượng, bậc thuế, xếp loại) khóa thường nằm **giữa** hai ngưỡng. Sắp các ngưỡng tăng dần, bắt đầu bằng giá trị nhỏ nhất có thể, và dùng khớp gần đúng: nó trả về **ngưỡng lớn nhất <= khóa**.
+
+![Khớp gần đúng cho bảng bậc thang](/lessons/excel-lookup-and-reference/approximate-tiers.svg)
 
 ```text
 =VLOOKUP(orders!D2, qty_discounts!$A$2:$B$5, 2, TRUE)

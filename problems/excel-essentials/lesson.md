@@ -31,6 +31,8 @@ Put the sheet name and `!` before the cell: `=products!E2`. A **range** is two c
 
 When you copy or **fill down** a formula, Excel shifts its references by the same number of rows and columns.
 
+![Relative and absolute references when copying](/lessons/excel-essentials/references.svg)
+
 | Reference | When filled down one row | When filled right one column |
 |---|---|---|
 | `A2` (relative) | `A3` | `B2` |
@@ -87,6 +89,8 @@ The average cost of one unit in stock weighs each product by its quantity:
 | `#NAME?` | misspelled function name (`=SUMM(...)`) or text without quotes |
 | `#REF!` | a reference pointing outside the sheet (e.g. copied above row 1) |
 | `#VALUE!` | arithmetic on text (`="abc"*2`) |
+
+![Common error values and their causes](/lessons/excel-essentials/error-values.svg)
 
 ## 7. How problems are graded here
 

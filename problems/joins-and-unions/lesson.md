@@ -26,6 +26,8 @@ Example tables:
 
 ## 1. INNER JOIN: only matches
 
+![Rows kept by INNER JOIN, LEFT JOIN and an anti-join](/lessons/joins-and-unions/join-types.svg)
+
 ```sql
 SELECT r.name, d.ride_id, d.fare
 FROM riders AS r
@@ -100,6 +102,8 @@ FULL OUTER JOIN spend s ON s.station_id = b.station_id;
 ## 5. Fan-out: aggregate before you join
 
 If one station has 3 budget lines and 5 spend lines, joining them directly gives 3 × 5 = 15 rows and every SUM is inflated. Aggregate each side to one row per key first:
+
+![Fan-out multiplies rows after a one-to-many join](/lessons/joins-and-unions/fan-out.svg)
 
 ```sql
 WITH b AS (SELECT station_id, SUM(amount) AS budget FROM budget_lines GROUP BY station_id),

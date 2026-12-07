@@ -19,6 +19,8 @@ group_price(*[90000, 90000, 75000, 65000])   # * tách list thành các đối s
 
 Giá trị mặc định được tạo **một lần**, lúc định nghĩa hàm:
 
+![Bẫy giá trị mặc định khả biến và cách sửa](/lessons/pyi-functions/mutable-default.svg)
+
 ```python
 def book(seat, booked=[]):    # LỖI: mọi lần gọi dùng chung list này
     booked.append(seat)
@@ -46,6 +48,8 @@ apply_rule(prices, lambda p: max(p - 10000, 0))
 `lambda x: ...` là hàm ngắn không tên, tiện dùng làm `key` hoặc quy tắc.
 
 ## 4. Closure: hàm tạo ra hàm
+
+![Closure giữ biến bên ngoài như thế nào](/lessons/pyi-functions/closure.svg)
 
 ```python
 def make_discount(pct):

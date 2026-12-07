@@ -22,12 +22,16 @@ Before any slide, answer:
 |---|---|
 | Tagline, notes, charts & tables, insights | Background, outline, summary / key takeaways |
 
+![Core vs complement slides](/lessons/viz-deck-structure/core-vs-complement.svg)
+
 - **Notes** explain complex metrics on the slide where they appear.
 - **Insights** must be backed up by a mini issue tree of evidence. A branch without data is still only a **hypothesis** — say so. Watch for bias: look for data that could disprove you too.
 
 ## 4. PPI: Position – Problem – Impact
 
 Inspired by SPIN Selling, PPI structures a key message:
+
+![Position, problem, impact](/lessons/viz-deck-structure/ppi.svg)
 
 - **Position**: where we are now. "Revenue in August: 40B."
 - **Problem**: the gap or issue. "Only 80% of KPI."

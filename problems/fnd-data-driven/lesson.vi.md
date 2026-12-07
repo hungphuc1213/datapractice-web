@@ -6,6 +6,8 @@ Mỗi lần chạm vào app, thanh toán bằng thẻ hay quét mã giao hàng �
 
 Ba từ này hay bị dùng lẫn lộn, nhưng thực ra là ba cấp độ khác nhau.
 
+![Từ data đến information, insight và hành động](/lessons/fnd-data-driven/dikw.svg)
+
 | Cấp độ | Là gì | Ví dụ (chuỗi cà phê) |
 |---|---|---|
 | **Data** | Dữ kiện thô, ghi lại ngay khi sự việc xảy ra, chưa có ngữ cảnh | `order_id=8812, store=Q1, item=latte, price=55000, time=08:03` |
@@ -34,6 +36,8 @@ Những kiểu ngược lại rất thường gặp:
 ## 3. Mức độ trưởng thành dữ liệu (data maturity)
 
 Data maturity mô tả doanh nghiệp dùng dữ liệu tốt đến đâu. Một thang 5 bậc đơn giản:
+
+![Các bậc trưởng thành dữ liệu](/lessons/fnd-data-driven/maturity.svg)
 
 | Bậc | Dấu hiệu thường gặp |
 |---|---|

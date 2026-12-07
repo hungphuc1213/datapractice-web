@@ -4,6 +4,8 @@ Câu hỏi đếm, gom nhóm và "top N" xuất hiện trong mọi bài phân t�
 
 ## 1. Counter
 
+![Counter và defaultdict](/lessons/pyi-collections/counter-defaultdict.svg)
+
 ```python
 from collections import Counter
 
@@ -27,6 +29,8 @@ for v in views_log:
 `defaultdict(int)` để đếm, `defaultdict(list)` để gom nhóm, `defaultdict(set)` để gom giá trị khác nhau (ví dụ các ngày hoạt động của mỗi người dùng).
 
 ## 3. heapq: top N mà không sắp xếp toàn bộ
+
+![Lấy N giá trị lớn nhất](/lessons/pyi-collections/heapq-top-n.svg)
 
 ```python
 import heapq

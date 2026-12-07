@@ -6,6 +6,8 @@ These four tools handle situations every analyst meets: an urgent request while 
 
 You are halfway through a change when an urgent bug arrives. You cannot commit half-done work, and switching branches may be refused or drag the change along. `git stash` saves your uncommitted changes and gives you a clean working tree.
 
+![Stashing work in progress](/lessons/git-history-tools/stash.svg)
+
 | Command | What it does |
 |---|---|
 | `git stash` (= `git stash push`) | Save tracked changes (staged and unstaged) and clean the working tree |
@@ -40,6 +42,8 @@ Typical use: a fix was made on a development branch and production needs it now,
 ## 3. rebase: replay a branch on a new base
 
 Your branch started from an old `main`. `git rebase main` (while on the feature branch) takes your commits and replays them one by one on top of the current `main`:
+
+![Rebasing a feature branch](/lessons/git-history-tools/rebase.svg)
 
 ```
 before:                         after git rebase main:

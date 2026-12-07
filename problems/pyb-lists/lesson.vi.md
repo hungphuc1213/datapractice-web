@@ -4,6 +4,8 @@ List chứa nhiều giá trị theo thứ tự: giá của một nhóm hàng, c�
 
 ## 1. Tạo và đọc list
 
+![Chỉ số list và các thao tác thường dùng](/lessons/pyb-lists/list-index.svg)
+
 ```python
 prices = [129000, 89000, 245000, 99000]
 prices[0]        # 129000 (phần tử đầu)
@@ -55,6 +57,8 @@ Không bao giờ xóa phần tử khỏi list đang duyệt: vòng lặp sẽ b�
 ## 5. Bản sao và bí danh
 
 `b = a` **không** sao chép list; hai tên cùng trỏ tới một list, nên sửa `b` là sửa luôn `a`. Dùng `a.copy()` hoặc `list(a)` để có bản sao thật. Hàm thường nên trả về list mới thay vì sửa đối số.
+
+![Bí danh và bản sao của list](/lessons/pyb-lists/alias-copy.svg)
 
 ## 6. Tuple
 

@@ -11,6 +11,8 @@ Dữ liệu do người gõ luôn lộn xộn: thừa khoảng trắng, hoa thư
 | `UPPER(x)` / `LOWER(x)` | toàn chữ hoa / toàn chữ thường |
 | `SUBSTITUTE(x," ","")` | bỏ **mọi** khoảng trắng (email, số điện thoại) |
 
+![Các hàm làm sạch chuỗi: trước và sau](/lessons/excel-text-functions-data-cleaning/text-cleaning.svg)
+
 ```text
 =PROPER(TRIM(leads!B2))          "  an   NGUYEN " -> "An Nguyen"
 =LOWER(SUBSTITUTE(leads!C2," ",""))
@@ -38,6 +40,8 @@ Mẫu thường gặp: từ đầu tiên là mọi thứ trước khoảng trắ
 Đếm ký tự sẽ sai khi các phần có độ dài thay đổi (HN và HCM). Nên dựa vào dấu phân cách.
 
 ## 3. Trích theo dấu phân cách
+
+![Trích các phần bằng dấu phân cách](/lessons/excel-text-functions-data-cleaning/delimiters.svg)
 
 ```text
 =TEXTBEFORE(chuỗi, "-")              trước dấu "-" đầu tiên

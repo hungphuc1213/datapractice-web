@@ -22,6 +22,8 @@ Nhiều công ty hiện kết hợp hai loại sau ("lakehouse"), nhưng ý tư�
 | Nằm ở | Database vận hành | Data warehouse |
 | Người dùng chính | Ứng dụng | Analyst, BI tool |
 
+![OLTP và OLAP](/lessons/fnd-data-systems/oltp-vs-olap.svg)
+
 Chạy query phân tích nặng trực tiếp trên database OLTP có thể làm app chậm với khách hàng thật. Đó là một lý do cần warehouse riêng.
 
 ## 3. ETL, ELT và pipeline
@@ -41,6 +43,8 @@ Pipeline thường chạy theo giờ hoặc theo ngày. Điều đó giải thí
 **BI (Business Intelligence) tool** kết nối với warehouse và biến bảng thành biểu đồ, dashboard mà người dùng kinh doanh tự lọc được. Lựa chọn phổ biến: **Looker Studio** (miễn phí, hệ sinh thái Google), **Power BI** (hệ sinh thái Microsoft) và **Tableau**.
 
 ## 5. Bức tranh toàn cảnh
+
+![Từ hệ thống nguồn đến quyết định](/lessons/fnd-data-systems/data-stack.svg)
 
 ```
 Database app ─┐

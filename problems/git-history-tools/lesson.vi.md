@@ -6,6 +6,8 @@ Bốn công cụ này xử lý những tình huống mà analyst nào cũng gặ
 
 Bạn đang làm dở một thay đổi thì có lỗi khẩn cấp. Bạn không thể commit công việc mới làm một nửa, và việc chuyển nhánh có thể bị từ chối hoặc kéo theo thay đổi đó. `git stash` lưu các thay đổi chưa commit và trả lại cho bạn một working tree sạch.
 
+![Cất tạm công việc đang làm](/lessons/git-history-tools/stash.svg)
+
 | Lệnh | Tác dụng |
 |---|---|
 | `git stash` (= `git stash push`) | Lưu thay đổi của file đã theo dõi (staged và unstaged) và làm sạch working tree |
@@ -40,6 +42,8 @@ Trường hợp dùng điển hình: một bản sửa được làm trên nhán
 ## 3. rebase: đặt lại một nhánh lên nền mới
 
 Nhánh của bạn bắt đầu từ một `main` cũ. `git rebase main` (khi đang đứng ở nhánh feature) lấy các commit của bạn và lần lượt áp dụng lại chúng lên trên `main` hiện tại:
+
+![Rebase một nhánh tính năng](/lessons/git-history-tools/rebase.svg)
 
 ```
 trước:                          sau git rebase main:

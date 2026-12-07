@@ -13,6 +13,8 @@ Treating the symptom (manually refreshing the dashboard) works today and fails t
 
 Ask "why?" repeatedly — usually around five times — until you reach a cause that can be fixed by a process change.
 
+![A 5 WHY chain](/lessons/ct-root-cause/five-whys.svg)
+
 **Example: customer complaints about cashiers**
 
 | Level | Answer |
@@ -34,6 +36,8 @@ Tips: base each "why" on evidence, not guesses; a problem may branch into severa
 
 Put the problem at the head and brainstorm causes along six bones:
 
+![Fishbone diagram with 6M](/lessons/ct-root-cause/fishbone.svg)
+
 | M | Example for "late deliveries" |
 |---|---|
 | **Man** (people) | Not enough drivers on weekends |
@@ -48,6 +52,8 @@ A fishbone ensures you consider all categories before jumping to the favourite e
 ## 4. Pareto 80/20
 
 Often about 80% of the effect comes from about 20% of the causes. Count complaints by reason, sort descending, and plot the cumulative %:
+
+![Pareto chart of complaint reasons](/lessons/ct-root-cause/pareto.svg)
 
 - "Late delivery" 45%, "wrong item" 25%, "damaged" 12%, others 18%.
 - The top two reasons explain 70% — fix those first.

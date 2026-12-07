@@ -12,6 +12,8 @@ The same insight is told differently in a chart, a deck, a written report, a das
 | **Dashboard** | Recurring monitoring; the audience explores by themselves |
 | **Update message (email / Slack)** | Weekly KPI status, quick alerts |
 
+![Choosing the storytelling format](/lessons/story-formats-delivery/formats.svg)
+
 ## 2. The KPI update message
 
 Short (under ~80 words), structured, scannable:

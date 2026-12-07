@@ -14,6 +14,8 @@ Một vấn đề được định nghĩa tốt là đã giải được một n
 
 Vấn đề là khoảng cách giữa điều lẽ ra phải xảy ra và điều đang xảy ra:
 
+![Khoảng cách kỳ vọng – thực tế](/lessons/ct-define-problem/expectation-gap.svg)
+
 > Kỳ vọng: 1.000 lượt đăng ký/ngày (mục tiêu). Thực tế: 650/ngày trong hai tuần qua. Khoảng cách: −35%.
 
 Nêu khoảng cách bằng con số biến "đăng ký đang tệ" thành thứ có thể đo, theo dõi và thu hẹp.

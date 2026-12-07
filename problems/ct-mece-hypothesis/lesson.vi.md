@@ -10,6 +10,8 @@ Viết ra mọi ý tưởng có thể giải thích hoặc giải quyết vấn 
 
 **MECE = Mutually Exclusive, Collectively Exhaustive.**
 
+![MECE và các nhóm chồng lấn](/lessons/ct-mece-hypothesis/mece.svg)
+
 - **ME**: các phần không trùng lặp/chồng lên nhau — mỗi phần tử thuộc đúng một phần.
 - **CE**: tổng các phần bằng tổng thể — không bỏ sót.
 

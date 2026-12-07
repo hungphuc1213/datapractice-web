@@ -14,6 +14,8 @@ Chart lines express qualities of the data: **hierarchy, highlights and compariso
 
 Text labels several chart elements: (1) chart title, (2) data labels, (3) axis labels, (4) legend. The **chart title** has the highest level of hierarchy; **axis labels and the legend** the lowest. A reference scale (one typeface, regular weight):
 
+![A clear text hierarchy on a chart](/lessons/viz-text-axes-annotation/text-hierarchy.svg)
+
 | Element | Size |
 |---|---|
 | Chart title | 18pt (subtitle 14pt) |
@@ -39,6 +41,8 @@ Legends describe what colours and shapes mean. Place the legend **close to the d
 ## 5. Annotations
 
 Annotations point at **data points, outliers and noteworthy events**: "Campaign launch", "Tet holiday", "pipeline outage". They turn a chart into an explanation: the reader sees not only that revenue jumped but why. Keep each annotation short, close to the point, and in a muted colour unless it is the main message.
+
+![Annotating an event](/lessons/viz-text-axes-annotation/annotation.svg)
 
 ## 6. A message title
 

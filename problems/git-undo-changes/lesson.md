@@ -13,6 +13,8 @@ Everyone stages the wrong file, commits too early or breaks a query. Git can und
 | Throw away local commits, **not pushed** | `git reset` (see below) | Moves the branch pointer back. |
 | Undo a commit that is **already shared** | `git revert <commit>` | Adds a new commit that applies the opposite change. History is kept. |
 
+![Which undo command to use](/lessons/git-undo-changes/undo-map.svg)
+
 Older tutorials use `git checkout -- <file>` for `git restore <file>` and `git reset HEAD <file>` for `git restore --staged <file>`. They still work.
 
 ## 2. Amending the last commit
@@ -48,6 +50,8 @@ git commit -m "Add churn dashboard"
 ## 4. revert: undoing shared history safely
 
 When a commit is already on a shared branch (`main`, pushed), **do not** reset: teammates have that commit, and rewriting it creates diverging histories and forced pushes. Use revert:
+
+![reset vs revert](/lessons/git-undo-changes/reset-vs-revert.svg)
 
 ```bash
 git revert HEAD~1             # undo the commit before the last one

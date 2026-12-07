@@ -21,6 +21,8 @@ Say it out loud: "conversion = orders **out of** visitors". The word after "out 
 
 A yearly rate is the ratio of yearly totals, not the average of monthly rates:
 
+![Ratio of totals vs average of ratios](/lessons/excel-kpi-reporting-case-studies/ratio-of-totals.svg)
+
 ```text
 =ROUND(SUM(orders)/SUM(visitors),4)          right: weighted by traffic
 =AVERAGE(orders/visitors)                    wrong: a quiet month weighs like a busy one
@@ -37,6 +39,8 @@ A yearly rate is the ratio of yearly totals, not the average of monthly rates:
 Absolute change (variance) and relative change (growth) answer different questions; report both.
 
 ## 4. Thresholds and statuses
+
+![KPI status thresholds](/lessons/excel-kpi-reporting-case-studies/status-thresholds.svg)
 
 ```text
 =IF(B2>=1,"On target",IF(B2>=0.9,"Close","Behind"))

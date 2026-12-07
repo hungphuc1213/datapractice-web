@@ -15,6 +15,7 @@ import pytest
 from app.core.config import libpq_url
 from app.schemas.payments import BankAccount
 from app.services import payments
+from app.services.mailer import get_mailer
 
 from .conftest import PASSWORD
 
@@ -107,6 +108,24 @@ def db(database_url: str, seeded: dict[str, Any]) -> Iterator[Any]:
         reset()
         yield conn
         reset()
+
+
+class RecordingMailer:
+    def __init__(self) -> None:
+        self.sent: list[dict[str, str]] = []
+
+    async def send(self, to: str, subject: str, text: str, html: str) -> None:
+        self.sent.append({"to": to, "subject": subject, "text": text, "html": html})
+
+
+@pytest.fixture(autouse=True)
+def mailer(app: Any, monkeypatch: pytest.MonkeyPatch, settings: Any) -> Iterator[RecordingMailer]:
+    """Never send real email from the tests (the repo .env may hold SMTP settings or ADMIN_NOTIFY_EMAILS)."""
+    fake = RecordingMailer()
+    monkeypatch.setattr(settings, "admin_notify_emails", "")
+    app.dependency_overrides[get_mailer] = lambda: fake
+    yield fake
+    app.dependency_overrides.pop(get_mailer, None)
 
 
 @pytest.fixture
@@ -209,6 +228,46 @@ def test_admins_are_notified(client: Any, admin: Any, db: Any, banks_on: None) -
     assert not [r for r in rows if r[0] == "student@example.com"]  # learners do not get the admin alert
     bell = admin.get("/api/notifications").json()
     assert any(code in n["title"] for n in bell["items"])
+
+
+def test_admins_are_emailed_on_new_order_and_transfer(
+    client: Any, db: Any, banks_on: None, mailer: RecordingMailer, settings: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Default recipients: every active admin account (the seed has one; the disabled user is a student).
+    code = client.post("/api/payments/orders", json={"audience": "individual", "months": 3, "bank_code": "ACB", **FORM}).json()["code"]
+    assert [m["to"] for m in mailer.sent] == ["admin@example.com"]
+    first = mailer.sent[0]
+    assert code in first["subject"] and "Đăng ký Premium mới" in first["subject"] and "499.000đ" in first["subject"]
+    assert "0901234567" in first["text"] and "student@example.com" in first["text"]
+    assert "/admin/payments" in first["text"]
+    client.post(f"/api/payments/orders/{code}/transferred")
+    assert len(mailer.sent) == 2 and "báo đã chuyển khoản" in mailer.sent[1]["subject"]
+
+    # ADMIN_NOTIFY_EMAILS overrides the admin accounts (comma-separated in .env).
+    mailer.sent.clear()
+    monkeypatch.setattr(settings, "admin_notify_emails", "owner@example.com, ops@example.com")
+    client.post("/api/payments/orders", json={"audience": "individual", "months": 1, "bank_code": "ACB", **FORM})
+    assert sorted(m["to"] for m in mailer.sent) == ["ops@example.com", "owner@example.com"]
+
+
+def test_order_email_escapes_learner_input() -> None:
+    order = SimpleNamespace(
+        code="LYDABC234", months=1, amount=199_000, bank_code="ACB", buyer_name="<script>x</script>",
+        buyer_email="a@b.c", buyer_phone="1", buyer_occupation=None, buyer_goal="A & B",
+        created_at=dt.datetime(2026, 12, 3, 8, 0, tzinfo=UTC),
+    )
+    subject, text, html = payments.order_email(order, "a@b.c", "created", "https://x.test/admin/payments")  # type: ignore[arg-type]
+    assert "<script>" not in html and "&lt;script&gt;" in html and "A &amp; B" in html
+    assert "<script>x</script>" in text  # plain text part is not HTML
+    assert "03/12/2026 15:00" in text  # Vietnam time
+
+
+def test_admin_notify_emails_setting_accepts_a_comma_list() -> None:
+    from app.core.config import Settings
+
+    assert Settings(admin_notify_emails=" a@x.vn, b@y.vn ,a@x.vn").notify_emails() == ["a@x.vn", "b@y.vn"]
+    assert Settings(admin_notify_emails='["a@x.vn"]').notify_emails() == ["a@x.vn"]
+    assert Settings(admin_notify_emails="").notify_emails() == []
 
 
 def test_api_security_headers(anon: Any) -> None:

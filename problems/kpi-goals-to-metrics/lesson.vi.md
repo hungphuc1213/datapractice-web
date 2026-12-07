@@ -31,6 +31,8 @@ Kết quả: *"Vì sao tỷ lệ thanh toán thẻ thất bại trên Android t�
 
 GQM là cách kinh điển để nối mục tiêu với metric:
 
+![Goal → question → metric](/lessons/kpi-goals-to-metrics/goal-question-metric.svg)
+
 1. **Goal**: điều doanh nghiệp muốn đạt được. *Thanh toán nhanh gọn, không trục trặc.*
 2. **Questions**: những gì cần biết để đánh giá tiến độ. *Giao dịch có thành công không? Có nhanh không? Người dùng có phải thử lại không?*
 3. **Metrics**: các con số trả lời từng câu hỏi. *Success rate; thời gian thanh toán trung vị; số lần thử lại trên mỗi giao dịch hoàn tất.*
@@ -57,6 +59,8 @@ Nếu không hoàn thành được câu này bằng một metric và một con s
 5. **Định nghĩa chính xác từng metric**: tử số, mẫu số, grain, khoảng thời gian, bộ lọc (học ở các chủ đề sau).
 6. **Kiểm tra dữ liệu**: có tồn tại không, có đầy đủ không, có đủ tin cậy không? Metric không tính được chỉ là mong muốn.
 7. **Đặt target và nhịp review**: baseline, target, ngưỡng cảnh báo, owner, tần suất.
+
+![Bảy bước từ mục tiêu đến KPI](/lessons/kpi-goals-to-metrics/seven-steps.svg)
 
 ## 5. Chọn 3-5 metric từ nhiều ứng viên
 

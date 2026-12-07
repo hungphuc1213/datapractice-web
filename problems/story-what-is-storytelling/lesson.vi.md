@@ -10,12 +10,16 @@ Một phân tích chỉ tạo ra giá trị khi có người hành động dựa
 | **Narrative** | Ý nghĩa: bối cảnh, insight, "so what" | Một đống biểu đồ không ai hiểu được |
 | **Visuals** | Giúp thấy quy luật trong nháy mắt | Bức tường con số, khó thấy trọng tâm |
 
+![Ba thành phần của một câu chuyện dữ liệu](/lessons/story-what-is-storytelling/three-ingredients.svg)
+
 Data + narrative giúp giải thích; data + visuals giúp khai sáng; narrative + visuals giúp thu hút. Cả ba cùng nhau **tạo ra thay đổi**.
 
 ## 2. Fact và insight
 
 - **Fact** mô tả: *"Conversion trên mobile là 1,7%."*
 - **Insight** giải thích và có ý nghĩa: *"Mobile chỉ chuyển đổi bằng một phần ba desktop vì thanh toán cần 7 bước trên màn hình nhỏ, nên tăng trưởng mobile không biến thành doanh thu."*
+
+![Fact và insight](/lessons/story-what-is-storytelling/fact-vs-insight.svg)
 
 Insight kết nối các fact, đưa ra lý do và hàm ý một hệ quả.
 

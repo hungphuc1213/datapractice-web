@@ -13,6 +13,8 @@ Good analysis is not "open the data and see what comes out". It follows a proces
 | **5. Share** | Communicate the findings | What is the one main message? Which chart proves it? | One slide: repeat rate by cohort, before vs after the voucher ended. |
 | **6. Act** | Turn findings into a decision and measure it | What do we do, who owns it, how will we know it worked? | Restart a smaller voucher for new customers only, A/B test it for 4 weeks. |
 
+![The six-step analysis process](/lessons/fnd-analysis-process/six-steps.svg)
+
 The process is a loop, not a straight line: in step 4 you often find a data problem and go back to step 3, or discover that the question in step 1 was wrong.
 
 > Most failed analyses fail at step 1. If the question is vague ("Look at our sales data"), the answer will be vague too.
@@ -25,6 +27,8 @@ The process is a loop, not a straight line: in step 4 you often find a data prob
 | **Diagnostic** | Why did it happen? | The drop came from one region after a competitor opened | Breakdowns, drill-down, comparisons, root cause analysis |
 | **Predictive** | What is likely to happen? | Next month's revenue will be about 2.9 billion VND | Forecasting, regression, machine learning |
 | **Prescriptive** | What should we do? | Increase delivery coverage in that region; expected gain 200 million VND | Optimisation, simulation, experiments, recommendations |
+
+![Four types of analytics](/lessons/fnd-analysis-process/analytics-types.svg)
 
 Each type builds on the previous one: you cannot explain a drop you have not measured correctly. Most of a Data Analyst's work is descriptive and diagnostic, with a clear recommendation at the end.
 

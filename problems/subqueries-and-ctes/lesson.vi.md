@@ -77,6 +77,8 @@ Tổng hợp hai bước ("trung bình của số khóa mỗi learner") luôn c�
 
 Cùng logic, đọc như một pipeline:
 
+![Query được xây từ các bước CTE có tên](/lessons/subqueries-and-ctes/cte-pipeline.svg)
+
 ```sql
 WITH per_learner AS (
   SELECT learner_id, COUNT(*) AS courses
@@ -114,6 +116,8 @@ FROM monthly;
 ## 7. Top-N mỗi nhóm
 
 "Top 2 khóa doanh thu cao nhất mỗi track": xếp hạng trong từng nhóm ở CTE, rồi lọc.
+
+![Top-N mỗi nhóm với ROW_NUMBER](/lessons/subqueries-and-ctes/top-n-per-group.svg)
 
 ```sql
 WITH course_rev AS (

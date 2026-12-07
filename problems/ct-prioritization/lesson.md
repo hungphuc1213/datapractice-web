@@ -6,6 +6,8 @@ An issue tree gives you many possible causes and actions. Time and budget allow 
 
 Rate each option on **impact** (how much it moves the goal metric) and **effort** (time, cost, people, risk):
 
+![Impact × effort matrix](/lessons/ct-prioritization/impact-effort.svg)
+
 | | Low effort | High effort |
 |---|---|---|
 | **High impact** | **Quick wins** — do first | **Big bets** — plan and invest |
@@ -20,6 +22,8 @@ Pareto applies to solutions too: a few actions usually deliver most of the resul
 ## 3. Weighted decision criteria
 
 When options differ on several dimensions, make the criteria explicit:
+
+![Weighted decision criteria](/lessons/ct-prioritization/weighted-criteria.svg)
 
 | Criterion | Weight | Option A: free shipping | Option B: loyalty points | Option C: faster delivery |
 |---|---|---|---|---|

@@ -19,11 +19,15 @@ The end must answer the question raised at the beginning.
 | **Question** | The question this raises | What caused it, and how fast can we fix it? |
 | **Answer** | Your main message | A timeout in the new bank SDK; rolling back restores 97% within a day. |
 
+![Situation, complication, question, answer](/lessons/story-structure/scqa.svg)
+
 SCQA makes an excellent opening paragraph or executive summary.
 
 ## 3. The Pyramid Principle
 
 Start with the **answer** (the governing thought), then group the supporting arguments (usually 3), and support each argument with data. Ideas in a group must be of the same kind and MECE; each level summarises the level below. Busy readers can stop after the first line and still get the message.
+
+![The Pyramid Principle](/lessons/story-structure/pyramid-principle.svg)
 
 ## 4. Writing a strong ending
 

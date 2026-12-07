@@ -24,6 +24,8 @@ for day, s in enumerate(sales, start=1):
 
 Create the result **before** the loop, update it **inside**, use it **after**:
 
+![Tracing an accumulator loop](/lessons/pyb-loops/accumulator.svg)
+
 ```python
 total = 0                 # before
 for s in sales:
@@ -45,6 +47,8 @@ for i, v in enumerate(sales):
 ## 4. while loops
 
 `while` repeats as long as a condition is true; use it when you do not know the number of steps in advance:
+
+![A while loop as a flowchart](/lessons/pyb-loops/while-loop.svg)
 
 ```python
 balance, months = 0, 0

@@ -14,6 +14,8 @@ Khi loại biểu đồ và màu sắc đã đúng, các chi tiết sẽ quyết
 
 Chữ dùng để gắn nhãn các thành phần: (1) tiêu đề biểu đồ, (2) nhãn dữ liệu, (3) nhãn trục, (4) chú giải. **Tiêu đề** có cấp bậc cao nhất; **nhãn trục và chú giải** thấp nhất. Thang tham khảo (một font, độ đậm thường):
 
+![Cấp bậc chữ rõ ràng trên biểu đồ](/lessons/viz-text-axes-annotation/text-hierarchy.svg)
+
 | Thành phần | Cỡ chữ |
 |---|---|
 | Tiêu đề biểu đồ | 18pt (tiêu đề phụ 14pt) |
@@ -39,6 +41,8 @@ Chú giải cho biết màu và hình dạng nghĩa là gì. Đặt chú giải 
 ## 5. Annotation
 
 Annotation chỉ vào **điểm dữ liệu, outlier và sự kiện đáng chú ý**: "Ra mắt chiến dịch", "Nghỉ Tết", "Pipeline lỗi". Nó biến biểu đồ thành một lời giải thích: người đọc không chỉ thấy doanh thu tăng vọt mà còn biết vì sao. Mỗi annotation nên ngắn, đặt sát điểm cần nói và dùng màu trầm, trừ khi đó là thông điệp chính.
+
+![Chú thích một sự kiện](/lessons/viz-text-axes-annotation/annotation.svg)
 
 ## 6. Tiêu đề nêu thông điệp
 

@@ -16,6 +16,8 @@ Content decides what the slide says; format decides whether the eye can follow i
 
 People scan a slide like the letter F: across the top, then down the left, then across again. Place content accordingly:
 
+![The F-layout reading pattern](/lessons/viz-slide-format/f-layout.svg)
+
 1. **Position 1** (top-left): chart 1, the main evidence.
 2. **Position 2** (top-right): the text for chart 1.
 3. **Position 3** (bottom-left): chart 2.

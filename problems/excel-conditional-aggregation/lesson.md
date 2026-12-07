@@ -11,6 +11,8 @@ Most report questions are "total / count / average **of the rows that match**": 
 | `AVERAGEIFS` | average | `AVERAGEIFS(avg_range, range1, criteria1, …)` |
 | `MAXIFS` / `MINIFS` | largest / smallest | `MAXIFS(max_range, range1, criteria1, …)` |
 
+![Anatomy of SUMIFS](/lessons/excel-conditional-aggregation/sumifs-anatomy.svg)
+
 - Every range has the **same size** (rows 2-31 here).
 - All conditions must be TRUE together (AND).
 - `AVERAGEIFS` and `MAXIFS` ignore blank cells of the value range; `AVERAGEIFS` returns `#DIV/0!` when no row matches.
@@ -36,6 +38,8 @@ Writing `">=settings!C2"` inside the quotes compares with the text "settings!C2"
 ## 3. Report layout: labels + one formula
 
 Put the segments as labels (column A: regions, months…) and reference the label in the criteria:
+
+![A cross-tab report from one formula](/lessons/excel-conditional-aggregation/report-layout.svg)
 
 ```text
 B2: =SUMIFS(sales!$H$2:$H$31, sales!$C$2:$C$31, $A2, sales!$J$2:$J$31, "No")

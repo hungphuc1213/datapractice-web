@@ -44,6 +44,8 @@ json.dumps(result, sort_keys=True)            # Python → text
 
 A table needs one value per column:
 
+![Turning nested JSON into a flat row](/lessons/pyi-files/flatten-json.svg)
+
 ```python
 {"order_id": o["order_id"],
  "customer_city": o["customer"]["address"]["city"],
@@ -55,6 +57,8 @@ Guard optional parts (`voucher` may be `null`) before reaching inside them.
 ## 5. Exploding lists
 
 One order with three items becomes three rows: a nested loop over orders, then items. pandas calls this `explode`.
+
+![Exploding list values into rows](/lessons/pyi-files/explode-lists.svg)
 
 ## 6. Joining two sources
 

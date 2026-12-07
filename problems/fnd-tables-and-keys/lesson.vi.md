@@ -30,6 +30,8 @@ Cột sai kiểu gây lỗi âm thầm: ngày lưu dạng text sẽ sắp `10/03
 - **Primary key (PK, khóa chính)** xác định duy nhất mỗi dòng và không bao giờ rỗng. Trong `orders`, `order_id` là PK: không có hai đơn trùng mã.
 - **Foreign key (FK, khóa ngoại)** là cột trỏ đến primary key của một bảng khác. `orders.customer_id` trỏ đến `customers.customer_id`.
 
+![Primary key và foreign key](/lessons/fnd-tables-and-keys/primary-foreign-keys.svg)
+
 ```tablejoin
 customers | customer_id* | city
 C07 | HCMC
@@ -46,6 +48,8 @@ Cùng màu = cùng khách hàng: hai đơn `1001` và `1003` cùng trỏ về kh
 ## 3. Bảng fact và bảng dimension
 
 Trong warehouse, mỗi bảng thường đóng một trong hai vai trò:
+
+![Star schema với bảng fact và dimension](/lessons/fnd-tables-and-keys/star-schema.svg)
 
 | | **Bảng fact** | **Bảng dimension** |
 |---|---|---|

@@ -10,6 +10,8 @@ Write down every idea that could explain or solve the problem. Rules: no limits 
 
 **MECE = Mutually Exclusive, Collectively Exhaustive.**
 
+![MECE vs overlapping groups](/lessons/ct-mece-hypothesis/mece.svg)
+
 - **ME**: the parts do not overlap — each item belongs to exactly one part.
 - **CE**: together the parts make up the whole — nothing is left out.
 

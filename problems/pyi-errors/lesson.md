@@ -4,6 +4,8 @@ Real data is dirty: empty cells, `"N/A"` amounts, new merchants with zero transa
 
 ## 1. try / except
 
+![Control flow of try / except / else / finally](/lessons/pyi-errors/try-except-flow.svg)
+
 ```python
 try:
     rate = success / total
@@ -62,6 +64,8 @@ A custom class lets the caller catch exactly this business error: `except Insuff
 ## 6. Validating rows
 
 For data imports, check each rule in a fixed order and stop at the first problem:
+
+![Splitting valid and invalid rows](/lessons/pyi-errors/validate-rows.svg)
 
 ```python
 def check_row(r):

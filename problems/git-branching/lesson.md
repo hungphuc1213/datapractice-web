@@ -6,6 +6,8 @@ A branch lets you work on a change without disturbing anyone else: a new dashboa
 
 A branch is just a **named pointer to a commit**. When you commit on a branch, the pointer moves forward to the new commit. `HEAD` points to the branch you are on.
 
+![Branches and HEAD are pointers](/lessons/git-branching/branch-pointer.svg)
+
 ```
 A --- B --- C   <- main  <- HEAD
 ```
@@ -44,6 +46,8 @@ When you switch, git replaces the files in the working tree with the target bran
 ## 4. Fast-forward merge
 
 If `main` has not moved since you created your branch, merging is trivial: git just moves the `main` pointer forward to the tip of your branch. No new commit is created.
+
+![A fast-forward merge](/lessons/git-branching/fast-forward.svg)
 
 ```
 before:  A --- B   <- main          after git merge feature:

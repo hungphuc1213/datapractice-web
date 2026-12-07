@@ -10,6 +10,8 @@ The eye goes to what is different: colour, size, position, labels. Use one accen
 
 Remove what does not help the message: borders, background grids, 3-D effects, legends that can be replaced by direct labels, redundant axis labels, decimal noise. Each element must earn its place.
 
+![Decluttering a chart](/lessons/story-visual-storytelling/declutter.svg)
+
 ## 3. Titles that say the message
 
 | Descriptive title | Message title |

@@ -12,6 +12,8 @@
 | **Data Engineer (DE)** | Dữ liệu đi từ hệ thống nguồn vào warehouse thế nào, đúng giờ và chính xác? | Pipeline, bảng trong warehouse, kiểm tra chất lượng dữ liệu | SQL, Python, Airflow, Spark, dịch vụ cloud |
 | **Data Scientist (DS)** | Chuyện gì sẽ xảy ra, có tự động hóa được quyết định không? | Mô hình dự báo, thử nghiệm, hệ thống gợi ý | Python, thống kê, thư viện machine learning |
 
+![Năm vai trò trong ngành dữ liệu](/lessons/fnd-data-roles/five-roles.svg)
+
 ## 2. Một ngày làm việc của từng vai trò
 
 Cùng một vấn đề ("Tỷ lệ thanh toán thẻ thành công giảm tuần trước") sẽ đến bàn của nhiều người:

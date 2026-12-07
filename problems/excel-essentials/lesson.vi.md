@@ -31,6 +31,8 @@ Toán tử: `+ - * /`, `^` (lũy thừa), `&` (nối chữ). Excel tính `^` tr�
 
 Khi chép hoặc **kéo** công thức, Excel dịch các tham chiếu đi đúng số dòng, số cột đã dịch.
 
+![Tham chiếu tương đối và tuyệt đối khi sao chép](/lessons/excel-essentials/references.svg)
+
 | Tham chiếu | Kéo xuống một dòng | Kéo sang phải một cột |
 |---|---|---|
 | `A2` (tương đối) | `A3` | `B2` |
@@ -87,6 +89,8 @@ Giá vốn bình quân của một đơn vị tồn kho phải tính theo số l
 | `#NAME?` | gõ sai tên hàm (`=SUMM(...)`) hoặc chữ không có ngoặc kép |
 | `#REF!` | tham chiếu ra ngoài sheet (ví dụ chép công thức lên trên dòng 1) |
 | `#VALUE!` | làm phép tính trên chữ (`="abc"*2`) |
+
+![Các giá trị lỗi thường gặp và nguyên nhân](/lessons/excel-essentials/error-values.svg)
 
 ## 7. Cách chấm bài ở đây
 

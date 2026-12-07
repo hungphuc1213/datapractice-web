@@ -6,6 +6,8 @@ Nhánh cho phép bạn làm một thay đổi mà không ảnh hưởng tới ng
 
 Nhánh chỉ là một **cái tên trỏ tới một commit**. Khi bạn commit trên một nhánh, con trỏ tiến lên commit mới. `HEAD` trỏ tới nhánh bạn đang đứng.
 
+![Nhánh và HEAD là con trỏ](/lessons/git-branching/branch-pointer.svg)
+
 ```
 A --- B --- C   <- main  <- HEAD
 ```
@@ -44,6 +46,8 @@ Khi chuyển nhánh, git thay các file trong working tree bằng phiên bản c
 ## 4. Fast-forward merge
 
 Nếu `main` chưa thay đổi kể từ khi bạn tạo nhánh, merge rất đơn giản: git chỉ dời con trỏ `main` tới đỉnh nhánh của bạn. Không có commit mới nào được tạo.
+
+![Một fast-forward merge](/lessons/git-branching/fast-forward.svg)
 
 ```
 trước:  A --- B   <- main          sau git merge feature:

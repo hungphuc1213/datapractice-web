@@ -13,6 +13,8 @@ Phân tích tốt không phải là "mở dữ liệu ra xem có gì". Nó đi t
 | **5. Share** | Truyền đạt kết quả | Thông điệp chính là gì? Biểu đồ nào chứng minh? | Một slide: tỷ lệ mua lại theo cohort, trước và sau khi dừng voucher. |
 | **6. Act** | Biến kết quả thành quyết định và đo lại | Làm gì, ai phụ trách, làm sao biết đã hiệu quả? | Chạy lại voucher nhỏ hơn chỉ cho khách mới, A/B test trong 4 tuần. |
 
+![Quy trình phân tích sáu bước](/lessons/fnd-analysis-process/six-steps.svg)
+
 Quy trình là một vòng lặp, không phải đường thẳng: ở bước 4 bạn thường phát hiện lỗi dữ liệu và quay lại bước 3, hoặc nhận ra câu hỏi ở bước 1 chưa đúng.
 
 > Phần lớn các phân tích thất bại là thất bại ở bước 1. Câu hỏi mơ hồ ("Xem dữ liệu bán hàng giúp anh") thì câu trả lời cũng sẽ mơ hồ.
@@ -25,6 +27,8 @@ Quy trình là một vòng lặp, không phải đường thẳng: ở bước 4
 | **Diagnostic (chẩn đoán)** | Vì sao nó xảy ra? | Sụt giảm đến từ một khu vực sau khi đối thủ mở cửa hàng | Chia nhỏ, drill-down, so sánh, phân tích nguyên nhân gốc |
 | **Predictive (dự báo)** | Chuyện gì có khả năng xảy ra? | Doanh thu tháng sau khoảng 2,9 tỷ đồng | Dự báo, hồi quy, machine learning |
 | **Prescriptive (đề xuất)** | Nên làm gì? | Mở rộng vùng giao hàng ở khu vực đó; dự kiến tăng 200 triệu đồng | Tối ưu hóa, mô phỏng, thử nghiệm, đề xuất |
+
+![Bốn loại phân tích](/lessons/fnd-analysis-process/analytics-types.svg)
 
 Mỗi loại xây trên loại trước: bạn không thể giải thích một đợt sụt giảm khi chưa đo nó cho đúng. Phần lớn công việc của Data Analyst là mô tả và chẩn đoán, kết thúc bằng một đề xuất rõ ràng.
 

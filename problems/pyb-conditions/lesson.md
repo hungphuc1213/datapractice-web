@@ -17,6 +17,8 @@ Combine them with `and`, `or`, `not`. **`and` is evaluated before `or`**, so `pa
 
 ## 2. if / elif / else
 
+![if / elif / else checks top to bottom](/lessons/pyb-conditions/if-elif-else.svg)
+
 ```python
 if spend >= 10_000_000:
     tier = "Gold"
@@ -45,6 +47,8 @@ if weight > 3:
 ## 3. Boundaries
 
 "From 300,000 đ" means `>= 300000`; "above 300,000 đ" means `> 300000`. Test cases always include values exactly on the boundary, because that is where `>` vs `>=` mistakes show.
+
+![Inclusive and exclusive boundaries](/lessons/pyb-conditions/boundaries.svg)
 
 ## 4. Truthiness and None
 

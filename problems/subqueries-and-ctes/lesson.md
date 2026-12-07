@@ -77,6 +77,8 @@ Two-step aggregation ("average of per-learner counts") always needs this shape (
 
 The same logic, readable as a pipeline:
 
+![A query built from named CTE steps](/lessons/subqueries-and-ctes/cte-pipeline.svg)
+
 ```sql
 WITH per_learner AS (
   SELECT learner_id, COUNT(*) AS courses
@@ -114,6 +116,8 @@ FROM monthly;
 ## 7. Top-N per group
 
 "Top 2 courses by revenue in each track": rank inside each group in a CTE, then filter.
+
+![Top-N per group with ROW_NUMBER](/lessons/subqueries-and-ctes/top-n-per-group.svg)
 
 ```sql
 WITH course_rev AS (

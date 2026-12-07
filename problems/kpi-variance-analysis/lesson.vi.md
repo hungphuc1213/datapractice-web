@@ -45,6 +45,8 @@ Nhiều đợt "giảm" không phải do kinh doanh thay đổi. Hãy loại tr�
 
 Phần lớn KPI là tích của các thành phần: Doanh thu = Số đơn × AOV; Số đơn = Số phiên × Conversion. Tổng thay đổi tách **chính xác** thành hai hiệu ứng:
 
+![Phân rã khối lượng và tỷ lệ](/lessons/kpi-variance-analysis/volume-rate.svg)
+
 - **Volume effect (hiệu ứng khối lượng)** = (số đơn − số đơn kỳ trước) × AOV kỳ trước
 - **AOV effect (hiệu ứng tỷ lệ)** = (AOV − AOV kỳ trước) × số đơn kỳ này
 
@@ -67,6 +69,8 @@ Với ba thành phần (Số phiên × CR × AOV), áp dụng cùng logic theo t
 ## 4. Mix effect (nghịch lý Simpson)
 
 Tỷ lệ tổng có thể giảm trong khi **mọi** nhóm đều cải thiện, vì **cơ cấu** đã dịch chuyển sang nhóm có tỷ lệ thấp hơn.
+
+![Mix effect (nghịch lý Simpson)](/lessons/kpi-variance-analysis/simpson.svg)
 
 | Tuần | Thiết bị | Số phiên | Tỷ trọng | Số đơn | CR |
 |---|---|---|---|---|---|

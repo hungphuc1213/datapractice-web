@@ -12,6 +12,8 @@ Financial KPIs tell you what happened to the money; product metrics tell you **w
 | **Revenue** | Do they pay? | Trial-to-paid conversion, ARPU, LTV |
 | **Referral** | Do they bring others? | Invites sent per user, referral sign-ups |
 
+![The AARRR funnel](/lessons/kpi-product-growth/aarrr.svg)
+
 Read it as a funnel: each stage has a conversion rate from the previous one. The biggest drop is usually the best place to invest. Retention sits in the middle for a reason: without it, acquisition spending fills a leaky bucket.
 
 ## 2. Activation: the "aha moment"
@@ -74,6 +76,8 @@ Stickiness depends on the natural frequency of the use case: compare it with sim
 ## 5. Growth accounting
 
 Reporting "MAU +5%" hides what happened underneath. Growth accounting splits the users of a month into groups:
+
+![Growth accounting waterfall](/lessons/kpi-product-growth/growth-accounting.svg)
 
 | Group | Definition (this month = M) |
 |---|---|

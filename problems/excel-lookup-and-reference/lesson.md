@@ -16,6 +16,8 @@ Transactional tables store **codes** (customer_id, product_code); names, prices 
 
 ## 2. XLOOKUP
 
+![How XLOOKUP finds a value](/lessons/excel-lookup-and-reference/xlookup.svg)
+
 ```text
 =XLOOKUP(key, lookup_range, return_range, [if_not_found], [match_mode], [search_mode])
 =XLOOKUP(orders!C2, products!$A$2:$A$11, products!$B$2:$B$11, "Discontinued")
@@ -48,6 +50,8 @@ Two-way lookup (row and column):
 ## 4. Approximate match for tiers
 
 For brackets (quantity discounts, tax bands, grades) the key is usually **between** two thresholds. Sort the thresholds ascending, start with the smallest possible value, and use an approximate match: it returns the **largest threshold <= key**.
+
+![Approximate match for tier tables](/lessons/excel-lookup-and-reference/approximate-tiers.svg)
 
 ```text
 =VLOOKUP(orders!D2, qty_discounts!$A$2:$B$5, 2, TRUE)

@@ -4,6 +4,8 @@ Hàm gói các bước dưới một cái tên để bạn dùng lại, kiểm t
 
 ## 1. Định nghĩa và gọi hàm
 
+![Các phần của một hàm](/lessons/pyb-functions/function-anatomy.svg)
+
 ```python
 def commission(amount):
     """5% số tiền, làm tròn đến đồng."""
@@ -18,6 +20,8 @@ commission(80_000_000)    # 4000000
 ## 2. return và print
 
 `return` trả giá trị về cho nơi gọi và **kết thúc hàm**. `print` chỉ hiện chữ lên màn hình; hàm không có `return` trả về `None`.
+
+![return và print](/lessons/pyb-functions/return-vs-print.svg)
 
 ```python
 def bad(amount):

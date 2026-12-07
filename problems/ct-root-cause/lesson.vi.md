@@ -13,6 +13,8 @@ Xử lý triệu chứng (refresh tay dashboard) hôm nay ổn, ngày mai lại 
 
 Hỏi "tại sao?" lặp lại — thường khoảng năm lần — đến khi gặp một nguyên nhân có thể sửa bằng thay đổi quy trình.
 
+![Chuỗi 5WHY](/lessons/ct-root-cause/five-whys.svg)
+
 **Ví dụ: khách phàn nàn về thu ngân**
 
 | Cấp | Câu trả lời |
@@ -34,6 +36,8 @@ Mẹo: mỗi "tại sao" dựa trên bằng chứng, không đoán mò; một v�
 
 Đặt vấn đề ở đầu cá và brainstorm nguyên nhân theo sáu xương:
 
+![Biểu đồ xương cá với 6M](/lessons/ct-root-cause/fishbone.svg)
+
 | M | Ví dụ cho "giao hàng trễ" |
 |---|---|
 | **Man** (con người) | Thiếu tài xế cuối tuần |
@@ -48,6 +52,8 @@ Xương cá giúp bạn xét đủ các nhóm trước khi nhảy đến lời g
 ## 4. Pareto 80/20
 
 Thường khoảng 80% hệ quả đến từ khoảng 20% nguyên nhân. Đếm phàn nàn theo lý do, sắp giảm dần, và vẽ % lũy kế:
+
+![Biểu đồ Pareto các lý do khiếu nại](/lessons/ct-root-cause/pareto.svg)
 
 - "Giao trễ" 45%, "giao sai hàng" 25%, "hư hỏng" 12%, khác 18%.
 - Hai lý do đầu giải thích 70% — sửa chúng trước.

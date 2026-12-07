@@ -4,6 +4,8 @@ Ngày tháng đến dưới dạng chữ với nhiều định dạng, và thôn
 
 ## 1. Chữ → datetime → chữ
 
+![Đọc và định dạng ngày tháng](/lessons/pyi-datetime-regex/text-datetime-text.svg)
+
 ```python
 from datetime import datetime, date
 
@@ -41,6 +43,8 @@ Tuần ISO bắt đầu từ thứ Hai và tuần 1 chứa ngày thứ Năm đ�
 ## 5. Biểu thức chính quy (regex)
 
 Regex là một mẫu cho văn bản:
+
+![Các phần của một biểu thức chính quy](/lessons/pyi-datetime-regex/regex-parts.svg)
 
 | Mẫu | Ý nghĩa |
 |---|---|

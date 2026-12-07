@@ -4,6 +4,8 @@
 
 Excel stores a date as the number of days since 1900: 2026-07-15 is **46218**. A time is a fraction of a day: 12:00 = 0.5, 18:00 = 0.75. A timestamp is both: 46218.75 = 2026-07-15 18:00. The cell format only changes how the number is displayed.
 
+![Dates are serial numbers](/lessons/excel-date-time-analysis/date-serial.svg)
+
 That is why date maths is plain arithmetic:
 
 ```text
@@ -25,6 +27,8 @@ That is why date maths is plain arithmetic:
 | `HOUR`, `MINUTE` | 18, 30 |
 
 ## 3. Month ends and month steps
+
+![Month ends and month steps](/lessons/excel-date-time-analysis/month-steps.svg)
 
 ```text
 =EOMONTH(d, 0)        last day of d's month

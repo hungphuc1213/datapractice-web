@@ -9,6 +9,8 @@ Both are built from techniques you already know (GROUP BY, CTEs, window function
 
 ## Part A: Cohorts
 
+![A cohort retention triangle](/lessons/cohort-and-rfm-analysis/cohort-triangle.svg)
+
 ### Step 1: assign each user to a cohort
 
 The cohort is usually the month of the **first** qualifying event (first paid order, install, signup):
@@ -72,6 +74,8 @@ The denominator is always the **cohort size** (m0), not the previous month.
 "Day-1 / Day-7 retention" uses days since install: `active_date - install_date = 1` (or 7). Again divide by the number of installs in the cohort, and decide whether "Day 7" means **exactly** day 7 or **within** 7 days: follow the statement.
 
 ## Part B: RFM
+
+![RFM scores and segments](/lessons/cohort-and-rfm-analysis/rfm-segments.svg)
 
 ### Step 1: raw values per customer
 

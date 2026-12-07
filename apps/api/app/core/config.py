@@ -115,6 +115,21 @@ class Settings(BaseSettings):
     smtp_password: str | None = None
     smtp_security: Literal["starttls", "ssl", "none"] = "starttls"
     smtp_from: str = "LYDATA <no-reply@localhost>"
+    # Premium orders (owner request 2026-12-03): every new order and every "I have transferred" is also emailed.
+    # ADMIN_NOTIFY_EMAILS = comma-separated list or JSON list; empty = the email of every active admin account.
+    # A plain string (not list[str]): pydantic-settings would try to JSON-decode a list from the environment.
+    admin_notify_emails: str = ""
+
+    def notify_emails(self) -> list[str]:
+        """ADMIN_NOTIFY_EMAILS as a list (comma-separated, or a JSON list), duplicates and blanks dropped."""
+        raw = self.admin_notify_emails.strip()
+        if raw.startswith("["):
+            import json
+
+            items = [str(v) for v in json.loads(raw)]
+        else:
+            items = raw.split(",")
+        return list(dict.fromkeys(v.strip() for v in items if v.strip()))
 
     # Premium checkout by bank transfer (decision 2026-12-01): the learner picks one of the center's bank
     # accounts, scans the VietQR code (amount + order code prefilled) and transfers; an admin confirms the

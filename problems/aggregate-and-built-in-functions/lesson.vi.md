@@ -36,6 +36,8 @@ FROM trips;
 
 ## 2. GROUP BY: mỗi nhóm một dòng
 
+![GROUP BY gom mỗi nhóm thành một dòng](/lessons/aggregate-and-built-in-functions/group-by.svg)
+
 ```sql
 SELECT city, tier,
        COUNT(*)  AS trips,
@@ -58,6 +60,8 @@ Quy tắc: mỗi cột trong SELECT hoặc nằm trong `GROUP BY`, hoặc nằm 
 
 - `WHERE` lọc **dòng trước** khi gom nhóm.
 - `HAVING` lọc **nhóm sau** khi tổng hợp (dùng được hàm tổng hợp).
+
+![WHERE lọc dòng, HAVING lọc nhóm](/lessons/aggregate-and-built-in-functions/where-vs-having.svg)
 
 ```sql
 SELECT city, AVG(fare) AS avg_fare

@@ -26,6 +26,8 @@ Bảng ví dụ:
 
 ## 1. INNER JOIN: chỉ giữ dòng khớp
 
+![Các dòng được giữ bởi INNER JOIN, LEFT JOIN và anti-join](/lessons/joins-and-unions/join-types.svg)
+
 ```sql
 SELECT r.name, d.ride_id, d.fare
 FROM riders AS r
@@ -100,6 +102,8 @@ FULL OUTER JOIN spend s ON s.station_id = b.station_id;
 ## 5. Fan-out: tổng hợp trước rồi mới join
 
 Nếu một trạm có 3 dòng ngân sách và 5 dòng chi tiêu, join trực tiếp sẽ ra 3 × 5 = 15 dòng và mọi SUM bị phóng đại. Hãy tổng hợp mỗi bên về một dòng mỗi khóa trước:
+
+![Fan-out nhân bản dòng sau join một-nhiều](/lessons/joins-and-unions/fan-out.svg)
 
 ```sql
 WITH b AS (SELECT station_id, SUM(amount) AS budget FROM budget_lines GROUP BY station_id),

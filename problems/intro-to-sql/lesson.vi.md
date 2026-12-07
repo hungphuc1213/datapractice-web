@@ -53,6 +53,8 @@ SELECT DISTINCT category, price FROM products;   -- các cặp (category, price)
 
 ## 4. WHERE: lọc dòng
 
+![WHERE giữ các dòng thỏa điều kiện](/lessons/intro-to-sql/where-filter.svg)
+
 ```sql
 SELECT name, price
 FROM products
@@ -109,6 +111,8 @@ LIMIT 3;
 ## 7. Thứ tự thực thi logic của query
 
 Bạn viết `SELECT … FROM … WHERE … ORDER BY … LIMIT`, nhưng database thực thi:
+
+![Thứ tự viết và thứ tự thực thi logic của query](/lessons/intro-to-sql/logical-order.svg)
 
 1. `FROM`: bảng nào
 2. `WHERE`: giữ dòng nào

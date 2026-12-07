@@ -25,6 +25,7 @@ import type {
   TopicListItem,
   CourseKey,
   User,
+  CoverTemplate,
   VisibleData,
   Lesson,
   Quiz,
@@ -36,6 +37,16 @@ import type {
 import { storedLang } from "../lang";
 
 const BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
+
+/** URL of the signed-in user's uploaded cover (owner only), or null when a drawn template is shown. */
+export function coverSrc(user: Pick<User, "cover_version"> | null | undefined): string | null {
+  return user?.cover_version ? `${BASE}/auth/me/cover?v=${user.cover_version}` : null;
+}
+
+/** URL of the signed-in user's photo (served to its owner only), or null when they have none. */
+export function avatarSrc(user: Pick<User, "avatar_version"> | null | undefined): string | null {
+  return user?.avatar_version ? `${BASE}/auth/me/avatar?v=${user.avatar_version}` : null;
+}
 
 export class ApiError extends Error {
   constructor(
@@ -100,9 +111,15 @@ export const api = {
   me: () => request<User>("GET", "/auth/me"),
   providers: () => request<AuthProviders>("GET", "/auth/providers"),
   myCertificates: () => request<Certificate[]>("GET", "/certificates"),
-  issueCertificate: (kind: "course" | "topic", ref: string) =>
-    request<Certificate>("POST", `/certificates/${kind}/${encodeURIComponent(ref)}`),
+  /** Course certificates only (topic certificates withdrawn 2026-12-03). */
+  issueCertificate: (course: string) => request<Certificate>("POST", `/certificates/course/${encodeURIComponent(course)}`),
   verifyCertificate: (id: string) => request<CertificateVerify>("GET", `/certificates/verify/${encodeURIComponent(id)}`),
+  /** Profile photo: a square data URL re-encoded in the browser (components/profile/photo.ts). */
+  uploadAvatar: (image: string) => request<User>("PUT", "/auth/me/avatar", { image }),
+  deleteAvatar: () => request<User>("DELETE", "/auth/me/avatar"),
+  /** Profile cover: a 3:1 data URL (components/profile/photo.ts) or one of the drawn templates. */
+  uploadCover: (image: string) => request<User>("PUT", "/auth/me/cover", { image }),
+  setCoverTemplate: (template: CoverTemplate) => request<User>("PUT", "/auth/me/cover-template", { template }),
   updateMe: (fullName: string, displayName?: string) =>
     request<User>("PATCH", "/auth/me", { full_name: fullName, ...(displayName !== undefined ? { display_name: displayName } : {}) }),
   changePassword: (currentPassword: string, newPassword: string) =>

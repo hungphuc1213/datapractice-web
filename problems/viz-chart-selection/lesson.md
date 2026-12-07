@@ -15,6 +15,8 @@ Choosing the chart is choosing the question. Start from what you want the reader
 | **Flow** | How do entities move through a process? | Text / categories | Sankey, funnel, flowchart |
 | **Connections** | How are things linked in a network? | Any | Network diagram, chord |
 
+![The eight chart families](/lessons/viz-chart-selection/chart-families.svg)
+
 ## 2. Four classic choices
 
 **Bar vs column.** Both compare categories. Use **horizontal bars** when category names are long or there are many categories (labels stay readable, easy to rank top to bottom). Use **columns** for few categories with short labels, or when the categories are time periods.
@@ -33,6 +35,8 @@ Choosing the chart is choosing the question. Start from what you want the reader
 4. Relationship between two measures? → scatter (bubble for a third).
 5. Spread of values? → histogram or box plot.
 6. Steps of a process or movement between states? → funnel or Sankey.
+
+![A short decision path for choosing a chart](/lessons/viz-chart-selection/decision-path.svg)
 
 ## 4. One chart, one message
 

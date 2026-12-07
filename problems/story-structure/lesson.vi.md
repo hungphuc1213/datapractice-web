@@ -19,11 +19,15 @@ Phần kết phải trả lời câu hỏi được đặt ra ở phần mở đ
 | **Question** | Câu hỏi nảy sinh | Nguyên nhân là gì, và sửa nhanh được đến đâu? |
 | **Answer** | Thông điệp chính của bạn | Lỗi timeout trong SDK ngân hàng mới; rollback sẽ đưa về 97% trong một ngày. |
 
+![Situation, complication, question, answer](/lessons/story-structure/scqa.svg)
+
 SCQA tạo nên đoạn mở đầu hay executive summary rất thuyết phục.
 
 ## 3. Pyramid Principle
 
 Bắt đầu bằng **câu trả lời** (ý chủ đạo), rồi nhóm các lập luận hỗ trợ (thường là 3), và hỗ trợ mỗi lập luận bằng dữ liệu. Các ý trong một nhóm phải cùng loại và MECE; mỗi tầng tóm tắt tầng bên dưới. Người đọc bận rộn có thể dừng sau dòng đầu tiên mà vẫn nắm được thông điệp.
+
+![Pyramid Principle](/lessons/story-structure/pyramid-principle.svg)
 
 ## 4. Viết phần kết mạnh
 

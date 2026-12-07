@@ -75,7 +75,7 @@ def test_rankings_all_time_sorted_by_points(client: Any, board: Any) -> None:
     body = client.get("/api/rankings", params={"period": "all"}).json()
     entries = body["entries"]
     assert [(e["points"], e["solved"]) for e in entries] == [(50, 2), (10, 1), (10, 1)]
-    assert entries[0]["name"] == "Ana"
+    assert entries[0]["name"] == "Ana" and entries[0]["last_solved_at"]
     names = {e["name"] for e in entries[1:]}
     assert "Student" in names and any(n.startswith("Learner ") for n in names)  # no full name -> never the email
     assert [e["rank"] for e in entries] == [1, 2, 3]  # every learner gets a distinct rank (audit B5)

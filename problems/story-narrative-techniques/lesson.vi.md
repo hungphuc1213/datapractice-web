@@ -12,6 +12,8 @@ Khi đã biết thông điệp, hãy quyết định thứ tự người nghe kh
 - **Horizontal logic**: chỉ đọc tiêu đề các slide (tagline) từ đầu đến cuối; riêng chúng đã phải kể được trọn câu chuyện.
 - **Vertical logic**: mọi thứ trên một slide (biểu đồ, nhãn, ghi chú) đều hỗ trợ tiêu đề của slide đó, và không gì khác.
 
+![Vertical logic và horizontal logic](/lessons/story-narrative-techniques/horizontal-vertical-logic.svg)
+
 ## 3. Reverse storyboarding
 
 Viết tiêu đề mọi slide ra giấy trước, kiểm tra horizontal logic, rồi mới làm biểu đồ. Sắp xếp lại giấy note rẻ hơn nhiều so với làm lại slide.

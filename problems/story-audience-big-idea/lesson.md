@@ -14,6 +14,8 @@ Ask three questions:
 
 One sentence that (1) states your point of view, (2) conveys what is at stake, and (3) is a complete sentence. Not a topic ("Q2 retention"), a message:
 
+![Writing the big idea](/lessons/story-audience-big-idea/big-idea.svg)
+
 > *"New users who skip onboarding churn twice as fast, so making the tutorial mandatory could protect 3,000 users a month."*
 
 If you cannot write it, you are not ready to build slides.

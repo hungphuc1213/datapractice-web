@@ -6,6 +6,8 @@ Every app tap, card payment and delivery scan leaves a record. A data analyst's 
 
 The three words are often mixed up, but they are three different levels.
 
+![From data to information, insight and action](/lessons/fnd-data-driven/dikw.svg)
+
 | Level | What it is | Example (a coffee chain) |
 |---|---|---|
 | **Data** | Raw facts, recorded as they happen, with no context | `order_id=8812, store=Q1, item=latte, price=55000, time=08:03` |
@@ -34,6 +36,8 @@ The opposite patterns are common:
 ## 3. Data maturity
 
 Data maturity describes how well a company uses data. A simple five-stage ladder:
+
+![The data maturity ladder](/lessons/fnd-data-driven/maturity.svg)
 
 | Stage | Typical signs |
 |---|---|

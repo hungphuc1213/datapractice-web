@@ -6,6 +6,8 @@ Issue tree cho bạn rất nhiều nguyên nhân và hành động có thể. Th
 
 Chấm mỗi phương án theo **impact** (tác động lên chỉ số mục tiêu bao nhiêu) và **effort** (thời gian, chi phí, nhân lực, rủi ro):
 
+![Ma trận impact × effort](/lessons/ct-prioritization/impact-effort.svg)
+
 | | Effort thấp | Effort cao |
 |---|---|---|
 | **Impact cao** | **Quick wins** — làm trước | **Big bets** — lên kế hoạch và đầu tư |
@@ -20,6 +22,8 @@ Pareto cũng áp dụng cho giải pháp: thường vài hành động mang lạ
 ## 3. Tiêu chí quyết định có trọng số
 
 Khi các phương án khác nhau trên nhiều khía cạnh, hãy làm rõ tiêu chí:
+
+![Tiêu chí quyết định có trọng số](/lessons/ct-prioritization/weighted-criteria.svg)
 
 | Tiêu chí | Trọng số | A: miễn phí vận chuyển | B: tích điểm | C: giao nhanh hơn |
 |---|---|---|---|---|

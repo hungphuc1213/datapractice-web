@@ -4,6 +4,8 @@
 
 Excel lưu một ngày dưới dạng số ngày kể từ năm 1900: 2026-07-15 là **46218**. Giờ là một phần của ngày: 12:00 = 0.5, 18:00 = 0.75. Dấu thời gian chứa cả hai: 46218.75 = 2026-07-15 18:00. Định dạng ô chỉ thay đổi cách hiển thị con số.
 
+![Ngày tháng là số](/lessons/excel-date-time-analysis/date-serial.svg)
+
 Vì vậy tính toán với ngày chỉ là phép tính số học:
 
 ```text
@@ -25,6 +27,8 @@ Vì vậy tính toán với ngày chỉ là phép tính số học:
 | `HOUR`, `MINUTE` | 18, 30 |
 
 ## 3. Cuối tháng và bước nhảy tháng
+
+![Cuối tháng và bước nhảy tháng](/lessons/excel-date-time-analysis/month-steps.svg)
 
 ```text
 =EOMONTH(d, 0)        ngày cuối của tháng chứa d

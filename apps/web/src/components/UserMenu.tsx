@@ -8,6 +8,7 @@ import { api } from "@/lib/api/client";
 import { initials } from "@/lib/format";
 import { useI18n, type Key } from "@/lib/i18n";
 import { clearUserCache, useUser } from "@/lib/useUser";
+import { UserAvatar } from "@/components/profile/UserAvatar";
 
 const ITEMS: { href: string; label: Key; icon: typeof UserRound }[] = [
   { href: "/profile", label: "menu.profile", icon: UserRound },
@@ -46,13 +47,17 @@ export function UserMenu({ dark = false }: { dark?: boolean }) {
           dark ? "text-white ring-1 ring-white/30 hover:bg-white/15" : "text-stone-700 ring-1 ring-stone-200 hover:bg-stone-100"
         }`}
       >
-        <span
-          className={`grid h-7 w-7 place-items-center rounded-full text-[10px] font-bold ${
-            dark ? "bg-white text-brand-700" : "bg-brand-gradient-diag text-white"
-          }`}
-        >
-          {initials(user.full_name, user.email)}
-        </span>
+        {user.avatar_version ? (
+          <UserAvatar user={user} className="h-7 w-7" />
+        ) : (
+          <span
+            className={`grid h-7 w-7 place-items-center rounded-full text-[10px] font-bold ${
+              dark ? "bg-white text-brand-700" : "bg-brand-gradient-diag text-white"
+            }`}
+          >
+            {initials(user.full_name, user.email)}
+          </span>
+        )}
         <span className="hidden max-w-[9rem] truncate sm:inline">{user.full_name || user.email}</span>
         {user.has_premium && <Crown className="h-3.5 w-3.5 text-amber-300" />}
       </button>

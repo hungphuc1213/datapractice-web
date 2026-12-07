@@ -4,6 +4,8 @@
 
 ## 1. List comprehension
 
+![Vòng lặp và list comprehension](/lessons/pyi-comprehensions/comprehension.svg)
+
 ```python
 prices = [120000, 89000, 450000]
 
@@ -28,6 +30,8 @@ brands = {p["brand"] for p in products}                      # set: không trùn
 ```
 
 ## 3. zip: đi song song hai list
+
+![Ghép hai list bằng zip](/lessons/pyi-comprehensions/zip.svg)
 
 ```python
 skus = ["G001", "G002"]

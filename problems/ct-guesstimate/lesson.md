@@ -6,6 +6,8 @@
 
 **Top-down**: start from a big population and narrow down.
 
+![Top-down and bottom-up estimates](/lessons/ct-guesstimate/top-down-bottom-up.svg)
+
 > HCMC population ~9.5M → adults drinking coffee ~50% → 4.75M → average 1.2 cups/day → **~5.7M cups/day**.
 
 **Bottom-up**: start from a unit and scale up.

@@ -53,6 +53,8 @@ SELECT DISTINCT category, price FROM products;   -- unique (category, price) pai
 
 ## 4. WHERE: filter rows
 
+![WHERE keeps the rows where the condition is true](/lessons/intro-to-sql/where-filter.svg)
+
 ```sql
 SELECT name, price
 FROM products
@@ -109,6 +111,8 @@ LIMIT 3;
 ## 7. The logical order of a query
 
 You write `SELECT … FROM … WHERE … ORDER BY … LIMIT`, but the database evaluates:
+
+![Written order vs logical order of a query](/lessons/intro-to-sql/logical-order.svg)
 
 1. `FROM`: which table
 2. `WHERE`: keep rows

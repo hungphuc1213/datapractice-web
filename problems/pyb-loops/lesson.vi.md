@@ -24,6 +24,8 @@ for day, s in enumerate(sales, start=1):
 
 Tạo kết quả **trước** vòng lặp, cập nhật **bên trong**, dùng **sau** vòng lặp:
 
+![Lần theo vòng lặp tích lũy](/lessons/pyb-loops/accumulator.svg)
+
 ```python
 total = 0                 # trước
 for s in sales:
@@ -45,6 +47,8 @@ for i, v in enumerate(sales):
 ## 4. Vòng lặp while
 
 `while` lặp khi điều kiện còn đúng; dùng khi chưa biết trước số bước:
+
+![Vòng lặp while dưới dạng lưu đồ](/lessons/pyb-loops/while-loop.svg)
 
 ```python
 balance, months = 0, 0

@@ -13,6 +13,10 @@ class LoginIn(BaseModel):
     password: str = Field(min_length=1, max_length=256)
 
 
+# Drawn profile covers (migration 0026; web: components/profile/covers.tsx).
+CoverTemplate = Literal["mountains", "waves", "aurora", "grid", "sunset", "confetti"]
+
+
 class UserOut(BaseModel):
     id: uuid.UUID
     email: str
@@ -26,6 +30,27 @@ class UserOut(BaseModel):
     has_premium: bool = False  # premium plan still valid, or admin
     has_password: bool = True  # False for Google / GitHub accounts
     created_at: dt.datetime | None = None
+    # Profile photo version (unix seconds) for GET /api/auth/me/avatar?v=...; None = no photo (initials shown).
+    avatar_version: int | None = None
+    # Profile cover: drawn template name, and the uploaded image version (GET /api/auth/me/cover?v=...); None = template.
+    cover_template: CoverTemplate = "mountains"
+    cover_version: int | None = None
+
+
+class CoverIn(BaseModel):
+    """3:1 cover re-encoded by the browser, as a data URL (≤ 1.5 MB decoded, JPEG / PNG / WebP)."""
+
+    image: str = Field(min_length=20, max_length=2_200_000)
+
+
+class CoverTemplateIn(BaseModel):
+    template: CoverTemplate
+
+
+class AvatarIn(BaseModel):
+    """Square photo re-encoded by the browser, as a data URL (≤ 512 KB decoded, JPEG / PNG / WebP)."""
+
+    image: str = Field(min_length=20, max_length=800_000)
 
 
 class ProvidersOut(BaseModel):

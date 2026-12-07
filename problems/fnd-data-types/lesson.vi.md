@@ -10,6 +10,8 @@ Trước khi phân tích một cột, bạn cần biết nó chứa loại dữ 
 | **Semi-structured (bán cấu trúc)** | Có nhãn / key nhưng không có hình dạng bảng cố định | JSON từ event của app, XML, header của email |
 | **Unstructured (phi cấu trúc)** | Không có cấu trúc định sẵn | Đánh giá của khách hàng, file ghi âm cuộc gọi, ảnh sản phẩm, PDF |
 
+![Dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc](/lessons/fnd-data-types/by-structure.svg)
+
 Phần lớn công việc của analyst bắt đầu từ dữ liệu có cấu trúc. Dữ liệu bán cấu trúc (ví dụ event của app lưu dạng JSON) thường được "trải phẳng" thành các cột trước.
 
 ## 2. Định tính và định lượng
@@ -27,6 +29,8 @@ Một cái bẫy: giá trị viết bằng chữ số chưa chắc là định l
 | **Ordinal (thứ bậc)** | Định tính | Đếm và sắp thứ tự / xếp hạng | Hạng thành viên (Silver < Gold < Platinum), đánh giá 1–5 sao, trình độ học vấn |
 | **Discrete (rời rạc)** | Định lượng | Đếm theo đơn vị nguyên | Số món trong giỏ hàng, số lần đăng nhập app, số con trong hộ gia đình |
 | **Continuous (liên tục)** | Định lượng | Đo được bất kỳ giá trị nào trong một khoảng | Doanh thu, cân nặng, thời gian giao hàng, nhiệt độ |
+
+![Bốn thang đo](/lessons/fnd-data-types/levels-of-measurement.svg)
 
 Giá trị ordinal có thứ tự, nhưng khoảng cách giữa các bậc chưa chắc bằng nhau: bước từ 1 lên 2 sao không chắc có cùng ý nghĩa với bước từ 4 lên 5 sao.
 

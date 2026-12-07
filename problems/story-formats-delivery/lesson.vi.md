@@ -12,6 +12,8 @@ Cùng một insight sẽ được kể khác nhau trong một biểu đồ, mộ
 | **Dashboard** | Theo dõi định kỳ; người xem tự khám phá |
 | **Tin nhắn cập nhật (email / Slack)** | Tình hình KPI hằng tuần, cảnh báo nhanh |
 
+![Chọn hình thức kể chuyện](/lessons/story-formats-delivery/formats.svg)
+
 ## 2. Tin nhắn cập nhật KPI
 
 Ngắn (dưới khoảng 80 từ), có cấu trúc, đọc lướt được:

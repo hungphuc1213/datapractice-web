@@ -19,6 +19,8 @@ Quy tắc kinh doanh đầy chữ "nếu": miễn phí giao **nếu** giỏ hàn
 
 Khi có nhiều hơn hai kết quả, đặt một IF vào phần "ngược lại":
 
+![IF lồng nhau như một bậc thang quyết định](/lessons/excel-conditional-logic/nested-if-ladder.svg)
+
 ```text
 =IF(orders!I2<=orders!H2,"On time",IF(orders!I2-orders!H2<=10,"Slightly late","Late"))
 ```
@@ -66,6 +68,8 @@ Hai quy tắc với IFS:
 Dùng cho tra cứu theo nhãn chính xác (hạng -> tỷ lệ, mã -> tên). Với khoảng số (>= 100…) hãy dùng IFS.
 
 ## 6. IFERROR và IFNA
+
+![IFERROR và IFNA](/lessons/excel-conditional-logic/iferror-vs-ifna.svg)
 
 ```text
 =IFERROR(ROUND(orders!C2/orders!D2,2),0)     0 thay cho #DIV/0! khi items = 0

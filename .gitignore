@@ -21,3 +21,14 @@ Thumbs.db
 # local sandbox experiments (README)
 job/
 out/
+
+# Next.js / Vercel build output and TypeScript caches
+.next/
+.vercel/
+*.tsbuildinfo
+# database dumps and local backups (personal data: never commit)
+*.dump
+*.sql.gz
+backups/
+# local tool scratch
+.claude-staging/

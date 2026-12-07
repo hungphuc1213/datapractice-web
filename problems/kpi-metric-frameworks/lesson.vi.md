@@ -6,6 +6,8 @@ Một công ty đang tăng trưởng theo dõi hàng trăm metric. Nếu không 
 
 North Star là metric duy nhất phản ánh rõ nhất **giá trị khách hàng nhận được** từ sản phẩm và dẫn dắt doanh thu dài hạn.
 
+![North Star, input metric và guardrail metric](/lessons/kpi-metric-frameworks/north-star.svg)
+
 | Sản phẩm | North Star | Vì sao không phải doanh thu? |
 |---|---|---|
 | Ví điện tử | Số giao dịch thành công trên mỗi người dùng hoạt động tháng (MAU) | Doanh thu có thể tăng nhờ tăng phí trong khi mức sử dụng giảm |

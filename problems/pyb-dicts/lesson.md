@@ -4,6 +4,8 @@ A dictionary maps **keys** to **values**: a product code to its price, a categor
 
 ## 1. Dictionaries
 
+![Dictionary keys and values](/lessons/pyb-dicts/dict-pairs.svg)
+
 ```python
 prices = {"RICE5": 120000, "OIL1": 65000}
 prices["RICE5"]               # 120000
@@ -29,6 +31,8 @@ list(prices.values())              # the values
 ## 3. Counting and grouping
 
 Counting is the most common pattern:
+
+![Counting items with a dictionary](/lessons/pyb-dicts/counting.svg)
 
 ```python
 counts = {}

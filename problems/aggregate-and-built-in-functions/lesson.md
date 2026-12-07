@@ -36,6 +36,8 @@ FROM trips;
 
 ## 2. GROUP BY: one row per group
 
+![GROUP BY collapses each group into one row](/lessons/aggregate-and-built-in-functions/group-by.svg)
+
 ```sql
 SELECT city, tier,
        COUNT(*)  AS trips,
@@ -58,6 +60,8 @@ Rule: every column in SELECT is either in `GROUP BY` or inside an aggregate.
 
 - `WHERE` filters **rows before** grouping.
 - `HAVING` filters **groups after** aggregation (it can use aggregates).
+
+![WHERE filters rows, HAVING filters groups](/lessons/aggregate-and-built-in-functions/where-vs-having.svg)
 
 ```sql
 SELECT city, AVG(fare) AS avg_fare

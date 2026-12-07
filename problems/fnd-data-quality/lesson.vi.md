@@ -13,6 +13,8 @@
 | **Validity (hợp lệ)** | Giá trị có đúng định dạng và quy tắc không? | Email không có "@"; ngày đặt hàng ở tương lai; số lượng âm |
 | **Uniqueness (duy nhất)** | Mỗi đối tượng thực tế có được ghi đúng một lần không? | Cùng một đơn xuất hiện hai lần sau khi pipeline chạy lại; một khách hàng có ba tài khoản |
 
+![Sáu chiều chất lượng dữ liệu](/lessons/fnd-data-quality/quality-dimensions.svg)
+
 Gọi đúng tên chiều giúp bạn báo lỗi rõ ràng ("lỗi validity: 312 đơn có ngày giao trước ngày đặt") thay vì "dữ liệu bị sai".
 
 ## 2. Cách phát hiện vấn đề nhanh

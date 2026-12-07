@@ -12,6 +12,8 @@
 | **Data Engineer (DE)** | How does data get from the source systems to the warehouse, on time and correct? | Pipelines, warehouse tables, data quality checks | SQL, Python, Airflow, Spark, cloud services |
 | **Data Scientist (DS)** | What will happen, and can we automate the decision? | Predictive models, experiments, recommendation systems | Python, statistics, machine learning libraries |
 
+![The five data roles](/lessons/fnd-data-roles/five-roles.svg)
+
 ## 2. A day in each role
 
 The same problem ("Card payment success rate dropped last week") lands on several desks:

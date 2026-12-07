@@ -30,6 +30,8 @@ A column with the wrong type causes silent errors: a date stored as text sorts `
 - A **primary key (PK)** uniquely identifies each row and is never empty. In `orders`, `order_id` is the PK: no two orders share it.
 - A **foreign key (FK)** is a column that points to the primary key of another table. `orders.customer_id` points to `customers.customer_id`.
 
+![Primary and foreign keys](/lessons/fnd-tables-and-keys/primary-foreign-keys.svg)
+
 ```tablejoin
 customers | customer_id* | city
 C07 | HCMC
@@ -46,6 +48,8 @@ Keys are what let you **join** tables later in SQL: "revenue by city" needs both
 ## 3. Fact and dimension tables
 
 In a warehouse, tables usually play one of two roles:
+
+![A star schema with fact and dimension tables](/lessons/fnd-tables-and-keys/star-schema.svg)
 
 | | **Fact table** | **Dimension table** |
 |---|---|---|

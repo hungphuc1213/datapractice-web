@@ -6,6 +6,8 @@ Người nghe nhớ điều bạn yêu cầu họ làm. Chủ đề này đi t�
 
 Với mỗi phát hiện, hãy hỏi:
 
+![What, so what, now what](/lessons/story-insight-to-action/so-what-now-what.svg)
+
 - **What?** Sự thật: *churn của người chơi ở level đầu là 60%.*
 - **So what?** Vì sao quan trọng: *phần lớn churn xảy ra trước khi người chơi đến được phần thú vị của game, nên tiền thu hút người chơi bị lãng phí.*
 - **Now what?** Hành động: *rút ngắn level 1-4 và tặng phần thưởng vào ngày thứ 2; target: churn nhóm đầu dưới 45% trong 6 tuần.*

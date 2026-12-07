@@ -6,6 +6,8 @@ Python là ngôn ngữ data analyst dùng nhiều nhất sau SQL. Trong khóa n�
 
 Biến là tên đặt cho một giá trị. `=` gán giá trị bên phải vào tên bên trái.
 
+![Biến là tên trỏ tới giá trị](/lessons/pyb-basics/variables.svg)
+
 ```python
 price = 45000        # int (số nguyên)
 vat_rate = 0.08      # float (số thực)
@@ -39,6 +41,8 @@ Mỗi giá trị có một kiểu. Kiểm tra bằng `type()`:
 | `//` | chia lấy phần nguyên | `7 // 2` | `3` |
 | `%` | chia lấy dư | `7 % 2` | `1` |
 | `**` | lũy thừa | `1.005 ** 12` | `1.0617...` |
+
+![Phép chia, chia lấy nguyên và chia lấy dư](/lessons/pyb-basics/division.svg)
 
 **Thứ tự ưu tiên** giống toán học: `**`, rồi `* / // %`, rồi `+ -`. Khi không chắc thì dùng ngoặc: `price * (1 - pct / 100)` khác với `price * 1 - pct / 100`.
 

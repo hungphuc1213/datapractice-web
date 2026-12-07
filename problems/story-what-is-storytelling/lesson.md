@@ -10,12 +10,16 @@ An analysis only creates value when someone acts on it. Data storytelling is the
 | **Narrative** | The meaning: context, insight, "so what" | A pile of charts nobody can interpret |
 | **Visuals** | Make patterns visible at a glance | Walls of numbers, hard to see the point |
 
+![The three ingredients of a data story](/lessons/story-what-is-storytelling/three-ingredients.svg)
+
 Data + narrative explains; data + visuals enlightens; narrative + visuals engages. All three together **drive change**.
 
 ## 2. Fact vs insight
 
 - A **fact** describes: *"Conversion on mobile is 1.7%."*
 - An **insight** explains and matters: *"Mobile converts at a third of desktop because checkout needs 7 steps on a small screen, so mobile growth is not turning into revenue."*
+
+![Fact vs insight](/lessons/story-what-is-storytelling/fact-vs-insight.svg)
 
 An insight connects facts, gives a reason and implies a consequence.
 

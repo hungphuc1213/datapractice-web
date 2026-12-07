@@ -45,6 +45,8 @@ Many "drops" are not business changes. Rule these out first:
 
 Most KPIs are products: Revenue = Orders × AOV; Orders = Sessions × Conversion. The total change splits **exactly** into two effects:
 
+![Volume vs rate decomposition](/lessons/kpi-variance-analysis/volume-rate.svg)
+
 - **Volume effect** = (orders − previous orders) × previous AOV
 - **AOV (rate) effect** = (AOV − previous AOV) × current orders
 
@@ -67,6 +69,8 @@ For three factors (Sessions × CR × AOV), apply the same logic step by step, or
 ## 4. Mix effect (Simpson's paradox)
 
 An overall rate can fall while **every** segment improves, because the **mix** shifted toward a segment with a lower rate.
+
+![Mix effect (Simpson's paradox)](/lessons/kpi-variance-analysis/simpson.svg)
 
 | Week | Device | Sessions | Share | Orders | CR |
 |---|---|---|---|---|---|

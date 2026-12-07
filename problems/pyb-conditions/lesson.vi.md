@@ -17,6 +17,8 @@ Kết hợp bằng `and`, `or`, `not`. **`and` được tính trước `or`**, n
 
 ## 2. if / elif / else
 
+![if / elif / else kiểm tra từ trên xuống](/lessons/pyb-conditions/if-elif-else.svg)
+
 ```python
 if spend >= 10_000_000:
     tier = "Gold"
@@ -45,6 +47,8 @@ if weight > 3:
 ## 3. Giá trị biên
 
 "Từ 300.000 đ" nghĩa là `>= 300000`; "trên 300.000 đ" nghĩa là `> 300000`. Test case luôn có giá trị đúng bằng ngưỡng, vì đó là chỗ lỗi `>` và `>=` lộ ra.
+
+![Biên bao gồm và không bao gồm](/lessons/pyb-conditions/boundaries.svg)
 
 ## 4. Truthiness và None
 

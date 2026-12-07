@@ -12,6 +12,8 @@ KPI tài chính cho biết chuyện gì đã xảy ra với dòng tiền; produc
 | **Revenue** | Họ có trả tiền không? | Tỷ lệ chuyển từ dùng thử sang trả phí, ARPU, LTV |
 | **Referral** | Họ có giới thiệu người khác không? | Số lời mời gửi đi mỗi người dùng, số đăng ký qua giới thiệu |
 
+![Phễu AARRR](/lessons/kpi-product-growth/aarrr.svg)
+
 Hãy đọc nó như một phễu: mỗi giai đoạn có tỷ lệ chuyển đổi từ giai đoạn trước. Điểm rơi lớn nhất thường là nơi đáng đầu tư nhất. Retention nằm ở giữa là có lý do: thiếu retention, chi tiêu cho acquisition giống như đổ nước vào thùng thủng.
 
 ## 2. Activation: "aha moment"
@@ -74,6 +76,8 @@ Stickiness phụ thuộc vào tần suất sử dụng tự nhiên của nhu c�
 ## 5. Growth accounting
 
 Báo cáo "MAU +5%" che đi những gì xảy ra bên dưới. Growth accounting chia người dùng của một tháng thành các nhóm:
+
+![Biểu đồ thác nước growth accounting](/lessons/kpi-product-growth/growth-accounting.svg)
 
 | Nhóm | Định nghĩa (tháng này = M) |
 |---|---|

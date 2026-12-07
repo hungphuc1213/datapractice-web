@@ -6,6 +6,8 @@ A growing company tracks hundreds of metrics. Without structure, every team opti
 
 The North Star is the single metric that best captures the **value customers get** from the product and that leads to long-term revenue.
 
+![North Star, input and guardrail metrics](/lessons/kpi-metric-frameworks/north-star.svg)
+
 | Product | North Star | Why not revenue? |
 |---|---|---|
 | E-wallet | Successful payments per monthly active user | Revenue can rise from fee increases while usage falls |

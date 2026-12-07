@@ -21,6 +21,8 @@ Hãy đọc to lên: "chuyển đổi = số đơn **trên tổng** lượt truy
 
 Tỷ lệ cả năm là tỷ số giữa các tổng cả năm, không phải trung bình các tỷ lệ tháng:
 
+![Tỷ lệ của tổng và trung bình các tỷ lệ](/lessons/excel-kpi-reporting-case-studies/ratio-of-totals.svg)
+
 ```text
 =ROUND(SUM(orders)/SUM(visitors),4)          đúng: có trọng số theo lượng truy cập
 =AVERAGE(orders/visitors)                    sai: tháng vắng nặng ký như tháng đông
@@ -37,6 +39,8 @@ Tỷ lệ cả năm là tỷ số giữa các tổng cả năm, không phải tr
 Thay đổi tuyệt đối (chênh lệch) và thay đổi tương đối (tăng trưởng) trả lời hai câu hỏi khác nhau; hãy báo cáo cả hai.
 
 ## 4. Ngưỡng và trạng thái
+
+![Ngưỡng trạng thái KPI](/lessons/excel-kpi-reporting-case-studies/status-thresholds.svg)
 
 ```text
 =IF(B2>=1,"On target",IF(B2>=0.9,"Close","Behind"))

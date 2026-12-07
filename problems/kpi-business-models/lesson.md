@@ -13,6 +13,8 @@ The right KPIs depend on **how the company makes money**. An e-commerce site liv
 | Conversion rate | Orders / sessions, or buyers / visitors | State which one (topic 5) |
 | Repeat purchase rate | Customers with ≥ 2 orders in the period / customers with ≥ 1 order | Loyalty signal |
 
+![E-commerce revenue as a metric tree](/lessons/kpi-business-models/ecommerce-tree.svg)
+
 The core identity: **Revenue = Sessions × Conversion rate × AOV**. Every change in revenue comes from one of these three levers, and each lever belongs to a different team (marketing, product/UX, merchandising/pricing).
 
 **Worked example.** 200,000 sessions × 2.5% conversion × 350,000 VND AOV = 5,000 orders × 350,000 = **1.75B VND**.

@@ -5,11 +5,19 @@
 
 /* html is the scroll container. body only has a MIN height: with a fixed `h-full` body the sticky
    header stopped sticking after one screen of scrolling (its containing block ended there). */
+/* Page background (2026-12-03): a warm, very light lavender instead of flat grey stone-100, so white cards
+   still stand out but the page feels on-brand. A faint brand glow sits behind the top of every page. */
 html {
-  @apply h-full bg-stone-100;
+  @apply h-full;
+  background-color: #f7f5fa;
 }
 body {
-  @apply min-h-full bg-stone-100 text-zinc-800 antialiased;
+  @apply min-h-full text-zinc-800 antialiased;
+  background-color: #f7f5fa;
+  background-image:
+    radial-gradient(1200px 420px at 15% -120px, rgb(175 68 90 / 0.07), transparent 70%),
+    radial-gradient(1000px 420px at 90% -140px, rgb(128 84 179 / 0.08), transparent 70%);
+  background-repeat: no-repeat;
   /* UI audit: pages were 4px wider than a 375px phone (chip row with -mx-4, tab bar). `clip` (not `hidden`)
      keeps position: sticky working. */
   overflow-x: clip;
@@ -67,7 +75,7 @@ body {
    Selectors start with `html.dark` so they beat Tailwind utilities (incl. divide-*, which are
    `.divide-x > :not([hidden]) ~ :not([hidden])`) whatever the order. */
 html.dark { color-scheme: dark; background-color: #141216; }
-html.dark body { background-color: #141216; color: #e9e5ed; }
+html.dark body { background-color: #141216; background-image: none; color: #e9e5ed; }
 
 /* Surfaces */
 html.dark .bg-stone-100 { background-color: #1d1a20; }
@@ -221,3 +229,15 @@ html.dark .catalog-card .text-stone-500 { color: #b3aabb; }
 /* One page width for the whole site: content lines up with the header, from the logo to the Sign in button. */
 .page-container { margin-left: auto; margin-right: auto; width: 100%; max-width: 80rem; padding-left: 0.75rem; padding-right: 0.75rem; }
 @media (min-width: 640px) { .page-container { padding-left: 1.5rem; padding-right: 1.5rem; } }
+
+/* Certificates (components/certificates/CertificateArt): one A4 landscape page, colours kept when printing. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  #certificate {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

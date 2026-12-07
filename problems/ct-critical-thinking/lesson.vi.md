@@ -24,6 +24,8 @@ Tư duy phản biện gồm hai thành phần:
 | **5. Evaluate (đánh giá)** | Đánh giá lập luận của người khác | Điểm mạnh và giới hạn là gì? Luận điểm được hỗ trợ tốt đến đâu? Điều gì cần điều tra thêm? |
 | **6. Create (tạo lập)** | Tổng hợp lập luận của chính mình | Luận điểm chính của tôi là gì? Bằng chứng và lập luận nào hỗ trợ? Cấu trúc và tinh chỉnh ra sao? |
 
+![Sáu bước tư duy phản biện](/lessons/ct-critical-thinking/six-steps.svg)
+
 Chất vấn nguồn giúp loại bỏ nguồn không liên quan hoặc sai, chọn nguồn đáng tin, làm sắc nét trọng tâm và phân biệt thông tin đáng tin với không đáng tin hoặc giả.
 
 Tạo lập lập luận gồm bốn bước: phát biểu rõ luận điểm chính, tập hợp bằng chứng và lập luận, cấu trúc lập luận một cách logic, và tinh chỉnh.

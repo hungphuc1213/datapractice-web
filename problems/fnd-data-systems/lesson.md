@@ -22,6 +22,8 @@ Many companies now combine the last two ("lakehouse"), but the idea stays the sa
 | Lives in | Operational database | Data warehouse |
 | Main user | The application | Analysts, BI tools |
 
+![OLTP vs OLAP](/lessons/fnd-data-systems/oltp-vs-olap.svg)
+
 Running heavy analytical queries directly on the OLTP database can slow the app for real customers. That is one reason a separate warehouse exists.
 
 ## 3. ETL vs ELT and pipelines
@@ -41,6 +43,8 @@ Pipelines usually run hourly or daily. That explains common questions:
 A **BI (Business Intelligence) tool** connects to the warehouse and turns tables into charts and dashboards that business users can filter themselves. Common choices: **Looker Studio** (free, Google ecosystem), **Power BI** (Microsoft ecosystem) and **Tableau**.
 
 ## 5. The full picture
+
+![From source systems to decisions](/lessons/fnd-data-systems/data-stack.svg)
 
 ```
 App database ─┐

@@ -12,6 +12,8 @@ Once you know your message, decide the order in which the audience discovers it,
 - **Horizontal logic**: read only the slide titles (taglines) from first to last; they should tell the whole story on their own.
 - **Vertical logic**: everything on a slide (chart, labels, notes) supports that slide's title, and nothing else.
 
+![Vertical and horizontal logic](/lessons/story-narrative-techniques/horizontal-vertical-logic.svg)
+
 ## 3. Reverse storyboarding
 
 Write the titles of every slide on paper first, check the horizontal logic, and only then build charts. Rearranging sticky notes is cheaper than rebuilding slides.

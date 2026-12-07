@@ -15,6 +15,8 @@ Một slide phân tích tốt có thể đọc trong 10 giây từ trên xuống
 | 7 | **Source** | Dữ liệu lấy từ đâu ("Nguồn: Orders DB, Finance") |
 | 8 | **Link appendix** | Dẫn tới dữ liệu backup không hiện trên slide |
 
+![Các phần của một slide phân tích](/lessons/viz-slide-anatomy/slide-anatomy.svg)
+
 ## 2. Tagline chính là slide
 
 Nếu người xem chỉ đọc một dòng, đó là tagline. So sánh:

@@ -27,6 +27,8 @@ Data visualization depicts information in graphical form to tell a story for dec
 | **Helpful** | Help users navigate the data with context, emphasising exploration and comparison | A clear title with the message, highlights, benchmarks, annotations of events |
 | **Scalable** | Adapt to different screen sizes and to users' needs for depth and complexity | The chart still reads on a phone; details can go to a tooltip, an appendix or a drill-down |
 
+![Accurate, helpful, scalable](/lessons/viz-principles/three-principles.svg)
+
 Accuracy comes first: a chart that is helpful but misleading is worse than no chart.
 
 ## 4. Common ways charts distort data
@@ -36,6 +38,8 @@ Accuracy comes first: a chart that is helpful but misleading is worse than no ch
 - Cumulative totals shown without saying so: they always go up.
 - 3D effects and perspective that make the front slice of a pie look bigger.
 - Uneven time steps on the x-axis (missing months) that hide a drop.
+
+![A truncated axis exaggerates the change](/lessons/viz-principles/truncated-axis.svg)
 
 ## 5. A quick test before sharing a chart
 

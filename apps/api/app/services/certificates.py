@@ -1,9 +1,9 @@
 # apps/api/app/services/certificates.py
 """Certificates (audit B7, decision 2026-12-03).
 
-Issued only when the server confirms the work: a topic = every published problem of the topic solved; a course =
-every published problem of the course solved, or, for a theory-only course (no problems), every lesson marked as
-learned. `issued_at` = the last first-solve (or learned_at) time, so the date never changes with the viewing day.
+Course certificates only (owner decision 2026-12-03, round 3: topic certificates withdrawn, migration 0024).
+Issued only when the server confirms the work: every published problem of the course solved, or, for a theory-only
+course (no problems), every lesson marked as learned. `issued_at` = the last first-solve (or learned_at) time, so the date never changes with the viewing day.
 The holder name is the account's full name (the learner prints / shares the certificate themselves).
 """
 
@@ -37,18 +37,6 @@ COURSE_TITLES = {
 }
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I: easy to read aloud and type
 
-TOPIC_PROGRESS_SQL = text(
-    """
-    SELECT t.title, count(p.id) AS total,
-           count(g.problem_id) FILTER (WHERE g.status = 'solved') AS done,
-           max(g.first_solved_at) FILTER (WHERE g.status = 'solved') AS last_at
-    FROM topics t
-    JOIN problems p ON p.topic_id = t.id AND p.is_published
-    LEFT JOIN user_problem_progress g ON g.problem_id = p.id AND g.user_id = :user_id
-    WHERE t.slug = :ref AND t.is_published
-    GROUP BY t.id, t.title
-    """
-)
 COURSE_PROBLEMS_SQL = text(
     """
     SELECT count(p.id) AS total,
@@ -97,12 +85,9 @@ def _out(r: Any) -> CertificateOut:
 async def progress(
     session: AsyncSession, user_id: uuid.UUID, kind: str, ref: str
 ) -> tuple[str, int, int, dt.datetime | None] | None:
-    """(title, done, total, completed_at) or None when the course / topic does not exist."""
+    """(title, done, total, completed_at) or None when the course does not exist (or `kind` is not "course")."""
     params = {"user_id": user_id, "ref": ref}
-    if kind == "topic":
-        r = (await session.execute(TOPIC_PROGRESS_SQL, params)).first()
-        return None if r is None else (r.title, int(r.done), int(r.total), r.last_at)
-    if ref not in COURSE_TITLES:
+    if kind != "course" or ref not in COURSE_TITLES:
         return None
     r = (await session.execute(COURSE_PROBLEMS_SQL, params)).one()
     if int(r.total) == 0:  # theory-only course: lessons
@@ -113,7 +98,7 @@ async def progress(
 
 
 async def issue(session: AsyncSession, user_id: uuid.UUID, kind: str, ref: str) -> CertificateOut | None | bool:
-    """The certificate (new or existing); None = unknown course / topic; False = not completed yet."""
+    """The certificate (new or existing); None = unknown course; False = not completed yet."""
     found = await progress(session, user_id, kind, ref)
     if found is None:
         return None

@@ -15,6 +15,8 @@ Team Marketing báo conversion rate 3,1%; team Product báo 7,4% cho cùng một
 | Ngày quy kỳ (cohort / attribution date) | Dùng ngày nào để xếp một bản ghi vào kỳ? | Ngày cài app (không phải ngày hoạt động) |
 | Đơn vị và làm tròn | Hiển thị thế nào? | %, 1 chữ số thập phân |
 
+![Một định nghĩa metric đầy đủ](/lessons/kpi-metric-definitions/definition-card.svg)
+
 Chỉ cần bỏ trống một dòng, hai analyst sẽ điền theo hai cách khác nhau.
 
 ## 2. Cùng tên, khác cách tính

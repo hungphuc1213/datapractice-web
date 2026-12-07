@@ -5,6 +5,7 @@ Learner:  GET  /api/payments/config                      plans + the center's ba
           POST /api/payments/orders                      create an order (code = transfer memo) + VietQR
           GET  /api/payments/orders                      my latest orders
           POST /api/payments/orders/{code}/transferred   "I have transferred"
+          (new orders and reported transfers: bell notification + email to the admins, decision 2026-12-03)
           POST /api/payments/orders/{code}/cancel
 Admin:    GET  /api/admin/payments?status=open|all
           POST /api/admin/payments/{code}/confirm        money arrived -> Premium extended
@@ -13,9 +14,9 @@ Admin:    GET  /api/admin/payments?status=open|all
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, BackgroundTasks
+from fastapi import APIRouter, BackgroundTasks, Depends
 
 from app.api.deps import AdminUser, CurrentUser, SessionDep, SettingsDep
 from app.core.config import Settings
@@ -30,6 +31,9 @@ from app.schemas.payments import (
     PlanPrice,
 )
 from app.services import payments, sheets
+from app.services.mailer import Mailer, get_mailer
+
+MailerDep = Annotated[Mailer, Depends(get_mailer)]
 
 router = APIRouter(tags=["payments"])
 
@@ -79,6 +83,16 @@ async def config(settings: SettingsDep) -> PaymentConfig:
     )
 
 
+async def _email(
+    tasks: BackgroundTasks, session: SessionDep, settings: Settings, mailer: Mailer, event: str, order: PaymentOrder, user: User
+) -> None:
+    """Email the admins after the response (ADMIN_NOTIFY_EMAILS, else every active admin account)."""
+    recipients = await payments.admin_emails(session, settings)
+    if recipients:
+        admin_url = f"{settings.public_base_url.rstrip('/')}/admin/payments"
+        tasks.add_task(payments.email_admins, mailer, recipients, *payments.order_email(order, user.email, event, admin_url))
+
+
 def _sheet(tasks: BackgroundTasks, settings: Settings, event: str, order: PaymentOrder, user: User) -> None:
     """Mirror the order to the Google Sheet after the response (no-op without GOOGLE_SHEET_WEBHOOK_URL)."""
     if settings.google_sheet_webhook_url:
@@ -87,7 +101,7 @@ def _sheet(tasks: BackgroundTasks, settings: Settings, event: str, order: Paymen
 
 @router.post("/payments/orders", response_model=OrderOut, status_code=201)
 async def create_order(
-    body: OrderIn, user: CurrentUser, session: SessionDep, settings: SettingsDep, tasks: BackgroundTasks
+    body: OrderIn, user: CurrentUser, session: SessionDep, settings: SettingsDep, tasks: BackgroundTasks, mailer: MailerDep
 ) -> OrderOut:
     if not payments.banks(settings):
         raise ApiError(503, "payment_disabled", "Online payment is not available yet")
@@ -103,6 +117,7 @@ async def create_order(
     )
     _sheet(tasks, settings, "created", order, user)
     await payments.notify_admins(session, order, "created")
+    await _email(tasks, session, settings, mailer, "created", order, user)
     return OrderOut(**_out(order, settings))  # type: ignore[arg-type]
 
 
@@ -113,11 +128,12 @@ async def my_orders(user: CurrentUser, session: SessionDep, settings: SettingsDe
 
 @router.post("/payments/orders/{code}/transferred", response_model=OrderOut)
 async def transferred(
-    code: str, user: CurrentUser, session: SessionDep, settings: SettingsDep, tasks: BackgroundTasks
+    code: str, user: CurrentUser, session: SessionDep, settings: SettingsDep, tasks: BackgroundTasks, mailer: MailerDep
 ) -> OrderOut:
     order = await payments.mark_transferred(session, await payments.own_order(session, user.id, code))
     _sheet(tasks, settings, "transferred", order, user)
     await payments.notify_admins(session, order, "transferred")
+    await _email(tasks, session, settings, mailer, "transferred", order, user)
     return OrderOut(**_out(order, settings))  # type: ignore[arg-type]
 
 

@@ -20,6 +20,7 @@ class RankingEntry(BaseModel):
     total_ms: int | None  # sum of solve times (tie-break after submits)
     submits: int = 0  # Submit runs in the period (tie-break on equal points: fewer ranks higher)
     revealed: int = 0  # solved after opening the official solution (reduced points, see the rules)
+    last_solved_at: dt.datetime | None = None  # latest first-solve in the period (shown under the name)
     is_me: bool
 
 

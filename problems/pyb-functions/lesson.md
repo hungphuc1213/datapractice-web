@@ -4,6 +4,8 @@ A function packages steps under a name so you can reuse them, test them and read
 
 ## 1. Defining and calling
 
+![The parts of a function](/lessons/pyb-functions/function-anatomy.svg)
+
 ```python
 def commission(amount):
     """5% of the amount, rounded to whole đồng."""
@@ -18,6 +20,8 @@ commission(80_000_000)    # 4000000
 ## 2. return vs print
 
 `return` gives a value back to the caller and **ends the function**. `print` only shows text on the screen; a function without `return` gives `None`.
+
+![return vs print](/lessons/pyb-functions/return-vs-print.svg)
 
 ```python
 def bad(amount):

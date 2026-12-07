@@ -13,6 +13,8 @@ Analysts write SQL, notebooks, dbt models and dashboard definitions that change 
 | **HEAD** | A pointer to the commit (usually via a branch) you are currently on. |
 | **Branch** | A movable name pointing to a commit (`main` by default). Covered in topic 3. |
 
+![Working directory, staging area and repository](/lessons/git-basics/three-areas.svg)
+
 ### The three areas
 
 ```
@@ -44,6 +46,8 @@ You edit files in the working tree, choose which changes to include with `git ad
 | `git log` | List commits, newest first. `git log --oneline --graph --all` gives a compact graph. |
 | `git diff` | Changes in the working tree not yet staged. `git diff --staged` shows what will be committed. |
 | `git show <commit>` | Details and diff of one commit. |
+
+![The everyday git loop](/lessons/git-basics/daily-loop.svg)
 
 A typical cycle:
 

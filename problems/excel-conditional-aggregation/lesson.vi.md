@@ -11,6 +11,8 @@ Phần lớn câu hỏi báo cáo có dạng "tổng / số lượng / trung bì
 | `AVERAGEIFS` | trung bình | `AVERAGEIFS(vùng_tb, vùng1, đk1, …)` |
 | `MAXIFS` / `MINIFS` | lớn nhất / nhỏ nhất | `MAXIFS(vùng_max, vùng1, đk1, …)` |
 
+![Cấu tạo của SUMIFS](/lessons/excel-conditional-aggregation/sumifs-anatomy.svg)
+
 - Mọi vùng có **cùng kích thước** (ở đây là dòng 2-31).
 - Mọi điều kiện phải cùng TRUE (AND).
 - `AVERAGEIFS` và `MAXIFS` bỏ qua ô trống của vùng giá trị; `AVERAGEIFS` trả về `#DIV/0!` khi không có dòng nào khớp.
@@ -36,6 +38,8 @@ Viết `">=settings!C2"` trong ngoặc kép là so với chữ "settings!C2", kh
 ## 3. Bố cục báo cáo: nhãn + một công thức
 
 Đặt các nhóm thành nhãn (cột A: vùng, tháng…) và tham chiếu nhãn trong điều kiện:
+
+![Báo cáo dạng bảng chéo từ một công thức](/lessons/excel-conditional-aggregation/report-layout.svg)
 
 ```text
 B2: =SUMIFS(sales!$H$2:$H$31, sales!$C$2:$C$31, $A2, sales!$J$2:$J$31, "No")

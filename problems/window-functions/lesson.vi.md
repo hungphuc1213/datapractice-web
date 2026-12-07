@@ -14,6 +14,8 @@ Bảng ví dụ `tracks`:
 
 ## 1. Cấu trúc
 
+![GROUP BY gom dòng, window giữ nguyên dòng](/lessons/window-functions/window-vs-group-by.svg)
+
 ```sql
 function(...) OVER (
   PARTITION BY ...   -- nhóm (tùy chọn): tính lại từ đầu cho mỗi nhóm
@@ -44,6 +46,8 @@ Tỷ trọng trong nhóm: `100.0 * streams / SUM(streams) OVER (PARTITION BY gen
 ## 3. Xếp hạng: ROW_NUMBER, RANK, DENSE_RANK
 
 Các bài pop theo streams giảm dần (800, 800, 500):
+
+![ROW_NUMBER, RANK và DENSE_RANK khi bằng điểm](/lessons/window-functions/ranking-ties.svg)
 
 | streams | ROW_NUMBER | RANK | DENSE_RANK |
 |---|---|---|---|

@@ -9,6 +9,8 @@ Cả hai đều xây từ kỹ thuật bạn đã biết (GROUP BY, CTE, window 
 
 ## Phần A: Cohort
 
+![Tam giác retention theo cohort](/lessons/cohort-and-rfm-analysis/cohort-triangle.svg)
+
 ### Bước 1: gán mỗi user vào một cohort
 
 Cohort thường là tháng của sự kiện **đầu tiên** đủ điều kiện (đơn trả tiền đầu tiên, cài app, đăng ký):
@@ -72,6 +74,8 @@ Mẫu số luôn là **quy mô cohort** (m0), không phải tháng liền trư�
 "Retention Day-1 / Day-7" dùng số ngày kể từ khi cài: `active_date - install_date = 1` (hoặc 7). Vẫn chia cho số lượt cài của cohort, và phải xác định "Day 7" là **đúng** ngày thứ 7 hay **trong vòng** 7 ngày: làm theo đề.
 
 ## Phần B: RFM
+
+![Điểm RFM và các phân khúc](/lessons/cohort-and-rfm-analysis/rfm-segments.svg)
 
 ### Bước 1: giá trị thô của mỗi khách
 

@@ -4,6 +4,8 @@ Dictionary ánh xạ **khóa** tới **giá trị**: mã sản phẩm tới giá
 
 ## 1. Dictionary
 
+![Khóa và giá trị của dictionary](/lessons/pyb-dicts/dict-pairs.svg)
+
 ```python
 prices = {"RICE5": 120000, "OIL1": 65000}
 prices["RICE5"]               # 120000
@@ -29,6 +31,8 @@ list(prices.values())              # các giá trị
 ## 3. Đếm và gom nhóm
 
 Đếm là mẫu phổ biến nhất:
+
+![Đếm phần tử bằng dictionary](/lessons/pyb-dicts/counting.svg)
 
 ```python
 counts = {}

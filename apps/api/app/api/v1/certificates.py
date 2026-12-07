@@ -1,8 +1,9 @@
 # apps/api/app/api/v1/certificates.py
-"""Certificates (audit B7).
+"""Certificates (audit B7): whole courses only (2026-12-03, round 3).
 
 GET  /api/certificates                    my issued certificates
-POST /api/certificates/{kind}/{ref}       issue (idempotent) when the server confirms the work is complete
+POST /api/certificates/course/{ref}       issue (idempotent) when the server confirms the course is complete
+                                          (/topic/... -> 422: topic certificates were withdrawn)
 GET  /api/certificates/verify/{id}        public check: valid + holder, title, date (no email, no other data)
 """
 
@@ -35,7 +36,7 @@ async def verify(cert_id: Annotated[str, Path(max_length=20)], session: SessionD
 async def issue(kind: CertKind, ref: str, user: CurrentUser, session: SessionDep) -> CertificateOut:
     result = await certificates.issue(session, user.id, kind, ref)
     if result is None:
-        raise not_found("Course or topic")
+        raise not_found("Course")
     if result is False:
-        raise ApiError(409, "not_completed", "Finish every problem / lesson first")
+        raise ApiError(409, "not_completed", "Finish every problem / lesson of the course first")
     return result

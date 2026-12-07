@@ -27,6 +27,8 @@ Always merge **into** the branch you are on: to bring `feature` into `main`, fir
 
 Git compares three versions of each file: the **merge base** (the last common commit), the current branch (**ours**) and the branch being merged (**theirs**).
 
+![A three-way merge](/lessons/git-merging-conflicts/three-way-merge.svg)
+
 - Changed only on one side → that change is taken automatically.
 - Changed on both sides in **different places** → both changes are combined automatically.
 - Changed on both sides in the **same lines** → **conflict**.
@@ -34,6 +36,8 @@ Git compares three versions of each file: the **merge base** (the last common co
 ## 3. Anatomy of a conflict
 
 `git merge` stops and reports:
+
+![Conflict markers in a file](/lessons/git-merging-conflicts/conflict-markers.svg)
 
 ```text
 CONFLICT (content): Merge conflict in config.yml

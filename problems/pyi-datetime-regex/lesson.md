@@ -4,6 +4,8 @@ Dates arrive as text in many formats, and the information you need is often buri
 
 ## 1. Text → datetime → text
 
+![Parsing and formatting dates](/lessons/pyi-datetime-regex/text-datetime-text.svg)
+
 ```python
 from datetime import datetime, date
 
@@ -41,6 +43,8 @@ ISO weeks start on Monday and week 1 contains the first Thursday of the year, so
 ## 5. Regular expressions
 
 A regex is a pattern for text:
+
+![Parts of a regular expression](/lessons/pyi-datetime-regex/regex-parts.svg)
 
 | Pattern | Meaning |
 |---|---|

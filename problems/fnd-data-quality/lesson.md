@@ -13,6 +13,8 @@
 | **Validity** | Does the value follow the expected format and rules? | An email without "@"; an order date in the future; a negative quantity |
 | **Uniqueness** | Is each real-world thing recorded once? | The same order appears twice after a pipeline retry; one customer has three accounts |
 
+![The six dimensions of data quality](/lessons/fnd-data-quality/quality-dimensions.svg)
+
 Naming the dimension helps you report the issue clearly ("validity issue: 312 orders have a delivery date before the order date") instead of "the data is wrong".
 
 ## 2. How to spot problems quickly

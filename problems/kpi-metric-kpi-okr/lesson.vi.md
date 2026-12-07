@@ -10,6 +10,8 @@ Dashboard nào cũng là một danh sách con số, nhưng rất ít con số tr
 | **KPI** (Key Performance Indicator) | Metric được chọn để theo dõi một mục tiêu kinh doanh **trọng yếu** | Gắn với mục tiêu **+ có owner + có target + có chu kỳ review** | Payment success rate tháng ≥ 98,5%, do team Payments phụ trách, review hằng tuần |
 | **OKR** (Objectives and Key Results) | Phương pháp đặt mục tiêu cho một giai đoạn cố định (thường là một quý) | 1 **Objective** định tính + 2-4 **Key Result** đo được, có hạn chót | Xem bên dưới |
 
+![Metric, KPI và OKR](/lessons/kpi-metric-kpi-okr/metric-kpi-okr.svg)
+
 **Mọi KPI đều là metric, nhưng chỉ một số ít metric là KPI.** Một công ty có thể theo dõi hàng trăm metric nhưng chỉ vận hành bằng 10-15 KPI.
 
 ### Một OKR viết đúng cách
@@ -84,6 +86,8 @@ Mục tiêu dựa trên metric nên đạt chuẩn **SMART**:
 
 - Chỉ số **lagging** phản ánh kết quả sau khi đã xảy ra: doanh thu, churn, NPS quý. Đây là thứ ban lãnh đạo quan tâm nhất, nhưng khi chúng biến động thì thường đã quá muộn để phản ứng.
 - Chỉ số **leading** biến động sớm hơn và dự báo chỉ số lagging: số lượt đăng ký dùng thử, activation rate, tỷ lệ thêm vào giỏ, số lead đủ điều kiện. Chúng dễ hành động hơn.
+
+![Chỉ số leading và lagging](/lessons/kpi-metric-kpi-okr/leading-lagging.svg)
 
 Chúng tạo thành một chuỗi: **lead đủ điều kiện (leading) → dùng thử → chuyển đổi trả phí → doanh thu (lagging)**. Dashboard tốt ghép mỗi KPI lagging với một hai chỉ số leading, để thấy được sự sụt giảm vài tuần trước khi nó chạm tới doanh thu.
 

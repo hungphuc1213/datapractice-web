@@ -14,6 +14,8 @@ A well-defined problem is half solved. Most failed analyses did not fail at SQL;
 
 A problem is a gap between what should happen and what happens:
 
+![The expectation–reality gap](/lessons/ct-define-problem/expectation-gap.svg)
+
 > Expected: 1,000 sign-ups/day (target). Reality: 650/day for the last two weeks. Gap: −35%.
 
 Stating the gap with numbers turns "sign-ups are bad" into something you can measure, track and close.

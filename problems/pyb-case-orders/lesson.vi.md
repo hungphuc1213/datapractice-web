@@ -24,6 +24,8 @@ List các dict chính là hình dạng một dòng của bảng trong Python thu
 5. **Hoàn thiện**: chia, làm tròn, sắp xếp, chọn phần tử đứng đầu.
 6. **Kiểm tra** trên ví dụ: kết quả có hợp lý không?
 
+![Năm bước giải một câu hỏi case](/lessons/pyb-case-orders/case-method.svg)
+
 ## 3. Làm sạch trước khi so sánh
 
 Trường nhập tay thường lộn xộn: `"Completed "`, `"completed"`, `"HCM"`, `" hcm"`. Chuẩn hóa một lần:
@@ -66,6 +68,8 @@ Ngày dạng ISO (`YYYY-MM-DD`) sắp đúng khi là chuỗi, nên sắp các kh
 ## 6. Tỷ lệ cần đúng mẫu số
 
 "Tỷ lệ trả hàng" = số đơn trả hàng / **tổng** số đơn, không phải / số đơn hoàn thành. AOV = doanh thu / số đơn **hoàn thành**. Phần lớn đáp án sai trong case đến từ sai mẫu số, không phải sai code.
+
+![Chọn mẫu số cho một tỷ lệ](/lessons/pyb-case-orders/denominator.svg)
 
 ## 7. Một hàm, nhiều hàm phụ
 

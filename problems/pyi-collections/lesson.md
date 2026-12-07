@@ -4,6 +4,8 @@ Counting, grouping and "top N" questions come up in every analysis. The standard
 
 ## 1. Counter
 
+![Counter and defaultdict](/lessons/pyi-collections/counter-defaultdict.svg)
+
 ```python
 from collections import Counter
 
@@ -27,6 +29,8 @@ for v in views_log:
 `defaultdict(int)` counts, `defaultdict(list)` groups, `defaultdict(set)` collects distinct values (e.g. active days per user).
 
 ## 3. heapq: top N without sorting everything
+
+![Picking the top N values](/lessons/pyi-collections/heapq-top-n.svg)
 
 ```python
 import heapq

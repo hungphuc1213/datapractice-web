@@ -44,6 +44,8 @@ json.dumps(result, sort_keys=True)            # Python → chữ
 
 Một bảng cần mỗi cột một giá trị:
 
+![Làm phẳng JSON lồng nhau](/lessons/pyi-files/flatten-json.svg)
+
 ```python
 {"order_id": o["order_id"],
  "customer_city": o["customer"]["address"]["city"],
@@ -55,6 +57,8 @@ Kiểm tra phần tùy chọn (`voucher` có thể là `null`) trước khi đi 
 ## 5. Tách list thành nhiều dòng
 
 Một đơn có ba món thành ba dòng: vòng lặp lồng qua đơn, rồi qua món. pandas gọi thao tác này là `explode`.
+
+![Tách list thành nhiều dòng](/lessons/pyi-files/explode-lists.svg)
 
 ## 6. Ghép hai nguồn dữ liệu
 

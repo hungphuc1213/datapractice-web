@@ -6,6 +6,8 @@ Python is the language most data analysts use after SQL. In this course you writ
 
 A variable is a name for a value. `=` stores the value on the right in the name on the left.
 
+![Variables are names pointing at values](/lessons/pyb-basics/variables.svg)
+
 ```python
 price = 45000        # an int (whole number)
 vat_rate = 0.08      # a float (decimal number)
@@ -39,6 +41,8 @@ Every value has a type. Check it with `type()`:
 | `//` | whole division | `7 // 2` | `3` |
 | `%` | remainder | `7 % 2` | `1` |
 | `**` | power | `1.005 ** 12` | `1.0617...` |
+
+![Division, floor division and remainder](/lessons/pyb-basics/division.svg)
 
 **Order of operations** is the same as in maths: `**`, then `* / // %`, then `+ -`. Use parentheses when in doubt: `price * (1 - pct / 100)` is not the same as `price * 1 - pct / 100`.
 

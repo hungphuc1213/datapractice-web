@@ -43,6 +43,8 @@ Lần push sẽ bị **từ chối** khi nhánh trên remote có commit mà bạ
 | `git pull` | `fetch` + tích hợp `origin/<nhánh>` vào nhánh hiện tại | Có |
 | `git pull --rebase` | `fetch` + **rebase** các commit local lên trên `origin/<nhánh>` | Có |
 
+![fetch và pull](/lessons/git-remote/fetch-vs-pull.svg)
+
 `git fetch` rồi `git log --oneline main..origin/main` cho thấy đồng đội đã push những gì, trước khi bạn quyết định cách tích hợp.
 
 ### Pull làm gì trong từng tình huống
@@ -68,6 +70,8 @@ git push -u origin feature/funnel
 ## 5. Pull request và code review
 
 Trên GitHub / GitLab, bạn không merge thẳng vào `main`: bạn mở một **pull request** (GitLab gọi là merge request) từ nhánh của mình. Đồng đội review câu SQL, logic metric và phần kiểm thử, CI chạy các kiểm tra tự động, sau đó nhánh mới được merge (merge commit, squash hoặc rebase, tùy thiết lập của team). Với data team, review giúp bắt các lỗi JOIN sai, đếm trùng và định nghĩa metric bị lệch trước khi chúng lên dashboard.
+
+![Từ nhánh đến pull request được merge](/lessons/git-remote/pull-request-flow.svg)
 
 Pull request tốt thì nhỏ, có mô tả rõ (thay đổi gì, vì sao, đã kiểm tra thế nào, ảnh chụp kết quả) và gắn với ticket.
 

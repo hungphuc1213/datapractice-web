@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import calendar
 import datetime as dt
+import logging
 import secrets
 import uuid
 from urllib.parse import quote, urlencode
@@ -23,6 +24,9 @@ from app.core.errors import ApiError
 from app.models import PaymentOrder, User
 from app.schemas.payments import BankAccount
 from app.services import notifications
+from app.services.mailer import Mailer, _esc
+
+log = logging.getLogger(__name__)
 
 # VND (price table chosen by the center on 2026-12-02). Only the Individual plan is sold: the Student price
 # was withdrawn the same day, so audience="student" is refused (payment_plan_invalid).
@@ -258,3 +262,72 @@ async def notify_admins(session: AsyncSession, order: PaymentOrder, event: str) 
     for admin_id in admins:
         await notifications.notify(session, admin_id, "system", title, body, "/admin/payments")
     await session.commit()
+
+
+async def admin_emails(session: AsyncSession, settings: Settings) -> list[str]:
+    """Who gets the order emails: ADMIN_NOTIFY_EMAILS, else the email of every active admin account."""
+    if configured := settings.notify_emails():
+        return configured
+    rows = await session.scalars(select(User.email).where(User.role == "admin", User.is_active.is_(True)))
+    return list(dict.fromkeys(rows.all()))
+
+
+def order_email(order: PaymentOrder, account_email: str, event: str, admin_url: str) -> tuple[str, str, str]:
+    """(subject, plain text, html) of the admin email for a new order ("created") or a reported transfer.
+    Vietnamese: it goes to the center's staff. Learner-typed fields are escaped in the HTML part."""
+    price_txt = f"{order.amount:,}".replace(",", ".") + "đ"
+    created = order.created_at.astimezone(dt.timezone(dt.timedelta(hours=7))).strftime("%d/%m/%Y %H:%M") if order.created_at else ""
+    if event == "transferred":
+        subject = f"[LYDATA] Học viên báo đã chuyển khoản - đơn {order.code} ({price_txt})"
+        lead = "Học viên vừa bấm \"Tôi đã chuyển khoản\". Kiểm tra sao kê rồi xác nhận để kích hoạt Premium."
+    else:
+        subject = f"[LYDATA] Đăng ký Premium mới - đơn {order.code} ({price_txt})"
+        lead = "Có học viên vừa đăng ký gói Premium. Đơn chờ học viên chuyển khoản."
+    rows = [
+        ("Mã đơn (nội dung CK)", order.code),
+        ("Gói", f"Premium {order.months} tháng"),
+        ("Số tiền", price_txt),
+        ("Ngân hàng nhận", order.bank_code),
+        ("Họ tên", order.buyer_name or "-"),
+        ("Email liên hệ", order.buyer_email or "-"),
+        ("Số điện thoại", order.buyer_phone or "-"),
+        ("Nghề nghiệp", order.buyer_occupation or "-"),
+        ("Mục tiêu", order.buyer_goal or "-"),
+        ("Tài khoản", account_email),
+        ("Thời điểm tạo đơn", created),
+    ]
+    text = f"{lead}\n\n" + "\n".join(f"{k}: {v}" for k, v in rows) + f"\n\nXác nhận đơn: {admin_url}\n"
+    cells = "".join(
+        f'<tr><td style="padding:6px 12px 6px 0;color:#78716c;white-space:nowrap">{_esc(k)}</td>'
+        f'<td style="padding:6px 0;font-weight:bold">{_esc(str(v))}</td></tr>'
+        for k, v in rows
+    )
+    html = f"""<!doctype html>
+<html><body style="margin:0;background:#f5f5f4;font-family:Arial,Helvetica,sans-serif;color:#1c1917">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px">
+    <tr><td align="center">
+      <table role="presentation" width="520" cellpadding="0" cellspacing="0"
+             style="max-width:520px;background:#ffffff;border:1px solid #e7e5e4;border-radius:16px;padding:28px">
+        <tr><td>
+          <h1 style="margin:0 0 8px;font-size:19px">{_esc(subject.replace("[LYDATA] ", ""))}</h1>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.6">{_esc(lead)}</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">{cells}</table>
+          <p style="margin:24px 0 0">
+            <a href="{_esc(admin_url)}" style="display:inline-block;background:#974c86;color:#ffffff;text-decoration:none;
+               font-weight:bold;font-size:14px;padding:12px 20px;border-radius:8px">Mở trang duyệt đơn</a>
+          </p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>"""
+    return subject, text, html
+
+
+async def email_admins(mailer: Mailer, recipients: list[str], subject: str, text: str, html: str) -> None:
+    """Background task: one email per recipient; a failure is logged and never reaches the learner."""
+    for to in recipients:
+        try:
+            await mailer.send(to, subject, text, html)
+        except Exception:  # noqa: BLE001 - SMTP down / bad credentials: the bell notification still exists
+            log.exception("Premium order email to %s failed", to)

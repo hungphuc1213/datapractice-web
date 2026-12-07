@@ -31,6 +31,8 @@ Result: *"Why did card payment failures on Android rise from 1.8% to 2.6% in the
 
 GQM is a classic way to connect goals with metrics:
 
+![Goal → question → metric](/lessons/kpi-goals-to-metrics/goal-question-metric.svg)
+
 1. **Goal**: what the business wants to achieve. *Make checkout effortless.*
 2. **Questions**: what you need to know to judge progress. *Do payments succeed? Are they fast? Do users need to retry?*
 3. **Metrics**: the numbers that answer each question. *Success rate; median time to pay; retries per completed payment.*
@@ -57,6 +59,8 @@ If you cannot finish the sentence with a metric and a number, the goal is not ye
 5. **Define each one precisely**: numerator, denominator, grain, time window, filters (next topics).
 6. **Check the data**: does it exist, is it complete, is it reliable enough? A metric you cannot compute is a wish.
 7. **Set targets and a review rhythm**: baseline, target, thresholds, owner, frequency.
+
+![Seven steps from goal to KPI](/lessons/kpi-goals-to-metrics/seven-steps.svg)
 
 ## 5. Selecting 3-5 metrics from many candidates
 

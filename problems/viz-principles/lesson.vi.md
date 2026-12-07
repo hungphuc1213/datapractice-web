@@ -27,6 +27,8 @@ Data visualization thể hiện thông tin dưới dạng hình ảnh để kể
 | **Helpful (hữu ích)** | Giúp người xem đi qua dữ liệu với ngữ cảnh, nhấn mạnh việc khám phá và so sánh | Tiêu đề nêu thông điệp, điểm nhấn, mốc so sánh, chú thích sự kiện |
 | **Scalable (linh hoạt)** | Thích nghi với các kích thước màn hình và nhu cầu khác nhau về độ sâu, độ phức tạp | Vẫn đọc được trên điện thoại; chi tiết để ở tooltip, appendix hoặc drill-down |
 
+![Chính xác, hữu ích, linh hoạt](/lessons/viz-principles/three-principles.svg)
+
 Chính xác là ưu tiên số một: một biểu đồ hữu ích nhưng gây hiểu lầm còn tệ hơn không có biểu đồ.
 
 ## 4. Những cách biểu đồ thường bóp méo dữ liệu
@@ -36,6 +38,8 @@ Chính xác là ưu tiên số một: một biểu đồ hữu ích nhưng gây 
 - Số lũy kế mà không ghi rõ: đường lũy kế lúc nào cũng đi lên.
 - Hiệu ứng 3D và phối cảnh làm miếng bánh phía trước trông to hơn.
 - Các mốc thời gian trên trục x không đều (thiếu tháng) che mất một lần sụt giảm.
+
+![Trục bị cắt phóng đại thay đổi](/lessons/viz-principles/truncated-axis.svg)
 
 ## 5. Kiểm tra nhanh trước khi chia sẻ biểu đồ
 

@@ -8,6 +8,8 @@ Mọi insight bạn trình bày đều là một lập luận. Hiểu lập lu�
 - **Evidence (bằng chứng)**: dữ liệu. "Conversion tăng từ 2,1% lên 2,6% trong hai tuần sau khi ra mắt."
 - **Reasoning (lập luận)**: vì sao bằng chứng ủng hộ luận điểm. "Cơ cấu traffic và chiến dịch không đổi trong giai đoạn đó, và nhóm A/B test cho thấy mức tăng tương tự."
 
+![Claim, evidence, reasoning](/lessons/ct-arguments-bias/claim-evidence-reasoning.svg)
+
 Lập luận có claim mà không có bằng chứng chỉ là ý kiến. Có bằng chứng mà thiếu reasoning thì người đọc phải tự đoán mối liên hệ — và có thể đoán sai.
 
 ## 2. Các cognitive bias analyst hay mắc

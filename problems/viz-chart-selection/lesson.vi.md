@@ -15,6 +15,8 @@ Chọn biểu đồ chính là chọn câu hỏi. Hãy bắt đầu từ điều
 | **Flow (dòng chảy)** | Đối tượng di chuyển qua một quy trình thế nào? | Chữ / phân loại | Sankey, funnel, flowchart |
 | **Connections (kết nối)** | Các đối tượng liên kết với nhau trong mạng lưới thế nào? | Mọi loại | Network diagram, chord |
 
+![Tám nhóm biểu đồ](/lessons/viz-chart-selection/chart-families.svg)
+
 ## 2. Bốn lựa chọn kinh điển
 
 **Bar hay column.** Cả hai đều so sánh các nhóm. Dùng **bar ngang** khi tên nhóm dài hoặc có nhiều nhóm (nhãn vẫn dễ đọc, dễ xếp hạng từ trên xuống). Dùng **column** khi có ít nhóm với nhãn ngắn, hoặc khi các nhóm là các kỳ thời gian.
@@ -33,6 +35,8 @@ Chọn biểu đồ chính là chọn câu hỏi. Hãy bắt đầu từ điều
 4. Quan hệ giữa hai chỉ số? → scatter (bubble nếu có biến thứ ba).
 5. Độ trải của giá trị? → histogram hoặc box plot.
 6. Các bước của quy trình hay sự chuyển trạng thái? → funnel hoặc Sankey.
+
+![Lối đi ngắn để chọn biểu đồ](/lessons/viz-chart-selection/decision-path.svg)
 
 ## 4. Một biểu đồ, một thông điệp
 

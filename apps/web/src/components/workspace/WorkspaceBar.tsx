@@ -34,15 +34,18 @@ export function WorkspaceBar({ problem, timer, onToggleBookmark }: Props) {
     );
 
   return (
-    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between bg-brand-gradient px-4 text-white shadow-md shadow-brand-900/20">
-      <div className="flex items-center gap-5">
-        <Logo dark />
-        <span className="h-5 w-px bg-white/25" />
-        <div className="flex items-center gap-1 text-sm font-medium">
-          <Link href={topicHref(problem.topic.course, topic)} className="nav-link flex items-center gap-1.5 px-3 py-1">
-            <LayoutList className="h-4 w-4" /> {t("ws.problemList")}
+    // Mobile (UI audit 375px): the timer moves into the flow, labels collapse to icons, header actions shrink.
+    <header className="relative z-10 flex h-14 shrink-0 items-center justify-between gap-2 bg-brand-gradient px-2 text-white shadow-md shadow-brand-900/20 sm:px-4">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-5">
+        <span className="hidden sm:block">
+          <Logo dark />
+        </span>
+        <span className="hidden h-5 w-px bg-white/25 sm:block" />
+        <div className="flex items-center gap-0.5 text-sm font-medium sm:gap-1">
+          <Link href={topicHref(problem.topic.course, topic)} className="nav-link flex items-center gap-1.5 px-2 py-1 sm:px-3" title={t("ws.problemList")}>
+            <LayoutList className="h-4 w-4" /> <span className="hidden md:inline">{t("ws.problemList")}</span>
           </Link>
-          <a href={lessonHref(problem)} target="_blank" rel="noopener" className="nav-link flex items-center gap-1.5 px-3 py-1" title={t("ws.theoryNewTab")}>
+          <a href={lessonHref(problem)} target="_blank" rel="noopener" className="nav-link flex items-center gap-1.5 px-2 py-1 sm:px-3" title={t("ws.theoryNewTab")}>
             <BookOpen className="h-4 w-4" /> <span className="hidden lg:inline">{t("ws.theory")}</span>
           </a>
           {nav(problem.prev_slug, <ChevronLeft className="h-4 w-4" />, t("ws.prev"))}
@@ -50,21 +53,23 @@ export function WorkspaceBar({ problem, timer, onToggleBookmark }: Props) {
         </div>
       </div>
 
-      <div className="absolute left-1/2 -translate-x-1/2">
+      <div className="shrink-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
         <Timer timer={timer} solved={problem.status === "solved"} />
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <button
           onClick={onToggleBookmark}
           data-active={problem.bookmarked}
-          className="nav-link flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium"
+          className="nav-link flex items-center gap-1.5 px-2 py-1.5 text-sm font-medium sm:px-3"
           title={problem.bookmarked ? t("ws.unbookmark") : t("ws.bookmark")}
         >
           <Bookmark className={clsx("h-4 w-4", problem.bookmarked && "fill-white")} />
           <span className="hidden xl:inline">{problem.bookmarked ? t("ws.saved") : t("ws.save")}</span>
         </button>
-        <HeaderActions inlineSearch={false} />
+        <span className="hidden sm:contents">
+          <HeaderActions inlineSearch={false} />
+        </span>
       </div>
     </header>
   );

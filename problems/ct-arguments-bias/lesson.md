@@ -8,6 +8,8 @@ Every insight you present is an argument. Knowing how arguments are built — an
 - **Evidence**: the data. "Conversion rose from 2.1% to 2.6% in the two weeks after launch."
 - **Reasoning**: why the evidence supports the claim. "Traffic mix and campaigns were unchanged in that period, and the A/B test group shows the same lift."
 
+![Claim, evidence, reasoning](/lessons/ct-arguments-bias/claim-evidence-reasoning.svg)
+
 An argument with a claim but no evidence is an opinion. Evidence without reasoning leaves the reader to guess the link — and they may guess wrong.
 
 ## 2. Cognitive biases analysts fall into

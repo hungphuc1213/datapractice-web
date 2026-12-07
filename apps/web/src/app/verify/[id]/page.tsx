@@ -1,6 +1,6 @@
 // apps/web/src/app/verify/[id]/page.tsx
-// Public certificate check (audit B7): anyone with the id sees whether it is valid, the holder, the course / topic
-// and the completion date. No email, no other learner data.
+// Public certificate check (audit B7): anyone with the id sees whether it is valid, the holder, the course and the
+// completion date, plus the certificate artwork itself. No email, no other learner data. Course certificates only.
 "use client";
 
 import Link from "next/link";
@@ -9,15 +9,18 @@ import { useEffect, useState } from "react";
 import { BadgeCheck, ShieldAlert } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
+import { CertificateArt, useCertificateLabels } from "@/components/certificates/CertificateArt";
 import { PageLoading } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
 import type { CertificateVerify } from "@/lib/api/models";
 import { BRAND, formatDate } from "@/lib/format";
+import { THEORY_ONLY } from "@/lib/courses";
 import { useI18n } from "@/lib/i18n";
 
 export default function VerifyPage() {
   const { id } = useParams<{ id: string }>();
   const { t, lang } = useI18n();
+  const labels = useCertificateLabels();
   const [data, setData] = useState<CertificateVerify | null>(null);
   useEffect(() => {
     api
@@ -43,7 +46,7 @@ export default function VerifyPage() {
                     <dd className="font-semibold text-stone-900">{c.holder}</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-stone-100 pb-2">
-                    <dt className="text-stone-500">{t(c.kind === "course" ? "verify.course" : "verify.topic")}</dt>
+                    <dt className="text-stone-500">{t("verify.course")}</dt>
                     <dd className="text-right font-semibold text-stone-900">{c.title}</dd>
                   </div>
                   <div className="flex justify-between gap-4 border-b border-stone-100 pb-2">
@@ -67,6 +70,18 @@ export default function VerifyPage() {
                 </Link>
               </>
             )}
+          </div>
+        )}
+        {data?.valid && c && (
+          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border border-stone-200 shadow-sm">
+            <CertificateArt
+              holder={c.holder}
+              course={c.title}
+              summary=""
+              dateText={formatDate(c.issued_at, lang)}
+              certId={c.id}
+              labels={{ ...labels, completed: t((THEORY_ONLY as ReadonlySet<string>).has(c.ref) ? "cert.completedLessons" : "cert.completedProblems") }}
+            />
           </div>
         )}
       </main>

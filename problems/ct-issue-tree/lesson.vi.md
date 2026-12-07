@@ -34,6 +34,8 @@ Vấn đề chính
     - Để thu hút ứng viên → thị trường lao động cạnh tranh hơn; vị trí cần kỹ năng hiếm hơn
     - Để chọn ứng viên → thay đổi chính sách (thêm vòng phỏng vấn); chuyển từ tuyển nội bộ sang thuê ngoài
 
+![Một issue tree](/lessons/ct-issue-tree/issue-tree.svg)
+
 Mỗi lá là một giả thuyết kèm cách kiểm tra bằng dữ liệu (tỷ lệ nghỉ việc, kế hoạch headcount, chi phí theo kênh, số vòng phỏng vấn mỗi lần tuyển).
 
 ## 4. Chia nhánh sao cho có ý nghĩa

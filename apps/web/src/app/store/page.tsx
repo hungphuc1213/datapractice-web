@@ -6,14 +6,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { Check, ChevronDown, Clock, Crown, Loader2, Minus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Clock, Crown, Loader2, Mail, MessagesSquare, Minus, Plus } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { useGate } from "@/components/AccessGate";
 import { CheckoutDialog } from "@/components/store/CheckoutDialog";
 import { CoursePlans } from "@/components/store/CoursePlans";
+import { CONTACT_EMAIL } from "@/components/legal/LegalPage";
 import { api } from "@/lib/api/client";
 import type { PaymentConfig, PaymentOrder, PlanMonths, PlanPrice, TopicListItem } from "@/lib/api/models";
 import { formatDate } from "@/lib/format";
@@ -84,11 +85,6 @@ export default function StorePage() {
   useEffect(() => {
     api.topics().then(setTopics).catch(() => setTopics([]));
   }, []);
-  const problemCounts = useMemo(() => {
-    const all = (topics ?? []).reduce((n, tp) => n + tp.problem_count, 0);
-    const free = (topics ?? []).filter((tp) => tp.access === "free").reduce((n, tp) => n + tp.problem_count, 0);
-    return { all, free };
-  }, [topics]);
   const [checkout, setCheckout] = useState<PaymentOrder | "new" | null>(null);
   const [openOrder, setOpenOrder] = useState<PaymentOrder | null>(null);
 
@@ -141,15 +137,12 @@ export default function StorePage() {
       <main className="page-container py-12">
         <div className="text-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-[42px] sm:leading-tight">
-            {problemCounts.all > 0 ? t("plans.headline", { n: problemCounts.all }) : t("plans.headlineShort")}
+            {t("plans.headlineShort")}
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-stone-600">
-            {problemCounts.free > 0 ? t("plans.sub", { free: problemCounts.free }) : t("store.readySubtitle")}
-          </p>
         </div>
 
         {premiumActive && (
-          <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50 px-5 py-3 text-sm text-brand-900">
+          <div className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-brand-200 bg-brand-50 px-5 py-3 text-sm text-brand-900">
             <Crown className="h-4 w-4 flex-none text-amber-500" aria-hidden="true" />
             <span className="flex-1">
               {user?.premium_until
@@ -161,7 +154,7 @@ export default function StorePage() {
         )}
 
         {openOrder && (
-          <div className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-900">
+          <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-900">
             <Clock className="h-4 w-4 flex-none" aria-hidden="true" />
             <span className="flex-1">
               {t(openOrder.status === "transferred" ? "pay.banner.waiting" : "pay.banner.unpaid", {
@@ -178,8 +171,8 @@ export default function StorePage() {
         )}
 
         {/* Free | Premium, one benefit per row */}
-        <section className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-[24px] border border-stone-200 bg-white shadow-sm">
-          <div className="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)] items-end border-b border-stone-200 bg-stone-50 text-center">
+        <section className="mt-10 overflow-hidden rounded-[24px] border border-stone-200 bg-white shadow-sm">
+          <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-end border-b border-stone-200 bg-stone-50 text-center">
             <div className="px-4 py-4 text-left text-sm font-semibold text-stone-500 sm:px-6">{t("cmp.benefit")}</div>
             <div className="px-2 py-4">
               <div className="text-base font-extrabold text-stone-900">{t("store.free")}</div>
@@ -202,7 +195,7 @@ export default function StorePage() {
             <div
               key={row.key}
               className={clsx(
-                "grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)] items-center text-center",
+                "grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] items-center text-center",
                 i > 0 && "border-t border-stone-100",
               )}
             >
@@ -218,9 +211,9 @@ export default function StorePage() {
         </section>
 
         {/* Durations: nothing preselected */}
-        <section className="mx-auto mt-10 max-w-4xl">
-          <h2 className="text-lg font-extrabold text-stone-900">{t("store.pickPlan")}</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t("store.pickPlan")}>
+        <section className="mt-12">
+          <h2 className="text-xl font-extrabold tracking-tight text-stone-900">{t("store.pickPlan")}</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label={t("store.pickPlan")}>
             {plans
               .filter((p) => p.months > 0)
               .map((p) => {
@@ -233,32 +226,35 @@ export default function StorePage() {
                     aria-checked={on}
                     onClick={() => setMonths(p.months)}
                     className={clsx(
-                      "flex w-full items-center gap-4 rounded-2xl border bg-white px-5 py-4 text-left transition",
-                      on ? "border-brand-500 ring-2 ring-brand-200" : "border-stone-200 hover:border-brand-400",
+                      "relative flex w-full flex-col rounded-2xl border bg-white p-5 text-left transition",
+                      on ? "border-brand-500 ring-2 ring-brand-200" : "border-stone-200 hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-md",
                     )}
                   >
-                    <span
-                      className={clsx("grid h-6 w-6 flex-none place-items-center rounded-full", on ? "bg-brand-gradient text-white" : "border-2 border-stone-300")}
-                      aria-hidden="true"
-                    >
-                      {on && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-base font-bold text-stone-900">{label(p.months)}</span>
-                        {p.months === BEST && (
-                          <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">{t("store.best")}</span>
-                        )}
-                      </span>
-                      <span className="text-xs text-stone-500">{off > 0 ? t("store.save", { pct: off }) : t("plans.oneMonth")}</span>
-                    </span>
-                    <span className="text-right">
-                      <span className="block text-xl font-extrabold text-stone-900">{vnd(p.price)}</span>
-                      {p.months > 1 && (
-                        <span className="block text-xs text-stone-500">
-                          ≈ {vnd(Math.round(p.price / p.months / 1000) * 1000)} {t("store.perMonth")}
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-2.5">
+                        <span
+                          className={clsx("grid h-5 w-5 flex-none place-items-center rounded-full", on ? "bg-brand-gradient text-white" : "border-2 border-stone-300")}
+                          aria-hidden="true"
+                        >
+                          {on && <Check className="h-3 w-3" strokeWidth={3} />}
                         </span>
+                        <span className="text-base font-bold text-stone-900">{label(p.months)}</span>
+                      </span>
+                      {p.months === BEST && (
+                        <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">{t("store.best")}</span>
                       )}
+                    </span>
+                    <span className="mt-4 block text-2xl font-extrabold tracking-tight text-stone-900">{vnd(p.price)}</span>
+                    <span className="mt-0.5 block text-xs text-stone-500">
+                      {p.months > 1 ? `≈ ${vnd(Math.round(p.price / p.months / 1000) * 1000)} ${t("store.perMonth")}` : t("plans.oneMonth")}
+                    </span>
+                    <span
+                      className={clsx(
+                        "mt-4 inline-flex w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
+                        off > 0 ? "bg-emerald-50 text-emerald-700" : "bg-stone-100 text-stone-500",
+                      )}
+                    >
+                      {off > 0 ? t("store.save", { pct: off }) : t("plans.noDiscount")}
                     </span>
                   </button>
                 );
@@ -266,7 +262,12 @@ export default function StorePage() {
           </div>
           <p className="mt-3 text-xs text-stone-500">{t("plans.oneTime")}</p>
 
-          <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
+            {!user?.has_premium && (
+              <Link href="/courses" className="rounded-xl border border-stone-300 px-6 py-3 text-center text-sm font-bold text-stone-700 hover:bg-stone-50">
+                {user ? t("plans.keepFree") : t("store.startFree")}
+              </Link>
+            )}
             <button
               onClick={() => void pay()}
               disabled={opening || !selected}
@@ -277,32 +278,63 @@ export default function StorePage() {
                 ? `${t(premiumActive ? "plans.extend" : "pay.cta", { plan: label(selected.months) })} · ${vnd(selected.price)}`
                 : t("plans.pickFirst")}
             </button>
-            {!user?.has_premium && (
-              <Link href="/courses" className="rounded-xl border border-stone-300 px-6 py-3 text-center text-sm font-bold text-stone-700 hover:bg-stone-50">
-                {user ? t("plans.keepFree") : t("store.startFree")}
-              </Link>
-            )}
           </div>
-          {payError && <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{payError}</p>}
+          {payError && <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-right text-sm text-rose-700">{payError}</p>}
         </section>
 
         {/* FAQ */}
-        <section className="mx-auto mt-14 max-w-4xl">
-          <h2 className="text-xl font-extrabold tracking-tight text-stone-900">{t("faq.title")}</h2>
-          <div className="mt-4 divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
-            {FAQ.map((f, i) => (
-              <div key={f.q}>
-                <button
-                  onClick={() => setFaqOpen(faqOpen === i ? null : i)}
-                  aria-expanded={faqOpen === i}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-stone-900"
+        {/* FAQ (owner reference 2026-12-03): centred title + one-line intro; a brand-gradient contact card on the
+            left, the accordion on the right (soft grey rows, the open one tinted, plus / minus icons). */}
+        <section className="mt-16">
+          <div className="text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight text-brand-800 sm:text-4xl">{t("faq.title")}</h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-stone-500">{t("faq.intro")}</p>
+          </div>
+          <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+            <aside className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-brand-gradient-diag px-7 py-9 text-center text-white shadow-md lg:h-full">
+              <svg className="pointer-events-none absolute -bottom-10 -right-10 h-48 w-48 opacity-20" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="none" stroke="#fff" strokeWidth="2" />
+                <circle cx="50" cy="50" r="32" fill="none" stroke="#fff" strokeWidth="2" />
+              </svg>
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-white/15">
+                <MessagesSquare className="h-8 w-8" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 text-2xl font-bold leading-tight">{t("faq.moreTitle")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/85">{t("faq.moreBody")}</p>
+              {CONTACT_EMAIL ? (
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("faq.mailSubject"))}`}
+                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-brand-800 shadow-sm hover:bg-brand-50"
                 >
-                  {t(f.q)}
-                  <ChevronDown className={clsx("h-4 w-4 flex-none text-stone-400 transition-transform", faqOpen === i && "rotate-180")} />
-                </button>
-                {faqOpen === i && <p className="px-5 pb-4 text-sm leading-relaxed text-stone-600">{t(f.a)}</p>}
-              </div>
-            ))}
+                  <Mail className="h-4 w-4" /> {t("faq.mailCta")}
+                </a>
+              ) : (
+                <Link
+                  href="/discuss"
+                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-brand-800 shadow-sm hover:bg-brand-50"
+                >
+                  <MessagesSquare className="h-4 w-4" /> {t("faq.discussCta")}
+                </Link>
+              )}
+            </aside>
+            <div className="space-y-3">
+              {FAQ.map((f, i) => {
+                const open = faqOpen === i;
+                return (
+                  <div key={f.q} className={clsx("rounded-2xl transition-colors", open ? "bg-brand-50 ring-1 ring-brand-100" : "bg-stone-100/80 hover:bg-stone-100")}>
+                    <button
+                      onClick={() => setFaqOpen(open ? null : i)}
+                      aria-expanded={open}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[15px] font-medium text-stone-900"
+                    >
+                      {t(f.q)}
+                      {open ? <Minus className="h-5 w-5 flex-none text-stone-700" /> : <Plus className="h-5 w-5 flex-none text-stone-700" />}
+                    </button>
+                    {open && <p className="px-5 pb-5 text-sm leading-relaxed text-stone-600">{t(f.a)}</p>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

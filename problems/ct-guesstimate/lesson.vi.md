@@ -6,6 +6,8 @@
 
 **Top-down**: bắt đầu từ một tổng thể lớn rồi thu hẹp dần.
 
+![Ước lượng top-down và bottom-up](/lessons/ct-guesstimate/top-down-bottom-up.svg)
+
 > Dân số TP.HCM ~9,5 triệu → người lớn uống cà phê ~50% → 4,75 triệu → trung bình 1,2 ly/ngày → **~5,7 triệu ly/ngày**.
 
 **Bottom-up**: bắt đầu từ một đơn vị rồi nhân lên.

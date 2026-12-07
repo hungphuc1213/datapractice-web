@@ -13,6 +13,8 @@ Analyst viết SQL, notebook, model dbt và định nghĩa dashboard thay đổi
 | **HEAD** | Con trỏ tới commit (thường thông qua một nhánh) mà bạn đang đứng. |
 | **Branch** | Một cái tên di chuyển được, trỏ tới một commit (mặc định là `main`). Học ở chủ đề 3. |
 
+![Thư mục làm việc, vùng staging và repository](/lessons/git-basics/three-areas.svg)
+
 ### Ba khu vực
 
 ```
@@ -44,6 +46,8 @@ Bạn sửa file trong working tree, chọn thay đổi nào sẽ được đưa
 | `git log` | Liệt kê commit, mới nhất trước. `git log --oneline --graph --all` cho đồ thị gọn. |
 | `git diff` | Các thay đổi trong working tree chưa stage. `git diff --staged` cho thấy những gì sắp được commit. |
 | `git show <commit>` | Chi tiết và diff của một commit. |
+
+![Vòng lặp git hằng ngày](/lessons/git-basics/daily-loop.svg)
 
 Một vòng làm việc điển hình:
 

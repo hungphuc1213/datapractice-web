@@ -6,6 +6,8 @@ Customer names, product codes, emails, addresses: much of business data is text.
 
 A string is a sequence of characters. Each character has a position (index) starting at **0**; negative indexes count from the end.
 
+![String indexes and slices](/lessons/pyb-strings/index-slice.svg)
+
 ```python
 code = "HCM-00123-B"
 code[0]      # 'H'
@@ -37,6 +39,8 @@ Strings are **immutable**: methods return a new string, they never change the or
 ## 3. Building text with f-strings
 
 Put an `f` before the quotes and write expressions inside `{}`:
+
+![Anatomy of an f-string](/lessons/pyb-strings/f-string.svg)
 
 ```python
 name, qty, price = "Linen Shirt", 2, 390000

@@ -13,6 +13,8 @@ KPI phù hợp phụ thuộc vào **cách công ty kiếm tiền**. Một trang 
 | Conversion rate | Số đơn / số phiên, hoặc số người mua / số người truy cập | Phải nói rõ dùng cách nào (chủ đề 5) |
 | Repeat purchase rate | Số khách có ≥ 2 đơn trong kỳ / số khách có ≥ 1 đơn | Tín hiệu về độ trung thành |
 
+![Doanh thu e-commerce dưới dạng metric tree](/lessons/kpi-business-models/ecommerce-tree.svg)
+
 Đẳng thức cốt lõi: **Doanh thu = Số phiên × Conversion rate × AOV**. Mọi thay đổi của doanh thu đến từ một trong ba đòn bẩy này, và mỗi đòn bẩy thuộc về một team khác nhau (marketing, product/UX, ngành hàng/định giá).
 
 **Ví dụ.** 200.000 phiên × conversion 2,5% × AOV 350.000 đồng = 5.000 đơn × 350.000 = **1,75 tỷ đồng**.

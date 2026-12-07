@@ -4,6 +4,8 @@ Dữ liệu thực tế luôn bẩn: ô trống, số tiền `"N/A"`, merchant m
 
 ## 1. try / except
 
+![Luồng chạy của try / except / else / finally](/lessons/pyi-errors/try-except-flow.svg)
+
 ```python
 try:
     rate = success / total
@@ -62,6 +64,8 @@ Một class riêng giúp nơi gọi bắt đúng lỗi nghiệp vụ này: `exce
 ## 6. Kiểm tra từng dòng dữ liệu
 
 Khi nhập dữ liệu, kiểm từng quy tắc theo thứ tự cố định và dừng ở lỗi đầu tiên:
+
+![Tách dòng hợp lệ và không hợp lệ](/lessons/pyi-errors/validate-rows.svg)
 
 ```python
 def check_row(r):

@@ -16,6 +16,8 @@ Nội dung quyết định slide nói gì; format quyết định mắt người
 
 Người xem quét slide theo hình chữ F: ngang phía trên, xuống dọc bên trái, rồi ngang lần nữa. Hãy đặt nội dung theo đó:
 
+![Thứ tự đọc theo F-layout](/lessons/viz-slide-format/f-layout.svg)
+
 1. **Vị trí 1** (trên trái): biểu đồ 1, bằng chứng chính.
 2. **Vị trí 2** (trên phải): phần chữ cho biểu đồ 1.
 3. **Vị trí 3** (dưới trái): biểu đồ 2.

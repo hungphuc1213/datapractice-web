@@ -41,6 +41,8 @@ FROM bookings;
 
 ## 3. Mapping variants to one value
 
+![Mapping spelling variants to one value](/lessons/data-cleaning/map-variants.svg)
+
 ```sql
 SELECT CASE
          WHEN LOWER(TRIM(nationality)) IN ('vn', 'vietnam', 'viet nam') THEN 'VN'
@@ -123,6 +125,8 @@ FROM bookings;
 `~` is a regular-expression match in PostgreSQL. Test the pattern before converting, otherwise one bad value makes the whole cast fail. Is `01/03` March 1st or January 3rd? The statement must say; never guess.
 
 ## 8. Build the pipeline with CTEs
+
+![A cleaning pipeline built from CTEs](/lessons/data-cleaning/cleaning-pipeline.svg)
 
 ```sql
 WITH cleaned AS (

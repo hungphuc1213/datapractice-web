@@ -14,6 +14,8 @@ Hỏi ba câu:
 
 Một câu (1) nêu quan điểm của bạn, (2) cho thấy điều gì đang bị đe dọa, và (3) là một câu hoàn chỉnh. Không phải một chủ đề ("Retention Q2"), mà là một thông điệp:
 
+![Viết big idea](/lessons/story-audience-big-idea/big-idea.svg)
+
 > *"Người dùng mới bỏ qua phần hướng dẫn rời bỏ nhanh gấp đôi, nên bắt buộc làm tutorial có thể giữ lại 3.000 người dùng mỗi tháng."*
 
 Nếu chưa viết được câu này, bạn chưa sẵn sàng làm slide.

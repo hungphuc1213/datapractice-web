@@ -22,6 +22,8 @@ Hình dạng có thể vui tươi, mềm mại hoặc chính xác, chi tiết. H
 | **Làm nổi bật dữ liệu** | Một màu mạnh, phần còn lại màu xám | Tháng không đạt KPI màu đỏ, các tháng khác màu xám |
 | **Thể hiện ý nghĩa** | Màu có ý nghĩa đã được quy ước | Xanh = vượt mục tiêu, đỏ = dưới mục tiêu |
 
+![Bốn cách dùng màu](/lessons/viz-shape-color/colour-uses.svg)
+
 ## 4. Quy tắc dùng màu
 
 - **Dùng màu nhấn tiết chế.** Màu chỉ thu hút mắt khi phần lớn biểu đồ là màu trung tính. Dùng quá nhiều màu nhấn sẽ gây phân tán và cản trở sự tập trung.
@@ -34,6 +36,8 @@ Hình dạng có thể vui tươi, mềm mại hoặc chính xác, chi tiết. H
 ## 5. Làm mới nhanh một biểu đồ
 
 Trước: mười cột mười màu, chú giải cầu vồng, hiệu ứng 3D. Sau: cột đã sắp xếp, tất cả màu xám trừ cột mà tagline nhắc tới, có nhãn trực tiếp, bỏ chú giải. Cùng dữ liệu, thông điệp hiện ra trong hai giây.
+
+![Làm mới một biểu đồ](/lessons/viz-shape-color/makeover.svg)
 
 ## Ghi nhớ
 

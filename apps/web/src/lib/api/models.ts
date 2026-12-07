@@ -9,6 +9,9 @@ export type Verdict = "AC" | "WA" | "RE" | "TLE" | "MLE" | "CE" | "SE";
 export type SubmissionMode = "run" | "submit";
 export type SubmissionStatus = "queued" | "running" | "done" | "failed";
 
+/** Drawn profile covers (apps/api migration 0026; components/profile/covers.tsx). */
+export type CoverTemplate = "mountains" | "waves" | "aurora" | "grid" | "sunset" | "confetti";
+
 export interface User {
   id: string;
   email: string;
@@ -22,6 +25,9 @@ export interface User {
   has_premium: boolean; // valid Premium plan, or admin
   has_password: boolean; // false for Google / GitHub accounts
   created_at: string | null;
+  avatar_version: number | null; // profile photo version (GET /auth/me/avatar?v=...); null = initials
+  cover_template: CoverTemplate; // drawn cover shown when no image is uploaded
+  cover_version: number | null; // uploaded cover version (GET /auth/me/cover?v=...); null = template
 }
 
 /** "free": any signed-in learner can solve it; "premium": needs a Premium plan. */
@@ -283,6 +289,7 @@ export interface RankingEntry {
   total_ms: number | null; // sum of solve times: tie-break after submits
   submits: number; // Submit runs in the period: fewer ranks higher on equal points
   revealed: number; // problems solved after opening the official solution (reduced points)
+  last_solved_at?: string | null; // latest first-solve in the period
   is_me: boolean;
 }
 
@@ -554,8 +561,8 @@ export interface AdminPaymentOrder extends PaymentOrder {
 // ---- Certificates (audit B7)
 export interface Certificate {
   id: string; // public verification id, e.g. LY-7K3M9QX2
-  kind: "course" | "topic";
-  ref: string; // course key or topic slug
+  kind: "course"; // topic certificates withdrawn (2026-12-03)
+  ref: string; // course key
   title: string;
   holder: string;
   issued_at: string; // when the work was completed

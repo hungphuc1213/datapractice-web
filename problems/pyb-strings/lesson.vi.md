@@ -6,6 +6,8 @@ Tên khách hàng, mã sản phẩm, email, địa chỉ: rất nhiều dữ li�
 
 Chuỗi là một dãy ký tự. Mỗi ký tự có vị trí (chỉ số) bắt đầu từ **0**; chỉ số âm đếm từ cuối.
 
+![Chỉ số và cắt chuỗi](/lessons/pyb-strings/index-slice.svg)
+
 ```python
 code = "HCM-00123-B"
 code[0]      # 'H'
@@ -37,6 +39,8 @@ Chuỗi là **bất biến**: các phương thức trả về chuỗi mới, kh�
 ## 3. Tạo chuỗi bằng f-string
 
 Đặt `f` trước dấu nháy và viết biểu thức trong `{}`:
+
+![Cấu tạo của một f-string](/lessons/pyb-strings/f-string.svg)
 
 ```python
 name, qty, price = "Linen Shirt", 2, 390000
