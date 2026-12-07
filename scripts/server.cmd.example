@@ -4,5 +4,9 @@ rem Read by deploy_server.cmd, deploy_web.cmd, export_db.cmd and push_secrets.cm
 rem SERVER: the SSH login set up in docs\server-setup.md step 2 (key login, no password prompt).
 set "SERVER=deploy@203.0.113.10"
 set "REMOTE_DIR=/opt/lydata"
+rem DEPLOY_MODE: empty = cloud server with a public IP (Caddy + HTTPS on ports 80/443).
+rem   tunnel = home / office server without a public IP: the API goes out through a Cloudflare quick tunnel and
+rem   deploy_web.cmd reads the current tunnel address from the server (API_URL below is then ignored).
+set "DEPLOY_MODE="
 rem API_URL: printed at the end of the first deploy_server.cmd run ("DEPLOY OK. API_URL ...").
 set "API_URL=https://api.203-0-113-10.sslip.io"

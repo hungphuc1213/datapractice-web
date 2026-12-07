@@ -17,10 +17,14 @@ echo === 2/3 Upload to %SERVER% ===
 scp build\lydata-deploy.tgz %SERVER%:/tmp/lydata-deploy.tgz || goto :fail
 echo === 3/3 Unpack and deploy on the server (first run: 10-20 minutes) ===
 rem Code folders are replaced as a whole so deleted files disappear; build/ (datasets) and .env.production stay.
-ssh %SERVER% "set -e; mkdir -p %REMOTE_DIR% && cd %REMOTE_DIR% && rm -rf apps packages problems sandboxes scripts deploy && tar -xzf /tmp/lydata-deploy.tgz && rm -f /tmp/lydata-deploy.tgz && find scripts -name '*.sh' -exec sed -i 's/\r$//' {} + && bash scripts/server/deploy.sh %~1" || goto :fail
+ssh %SERVER% "set -e; mkdir -p %REMOTE_DIR% && cd %REMOTE_DIR% && rm -rf apps packages problems sandboxes scripts deploy && tar -xzf /tmp/lydata-deploy.tgz && rm -f /tmp/lydata-deploy.tgz && find scripts -name '*.sh' -exec sed -i 's/\r$//' {} + && LYDATA_MODE=%DEPLOY_MODE% bash scripts/server/deploy.sh %~1" || goto :fail
 del build\lydata-deploy.tgz >nul 2>&1
 echo.
-echo DONE. First time: put the API_URL printed above into scripts\server.cmd, then run scripts\deploy_web.cmd.
+if /i "%DEPLOY_MODE%"=="tunnel" (
+  echo DONE. Next: scripts\deploy_web.cmd ^(it reads the tunnel address from the server^).
+) else (
+  echo DONE. First time: put the API_URL printed above into scripts\server.cmd, then run scripts\deploy_web.cmd.
+)
 if not defined NOPAUSE pause
 exit /b 0
 :fail

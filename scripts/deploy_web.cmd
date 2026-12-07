@@ -8,6 +8,11 @@ if not exist scripts\server.cmd (
   goto :fail
 )
 call scripts\server.cmd
+rem Home server (DEPLOY_MODE=tunnel): the tunnel address changes after each reboot, so read the current one.
+if /i "%DEPLOY_MODE%"=="tunnel" (
+  set "API_URL="
+  for /f "usebackq delims=" %%u in (`ssh %SERVER% "bash %REMOTE_DIR%/scripts/server/tunnel_url.sh"`) do set "API_URL=%%u"
+)
 if not defined API_URL goto :noapi
 echo === 1/3 Check the server API answers: %API_URL% ===
 powershell -NoProfile -Command "try { (Invoke-WebRequest -UseBasicParsing '%API_URL%/api/auth/providers' -TimeoutSec 30).Content } catch { Write-Host 'API not reachable:' $_.Exception.Message; exit 1 }" || goto :fail

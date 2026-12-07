@@ -3,6 +3,8 @@
 #   bash /opt/lydata/scripts/server/deploy.sh          # normal deploy (sync only changed problems)
 #   bash /opt/lydata/scripts/server/deploy.sh full     # re-validate every problem with the grader
 # Usually started by scripts\deploy_server.cmd on Windows (upload + this script). Idempotent.
+# LYDATA_MODE=tunnel on the first run (DEPLOY_MODE=tunnel in scripts\server.cmd): server without a public IP
+# (home / office LAN). The API is published through a Cloudflare quick tunnel instead of Caddy on ports 80/443.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT="$(pwd)"
@@ -21,8 +23,13 @@ if [[ ! -f "$ENV_FILE" ]]; then
     -e "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -hex 32)|" \
     -e "s|^API_DOMAIN=.*|API_DOMAIN=api.${ip//./-}.sslip.io|" \
     "$ENV_FILE"
+  if [[ "${LYDATA_MODE:-}" == "tunnel" ]]; then
+    # No public IP: Caddy is not started; ":80" only keeps the compose file valid.
+    sed -i -e "s|^API_DOMAIN=.*|API_DOMAIN=:80|" "$ENV_FILE"
+    printf '\n# Published through a Cloudflare quick tunnel (scripts/server/tunnel_url.sh prints the address)\nLYDATA_TUNNEL=1\n' >> "$ENV_FILE"
+  fi
   chmod 600 "$ENV_FILE"
-  echo "Created $ENV_FILE (API_DOMAIN=api.${ip//./-}.sslip.io)."
+  echo "Created $ENV_FILE."
 fi
 # shellcheck disable=SC1090
 set -a; source "$ENV_FILE"; set +a
@@ -48,6 +55,25 @@ VALIDATE=()
 [[ "${1:-}" == "full" ]] && VALIDATE=(--validate-all)
 "${COMPOSE[@]}" --profile tools run --rm tools python scripts/sync_problems.py problems/ --db "${VALIDATE[@]}"
 "${COMPOSE[@]}" --profile tools stop grader-postgres >/dev/null 2>&1 || true
+
+if [[ "${LYDATA_TUNNEL:-}" == "1" ]]; then
+  say "6/6 Start api, worker, backup, tunnel"
+  "${COMPOSE[@]}" stop caddy >/dev/null 2>&1 || true
+  "${COMPOSE[@]}" --profile tunnel up -d --remove-orphans api worker backup tunnel
+  docker image prune -f >/dev/null
+  url="$(bash scripts/server/tunnel_url.sh || true)"
+  [[ -n "$url" ]] || { echo "Tunnel address not found. Check: ${COMPOSE[*]} --profile tunnel logs tunnel"; exit 1; }
+  say "Health check $url/api/auth/providers"
+  if curl -fsS --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 "$url/api/auth/providers"; then
+    echo
+    echo "DEPLOY OK. API_URL (tunnel, changes after a reboot): $url"
+    echo "Next on Windows: scripts\deploy_web.cmd (reads this address by itself when DEPLOY_MODE=tunnel)."
+  else
+    echo "API not reachable through the tunnel yet. Check: ${COMPOSE[*]} logs api; ${COMPOSE[*]} --profile tunnel logs tunnel"
+    exit 1
+  fi
+  exit 0
+fi
 
 say "6/6 Start api, worker, caddy, backup"
 "${COMPOSE[@]}" up -d --remove-orphans api worker caddy backup

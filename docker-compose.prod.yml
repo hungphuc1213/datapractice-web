@@ -119,6 +119,18 @@ services:
       - caddy_config:/config
     restart: unless-stopped
 
+  # Home / office server without a public IP (DEPLOY_MODE=tunnel in scripts\server.cmd): a free Cloudflare quick
+  # tunnel gives the API an https://<random>.trycloudflare.com address instead of Caddy + Let's Encrypt. The
+  # address stays the same while this container runs; after a reboot it changes and scripts\deploy_web.cmd
+  # (which reads it with scripts/server/tunnel_url.sh) must be run again.
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "--url", "http://api:8000"]
+    depends_on:
+      - api
+    profiles: ["tunnel"]
+    restart: unless-stopped
+
   # Nightly pg_dump of the app database: 7 daily, 4 weekly, 6 monthly copies in the volume lydata-backups.
   backup:
     image: prodrigestivill/postgres-backup-local:16
