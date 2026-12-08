@@ -26,6 +26,7 @@ from app.api.v1 import (
     submissions,
     topics,
     tutor,
+    sanity,
 )
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
@@ -109,6 +110,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         tutor.router,
         payments.router,
         certificates.router,
+        sanity.router,
     ):
         app.include_router(router, prefix=API_PREFIX)
     return app

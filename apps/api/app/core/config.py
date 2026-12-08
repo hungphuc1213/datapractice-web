@@ -160,6 +160,13 @@ class Settings(BaseSettings):
     # Script web app that writes one row per order (docs/google-sheet-orders.md). Empty URL = off.
     google_sheet_webhook_url: str | None = None
     google_sheet_secret: str | None = None  # sent in the body; the script rejects other requests
+    # Sanity (architecture.md §12): "sanity" = lesson, quiz, topic title/description come from Sanity
+    # (webhook + `python -m app.cli sync-sanity`); "git" (default) = only from problems/ via sync_problems.py.
+    content_source: str = "git"
+    sanity_project_id: str = "1tukyhzu"
+    sanity_dataset: str = "production"
+    sanity_read_token: str | None = None  # Viewer token: reads private.* documents (lesson, quiz answers)
+    sanity_webhook_secret: str | None = None  # secret of the Sanity webhook (signature check)
 
 
 @lru_cache

@@ -4,6 +4,7 @@
     python -m app.cli create-user --email admin@example.com --name "Admin" --role admin
     python -m app.cli set-password --email student@example.com
     python -m app.cli seed-discuss --admin-email admin@example.com     # starter Discuss posts (idempotent)
+    python -m app.cli sync-sanity                                      # lesson / quiz / topic texts from Sanity
 
 Passwords are asked interactively (or read from --password for scripts). Uses DATABASE_URL.
 """
@@ -134,7 +135,21 @@ def main(argv: list[str] | None = None) -> int:
     reset.add_argument("--password")
     seed = sub.add_parser("seed-discuss", help="add the starter Discuss posts (idempotent)")
     seed.add_argument("--admin-email", required=True)
+    sub.add_parser("sync-sanity", help="copy lesson, quiz, topic texts from Sanity into the DB (architecture §12)")
     args = parser.parse_args(argv)
+
+    if args.command == "sync-sanity":
+        import json
+
+        from app.services.sanity_content import sync_from_sanity
+
+        settings = get_settings()
+        if settings.content_source != "sanity":
+            print("CONTENT_SOURCE is not 'sanity': nothing to do")
+            return 0
+        report = sync_from_sanity(settings)
+        print(json.dumps(report.as_dict(), ensure_ascii=False, indent=1))
+        return 1 if report.skipped else 0
 
     if args.command == "seed-discuss":
         print(f"added {seed_discuss(args.admin_email)} starter post(s)")
