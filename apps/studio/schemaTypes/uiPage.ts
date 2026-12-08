@@ -1,6 +1,6 @@
-// apps/studio/schemaTypes/uiPage.ts — chữ giao diện của một trang (ID ui-<page>).
+// apps/studio/schemaTypes/uiPage.ts — chữ giao diện, chia theo trang và MỤC (document uiSection, ID ui-<trang>-<mục>).
 // Mỗi dòng ứng với 1 key trong apps/web/src/lib/i18n*.ts. Không thêm/xóa được dòng (key phải có trong code);
-// ô trống ⇒ web dùng chữ mặc định trong code.
+// ô trống ⇒ web dùng chữ mặc định trong code. Danh sách mục: scripts/sanity/content_map.py UI_SECTIONS.
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { placeholderError } from "./shared";
 
@@ -10,7 +10,7 @@ export const uiString = defineType({
   type: "object",
   fields: [
     defineField({ name: "key", title: "Mã (key)", type: "string", readOnly: true }),
-    defineField({ name: "where", title: "Vị trí trên trang", type: "string", readOnly: true }),
+    defineField({ name: "note", title: "Lưu ý", type: "string", readOnly: true, hidden: ({ value }) => !value }),
     defineField({ name: "placeholders", title: "Biến bắt buộc", type: "array", of: [{ type: "string" }], readOnly: true, hidden: true }),
     defineField({
       name: "vi",
@@ -30,8 +30,8 @@ export const uiString = defineType({
     }),
   ],
   preview: {
-    select: { vi: "vi", en: "en", key: "key", where: "where" },
-    prepare: ({ vi, en, key, where }) => ({ title: vi || en || "(trống: dùng chữ mặc định)", subtitle: where || key }),
+    select: { vi: "vi", en: "en" },
+    prepare: ({ vi, en }) => ({ title: vi || "(trống: dùng chữ mặc định)", subtitle: en }),
   },
 });
 
@@ -48,28 +48,36 @@ export const faqItem = defineType({
   preview: { select: { title: "questionVi", subtitle: "question" } },
 });
 
-export const uiPage = defineType({
-  name: "uiPage",
+export const uiSection = defineType({
+  name: "uiSection",
   title: "Chữ giao diện",
   type: "document",
   fields: [
-    defineField({ name: "page", title: "Trang", type: "string", readOnly: true }),
+    defineField({ name: "title", title: "Mục", type: "string", readOnly: true }),
+    defineField({ name: "page", title: "Trang", type: "string", readOnly: true, hidden: true }),
+    defineField({ name: "section", title: "Mã mục", type: "string", readOnly: true, hidden: true }),
+    defineField({ name: "order", title: "Thứ tự", type: "number", readOnly: true, hidden: true }),
+    defineField({
+      name: "faq",
+      title: "Câu hỏi thường gặp",
+      type: "array",
+      of: [defineArrayMember({ type: "faqItem" })],
+      hidden: ({ document }) => document?.section !== "faq",
+      description: "Thêm, xóa, kéo để đổi thứ tự. Hiện ở cuối trang Bảng giá.",
+    }),
     defineField({
       name: "strings",
       title: "Các dòng chữ",
       type: "array",
       of: [defineArrayMember({ type: "uiString" })],
       options: { disableActions: ["add", "addBefore", "addAfter", "duplicate", "remove", "copy"] },
-      description: "Chỉ sửa chữ. Giữ nguyên các biến trong ngoặc nhọn như {n}. Xóa hết chữ trong ô ⇒ web dùng chữ mặc định.",
-    }),
-    defineField({
-      name: "faq",
-      title: "Câu hỏi thường gặp",
-      type: "array",
-      of: [defineArrayMember({ type: "faqItem" })],
-      hidden: ({ document }) => document?.page !== "pricing",
-      description: "Thêm, xóa, kéo để đổi thứ tự. Hiện ở cuối trang Bảng giá.",
+      description:
+        "Dòng đậm là chữ tiếng Việt đang hiện trên web, dòng mờ là bản tiếng Anh. Bấm vào để sửa. " +
+        "Giữ nguyên các biến trong ngoặc nhọn như {n}. Xóa hết chữ trong ô ⇒ web dùng chữ mặc định.",
     }),
   ],
-  preview: { select: { title: "page" }, prepare: ({ title }) => ({ title: `Chữ giao diện: ${title}` }) },
+  preview: {
+    select: { title: "title", strings: "strings" },
+    prepare: ({ title, strings }) => ({ title, subtitle: `${(strings ?? []).length} dòng chữ` }),
+  },
 });

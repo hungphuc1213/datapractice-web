@@ -30,3 +30,14 @@ tar -xzf build\sanity-export.tar.gz -C build\sanity-export --strip-components 1
 Bước 3 phải in `KHỚP 100% với Git.`
 
 **Cảnh báo:** `--replace` ghi đè document cùng ID. Sau khi đã sửa nội dung trên Studio, **đừng** chạy lại lệnh import này nếu không muốn mất chỉnh sửa (trừ khi chủ động quay về nội dung trong Git).
+
+## Cập nhật 2026-12-08: chữ giao diện chia theo mục
+
+Chữ giao diện chuyển từ 5 document `ui-<trang>` sang 36 document `uiSection` (`ui-<trang>-<mục>`, xem `UI_SECTIONS` trong `content_map.py`). Chỉ cần làm một lần (trong `apps\studio`):
+
+```bat
+npx sanity documents delete ui-courses ui-submissions ui-rankings ui-discuss ui-pricing
+npx sanity dataset import ..\..\build\sanity-ui.ndjson production --replace
+```
+
+`build\sanity-ui.ndjson` tạo bằng: `.venv\Scripts\python scripts\sanity\build_import.py --types uiSection --out build\sanity-ui.ndjson`. Lệnh này không đụng tới chủ đề, quiz, khóa.

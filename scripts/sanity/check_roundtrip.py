@@ -25,7 +25,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "packages" / "grader")]
 
 from build_import import COURSE_KEYS, load_i18n  # noqa: E402
-from content_map import FAQ_QA, UI_PAGES, course_to_strings, faq_from_doc, quiz_from_doc, topic_from_doc, ui_page_to_strings  # noqa: E402
+from content_map import FAQ_QA, UI_PAGES, course_to_strings, faq_from_doc, quiz_from_doc, section_of, topic_from_doc, ui_page_to_strings  # noqa: E402
 from grader.lessons import QuizSpec, load_topic_learning  # noqa: E402
 
 
@@ -87,14 +87,20 @@ def main(path: str) -> int:
         same(f"khóa {key} (EN)", want_en, got_en)
         same(f"khóa {key} (VI)", want_vi, got_vi)
 
-    for page, groups in UI_PAGES.items():
-        doc = by_id.get("ui-" + page)
-        if not doc:
-            errors.append(f"thiếu trang {page}")
+    for page in UI_PAGES:
+        sections = sorted((d for d in docs if d["_type"] == "uiSection" and d.get("page") == page), key=lambda d: d.get("order", 0))
+        if not sections:
+            errors.append(f"thiếu chữ giao diện trang {page}")
             continue
-        prefixes = {p for p, _ in groups}
-        keys = [k for k in en if k.split(".", 1)[0] in prefixes and not FAQ_QA.match(k)]
-        got_en, got_vi = ui_page_to_strings(doc)
+        got_en: dict[str, str] = {}
+        got_vi: dict[str, str] = {}
+        got_faq: list[dict[str, str]] = []
+        for d in sections:
+            e, v = ui_page_to_strings(d)
+            got_en.update(e)
+            got_vi.update(v)
+            got_faq += faq_from_doc(d)
+        keys = [k for k in en if section_of(page, k) and not FAQ_QA.match(k)]
         same(f"trang {page} (EN)", {k: en[k] for k in keys if en[k]}, got_en)
         same(f"trang {page} (VI)", {k: vi[k] for k in keys if vi[k]}, got_vi)
         if page == "pricing":
@@ -103,7 +109,7 @@ def main(path: str) -> int:
                 {"question": en[f"faq.q{n}"], "questionVi": vi[f"faq.q{n}"], "answer": en[f"faq.a{n}"], "answerVi": vi[f"faq.a{n}"]}
                 for n in nums
             ]
-            same("FAQ", want_faq, faq_from_doc(doc))
+            same("FAQ", want_faq, got_faq)
 
     print(f"Đã so: {n_topics} chủ đề, {n_quizzes} quiz, {len(COURSE_KEYS)} khóa, {len(UI_PAGES)} trang.")
     if errors:

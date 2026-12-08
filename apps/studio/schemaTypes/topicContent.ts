@@ -67,10 +67,11 @@ export const topicContent = defineType({
   ],
   orderings: [{ title: "Thứ tự trong khóa", name: "order", by: [{ field: "order", direction: "asc" }] }],
   preview: {
-    select: { titleVi: "titleVi", title: "title", slug: "slug", lesson: "lessonMd" },
-    prepare: ({ titleVi, title, slug, lesson }) => ({
-      title: titleVi || title || slug,
-      subtitle: `${slug}${lesson ? "" : " · chưa có lý thuyết"}`,
+    select: { titleVi: "titleVi", title: "title", slug: "slug", lesson: "lessonMd", order: "order" },
+    // order: SQL 1-8, Python 101-108, Excel 201-208... ⇒ order % 100 = số thứ tự chủ đề trong khóa.
+    prepare: ({ titleVi, title, slug, lesson, order }) => ({
+      title: `📖 ${typeof order === "number" ? `${order % 100}. ` : ""}${titleVi || title || slug}`,
+      subtitle: lesson ? "Tên chủ đề & bài lý thuyết" : "Tên chủ đề (chưa có lý thuyết)",
     }),
   },
 });

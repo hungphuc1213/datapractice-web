@@ -1,6 +1,11 @@
-// apps/studio/structure.ts — sidebar tiếng Việt cho người không rành code.
+// apps/studio/structure.ts — sidebar tiếng Việt, sắp theo cách tìm nội dung trên web:
+//   Lý thuyết & Quiz → khóa (theo lộ trình) → chủ đề (đánh số) → bài lý thuyết + các quiz của chủ đề đó
+//   Thông tin khóa học → 12 khóa (theo lộ trình)
+//   Chữ giao diện → trang → mục (đặt tên theo vị trí trên trang)
 import type { StructureResolver } from "sanity/structure";
 import { COURSES, UI_PAGES } from "./courses";
+
+const API_VERSION = "2025-01-01";
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -18,39 +23,27 @@ export const structure: StructureResolver = (S) =>
                   .title(c.title)
                   .id(`learning-${c.key}`)
                   .child(
-                    S.list()
+                    S.documentList()
                       .title(c.title)
-                      .items([
-                        S.listItem()
-                          .title("Chủ đề & lý thuyết")
-                          .id(`topics-${c.key}`)
-                          .child(
-                            S.documentList()
-                              .title("Chủ đề")
-                              .apiVersion("2025-01-01")
-                              .schemaType("topicContent")
-                              .filter('_type == "topicContent" && course == $course')
-                              .params({ course: c.key })
-                              .defaultOrdering([{ field: "order", direction: "asc" }])
-                              .initialValueTemplates([]),
-                          ),
-                        S.listItem()
-                          .title("Quiz")
-                          .id(`quizzes-${c.key}`)
-                          .child(
-                            S.documentList()
-                              .title("Quiz")
-                              .apiVersion("2025-01-01")
-                              .schemaType("quiz")
-                              .filter('_type == "quiz" && course == $course')
-                              .params({ course: c.key })
-                              .defaultOrdering([
-                                { field: "order", direction: "asc" },
-                                { field: "slug", direction: "asc" },
-                              ])
-                              .initialValueTemplates([]),
-                          ),
-                      ]),
+                      .apiVersion(API_VERSION)
+                      .schemaType("topicContent")
+                      .filter('_type == "topicContent" && course == $course')
+                      .params({ course: c.key })
+                      .defaultOrdering([{ field: "order", direction: "asc" }])
+                      .initialValueTemplates([])
+                      // Bấm một chủ đề ⇒ cột kế tiếp: bài lý thuyết (đầu tiên) + các quiz của chủ đề, theo thứ tự.
+                      .child((topicId: string) =>
+                        S.documentList()
+                          .title("Lý thuyết & quiz của chủ đề")
+                          .apiVersion(API_VERSION)
+                          .filter('_id == $topicId || (_type == "quiz" && topic._ref == $topicId)')
+                          .params({ topicId })
+                          .defaultOrdering([
+                            { field: "_type", direction: "desc" }, // topicContent trước quiz
+                            { field: "order", direction: "asc" },
+                          ])
+                          .initialValueTemplates([]),
+                      ),
                   ),
               ),
             ),
@@ -59,12 +52,16 @@ export const structure: StructureResolver = (S) =>
         .title("🎓 Thông tin khóa học")
         .id("courses")
         .child(
-          S.documentList()
+          S.list()
             .title("Khóa học")
-            .apiVersion("2025-01-01")
-            .schemaType("course")
-            .filter('_type == "course"')
-            .initialValueTemplates([]),
+            .items(
+              COURSES.map((c) =>
+                S.listItem()
+                  .title(c.title)
+                  .id(`course-${c.key}`)
+                  .child(S.document().schemaType("course").documentId(`course-${c.key}`).title(c.title)),
+              ),
+            ),
         ),
       S.divider(),
       S.listItem()
@@ -78,7 +75,16 @@ export const structure: StructureResolver = (S) =>
                 S.listItem()
                   .title(p.title)
                   .id(`ui-${p.key}`)
-                  .child(S.document().schemaType("uiPage").documentId(`ui-${p.key}`).title(p.title)),
+                  .child(
+                    S.documentList()
+                      .title(p.title)
+                      .apiVersion(API_VERSION)
+                      .schemaType("uiSection")
+                      .filter('_type == "uiSection" && page == $page')
+                      .params({ page: p.key })
+                      .defaultOrdering([{ field: "order", direction: "asc" }])
+                      .initialValueTemplates([]),
+                  ),
               ),
             ),
         ),

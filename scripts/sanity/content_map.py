@@ -10,6 +10,7 @@ Chỉ dùng thư viện chuẩn: chạy được ở máy dev, trong CI và tron
 from __future__ import annotations
 
 import re
+from fnmatch import fnmatchcase
 from typing import Any
 
 TOPIC_PREFIX = "private.topic."
@@ -19,30 +20,78 @@ UI_PREFIX = "ui-"
 
 COURSE_FIELDS = ("title", "tagline", "description", "short")  # + skills (chuỗi "a|b|c" trong i18n)
 
-# Trang -> (tiêu đề nhóm, các tiền tố key). Thứ tự trong danh sách = thứ tự hiện trong Studio.
-UI_PAGES: dict[str, list[tuple[str, str]]] = {
+# Chữ giao diện: mỗi trang chia thành nhiều MỤC (document uiSection, ID ui-<trang>-<mục>), đặt tên theo vị trí trên web.
+# Mỗi mục: (mã, tiêu đề, mẫu key kiểu glob). Key thuộc mục ĐẦU TIÊN có mẫu khớp. Thứ tự = thứ tự hiện trong Studio.
+UI_PAGES: dict[str, str] = {
+    "courses": "Trang Khóa học",
+    "submissions": "Bài nộp",
+    "rankings": "Xếp hạng",
+    "discuss": "Thảo luận",
+    "pricing": "Bảng giá & thanh toán",
+}
+UI_SECTIONS: dict[str, list[tuple[str, str, list[str]]]] = {
     "courses": [
-        ("nav", "Menu đầu trang"),
-        ("courses", "Danh sách khóa học"),
-        ("catalog", "Danh sách khóa học"),
-        ("why", "Khối 'Vì sao chọn LYDATA'"),
-        ("spot", "Thử thách hôm nay / Top tuần"),
-        ("testi", "Học viên nói gì"),
-        ("hub", "Trang một khóa"),
-        ("filter", "Trang một khóa · bộ lọc đề"),
-        ("enroll", "Trang một khóa · ghi danh"),
-        ("cal", "Trang một khóa · lịch luyện tập"),
-        ("fnd", "Khóa lý thuyết · cách học"),
+        ("menu", "Menu đầu trang", ["nav.*"]),
+        ("hero", "Đầu trang: tiêu đề, lời chào, số liệu", ["courses.eyebrow", "courses.title", "courses.subtitle", "catalog.guestTitle",
+                                                       "catalog.signIn", "catalog.haveAccount", "catalog.signInLink", "catalog.g.*"]),
+        ("progress", "Tiến độ của tôi & gợi ý khóa tiếp theo", ["catalog.continueEyebrow", "catalog.resume", "catalog.streak", "catalog.days",
+                                                               "catalog.solvedAll", "catalog.rank", "catalog.certs", "catalog.recommended*",
+                                                               "catalog.suggest*", "catalog.redoOnboarding"]),
+        ("path", "Lộ trình học, bộ lọc, tìm kiếm", ["catalog.path*", "catalog.track.*", "catalog.view*", "catalog.filter*", "catalog.type.*",
+                                                    "catalog.search*", "catalog.clear", "catalog.empty", "catalog.reset"]),
+        ("cards", "Thẻ khóa học (nhãn, nút)", ["courses.*", "catalog.*"]),
+        ("why", "Khối 'Vì sao chọn LYDATA'", ["why.*"]),
+        ("daily", "Thử thách hôm nay & Top tuần", ["spot.*"]),
+        ("testimonials", "Học viên nói gì", ["testi.*"]),
+        ("hub", "Trang một khóa: danh sách đề & bộ lọc", ["hub.*", "filter.*"]),
+        ("enroll", "Trang một khóa: ghi danh", ["enroll.*"]),
+        ("calendar", "Trang một khóa: lịch luyện tập", ["cal.*"]),
+        ("theory", "Khóa lý thuyết: hướng dẫn cách học", ["fnd.*"]),
     ],
-    "submissions": [("sub", "Trang Bài nộp"), ("wssub", "Tab Bài nộp trong trang làm bài")],
-    "rankings": [("rank", "Trang Xếp hạng")],
-    "discuss": [("discuss", "Trang Thảo luận"), ("wsdisc", "Tab Thảo luận trong trang làm bài")],
+    "submissions": [
+        ("list", "Trang Bài nộp của tôi", ["sub.*"]),
+        ("tab", "Tab Bài nộp trong trang làm bài", ["wssub.*"]),
+    ],
+    "rankings": [
+        ("header", "Đầu trang & các tab tuần / tháng", ["rank.eyebrow", "rank.title", "rank.week", "rank.month", "rank.all", "rank.h.*",
+                                                      "rank.learners", "rank.scored", "rank.countLine", "rank.since"]),
+        ("rules", "Cách tính điểm", ["rank.rule", "rank.how", "rank.timeRule", "rank.revealRule", "rank.tieRule", "rank.staffNote",
+                                     "rank.earn*", "rank.perProblem", "rank.pts"]),
+        ("podium", "Top 3 (bục vinh danh)", ["rank.winners", "rank.place*", "rank.podium.*"]),
+        ("me", "Thứ hạng của tôi & thông báo", ["rank.noPoints", "rank.guest", "rank.youLead", "rank.gap", "rank.solveCta",
+                                                "rank.notRanked", "rank.empty", "rank.weekEmpty"]),
+        ("table", "Bảng xếp hạng (cột, dòng)", ["rank.*"]),
+    ],
+    "discuss": [
+        ("list", "Danh sách bài viết & bộ lọc", ["discuss.eyebrow", "discuss.title", "discuss.new", "discuss.search", "discuss.all",
+                                                "discuss.announcement", "discuss.bug", "discuss.idea", "discuss.problem", "discuss.empty",
+                                                "discuss.instructor", "discuss.securityNote"]),
+        ("compose", "Viết bài mới", ["discuss.createError", "discuss.newPost", "discuss.close", "discuss.*Ph", "discuss.topic*"]),
+        ("comments", "Bình luận", ["discuss.comment*", "discuss.deleteComment"]),
+        ("locked", "Thảo luận của bài tập (khóa đến khi giải xong)", ["discuss.*"]),
+        ("tab", "Tab Thảo luận trong trang làm bài", ["wsdisc.*"]),
+    ],
     "pricing": [
-        ("store", "Trang Bảng giá"),
-        ("plans", "Trang Bảng giá · các gói"),
-        ("cmp", "Trang Bảng giá · bảng so sánh"),
-        ("faq", "Trang Bảng giá · câu hỏi thường gặp"),
-        ("pay", "Hộp thoại thanh toán"),
+        ("hero", "Đầu trang & lời kêu gọi", ["store.eyebrow", "store.title", "store.subtitle", "store.readyTitle", "store.readySubtitle",
+                                            "store.startFree", "plans.headline*", "plans.sub"]),
+        ("plans", "Chọn gói & thời hạn", ["store.free", "store.forever", "store.current", "store.individual", "store.student", "store.month*",
+                                          "store.perMonth", "store.best", "store.soon", "store.studentNote", "store.pickPlan", "store.save",
+                                          "store.*total", "store.billedMonthly", "store.includes", "store.cardTitle", "store.checkoutSoon",
+                                          "store.contactToUpgrade", "store.footnote*", "plans.current*", "plans.extend*", "plans.from",
+                                          "plans.oneMonth", "plans.noDiscount", "plans.oneTime", "plans.pickFirst", "plans.keepFree"]),
+        ("benefits", "Quyền lợi từng gói", ["store.f.*", "store.everything", "store.included", "store.notIncluded"]),
+        ("compare", "Bảng so sánh Free / Premium", ["cmp.*", "plans.compareTitle", "plans.bothInclude", "plans.included*", "plans.tab.*"]),
+        ("access", "Nội dung trong từng gói", ["store.access.*", "store.*"]),
+        ("trust", "Khối 'Thanh toán đơn giản' & Zalo", ["plans.*"]),
+        ("faq", "Câu hỏi thường gặp", ["faq.*"]),
+        ("pay-form", "Thanh toán · bước 1: thông tin đăng ký", ["pay.title", "pay.back", "pay.close", "pay.formTitle", "pay.f.*", "pay.pickBank*",
+                                                               "pay.proof*", "pay.next", "pay.cta", "pay.footnote"]),
+        ("pay-otp", "Thanh toán · xác thực email trường", ["pay.otp.*"]),
+        ("pay-transfer", "Thanh toán · bước 2: chuyển khoản & cảm ơn", ["pay.qrAlt", "pay.noQr", "pay.scan", "pay.bank", "pay.account*",
+                                                                       "pay.amount", "pay.memo*", "pay.expires", "pay.done", "pay.copy*",
+                                                                       "pay.thanks*", "pay.banner.*"]),
+        ("pay-zalo", "Thanh toán · tư vấn Zalo", ["pay.zalo.*"]),
+        ("pay-errors", "Thanh toán · thông báo lỗi", ["pay.*"]),
     ],
 }
 FAQ_QA = re.compile(r"^faq\.([qa])(\d+)$")
@@ -191,37 +240,58 @@ def course_to_strings(doc: dict[str, Any]) -> tuple[dict[str, str], dict[str, st
 
 
 # --------------------------------------------------------------------------- UI pages
-def ui_page_doc(page: str, en: dict[str, str], vi: dict[str, str]) -> dict[str, Any]:
-    strings = []
-    faq: dict[int, dict[str, str]] = {}
-    for prefix, label in UI_PAGES[page]:
-        for key in [k for k in en if k.split(".", 1)[0] == prefix]:
-            m = FAQ_QA.match(key)
-            if m:
-                item = faq.setdefault(int(m.group(2)), {})
-                item["question" if m.group(1) == "q" else "answer"] = en[key]
-                item["questionVi" if m.group(1) == "q" else "answerVi"] = vi.get(key, "")
-                continue
-            where = label + (" · giữ dấu | để ngăn cách" if "|" in en[key] else "")
-            strings.append(
-                {
-                    "_key": key.replace(".", "_"),
-                    "_type": "uiString",
-                    "key": key,
-                    "where": where,
-                    "placeholders": placeholders(en[key]),
-                    "en": en[key],
-                    "vi": vi.get(key, ""),
-                }
-            )
-    doc: dict[str, Any] = {"_id": UI_PREFIX + page, "_type": "uiPage", "page": page, "strings": strings}
-    if page == "pricing":
-        doc["faq"] = [{"_key": f"faq{n}", "_type": "faqItem", **faq[n]} for n in sorted(faq)]
-    return doc
+def section_of(page: str, key: str) -> str | None:
+    for sid, _title, patterns in UI_SECTIONS[page]:
+        if any(fnmatchcase(key, pat) for pat in patterns):
+            return sid
+    return None
+
+
+def ui_section_docs(page: str, en: dict[str, str], vi: dict[str, str]) -> list[dict[str, Any]]:
+    """Các document uiSection của một trang (thứ tự = thứ tự trong UI_SECTIONS)."""
+    sections = {sid: {"title": title, "strings": [], "faq": {}} for sid, title, _ in UI_SECTIONS[page]}
+    for key in en:
+        sid = section_of(page, key)
+        if sid is None:
+            continue
+        m = FAQ_QA.match(key)
+        if m:
+            item = sections[sid]["faq"].setdefault(int(m.group(2)), {})
+            item["question" if m.group(1) == "q" else "answer"] = en[key]
+            item["questionVi" if m.group(1) == "q" else "answerVi"] = vi.get(key, "")
+            continue
+        sections[sid]["strings"].append(
+            {
+                "_key": key.replace(".", "_"),
+                "_type": "uiString",
+                "key": key,
+                "note": "Giữ dấu | để ngăn cách các mục" if "|" in en[key] else "",
+                "placeholders": placeholders(en[key]),
+                "en": en[key],
+                "vi": vi.get(key, ""),
+            }
+        )
+    docs = []
+    for order, (sid, sec) in enumerate(sections.items()):
+        if not sec["strings"] and not sec["faq"]:
+            continue
+        doc: dict[str, Any] = {
+            "_id": f"{UI_PREFIX}{page}-{sid}",
+            "_type": "uiSection",
+            "page": page,
+            "section": sid,
+            "title": sec["title"],
+            "order": order,
+            "strings": sec["strings"],
+        }
+        if sec["faq"]:
+            doc["faq"] = [{"_key": f"faq{n}", "_type": "faqItem", **sec["faq"][n]} for n in sorted(sec["faq"])]
+        docs.append(doc)
+    return docs
 
 
 def ui_page_to_strings(doc: dict[str, Any]) -> tuple[dict[str, str], dict[str, str]]:
-    """Document trang -> key i18n (EN, VI). Bỏ ô trống và ô sai biến {x} (web dùng chữ mặc định)."""
+    """Document uiSection -> key i18n (EN, VI). Bỏ ô trống và ô sai biến {x} (web dùng chữ mặc định)."""
     en: dict[str, str] = {}
     vi: dict[str, str] = {}
     for s in doc.get("strings") or []:

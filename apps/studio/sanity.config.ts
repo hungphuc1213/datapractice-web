@@ -1,7 +1,6 @@
 // apps/studio/sanity.config.ts — Studio của LYDATA (architecture.md §12).
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
-import { visionTool } from "@sanity/vision";
 import { LOCKED_TYPES, schemaTypes } from "./schemaTypes";
 import { structure } from "./structure";
 
@@ -11,11 +10,8 @@ export default defineConfig({
   projectId: "1tukyhzu",
   dataset: "production",
 
-  plugins: [
-    structureTool({ structure }),
-    // Vision: chạy thử truy vấn GROQ (cho người kỹ thuật). Người sửa nội dung không cần dùng.
-    visionTool({ defaultApiVersion: "2025-01-01" }),
-  ],
+  // Chỉ một công cụ (Structure) để giao diện gọn. Tìm nhanh: Ctrl+K rồi gõ vài chữ đang thấy trên web.
+  plugins: [structureTool({ structure, title: "Nội dung" })],
 
   schema: {
     types: schemaTypes,

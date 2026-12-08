@@ -162,10 +162,10 @@ export const quiz = defineType({
   ],
   orderings: [{ title: "Thứ tự", name: "order", by: [{ field: "order", direction: "asc" }] }],
   preview: {
-    select: { titleVi: "titleVi", title: "title", slug: "slug", questions: "questions" },
-    prepare: ({ titleVi, title, slug, questions }) => ({
-      title: titleVi || title || slug,
-      subtitle: `${slug} · ${(questions ?? []).length} câu`,
+    select: { titleVi: "titleVi", title: "title", slug: "slug", questions: "questions", order: "order" },
+    prepare: ({ titleVi, title, slug, questions, order }) => ({
+      title: `📝 Quiz ${typeof order === "number" ? order + 1 : ""}: ${titleVi || title || slug}`,
+      subtitle: `${(questions ?? []).length} câu hỏi`,
     }),
   },
 });

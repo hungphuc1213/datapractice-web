@@ -14,11 +14,11 @@ export const COURSES: { key: string; title: string }[] = [
   { key: "story", title: "Data Storytelling" },
 ];
 
-/** Trang có chữ giao diện sửa được (document uiPage, ID ui-<key>). */
+/** Trang có chữ giao diện sửa được; mỗi trang gồm nhiều mục (document uiSection, page = key). */
 export const UI_PAGES: { key: string; title: string }[] = [
   { key: "courses", title: "Trang Khóa học" },
   { key: "submissions", title: "Bài nộp" },
   { key: "rankings", title: "Xếp hạng" },
   { key: "discuss", title: "Thảo luận" },
-  { key: "pricing", title: "Bảng giá & FAQ" },
+  { key: "pricing", title: "Bảng giá & thanh toán" },
 ];

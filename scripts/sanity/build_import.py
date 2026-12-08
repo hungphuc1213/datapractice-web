@@ -1,8 +1,9 @@
 # scripts/sanity/build_import.py
-"""Sinh build/sanity-import.ndjson từ Git: chủ đề + lý thuyết, quiz, 12 khóa, chữ giao diện 5 trang.
+"""Sinh build/sanity-import.ndjson từ Git: chủ đề + lý thuyết, quiz, 12 khóa, chữ giao diện 5 trang (chia mục).
 
     python scripts/sanity/build_import.py            # ghi build/sanity-import.ndjson + in thống kê
     python scripts/sanity/build_import.py --check    # chỉ kiểm tra, không ghi file
+    python scripts/sanity/build_import.py --types uiSection --out build/sanity-ui.ndjson   # chỉ chữ giao diện
 
 Rồi nạp vào Sanity (từ apps/studio, đã `npx sanity login`):
     npx sanity dataset import ../../build/sanity-import.ndjson production --replace
@@ -26,7 +27,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "packages" / "grader")]
 
-from content_map import UI_PAGES, course_doc, quiz_doc, topic_doc, ui_page_doc  # noqa: E402
+from content_map import UI_PAGES, course_doc, quiz_doc, topic_doc, ui_section_docs  # noqa: E402
 from grader.lessons import load_topic_learning  # noqa: E402
 
 COURSE_KEYS = ["foundations", "excel", "sql", "pyb", "pyi", "python", "stats", "git", "ct", "kpi", "viz", "story"]
@@ -51,7 +52,8 @@ def build() -> list[dict]:
             docs.append(quiz_doc(quiz.model_dump(mode="json"), topic, order))
     en, vi = load_i18n()
     docs += [course_doc(k, en, vi) for k in COURSE_KEYS]
-    docs += [ui_page_doc(page, en, vi) for page in UI_PAGES]
+    for page in UI_PAGES:
+        docs += ui_section_docs(page, en, vi)
     return docs
 
 
@@ -59,9 +61,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument("--check", action="store_true", help="không ghi file")
     ap.add_argument("--out", default=str(ROOT / "build" / "sanity-import.ndjson"))
+    ap.add_argument("--types", default="", help="chỉ ghi các loại này, vd. uiSection (mặc định: tất cả)")
     args = ap.parse_args()
 
     docs = build()
+    if args.types:
+        keep = set(args.types.split(","))
+        docs = [d for d in docs if d["_type"] in keep]
     ids = [d["_id"] for d in docs]
     if len(set(ids)) != len(ids):
         print("LỖI: trùng _id", file=sys.stderr)
@@ -71,8 +77,8 @@ def main() -> int:
         counts[d["_type"]] = counts.get(d["_type"], 0) + 1
     print("Số document:", ", ".join(f"{t}={n}" for t, n in counts.items()), f"(tổng {len(docs)})")
     for d in docs:
-        if d["_type"] == "uiPage":
-            print(f"  ui-{d['page']}: {len(d['strings'])} dòng chữ" + (f", {len(d['faq'])} câu FAQ" if "faq" in d else ""))
+        if d["_type"] == "uiSection":
+            print(f"  {d['_id']}: {d['title']} ({len(d['strings'])} dòng" + (f", {len(d['faq'])} câu FAQ" if "faq" in d else "") + ")")
     if not args.check:
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)
