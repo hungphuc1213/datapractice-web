@@ -2,13 +2,14 @@
 "use client";
 
 import { I18nProvider } from "@/lib/i18n";
+import type { UiOverrides } from "@/lib/sanity";
 import { ThemeProvider } from "@/lib/theme";
 import { GateProvider } from "./AccessGate";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children, ui }: { children: React.ReactNode; ui?: UiOverrides }) {
   return (
     <ThemeProvider>
-      <I18nProvider>
+      <I18nProvider overrides={ui}>
         <GateProvider>{children}</GateProvider>
       </I18nProvider>
     </ThemeProvider>

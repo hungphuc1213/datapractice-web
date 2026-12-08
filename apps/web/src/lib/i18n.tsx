@@ -3,13 +3,14 @@
 // the API from the Accept-Language header (lib/api/client.ts); tables, columns and data stay English.
 "use client";
 
-import { createContext, Fragment, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { EN_EXTRA, VI_EXTRA } from "./i18n-extra";
 import { EN_AUDIT, VI_AUDIT } from "./i18n-audit";
 import { EN_REVIEW, VI_REVIEW } from "./i18n-review";
 import { EN_LEARN, VI_LEARN } from "./i18n-learning";
 
 import { DEFAULT_LANG, LANG_STORAGE_KEY as STORAGE_KEY, type Lang } from "./lang";
+import type { FaqItem, UiOverrides } from "./sanity";
 
 export type { Lang };
 export { storedLang } from "./lang";
@@ -180,12 +181,30 @@ const VI_BASE: Record<keyof typeof EN_BASE, string> = {
 };
 
 const VI: Record<Key, string> = { ...VI_BASE, ...VI_EXTRA, ...VI_LEARN, ...VI_AUDIT, ...VI_REVIEW };
-const DICT: Record<Lang, Record<Key, string>> = { en: EN, vi: VI };
 
-type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Record<string, string | number>) => string };
-const I18nContext = createContext<Ctx>({ lang: DEFAULT_LANG, setLang: () => undefined, t: (k) => VI[k] ?? EN[k] });
+type Ctx = {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: (k: Key, vars?: Record<string, string | number>) => string;
+  /** FAQ của trang Bảng giá sửa trên Sanity; [] = dùng câu hỏi mặc định trong code. */
+  faq: FaqItem[];
+};
+const I18nContext = createContext<Ctx>({ lang: DEFAULT_LANG, setLang: () => undefined, t: (k) => VI[k] ?? EN[k], faq: [] });
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
+/** Chữ từ Sanity ghi đè chữ mặc định, chỉ với key có trong code (key lạ bị bỏ qua). */
+function withOverrides(base: Record<Key, string>, extra: Record<string, string> | undefined): Record<Key, string> {
+  if (!extra) return base;
+  const out = { ...base };
+  for (const [k, v] of Object.entries(extra)) if (k in base && v) out[k as Key] = v;
+  return out;
+}
+
+export function I18nProvider({ children, overrides }: { children: React.ReactNode; overrides?: UiOverrides }) {
+  const dict = useMemo<Record<Lang, Record<Key, string>>>(
+    () => ({ en: withOverrides(EN, overrides?.en), vi: withOverrides(VI, overrides?.vi) }),
+    [overrides],
+  );
+  const faq = overrides?.faq ?? [];
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
   // Bumped when the learner switches language: the page remounts, so every component fetches its
   // data again in the new language (problem titles, statements, editorials come from the API).
@@ -214,14 +233,14 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
   const t = useCallback(
     (k: Key, vars?: Record<string, string | number>) => {
-      let s: string = DICT[lang][k] ?? EN[k];
+      let s: string = dict[lang][k] ?? dict.en[k] ?? EN[k];
       for (const [name, v] of Object.entries(vars ?? {})) s = s.replace(`{${name}}`, String(v));
       return s;
     },
-    [lang],
+    [lang, dict],
   );
   return (
-    <I18nContext.Provider value={{ lang, setLang, t }}>
+    <I18nContext.Provider value={{ lang, setLang, t, faq }}>
       <Fragment key={version}>{children}</Fragment>
     </I18nContext.Provider>
   );
