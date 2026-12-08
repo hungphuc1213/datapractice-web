@@ -24,6 +24,7 @@ flowchart LR
 
 Nguyên tắc cốt lõi:
 - `problems/` (Git) là **source of truth** cho topic và đề. DB và bucket chỉ là bản build từ Git.
+  Ngoại lệ (quyết định 2026-12-08, §12): khi `CONTENT_SOURCE=sanity`, **chữ** của topic (title, description), lesson và quiz lấy từ Sanity; Git vẫn là nguồn của đề, dataset, test, solution.
 - SQL chạy trên **PostgreSQL 16** (đề, lời giải mẫu, sandbox và Run trên web cùng một dialect).
 - Nội dung học viên nhìn thấy **song ngữ EN/VI** (quyết định 2026-11-17, thay quy tắc "chỉ tiếng Anh"): tiếng Anh là bản gốc, tiếng Việt là bản dịch đi kèm (UI, title, statement, editorial, insight, ghi chú lỗi, lý do của từng test). Tên bảng, tên cột, dữ liệu và code luôn tiếng Anh. Tài liệu nội bộ có thể tiếng Việt.
 - **API không bao giờ chạm tới hidden data / expected / file `solution.*` dùng để chấm.** Chỉ worker đọc bucket `practice-grading`. Ngoại lệ có chủ đích: `editorial.md` / `editorial.vi.md` (lời giải + giải thích viết cho học viên, §3) được sync vào DB và trả qua `GET /problems/{slug}/editorial`.
@@ -420,3 +421,27 @@ Env vars chính:
 6. **Tối ưu container**: 1 container/test đơn giản, đúng TLE/MLE; nếu tải cao cân nhắc pool container hoặc 1 container/submission với limit per-test.
 7. ~~Hiện test hidden cho học viên~~ — **đã chốt (2026-11-17)**: hiện tên + Đạt/Không đạt + lý do không chứa dữ liệu; giữ kín input/expected/output.
 8. ~~Hàm HyperFormula chưa hỗ trợ~~ — **đã chốt (2026-11-18, phương án B): chuyển sang Univer 1.5.2** cho cả web và chấm (§3.1, §7). Còn phải đo trên máy dev: thời gian khởi động Univer trong sandbox (overhead 5 s) và RAM (512 MB).
+
+## 12. Nội dung biên tập trên Sanity (quyết định 2026-12-08)
+
+Mục tiêu: người vận hành sửa chữ mà không đụng code. Sanity project `1tukyhzu`, dataset `production` (**public**, gói Free).
+
+**Nằm trên Sanity** (song ngữ EN/VI):
+- `topicContent`: title, description, `lessonMd` (Markdown, giữ nguyên renderer hiện tại). ID `private.topic.<slug>`.
+- `quiz`: câu trắc nghiệm (`options[].isCorrect`, đúng 1) và câu sắp xếp (`items` theo thứ tự đúng, `code`). ID `private.quiz.<slug>`.
+- `course`: title, tagline, description, short, skills của 12 khóa (thay key `course.<key>.*`). ID `course-<key>`.
+- `uiPage`: chữ giao diện của trang Khóa học, Bài nộp, Xếp hạng, Thảo luận, Bảng giá (+ FAQ). ID `ui-<page>`.
+
+**Không** nằm trên Sanity: đề bài, dataset, test, solution, checker, số tiền gói (`payments.PLANS`), quyền Free/Premium, chữ chức năng (nút, lỗi, verdict, chẩn đoán).
+
+Bảo mật: dataset public ⇒ lesson/quiz (nội dung Premium, đáp án) dùng ID có dấu chấm (`private.*`), Sanity chỉ trả cho request có token. Chỉ API đọc bằng `SANITY_READ_TOKEN` (Viewer). Web không giữ token, chỉ đọc `course` + `uiPage`. Không upload ảnh bài học lên Sanity (asset luôn public); ảnh vẫn ở `apps/web/public/lessons/`.
+
+Luồng:
+- Lesson/quiz/topic: Publish → webhook (ký bằng `SANITY_WEBHOOK_SECRET`) → API `POST /api/internal/sanity/webhook` → đọc Sanity → validate (như `grader.lessons`) → ghi `topics` (title, description, lesson_md*) và `quizzes` trong 1 transaction. Không hợp lệ ⇒ không ghi, log lỗi. Lệnh đồng bộ toàn bộ: `scripts/sync_sanity.cmd`; deploy cũng chạy đồng bộ toàn bộ.
+- `sync_problems.py` khi `CONTENT_SOURCE=sanity`: không ghi title/description topic, lesson, quiz.
+- Chữ UI: web (server) đọc Sanity, tag `sanity`, revalidate 3600s; webhook → `POST /revalidate/sanity` (ngoài `/api` vì `/api/*` proxy sang FastAPI) → `revalidateTag`. Chữ trống hoặc sai biến `{x}` ⇒ dùng chữ mặc định trong `lib/i18n*.ts`. Công tắc `UI_TEXT_SOURCE=sanity|off`.
+- Không đổi schema DB.
+
+Studio: `apps/studio` (app riêng, deploy lên hosting của Sanity; không nhúng vào `apps/web` để giữ Next 14 / React 18). Migrate: `scripts/sanity/migrate.mjs` (idempotent, `--dry-run`), kiểm hai chiều Sanity → YAML/MD khớp Git trước khi bật `CONTENT_SOURCE=sanity`.
+
+Rollback: History của document trong Studio; `CONTENT_SOURCE=git` + `update_content.cmd`; `UI_TEXT_SOURCE=off`; `git revert`.
