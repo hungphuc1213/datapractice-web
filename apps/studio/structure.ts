@@ -42,7 +42,14 @@ export const structure: StructureResolver = (S) =>
                             { field: "_type", direction: "desc" }, // topicContent trước quiz
                             { field: "order", direction: "asc" },
                           ])
-                          .initialValueTemplates([]),
+                          .initialValueTemplates([])
+                          // Danh sách trộn 2 loại: phải nói rõ loại khi mở, nếu không Studio mở bài lý thuyết
+                          // bằng khuôn của quiz ("Unknown fields found"). ID cố định nên suy ra loại từ ID.
+                          .child((docId: string) =>
+                            S.document()
+                              .documentId(docId)
+                              .schemaType(docId.replace(/^drafts\./, "").startsWith("private.topic.") ? "topicContent" : "quiz"),
+                          ),
                       ),
                   ),
               ),
