@@ -30,22 +30,38 @@ export function CodeEditor({ value, onChange, language, onRun, onSubmit, onReady
     submitRef.current = onSubmit;
   }, [onRun, onSubmit]);
 
-  // Dark editor that matches the ink card around it, with brand rose/violet accents.
+  // Dark editor that matches the ink card around it. Palette (UI review 2026-12-08, "Palenight"-style, shared with
+  // the lesson code blocks via globals.css .tok-*): violet keywords, blue functions, green strings, orange
+  // numbers, yellow types, and a dim italic grey reserved for comments only. Monaco's SQL grammar tags word
+  // operators (UNION, JOIN, AND, NOT, IN, IS, NULL…) as `operator.sql`: they get the keyword colour so they never
+  // look like comments.
   const beforeMount: BeforeMount = (monaco) => {
     monaco.editor.defineTheme("practice-dark", {
       base: "vs-dark",
       inherit: true,
       rules: [
-        { token: "keyword", foreground: "e88aa0", fontStyle: "bold" },
-        { token: "string", foreground: "a5d6a7" },
-        { token: "number", foreground: "f2cc60" },
-        { token: "comment", foreground: "6e7681", fontStyle: "italic" },
-        { token: "operator", foreground: "d2a8ff" },
+        { token: "", foreground: "e4e4e7" },
+        { token: "identifier", foreground: "e4e4e7" },
+        { token: "keyword", foreground: "c792ea", fontStyle: "bold" },
+        { token: "operator.sql", foreground: "c792ea", fontStyle: "bold" },
+        { token: "predefined", foreground: "82aaff" },
+        { token: "predefined.sql", foreground: "82aaff" },
+        { token: "type", foreground: "ffcb6b" },
+        { token: "string", foreground: "c3e88d" },
+        { token: "string.sql", foreground: "c3e88d" },
+        { token: "string.escape", foreground: "89ddff" },
+        { token: "number", foreground: "f78c6c" },
+        { token: "constant", foreground: "f78c6c" },
+        { token: "operator", foreground: "89ddff" },
+        { token: "delimiter", foreground: "a6accd" },
+        { token: "variable", foreground: "f07178" },
+        { token: "comment", foreground: "7a7f8c", fontStyle: "italic" },
       ],
       colors: {
         "editor.background": "#1f1f24",
         "editor.lineHighlightBackground": "#2a2a30",
-        "editorLineNumber.foreground": "#4b4b55",
+        "editorLineNumber.foreground": "#55555f",
+        "editor.foreground": "#e4e4e7",
         "editorLineNumber.activeForeground": "#c9a3f2",
         "editorCursor.foreground": "#b98be8",
         "editor.selectionBackground": "#8054b355",

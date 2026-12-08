@@ -1,6 +1,6 @@
 # Hàm tổng hợp & hàm có sẵn
 
-Dữ liệu thô hiếm khi trả lời được câu hỏi kinh doanh; số liệu tổng hợp mới làm được. Bài này gồm: hàm tổng hợp (aggregate), `GROUP BY` / `HAVING`, logic điều kiện với `CASE`, và các hàm có sẵn cho chuỗi, số, ngày tháng để biến cột lộn xộn thành chỉ số sạch.
+Dữ liệu thô hiếm khi trả lời trực tiếp câu hỏi kinh doanh; chính các số liệu tổng hợp mới làm được điều đó. Bài học này gồm: hàm tổng hợp (aggregate), `GROUP BY` / `HAVING`, logic điều kiện với `CASE`, và các hàm có sẵn cho chuỗi, số, ngày tháng để biến các cột dữ liệu chưa sạch thành chỉ số đáng tin cậy.
 
 Bảng ví dụ `trips`:
 
@@ -30,7 +30,7 @@ SELECT COUNT(*)          AS trips,        -- 5
 FROM trips;
 ```
 
-**Bẫy:** `AVG` bỏ qua NULL. Nếu đề nói "fare thiếu tính là 0" thì viết `AVG(COALESCE(fare, 0))` (= 69).
+**Bẫy NULL:** `AVG` bỏ qua NULL. Nếu đề nói "fare thiếu tính là 0" thì viết `AVG(COALESCE(fare, 0))` (= 69).
 
 **Bẫy chia số nguyên:** trong PostgreSQL `7 / 2 = 3`. Ép kiểu trước: `7::numeric / 2 = 3.5`, hoặc `1.0 * a / b`.
 
@@ -54,7 +54,7 @@ ORDER BY city, tier;
 | Hanoi | bike | 1 | 35 |
 | Hanoi | car | 1 | 120 |
 
-Quy tắc: mỗi cột trong SELECT hoặc nằm trong `GROUP BY`, hoặc nằm trong một hàm tổng hợp.
+**Quy tắc:** mỗi cột trong SELECT phải nằm trong `GROUP BY` hoặc nằm trong một hàm tổng hợp.
 
 ## 3. WHERE và HAVING
 
@@ -83,9 +83,9 @@ SELECT trip_id, distance_km,
 FROM trips;
 ```
 
-- Điều kiện được xét **từ trên xuống**; điều kiện đúng đầu tiên thắng, nên xếp các khoảng từ nhỏ đến lớn.
+- Điều kiện được xét **từ trên xuống**; nhánh đúng đầu tiên được chọn, nên hãy xếp các khoảng từ nhỏ đến lớn.
 - Không có `ELSE` thì dòng không khớp nhận NULL.
-- Cẩn thận ranh giới: 5 km là "short" hay "medium"? Làm theo đề (`<` hay `<=`).
+- Cẩn thận với giá trị biên: 5 km là "short" hay "medium"? Hãy làm đúng theo đề (`<` hay `<=`).
 
 ### Tổng hợp có điều kiện (pivot)
 
@@ -135,7 +135,7 @@ FROM trips GROUP BY city;   -- ra NULL thay vì lỗi chia cho 0
 |---|---|---|
 | `DATE_TRUNC('month', ts)` | 2026-03-17 10:00 | 2026-03-01 00:00 |
 | `EXTRACT(HOUR FROM ts)` | 08:10 | 8 |
-| `EXTRACT(DOW FROM ts)` | Chủ nhật | 0 (Chủ nhật) … 6 (thứ Bảy) |
+| `EXTRACT(DOW FROM ts)` | Chủ nhật | 0 (Chủ nhật) … 6 (Thứ Bảy) |
 | `ts::date` | 2026-03-01 08:10 | 2026-03-01 |
 | `TO_CHAR(ts, 'YYYY-MM')` | | `'2026-03'` |
 | `ts + INTERVAL '7 days'` | | một tuần sau |
@@ -151,7 +151,7 @@ ORDER BY 1;
 
 `GROUP BY 1` nghĩa là "gom theo cột thứ nhất trong SELECT".
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - `COUNT(*)` hay `COUNT(col)`? NULL có được đếm không?
 - Đã tránh chia số nguyên (ép sang numeric)?

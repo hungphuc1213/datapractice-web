@@ -88,22 +88,22 @@ const EN: Table = {
 
 const VI: Table = {
   hidden_edge_cases: {
-    sql: "Câu truy vấn đạt Test case 1-3 nhưng không đạt bài kiểm tra ẩn (dữ liệu mới, giữ kín). Kiểm tra xem có chép cứng giá trị từ dữ liệu công khai không, rồi xem các trường hợp biên:",
-    python: "Code đạt Test case 1-3 nhưng không đạt bài kiểm tra ẩn (dữ liệu mới, giữ kín). Kiểm tra xem có chép cứng giá trị từ dữ liệu công khai không, rồi xem các trường hợp biên:",
+    sql: "Câu truy vấn đạt Test case 1-3 nhưng chưa đạt test ẩn (dữ liệu mới, không công khai). Kiểm tra xem bạn có hard-code giá trị từ dữ liệu công khai không, rồi rà soát các edge case:",
+    python: "Code đạt Test case 1-3 nhưng chưa đạt test ẩn (dữ liệu mới, không công khai). Kiểm tra xem bạn có hard-code giá trị từ dữ liệu công khai không, rồi rà soát các edge case:",
   },
   nulls: {
     sql: "Giá trị NULL: COUNT(col) khác COUNT(*), NOT IN gặp NULL, NULL trong điều kiện WHERE / JOIN.",
     python: "Giá trị thiếu: NaN trong sum / mean / count (count() bỏ qua NaN, size() thì không), so sánh với NaN luôn ra False, khóa merge có NaN.",
   },
   ties_boundaries: {
-    sql: "Bằng nhau và biên: >= khác >, BETWEEN lấy cả hai đầu, RANK khác ROW_NUMBER.",
-    python: "Bằng nhau và biên: >= khác >, between(..., inclusive=...), rank(method='min' / 'dense' / 'first').",
+    sql: "Giá trị bằng nhau và giá trị biên: >= khác >, BETWEEN lấy cả hai đầu, RANK khác ROW_NUMBER.",
+    python: "Giá trị bằng nhau và giá trị biên: >= khác >, between(..., inclusive=...), rank(method='min' / 'dense' / 'first').",
   },
   empty_groups: {
     sql: "Nhóm hoặc dòng không có dữ liệu khớp: dùng LEFT JOIN + COALESCE(..., 0) thay cho INNER JOIN.",
     python: "Nhóm hoặc dòng không có dữ liệu khớp: merge(how='left') + fillna(0), hoặc reindex đủ mọi nhóm.",
   },
-  hardcoding: { sql: "Không gán cứng các giá trị (id, ngày, tên) nhìn thấy trong dữ liệu mẫu." },
+  hardcoding: { sql: "Không hard-code các giá trị (id, ngày, tên) nhìn thấy trong dữ liệu mẫu." },
   column_order: {
     sql: "Đúng cột nhưng sai thứ tự. Thứ tự đúng: {cols}.",
     python: "Đúng cột nhưng sai thứ tự. Thứ tự đúng: {cols}. Chọn lại bằng df[[...]].",
@@ -198,11 +198,11 @@ const EXCEL_EN: Record<string, string> = {
 
 const EXCEL_VI: Record<string, string> = {
   hidden_edge_cases:
-    "Công thức của bạn qua Test case 1-3 nhưng trượt bài kiểm tra ẩn (dữ liệu mới, không công khai). Đảm bảo không gõ tay giá trị nào lấy từ dữ liệu mẫu, rồi kiểm tra các trường hợp biên:",
+    "Công thức của bạn đạt Test case 1-3 nhưng chưa đạt test ẩn (dữ liệu mới, không công khai). Đảm bảo không gõ tay (hard-code) giá trị nào lấy từ dữ liệu mẫu, rồi rà soát các edge case:",
   nulls: 'Ô trống: COUNT bỏ qua chữ và ô trống, COUNTA đếm cả chữ, AVERAGE bỏ qua ô trống; so sánh với "" để kiểm tra ô rỗng.',
-  ties_boundaries: 'Bằng nhau và biên: ">=" khác ">" trong điều kiện, hai đầu của khoảng ngày, các giá trị bằng nhau.',
+  ties_boundaries: 'Giá trị bằng nhau và giá trị biên: ">=" khác ">" trong điều kiện, hai đầu của khoảng ngày, các giá trị bằng nhau.',
   empty_groups: "Nhóm không có dòng nào: SUMIFS / COUNTIFS trả về 0, AVERAGEIFS trả về #DIV/0! (bọc bằng IFERROR).",
-  hardcoding: "Không gõ tay giá trị (tổng, tên, ngày) nhìn thấy trong dữ liệu mẫu: hãy tham chiếu tới các sheet dữ liệu.",
+  hardcoding: "Không gõ tay (hard-code) giá trị (tổng, tên, ngày) nhìn thấy trong dữ liệu mẫu: hãy tham chiếu tới các sheet dữ liệu.",
   column_order: "Đúng cột nhưng sai thứ tự. Thứ tự đúng: {cols}.",
   columns: "Kiểm tra các cột của bảng đáp án ({detail}).",
   duplicates: "Đáp án bị trùng dòng ({n_act} dòng, cần {n_exp}). Dùng UNIQUE hoặc kiểm tra lại điều kiện.",
@@ -266,11 +266,11 @@ const PYFUNC_EN: Record<string, string> = {
 };
 
 const PYFUNC_VI: Record<string, string> = {
-  hidden_edge_cases: "Hàm đạt Test case 1-3 nhưng không đạt bài kiểm tra ẩn (dữ liệu mới, giữ kín). Kiểm tra xem có chép cứng giá trị từ dữ liệu công khai không, rồi xem các trường hợp biên:",
+  hidden_edge_cases: "Hàm đạt Test case 1-3 nhưng chưa đạt test ẩn (dữ liệu mới, không công khai). Kiểm tra xem bạn có hard-code giá trị từ dữ liệu công khai không, rồi rà soát các edge case:",
   nulls: "Giá trị thiếu: đối số có thể chứa None. Bỏ qua hoặc xử lý theo đề trước khi cộng, so sánh hay gọi phương thức chuỗi.",
-  ties_boundaries: "Trường hợp biên: >= hay >, phần tử đầu / cuối, và khi hai giá trị bằng nhau.",
+  ties_boundaries: "Edge case: >= hay >, phần tử đầu / cuối, và khi hai giá trị bằng nhau.",
   empty_groups: "Đầu vào rỗng: list rỗng, nhóm không có phần tử, hoặc chia cho 0. Trả về đúng giá trị đề yêu cầu cho trường hợp đó.",
-  hardcoding: "Không chép cứng giá trị (tên, tổng, vị trí) thấy trong dữ liệu mẫu.",
+  hardcoding: "Không hard-code giá trị (tên, tổng, vị trí) thấy trong dữ liệu mẫu.",
   column_order: "Đúng các khóa nhưng sai thứ tự. Thứ tự đúng: {cols}. Tạo dict / tuple theo đúng thứ tự đó.",
   columns: "Kiểm tra giá trị trả về ({detail}). Dùng đúng các khóa, hoặc đúng dạng (một số, một list, một dict) mà đề yêu cầu.",
   duplicates: "Kết quả có phần tử trùng ({n_act} phần tử, cần {n_exp}). Có thể một phần tử bị thêm hai lần, hoặc thiếu set / phép kiểm tra `if x not in ...`.",
@@ -287,7 +287,7 @@ const PYFUNC_VI: Record<string, string> = {
   column_text_format: "`{col}` chỉ khác chữ hoa thường hoặc khoảng trắng. Dùng .strip() / .lower() / .title() như đề yêu cầu.",
   column_text: "`{col}` có chữ khác. Kiểm tra đúng các nhãn đề yêu cầu.",
   column_other: "`{col}` có kiểu khác với yêu cầu: số hay chữ (\"155\" không phải 155), hoặc True/False hay chữ. Chuyển kiểu bằng int(), float() hoặc str().",
-  values: "Một số giá trị khác với kết quả mong đợi. So kết quả của bạn với ví dụ từng phần tử.",
+  values: "Một số giá trị khác với kết quả mong đợi. So sánh kết quả của bạn với ví dụ từng phần tử.",
 };
 
 
@@ -316,7 +316,7 @@ const GIT_EN: Record<string, string> = {
 };
 
 const GIT_VI: Record<string, string> = {
-  hidden_edge_cases: "Các lệnh đạt Test case 1-3 nhưng không đạt bài kiểm tra ẩn (một repository xuất phát khác). Đảm bảo các lệnh không phụ thuộc vào chi tiết của repository công khai, rồi kiểm tra:",
+  hidden_edge_cases: "Các lệnh đạt Test case 1-3 nhưng chưa đạt test ẩn (repository xuất phát khác). Đảm bảo các lệnh không phụ thuộc vào chi tiết của repository công khai, rồi kiểm tra:",
   nulls: "Lệnh chỉ đúng với một lịch sử cụ thể: dùng tên nhánh đề bài cho, không chép commit hash hay commit message từ Test case 1.",
   ties_boundaries: "Fast-forward hay merge commit: `git merge --no-ff` luôn tạo merge commit; `git merge` thường có thể chỉ fast-forward.",
   empty_groups: "Không có gì để commit: kiểm tra `git status` trước khi commit, và stage đủ mọi file đề bài nêu.",
@@ -335,7 +335,7 @@ const GIT_VI: Record<string, string> = {
   git_remote: "`{col}`: origin chưa có đúng các commit mong đợi trên nhánh này. Kiểm tra git push (và đã commit trước khi push chưa).",
   git_upstream: "`{col}`: upstream (nhánh theo dõi) khác yêu cầu. Dùng git push -u origin <nhánh> hoặc git branch --set-upstream-to.",
   git_config: "`{col}`: thiết lập này khác yêu cầu. Kiểm tra git config <key> <value> (không dùng --global).",
-  values: "Trạng thái repository khác với mong đợi. So kết quả của bạn với trạng thái mong đợi của Test case 1.",
+  values: "Trạng thái repository khác với mong đợi. So sánh kết quả của bạn với trạng thái mong đợi của Test case 1.",
 };
 
 export type HintFlavor = "sql" | "python" | "excel" | "pyfunc" | "git";

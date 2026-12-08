@@ -1,8 +1,8 @@
 # Nhập môn SQL
 
-SQL (Structured Query Language) là ngôn ngữ để analyst "hỏi" database lấy dữ liệu. Câu query mô tả **bạn muốn gì**, không mô tả cách lấy; database tự quyết định cách làm. Bài này gồm đủ kiến thức cho các bài tập trong topic: `SELECT`, alias, `DISTINCT`, `WHERE` cùng các toán tử, `NULL`, `ORDER BY` và `LIMIT`.
+SQL (Structured Query Language) là ngôn ngữ truy vấn giúp analyst lấy dữ liệu từ database. Câu query mô tả **bạn muốn lấy gì**, không mô tả cách lấy; database tự quyết định cách thực hiện. Bài học này trình bày đủ kiến thức cho các bài tập trong chủ đề: `SELECT`, alias, `DISTINCT`, `WHERE` cùng các toán tử, `NULL`, `ORDER BY` và `LIMIT`.
 
-Mọi ví dụ dùng bảng nhỏ `products`:
+Các ví dụ dưới đây dùng bảng nhỏ `products`:
 
 | product_id | name | category | price | rating | stock |
 |---|---|---|---|---|---|
@@ -19,9 +19,9 @@ SELECT name, price
 FROM products;
 ```
 
-`SELECT *` trả về mọi cột. Dùng để khám phá thì được, nhưng khi nộp bài hãy liệt kê đúng các cột đề yêu cầu, **đúng thứ tự**.
+`SELECT *` trả về mọi cột: tiện khi khám phá dữ liệu, nhưng khi nộp bài hãy liệt kê đúng các cột đề yêu cầu, **theo đúng thứ tự**.
 
-Có thể tính cột mới:
+Bạn cũng có thể tạo cột tính toán (computed column):
 
 ```sql
 SELECT name, price, price * 1.1 AS price_with_vat
@@ -30,7 +30,7 @@ FROM products;
 
 ## 2. Alias với AS
 
-`AS` đặt tên mới cho cột (hoặc bảng) trong kết quả. Checker so sánh tên cột, nên hãy dùng đúng tên trong đề.
+`AS` đặt tên mới cho cột (hoặc bảng) trong kết quả. Hệ thống chấm so sánh cả tên cột, nên hãy đặt alias đúng như đề yêu cầu.
 
 ```sql
 SELECT p.name AS product_name, p.price AS unit_price
@@ -38,11 +38,11 @@ FROM products AS p;
 ```
 
 - Alias của cột dùng được trong `ORDER BY`, nhưng **không** dùng được trong `WHERE` (WHERE chạy trước SELECT, xem mục 7).
-- Chỉ dùng nháy kép khi alias có khoảng trắng: `AS "Unit Price"`.
+- Chỉ cần dấu nháy kép khi alias có khoảng trắng hoặc ký tự đặc biệt: `AS "Unit Price"`.
 
 ## 3. DISTINCT: bỏ dòng trùng
 
-`DISTINCT` áp dụng cho **cả dòng** bạn select, không phải cho một cột.
+`DISTINCT` áp dụng cho **toàn bộ tổ hợp cột** trong SELECT, không phải cho riêng một cột.
 
 ```sql
 SELECT DISTINCT category FROM products;          -- cat, dog, fish
@@ -78,11 +78,11 @@ WHERE category = 'cat' OR category = 'dog' AND price < 20
 WHERE (category = 'cat' OR category = 'dog') AND price < 20
 ```
 
-**Bẫy LIKE:** `'Cat%'` khớp cả *Cat Tower* lẫn *Catnip Toy*. Nếu đề nói "tên bắt đầu bằng từ Cat" thì phải xét *Catnip* có được tính không, đọc kỹ đề.
+**Bẫy LIKE:** `'Cat%'` khớp cả *Cat Tower* lẫn *Catnip Toy*. Nếu đề yêu cầu "tên bắt đầu bằng **từ** Cat", hãy đọc kỹ để biết *Catnip* có được tính hay không (có thể cần `'Cat %'`).
 
 ## 5. NULL: giá trị bị thiếu
 
-`NULL` nghĩa là "không biết". Mọi phép so sánh với NULL đều cho kết quả "không biết", nên dòng đó bị WHERE loại bỏ.
+`NULL` biểu thị giá trị không xác định (unknown). Mọi phép so sánh với NULL đều cho kết quả UNKNOWN, mà WHERE chỉ giữ các dòng có điều kiện TRUE, nên dòng đó bị loại.
 
 ```sql
 WHERE rating = NULL      -- luôn không trả về dòng nào!
@@ -90,7 +90,7 @@ WHERE rating IS NULL     -- đúng: Catnip Toy
 WHERE rating IS NOT NULL
 ```
 
-- `NOT IN (...)` mà trong danh sách có NULL sẽ trả về 0 dòng. Về sau nên dùng `NOT EXISTS`.
+- Nếu danh sách trong `NOT IN (...)` chứa NULL, kết quả sẽ là 0 dòng; khi lọc theo subquery, nên dùng `NOT EXISTS`.
 - `COALESCE(stock, 0)` thay NULL bằng giá trị mặc định.
 - "Thiếu rating **hoặc** stock": `WHERE rating IS NULL OR stock IS NULL` (Catnip Toy, Fish Food).
 
@@ -105,12 +105,12 @@ LIMIT 3;
 ```
 
 - Mặc định là `ASC`. Trong PostgreSQL, NULL nằm **cuối** khi ASC và **đầu** khi DESC; dùng `NULLS LAST` để kiểm soát.
-- Không có `ORDER BY` thì thứ tự dòng không được đảm bảo. `LIMIT` mà thiếu `ORDER BY` sẽ trả về các dòng "ngẫu nhiên".
-- Câu hỏi "Top 5" cần tiêu chí phụ (cột sắp xếp thứ hai) khi đề yêu cầu.
+- Không có `ORDER BY` thì thứ tự dòng không được đảm bảo. Dùng `LIMIT` mà thiếu `ORDER BY` thì các dòng trả về là tùy ý và không ổn định.
+- Với câu hỏi dạng "Top N", hãy thêm tiêu chí phụ (tie-breaker) theo yêu cầu của đề để kết quả ổn định.
 
 ## 7. Thứ tự thực thi logic của query
 
-Bạn viết `SELECT … FROM … WHERE … ORDER BY … LIMIT`, nhưng database thực thi:
+Bạn viết `SELECT … FROM … WHERE … ORDER BY … LIMIT`, nhưng database xử lý theo thứ tự logic:
 
 ![Thứ tự viết và thứ tự thực thi logic của query](/lessons/intro-to-sql/logical-order.svg)
 
@@ -132,9 +132,9 @@ FROM products
 WHERE launched_at BETWEEN '2018-01-01' AND '2022-12-31';
 ```
 
-`BETWEEN` với ngày là bao gồm hai đầu. Với timestamp, `'2022-12-31'` nghĩa là 0 giờ đêm, nên dùng `launched_at < '2023-01-01'` để lấy trọn ngày cuối.
+`BETWEEN` với ngày là bao gồm hai đầu. Với timestamp, `'2022-12-31'` được hiểu là 00:00 đầu ngày, nên hãy dùng `launched_at < '2023-01-01'` để lấy trọn ngày cuối.
 
-## Checklist trước khi nộp
+## Checklist trước khi nộp bài
 
 - Đúng cột, đúng tên, đúng thứ tự?
 - Mọi điều kiện của đề đã nằm trong WHERE, có ngoặc quanh OR?

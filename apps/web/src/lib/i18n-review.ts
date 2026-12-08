@@ -19,7 +19,7 @@ export const EN_REVIEW = {
   "why.path.t": "A full Data Analyst path",
   "why.path.b": "Foundations, Excel, SQL, Python, then KPIs and storytelling, with theory and quizzes per topic.",
   "why.stats": "{courses} courses · {problems} problems · {free} free topics",
-  "why.learners": "{n} learners practise on LYDATA",
+  "why.learners": "{n} learners practice on LYDATA",
 
   // Testimonials (only rendered when lib/testimonials.ts has real entries)
   "testi.eyebrow": "Learners",

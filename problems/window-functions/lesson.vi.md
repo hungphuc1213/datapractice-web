@@ -1,6 +1,6 @@
 # Window Function chuyên sâu
 
-`GROUP BY` gộp dòng: mỗi nhóm còn một dòng. **Window function** tính trên một nhóm dòng nhưng **giữ nguyên từng dòng**. Nhờ vậy bạn đặt được "streams của bài này" cạnh "trung bình của genre", xếp hạng bài hát, tính lũy kế hay so với bài phát hành trước.
+`GROUP BY` gộp dòng: mỗi nhóm còn một dòng. **Window function** tính trên một nhóm dòng nhưng **giữ nguyên từng dòng**. Nhờ vậy bạn có thể đặt "streams của bài này" cạnh "trung bình của genre", xếp hạng bài hát, tính lũy kế hay so sánh với bài phát hành trước.
 
 Bảng ví dụ `tracks`:
 
@@ -133,9 +133,9 @@ FROM tracks
 GROUP BY genre;
 ```
 
-Và không lọc được window trong WHERE/HAVING: phải bọc trong CTE.
+Ngược lại, không thể lọc kết quả window trong WHERE/HAVING: phải bọc query trong CTE.
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - Cần giữ mọi dòng? Dùng window, không dùng GROUP BY.
 - `PARTITION BY` đúng (theo artist? theo genre?) và `ORDER BY` đúng (theo ngày? theo streams giảm dần?).

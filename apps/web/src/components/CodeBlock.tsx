@@ -4,9 +4,13 @@
 import { isValidElement, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { Check, Copy } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { highlight } from "@/lib/highlight";
 import { TableJoinDiagram } from "./lessons/TableJoinDiagram";
 
-/** <pre> of rendered markdown with a "Copy" button (lessons, statements, editorials); ```tablejoin -> diagram. */
+/**
+ * <pre> of rendered markdown with a "Copy" button (lessons, statements, editorials); ```tablejoin -> diagram.
+ * ```sql / ```python / ```bash are syntax-coloured by lib/highlight.ts (classes tok-* in globals.css).
+ */
 export function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre"> & { node?: unknown }) {
   const { t } = useI18n();
   const ref = useRef<HTMLPreElement>(null);
@@ -38,6 +42,17 @@ export function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre">
     return <TableJoinDiagram src={String(code.children ?? "").replace(/\n$/, "")} />;
   }
 
+  const lang = /language-([\w-]+)/.exec(code?.className ?? "")?.[1] ?? "";
+  const source = typeof code?.children === "string" ? code.children : Array.isArray(code?.children) && code.children.every((c) => typeof c === "string") ? code.children.join("") : null;
+  const tokens = source !== null && lang ? highlight(source.replace(/\n$/, ""), lang) : null;
+  const body = tokens ? (
+    <code className={code?.className}>
+      {tokens.map((tk, i) => (tk.kind === "plain" ? tk.text : <span key={i} className={`tok-${tk.kind}`}>{tk.text}</span>))}
+    </code>
+  ) : (
+    children
+  );
+
   return (
     <div className="group/code relative">
       <button
@@ -50,7 +65,7 @@ export function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre">
         {copied ? t("code.copied") : t("code.copy")}
       </button>
       <pre ref={ref} {...preProps}>
-        {children}
+        {body}
       </pre>
     </div>
   );

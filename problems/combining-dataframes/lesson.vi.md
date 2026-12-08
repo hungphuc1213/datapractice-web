@@ -1,6 +1,6 @@
 # Nối bảng: merge, join & concat
 
-`merge` là JOIN của pandas; `concat` là UNION ALL. Kiến thức ở topic join trong SQL áp dụng trực tiếp: xác định dòng nào phải giữ, kiểm tra khóa, và cảnh giác số dòng tăng vọt.
+`merge` là JOIN của pandas; `concat` là UNION ALL. Kiến thức ở chủ đề join trong SQL áp dụng trực tiếp: xác định dòng nào phải giữ, kiểm tra khóa, và cảnh giác số dòng tăng vọt.
 
 Bảng ví dụ:
 
@@ -136,7 +136,7 @@ def solve(users, sessions, ratings):
 
 Mỗi bảng giao dịch được tổng hợp về **một dòng mỗi user** trước khi merge, nên không có gì bị đếm hai lần.
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - Đã chọn `how=` có chủ đích (mặc định là inner)?
 - Đúng khóa, đủ khóa, cùng kiểu dữ liệu ở hai bên (`"1"` và `1` không bao giờ khớp)?

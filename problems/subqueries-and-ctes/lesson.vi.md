@@ -38,7 +38,7 @@ WHERE e.paid_amount > (
 );
 ```
 
-Liên kết `x.learner_id = e.learner_id` làm nên ý "theo từng learner". Quên nó là đang so với trung bình toàn bảng.
+Điều kiện liên kết `x.learner_id = e.learner_id` tạo nên ý nghĩa "theo từng learner". Nếu quên, bạn đang so với trung bình của toàn bảng.
 
 ## 3. IN / EXISTS / NOT EXISTS
 
@@ -111,7 +111,7 @@ SELECT track, month, revenue,
 FROM monthly;
 ```
 
-`LAG` là window function (topic sau): đọc dòng liền trước trong cùng track. Tháng đầu tiên không có tháng trước nên ra NULL.
+`LAG` là window function (học ở chủ đề sau): đọc dòng liền trước trong cùng track. Tháng đầu tiên không có tháng trước nên ra NULL.
 
 ## 7. Top-N mỗi nhóm
 
@@ -133,7 +133,7 @@ FROM ranked
 WHERE rnk <= 2;
 ```
 
-Không lọc window function trong WHERE của cùng query được (nó được tính sau WHERE), vì vậy cần CTE. Chọn `ROW_NUMBER` (đúng N dòng), `RANK` hay `DENSE_RANK` (giữ đồng hạng) theo đề.
+Không thể lọc window function trong WHERE của cùng query (window được tính sau WHERE), vì vậy cần CTE. Chọn `ROW_NUMBER` (đúng N dòng), `RANK` hay `DENSE_RANK` (giữ đồng hạng) theo đề.
 
 ## 8. CTE đệ quy: cây phân cấp và chuỗi
 
@@ -150,7 +150,7 @@ SELECT * FROM chain ORDER BY depth, rider_id;
 
 Phần anchor chạy một lần; phần đệ quy lặp lại tới khi không còn dòng mới.
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - So với một giá trị tổng hợp? Dùng scalar subquery hoặc CTE, không đặt hàm tổng hợp trong WHERE.
 - So theo nhóm? Correlate theo khóa nhóm (hoặc dùng window function).

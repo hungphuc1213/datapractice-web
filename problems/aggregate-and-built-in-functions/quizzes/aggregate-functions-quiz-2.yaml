@@ -18,7 +18,7 @@ questions:
   - 'NULL'
   answer: 1
   explanation: '5 < 5 is false, 5 < 10 is true: the first true branch wins.'
-  explanation_vi: '5 < 5 sai, 5 < 10 đúng: nhánh đúng đầu tiên thắng.'
+  explanation_vi: '5 < 5 sai, 5 < 10 đúng: nhánh đúng đầu tiên được chọn.'
 - prompt: Which expression counts cancelled trips per city in one row?
   prompt_vi: Biểu thức nào đếm số chuyến cancelled của mỗi city trên một dòng?
   options:

@@ -1,6 +1,6 @@
 # Case study phân tích kinh doanh
 
-Topic này ghép mọi thứ lại trên những câu hỏi analyst thực tế: mô tả một chỉ số, phát hiện ngoại lai, tương quan, cohort retention, RFM, funnel, chất lượng kênh, thời gian quay lại mua lần hai và báo cáo kinh doanh hằng tháng. Mỗi mục là một công thức tái sử dụng được.
+Chủ đề này ghép mọi thứ lại trên những câu hỏi analyst thực tế: mô tả một chỉ số, phát hiện ngoại lai, tương quan, cohort retention, RFM, funnel, chất lượng kênh, thời gian quay lại mua lần hai và báo cáo kinh doanh hằng tháng. Mỗi mục là một công thức tái sử dụng được.
 
 Ví dụ `orders(order_id, customer_id, ordered_at, amount, channel, is_subscription)` và `events(user_id, step, ts)`.
 
@@ -140,7 +140,7 @@ m = m.reset_index().rename(columns={"ordered_at": "month"})
 
 Bảng MBR tốt gồm: quy mô (số đơn, số khách), giá trị (doanh thu, AOV) và thay đổi so với tháng trước. Sau đó viết 2–3 câu insight: điều gì thay đổi, vì sao (nhóm/kênh nào gây ra) và nên làm gì tiếp theo.
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - Áp định nghĩa chỉ số của đề trước (chỉ đơn đã trả tiền? khách không trùng?).
 - Ngày tham chiếu cố định; chiều của recency đúng; đã xử lý giá trị trùng khi qcut.

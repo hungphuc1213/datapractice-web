@@ -52,7 +52,7 @@ Với λ = 4 đơn mỗi giờ, P(nhiều hơn 6 đơn) = 1 − P(X ≤ 6) ≈ *
 
 ## 6. Normal
 
-Đường cong hình chuông liên tục với mean μ và SD σ (xem topic Phân phối). Nó mô tả nhiều đại lượng đo lường và, quan trọng nhất, phân phối của **trung bình mẫu** (định lý giới hạn trung tâm, topic sau). Binomial với n lớn cũng gần chuẩn, đó là lý do z-test dùng được cho tỷ lệ chuyển đổi.
+Đường cong hình chuông liên tục với mean μ và SD σ (xem chủ đề Phân phối). Nó mô tả nhiều đại lượng đo lường và, quan trọng nhất, phân phối của **trung bình mẫu** (định lý giới hạn trung tâm, chủ đề sau). Binomial với n lớn cũng gần chuẩn, đó là lý do z-test dùng được cho tỷ lệ chuyển đổi.
 
 ## Chọn phân phối
 

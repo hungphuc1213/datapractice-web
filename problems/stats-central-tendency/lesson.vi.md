@@ -4,7 +4,7 @@
 
 ## 0. Ôn nhanh pandas cho khóa này
 
-Mọi bài tập Statistics đều là một hàm pandas `solve()`. Bạn cần bốn thao tác từ khóa Python for Data Analysis (topic 1-3); nếu thao tác nào còn lạ, hãy học các topic đó trước.
+Mọi bài tập Statistics đều là một hàm pandas `solve()`. Bạn cần bốn thao tác từ khóa Python for Data Analysis (chủ đề 1-3); nếu thao tác nào còn lạ, hãy học các chủ đề đó trước.
 
 ```python
 df["cups"].mean()                                    # một con số cho cả cột

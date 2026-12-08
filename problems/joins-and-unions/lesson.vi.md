@@ -1,6 +1,6 @@
 # Nối bảng & UNION
 
-Dữ liệu kinh doanh nằm rải rác ở nhiều bảng: rider một bảng, chuyến đi một bảng, trạm một bảng. **JOIN** đặt các cột cạnh nhau bằng cách khớp khóa; **UNION** xếp các dòng chồng lên nhau. Chọn sai loại join là nguyên nhân phổ biến nhất khiến query ra số "gần đúng".
+Dữ liệu kinh doanh nằm rải rác ở nhiều bảng: rider một bảng, chuyến đi một bảng, trạm một bảng. **JOIN** đặt các cột cạnh nhau bằng cách khớp khóa; **UNION** xếp các dòng chồng lên nhau. Chọn sai loại join là nguyên nhân phổ biến nhất khiến query cho ra con số "gần đúng" mà khó phát hiện.
 
 Bảng ví dụ:
 
@@ -34,7 +34,7 @@ FROM riders AS r
 JOIN rides  AS d ON d.rider_id = r.rider_id;
 ```
 
-Trả về chuyến 10, 11, 12. Chi và Dung (không có chuyến) cùng chuyến 13 (rider không tồn tại) biến mất.
+Kết quả gồm chuyến 10, 11, 12. Chi và Dung (chưa có chuyến) cùng chuyến 13 (rider không tồn tại) bị loại khỏi kết quả.
 
 ## 2. LEFT JOIN: giữ mọi dòng của bảng bên trái
 
@@ -53,7 +53,7 @@ GROUP BY r.name;
 | Dung | 0 | 0 |
 
 - Đếm `COUNT(d.ride_id)`, không phải `COUNT(*)`: rider không khớp vẫn tạo ra một dòng toàn NULL, và `COUNT(*)` sẽ đếm dòng đó là 1.
-- `COALESCE(SUM(...), 0)` biến "không có chuyến" thành 0 khi đề muốn số 0.
+- `COALESCE(SUM(...), 0)` biến "không có chuyến" thành 0 khi đề yêu cầu hiển thị số 0.
 
 ### Bẫy WHERE
 
@@ -88,8 +88,8 @@ Tránh `NOT IN (SELECT rider_id …)` khi cột đó có thể NULL: chỉ một
 
 ## 4. RIGHT và FULL OUTER JOIN
 
-- `RIGHT JOIN` = LEFT JOIN với hai bảng đổi chỗ (đa số người viết đổi thứ tự bảng rồi dùng LEFT).
-- `FULL OUTER JOIN` giữ dòng không khớp ở **cả hai** phía. Hữu ích khi so hai danh sách, ví dụ ngân sách và chi tiêu thực tế:
+- `RIGHT JOIN` = LEFT JOIN với hai bảng đổi chỗ (trong thực tế, người ta thường đổi thứ tự bảng rồi dùng LEFT JOIN).
+- `FULL OUTER JOIN` giữ dòng không khớp ở **cả hai** phía. Hữu ích khi đối chiếu hai danh sách, ví dụ ngân sách và chi tiêu thực tế:
 
 ```sql
 SELECT COALESCE(b.station_id, s.station_id) AS station_id,
@@ -131,7 +131,7 @@ LEFT JOIN riders i ON i.rider_id = r.invited_by;
 | Chi | An |
 | Dung | Binh |
 
-Với chuỗi mời nhiều tầng (An → Binh → Dung) bạn cần CTE đệ quy (`WITH RECURSIVE`), học ở topic sau.
+Với chuỗi mời nhiều tầng (An → Binh → Dung) bạn cần CTE đệ quy (`WITH RECURSIVE`), được trình bày ở chủ đề sau.
 
 ## 7. CROSS JOIN: mọi tổ hợp
 
@@ -159,11 +159,11 @@ UNION ALL
 SELECT rider_id, 'kiosk' AS channel, fare FROM kiosk_rentals;
 ```
 
-- `UNION ALL` giữ mọi dòng (nhanh, đúng thứ bạn cần khi tính tổng).
-- `UNION` bỏ các dòng trùng. Hai lượt thuê giống hệt nhau 20k sẽ chỉ còn một: lỗi âm thầm khi cộng tổng.
+- `UNION ALL` giữ mọi dòng (nhanh hơn, và đúng là điều bạn cần khi tính tổng).
+- `UNION` bỏ các dòng trùng. Hai lượt thuê giống hệt nhau giá 20k sẽ chỉ còn một: một lỗi âm thầm làm sai tổng.
 - Tên cột lấy theo SELECT đầu tiên; `ORDER BY` đặt ở cuối cùng.
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - Dòng nào phải giữ lại? Chỉ dòng khớp → INNER; toàn bộ bảng A → LEFT từ A.
 - Với LEFT JOIN, điều kiện của bảng phải đặt trong `ON`; đếm theo cột của bảng phải.

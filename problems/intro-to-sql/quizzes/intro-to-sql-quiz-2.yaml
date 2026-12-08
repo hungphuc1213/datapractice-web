@@ -64,7 +64,7 @@ questions:
   - rating + stock = NULL
   answer: 1
   explanation: AND would need both missing; COALESCE(...) IS NULL is also 'both missing'.
-  explanation_vi: AND đòi cả hai cùng thiếu; COALESCE(...) IS NULL cũng là 'cả hai cùng thiếu'.
+  explanation_vi: AND yêu cầu cả hai cùng thiếu; COALESCE(...) IS NULL cũng có nghĩa là 'cả hai cùng thiếu'.
 - prompt: To include every moment of 2022 for a timestamp column, the safest filter is…
   prompt_vi: Để lấy trọn năm 2022 với cột timestamp, điều kiện an toàn nhất là…
   options:
@@ -79,5 +79,5 @@ questions:
   - YEAR = 2022
   answer: 1
   explanation: '''2022-12-31'' means midnight, so BETWEEN drops the rest of Dec 31. A half-open range is exact.'
-  explanation_vi: '''2022-12-31'' là 0 giờ đêm nên BETWEEN bỏ mất phần còn lại của 31/12. Khoảng nửa mở mới chính
-    xác.'
+  explanation_vi: '''2022-12-31'' được hiểu là 00:00 đầu ngày nên BETWEEN bỏ mất phần còn lại của ngày 31/12. Khoảng
+    nửa mở mới chính xác.'

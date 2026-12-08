@@ -32,7 +32,7 @@ questions:
   - Nó trả về nhiều dòng
   answer: 1
   explanation: e.g. WHERE x.rider_id = e.rider_id links it to each outer row.
-  explanation_vi: Ví dụ WHERE x.rider_id = e.rider_id gắn nó với từng dòng bên ngoài.
+  explanation_vi: Ví dụ điều kiện WHERE x.rider_id = e.rider_id gắn subquery với từng dòng của query bên ngoài.
 - prompt: '''Learners who never paid for a design course'' is best written with…'
   prompt_vi: '''Learner chưa từng trả tiền cho khóa design'' nên viết bằng…'
   options:

@@ -1,6 +1,6 @@
 # Chọn mẫu & ước lượng
 
-Bạn hiếm khi thấy được mọi khách hàng hay mọi đơn hàng trong tương lai. Bạn thấy một **mẫu** và ước lượng **tổng thể** từ đó. Topic này nói về việc một ước lượng đáng tin đến mức nào.
+Bạn hiếm khi thấy được mọi khách hàng hay mọi đơn hàng trong tương lai. Bạn thấy một **mẫu** và ước lượng **tổng thể** từ đó. Chủ đề này nói về việc một ước lượng đáng tin đến mức nào.
 
 ## 1. Tổng thể, mẫu, thống kê
 
@@ -60,7 +60,7 @@ Khoảng tin cậy rộng hơn khi:
 
 ## 6. Báo cáo ước lượng
 
-Hãy viết "AOV 250 nghìn (khoảng tin cậy 95%: 240–260 nghìn, n = 100)" thay vì chỉ "AOV 250 nghìn". Hai kênh có khoảng tin cậy chồng lên nhau nhiều thì chưa thể nói là khác nhau rõ ràng; topic sau sẽ chỉ cách kiểm định điều đó cho đúng.
+Hãy viết "AOV 250 nghìn (khoảng tin cậy 95%: 240–260 nghìn, n = 100)" thay vì chỉ "AOV 250 nghìn". Hai kênh có khoảng tin cậy chồng lên nhau nhiều thì chưa thể nói là khác nhau rõ ràng; chủ đề sau sẽ chỉ cách kiểm định điều đó cho đúng.
 
 ## Ghi nhớ
 

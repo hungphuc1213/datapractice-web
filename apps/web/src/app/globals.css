@@ -241,3 +241,15 @@ html.dark .catalog-card .text-stone-500 { color: #b3aabb; }
     print-color-adjust: exact;
   }
 }
+
+/* Syntax colours of lesson / statement code blocks (lib/highlight.ts). Same palette as the Monaco theme in
+   components/editor/CodeEditor.tsx; comments are the only dim italic grey. */
+.prose pre code { color: #e4e4e7; }
+.tok-keyword { color: #c792ea; font-weight: 600; }
+.tok-function { color: #82aaff; }
+.tok-string { color: #c3e88d; }
+.tok-number { color: #f78c6c; }
+.tok-type { color: #ffcb6b; }
+.tok-constant { color: #f78c6c; }
+.tok-operator { color: #89ddff; }
+.tok-comment { color: #7a7f8c; font-style: italic; }

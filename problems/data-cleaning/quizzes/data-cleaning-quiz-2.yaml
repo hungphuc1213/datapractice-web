@@ -75,7 +75,7 @@ questions:
   options_vi:
   - COALESCE(guest_name, 'Unknown')
   - Bỏ dòng
-  - Join tên theo từng khách (vd MODE() theo guest_id) rồi COALESCE
+  - Join tên theo từng khách (ví dụ MODE() theo guest_id) rồi COALESCE
   - Để NULL
   answer: 2
   explanation: Fill from related rows of the same entity, as the statement asks.

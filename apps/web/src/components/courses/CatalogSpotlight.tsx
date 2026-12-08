@@ -75,8 +75,9 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
 
   if (problems && !challenge && ranks === null) return null;
 
+  // Same columns as the hero row above: the challenge lines up with "Học tiếp", the top list with the two stat columns.
   return (
-    <section className="catalog-rise mt-4 grid gap-4 lg:grid-cols-[3fr_2fr]">
+    <section className="catalog-rise mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
       {/* ---------------------------------------------------------- today's challenge */}
       <div className="relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-stone-200 bg-white p-5">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">

@@ -79,38 +79,38 @@ const VI: Section[] = [
       "Được biết về hoạt động xử lý dữ liệu của mình (chính là trang này).",
       "Đồng ý, không đồng ý hoặc rút lại sự đồng ý.",
       "Xem và tự chỉnh sửa tên, tên hiển thị, ngôn ngữ trong trang Cài đặt; yêu cầu chỉnh sửa dữ liệu khác.",
-      "Yêu cầu cung cấp bản sao dữ liệu, xoá dữ liệu, hạn chế xử lý hoặc phản đối xử lý.",
+      "Yêu cầu cung cấp bản sao dữ liệu, xóa dữ liệu, hạn chế xử lý hoặc phản đối xử lý.",
       "Khiếu nại, tố cáo, khởi kiện và yêu cầu bồi thường thiệt hại theo quy định của pháp luật.",
     ],
   },
   {
     h: "8. Cách gửi yêu cầu và thời hạn phản hồi",
     p: [
-      "Gửi yêu cầu bằng email đã đăng ký tới địa chỉ liên hệ ở cuối trang, ghi rõ yêu cầu (xem / sửa / xoá / rút đồng ý / hạn chế xử lý). Chúng tôi có thể đề nghị xác minh bạn là chủ tài khoản trước khi thực hiện.",
+      "Gửi yêu cầu bằng email đã đăng ký tới địa chỉ liên hệ ở cuối trang, ghi rõ yêu cầu (xem / sửa / xóa / rút đồng ý / hạn chế xử lý). Chúng tôi có thể đề nghị xác minh bạn là chủ tài khoản trước khi thực hiện.",
       "Chúng tôi phản hồi trong thời hạn pháp luật quy định, và cố gắng trong vòng 72 giờ làm việc. Nếu không thể thực hiện (ví dụ dữ liệu phải giữ theo nghĩa vụ kế toán), chúng tôi sẽ thông báo lý do cho bạn.",
     ],
   },
   {
-    h: "9. Thời gian lưu trữ và xoá dữ liệu",
+    h: "9. Thời gian lưu trữ và xóa dữ liệu",
     ul: [
-      "Tài khoản và dữ liệu học tập: lưu đến khi bạn xoá tài khoản, hoặc 24 tháng kể từ lần đăng nhập cuối nếu không hoạt động.",
-      "Chứng từ thanh toán: lưu theo thời hạn của pháp luật kế toán, thuế (tối thiểu 10 năm), sau đó xoá.",
+      "Tài khoản và dữ liệu học tập: lưu đến khi bạn xóa tài khoản, hoặc 24 tháng kể từ lần đăng nhập cuối nếu không hoạt động.",
+      "Chứng từ thanh toán: lưu theo thời hạn của pháp luật kế toán, thuế (tối thiểu 10 năm), sau đó xóa.",
       "Mã OTP, liên kết đặt lại mật khẩu: tự hết hạn sau vài phút; nhật ký kỹ thuật: tối đa 90 ngày.",
-      "Khi xoá tài khoản, chúng tôi xoá hoặc khử nhận dạng dữ liệu bằng biện pháp an toàn; bài viết công khai có thể được giữ dưới tên \"Người dùng đã xoá\".",
+      "Khi xóa tài khoản, chúng tôi xóa hoặc khử nhận dạng dữ liệu bằng biện pháp an toàn; bài viết công khai có thể được giữ dưới tên \"Người dùng đã xóa\".",
     ],
     p: [],
   },
   {
     h: "10. Bảo mật và thông báo sự cố",
     p: [
-      "Mật khẩu và mã OTP chỉ lưu dạng băm, kết nối được mã hoá HTTPS, code của học viên chạy trong sandbox cách ly, quyền quản trị được giới hạn.",
+      "Mật khẩu và mã OTP chỉ lưu dạng băm, kết nối được mã hóa HTTPS, code của học viên chạy trong sandbox cách ly, quyền quản trị được giới hạn.",
       "Nếu xảy ra sự cố lộ, mất dữ liệu có thể gây tổn hại cho bạn, chúng tôi sẽ thông báo cho cơ quan chuyên trách bảo vệ dữ liệu cá nhân chậm nhất 72 giờ kể từ khi phát hiện (Điều 23) và thông báo cho người dùng bị ảnh hưởng.",
     ],
   },
   {
     h: "11. Trẻ em",
     p: [
-      "Website dành cho người từ 16 tuổi trở lên. Với người dưới 16 tuổi, cha mẹ hoặc người giám hộ cần đồng ý và thay mặt thực hiện các quyền (Điều 24). Nếu phát hiện tài khoản của trẻ em chưa có sự đồng ý này, chúng tôi sẽ ngừng xử lý và xoá dữ liệu.",
+      "Website dành cho người từ 16 tuổi trở lên. Với người dưới 16 tuổi, cha mẹ hoặc người giám hộ cần đồng ý và thay mặt thực hiện các quyền (Điều 24). Nếu phát hiện tài khoản của trẻ em chưa có sự đồng ý này, chúng tôi sẽ ngừng xử lý và xóa dữ liệu.",
     ],
   },
   {
@@ -264,7 +264,7 @@ export default function PrivacyPage() {
           {vi ? "Yêu cầu về dữ liệu cá nhân: " : "Personal data requests: "}
           <Contact />.{" "}
           <Link href="/data-deletion" className="text-brand-700 underline">
-            {vi ? "Hướng dẫn xoá dữ liệu" : "Data deletion instructions"}
+            {vi ? "Hướng dẫn xóa dữ liệu" : "Data deletion instructions"}
           </Link>
         </p>
         <p className="mt-2 leading-relaxed text-stone-600">

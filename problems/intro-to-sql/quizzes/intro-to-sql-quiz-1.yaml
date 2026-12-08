@@ -17,7 +17,7 @@ questions:
   - WHERE rating = 0
   answer: 1
   explanation: Any comparison with NULL is unknown, so `= NULL` never matches. Use IS NULL.
-  explanation_vi: Mọi phép so sánh với NULL đều là 'không biết', nên `= NULL` không bao giờ khớp. Phải dùng IS NULL.
+  explanation_vi: Mọi phép so sánh với NULL đều cho kết quả UNKNOWN, nên `= NULL` không bao giờ khớp. Phải dùng IS NULL.
 - prompt: '`WHERE category = ''coffee'' OR category = ''tea'' AND price < 20` keeps…'
   prompt_vi: '`WHERE category = ''coffee'' OR category = ''tea'' AND price < 20` giữ lại…'
   options:
@@ -79,4 +79,4 @@ questions:
   - cột đầu, rồi đến cột sau
   answer: 2
   explanation: DISTINCT applies to the entire selected row.
-  explanation_vi: DISTINCT áp dụng cho toàn bộ dòng được select.
+  explanation_vi: DISTINCT áp dụng cho toàn bộ tổ hợp cột trong SELECT.

@@ -1,6 +1,6 @@
 # GroupBy & tổng hợp dữ liệu chuyên sâu
 
-`groupby` là `GROUP BY` của pandas, xây trên ý tưởng **split → apply → combine**: chia dòng thành nhóm, áp hàm lên từng nhóm, ghép kết quả lại. Topic này xoay quanh việc biết mình cần bước apply *nào* (aggregate, transform hay filter).
+`groupby` là `GROUP BY` của pandas, xây trên ý tưởng **split → apply → combine**: chia dòng thành nhóm, áp hàm lên từng nhóm, ghép kết quả lại. Chủ đề này xoay quanh việc biết mình cần bước apply *nào* (aggregate, transform hay filter).
 
 Ví dụ `orders`:
 
@@ -113,7 +113,7 @@ by_cat_month = df.groupby(["category", "month"])["amount"].sum().unstack(fill_va
 
 `unstack` chuyển tầng index cuối (month) thành cột, tạo pivot table nhanh. `fill_value=0` điền các tổ hợp không có đơn.
 
-Khi dữ liệu có cột ngày thay vì cột tháng, hãy tạo khóa tháng trước (ngày giờ được học kỹ ở topic 7):
+Khi dữ liệu có cột ngày thay vì cột tháng, hãy tạo khóa tháng trước (ngày giờ được học kỹ ở chủ đề 7):
 
 ```python
 df["month"] = df["order_date"].dt.strftime("%Y-%m")   # 2026-01-15 -> "2026-01"
@@ -139,7 +139,7 @@ def solve(orders, sellers):
     return report.sort_values("revenue", ascending=False, ignore_index=True)
 ```
 
-## Checklist
+## Checklist trước khi nộp bài
 
 - Cần mỗi nhóm một dòng (agg), mỗi dòng gốc một giá trị (transform) hay giữ/bỏ cả nhóm (filter)?
 - Có `as_index=False` / `reset_index()` để khóa là cột?
