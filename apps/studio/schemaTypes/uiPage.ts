@@ -31,7 +31,7 @@ export const uiString = defineType({
   ],
   preview: {
     select: { vi: "vi", en: "en" },
-    prepare: ({ vi, en }) => ({ title: vi || "(trống: dùng chữ mặc định)", subtitle: en }),
+    prepare: ({ vi, en }) => ({ title: vi || "(trống: dùng chữ mặc định)", subtitle: en ? `EN: ${en}` : undefined }),
   },
 });
 
@@ -70,14 +70,19 @@ export const uiSection = defineType({
       title: "Các dòng chữ",
       type: "array",
       of: [defineArrayMember({ type: "uiString" })],
-      options: { disableActions: ["add", "addBefore", "addAfter", "duplicate", "remove", "copy"] },
+      // Không kéo thả, không thêm/xóa: thứ tự và số dòng do code quyết định.
+      options: { sortable: false, disableActions: ["add", "addBefore", "addAfter", "duplicate", "remove", "copy"] },
       description:
         "Dòng đậm là chữ tiếng Việt đang hiện trên web, dòng mờ là bản tiếng Anh. Bấm vào để sửa. " +
         "Giữ nguyên các biến trong ngoặc nhọn như {n}. Xóa hết chữ trong ô ⇒ web dùng chữ mặc định.",
     }),
   ],
   preview: {
-    select: { title: "title", strings: "strings" },
-    prepare: ({ title, strings }) => ({ title, subtitle: `${(strings ?? []).length} dòng chữ` }),
+    select: { title: "title", strings: "strings", s0: "strings.0.vi", s1: "strings.1.vi", s2: "strings.2.vi" },
+    // Dòng phụ: số dòng + vài chữ mẫu, để nhận ra mục mà không cần mở.
+    prepare: ({ title, strings, s0, s1, s2 }) => {
+      const samples = [s0, s1, s2].filter(Boolean).map((x: string) => `"${x.length > 30 ? `${x.slice(0, 30)}…` : x}"`);
+      return { title, subtitle: `${(strings ?? []).length} dòng · vd: ${samples.join(", ")}` };
+    },
   },
 });
