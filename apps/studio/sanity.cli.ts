@@ -5,5 +5,7 @@ export default defineCliConfig({
   api: { projectId: "1tukyhzu", dataset: "production" },
   // `npm run deploy` đưa Studio lên https://lydata.sanity.studio (hosting miễn phí của Sanity).
   studioHost: "lydata",
-  deployment: { autoUpdates: true },
+  // Tắt tự cập nhật: Studio giữ đúng phiên bản trong package.json. (Bật lên thì Sanity 4.x
+  // đòi gói @sanity/vision mà Studio này không dùng -> lỗi "Failed to parse installed version".)
+  deployment: { autoUpdates: false },
 });
