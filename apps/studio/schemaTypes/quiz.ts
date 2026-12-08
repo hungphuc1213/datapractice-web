@@ -49,6 +49,8 @@ export const choiceQuestion = defineType({
             if (!opts) return true;
             const correct = opts.filter((o) => o.isCorrect).length;
             if (correct !== 1) return `Phải có đúng 1 đáp án đúng (đang có ${correct})`;
+            const texts = (opts as { text?: string }[]).map((o) => (o.text ?? "").trim());
+            if (new Set(texts).size !== texts.length) return "Các lựa chọn (English) không được trùng nhau";
             const withVi = opts.filter((o) => (o.textVi ?? "").trim()).length;
             if (withVi > 0 && withVi < opts.length) return "Đã dịch thì phải dịch đủ mọi lựa chọn (hoặc để trống hết)";
             return true;
@@ -82,8 +84,24 @@ export const orderQuestion = defineType({
       title: "Các bước, theo THỨ TỰ ĐÚNG (English)",
       type: "array",
       of: [defineArrayMember({ type: "string" })],
-      description: "Nhập đúng thứ tự. Web tự xáo khi hiện. Với câu code: giữ khoảng trắng đầu dòng để thể hiện thụt lề.",
-      validation: (r) => r.required().min(2),
+      description:
+        "Nhập đúng thứ tự, 3 đến 12 dòng, không trùng nhau. Web tự xáo khi hiện. " +
+        "Câu code: thụt lề bằng 4 dấu cách mỗi cấp (4, 8, 12...).",
+      validation: (r) =>
+        r
+          .required()
+          .min(3)
+          .max(12)
+          .custom((items: string[] | undefined, ctx) => {
+            if (!items) return true;
+            if (new Set(items.map((i) => i.trim())).size !== items.length) return "Các dòng không được trùng nhau";
+            const code = (ctx.parent as { code?: boolean } | undefined)?.code;
+            if (code) {
+              const bad = items.filter((i) => (i.length - i.trimStart().length) % 4 !== 0);
+              if (bad.length) return `Thụt lề phải là bội số của 4 dấu cách: ${bad.map((b) => JSON.stringify(b)).join(", ")}`;
+            }
+            return true;
+          }),
     }),
     defineField({
       name: "itemsVi",
@@ -138,8 +156,8 @@ export const quiz = defineType({
       title: "Câu hỏi",
       type: "array",
       of: [defineArrayMember({ type: "choiceQuestion" }), defineArrayMember({ type: "orderQuestion" })],
-      description: "Kéo để đổi thứ tự câu. Điểm cũ của học viên không bị ảnh hưởng khi sửa.",
-      validation: (r) => r.required().min(1),
+      description: "Tối đa 20 câu. Kéo để đổi thứ tự câu. Điểm cũ của học viên không bị ảnh hưởng khi sửa.",
+      validation: (r) => r.required().min(1).max(20),
     }),
   ],
   orderings: [{ title: "Thứ tự", name: "order", by: [{ field: "order", direction: "asc" }] }],
