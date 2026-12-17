@@ -1,4 +1,4 @@
-# Labels with np.where
+# Labels With np.where
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

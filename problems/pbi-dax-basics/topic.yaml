@@ -1,0 +1,8 @@
+# problems/pbi-dax-basics/topic.yaml
+slug: pbi-dax-basics
+title: DAX Basics
+order: 1204
+course: pbi
+description: Calculated columns and measures, SUM / COUNTROWS / DISTINCTCOUNT, DIVIDE, IF / SWITCH, CALCULATE, ALL and first time intelligence.
+title_vi: DAX cơ bản
+description_vi: Calculated column và measure, SUM / COUNTROWS / DISTINCTCOUNT, DIVIDE, IF / SWITCH, CALCULATE, ALL và time intelligence nhập môn.

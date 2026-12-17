@@ -1,6 +1,6 @@
-# Catalog Variety in Numbers
+# Catalog Size: Row and Distinct Counts
 
-> Topic: **Introduction to SQL** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

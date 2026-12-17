@@ -1,4 +1,4 @@
-# NumPy array basics
+# NumPy Array Basics
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

@@ -1,6 +1,6 @@
 # ROW_NUMBER vs RANK vs DENSE_RANK
 
-> Topic: **Master Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

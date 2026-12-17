@@ -1,4 +1,4 @@
-# Tên khách xuất hiện nhiều lần
+# Tìm tên khách bị trùng
 
 > Chủ đề: **Làm sạch dữ liệu bằng SQL** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 

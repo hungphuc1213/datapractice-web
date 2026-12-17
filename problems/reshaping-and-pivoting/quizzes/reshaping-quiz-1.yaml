@@ -36,15 +36,15 @@ questions:
 - prompt: '`df.pivot(index=''gym'', columns=''week'', values=''visits'')` raises ''duplicate entries''. Why?'
   prompt_vi: '`df.pivot(index=''gym'', columns=''week'', values=''visits'')` báo ''duplicate entries''. Vì sao?'
   options:
-  - week is a date
+  - week is a date column, and pivot only accepts text columns
   - some (gym, week) pairs appear more than once
-  - values must be strings
-  - pivot needs aggfunc
+  - values must be strings when columns holds dates
+  - pivot always needs an aggfunc argument to run
   options_vi:
-  - week là ngày
+  - week là cột ngày, mà pivot chỉ nhận cột chữ
   - có cặp (gym, week) xuất hiện nhiều lần
-  - values phải là chuỗi
-  - pivot cần aggfunc
+  - values phải là chuỗi khi columns là ngày
+  - pivot luôn cần tham số aggfunc mới chạy
   answer: 1
   explanation: pivot does not aggregate; use pivot_table or aggregate first.
   explanation_vi: pivot không tổng hợp; dùng pivot_table hoặc tổng hợp trước.

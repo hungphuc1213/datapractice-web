@@ -1,6 +1,6 @@
-# Unique Pet Type and Category Pairs
+# Distinct Pet Type × Category Pairs
 
-> Topic: **Introduction to SQL** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

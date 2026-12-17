@@ -1,0 +1,80 @@
+# problems/pbi-visualization/quizzes/pbi-visualization-quiz-1.yaml
+slug: pbi-visualization-quiz-1
+title: 'Visuals, slicers and layout'
+title_vi: 'Visual, slicer và bố cục'
+questions:
+- prompt: The CEO asks "how did monthly revenue evolve in 2025 compared with 2024?". Which visual fits best?
+  prompt_vi: CEO hỏi "doanh thu theo tháng năm 2025 diễn biến thế nào so với 2024?". Visual nào phù hợp nhất?
+  options:
+  - A line chart by month with Revenue and Revenue LY
+  - A pie chart of revenue by month
+  - Twelve cards, one per month
+  - A donut chart of 2024 versus 2025
+  options_vi:
+  - Line chart theo tháng với Revenue và Revenue LY
+  - Pie chart doanh thu theo tháng
+  - Mười hai card, mỗi card một tháng
+  - Donut chart 2024 so với 2025
+  answer: 0
+  explanation: Change over time is a line; the second line gives the comparison.
+  explanation_vi: Diễn biến theo thời gian dùng line chart; đường thứ hai cho phép so sánh.
+- prompt: Which visual compares the revenue of 7 cities best?
+  prompt_vi: Visual nào so sánh doanh thu của 7 thành phố tốt nhất?
+  options:
+  - A horizontal bar chart sorted descending
+  - A pie chart with 7 slices
+  - A line chart with the cities on the X-axis
+  - A card per city
+  options_vi:
+  - Bar chart ngang, sắp giảm dần
+  - Pie chart 7 phần
+  - Line chart với các thành phố trên trục X
+  - Mỗi thành phố một card
+  answer: 0
+  explanation: Lengths on a common baseline are compared precisely; long city names fit horizontal bars.
+  explanation_vi: Độ dài trên cùng một đường gốc dễ so sánh chính xác; tên thành phố dài đọc tốt trên bar ngang.
+- prompt: You select 2025 in the Year slicer and Fashion in the Category slicer. Which orders does a card count?
+  prompt_vi: Bạn chọn 2025 ở slicer Year và Fashion ở slicer Category. Card đếm những đơn nào?
+  options:
+  - Orders of 2025 AND of Fashion
+  - Orders of 2025 OR of Fashion
+  - Only the last slicer clicked applies
+  - All orders, slicers only highlight
+  options_vi:
+  - Đơn năm 2025 VÀ thuộc Fashion
+  - Đơn năm 2025 HOẶC thuộc Fashion
+  - Chỉ slicer được bấm sau cùng có hiệu lực
+  - Mọi đơn, slicer chỉ tô sáng
+  answer: 0
+  explanation: Filters from different slicers combine with AND.
+  explanation_vi: Bộ lọc từ các slicer khác nhau kết hợp theo AND.
+- prompt: A card does not change when you click a bar of a chart on the same page. Where do you look first?
+  prompt_vi: Một card không đổi khi bạn bấm vào một cột của biểu đồ cùng trang. Bạn kiểm tra chỗ nào trước?
+  options:
+  - Format → Edit interactions of the chart (the card may be set to None)
+  - The data type of the measure
+  - The relationship between dim_date and fact_orders
+  - The theme of the report
+  options_vi:
+  - Format → Edit interactions của biểu đồ (card có thể đang để None)
+  - Kiểu dữ liệu của measure
+  - Relationship giữa dim_date và fact_orders
+  - Theme của report
+  answer: 0
+  explanation: Edit interactions decides, per visual, whether a selection filters, highlights or does nothing.
+  explanation_vi: 'Edit interactions quyết định với từng visual: lựa chọn sẽ lọc, tô sáng hay không làm gì.'
+- prompt: On a one-page sales dashboard, where should the KPI cards go?
+  prompt_vi: Trên dashboard bán hàng một trang, nên đặt các KPI card ở đâu?
+  options:
+  - In a row at the top, read first
+  - At the bottom, after the charts
+  - Spread between the charts
+  - On a separate page
+  options_vi:
+  - Thành một hàng ở trên cùng, được đọc đầu tiên
+  - Ở dưới cùng, sau các biểu đồ
+  - Rải rác giữa các biểu đồ
+  - Ở một trang riêng
+  answer: 0
+  explanation: 'Readers scan top-left first: headline numbers go there, trends and breakdowns below.'
+  explanation_vi: 'Người xem nhìn góc trên bên trái trước: con số chính đặt ở đó, xu hướng và phân rã ở dưới.'

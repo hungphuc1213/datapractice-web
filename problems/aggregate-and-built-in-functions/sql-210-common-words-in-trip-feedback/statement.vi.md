@@ -1,6 +1,6 @@
-# Từ thường gặp trong phản hồi chuyến xe
+# Từ khóa xuất hiện nhiều nhất trong phản hồi chuyến
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,0 +1,77 @@
+# problems/sql-query-performance/quizzes/sql-query-performance-quiz-2.yaml
+slug: sql-query-performance-quiz-2
+title: Clean SQL
+title_vi: SQL sạch
+questions:
+- prompt: Why avoid `SELECT *` in a query that will be reused?
+  prompt_vi: Vì sao tránh `SELECT *` trong query dùng lại lâu dài?
+  options:
+  - It is a syntax error
+  - It reads columns you do not need and breaks when columns change
+  - It removes duplicates
+  - It sorts the result
+  options_vi:
+  - Nó là lỗi cú pháp
+  - Nó đọc cột không cần và dễ hỏng khi bảng đổi cột
+  - Nó bỏ dòng trùng
+  - Nó sắp xếp kết quả
+  answer: 1
+  explanation: Columnar warehouses bill by columns scanned; explicit columns also document the query.
+  explanation_vi: Kho dạng cột tính phí theo số cột quét; ghi rõ cột cũng giúp tự mô tả query.
+- prompt: You know two results never overlap. Which is cheaper?
+  prompt_vi: Bạn biết chắc hai kết quả không trùng nhau. Cách nào rẻ hơn?
+  options: &id001
+  - UNION
+  - UNION ALL
+  - INTERSECT
+  - EXCEPT
+  options_vi: *id001
+  answer: 1
+  explanation: UNION must remove duplicates (sort or hash); UNION ALL just appends.
+  explanation_vi: UNION phải bỏ trùng (sắp xếp hoặc băm); UNION ALL chỉ nối thêm.
+- prompt: Before joining a 10-million-row table to get revenue per customer, it is usually better to…
+  prompt_vi: Trước khi JOIN một bảng 10 triệu dòng để tính doanh thu theo khách, thường nên…
+  options:
+  - Join everything first, then group
+  - Aggregate it per customer in a CTE, then join
+  - Add ORDER BY
+  - Use SELECT DISTINCT *
+  options_vi:
+  - JOIN hết rồi mới GROUP BY
+  - Tổng hợp theo khách trong CTE rồi mới JOIN
+  - Thêm ORDER BY
+  - Dùng SELECT DISTINCT *
+  answer: 1
+  explanation: Joining a small summary is faster and avoids fan-out.
+  explanation_vi: JOIN bảng tổng hợp nhỏ nhanh hơn và tránh fan-out.
+- kind: order
+  prompt: Order the steps of reviewing your own query before sending it.
+  prompt_vi: Sắp xếp các bước tự review query trước khi gửi.
+  items:
+  - Check the result grain and duplicates
+  - Check joins for lost or multiplied rows
+  - Check NULL handling and time ranges
+  - Reconcile totals with a trusted number
+  code: false
+  explanation: Grain first, then joins, then NULL / time details, and finally reconcile the totals.
+  explanation_vi: Grain trước, rồi JOIN, rồi chi tiết NULL / thời gian, cuối cùng đối chiếu tổng.
+  items_vi:
+  - Kiểm tra grain của kết quả và dòng trùng
+  - Kiểm tra JOIN có làm mất hoặc nhân dòng
+  - Kiểm tra xử lý NULL và khoảng thời gian
+  - Đối chiếu tổng với một con số đáng tin
+- prompt: Which makes a long query easiest to read?
+  prompt_vi: Cách nào làm query dài dễ đọc nhất?
+  options:
+  - Nested subqueries four levels deep
+  - Named CTEs, one step each, with comments for business rules
+  - Everything on one line
+  - Single-letter column aliases
+  options_vi:
+  - Subquery lồng bốn tầng
+  - CTE có tên, mỗi CTE một bước, có ghi chú quy tắc nghiệp vụ
+  - Viết hết trên một dòng
+  - Alias cột một chữ cái
+  answer: 1
+  explanation: Named steps read top to bottom like a recipe.
+  explanation_vi: Các bước có tên đọc từ trên xuống như một công thức.

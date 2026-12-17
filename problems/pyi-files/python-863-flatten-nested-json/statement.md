@@ -1,6 +1,6 @@
-# Flatten nested JSON
+# Flatten Nested JSON
 
-> Topic: **Files: CSV & JSON** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Working with CSV & JSON Files** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

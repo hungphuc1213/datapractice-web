@@ -1,4 +1,4 @@
-# Số hộp đựng ly
+# Số hộp đựng ly cần cho một đơn
 
 > Chủ đề: **Python cơ bản: biến, kiểu dữ liệu & toán tử** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

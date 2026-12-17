@@ -1,4 +1,4 @@
-# Shipping fee by zone
+# Shipping Fee by Zone
 
 > Topic: **Conditions & Logic** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

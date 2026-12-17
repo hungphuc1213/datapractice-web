@@ -1,6 +1,6 @@
-# Khách chưa có chuyến hoàn thành
+# Khách chưa có chuyến nào hoàn thành
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

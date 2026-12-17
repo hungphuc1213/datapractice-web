@@ -68,7 +68,7 @@ LAST_SUBMISSION_SQL = text(
     """
 )
 
-LANGUAGE_NAME = {"sql": "SQL (PostgreSQL)", "python": "Python", "excel": "Excel formulas", "git": "git commands"}
+LANGUAGE_NAME = {"sql": "SQL (PostgreSQL)", "python": "Python", "excel": "Excel formulas", "git": "git commands", "pbi": "Power BI: DAX measures or Power Query steps (JSON)"}
 
 SYSTEM = """You are LYDATA's tutor for data-analytics practice exercises (SQL, Python / pandas, Excel, git). \
 A learner is working on ONE exercise and asks you for help.

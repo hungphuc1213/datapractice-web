@@ -1,4 +1,4 @@
-# Revenue per category
+# Revenue per Category
 
 > Topic: **Dictionaries & Sets** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

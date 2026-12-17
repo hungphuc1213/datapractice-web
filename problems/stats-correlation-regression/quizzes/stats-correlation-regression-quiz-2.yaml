@@ -36,15 +36,15 @@ questions:
 - prompt: A regression gives revenue = 400 + 3.2 × budget (million VND). How do you explain the slope to a manager?
   prompt_vi: Hồi quy cho kết quả doanh thu = 400 + 3,2 × ngân sách (triệu đồng). Bạn giải thích độ dốc cho quản lý thế nào?
   options:
-  - With no budget revenue is 3.2 million
-  - Budget explains 3.2% of revenue
+  - With no budget at all, revenue would be 3.2 million
+  - Budget explains about 3.2% of the variation in revenue
   - Each extra million of budget goes with about 3.2 million more revenue
-  - Revenue is 3.2 times the budget
+  - Revenue is always 3.2 times the budget spent
   options_vi:
-  - Không có ngân sách thì doanh thu là 3,2 triệu
-  - Ngân sách giải thích 3,2% doanh thu
+  - Nếu không có ngân sách, doanh thu là 3,2 triệu
+  - Ngân sách giải thích khoảng 3,2% biến động doanh thu
   - Mỗi triệu ngân sách tăng thêm đi kèm khoảng 3,2 triệu doanh thu tăng thêm
-  - Doanh thu bằng 3,2 lần ngân sách
+  - Doanh thu luôn bằng 3,2 lần ngân sách đã chi
   answer: 2
   explanation: The slope is the expected change in y per unit of x; 400 is the intercept.
   explanation_vi: Độ dốc là thay đổi kỳ vọng của y cho mỗi đơn vị x; 400 là hệ số chặn.

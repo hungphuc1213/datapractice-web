@@ -1,10 +1,12 @@
-# Đơn nhiều ly đầu tháng Hai
+# Đơn nhiều ly đầu tháng 2
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Nhóm thanh toán kiểm tra các đơn **từ 2 ly trở lên** trả bằng thẻ hoặc ví điện tử trong hai tuần đầu tháng 2/2026.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

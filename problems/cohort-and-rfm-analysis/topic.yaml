@@ -1,6 +1,7 @@
 slug: cohort-and-rfm-analysis
 title: "Cohort & RFM Analysis"
-order: 8
+order: 17
+course: sqli
 description: "Customer analytics in SQL: monthly cohort retention and RFM scoring with date functions, CTEs and NTILE."
 title_vi: "Phân tích Cohort & RFM"
 description_vi: "Phân tích khách hàng bằng SQL: tỉ lệ giữ chân theo cohort tháng và chấm điểm RFM với hàm ngày, CTE và NTILE."

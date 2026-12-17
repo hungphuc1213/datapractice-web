@@ -1,0 +1,7 @@
+-- Bug: divides by completed orders
+-- Bug (vi): Chia cho số đơn Completed
+Total Orders = COUNTROWS ( fact_orders )
+
+Cancelled Orders = CALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )
+
+Cancellation Rate = DIVIDE ( [Cancelled Orders], CALCULATE ( [Total Orders], fact_orders[status] = "Completed" ) )

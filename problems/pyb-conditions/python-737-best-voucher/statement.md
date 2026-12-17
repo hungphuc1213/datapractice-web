@@ -1,4 +1,4 @@
-# Pick the best voucher
+# Pick the Best Voucher
 
 > Topic: **Conditions & Logic** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

@@ -1,10 +1,12 @@
 # Sắp xếp menu để in
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Menu in liệt kê các nhóm theo bảng chữ cái, trong mỗi nhóm món đắt nhất đứng trước.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

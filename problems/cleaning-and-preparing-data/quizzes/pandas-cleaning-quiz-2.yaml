@@ -36,15 +36,15 @@ questions:
 - prompt: '`''₫120,000''` → 120000. Which works?'
   prompt_vi: '`''₫120,000''` → 120000. Cách nào chạy đúng?'
   options:
-  - astype(int)
+  - str.strip('₫') then astype(int), since only the symbol is extra
   - str.replace(r'[^\d.]', '', regex=True) then pd.to_numeric
-  - float(s)
-  - str.strip('₫')
+  - astype(float) directly, pandas ignores currency signs
+  - str.replace(',', '') then astype(int), keeping the ₫ sign
   options_vi:
-  - astype(int)
+  - str.strip('₫') rồi astype(int), vì chỉ thừa ký hiệu tiền
   - str.replace(r'[^\d.]', '', regex=True) rồi pd.to_numeric
-  - float(s)
-  - str.strip('₫')
+  - astype(float) trực tiếp, pandas tự bỏ qua ký hiệu tiền
+  - str.replace(',', '') rồi astype(int), vẫn giữ ký hiệu ₫
   answer: 1
   explanation: Remove every non-digit/non-dot character, then convert.
   explanation_vi: Bỏ mọi ký tự không phải chữ số/dấu chấm, rồi chuyển kiểu.
@@ -66,15 +66,15 @@ questions:
 - prompt: Why match tokens after splitting instead of `str.contains('electric')`?
   prompt_vi: Vì sao so khớp token sau khi tách thay vì `str.contains('electric')`?
   options:
-  - contains is slower
+  - contains is much slower than splitting on large text columns
   - contains also matches 'non-electrical' or 'electrician course'
-  - contains ignores case
-  - no reason
+  - contains ignores upper case, so 'Electric' would be missed
+  - contains cannot be combined with other conditions in a filter
   options_vi:
-  - contains chậm hơn
+  - contains chậm hơn nhiều so với tách từ trên cột chữ lớn
   - contains khớp nhầm cả 'non-electrical' hay 'electrician course'
-  - contains bỏ qua hoa thường
-  - không có lý do
+  - contains bỏ qua chữ hoa, nên sẽ sót 'Electric'
+  - contains không kết hợp được với điều kiện khác khi lọc
   answer: 1
   explanation: Substring matching is too loose for categories; compare exact cleaned tokens.
   explanation_vi: So khớp chuỗi con quá lỏng với phân loại; hãy so khớp chính xác token đã làm sạch.

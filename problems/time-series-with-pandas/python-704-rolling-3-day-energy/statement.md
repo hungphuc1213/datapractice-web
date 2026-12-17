@@ -1,10 +1,12 @@
 # 3-Day Rolling Average of Energy
 
-> Topic: **Working with Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **VoltCharge**, a (fictional) electric-vehicle charging network in Vietnam. `charging_sessions` has one row per charging session and `stations` describes the stations. Daily numbers are noisy. The dashboard shows a 3-day rolling average of daily energy.
+
+This problem only uses the `charging_sessions` table.
 
 ## Data
 

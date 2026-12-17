@@ -1,10 +1,12 @@
-# Monthly Business Review Table
+# Monthly Business Review (MBR) Table
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. The CEO's monthly review needs one row per order month with growth and customer-mix KPIs.
+
+This problem only uses the tables `customers`, `orders`.
 
 ## Data
 

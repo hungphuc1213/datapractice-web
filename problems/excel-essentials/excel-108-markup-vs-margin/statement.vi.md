@@ -1,4 +1,4 @@
-# Markup và biên lợi nhuận
+# Markup và margin
 
 > Chủ đề: **Nền tảng bảng tính & tham chiếu ô** · Độ khó: **trung bình** · Công cụ: **Excel (công thức)**
 

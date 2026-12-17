@@ -6,6 +6,8 @@
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. Revenue management tracks the **load factor**: the share of seats that were sold on each flight.
 
+This problem only uses the `flights` table.
+
 ## Data
 
 **`flights`**

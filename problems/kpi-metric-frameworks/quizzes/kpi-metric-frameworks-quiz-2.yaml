@@ -7,14 +7,14 @@ questions:
   prompt_vi: Một app video đề xuất "tổng số phút xem" làm North Star. Rủi ro nào cần nêu đầu tiên?
   options:
   - It can be inflated with aggressive autoplay without users getting more value
-  - It cannot be measured
-  - It is a financial metric
-  - It changes too slowly
+  - Minutes watched cannot be measured reliably across devices
+  - It is a financial metric, so it belongs to the finance team
+  - It changes too slowly to show the effect of product work
   options_vi:
   - Nó có thể bị thổi phồng bằng autoplay dồn dập mà người dùng không nhận thêm giá trị
-  - Nó không đo được
-  - Nó là chỉ số tài chính
-  - Nó thay đổi quá chậm
+  - Số phút xem không đo chính xác được trên nhiều thiết bị
+  - Đó là chỉ số tài chính nên thuộc về team tài chính
+  - Nó thay đổi quá chậm để thấy hiệu quả của công việc sản phẩm
   answer: 0
   explanation: A North Star that can rise while value falls is the wrong one. Restricting it to paying subscribers or to intentional plays reduces the risk.
   explanation_vi: North Star có thể tăng trong khi giá trị giảm là North Star sai. Giới hạn ở thuê bao trả phí hoặc lượt xem chủ động sẽ giảm rủi ro này.
@@ -52,14 +52,14 @@ questions:
   prompt_vi: Một phiên bản trong A/B test tăng checkout conversion thêm 4% nhưng cũng làm tỷ lệ hoàn tiền tăng từ 2% lên 5%. Nên báo cáo thế nào?
   options:
   - 'Not a clear win: the refund-rate guardrail was broken, so evaluate net impact before shipping'
-  - A clear win, ship it
-  - Ignore refunds, they are not part of the test
-  - Stop the test and delete the data
+  - 'A clear win: conversion is the primary metric, so ship the variant'
+  - 'Ignore refunds: they happen after checkout, outside the test'
+  - Stop the test and delete the data, the results are unreliable
   options_vi:
   - 'Chưa phải thắng rõ ràng: guardrail tỷ lệ hoàn tiền đã bị vi phạm, cần đánh giá tác động ròng trước khi triển khai'
-  - Thắng rõ ràng, triển khai luôn
-  - Bỏ qua hoàn tiền vì không thuộc thử nghiệm
-  - Dừng thử nghiệm và xóa dữ liệu
+  - 'Thắng rõ ràng: conversion là chỉ số chính nên ra mắt luôn'
+  - 'Bỏ qua hoàn tiền: nó xảy ra sau thanh toán, ngoài phạm vi test'
+  - Dừng test và xóa dữ liệu vì kết quả không đáng tin
   answer: 0
   explanation: A variant that wins the main metric while breaking a guardrail is not a win until the net effect is positive.
   explanation_vi: Một phiên bản thắng ở metric chính nhưng vi phạm guardrail chưa thể coi là thắng cho tới khi tác động ròng dương.

@@ -1,6 +1,6 @@
 # Sửa lỗi doanh thu theo thành phố
 
-> Chủ đề: **Tổng hợp: case dữ liệu đơn hàng** · Độ khó: **trung bình** · Dạng bài: **Sửa lỗi** · Ngôn ngữ: **Python**
+> Chủ đề: **Case study: dữ liệu đơn hàng** · Độ khó: **trung bình** · Dạng bài: **Sửa lỗi** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

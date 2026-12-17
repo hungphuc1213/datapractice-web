@@ -1,6 +1,6 @@
-# Sản phẩm cho chim và cá ra mắt 2018-2022
+# Sản phẩm cho chim và cá ra mắt giai đoạn 2018-2022
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,4 +1,4 @@
-# Fix the membership tier
+# Fix the Membership Tier
 
 > Topic: **Conditions & Logic** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

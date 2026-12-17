@@ -1,4 +1,4 @@
-# Month Number of Each Paying Month
+# Months Since First Payment (Cohort Index)
 
 > Topic: **Cohort & RFM Analysis** · Difficulty: **easy** · Dialect: **PostgreSQL**
 

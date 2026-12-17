@@ -1,4 +1,4 @@
-# Bestseller board
+# Bestseller Board
 
 > Topic: **Lists & Tuples** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

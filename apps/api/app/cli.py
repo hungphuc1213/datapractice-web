@@ -83,8 +83,8 @@ SEED_POSTS: list[tuple[str, str, str]] = [
         "Hỏi đáp lộ trình: nên học khoá nào trước?",
         "Lộ trình gợi ý cho người mới bắt đầu:\n\n"
         "1. Excel for Data Analysis: làm quen dữ liệu dạng bảng, hàm, pivot.\n"
-        "2. SQL for Data Analysis: truy vấn, JOIN, GROUP BY, window function.\n"
-        "3. Python Beginner → Python Intermediate → Python for Data Analysis (pandas).\n"
+        "2. SQL Fundamentals → Intermediate SQL: truy vấn, JOIN, GROUP BY, CTE, window function.\n"
+        "3. Python Fundamentals → Intermediate Python → Python for Data Analysis (pandas).\n"
         "4. Statistics for Data Analysis: mô tả, phân phối, kiểm định.\n"
         "5. Git for Data Analysis: quản lý phiên bản cho project.\n\n"
         "Học song song: Data Foundations, Critical Thinking, Data Visualization, KPI Metrics, Data Storytelling.\n\n"
@@ -93,7 +93,7 @@ SEED_POSTS: list[tuple[str, str, str]] = [
     (
         "announcement",
         "Thử thách tuần #1: 3 bài SQL Easy",
-        "Thử thách tuần này: giải 3 bài Easy bất kỳ trong khoá SQL for Data Analysis (topic 1–3 miễn phí).\n\n"
+        "Thử thách tuần này: giải 3 bài Easy bất kỳ trong khoá SQL Fundamentals (miễn phí trọn khóa).\n\n"
         "Cách tham gia:\n"
         "• Nộp bài và đạt Accepted.\n"
         "• Bình luận bên dưới: bài khó nhất với bạn là bài nào, bạn mắc kẹt ở đâu và gỡ ra sao (không dán code lời giải).\n\n"
@@ -135,6 +135,9 @@ def main(argv: list[str] | None = None) -> int:
     reset.add_argument("--password")
     seed = sub.add_parser("seed-discuss", help="add the starter Discuss posts (idempotent)")
     seed.add_argument("--admin-email", required=True)
+    sub.add_parser("premium-check", help="run the Premium reminder / close job once and print what it did")
+    check = sub.add_parser("analytics-check", help="print the admin dashboard data (checks every query)")
+    check.add_argument("--period", default="30d")
     sub.add_parser("sync-sanity", help="copy lesson, quiz, topic texts from Sanity into the DB (architecture §12)")
     args = parser.parse_args(argv)
 
@@ -150,6 +153,51 @@ def main(argv: list[str] | None = None) -> int:
         report = sync_from_sanity(settings)
         print(json.dumps(report.as_dict(), ensure_ascii=False, indent=1))
         return 1 if report.skipped else 0
+
+    if args.command == "premium-check":
+        import asyncio
+        import json
+
+        from app.db.session import make_engine, make_sessionmaker
+        from app.services.mailer import LogMailer, SmtpMailer
+        from app.services.premium_lifecycle import run_once
+
+        async def run_job() -> dict:  # type: ignore[type-arg]
+            settings = get_settings()
+            engine = make_engine(settings.database_url, null_pool=True)
+            try:
+                mailer = SmtpMailer(settings) if settings.smtp_host else LogMailer()
+                async with make_sessionmaker(engine)() as session:
+                    return (await run_once(session, mailer, settings.public_base_url)).as_dict()
+            finally:
+                await engine.dispose()
+
+        print(json.dumps(asyncio.run(run_job())))
+        return 0
+
+    if args.command == "analytics-check":
+        import asyncio
+        import json
+
+        from app.db.session import make_engine, make_sessionmaker
+        from app.services.analytics import dashboard
+
+        async def run() -> dict:  # type: ignore[type-arg]
+            engine = make_engine(get_settings().database_url, null_pool=True)
+            try:
+                async with make_sessionmaker(engine)() as session:
+                    return await dashboard(session, args.period, "Asia/Ho_Chi_Minh")
+            finally:
+                await engine.dispose()
+
+        data = asyncio.run(run())
+        for key in ("recent", "top"):  # no emails in the deploy log
+            for row in data[key]:
+                row["email"] = "…"
+        for row in data["records"]["learners"]:  # nor contact details
+            row["email"], row["phone"], row["goal"] = "…", None, None
+        print(json.dumps(data, ensure_ascii=False, indent=1, default=str))
+        return 0
 
     if args.command == "seed-discuss":
         print(f"added {seed_discuss(args.admin_email)} starter post(s)")

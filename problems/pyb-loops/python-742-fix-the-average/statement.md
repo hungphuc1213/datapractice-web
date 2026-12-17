@@ -1,4 +1,4 @@
-# Fix the average
+# Fix the Average
 
 > Topic: **Loops** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

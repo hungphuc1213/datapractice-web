@@ -1,10 +1,12 @@
-# Menu Board Columns
+# Select Columns for the Menu Board
 
-> Topic: **Introduction to pandas** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. The design team is printing a new menu board and only needs three columns with friendlier names.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

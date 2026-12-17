@@ -8,7 +8,7 @@ Never add: data/expected keys, hidden test ids, checker_config as a whole, solut
 from __future__ import annotations
 
 import datetime as dt
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -16,7 +16,7 @@ ProblemStatus = Literal["todo", "attempted", "solved"]
 Access = Literal["free", "premium"]  # "free": any signed-in learner; "premium": Premium plan
 
 
-Course = Literal["sql", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git"]  # foundations: theory-only (lesson + quiz)
+Course = Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi"]  # foundations: theory-only (lesson + quiz)
 
 
 class TopicListItem(BaseModel):
@@ -35,7 +35,7 @@ class TopicListItem(BaseModel):
 class ProblemListItem(BaseModel):
     slug: str
     title: str
-    type: Literal["sql", "python", "excel", "git"]
+    type: Literal["sql", "python", "excel", "git", "pbi"]
     difficulty: Literal["easy", "medium", "hard"]
     topic_slug: str
     tags: list[str]
@@ -66,10 +66,26 @@ class FunctionPublic(BaseModel):
     args: dict[str, str]  # argument name -> kind (records, list, scalar, mapping, keyed, rows, array, matrix)
 
 
+class PbiVisualPublic(BaseModel):
+    rows: list[str] = []
+    values: list[str] = []
+    filters: dict[str, list[Any]] = {}
+
+
+class PbiPublic(BaseModel):
+    """checker.pbi of a Power BI problem: what the learner must build (never the expected output)."""
+
+    mode: Literal["dax", "pq"]
+    relationships: list[str] = []
+    date_table: str | None = None
+    visual: PbiVisualPublic | None = None
+
+
 class CheckerPublic(BaseModel):
     order_matters: bool
     check_column_names: bool
     function: FunctionPublic | None = None
+    pbi: PbiPublic | None = None  # Power BI problems: DAX visual / Power Query mode
 
 
 class TimerOut(BaseModel):
@@ -106,7 +122,7 @@ class ProblemDetail(BaseModel):
     slug: str
     version: str
     title: str
-    type: Literal["sql", "python", "excel", "git"]
+    type: Literal["sql", "python", "excel", "git", "pbi"]
     difficulty: Literal["easy", "medium", "hard"]
     topic: TopicRef
     tags: list[str]

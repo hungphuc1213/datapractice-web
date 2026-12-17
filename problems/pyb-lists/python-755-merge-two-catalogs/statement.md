@@ -1,4 +1,4 @@
-# Merge two catalogs
+# Merge Two Catalogs
 
 > Topic: **Lists & Tuples** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

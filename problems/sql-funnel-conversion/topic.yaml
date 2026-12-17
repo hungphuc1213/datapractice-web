@@ -1,0 +1,8 @@
+# problems/sql-funnel-conversion/topic.yaml
+slug: sql-funnel-conversion
+title: Funnel & Conversion Analysis
+order: 16
+course: sqli
+description: Step-by-step funnels, ordered funnels, step and overall conversion, time to convert and a calendar spine with generate_series.
+title_vi: Funnel & conversion
+description_vi: Funnel theo bước, funnel có thứ tự, tỉ lệ chuyển đổi từng bước và toàn phễu, time to convert và dãy ngày với generate_series.

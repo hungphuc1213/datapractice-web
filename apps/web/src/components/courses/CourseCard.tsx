@@ -85,33 +85,24 @@ export function CourseCard({
         </div>
       </div>
 
-      {/* Course types: always one line, right above the title, primary type first. */}
+      {/* Course subject: the one catalog filter it sits in (same colour and label as the filter chip). */}
       <div className="mt-1 flex min-w-0 items-center gap-3 overflow-hidden whitespace-nowrap text-[11px] font-semibold text-stone-500">
-        {meta.types.slice(0, 2).map((ty) => (
-          <span key={ty} className="flex flex-none items-center gap-1.5">
-            <span className="h-[7px] w-[7px] rounded-full" style={{ background: TYPE_COLOR[ty] }} aria-hidden="true" />
-            {t(`catalog.type.${ty}` as Key)}
-          </span>
-        ))}
-        {meta.types.length > 2 && (
-          <span
-            className="catalog-soft flex-none rounded-full px-1.5 py-0.5 text-[10px]"
-            title={meta.types.slice(2).map((ty) => t(`catalog.type.${ty}` as Key)).join(", ")}
-          >
-            +{meta.types.length - 2}
-          </span>
-        )}
+        <span className="flex flex-none items-center gap-1.5">
+          <span className="h-[7px] w-[7px] rounded-full" style={{ background: TYPE_COLOR[meta.category] }} aria-hidden="true" />
+          {t(`catalog.type.${meta.category}` as Key)}
+        </span>
           <span className="catalog-art-badge ml-auto flex-none">
         {/* One access badge only. Moved off the illustration (UI audit: it covered part of the art).
                 Whole-course access: just "Free" / "Premium". Partly free: how many topics are open. */}
             {mode === "free" ? (
               <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">{t("catalog.free")}</span>
-            ) : mode === "partial" && progress ? (
+            ) : mode === "partial" && progress && !hasPremium ? (
               <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
                 <LockOpen className="h-3 w-3" aria-hidden="true" />
                 {t("catalog.freeOf", { n: progress.access.freePositions.length, total: progress.access.total })}
               </span>
-            ) : mode === "premium" ? (
+            ) : mode === "premium" || (mode === "partial" && hasPremium) ? (
+              // Premium learners: a partly free course is fully open, so the "x/y topics free" count says nothing.
               <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
                 {hasPremium ? <Crown className="h-3 w-3" aria-hidden="true" /> : <Lock className="h-3 w-3" aria-hidden="true" />}
                 {t("catalog.premium")}
@@ -141,7 +132,7 @@ export function CourseCard({
           <p className="text-[12.5px] font-bold text-brand-600">
             {mode === "free"
               ? t("catalog.startFree")
-              : mode === "partial"
+              : mode === "partial" && !hasPremium
                 ? t("catalog.freeTopics", { list: freeList })
                 : hasPremium
                   ? t("catalog.start")

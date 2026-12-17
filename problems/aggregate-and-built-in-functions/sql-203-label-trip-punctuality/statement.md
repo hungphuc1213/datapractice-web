@@ -1,6 +1,6 @@
-# Label Trip Punctuality
+# Label Trips as On-Time or Late
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

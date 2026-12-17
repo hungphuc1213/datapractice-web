@@ -23,9 +23,10 @@ from app.schemas.certificates import CertificateOut
 # Course names on certificates: English names everywhere (decision 2026-12-03). Mirror of course.<key>.title.
 COURSE_TITLES = {
     "foundations": "Data Foundations",
-    "sql": "SQL for Data Analysis",
-    "pyb": "Python Beginner",
-    "pyi": "Python Intermediate",
+    "sql": "SQL Fundamentals",
+    "sqli": "Intermediate SQL",
+    "pyb": "Python Fundamentals",
+    "pyi": "Intermediate Python",
     "python": "Python for Data Analysis",
     "excel": "Excel for Data Analysis",
     "stats": "Statistics for Data Analysis",
@@ -34,6 +35,7 @@ COURSE_TITLES = {
     "kpi": "KPI Metrics",
     "story": "Data Storytelling",
     "git": "Git for Data Analysis",
+    "pbi": "Power BI Fundamentals",
 }
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I: easy to read aloud and type
 
@@ -79,7 +81,10 @@ def new_id() -> str:
 
 def _out(r: Any) -> CertificateOut:
     holder = " ".join((r.full_name or "").split()) or r.email.split("@")[0]
-    return CertificateOut(id=r.id, kind=r.kind, ref=r.ref, title=r.title, holder=holder, issued_at=r.issued_at)
+    # The title follows the course's current name (owner request 2026-12-17: SQL for Data Analysis -> SQL Fundamentals);
+    # the stored title is only a fallback for a course that no longer exists.
+    title = COURSE_TITLES.get(r.ref, r.title) if r.kind == "course" else r.title
+    return CertificateOut(id=r.id, kind=r.kind, ref=r.ref, title=title, holder=holder, issued_at=r.issued_at)
 
 
 async def progress(

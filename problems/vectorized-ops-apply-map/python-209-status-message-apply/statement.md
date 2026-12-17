@@ -1,10 +1,12 @@
-# Passenger Status Message With apply
+# Build Passenger Status Messages (apply)
 
 > Topic: **Column Calculations & Conditional Logic** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. The mobile app shows one short message per flight, built from several columns.
+
+This problem only uses the `flights` table.
 
 ## Data
 

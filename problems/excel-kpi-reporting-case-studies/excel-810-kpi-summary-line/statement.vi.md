@@ -1,4 +1,4 @@
-# Dòng tổng hợp KPI (tình huống tổng hợp)
+# Dòng tóm tắt KPI (tình huống tổng hợp)
 
 > Chủ đề: **Báo cáo KPI & tình huống kinh doanh** · Độ khó: **khó** · Công cụ: **Excel (công thức)**
 

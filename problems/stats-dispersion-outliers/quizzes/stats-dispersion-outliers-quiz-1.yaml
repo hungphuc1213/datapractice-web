@@ -6,14 +6,14 @@ questions:
 - prompt: Why is the range a weak measure of spread?
   prompt_vi: Vì sao range là thước đo độ phân tán yếu?
   options:
-  - It ignores the minimum
-  - It is always zero
-  - It is hard to compute
+  - It ignores the minimum and uses only the maximum
+  - It is always zero when the data has duplicates
+  - It is hard to compute by hand on large data
   - It depends on only the minimum and maximum
   options_vi:
-  - Nó bỏ qua giá trị nhỏ nhất
-  - Nó luôn bằng 0
-  - Nó khó tính
+  - Nó bỏ qua giá trị nhỏ nhất, chỉ dùng giá trị lớn nhất
+  - Nó luôn bằng 0 khi dữ liệu có giá trị trùng
+  - Nó khó tính bằng tay trên dữ liệu lớn
   - Nó chỉ phụ thuộc vào giá trị nhỏ nhất và lớn nhất
   answer: 3
   explanation: One extreme value at either end changes the range completely.
@@ -21,15 +21,15 @@ questions:
 - prompt: pandas `Series.std()` and `np.std()` give different results on the same sample. Why?
   prompt_vi: '`Series.std()` của pandas và `np.std()` cho kết quả khác nhau trên cùng một mẫu. Vì sao?'
   options:
-  - numpy rounds the result
+  - numpy rounds the result to fewer decimals than pandas
   - pandas divides by n − 1 (sample SD), numpy by n (population SD)
-  - One of them has a bug
-  - pandas drops the largest value
+  - One of them has a known bug in recent versions
+  - pandas drops the largest value before computing
   options_vi:
-  - numpy làm tròn kết quả
+  - numpy làm tròn kết quả ít chữ số hơn pandas
   - pandas chia cho n − 1 (SD mẫu), numpy chia cho n (SD tổng thể)
-  - Một trong hai bị lỗi
-  - pandas bỏ giá trị lớn nhất
+  - Một trong hai có lỗi đã biết ở phiên bản mới
+  - pandas bỏ giá trị lớn nhất trước khi tính
   answer: 1
   explanation: 'The default `ddof` differs: 1 in pandas, 0 in numpy.'
   explanation_vi: 'Giá trị `ddof` mặc định khác nhau: 1 ở pandas, 0 ở numpy.'

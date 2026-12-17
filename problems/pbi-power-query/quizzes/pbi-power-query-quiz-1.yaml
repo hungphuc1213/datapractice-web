@@ -1,0 +1,50 @@
+# problems/pbi-power-query/quizzes/pbi-power-query-quiz-1.yaml
+slug: pbi-power-query-quiz-1
+title: 'Power Query: profiling and cleaning'
+title_vi: 'Power Query: profiling và làm sạch'
+questions:
+- prompt: Column quality says the city column has 0% empty values, but you know some cities are blank. What is the most likely reason?
+  prompt_vi: Column quality báo cột city có 0% ô trống, nhưng bạn biết có thành phố bị bỏ trống. Lý do khả dĩ nhất là gì?
+  options:
+  - Profiling is based on the top 1,000 rows, not the entire data set
+  - Power Query cannot detect empty cells in Excel files
+  - The column type is Text
+  - Column quality only counts errors
+  options_vi:
+  - Profiling đang tính trên 1.000 dòng đầu, không phải entire data set
+  - Power Query không phát hiện được ô trống trong file Excel
+  - Cột có kiểu Text
+  - Column quality chỉ đếm lỗi
+  answer: 0
+  explanation: Switch the status bar option to "Column profiling based on entire data set".
+  explanation_vi: Chuyển tùy chọn ở thanh trạng thái sang "Column profiling based on entire data set".
+- prompt: You select only the customer_id column and click Remove Duplicates on the orders table. What happens?
+  prompt_vi: Bạn chỉ chọn cột customer_id rồi bấm Remove Duplicates trên bảng đơn hàng. Điều gì xảy ra?
+  options:
+  - Power Query keeps one order per customer and drops the others
+  - Only rows identical on every column are removed
+  - Nothing, Remove Duplicates needs at least two columns
+  - The customer_id column is removed
+  options_vi:
+  - Power Query giữ một đơn cho mỗi khách và bỏ các đơn còn lại
+  - Chỉ những dòng giống hệt nhau ở mọi cột bị xóa
+  - Không có gì xảy ra, Remove Duplicates cần ít nhất hai cột
+  - Cột customer_id bị xóa
+  answer: 0
+  explanation: Remove Duplicates compares the selected columns only. Select every column to remove fully identical rows.
+  explanation_vi: Remove Duplicates chỉ so sánh các cột đang chọn. Chọn tất cả các cột để xóa những dòng giống hệt nhau.
+- prompt: You want to add the category of each order from products.csv. Which operation fits?
+  prompt_vi: Bạn muốn thêm category cho từng đơn hàng từ products.csv. Thao tác nào phù hợp?
+  options:
+  - Merge Queries (Left Outer) on product_id, then expand category
+  - Append Queries of the orders and the products
+  - A conditional column on product_id
+  - Split Column on product_id
+  options_vi:
+  - Merge Queries (Left Outer) theo product_id, rồi expand cột category
+  - Append Queries giữa đơn hàng và sản phẩm
+  - Conditional column trên product_id
+  - Split Column trên product_id
+  answer: 0
+  explanation: Merge adds columns from another table on a key; Append stacks rows of tables with the same columns.
+  explanation_vi: Merge thêm cột từ bảng khác theo khóa; Append xếp chồng dòng của các bảng có cùng cột.

@@ -6,15 +6,15 @@ questions:
 - prompt: Recency should be measured against…
   prompt_vi: Recency nên được tính so với…
   options:
-  - NOW()
+  - NOW(), so recency always reflects the moment the query runs
   - a fixed reference date from the statement
-  - the first order date
-  - the average order date
+  - the customer's first order date, so loyalty is rewarded
+  - the average order date across all customers in the table
   options_vi:
-  - NOW()
+  - NOW(), để recency luôn đúng tại lúc chạy query
   - một ngày tham chiếu cố định theo đề
-  - ngày đơn đầu tiên
-  - ngày đặt hàng trung bình
+  - ngày đơn đầu tiên của khách, để thưởng cho khách lâu năm
+  - ngày đặt hàng trung bình của mọi khách trong bảng
   answer: 1
   explanation: NOW() makes the answer change every day.
   explanation_vi: NOW() khiến đáp án thay đổi mỗi ngày.
@@ -66,15 +66,15 @@ questions:
 - prompt: A segment CASE has 'r >= 3 AND f >= 3 → Loyal' before 'r >= 4 AND f >= 4 → Champions'. Result?
   prompt_vi: CASE phân nhóm đặt 'r >= 3 AND f >= 3 → Loyal' trước 'r >= 4 AND f >= 4 → Champions'. Kết quả?
   options:
-  - Works fine
+  - 'It works: CASE evaluates the strictest rule first automatically'
   - 'Nobody becomes Champions: the broader rule wins first'
-  - Error
-  - Champions only
+  - Champions and Loyal both apply, so the row gets two labels
+  - PostgreSQL raises an error because the conditions overlap
   options_vi:
-  - Chạy bình thường
+  - 'Vẫn đúng: CASE tự kiểm điều kiện chặt nhất trước'
   - 'Không ai thành Champions: quy tắc rộng hơn thắng trước'
-  - Lỗi
-  - Chỉ có Champions
+  - Khách thỏa cả hai nên nhận hai nhãn Champions và Loyal
+  - PostgreSQL báo lỗi vì các điều kiện chồng lên nhau
   answer: 1
   explanation: CASE stops at the first true branch; put specific rules first.
   explanation_vi: CASE dừng ở nhánh đúng đầu tiên; đặt quy tắc cụ thể lên trước.

@@ -66,15 +66,15 @@ questions:
 - prompt: Why compute the month number from YEAR*12 + MONTH instead of (date − cohort_date) / 30?
   prompt_vi: Vì sao tính số tháng bằng YEAR*12 + MONTH thay vì (ngày − ngày cohort) / 30?
   options:
-  - It is faster
+  - Dividing days by 30 is slower than date arithmetic on big tables
   - 'Days/30 drifts: months have 28–31 days and Jan 31 → Feb 1 must be month 1'
-  - /30 is not allowed in SQL
-  - No reason
+  - PostgreSQL does not allow dividing an interval by 30
+  - Both give the same months, the formula is only a style choice
   options_vi:
-  - Chạy nhanh hơn
+  - Chia số ngày cho 30 chậm hơn tính toán ngày trên bảng lớn
   - 'Chia 30 bị lệch: tháng có 28–31 ngày và 31/1 → 1/2 phải là tháng 1'
-  - SQL không cho chia 30
-  - Không có lý do
+  - PostgreSQL không cho phép chia một interval cho 30
+  - Cả hai cho cùng số tháng, chỉ là khác cách viết
   answer: 1
   explanation: Cohort tables use calendar months.
   explanation_vi: Bảng cohort dùng tháng lịch.

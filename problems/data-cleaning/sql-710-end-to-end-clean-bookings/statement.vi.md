@@ -1,4 +1,4 @@
-# Bảng đặt phòng làm sạch trọn vẹn
+# Bảng đặt phòng sạch: làm sạch từ đầu đến cuối
 
 > Chủ đề: **Làm sạch dữ liệu bằng SQL** · Độ khó: **khó** · Dialect: **PostgreSQL**
 

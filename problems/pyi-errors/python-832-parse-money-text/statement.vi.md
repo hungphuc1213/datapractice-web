@@ -1,4 +1,4 @@
-# Đọc số tiền dạng chữ
+# Chuyển số tiền dạng text sang số
 
 > Chủ đề: **Lỗi & kiểm tra dữ liệu** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

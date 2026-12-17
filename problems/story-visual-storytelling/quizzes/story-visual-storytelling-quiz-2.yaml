@@ -66,15 +66,15 @@ questions:
 - prompt: Why add direct labels instead of a legend?
   prompt_vi: Vì sao dùng nhãn trực tiếp thay cho chú giải?
   options:
-  - Legends are illegal
+  - Legends are not allowed in most company templates
   - Readers do not need to look back and forth
-  - Labels are smaller
-  - No reason
+  - Labels are smaller, so the chart looks cleaner
+  - No reason; it is only a matter of taste
   options_vi:
-  - Chú giải bị cấm
+  - Hầu hết template công ty không cho dùng chú thích
   - Người đọc không phải nhìn qua lại
-  - Nhãn nhỏ hơn
-  - Không có lý do
+  - Nhãn nhỏ hơn nên biểu đồ gọn hơn
+  - Không có lý do, chỉ là sở thích
   answer: 1
   explanation: 'The correct answer is: Readers do not need to look back and forth.'
   explanation_vi: 'Đáp án đúng: Người đọc không phải nhìn qua lại.'

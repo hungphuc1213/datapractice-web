@@ -1,0 +1,82 @@
+customer_id,full_name,city,segment
+1,Tran Binh,Hue,Consumer
+2,Pham Dung,Can Tho,Consumer
+3,Nguyen An,Ha Noi,Consumer
+4,Hoang Giang,Da Nang,Consumer
+5,Le Chi,Ha Noi,Consumer
+6,Vo Ha,Ha Noi,Business
+7,Dang Khanh,Can Tho,Consumer
+8,Bui Lan,Can Tho,Business
+9,Ngo Nam,Da Nang,Consumer
+10,Pham Dung,Ho Chi Minh City,Consumer
+11,Nguyen An,Hue,Consumer
+12,Tran Binh,Ho Chi Minh City,Consumer
+13,Dang Khanh,Hue,Consumer
+14,Vo Ha,Da Nang,Consumer
+15,Ngo Nam,Ha Noi,Consumer
+16,Pham Dung,Ha Noi,Business
+17,Vo Ha,Ha Noi,Business
+18,Bui Lan,Da Nang,Consumer
+19,Le Chi,Da Nang,Consumer
+20,Pham Dung,Hue,Consumer
+21,Nguyen An,Hue,Consumer
+22,Dang Khanh,Hue,Business
+23,Pham Dung,Da Nang,Consumer
+24,Tran Binh,Ho Chi Minh City,Consumer
+25,Tran Binh,Can Tho,Consumer
+26,Pham Dung,Ho Chi Minh City,Business
+27,Dang Khanh,Hue,Business
+28,Vo Ha,Ha Noi,Consumer
+29,Tran Binh,Ho Chi Minh City,Consumer
+30,Le Chi,Ha Noi,Business
+31,Ngo Nam,Ho Chi Minh City,Consumer
+32,Bui Lan,Hue,Consumer
+33,Dang Khanh,Ha Noi,Consumer
+34,Pham Dung,Ha Noi,Consumer
+35,Vo Ha,Ha Noi,Consumer
+36,Pham Dung,Ho Chi Minh City,Consumer
+37,Ngo Nam,Da Nang,Consumer
+38,Ngo Nam,Hue,Consumer
+39,Pham Dung,Can Tho,Consumer
+40,Dang Khanh,Ho Chi Minh City,Business
+41,Bui Lan,Da Nang,Consumer
+42,Vo Ha,Ho Chi Minh City,Business
+43,Ngo Nam,Hue,Consumer
+44,Nguyen An,Ho Chi Minh City,Business
+45,Bui Lan,Da Nang,Consumer
+46,Pham Dung,Ha Noi,Consumer
+47,Le Chi,Da Nang,Consumer
+48,Le Chi,Ha Noi,Consumer
+49,Le Chi,Da Nang,Consumer
+50,Vo Ha,Ho Chi Minh City,Consumer
+51,Do Minh,Da Nang,Consumer
+52,Tran Binh,Ho Chi Minh City,Consumer
+53,Le Chi,Can Tho,Consumer
+54,Hoang Giang,Hue,Consumer
+55,Nguyen An,Can Tho,Consumer
+56,Hoang Giang,Ha Noi,Consumer
+57,Le Chi,Hue,Consumer
+58,Pham Dung,Ha Noi,Consumer
+59,Nguyen An,Hue,Consumer
+60,Pham Dung,Da Nang,Consumer
+61,Tran Binh,Da Nang,Business
+62,Do Minh,Ha Noi,Business
+63,Dang Khanh,Ho Chi Minh City,Business
+64,Ngo Nam,Ha Noi,Consumer
+65,Ngo Nam,Da Nang,Business
+66,Dang Khanh,Ha Noi,Consumer
+67,Le Chi,Ha Noi,Consumer
+68,Dang Khanh,Da Nang,Consumer
+69,Hoang Giang,Hue,Consumer
+70,Tran Binh,Hue,Consumer
+71,Nguyen An,Da Nang,Business
+72,Hoang Giang,Da Nang,Consumer
+73,Bui Lan,Hue,Consumer
+74,Pham Dung,Hue,Consumer
+75,Tran Binh,Ho Chi Minh City,Business
+76,Hoang Giang,Hue,Consumer
+77,Pham Dung,Da Nang,Business
+78,Ngo Nam,Hue,Consumer
+79,Hoang Giang,Ha Noi,Consumer
+80,Bui Lan,Quy Nhon,Consumer
+81,Ngo Nam,Quy Nhon,Business

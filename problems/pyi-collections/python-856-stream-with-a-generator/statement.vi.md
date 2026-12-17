@@ -1,6 +1,6 @@
-# Xử lý dạng luồng bằng generator
+# Xử lý dữ liệu dạng luồng bằng generator
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

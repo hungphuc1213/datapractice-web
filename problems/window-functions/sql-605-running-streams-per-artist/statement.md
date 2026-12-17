@@ -1,6 +1,6 @@
-# Running Stream Total per Artist
+# Cumulative Streams per Artist
 
-> Topic: **Master Window Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

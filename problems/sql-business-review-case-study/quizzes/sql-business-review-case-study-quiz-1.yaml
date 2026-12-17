@@ -1,0 +1,72 @@
+# problems/sql-business-review-case-study/quizzes/sql-business-review-case-study-quiz-1.yaml
+slug: sql-business-review-case-study-quiz-1
+title: The monthly review
+title_vi: Business review hằng tháng
+questions:
+- prompt: 'Revenue: Feb 100, Mar 120. MoM % for March?'
+  prompt_vi: 'Doanh thu: tháng 2 = 100, tháng 3 = 120. MoM % của tháng 3?'
+  options: &id001
+  - 16.7%
+  - 20%
+  - 120%
+  - -16.7%
+  options_vi: *id001
+  answer: 1
+  explanation: '(120 − 100) / 100 × 100 = 20%: divide by the previous month.'
+  explanation_vi: '(120 − 100) / 100 × 100 = 20%: chia cho tháng trước.'
+- prompt: How do you make a YTD running total restart every January?
+  prompt_vi: Làm sao để lũy kế YTD bắt đầu lại mỗi tháng 1?
+  options:
+  - ORDER BY month only
+  - PARTITION BY the year, ORDER BY the month
+  - GROUP BY the year
+  - Use LAG
+  options_vi:
+  - Chỉ ORDER BY tháng
+  - PARTITION BY năm, ORDER BY tháng
+  - GROUP BY năm
+  - Dùng LAG
+  answer: 1
+  explanation: The partition resets the running sum per year.
+  explanation_vi: Partition làm lũy kế bắt đầu lại theo từng năm.
+- prompt: A customer's first delivered order is in January; they buy again in January and in March. In which months are they 'new'?
+  prompt_vi: Đơn delivered đầu tiên của khách vào tháng 1; họ mua thêm trong tháng 1 và tháng 3. Họ là 'khách mới' ở tháng nào?
+  options:
+  - January only
+  - January and March
+  - March only
+  - Every month
+  options_vi:
+  - Chỉ tháng 1
+  - Tháng 1 và tháng 3
+  - Chỉ tháng 3
+  - Mọi tháng
+  answer: 0
+  explanation: New = the month of the first delivered order (all orders of that month); returning afterwards.
+  explanation_vi: Mới = tháng có đơn delivered đầu tiên (mọi đơn trong tháng đó); các tháng sau là quay lại.
+- prompt: 'Top 2 cities in each quarter: which window?'
+  prompt_vi: 'Top 2 thành phố trong mỗi quý: window nào?'
+  options: &id002
+  - DENSE_RANK() OVER (ORDER BY revenue DESC)
+  - DENSE_RANK() OVER (PARTITION BY quarter ORDER BY revenue DESC)
+  - ROW_NUMBER() OVER ()
+  - NTILE(2) OVER (ORDER BY revenue)
+  options_vi: *id002
+  answer: 1
+  explanation: PARTITION BY quarter restarts the ranking each quarter.
+  explanation_vi: PARTITION BY quý xếp hạng lại từ đầu mỗi quý.
+- prompt: The KPI table needs orders per month and sign-ups per month. Best approach?
+  prompt_vi: Bảng KPI cần số đơn theo tháng và số đăng ký theo tháng. Cách tốt nhất?
+  options:
+  - Join orders and customers, then count
+  - Aggregate each table to months in its own CTE, then join the summaries
+  - Use UNION
+  - Count in Excel
+  options_vi:
+  - JOIN orders với customers rồi đếm
+  - Tổng hợp từng bảng theo tháng trong CTE riêng, rồi JOIN các bảng tổng hợp
+  - Dùng UNION
+  - Đếm bằng Excel
+  answer: 1
+  explanation: Joining raw tables multiplies rows; summaries at the same grain join cleanly.
+  explanation_vi: JOIN bảng thô làm nhân dòng; các bảng tổng hợp cùng grain JOIN sạch sẽ.

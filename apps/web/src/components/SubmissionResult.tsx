@@ -115,7 +115,6 @@ export function SubmissionResult({
   const hiddenFailed = sub.tests.some((x) => x.hidden && x.verdict !== "AC");
   const showSummary = section !== "tests";
   const showTests = section !== "summary";
-
   if (!showSummary) {
     return visible.length > 0 ? (
       <section className="space-y-2">

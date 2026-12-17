@@ -1,4 +1,4 @@
-# Giá trung vị
+# Giá median
 
 > Chủ đề: **List & tuple** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

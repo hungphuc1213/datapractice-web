@@ -1,4 +1,4 @@
-# Format money
+# Format Money Amounts
 
 > Topic: **Working with Strings** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

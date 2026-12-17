@@ -1,4 +1,4 @@
-# Refactor the brand report
+# Refactor the Brand Report
 
 > Topic: **Comprehensions & Pythonic Iteration** · Difficulty: **medium** · Exercise: **Refactor** · Language: **Python**
 

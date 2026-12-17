@@ -1,10 +1,12 @@
 # Menu Clean-Up Shortlist
 
-> Topic: **Introduction to pandas** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. The menu is getting long. The product team reviews regular (non-seasonal) items that are heavy, or bakery items whose calories are still unknown.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

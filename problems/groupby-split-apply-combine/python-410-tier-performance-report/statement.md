@@ -1,6 +1,6 @@
 # Performance Report by Seller Tier
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

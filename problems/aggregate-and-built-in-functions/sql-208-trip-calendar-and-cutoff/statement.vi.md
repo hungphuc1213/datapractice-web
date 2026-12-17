@@ -1,6 +1,6 @@
-# Lịch chuyến xe và hạn chốt thưởng
+# Tách ngày giờ chuyến và hạn chốt thưởng
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

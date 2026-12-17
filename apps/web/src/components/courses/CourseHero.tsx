@@ -15,6 +15,7 @@ import { courseAccess, formatPositions } from "@/lib/access";
 import { useCountUp } from "@/lib/motion";
 import { CourseArt } from "./CourseArt";
 import { courseTransitionName } from "@/lib/viewTransition";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export type HeroCta = { label: string; sub?: string; href?: string; onClick?: () => void };
 
@@ -42,6 +43,7 @@ export function CourseHero({
   const { t } = useI18n();
   const text = courseText(t, COURSE[courseKey]);
   const meta = COURSE_META[courseKey];
+  usePageTitle(text.title);
   const user = useUser();
   const openGate = useGate();
   const enrollments = useEnrollments();
@@ -101,7 +103,7 @@ export function CourseHero({
   return (
     <section className="catalog-hero catalog-rise relative mb-6 overflow-hidden rounded-[26px] p-6 text-white sm:p-8">
       <nav className="flex items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] text-white/60">
-        <Link href="/courses" className="hover:text-white">
+        <Link href="/" className="hover:text-white">
           {t("hub.courses")}
         </Link>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -117,11 +119,11 @@ export function CourseHero({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-semibold text-white/75">
               {access && (
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${access.mode === "premium" ? "bg-amber-300 text-amber-950" : "bg-emerald-300 text-emerald-950"}`}
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${access.mode === "premium" || (access.mode === "partial" && user?.has_premium) ? "bg-amber-300 text-amber-950" : "bg-emerald-300 text-emerald-950"}`}
                 >
                   {access.mode === "free"
                     ? t("catalog.freeWhole")
-                    : access.mode === "premium"
+                    : access.mode === "premium" || user?.has_premium // Premium: every topic is open
                       ? t("catalog.premium")
                       : t("catalog.freeTopics", { list: formatPositions(access.freePositions) })}
                 </span>

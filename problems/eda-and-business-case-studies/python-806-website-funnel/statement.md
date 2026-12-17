@@ -1,10 +1,12 @@
 # Website Conversion Funnel
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. Product wants the funnel view_product → add_to_cart → begin_checkout → purchase.
+
+This problem only uses the `events` table.
 
 ## Data
 

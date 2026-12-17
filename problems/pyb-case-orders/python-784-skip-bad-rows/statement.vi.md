@@ -1,6 +1,6 @@
-# Bỏ qua dòng lỗi
+# Bỏ qua dòng dữ liệu lỗi
 
-> Chủ đề: **Tổng hợp: case dữ liệu đơn hàng** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Case study: dữ liệu đơn hàng** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

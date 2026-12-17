@@ -18,6 +18,7 @@ import shutil
 import tempfile
 import uuid
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -244,6 +245,8 @@ def _grade(deps: Deps, conn: Any, sub: repo.ClaimedSubmission) -> str:
         (job_dir / "tables.json").write_text(json.dumps(sub.tables_schema), encoding="utf-8")
         if cfg.function is not None:  # python "pyfunc" mode: entry function + argument kinds
             (job_dir / "function.json").write_text(cfg.function.model_dump_json(), encoding="utf-8")
+        if cfg.pbi is not None:  # Power BI: DAX visual / Power Query (model, visual; never expected output)
+            (job_dir / "pbi.json").write_text(cfg.pbi.model_dump_json(), encoding="utf-8")
         if cfg.git is not None:  # git: repository checks (the starting repository comes from /data/setup.csv)
             (job_dir / "git.json").write_text(cfg.git.model_dump_json(), encoding="utf-8")
         if sub.type == "excel":  # Answer sheet layout + answer range (never expected output)
@@ -255,11 +258,23 @@ def _grade(deps: Deps, conn: Any, sub: repo.ClaimedSubmission) -> str:
         diagnosis: dict[str, Any] | None = None
         results: list[TestResult] = []
         outputs: dict[str, dict[str, Any] | None] = {}
-        for test in tests:  # yaml order, no early stop (score = share of passed tests)
+        def run_test(test: repo.TestRow) -> tuple[TestResult, dict[str, Any] | None, dict[str, Any] | None]:
             result, payload, diag = _run_one(deps, sub, test, job_dir, work, lim, cfg, mistakes)
             if result.verdict is Verdict.SE:  # infrastructure hiccup: retry this test once
                 log.warning("SE on %s test %s, retrying once", sub.slug, test.test_id)
                 result, payload, diag = _run_one(deps, sub, test, job_dir, work, lim, cfg, mistakes)
+            return result, payload, diag
+
+        # Speed (owner request 2026-12-16): the tests of one submission run at the same time, each in its own
+        # sandbox container, so a Submit takes about as long as its slowest test instead of the sum of all.
+        # Results keep the yaml order; no early stop (score = share of passed tests).
+        parallel = max(1, min(len(tests), deps.settings.test_parallelism))
+        if parallel == 1:
+            done = [run_test(t) for t in tests]
+        else:
+            with ThreadPoolExecutor(max_workers=parallel, thread_name_prefix="test") as pool:
+                done = list(pool.map(run_test, tests))
+        for test, (result, payload, diag) in zip(tests, done):
             diagnosis = diagnosis or diag
             results.append(result)
             outputs[test.test_id] = payload

@@ -1,6 +1,6 @@
-# Giá trị đơn trung bình theo nhóm hàng
+# AOV theo nhóm hàng
 
-> Chủ đề: **Tổng hợp: case dữ liệu đơn hàng** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Case study: dữ liệu đơn hàng** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

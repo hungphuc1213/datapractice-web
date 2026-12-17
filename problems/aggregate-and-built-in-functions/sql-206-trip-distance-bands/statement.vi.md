@@ -1,6 +1,6 @@
-# Phân nhóm chuyến theo quãng đường
+# Phân nhóm chuyến theo khoảng cách
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,10 +1,12 @@
-# Order Amount Summary
+# Descriptive Statistics of Order Value
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. Before any deep dive, the analyst profiles the order amounts.
+
+This problem only uses the `orders` table.
 
 ## Data
 

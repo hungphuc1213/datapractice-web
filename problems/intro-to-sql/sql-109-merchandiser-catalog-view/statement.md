@@ -1,6 +1,6 @@
-# Merchandiser's Catalog View
+# Catalog Report for the Merchandising Team
 
-> Topic: **Introduction to SQL** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

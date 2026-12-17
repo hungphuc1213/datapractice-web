@@ -1,4 +1,4 @@
-# Orders and Average Ticket by Channel
+# Orders and Average Order Value by Channel
 
 > Topic: **Conditional Aggregation** · Difficulty: **easy** · Tool: **Excel (formulas)**
 

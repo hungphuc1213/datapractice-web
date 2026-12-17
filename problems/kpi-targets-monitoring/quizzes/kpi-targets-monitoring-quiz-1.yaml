@@ -22,14 +22,14 @@ questions:
   prompt_vi: Mô tả nào phù hợp với một target tốt?
   options:
   - Ambitious but achievable, agreed with the owner and fixed for the period
-  - Always easy to beat
-  - Changed every week to match actuals
-  - Kept secret from the team
+  - Easy enough that the team beats it every period without effort
+  - Updated every week so it always matches the latest actuals
+  - Kept secret from the team so they do not game the number
   options_vi:
   - Tham vọng nhưng khả thi, được owner đồng thuận và cố định trong kỳ
-  - Lúc nào cũng dễ vượt
-  - Thay đổi mỗi tuần cho khớp số thực tế
-  - Giữ bí mật với team
+  - Đủ dễ để team luôn vượt mỗi kỳ mà không cần cố
+  - Cập nhật hằng tuần để luôn khớp với số thực tế mới nhất
+  - Giữ bí mật với team để họ không lách con số
   answer: 0
   explanation: Targets that move or are always beaten lose their meaning.
   explanation_vi: Target thay đổi liên tục hoặc lúc nào cũng vượt sẽ mất ý nghĩa.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: Cảnh báo hằng ngày dùng "trung bình 7 ngày trước đó" làm baseline. Vì sao không tính ngày hiện tại?
   options:
   - Otherwise a spike pulls up its own baseline and looks smaller
-  - SQL does not allow it
-  - Today is always a weekend
-  - To make the query faster
+  - SQL window functions cannot include the current row in an average
+  - The current day is always incomplete on weekends only
+  - Excluding it makes the alert query noticeably faster to run
   options_vi:
   - Nếu tính, một ngày tăng vọt sẽ tự kéo baseline của nó lên và trông nhỏ hơn thực tế
-  - SQL không cho phép
-  - Hôm nay luôn là cuối tuần
-  - Để query chạy nhanh hơn
+  - Window function trong SQL không cho tính dòng hiện tại vào trung bình
+  - Ngày hiện tại chỉ chưa đủ dữ liệu vào cuối tuần
+  - Loại nó giúp query cảnh báo chạy nhanh hơn rõ rệt
   answer: 0
   explanation: 'In SQL: ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING.'
   explanation_vi: 'Trong SQL: ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING.'
@@ -52,14 +52,14 @@ questions:
   prompt_vi: Số đơn mỗi ngày bất ngờ tăng 35% dù không có chiến dịch nào. Hệ thống giám sát nên xử lý thế nào?
   options:
   - 'Flag it: it could be double counting, fraud or a tracking bug'
-  - Ignore it because it is good news
-  - Delete the day from the data
-  - Average it away
+  - 'Ignore it: more orders is good news and needs no investigation'
+  - Delete the day from the data so it does not distort the trend
+  - Average it with the surrounding days to smooth the chart
   options_vi:
   - 'Gắn cờ: có thể do đếm trùng, gian lận hoặc lỗi tracking'
-  - Bỏ qua vì đó là tin tốt
-  - Xóa ngày đó khỏi dữ liệu
-  - Lấy trung bình cho mất
+  - 'Bỏ qua: đơn tăng là tin tốt, không cần điều tra'
+  - Xóa ngày đó khỏi dữ liệu để không làm lệch xu hướng
+  - Lấy trung bình với các ngày xung quanh cho biểu đồ mượt
   answer: 0
   explanation: Alerts work in both directions.
   explanation_vi: Cảnh báo phải hoạt động theo cả hai chiều.

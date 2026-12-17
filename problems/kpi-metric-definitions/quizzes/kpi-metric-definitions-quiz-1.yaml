@@ -67,14 +67,14 @@ questions:
   prompt_vi: Vì sao phải quy định loại tài khoản test ngay trong định nghĩa KPI thay vì "khi nào nhớ thì loại"?
   options:
   - Otherwise different reports exclude different rows and the numbers stop being comparable
-  - Test accounts are illegal
-  - SQL cannot filter them later
-  - It makes the query faster
+  - Test accounts are illegal to keep in a production database
+  - SQL cannot filter test accounts once the report is built
+  - Excluding them up front makes every query run much faster
   options_vi:
   - Nếu không, mỗi báo cáo loại một kiểu và các con số không còn so sánh được với nhau
-  - Tài khoản test là bất hợp pháp
-  - SQL không lọc được chúng về sau
-  - Để query chạy nhanh hơn
+  - Giữ tài khoản test trong database thật là vi phạm pháp luật
+  - SQL không lọc được tài khoản test khi báo cáo đã làm xong
+  - Loại từ đầu giúp mọi query chạy nhanh hơn nhiều
   answer: 0
   explanation: Cleaning rules change numbers by several points; they must be written down once and applied everywhere.
   explanation_vi: Quy tắc làm sạch làm số thay đổi vài điểm %; chúng phải được ghi lại một lần và áp dụng ở mọi nơi.

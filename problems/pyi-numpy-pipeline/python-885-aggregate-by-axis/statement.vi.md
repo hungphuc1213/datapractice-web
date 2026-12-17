@@ -1,4 +1,4 @@
-# Tổng hợp theo trục
+# Tổng hợp theo trục (axis)
 
 > Chủ đề: **NumPy & một pipeline dữ liệu nhỏ** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

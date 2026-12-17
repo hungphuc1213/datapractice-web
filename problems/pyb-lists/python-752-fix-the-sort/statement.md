@@ -1,4 +1,4 @@
-# Fix the sort
+# Fix the Sort
 
 > Topic: **Lists & Tuples** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

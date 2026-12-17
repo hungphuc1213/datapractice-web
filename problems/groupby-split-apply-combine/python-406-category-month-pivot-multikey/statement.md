@@ -1,10 +1,12 @@
 # Revenue by Category and Month
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. Finance wants delivered net revenue per category and month. Net = gross minus discount, where a missing discount means no discount.
+
+This problem only uses the `orders` table.
 
 ## Data
 

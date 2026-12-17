@@ -28,15 +28,15 @@ questions:
 - prompt: Which recommendation is specific and measurable?
   prompt_vi: Đề xuất nào cụ thể và đo được?
   options:
-  - Improve onboarding.
+  - Improve onboarding so new players enjoy the game more.
   - 'Growth team: shorten levels 1-4 by 15 July; success = early churn below 45% by end of August.'
-  - Think about churn.
-  - Be more customer-centric.
+  - Think about churn in the next planning cycle.
+  - Be more customer-centric across the whole product.
   options_vi:
-  - Cải thiện onboarding.
+  - Cải thiện onboarding để người chơi mới thích game hơn.
   - 'Team Growth: rút ngắn level 1-4 trước 15/7; thành công = churn nhóm đầu dưới 45% vào cuối tháng 8.'
-  - Suy nghĩ về churn.
-  - Lấy khách hàng làm trung tâm hơn.
+  - Cân nhắc vấn đề churn trong kỳ lập kế hoạch tới.
+  - Lấy khách hàng làm trung tâm trên toàn sản phẩm.
   answer: 1
   explanation: 'The correct answer is: Growth team: shorten levels 1-4 by 15 July; success = early churn below 45% by end of August..'
   explanation_vi: 'Đáp án đúng: Team Growth: rút ngắn level 1-4 trước 15/7; thành công = churn nhóm đầu dưới 45% vào cuối tháng 8..'

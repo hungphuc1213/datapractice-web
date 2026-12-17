@@ -104,7 +104,7 @@ def test_oauth_state_round_trip() -> None:
     _, evil = oauth.make_state("github", "//evil.example.com", s)
     assert (
         oauth.check_state("github", oauth.jwt.decode(evil, s.jwt_secret, algorithms=["HS256"])["s"], evil, s)
-        == "/courses"
+        == "/"
     )
 
 

@@ -8,9 +8,8 @@
 // UI review 2026-12-07: the top 3 always shows three places; an empty place invites the learner to solve a problem.
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronDown, Info, Star } from "lucide-react";
+import { CheckCircle2, ChevronDown, Info, Star, Trophy, Users, type LucideIcon } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
@@ -18,9 +17,10 @@ import { ErrorBox } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
 import type { RankingEntry, RankingPeriod, Rankings } from "@/lib/api/models";
 import { avatarColor } from "@/lib/avatar";
-import { formatClock, formatDate, initials } from "@/lib/format";
+import { formatDate, initials } from "@/lib/format";
 import { POINTS, POINTS_AFTER_REVEAL } from "@/lib/points";
 import { useI18n, type Key } from "@/lib/i18n";
+import { useAuth } from "@/lib/useUser";
 
 const TABS: { id: RankingPeriod; label: Key; heading: Key }[] = [
   { id: "week", label: "rank.week", heading: "rank.h.week" },
@@ -28,6 +28,9 @@ const TABS: { id: RankingPeriod; label: Key; heading: Key }[] = [
   { id: "all", label: "rank.all", heading: "rank.h.all" },
 ];
 const PAGE = 10;
+// Period summary cards (learners, scored, solved, your place): hidden for now (owner request 2026-12-15).
+// Set to true to show them again.
+const SHOW_STATS = false;
 // Gold, silver, bronze (fill, ring)
 const MEDAL = [
   { fill: "#f2b92a", soft: "#fdf3d8", label: "rank.place1" },
@@ -58,6 +61,7 @@ function MedalIcon({ place, size = 22 }: { place: number; size?: number }) {
 
 export default function RankingsPage() {
   const { t, lang } = useI18n();
+  const { user } = useAuth();
   const [period, setPeriod] = useState<RankingPeriod>("week");
   const [fellBack, setFellBack] = useState(false); // week was empty -> showing All time
   const [data, setData] = useState<Rankings | null>(null);
@@ -88,6 +92,7 @@ export default function RankingsPage() {
   const visible = entries.slice(0, shown);
   const me = data?.me ?? entries.find((e) => e.is_me) ?? null;
   const pinMe = me && !visible.some((e) => e.is_me);
+  const solvedTotal = entries.reduce((n, e) => n + e.solved, 0);
   const heading = TABS.find((x) => x.id === period)!.heading;
 
 
@@ -157,45 +162,20 @@ export default function RankingsPage() {
         )}
         {data && entries.length === 0 && <p className="mt-6 text-center text-sm text-stone-500">{t("rank.empty")}</p>}
 
-        {/* Winners: the period's top 3, always three places (empty ones invite to solve a problem) */}
-        {data && (
-          <section className="mt-5">
-            <h2 className="text-lg font-bold text-stone-800">{t("rank.winners")}</h2>
-            <div className="mt-3 grid gap-4 sm:grid-cols-3">
-              {[0, 1, 2].map((i) => entries[i] ?? i).map((e, i) =>
-                typeof e === "number" ? (
-                  <div key={`empty-${i}`} className="flex items-center gap-4 rounded-2xl border border-dashed border-stone-300 bg-white/60 p-5">
-                    <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full border-2 border-dashed border-stone-300 text-lg font-extrabold text-stone-300">
-                      {i + 1}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="font-bold text-stone-500">{t("rank.podium.empty")}</p>
-                      <Link href="/courses" className="mt-2 inline-block text-sm font-bold text-brand-700 hover:underline">
-                        {t("rank.podium.cta")} →
-                      </Link>
-                    </div>
-                    <span className="opacity-30">
-                      <MedalIcon place={i} size={36} />
-                    </span>
-                  </div>
-                ) : (
-                <div key={e.name + e.rank} className="flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                  <Avatar entry={e} size={52} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-brand-800">
-                      {e.name} {e.is_me && <span className="text-xs font-semibold text-stone-500">({t("rank.you")})</span>}
-                    </p>
-                    {e.last_solved_at && <p className="text-xs text-stone-400">{formatDate(e.last_solved_at, lang)}</p>}
-                    <p className="mt-2 text-lg font-extrabold text-emerald-700">
-                      {e.points} {t("rank.pts")}
-                    </p>
-                    <p className="text-xs text-stone-500">{t(MEDAL[i].label)}</p>
-                  </div>
-                  <MedalIcon place={i} size={36} />
-                </div>
-                ),
-              )}
-            </div>
+        {/* Period summary (owner request 2026-12-15: replaces the top-3 podium, which repeated the table and showed
+            three empty "this place is yours" cards in a quiet week). Every card always has a number. */}
+        {SHOW_STATS && data && (
+          <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard icon={Users} label={t("rank.stat.learners")} value={data.total_learners.toLocaleString(lang)} />
+            <StatCard icon={Trophy} label={t("rank.stat.scored")} value={data.ranked_learners.toLocaleString(lang)} />
+            <StatCard icon={CheckCircle2} label={t("rank.stat.solved")} value={solvedTotal.toLocaleString(lang)} />
+            <StatCard
+              icon={Star}
+              label={t("rank.stat.you")}
+              value={me ? t("rank.stat.youValue", { rank: me.rank, points: me.points }) : "—"}
+              note={me ? undefined : t(user ? "rank.stat.youNone" : "rank.stat.guest")}
+              highlight={Boolean(me)}
+            />
           </section>
         )}
         {/* Ranking table */}
@@ -206,7 +186,6 @@ export default function RankingsPage() {
               <span>{t("rank.learner")}</span>
               <span className="text-right">{t("rank.solved")}</span>
               <span className="hidden text-right sm:block">{t("rank.submits")}</span>
-              <span className="hidden text-right md:block">{t("rank.time")}</span>
               <span className="text-right">{t("rank.points")}</span>
             </div>
             <ol>
@@ -236,7 +215,7 @@ export default function RankingsPage() {
   );
 }
 
-const GRID = "grid grid-cols-[56px_minmax(0,1fr)_56px_64px] sm:grid-cols-[72px_minmax(0,1fr)_72px_72px_72px] md:grid-cols-[80px_minmax(0,1fr)_80px_80px_100px_88px]";
+const GRID = "grid grid-cols-[56px_minmax(0,1fr)_56px_64px] sm:grid-cols-[72px_minmax(0,1fr)_72px_72px_88px] md:grid-cols-[80px_minmax(0,1fr)_96px_96px_104px]";
 
 function Row({ entry, zebra = false, pinned = false, lang }: { entry: RankingEntry; zebra?: boolean; pinned?: boolean; lang: string }) {
   const { t } = useI18n();
@@ -269,13 +248,22 @@ function Row({ entry, zebra = false, pinned = false, lang }: { entry: RankingEnt
       </span>
       <span className="text-right text-stone-600">{entry.solved}</span>
       <span className="hidden text-right tabular-nums text-stone-500 sm:block">{entry.submits}</span>
-      <span className="hidden text-right tabular-nums text-stone-500 md:block" title={entry.total_ms === null ? t("rank.noTime") : undefined}>
-        {entry.total_ms === null ? t("rank.noTimeShort") : formatClock(Math.floor(entry.total_ms / 1000))}
-      </span>
       <span className="text-right font-bold text-emerald-700" title={entry.revealed > 0 ? t("rank.revealedHint", { n: entry.revealed }) : undefined}>
         {entry.points} <span className="text-xs font-semibold text-emerald-600/80">{t("rank.pts")}</span>
         {entry.revealed > 0 && <span className="ml-0.5 align-super text-[10px] font-semibold text-amber-600">*</span>}
       </span>
     </li>
+  );
+}
+
+function StatCard({ icon: Icon, label, value, note, highlight = false }: { icon: LucideIcon; label: string; value: string; note?: string; highlight?: boolean }) {
+  return (
+    <div className={clsx("rounded-2xl border bg-white p-5 shadow-sm", highlight ? "border-brand-200" : "border-stone-200")}>
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-500">
+        <Icon className="h-4 w-4 text-brand-600" aria-hidden="true" /> {label}
+      </div>
+      <p className="mt-2 text-2xl font-extrabold tabular-nums text-stone-900">{value}</p>
+      {note && <p className="mt-1 text-xs text-stone-500">{note}</p>}
+    </div>
   );
 }

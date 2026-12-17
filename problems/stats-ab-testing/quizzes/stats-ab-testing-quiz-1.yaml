@@ -6,15 +6,15 @@ questions:
 - prompt: Why are users assigned to A and B at random?
   prompt_vi: Vì sao người dùng được chia vào A và B một cách ngẫu nhiên?
   options:
-  - To speed up the test
+  - So the test finishes faster than a hand-picked split would
   - So the only systematic difference between groups is the change being tested
-  - Because it is cheaper
-  - To make the groups exactly the same size
+  - Because random assignment is cheaper than choosing users
+  - So both groups end up with exactly the same number of users
   options_vi:
-  - Để thí nghiệm chạy nhanh hơn
+  - Để test xong nhanh hơn so với tự chọn nhóm
   - Để khác biệt có hệ thống duy nhất giữa hai nhóm là thay đổi đang được thử
-  - Vì như vậy rẻ hơn
-  - Để hai nhóm có cỡ đúng bằng nhau
+  - Vì chia ngẫu nhiên rẻ hơn tự chọn user
+  - Để hai nhóm có số user chính xác bằng nhau
   answer: 1
   explanation: Randomisation balances everything else on average, which is what allows a causal conclusion.
   explanation_vi: Chia ngẫu nhiên cân bằng mọi yếu tố khác về trung bình, nhờ đó mới kết luận được nhân quả.
@@ -22,28 +22,28 @@ questions:
   prompt_vi: Guardrail metric là gì?
   options:
   - A metric that must not get worse while optimising the primary metric
-  - The p-value threshold
-  - The primary metric of the test
-  - The number of users per group
+  - The p-value threshold below which the result is significant
+  - The primary metric that decides whether the test wins
+  - The minimum number of users needed in each group
   options_vi:
   - Chỉ số không được xấu đi trong khi tối ưu chỉ số chính
-  - Ngưỡng p-value
-  - Chỉ số chính của thí nghiệm
-  - Số người dùng mỗi nhóm
+  - Ngưỡng p-value để kết quả có ý nghĩa thống kê
+  - Chỉ số chính quyết định test thắng hay thua
+  - Số user tối thiểu cần có ở mỗi nhóm
   answer: 0
   explanation: 'Examples: refund rate, load time, support tickets.'
   explanation_vi: 'Ví dụ: tỷ lệ hoàn tiền, thời gian tải trang, số ticket hỗ trợ.'
 - prompt: A planned 50/50 split ends up 45/55. What should you do first?
   prompt_vi: Dự kiến chia 50/50 nhưng kết quả là 45/55. Bạn nên làm gì trước?
   options:
-  - Stop the test and ship B
-  - Weight the groups and continue
-  - Ignore it, it is close enough
+  - Stop the test and ship B, since it already reached more users
+  - Reweight the groups to 50/50 and continue reading the results
+  - 'Ignore it: a 5-point difference is close enough to 50/50'
   - Investigate a sample ratio mismatch (assignment or tracking bug) before trusting results
   options_vi:
-  - Dừng thí nghiệm và tung ra B
-  - Gán trọng số cho hai nhóm rồi tiếp tục
-  - Bỏ qua vì đủ gần
+  - Dừng test và ra mắt B vì nó đã tiếp cận nhiều user hơn
+  - Gán trọng số cho hai nhóm về 50/50 rồi đọc kết quả tiếp
+  - 'Bỏ qua: lệch 5 điểm là đủ gần 50/50'
   - Điều tra lệch tỷ lệ chia mẫu (lỗi chia nhóm hoặc tracking) trước khi tin vào kết quả
   answer: 3
   explanation: With thousands of users such a gap is very unlikely by chance and usually signals a bug.
@@ -66,15 +66,15 @@ questions:
 - prompt: What is the novelty effect?
   prompt_vi: Hiệu ứng mới lạ (novelty effect) là gì?
   options:
-  - The effect of a new metric
-  - New users convert more
+  - The effect of adding a new metric to the test dashboard
+  - New users convert more than old users in every test
   - Users react to a change because it is new, and the effect fades over time
-  - A bug in the new variant
+  - A bug in the new variant that only appears at the start
   options_vi:
-  - Tác động của một chỉ số mới
-  - Người dùng mới chuyển đổi nhiều hơn
+  - Tác động khi thêm một chỉ số mới vào dashboard test
+  - User mới luôn chuyển đổi nhiều hơn user cũ trong mọi test
   - Người dùng phản ứng với thay đổi chỉ vì nó mới, và hiệu ứng giảm dần theo thời gian
-  - Lỗi trong biến thể mới
+  - Một lỗi của biến thể mới chỉ xuất hiện lúc đầu
   answer: 2
   explanation: Run long enough for the curiosity effect to settle before deciding.
   explanation_vi: Hãy chạy đủ lâu để hiệu ứng tò mò lắng xuống rồi mới quyết định.

@@ -48,30 +48,30 @@ questions:
 - prompt: Which paragraph belongs in the middle?
   prompt_vi: Đoạn nào thuộc phần thân bài?
   options:
-  - Our goal this quarter is growth.
+  - Our goal this quarter is growth in active payments.
   - Timeouts rose from 0.5% to 4% only on SDK 3.2, matching the drop day by day.
-  - Approve the rollback today.
-  - Thank you.
+  - Approve the rollback today so payments recover.
+  - Thank you, and happy to take your questions.
   options_vi:
-  - Mục tiêu quý này là tăng trưởng.
+  - Mục tiêu quý này là tăng số giao dịch thanh toán.
   - Timeout tăng từ 0,5% lên 4% chỉ ở SDK 3.2, khớp với mức giảm từng ngày.
-  - Hãy duyệt rollback hôm nay.
-  - Cảm ơn.
+  - Duyệt rollback hôm nay để thanh toán hồi phục.
+  - Cảm ơn, xin mời mọi người đặt câu hỏi.
   answer: 1
   explanation: Evidence.
   explanation_vi: Bằng chứng.
 - prompt: 'The best final slide:'
   prompt_vi: 'Slide cuối tốt nhất:'
   options:
-  - '"Questions?"'
+  - '"Questions?" in large letters, with contact details below'
   - '"Approve the rollback today; payments team reports Friday. Expected: success rate back to 97%."'
-  - A thank-you photo
-  - The full dataset
+  - A thank-you photo of the team that did the analysis
+  - The full dataset, so the audience can verify the numbers
   options_vi:
-  - '"Có câu hỏi nào không?"'
+  - '"Câu hỏi?" chữ to, bên dưới là thông tin liên hệ'
   - '"Duyệt rollback hôm nay; team thanh toán báo cáo thứ Sáu. Kỳ vọng: success rate về 97%."'
-  - Ảnh cảm ơn
-  - Toàn bộ dữ liệu
+  - Ảnh cảm ơn của nhóm đã làm phân tích
+  - Toàn bộ dữ liệu để khán giả tự kiểm tra
   answer: 1
   explanation: 'The correct answer is: "Approve the rollback today; payments team reports Friday. Expected: success rate back to 97%.".'
   explanation_vi: 'Đáp án đúng: "Duyệt rollback hôm nay; team thanh toán báo cáo thứ Sáu. Kỳ vọng: success rate về 97%.".'

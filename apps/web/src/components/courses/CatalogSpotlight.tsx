@@ -1,7 +1,7 @@
 // apps/web/src/components/courses/CatalogSpotlight.tsx
 // /courses row under the hero: today's challenge (one free problem, same for everyone on a given day) and the weekly top 5.
 // Both come from real data (GET /problems, GET /rankings); nothing is invented when the data is missing.
-// UI review 2026-12-07: the challenge rotates over the entry courses (Excel → SQL → Python Beginner, easy free
+// UI review 2026-12-07: the challenge rotates over the entry courses (Excel → SQL → Python Fundamentals, easy free
 // problems), and a week with fewer than 5 scorers shows an invitation instead of a near-empty list.
 "use client";
 
@@ -103,6 +103,17 @@ export function CatalogSpotlight({ topics }: { topics: TopicListItem[] | null })
               )}
               {challenge.status === "solved" && <span className="font-semibold text-emerald-600">✓ {t("spot.solved")}</span>}
             </div>
+            {/* UX review 2026-12-15: the card was half empty next to the taller top-5 list. */}
+            {challenge.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {challenge.tags.slice(0, 4).map((tag) => (
+                  <span key={tag} className="rounded-md bg-stone-100 px-2 py-0.5 font-mono text-[11px] text-stone-600">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            <p className="text-sm leading-relaxed text-stone-500">{t("spot.dailyNote")}</p>
             <Link
               href={href}
               onClick={(e) => {

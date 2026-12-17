@@ -1,0 +1,41 @@
+slug: sql-547-purchase-within-seven-days
+title: Purchase Within 7 Days of Sign-up
+title_vi: Mua trong 7 ngày kể từ khi đăng ký
+type: sql
+difficulty: hard
+tags:
+- cohort
+- conversion-rate
+- date-trunc
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  users:
+    user_id: INTEGER
+    signup_date: DATE
+    channel: TEXT
+  events:
+    user_id: INTEGER
+    event_time: TIMESTAMP
+    event: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,4 +1,4 @@
-# Aggregate by axis
+# Aggregate Along an Axis
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

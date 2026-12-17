@@ -54,15 +54,15 @@ questions:
 - prompt: Which recommendation is most credible?
   prompt_vi: Đề xuất nào đáng tin nhất?
   options:
-  - '''Do A, it has no downside.'''
+  - '''Do A: it has the best revenue and no downside at all, so no plan B is needed.'''
   - '''Do A: highest score on revenue and speed; trade-off is higher cost; we''d switch to B if CAC rises above X.'''
-  - '''Do everything.'''
-  - '''The CEO prefers A.'''
+  - '''Do A, B and C at the same time so we cover every possible outcome.'''
+  - '''Do A because the CEO prefers it and the team already started on it.'''
   options_vi:
-  - '''Làm A, không có nhược điểm.'''
+  - '''Làm A: doanh thu tốt nhất và không có rủi ro nào, nên không cần phương án B.'''
   - '''Làm A: điểm cao nhất về doanh thu và tốc độ; đánh đổi là chi phí cao hơn; sẽ chuyển sang B nếu CAC vượt X.'''
-  - '''Làm tất cả.'''
-  - '''CEO thích A.'''
+  - '''Làm cả A, B và C cùng lúc để bao hết mọi khả năng.'''
+  - '''Làm A vì CEO thích và nhóm đã bắt đầu làm rồi.'''
   answer: 1
   explanation: States criteria, trade-off and what would change the decision.
   explanation_vi: Nêu tiêu chí, đánh đổi và điều sẽ thay đổi quyết định.

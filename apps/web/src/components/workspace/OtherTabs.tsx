@@ -15,7 +15,7 @@ import { useI18n, type Key } from "@/lib/i18n";
 import { parseAnswer } from "@/lib/sheet/workbook";
 import { ExcelSolution, FormulaTable } from "./ExcelSolution";
 
-type CodeLang = "sql" | "python" | "excel" | "git";
+type CodeLang = "sql" | "python" | "excel" | "git" | "pbi";
 
 /**
  * Official editorial (step-by-step explanation + reference query, editorial.md), revealed on request,
@@ -214,7 +214,7 @@ export function NotesTab({ slug, language }: { slug: string; language: CodeLang 
         }}
         rows={14}
         maxLength={20000}
-        placeholder={t(language === "python" ? "wsnotes.placeholderPython" : language === "excel" ? "wsnotes.placeholderExcel" : language === "git" ? "wsnotes.placeholderGit" : "wsnotes.placeholderSql")}
+        placeholder={t(language === "python" ? "wsnotes.placeholderPython" : language === "excel" ? "wsnotes.placeholderExcel" : language === "git" ? "wsnotes.placeholderGit" : language === "pbi" ? "wsnotes.placeholderPbi" : "wsnotes.placeholderSql")}
         className="w-full rounded-xl border border-stone-200 bg-white p-4 font-mono text-[13px] leading-relaxed outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
       />
       <div className="flex items-center justify-between text-xs text-stone-400">

@@ -25,6 +25,10 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
+  async redirects() {
+    // The catalog is the home page (owner request 2026-12-15). Only the exact path: /courses/<slug> stays.
+    return [{ source: "/courses", destination: "/", permanent: true }];
+  },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiTarget}/api/:path*` }];
   },

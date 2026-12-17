@@ -1,10 +1,12 @@
-# Route Distance Bands With cut
+# Group Routes into Distance Bands (cut)
 
 > Topic: **Column Calculations & Conditional Logic** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. Network planning groups routes by distance.
+
+This problem only uses the `routes` table.
 
 ## Data
 

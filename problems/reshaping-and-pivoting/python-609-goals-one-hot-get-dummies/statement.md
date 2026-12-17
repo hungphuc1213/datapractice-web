@@ -1,10 +1,12 @@
-# One-Hot Goals (get_dummies)
+# One-Hot Encode Member Goals (get_dummies)
 
 > Topic: **Pivot Tables & Reshaping** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **FitTrack**, a (fictional) chain of fitness clubs in Ho Chi Minh City. `class_attendance` is in **long** format (one row per member, gym, class and week) and `member_survey` is in **wide** format (one column per survey question). The data science team wants goals as 0/1 columns, one per goal, to feed a model.
+
+This problem only uses the `member_survey` table.
 
 ## Data
 

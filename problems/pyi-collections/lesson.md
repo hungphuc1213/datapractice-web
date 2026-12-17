@@ -1,4 +1,4 @@
-# The collections Toolkit
+# The collections Module
 
 Counting, grouping and "top N" questions come up in every analysis. The standard library has ready-made, fast tools for them, so you stop rewriting the same loops.
 

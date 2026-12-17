@@ -1,4 +1,4 @@
-# Clean customer names
+# Clean Customer Names
 
 > Topic: **Working with Strings** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

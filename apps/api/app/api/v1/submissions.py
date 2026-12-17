@@ -3,6 +3,7 @@
 
 POST   /api/submissions           -> 202 {id, status: queued, poll_after_ms}
 GET    /api/submissions/{id}      -> owner (or admin) only; others get 404, not 403
+                                     ?wait_ms=N (<= 10000): long poll, answers as soon as grading ends
 GET    /api/submissions           -> the caller's history, newest first (keyset: ?before=created_at)
 """
 
@@ -38,7 +39,7 @@ async def create_submission(
     found = await submissions.find_problem(session, body.problem_slug)
     if found is None:
         raise not_found("Problem")
-    problem_id, version, topic_slug = found
+    problem_id, version, topic_slug, _problem_type = found
     require_access(user, topic_slug, settings)
 
     # One pending job per user and problem: protects the queue from double clicks and scripts.
@@ -62,13 +63,23 @@ async def create_submission(
 
 @router.get("/{submission_id}", response_model=SubmissionOut)
 async def get_submission(
-    submission_id: uuid.UUID, user: CurrentUser, session: SessionDep, settings: SettingsDep, lang: LangDep
+    submission_id: uuid.UUID,
+    user: CurrentUser,
+    session: SessionDep,
+    settings: SettingsDep,
+    lang: LangDep,
+    wait_ms: Annotated[int, Query(ge=0, le=10_000)] = 0,
 ) -> SubmissionOut:
+    # Long poll (speed, 2026-12-16): one request that returns within ~0.1 s of the end of grading,
+    # instead of the browser asking again every second.
+    user_id, is_admin = user.id, user.role == "admin"
+    if wait_ms:
+        await submissions.wait_until_done(session, submission_id, wait_ms / 1000)
     found = await submissions.get(session, submission_id, settings.poll_after_ms, lang)
     if found is None:
         raise not_found("Submission")
     owner_id, out = found
-    if owner_id != user.id and user.role != "admin":
+    if owner_id != user_id and not is_admin:
         raise not_found("Submission")  # do not reveal that the id exists
     return out
 

@@ -1,4 +1,4 @@
-# Lãi trên mỗi đơn vị sản phẩm
+# Lợi nhuận gộp trên mỗi đơn vị sản phẩm
 
 > Chủ đề: **Nền tảng bảng tính & tham chiếu ô** · Độ khó: **dễ** · Công cụ: **Excel (công thức)**
 

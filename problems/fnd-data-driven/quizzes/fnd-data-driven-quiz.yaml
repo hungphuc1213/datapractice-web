@@ -6,14 +6,14 @@ questions:
 - prompt: Which statement is an insight, not just information?
   prompt_vi: Câu nào là insight, không chỉ là information?
   options:
-  - Store Q1 sold 1,240 lattes last week
-  - Latte sales fell 18% week over week
-  - The average latte price is 55,000 VND
+  - Store Q1 sold 1,240 lattes last week, the most of all stores
+  - Latte sales fell 18% week over week across the whole chain
+  - The average latte price is 55,000 VND, up 5% since last year
   - Latte sales fell because nearby offices went remote on Fridays, so move the Friday promo to Tuesday
   options_vi:
-  - Cửa hàng Q1 bán 1.240 ly latte tuần trước
-  - Doanh số latte giảm 18% so với tuần trước
-  - Giá latte trung bình là 55.000 đồng
+  - Cửa hàng Q1 bán 1.240 ly latte tuần trước, nhiều nhất chuỗi
+  - Doanh số latte giảm 18% so với tuần trước trên toàn chuỗi
+  - Giá latte trung bình là 55.000 VND, tăng 5% so với năm ngoái
   - Doanh số latte giảm vì văn phòng gần đó làm remote thứ Sáu, nên dời khuyến mãi thứ Sáu sang thứ Ba
   answer: 3
   explanation: An insight explains why it happened and what to do about it. The others describe what happened.
@@ -67,14 +67,14 @@ questions:
   prompt_vi: Khi có người hỏi "Có nên mở cửa hàng thứ hai ở Thủ Đức không?", bước đầu tiên tốt nhất là gì?
   options:
   - Agree on which numbers would change the decision (traffic, rent, sales of similar stores)
-  - Ask the most senior person what they think
-  - Wait until the data is perfectly clean
-  - Download every table and start building charts
+  - Ask the most senior person what they think, then find data for it
+  - Wait until all store data is perfectly clean before starting
+  - Download every table available and start building charts
   options_vi:
   - Thống nhất những con số nào sẽ làm thay đổi quyết định (lượng khách, giá thuê, doanh số cửa hàng tương tự)
-  - Hỏi ý kiến người có chức vụ cao nhất
-  - Chờ đến khi dữ liệu sạch hoàn hảo
-  - Tải mọi bảng về và bắt đầu vẽ biểu đồ
+  - Hỏi người có chức vụ cao nhất nghĩ gì rồi tìm dữ liệu ủng hộ
+  - Đợi dữ liệu mọi cửa hàng sạch hoàn toàn rồi mới bắt đầu
+  - Tải hết các bảng có sẵn và bắt đầu dựng biểu đồ
   answer: 0
   explanation: Data-driven decisions start by agreeing on the evidence that matters, before looking at the data.
   explanation_vi: Quyết định dựa trên dữ liệu bắt đầu bằng việc thống nhất bằng chứng nào quan trọng, trước khi xem dữ liệu.

@@ -7,14 +7,14 @@ questions:
   prompt_vi: Bạn lỡ commit một query mới lên `main`, rồi mới chạy `git branch feature/churn`. Commit đó nằm ở đâu?
   options:
   - 'On both main and feature/churn: main still contains it'
-  - Only on feature/churn
-  - Nowhere, it was lost
-  - Only on origin
+  - 'Only on feature/churn: creating the branch moves the commit'
+  - 'Nowhere: creating a branch discards uncommitted work'
+  - Only on origin, since branches are created on the remote
   options_vi:
   - 'Trên cả main và feature/churn: main vẫn chứa nó'
-  - Chỉ trên feature/churn
-  - Không ở đâu, nó đã mất
-  - Chỉ trên origin
+  - 'Chỉ ở feature/churn: tạo nhánh sẽ chuyển commit sang'
+  - 'Không còn ở đâu: tạo nhánh làm mất thay đổi'
+  - Chỉ ở origin, vì nhánh được tạo trên remote
   answer: 0
   explanation: The new branch starts at the current commit, which already includes your commit. Create the branch before committing.
   explanation_vi: Nhánh mới bắt đầu tại commit hiện tại, vốn đã chứa commit của bạn. Hãy tạo nhánh trước khi commit.

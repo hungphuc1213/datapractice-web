@@ -54,8 +54,9 @@ class Settings(BaseSettings):
 
     # Plans: topics anyone signed in can solve. Every other topic needs Premium (or an admin account).
     free_topics: list[str] = [
-        # SQL for Data Analysis: topics 1-3
-        "intro-to-sql", "aggregate-and-built-in-functions", "joins-and-unions",
+        # SQL Fundamentals: whole course (split from SQL for Data Analysis 2026-12-17; Intermediate SQL is Premium)
+        "sql-database-basics", "intro-to-sql", "aggregate-and-built-in-functions", "sql-date-time-functions",
+        "sql-strings-nulls-casting", "joins-and-unions", "sql-sales-case-study",
         # Excel for Data Analysis: whole course
         "excel-essentials", "excel-conditional-logic", "excel-conditional-aggregation", "excel-lookup-and-reference",
         "excel-text-functions-data-cleaning", "excel-date-time-analysis", "excel-dynamic-arrays", "excel-kpi-reporting-case-studies",
@@ -67,15 +68,17 @@ class Settings(BaseSettings):
         "viz-principles", "viz-chart-selection", "viz-shape-color", "viz-text-axes-annotation",
         # KPI Metrics: first half (4 of 8)
         "kpi-metric-kpi-okr", "kpi-metric-frameworks", "kpi-goals-to-metrics", "kpi-business-models",
-        # Python Beginner: topics 1-5 (5 of 8)
-        "pyb-basics", "pyb-strings", "pyb-conditions", "pyb-loops", "pyb-lists",
+        # Python Fundamentals: whole course (decision 2026-12-17; was topics 1-5)
+        "pyb-basics", "pyb-strings", "pyb-conditions", "pyb-loops", "pyb-lists", "pyb-dicts", "pyb-functions", "pyb-case-orders",
         # Git for Data Analysis: whole course (decision 2026-12-01)
         "git-basics", "git-undo-changes", "git-branching", "git-merging-conflicts", "git-remote", "git-history-tools",
+        # Power BI Fundamentals: whole course (decision 2026-12-16)
+        "pbi-getting-started", "pbi-power-query", "pbi-data-modeling", "pbi-dax-basics", "pbi-visualization", "pbi-case-study",
         # Critical Thinking & Problem Solving: whole course
         "ct-critical-thinking", "ct-arguments-bias", "ct-define-problem", "ct-root-cause",
         "ct-mece-hypothesis", "ct-issue-tree", "ct-prioritization", "ct-guesstimate",
         # Data Foundations is free as a whole course (services/catalog.py FREE_COURSES).
-        # Python Intermediate and Data Storytelling are Premium only.
+        # Intermediate Python and Data Storytelling are Premium only.
     ]
 
     # Sign in with Google / GitHub. A provider is enabled when both its id and secret are set.
@@ -119,6 +122,9 @@ class Settings(BaseSettings):
     # ADMIN_NOTIFY_EMAILS = comma-separated list or JSON list; empty = the email of every active admin account.
     # A plain string (not list[str]): pydantic-settings would try to JSON-decode a list from the environment.
     admin_notify_emails: str = ""
+    # Premium end dates (services/premium_lifecycle.py): minutes between two runs of the reminder / close job
+    # inside the API process. 0 = off (tests).
+    premium_job_minutes: int = 30
 
     def notify_emails(self) -> list[str]:
         """ADMIN_NOTIFY_EMAILS as a list (comma-separated, or a JSON list), duplicates and blanks dropped."""

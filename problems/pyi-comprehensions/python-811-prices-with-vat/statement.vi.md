@@ -1,4 +1,4 @@
-# Giá có VAT, trong một dòng
+# Giá có VAT trong một dòng code
 
 > Chủ đề: **Comprehension & cách lặp kiểu Python** · Độ khó: **dễ** · Dạng bài: **Viết lại cho gọn** · Ngôn ngữ: **Python**
 

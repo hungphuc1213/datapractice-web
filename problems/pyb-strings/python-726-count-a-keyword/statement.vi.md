@@ -1,4 +1,4 @@
-# Đếm từ khóa trong đánh giá
+# Đếm từ khóa trong review
 
 > Chủ đề: **Làm việc với chuỗi** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

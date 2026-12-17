@@ -1,4 +1,4 @@
-# Price range
+# Price Range
 
 > Topic: **Lists & Tuples** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

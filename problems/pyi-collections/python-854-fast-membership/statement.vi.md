@@ -1,6 +1,6 @@
-# Kiểm tra thành viên nhanh bằng set
+# Kiểm tra tồn tại nhanh bằng set
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **trung bình** · Dạng bài: **Viết lại cho gọn** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **trung bình** · Dạng bài: **Viết lại cho gọn** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

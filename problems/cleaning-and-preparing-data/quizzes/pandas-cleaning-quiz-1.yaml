@@ -6,45 +6,45 @@ questions:
 - prompt: Keep the latest re-sent version of each booking (column sent_at). Which code?
   prompt_vi: Giữ phiên bản gửi lại mới nhất của mỗi booking (cột sent_at). Code nào?
   options:
-  - df.drop_duplicates()
+  - df.sort_values('sent_at').drop_duplicates('booking_id', keep='first')
   - df.sort_values('sent_at').drop_duplicates('booking_id', keep='last')
-  - df.drop_duplicates('booking_id')
-  - df.groupby('booking_id').max()
+  - df.drop_duplicates('booking_id', keep='last') without sorting first
+  - df.groupby('booking_id').max() to take the newest values
   options_vi:
-  - df.drop_duplicates()
+  - df.sort_values('sent_at').drop_duplicates('booking_id', keep='first')
   - df.sort_values('sent_at').drop_duplicates('booking_id', keep='last')
-  - df.drop_duplicates('booking_id')
-  - df.groupby('booking_id').max()
+  - df.drop_duplicates('booking_id', keep='last') mà không sắp xếp trước
+  - df.groupby('booking_id').max() để lấy giá trị mới nhất
   answer: 1
   explanation: Sort by time, then keep the last row per key. groupby.max() mixes columns from different rows.
   explanation_vi: Sắp theo thời gian rồi giữ dòng cuối mỗi khóa. groupby.max() trộn cột từ nhiều dòng khác nhau.
 - prompt: Fill missing ratings with the mean rating of the same service. Which code?
   prompt_vi: Điền rating thiếu bằng rating trung bình của cùng dịch vụ. Code nào?
   options:
-  - df.rating.fillna(df.rating.mean())
+  - df.rating.fillna(df.rating.mean()) on the whole column
   - df.rating.fillna(df.groupby('service').rating.transform('mean'))
-  - df.groupby('service').rating.mean()
-  - df.rating.fillna(0)
+  - df.rating.fillna(df.groupby('service').rating.mean())
+  - df.groupby('service').rating.transform('mean') alone
   options_vi:
-  - df.rating.fillna(df.rating.mean())
+  - df.rating.fillna(df.rating.mean()) trên cả cột
   - df.rating.fillna(df.groupby('service').rating.transform('mean'))
-  - df.groupby('service').rating.mean()
-  - df.rating.fillna(0)
+  - df.rating.fillna(df.groupby('service').rating.mean())
+  - chỉ df.groupby('service').rating.transform('mean')
   answer: 1
   explanation: transform returns one value per row, aligned with the original index.
   explanation_vi: transform trả về một giá trị cho mỗi dòng, khớp với index gốc.
 - prompt: '`df.drop_duplicates(keep=False)` …'
   prompt_vi: '`df.drop_duplicates(keep=False)` …'
   options:
-  - keeps all rows
+  - keeps the first copy of each duplicated row and drops the rest
   - removes every copy of duplicated rows, including the first
-  - keeps the first copy
-  - raises an error
+  - keeps the last copy of each duplicated row and drops the rest
+  - keeps every row but flags the duplicated ones with False
   options_vi:
-  - giữ mọi dòng
+  - giữ bản đầu tiên của mỗi dòng trùng và bỏ các bản còn lại
   - bỏ mọi bản sao của dòng trùng, kể cả bản đầu tiên
-  - giữ bản đầu tiên
-  - báo lỗi
+  - giữ bản cuối cùng của mỗi dòng trùng và bỏ các bản còn lại
+  - giữ mọi dòng nhưng đánh dấu dòng trùng bằng False
   answer: 1
   explanation: keep=False drops all rows that have a duplicate.
   explanation_vi: keep=False bỏ mọi dòng có bản trùng.

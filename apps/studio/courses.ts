@@ -1,10 +1,11 @@
-// apps/studio/courses.ts — 12 khóa, cùng key với apps/web/src/lib/courses.ts (topics.course trong DB).
+// apps/studio/courses.ts — 13 khóa (SQL tách đôi 2026-12-17), cùng key với apps/web/src/lib/courses.ts (topics.course trong DB).
 export const COURSES: { key: string; title: string }[] = [
   { key: "foundations", title: "Data Foundations" },
   { key: "excel", title: "Excel for Data Analysis" },
-  { key: "sql", title: "SQL for Data Analysis" },
-  { key: "pyb", title: "Python Beginner" },
-  { key: "pyi", title: "Python Intermediate" },
+  { key: "sql", title: "SQL Fundamentals" },
+  { key: "sqli", title: "Intermediate SQL" },
+  { key: "pyb", title: "Python Fundamentals" },
+  { key: "pyi", title: "Intermediate Python" },
   { key: "python", title: "Python for Data Analysis" },
   { key: "stats", title: "Statistics for Data Analysis" },
   { key: "git", title: "Git for Data Analysis" },

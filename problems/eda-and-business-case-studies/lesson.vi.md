@@ -1,4 +1,4 @@
-# Case study phân tích kinh doanh
+# Case study kinh doanh: EDA, cohort & RFM
 
 Chủ đề này ghép mọi thứ lại trên những câu hỏi analyst thực tế: mô tả một chỉ số, phát hiện ngoại lai, tương quan, cohort retention, RFM, funnel, chất lượng kênh, thời gian quay lại mua lần hai và báo cáo kinh doanh hằng tháng. Mỗi mục là một công thức tái sử dụng được.
 

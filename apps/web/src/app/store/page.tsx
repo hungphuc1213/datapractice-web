@@ -240,7 +240,7 @@ export default function StorePage() {
 
           <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
             {!user?.has_premium && (
-              <Link href="/courses" className="rounded-xl border border-stone-300 px-6 py-3 text-center text-sm font-bold text-stone-700 hover:bg-stone-50">
+              <Link href="/" className="rounded-xl border border-stone-300 px-6 py-3 text-center text-sm font-bold text-stone-700 hover:bg-stone-50">
                 {user ? t("plans.keepFree") : t("store.startFree")}
               </Link>
             )}

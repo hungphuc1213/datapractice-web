@@ -1,6 +1,6 @@
-# Top 5 sản phẩm cho chó được đánh giá cao nhất (2019-2023)
+# Top 5 sản phẩm cho chó có rating cao nhất (2019-2023)
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

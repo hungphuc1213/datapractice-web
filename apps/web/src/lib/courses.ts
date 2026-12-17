@@ -11,7 +11,8 @@ export type Course = {
 
 export const COURSES: Course[] = [
   { key: "foundations", slug: "data-foundations", available: true }, // theory-only entry course, free
-  { key: "sql", slug: "sql-for-data-analysis", available: true },
+  { key: "sql", slug: "sql-fundamentals", available: true }, // free; split from SQL for Data Analysis (2026-12-17)
+  { key: "sqli", slug: "intermediate-sql", available: true }, // Premium; topics 4-7 of the old course
   { key: "pyb", slug: "python-for-beginners", available: true }, // python functions (checker.function)
   { key: "pyi", slug: "python-for-intermediate", available: true }, // python functions (checker.function)
   { key: "python", slug: "python-for-data-analysis", available: true },
@@ -22,6 +23,8 @@ export const COURSES: Course[] = [
   { key: "kpi", slug: "kpi-metrics", available: true }, // lessons + quizzes + sql problems
   { key: "story", slug: "data-storytelling", available: true }, // lessons + quizzes + sql problems
   { key: "git", slug: "git-for-data-analysts", available: true }, // lessons + quizzes + git problems
+  // DAX / Power Query on the web; shown in development only until it is released (owner decision 2026-12-17)
+  { key: "pbi", slug: "power-bi-fundamentals", available: process.env.NODE_ENV !== "production" },
 ];
 
 export const COURSE: Record<CourseKey, Course> = Object.fromEntries(COURSES.map((c) => [c.key, c])) as Record<
@@ -29,6 +32,12 @@ export const COURSE: Record<CourseKey, Course> = Object.fromEntries(COURSES.map(
   Course
 >;
 export const SQL_COURSE = COURSE.sql;
+/** Topics that moved to Intermediate SQL when SQL for Data Analysis was split (2026-12-17): old links resolve here. */
+const INTERMEDIATE_SQL_TOPICS = new Set(["subqueries-and-ctes", "window-functions", "data-cleaning", "cohort-and-rfm-analysis"]);
+/** Hub link for an old SQL for Data Analysis link (no course key known): the topic picks the new course. */
+export function legacySqlHref(topic?: string | null): string {
+  return courseHref(topic && INTERMEDIATE_SQL_TOPICS.has(topic) ? COURSE.sqli : COURSE.sql, topic);
+}
 export const PYTHON_COURSE = COURSE.python;
 export const EXCEL_COURSE = COURSE.excel;
 export const FOUNDATIONS_COURSE = COURSE.foundations;
@@ -60,44 +69,52 @@ export function topicHref(courseKey: CourseKey | undefined, topic: string): stri
 }
 
 // ---------------------------------------------------------------- catalog page: types, tracks, icons
-/** Course "type" filters on /courses; a course can carry several (KPI Metrics = business + SQL). */
-export type CourseType = "sql" | "python" | "excel" | "git" | "stats" | "viz" | "biz" | "theory";
+/** Course subjects. Each course sits in exactly ONE catalog filter (`category`, owner rule 2026-12-17: KPI Metrics
+ *  is not an SQL course even though it uses SQL); `types` adds the tools it uses, shown on the course page. */
+export type CourseType = "basics" | "sql" | "python" | "excel" | "git" | "bi" | "stats" | "viz" | "biz";
 
 /** Filter order and dot colour of each type (colours also differ in lightness, not hue alone). */
 export const COURSE_TYPES: { key: CourseType; color: string }[] = [
+  { key: "basics", color: "#7d8592" }, // Data Foundations
   { key: "sql", color: "#2f80c9" },
   { key: "python", color: "#d99a1e" },
   { key: "excel", color: "#2e9d63" },
-  { key: "git", color: "#d4572e" },
+  { key: "bi", color: "#13857a" }, // Power BI: teal, apart from the amber of Python
   { key: "stats", color: "#8054b3" },
-  { key: "viz", color: "#d15b8c" },
-  { key: "biz", color: "#af445a" },
-  { key: "theory", color: "#7d8592" },
+  { key: "git", color: "#d4572e" },
+  { key: "viz", color: "#d15b8c" }, // Data Visualization, Data Storytelling
+  { key: "biz", color: "#af445a" }, // Critical Thinking, KPI Metrics
 ];
 export const TYPE_COLOR: Record<CourseType, string> = Object.fromEntries(COURSE_TYPES.map((t) => [t.key, t.color])) as Record<
   CourseType,
   string
 >;
+export const isCourseType = (v: unknown): v is CourseType => COURSE_TYPES.some((t) => t.key === v);
 
-export const COURSE_META: Record<CourseKey, { icon: string; types: CourseType[] }> = {
-  foundations: { icon: "DF", types: ["theory"] },
-  stats: { icon: "σ", types: ["stats", "python"] },
-  sql: { icon: "SQL", types: ["sql"] },
-  pyb: { icon: "Py", types: ["python"] },
-  pyi: { icon: "Py+", types: ["python"] },
-  python: { icon: "PyDA", types: ["python"] },
-  excel: { icon: "XL", types: ["excel"] },
-  ct: { icon: "CT", types: ["theory"] },
-  kpi: { icon: "KPI", types: ["biz", "sql"] },
-  viz: { icon: "Viz", types: ["viz", "theory"] },
-  story: { icon: "St", types: ["viz", "biz", "sql"] },
-  git: { icon: "Git", types: ["git"] },
+/** category = the one catalog filter of the course (also its card label); types = category first, then tools used. */
+export const COURSE_META: Record<CourseKey, { icon: string; category: CourseType; types: CourseType[] }> = {
+  foundations: { icon: "DF", category: "basics", types: ["basics"] },
+  stats: { icon: "σ", category: "stats", types: ["stats", "python"] },
+  sql: { icon: "SQL", category: "sql", types: ["sql"] },
+  sqli: { icon: "SQL+", category: "sql", types: ["sql"] },
+  pyb: { icon: "Py", category: "python", types: ["python"] },
+  pyi: { icon: "Py+", category: "python", types: ["python"] },
+  python: { icon: "PyDA", category: "python", types: ["python"] },
+  excel: { icon: "XL", category: "excel", types: ["excel"] },
+  ct: { icon: "CT", category: "biz", types: ["biz"] },
+  kpi: { icon: "KPI", category: "biz", types: ["biz", "sql"] },
+  viz: { icon: "Viz", category: "viz", types: ["viz"] },
+  story: { icon: "St", category: "viz", types: ["viz", "sql"] },
+  git: { icon: "Git", category: "git", types: ["git"] },
+  pbi: { icon: "BI", category: "bi", types: ["bi"] },
 };
 
 /** Learning path shown on /courses (left to right, top to bottom); also the order recommendations follow. */
-export const TRACKS: { key: "foundations" | "tools" | "thinking"; courses: CourseKey[] }[] = [
+const ALL_TRACKS: { key: "foundations" | "tools" | "thinking"; courses: CourseKey[] }[] = [
   { key: "foundations", courses: ["foundations"] },
-  { key: "tools", courses: ["excel", "sql", "pyb", "pyi", "python", "stats", "git"] }, // prerequisites first (2026-12-02)
+  { key: "tools", courses: ["excel", "pbi", "sql", "sqli", "pyb", "pyi", "python", "stats", "git"] }, // prerequisites first (2026-12-02); Power BI after Excel (2026-12-16)
   { key: "thinking", courses: ["ct", "kpi", "viz", "story"] },
 ];
+/** Tracks with only the released courses (an unreleased course has no card on the catalog). */
+export const TRACKS = ALL_TRACKS.map((t) => ({ ...t, courses: t.courses.filter((k) => COURSE[k].available) }));
 export const PATH_ORDER: CourseKey[] = TRACKS.flatMap((t) => t.courses);

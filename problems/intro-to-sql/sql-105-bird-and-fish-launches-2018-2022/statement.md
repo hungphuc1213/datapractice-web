@@ -1,6 +1,6 @@
 # Bird and Fish Products Launched 2018 to 2022
 
-> Topic: **Introduction to SQL** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

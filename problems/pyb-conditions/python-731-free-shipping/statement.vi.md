@@ -1,4 +1,4 @@
-# Có được miễn phí ship?
+# Kiểm tra điều kiện miễn phí ship
 
 > Chủ đề: **Điều kiện & logic** · Độ khó: **dễ** · Dạng bài: **Điền vào chỗ trống** · Ngôn ngữ: **Python**
 

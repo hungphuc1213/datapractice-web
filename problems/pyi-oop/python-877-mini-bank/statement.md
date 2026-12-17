@@ -1,4 +1,4 @@
-# Mini bank
+# Mini Bank
 
 > Topic: **Classes & Objects** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

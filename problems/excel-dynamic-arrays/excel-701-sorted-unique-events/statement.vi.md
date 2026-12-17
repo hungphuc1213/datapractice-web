@@ -1,4 +1,4 @@
-# Danh sách sự kiện đã sắp xếp
+# Danh sách sự kiện duy nhất đã sắp xếp
 
 > Chủ đề: **Mảng động** · Độ khó: **dễ** · Công cụ: **Excel (công thức)**
 

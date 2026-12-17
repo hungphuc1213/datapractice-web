@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "append_queries",
+      "tables": [
+        "orders_2025_q4"
+      ]
+    },
+    {
+      "op": "remove_duplicates",
+      "columns": []
+    },
+    {
+      "op": "filter_rows",
+      "column": "quantity",
+      "condition": "greater_or_equal",
+      "value": 5
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "quantity"
+      ]
+    }
+  ]
+}

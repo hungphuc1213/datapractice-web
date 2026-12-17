@@ -1,10 +1,12 @@
-# Units and Urgency From the Service Text
+# Extract Units and Urgency From Service Notes
 
 > Topic: **Data Cleaning with pandas** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **QuickFix**, a (fictional) home-repair service in Vietnam. Bookings come from the app, the hotline and partner shops, and nobody validated the input. `bookings` has one row per booking and `technicians` lists the repair staff. The service description hides two useful fields: how many units are serviced and whether the job is urgent.
+
+This problem only uses the `bookings` table.
 
 ## Data
 

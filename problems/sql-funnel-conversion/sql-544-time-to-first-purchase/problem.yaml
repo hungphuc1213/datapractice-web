@@ -1,0 +1,40 @@
+slug: sql-544-time-to-first-purchase
+title: Time to First Purchase
+title_vi: Thời gian đến lần mua đầu
+type: sql
+difficulty: medium
+tags:
+- funnel
+- time-to-convert
+- percentile-cont
+dialect: postgres
+timeout_s: 5
+tables:
+  users:
+    user_id: INTEGER
+    signup_date: DATE
+    channel: TEXT
+  events:
+    user_id: INTEGER
+    event_time: TIMESTAMP
+    event: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

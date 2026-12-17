@@ -5,13 +5,14 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { BadgeCheck, ShieldAlert } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { BadgeCheck, Download, ShieldAlert } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
 import { CertificateArt, useCertificateLabels } from "@/components/certificates/CertificateArt";
 import { PageLoading } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
+import { downloadCertificatePdf } from "@/lib/certificateExport";
 import type { CertificateVerify } from "@/lib/api/models";
 import { BRAND, formatDate } from "@/lib/format";
 import { THEORY_ONLY } from "@/lib/courses";
@@ -22,6 +23,8 @@ export default function VerifyPage() {
   const { t, lang } = useI18n();
   const labels = useCertificateLabels();
   const [data, setData] = useState<CertificateVerify | null>(null);
+  const art = useRef<HTMLDivElement>(null);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     api
       .verifyCertificate(id)
@@ -65,7 +68,7 @@ export default function VerifyPage() {
                 <ShieldAlert className="mx-auto h-12 w-12 text-rose-500" aria-hidden="true" />
                 <h1 className="mt-3 text-2xl font-extrabold text-stone-900">{t("verify.invalid")}</h1>
                 <p className="mt-2 text-sm text-stone-600">{t("verify.invalidBody", { id })}</p>
-                <Link href="/courses" className="mt-6 inline-block text-sm font-semibold text-brand-700 underline">
+                <Link href="/" className="mt-6 inline-block text-sm font-semibold text-brand-700 underline">
                   {t("nf.courses")}
                 </Link>
               </>
@@ -73,7 +76,27 @@ export default function VerifyPage() {
           </div>
         )}
         {data?.valid && c && (
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-xl border border-stone-200 shadow-sm">
+          <div className="mx-auto mt-8 flex max-w-4xl justify-end">
+            <button
+              disabled={busy}
+              onClick={async () => {
+                const node = art.current?.querySelector<HTMLElement>("#certificate");
+                if (!node) return;
+                setBusy(true);
+                try {
+                  await downloadCertificatePdf(node, `LYDATA-${c.id}.pdf`);
+                } finally {
+                  setBusy(false);
+                }
+              }}
+              className="flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-800 shadow-sm disabled:opacity-60"
+            >
+              <Download className="h-4 w-4" /> {busy ? t("cert.preparing") : t("cert.downloadPdf")}
+            </button>
+          </div>
+        )}
+        {data?.valid && c && (
+          <div ref={art} className="mx-auto mt-3 max-w-4xl overflow-hidden rounded-xl border border-stone-200 shadow-sm">
             <CertificateArt
               holder={c.holder}
               course={c.title}

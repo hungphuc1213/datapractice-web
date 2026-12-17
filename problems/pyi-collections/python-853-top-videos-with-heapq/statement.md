@@ -1,6 +1,6 @@
-# Top 5 without sorting everything
+# Top 5 Without Sorting Everything (heapq)
 
-> Topic: **The collections Toolkit** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

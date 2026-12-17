@@ -42,6 +42,9 @@ export function toOverrides(data: { sections?: Section[]; courses?: Course[] }):
   }
   for (const c of data.courses ?? []) {
     if (!c.key) continue;
+    // "sql" was "SQL for Data Analysis" until the split into SQL Fundamentals + Intermediate SQL (2026-12-17):
+    // a Sanity entry still describing the old course is ignored until it is edited in the Studio.
+    if (c.key === "sql" && clean(c.title) === "SQL for Data Analysis") continue;
     for (const f of ["title", "tagline", "description", "short"]) {
       const en = clean(c[f]);
       const vi = clean(c[`${f}Vi`]);

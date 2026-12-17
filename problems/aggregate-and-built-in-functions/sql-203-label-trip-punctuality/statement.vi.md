@@ -1,6 +1,6 @@
-# Gắn nhãn đúng giờ cho chuyến xe
+# Gắn nhãn chuyến đúng giờ hay trễ
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

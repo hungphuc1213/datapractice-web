@@ -1,10 +1,12 @@
-# Fill Gaps With combine_first
+# Fill Missing Plan Data (combine_first)
 
-> Topic: **Merge, Join & Concat** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. The CRM export of a user's preferred genre is incomplete. Where it is missing, use the genre of the title the user rated highest.
+
+This problem only uses the tables `users`, `ratings`, `titles`.
 
 ## Data
 

@@ -1,0 +1,40 @@
+slug: sql-221-monthly-revenue-date-trunc
+title: Monthly Revenue with DATE_TRUNC
+title_vi: Doanh thu theo tháng với DATE_TRUNC
+type: sql
+difficulty: easy
+tags:
+- date-trunc
+- group-by
+- date-functions
+dialect: postgres
+timeout_s: 5
+tables:
+  orders:
+    order_id: INTEGER
+    store: TEXT
+    channel: TEXT
+    ordered_at: TIMESTAMP
+    delivered_at: TIMESTAMP
+    status: TEXT
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

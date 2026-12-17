@@ -36,15 +36,15 @@ questions:
 - prompt: 'groupby(df.started_at.dt.date).size() vs resample(''D'').size(): the difference is…'
   prompt_vi: 'groupby(df.started_at.dt.date).size() và resample(''D'').size(): khác biệt là…'
   options:
-  - none
+  - 'none: both return exactly the same days and counts'
   - resample includes days with no rows, groupby does not
-  - groupby is wrong
-  - resample drops NaT
+  - groupby is wrong for dates and should never be used
+  - resample drops rows whose started_at is NaT, groupby keeps them
   options_vi:
-  - không khác
+  - 'không khác: cả hai trả về đúng các ngày và số đếm như nhau'
   - resample có cả ngày không có dòng, groupby thì không
-  - groupby sai
-  - resample bỏ NaT
+  - groupby sai với ngày và không bao giờ nên dùng
+  - resample bỏ dòng có started_at là NaT, groupby thì giữ
   answer: 1
   explanation: groupby only knows keys present in the data.
   explanation_vi: groupby chỉ biết các khóa có trong dữ liệu.
@@ -66,15 +66,15 @@ questions:
 - prompt: Every calendar day from May 1 to May 7 must appear, with 0 when empty. You…
   prompt_vi: Mọi ngày từ 1/5 đến 7/5 phải xuất hiện, trống thì là 0. Bạn…
   options:
-  - dropna
+  - dropna() on the daily counts, then sort_index()
   - reindex(pd.date_range('2026-05-01', '2026-05-07'), fill_value=0)
-  - fillna(method='ffill')
-  - sort_index
+  - fillna(method='ffill') on the daily counts
+  - sort_index() then fillna(0) on the daily counts
   options_vi:
-  - dropna
+  - dropna() trên số đếm theo ngày rồi sort_index()
   - reindex(pd.date_range('2026-05-01', '2026-05-07'), fill_value=0)
-  - fillna(method='ffill')
-  - sort_index
+  - fillna(method='ffill') trên số đếm theo ngày
+  - sort_index() rồi fillna(0) trên số đếm theo ngày
   answer: 1
   explanation: reindex on the full range adds the missing days.
   explanation_vi: reindex trên toàn bộ khoảng ngày sẽ thêm các ngày bị thiếu.

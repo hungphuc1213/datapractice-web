@@ -8,6 +8,7 @@ schema drops those fields for hidden tests anyway (architecture §8).
 
 from __future__ import annotations
 
+import asyncio
 import datetime as dt
 import json
 import uuid
@@ -22,7 +23,7 @@ from app.services.catalog import loc, test_cases
 
 PROBLEM_FOR_SUBMIT_SQL = text(
     """
-    SELECT p.id, p.version, t.slug AS topic_slug
+    SELECT p.id, p.version, t.slug AS topic_slug, p.type
     FROM problems p JOIN topics t ON t.id = p.topic_id AND t.is_published
     WHERE p.slug = :slug AND p.is_published
     """
@@ -80,10 +81,10 @@ LIST_SQL = text(
 )
 
 
-async def find_problem(session: AsyncSession, slug: str) -> tuple[int, str, str] | None:
-    """(problem id, version, topic slug) of a published problem."""
+async def find_problem(session: AsyncSession, slug: str) -> tuple[int, str, str, str] | None:
+    """(problem id, version, topic slug, problem type) of a published problem."""
     row = (await session.execute(PROBLEM_FOR_SUBMIT_SQL, {"slug": slug})).first()
-    return (row.id, row.version, row.topic_slug) if row else None
+    return (row.id, row.version, row.topic_slug, row.type) if row else None
 
 
 async def pending_count(session: AsyncSession, user_id: uuid.UUID, problem_id: int) -> int:
@@ -169,6 +170,21 @@ def _diagnosis(mode: str, verdict: str | None, raw: Any, lang: str = "en") -> Di
         return Diagnosis.model_validate(data)
     except ValueError:
         return None
+
+
+STATUS_SQL = text("SELECT status FROM submissions WHERE id = :id")
+
+
+async def wait_until_done(session: AsyncSession, submission_id: uuid.UUID, max_s: float, step_s: float = 0.1) -> None:
+    """Return as soon as the submission is no longer queued/running, or after max_s (long poll).
+    PostgreSQL READ COMMITTED: every check sees the worker's latest commit without ending the transaction.
+    (No rollback here: it would expire the signed-in user loaded in this session -> MissingGreenlet, 500.)"""
+    deadline = asyncio.get_running_loop().time() + max_s
+    while True:
+        status = (await session.execute(STATUS_SQL, {"id": submission_id})).scalar_one_or_none()
+        if status not in ("queued", "running") or asyncio.get_running_loop().time() >= deadline:
+            return
+        await asyncio.sleep(step_s)
 
 
 async def get(

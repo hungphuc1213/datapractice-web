@@ -1,6 +1,6 @@
-# Product List With Friendly Column Names
+# Product List With Readable Column Aliases
 
-> Topic: **Introduction to SQL** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

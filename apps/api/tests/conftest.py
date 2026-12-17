@@ -247,6 +247,7 @@ def settings(database_url: str, public_dir: Path) -> Settings:
         # OAuth apps, public URL), otherwise the http://testserver client never keeps its session cookie.
         cookie_secure=False,
         db_null_pool=True,
+        premium_job_minutes=0,  # the Premium reminder job is called directly in test_premium_lifecycle.py
         public_base_url="http://localhost:3100",
         google_client_id=None,
         google_client_secret=None,

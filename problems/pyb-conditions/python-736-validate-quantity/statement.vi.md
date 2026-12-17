@@ -1,4 +1,4 @@
-# Kiểm tra số lượng
+# Kiểm tra số lượng hợp lệ
 
 > Chủ đề: **Điều kiện & logic** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

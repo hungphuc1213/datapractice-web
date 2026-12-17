@@ -10,6 +10,7 @@ const BG: Record<CourseKey, [string, string]> = {
   foundations: ["#5d6470", "#2f3540"],
   stats: ["#8054b3", "#3f2466"],
   sql: ["#2f80c9", "#173f6b"],
+  sqli: ["#2a5fa8", "#0f2443"], // deeper blue: the step after SQL Fundamentals
   pyb: ["#f0b43c", "#b4630a"], // warm amber: first steps
   pyi: ["#34507a", "#141f33"], // deep navy: functions, classes, pipelines
   python: ["#1f8a83", "#0d3f3c"], // teal: DataFrames and charts
@@ -19,6 +20,7 @@ const BG: Record<CourseKey, [string, string]> = {
   viz: ["#d15b8c", "#6d2245"],
   story: ["#974c86", "#3f1838"],
   git: ["#d4572e", "#6b2412"], // burnt orange: branches and commits
+  pbi: ["#c98d12", "#3d2a05"], // deep gold: a report page
 } as Record<CourseKey, [string, string]>;
 
 function Frame({ id, children }: { id: string; children: React.ReactNode }) {
@@ -114,6 +116,41 @@ function Sql() {
       ))}
       <path d="M180 70 h10" stroke="#fff" strokeWidth="2" />
       <path d="M186 66 l5 4 l-5 4" fill="none" stroke="#fff" strokeWidth="2" />
+    </>
+  );
+}
+
+function Sqli() {
+  // A CTE feeding a window function, and the ranked result with a running total bar per row.
+  return (
+    <>
+      <rect x="24" y="22" width="166" height="96" {...dark} />
+      <text fontFamily={MONO} fontSize="9.5">
+        <tspan x="34" y="40" fill="#7fb8ff">WITH</tspan>
+        <tspan fill="#e9e4f2"> m </tspan>
+        <tspan fill="#7fb8ff">AS</tspan>
+        <tspan fill="#e9e4f2"> (...)</tspan>
+        <tspan x="34" y="56" fill="#7fb8ff">SELECT</tspan>
+        <tspan fill="#e9e4f2"> month,</tspan>
+        <tspan x="34" y="72" fill="#ffd27f">  RANK()</tspan>
+        <tspan fill="#7fb8ff"> OVER</tspan>
+        <tspan fill="#e9e4f2"> (</tspan>
+        <tspan x="34" y="88" fill="#7fb8ff">    PARTITION BY</tspan>
+        <tspan fill="#e9e4f2"> city</tspan>
+        <tspan x="34" y="104" fill="#7fb8ff">    ORDER BY</tspan>
+        <tspan fill="#e9e4f2"> rev)</tspan>
+      </text>
+      <rect x="204" y="30" width="94" height="80" {...card} />
+      {[0, 1, 2, 3].map((r) => (
+        <g key={r}>
+          <circle cx="216" cy={44 + r * 18} r="6" fill={r === 0 ? "#2a5fa8" : "#c9d8ee"} />
+          <text x="216" y={47 + r * 18} fontFamily={MONO} fontSize="7.5" textAnchor="middle" fill={r === 0 ? "#fff" : "#2a5fa8"}>
+            {r + 1}
+          </text>
+          <rect x="228" y={40 + r * 18} width={60 - r * 12} height="8" rx="4" fill="#2a5fa8" opacity={0.9 - r * 0.18} />
+        </g>
+      ))}
+      <path d="M192 70 h8" stroke="#fff" strokeWidth="2" />
     </>
   );
 }
@@ -326,10 +363,33 @@ function Git() {
   );
 }
 
+function Pbi() {
+  // A one-page report: three KPI tiles, a column chart and a trend line (generic shapes, no product logo).
+  const bars = [30, 46, 38, 58, 50, 66];
+  return (
+    <>
+      <rect x="58" y="18" width="204" height="108" {...card} />
+      {[70, 134, 198].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y="28" width="54" height="24" rx="6" fill="#fbf1d6" />
+          <rect x={x + 7} y="34" width={i === 1 ? 22 : 30} height="4" rx="2" fill="#c9a45a" />
+          <rect x={x + 7} y="42" width="36" height="6" rx="3" fill="#7a5508" />
+        </g>
+      ))}
+      {bars.map((h, i) => (
+        <rect key={i} x={74 + i * 17} y={116 - h} width="11" height={h} rx="2" fill={i === 5 ? "#c98d12" : "#e8cf93"} />
+      ))}
+      <polyline points="190,104 206,96 220,100 234,82 250,70" fill="none" stroke="#7a5508" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="250" cy="70" r="4.5" fill="#c98d12" />
+    </>
+  );
+}
+
 const ART: Partial<Record<CourseKey, () => JSX.Element>> = {
   foundations: Foundations,
   stats: Stats,
   sql: Sql,
+  sqli: Sqli,
   pyb: Pyb,
   pyi: Pyi,
   python: PythonDa,
@@ -339,6 +399,7 @@ const ART: Partial<Record<CourseKey, () => JSX.Element>> = {
   viz: Viz,
   story: Story,
   git: Git,
+  pbi: Pbi,
 };
 
 export function CourseArt({ courseKey, className = "" }: { courseKey: CourseKey; className?: string }) {

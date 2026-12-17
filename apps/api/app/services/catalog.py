@@ -19,6 +19,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.schemas.catalog import (
     CheckerPublic,
     FunctionPublic,
+    PbiPublic,
+    PbiVisualPublic,
     ProblemDetail,
     ProblemListItem,
     TestCaseInfo,
@@ -32,7 +34,7 @@ from app.services import timer
 # Courses open to every learner (no Premium): Data Foundations is the free entry course.
 FREE_COURSES = frozenset({"foundations"})
 # Courses whose topics may have no problem (lesson + quizzes only): listed when they have a lesson.
-LESSON_COURSES = ("foundations", "viz", "ct", "kpi", "story", "git")
+LESSON_COURSES = ("foundations", "viz", "ct", "kpi", "story", "git", "pbi", "sql", "sqli")
 _LESSON_COURSES_SQL = ", ".join(f"'{c}'" for c in LESSON_COURSES)
 
 
@@ -63,6 +65,25 @@ def _function_public(fn: Any) -> FunctionPublic | None:
     args = fn.get("args") or {}
     order = [a for a in (fn.get("arg_order") or []) if a in args] or list(args)
     return FunctionPublic(entry=str(fn["entry"]), args={str(k): str(args[k]) for k in order})
+
+
+def _pbi_public(spec: Any) -> PbiPublic | None:
+    """checker.pbi of a Power BI problem: DAX (model + visual to build) or Power Query. No expected output."""
+    if not isinstance(spec, dict) or spec.get("mode") not in ("dax", "pq"):
+        return None
+    visual = spec.get("visual") if isinstance(spec.get("visual"), dict) else None
+    return PbiPublic(
+        mode=spec["mode"],
+        relationships=[str(r) for r in spec.get("relationships") or []],
+        date_table=spec.get("date_table"),
+        visual=PbiVisualPublic(
+            rows=[str(r) for r in visual.get("rows") or []],
+            values=[str(v) for v in visual.get("values") or []],
+            filters={str(k): list(v) for k, v in (visual.get("filters") or {}).items()},
+        )
+        if visual
+        else None,
+    )
 
 
 def loc(en: str, vi: str) -> str:
@@ -327,11 +348,12 @@ async def get_problem(session: AsyncSession, user_id: uuid.UUID, slug: str, lang
         starter=row.starter,
         tables_schema=_json(row.tables_schema) or {},
         timeout_s=row.timeout_s,
-        # Whitelist: only these two checker fields are public.
+        # Whitelist: only these checker fields are public (pbi: the form, never the answers).
         checker_public=CheckerPublic(
             order_matters=bool(checker.get("order_matters", False)),
             check_column_names=bool(checker.get("check_column_names", True)),
             function=_function_public(checker.get("function")),
+            pbi=_pbi_public(checker.get("pbi")),
         ),
         status=_status(row.status),  # type: ignore[arg-type]
         best_score=row.best_score,

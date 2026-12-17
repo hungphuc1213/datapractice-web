@@ -43,15 +43,15 @@ questions:
 - prompt: Why is =IFERROR(C2/D2,0) risky on a report?
   prompt_vi: Vì sao =IFERROR(C2/D2,0) có rủi ro trong báo cáo?
   options:
-  - It is slower than C2/D2
+  - It is slower than C2/D2 on large reports with many rows
   - It also hides real mistakes and the 0s pull averages down
-  - It only works on numbers
-  - It rounds the result
+  - It only works when both cells contain whole numbers
+  - It rounds the result to zero decimals before showing it
   options_vi:
-  - Nó chậm hơn C2/D2
+  - Nó chậm hơn C2/D2 trên báo cáo lớn nhiều dòng
   - Nó che cả lỗi thật và các số 0 kéo trung bình xuống
-  - Nó chỉ chạy với số
-  - Nó làm tròn kết quả
+  - Nó chỉ chạy khi cả hai ô đều là số nguyên
+  - Nó làm tròn kết quả về 0 chữ số thập phân trước khi hiện
   answer: 1
   explanation: IFERROR swallows every error, and a fallback 0 is a number that AVERAGE will count.
   explanation_vi: IFERROR nuốt mọi lỗi, và số 0 thay thế là một con số mà AVERAGE sẽ tính vào.

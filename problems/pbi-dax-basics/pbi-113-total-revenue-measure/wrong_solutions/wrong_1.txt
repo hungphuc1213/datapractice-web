@@ -1,0 +1,3 @@
+-- Bug: counts orders instead of summing sales
+-- Bug (vi): Đếm đơn thay vì cộng doanh số
+Total Revenue = COUNTROWS ( fact_orders )

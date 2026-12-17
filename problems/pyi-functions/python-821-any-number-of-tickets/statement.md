@@ -1,4 +1,4 @@
-# Any number of tickets
+# Accept Any Number of Tickets (*args)
 
 > Topic: **Functions in Depth** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

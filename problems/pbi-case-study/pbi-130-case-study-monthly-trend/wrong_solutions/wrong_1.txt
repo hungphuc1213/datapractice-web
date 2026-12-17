@@ -1,0 +1,9 @@
+-- Bug: growth over all statuses
+-- Bug (vi): Tăng trưởng tính mọi status
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+Revenue = [Total Revenue]
+
+Revenue LY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )

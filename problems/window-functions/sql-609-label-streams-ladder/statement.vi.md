@@ -1,6 +1,6 @@
-# Bậc thang lượt nghe theo hãng đĩa
+# Xếp hạng hãng đĩa theo lượt nghe
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

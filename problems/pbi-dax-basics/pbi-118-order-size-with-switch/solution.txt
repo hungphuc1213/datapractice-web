@@ -1,0 +1,11 @@
+fact_orders[order_size] =
+SWITCH (
+    TRUE (),
+    fact_orders[sales_amount] >= 5000000, "Large",
+    fact_orders[sales_amount] >= 1000000, "Medium",
+    "Small"
+)
+
+Total Orders = COUNTROWS ( fact_orders )
+
+Total Revenue = SUM ( fact_orders[sales_amount] )

@@ -108,7 +108,7 @@ class Topic(Base):
         UniqueConstraint("slug", name="uq_topics_slug"),
         Index("ix_topics_ord", "ord"),
         Index("ix_topics_course_ord", "course", "ord"),
-        CheckConstraint("course IN ('sql', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git')", name="ck_topics_course"),
+        CheckConstraint("course IN ('sql', 'sqli', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git', 'pbi')", name="ck_topics_course"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
@@ -132,7 +132,7 @@ class Problem(Base):
     __tablename__ = "problems"
     __table_args__ = (
         UniqueConstraint("slug", name="uq_problems_slug"),
-        CheckConstraint("type IN ('sql', 'python', 'excel', 'git')", name="ck_problems_type"),
+        CheckConstraint("type IN ('sql', 'python', 'excel', 'git', 'pbi')", name="ck_problems_type"),
         CheckConstraint("difficulty IN ('easy', 'medium', 'hard')", name="ck_problems_difficulty"),
         CheckConstraint("timeout_s > 0", name="ck_problems_timeout"),
         Index("ix_problems_topic_slug", "topic_id", "slug"),
@@ -308,7 +308,7 @@ class CourseEnrollment(Base):
     __tablename__ = "course_enrollments"
     __table_args__ = (
         CheckConstraint(
-            "course IN ('sql', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git')",
+            "course IN ('sql', 'sqli', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git', 'pbi')",
             name="ck_course_enrollments_course",
         ),
         Index("ix_course_enrollments_recent", "course", "enrolled_at"),

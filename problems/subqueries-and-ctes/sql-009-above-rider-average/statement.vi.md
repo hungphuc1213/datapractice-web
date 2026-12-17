@@ -1,4 +1,4 @@
-# Chuyến cao hơn trung bình của chính khách
+# Chuyến cao hơn mức trung bình của chính khách đó
 
 > Chủ đề: **Subquery & CTE** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

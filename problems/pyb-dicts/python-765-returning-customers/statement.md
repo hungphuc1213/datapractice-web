@@ -1,4 +1,4 @@
-# Returning, new and lost customers
+# Returning, New and Lost Customers
 
 > Topic: **Dictionaries & Sets** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

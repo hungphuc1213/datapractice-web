@@ -1,0 +1,40 @@
+slug: sql-223-orders-by-day-part
+title: Orders by Day Part
+title_vi: Đơn hàng theo khung giờ
+type: sql
+difficulty: easy
+tags:
+- extract
+- case-when
+- date-functions
+dialect: postgres
+timeout_s: 5
+tables:
+  orders:
+    order_id: INTEGER
+    store: TEXT
+    channel: TEXT
+    ordered_at: TIMESTAMP
+    delivered_at: TIMESTAMP
+    status: TEXT
+    amount: INTEGER
+checker:
+  order_matters: false
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,8 @@
+# problems/pbi-power-query/topic.yaml
+slug: pbi-power-query
+title: Get Data & Power Query
+order: 1202
+course: pbi
+description: Connect Excel and CSV files, profile columns, clean text, split and add columns, merge and append queries.
+title_vi: Get Data & Power Query
+description_vi: Kết nối file Excel và CSV, profiling cột, làm sạch text, tách và thêm cột, merge và append query.

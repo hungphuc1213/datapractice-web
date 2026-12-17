@@ -1,6 +1,6 @@
-# Dense rank
+# Dense Rank
 
-> Topic: **The collections Toolkit** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

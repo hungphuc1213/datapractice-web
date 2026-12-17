@@ -1,6 +1,6 @@
-# Tác vụ xuất dữ liệu theo ngày
+# Job xuất dữ liệu hằng ngày
 
-> Chủ đề: **File: CSV & JSON** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
+> Chủ đề: **Làm việc với file CSV & JSON** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

@@ -6,15 +6,15 @@ questions:
 - prompt: Which title is best for a monthly revenue chart?
   prompt_vi: Tiêu đề nào tốt nhất cho biểu đồ doanh thu theo tháng?
   options:
-  - Revenue by month
-  - Chart 1
+  - Revenue by month, January to December 2026
+  - 'Chart 1: monthly revenue of the company'
   - Revenue rose 18% after the app relaunch in June
-  - Revenue data 2026 (VND)
+  - Revenue data 2026 (VND), all channels combined
   options_vi:
-  - Doanh thu theo tháng
-  - Biểu đồ 1
+  - Doanh thu theo tháng, tháng 1 đến tháng 12/2026
+  - 'Biểu đồ 1: doanh thu hằng tháng của công ty'
   - Doanh thu tăng 18% sau khi ra mắt lại app vào tháng 6
-  - Dữ liệu doanh thu 2026 (VND)
+  - Dữ liệu doanh thu 2026 (VND), gộp mọi kênh
   answer: 2
   explanation: A message title states the insight.
   explanation_vi: Tiêu đề thông điệp nêu insight.
@@ -22,14 +22,14 @@ questions:
   prompt_vi: Biểu đồ đơn theo ngày tăng vọt vào 11/11. Bạn nên thêm gì?
   options:
   - A short annotation '11.11 campaign' near the spike
-  - A second y-axis
-  - Heavier gridlines
-  - A 3D effect
+  - A second y-axis showing the campaign budget
+  - Heavier gridlines so the spike is easier to read
+  - A 3D effect on the spike to draw attention
   options_vi:
   - Một annotation ngắn 'Chiến dịch 11.11' cạnh điểm tăng
-  - Trục y thứ hai
-  - Gridline đậm hơn
-  - Hiệu ứng 3D
+  - Trục y thứ hai thể hiện ngân sách chiến dịch
+  - Đường lưới đậm hơn để dễ đọc điểm tăng vọt
+  - Hiệu ứng 3D ở điểm tăng vọt để thu hút
   answer: 0
   explanation: Annotations explain noteworthy events.
   explanation_vi: Annotation giải thích sự kiện đáng chú ý.
@@ -51,30 +51,30 @@ questions:
 - prompt: In the reference typography scale, the key data label (22pt) is larger than the title (18pt). Why is that acceptable?
   prompt_vi: Theo thang chữ tham khảo, nhãn dữ liệu chính (22pt) lớn hơn tiêu đề (18pt). Vì sao chấp nhận được?
   options:
-  - It is a mistake
+  - 'It is a mistake: the title must always be the largest text'
   - The highlighted number is the message the eye should catch
-  - Numbers must always be largest
-  - To fill space
+  - Numbers must always be the largest element on any chart
+  - To fill the empty space next to the chart
   options_vi:
-  - Đó là lỗi
+  - 'Đó là lỗi: tiêu đề luôn phải là chữ lớn nhất'
   - Con số được nhấn mạnh là thông điệp mắt cần bắt được
-  - Con số luôn phải lớn nhất
-  - Để lấp chỗ trống
+  - Con số luôn phải là phần lớn nhất trên mọi biểu đồ
+  - Để lấp khoảng trống cạnh biểu đồ
   answer: 1
   explanation: The key number can be the most prominent text.
   explanation_vi: Con số chính có thể là chữ nổi bật nhất.
 - prompt: 'Actual vs target revenue: which styling is clearest?'
   prompt_vi: 'Doanh thu thực tế và mục tiêu: cách định dạng nào rõ nhất?'
   options:
-  - Both solid, same colour
+  - Both solid lines in the same colour with a legend
   - Actual solid in the main colour, target dashed and lighter
-  - Target thick, actual thin dotted
-  - Both dashed
+  - Target thick and bold, actual as a thin dotted line
+  - Both dashed so neither dominates the chart
   options_vi:
-  - Cả hai nét liền, cùng màu
+  - Cả hai nét liền cùng màu, có chú thích
   - Thực tế nét liền màu chính, mục tiêu nét đứt nhạt hơn
-  - Mục tiêu dày, thực tế chấm mảnh
-  - Cả hai nét đứt
+  - Mục tiêu nét dày đậm, thực tế nét chấm mảnh
+  - Cả hai nét đứt để không cái nào lấn át
   answer: 1
   explanation: Line style and opacity create hierarchy.
   explanation_vi: Kiểu đường và độ mờ tạo cấp bậc.

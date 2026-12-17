@@ -1,6 +1,6 @@
 # Bảng xếp hạng mức độ tương tác
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

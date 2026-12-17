@@ -1,4 +1,4 @@
-# Split order codes
+# Split Order Codes
 
 > Topic: **Working with Strings** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

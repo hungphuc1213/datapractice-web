@@ -1,4 +1,4 @@
-# Thu nhập tháng
+# Thu nhập tháng của nhân viên
 
 > Chủ đề: **Hàm** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

@@ -1,4 +1,4 @@
-# Cờ chỉ truyền theo tên
+# Tham số chỉ truyền theo tên (keyword-only)
 
 > Chủ đề: **Hàm nâng cao** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

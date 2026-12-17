@@ -1,4 +1,4 @@
-# Báo cáo theo tuần
+# Báo cáo doanh số theo tuần
 
 > Chủ đề: **Vòng lặp** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

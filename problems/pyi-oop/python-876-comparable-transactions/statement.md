@@ -1,4 +1,4 @@
-# Comparable transactions with dataclass
+# Comparable Transactions With dataclass
 
 > Topic: **Classes & Objects** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

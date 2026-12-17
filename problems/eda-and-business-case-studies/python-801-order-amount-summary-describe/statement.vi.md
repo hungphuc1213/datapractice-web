@@ -1,10 +1,12 @@
-# Tóm tắt giá trị đơn hàng
+# Thống kê mô tả giá trị đơn hàng
 
-> Chủ đề: **Case study phân tích kinh doanh** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Case study kinh doanh: EDA, cohort & RFM** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **Bloomly**, một tiệm hoa trực tuyến (hư cấu) ở Việt Nam bán bó hoa và hộp hoa đăng ký theo tháng. `customers` chứa tài khoản, `orders` các đơn mua và `events` dữ liệu theo dõi website. Trước khi đào sâu, analyst khảo sát phân phối giá trị đơn hàng.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

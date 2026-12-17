@@ -1,6 +1,6 @@
-# Titles by user
+# Titles Grouped by User (defaultdict)
 
-> Topic: **The collections Toolkit** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

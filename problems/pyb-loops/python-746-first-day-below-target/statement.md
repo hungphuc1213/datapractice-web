@@ -1,4 +1,4 @@
-# First day below target
+# First Day Below Target
 
 > Topic: **Loops** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

@@ -37,14 +37,14 @@ questions:
   prompt_vi: Nhân viên tổng đài được thưởng khi thời lượng cuộc gọi trung bình ngắn. Ít lâu sau, nhiều khách phải gọi lại vì vấn đề chưa được giải quyết. Nguyên lý nào giải thích hiện tượng này?
   options:
   - 'Goodhart''s law: a measure that becomes a target stops being a good measure'
-  - Simpson's paradox
-  - The law of large numbers
-  - Seasonality
+  - 'Simpson''s paradox: the overall trend reverses inside groups'
+  - 'The law of large numbers: averages settle with more calls'
+  - 'Seasonality: customers simply call more at this time of year'
   options_vi:
   - 'Định luật Goodhart: khi thước đo trở thành mục tiêu, nó không còn là thước đo tốt'
-  - Nghịch lý Simpson
-  - Luật số lớn
-  - Tính mùa vụ
+  - 'Nghịch lý Simpson: xu hướng tổng đảo chiều trong từng nhóm'
+  - 'Luật số lớn: trung bình ổn định khi số cuộc gọi tăng'
+  - 'Tính mùa vụ: khách gọi nhiều hơn vào thời điểm này'
   answer: 0
   explanation: Agents optimise the number instead of the outcome. A guardrail such as the repeat-call rate would expose it.
   explanation_vi: Nhân viên tối ưu con số thay vì kết quả. Một guardrail như tỷ lệ gọi lại sẽ phát hiện được điều này.

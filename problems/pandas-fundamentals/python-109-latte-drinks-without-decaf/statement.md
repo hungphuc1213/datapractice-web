@@ -1,10 +1,12 @@
-# Every Latte, No Decaf
+# All Latte Drinks Except Decaf
 
-> Topic: **Introduction to pandas** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. Latte Day is coming. The team needs every drink whose name contains the word **latte** in any letter case, except decaf drinks.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

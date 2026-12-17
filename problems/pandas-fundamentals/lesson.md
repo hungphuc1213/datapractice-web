@@ -1,4 +1,4 @@
-# Introduction to pandas
+# pandas Basics: Select, Filter & Sort
 
 pandas is the Python library analysts use for tables. A **DataFrame** is a table (rows × named columns); a **Series** is one column. In every problem of this course you write a function `solve(...)` that receives one DataFrame per input table and **returns a DataFrame**. The checker compares your returned columns and values with the expected result.
 

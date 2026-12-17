@@ -6,6 +6,8 @@
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. Engineering reports are grouped by manufacturer. Map every aircraft code to its manufacturer.
 
+This problem only uses the `flights` table.
+
 ## Data
 
 **`flights`**

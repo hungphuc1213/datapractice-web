@@ -1,10 +1,12 @@
-# Đồ uống espresso giá mềm
+# Lọc đồ uống espresso dưới mức giá
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Một chương trình cho sinh viên sẽ giới thiệu các đồ uống espresso có giá **dưới 4.50 USD**.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

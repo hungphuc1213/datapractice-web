@@ -250,6 +250,30 @@ def test_admins_are_emailed_on_new_order_and_transfer(
     assert sorted(m["to"] for m in mailer.sent) == ["ops@example.com", "owner@example.com"]
 
 
+def test_learner_is_emailed_when_the_payment_is_confirmed(
+    client: Any, admin: Any, db: Any, banks_on: None, mailer: RecordingMailer
+) -> None:
+    code = client.post("/api/payments/orders", json={"audience": "individual", "months": 3, "bank_code": "ACB", **FORM}).json()["code"]
+    mailer.sent.clear()  # the admin emails of the new order
+    assert admin.post(f"/api/admin/payments/{code}/confirm", json={}).status_code == 200
+    # Account email + the contact email of the order form, once each.
+    assert sorted(m["to"] for m in mailer.sent) == ["an@example.com", "student@example.com"]
+    mail = mailer.sent[0]
+    assert code in mail["subject"] and "Premium đã được kích hoạt" in mail["subject"]
+    assert "Premium 3 tháng" in mail["text"] and "499.000đ" in mail["text"] and "/courses" not in mail["text"]
+    assert "Nguyen Van An" in mail["text"]
+
+
+def test_premium_email_escapes_and_dedupes() -> None:
+    order = SimpleNamespace(code="LYDABC234", months=1, amount=199_000, buyer_name="<b>x</b>", buyer_email=" A@B.C ")
+    user = SimpleNamespace(email="a@b.c", full_name="", premium_until=dt.datetime(2027, 1, 3, 20, 0, tzinfo=UTC))
+    assert payments.learner_recipients(order, user) == ["a@b.c"]  # type: ignore[arg-type]
+    subject, text, html = payments.premium_activated_email(order, user, "https://x.test/")  # type: ignore[arg-type]
+    assert "<b>x</b>" not in html and "&lt;b&gt;x&lt;/b&gt;" in html
+    assert "04/01/2027" in text  # Vietnam time
+    assert 'href="https://x.test/"' in html
+
+
 def test_order_email_escapes_learner_input() -> None:
     order = SimpleNamespace(
         code="LYDABC234", months=1, amount=199_000, bank_code="ACB", buyer_name="<script>x</script>",

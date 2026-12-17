@@ -6,14 +6,14 @@ questions:
 - prompt: What is a p-value?
   prompt_vi: p-value là gì?
   options:
-  - The probability that H1 is true
-  - The size of the effect
-  - The probability that H0 is true
+  - The probability that the alternative hypothesis H1 is true
+  - The size of the effect, expressed as a probability
+  - The probability that H0 is true given the observed data
   - The probability of a result at least this extreme if H0 were true
   options_vi:
-  - Xác suất H1 đúng
-  - Độ lớn của tác động
-  - Xác suất H0 đúng
+  - Xác suất giả thuyết đối H1 là đúng
+  - Độ lớn của hiệu ứng, biểu diễn dưới dạng xác suất
+  - Xác suất H0 đúng khi đã có dữ liệu quan sát
   - Xác suất có kết quả ít nhất cực đoan như vậy nếu H0 đúng
   answer: 3
   explanation: It is computed assuming H0, so it says nothing directly about the probability of H0 itself.

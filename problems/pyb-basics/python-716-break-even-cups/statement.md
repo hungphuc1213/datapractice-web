@@ -1,4 +1,4 @@
-# Break-even cups
+# Break-Even Cups
 
 > Topic: **Python Basics: Variables, Types & Operators** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

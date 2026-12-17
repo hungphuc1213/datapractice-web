@@ -39,15 +39,15 @@ questions:
 - prompt: Why turn a 300-item banned list into a set before checking 3,000 views?
   prompt_vi: Vì sao đổi list 300 tài khoản bị chặn thành set trước khi kiểm 3.000 lượt xem?
   options:
-  - Sets keep order
+  - A set keeps the banned words in order, so lookups are stable
   - '`in` on a set is near-instant; on a list it scans every item'
-  - Sets remove views
-  - Lists cannot use `in`
+  - Converting to a set removes the banned views from the data
+  - A list cannot be used with the in operator inside a loop
   options_vi:
-  - Set giữ thứ tự
+  - Set giữ thứ tự từ cấm nên tra cứu ổn định hơn
   - '`in` trên set gần như tức thì; trên list phải duyệt từng phần tử'
-  - Set loại bỏ lượt xem
-  - List không dùng được `in`
+  - Đổi sang set sẽ xóa các lượt xem bị cấm khỏi dữ liệu
+  - List không dùng được toán tử in trong vòng lặp
   answer: 1
   explanation: 3,000 × 300 comparisons become 3,000 lookups.
   explanation_vi: 3.000 × 300 phép so sánh trở thành 3.000 lần tra cứu.

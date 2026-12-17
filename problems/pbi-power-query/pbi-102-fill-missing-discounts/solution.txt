@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "replace_values",
+      "column": "discount_pct",
+      "find": null,
+      "replace_with": 0
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "discount_pct"
+      ]
+    }
+  ]
+}

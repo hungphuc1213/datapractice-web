@@ -1,6 +1,6 @@
-# Top Category of Each Seller
+# Top-Selling Category of Each Seller (idxmax)
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

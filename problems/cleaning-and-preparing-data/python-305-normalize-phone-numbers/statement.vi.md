@@ -6,6 +6,8 @@
 
 Bạn là Data Analyst tại **QuickFix**, một dịch vụ sửa chữa tại nhà (hư cấu) ở Việt Nam. Lượt đặt đến từ app, tổng đài và cửa hàng đối tác, và không ai kiểm tra dữ liệu đầu vào. `bookings` có mỗi lượt đặt một dòng và `technicians` liệt kê đội thợ. Hệ thống SMS cần mọi số điện thoại về một định dạng: 10 chữ số bắt đầu bằng `0`.
 
+Bài này chỉ dùng bảng `bookings`.
+
 ## Dữ liệu
 
 **`bookings`**

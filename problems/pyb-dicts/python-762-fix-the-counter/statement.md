@@ -1,4 +1,4 @@
-# Fix the item counter
+# Fix the Item Counter
 
 > Topic: **Dictionaries & Sets** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

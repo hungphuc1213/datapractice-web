@@ -40,6 +40,8 @@ _TYPE_FILES: dict[ProblemType, tuple[str, str, str]] = {
     ProblemType.PYTHON: ("starter.py", "solution.py", "*.py"),
     ProblemType.EXCEL: ("template.json", "solution_formulas.json", "*.json"),
     ProblemType.GIT: ("starter.sh", "solution.sh", "*.sh"),  # one git command per line
+    # Power BI: DAX definitions (mode dax) or Power Query steps as JSON (mode pq).
+    ProblemType.PBI: ("starter.txt", "solution.txt", "*.txt"),
 }
 
 # Files ignored when hashing a problem directory (OS / tooling junk).
@@ -52,11 +54,12 @@ COURSE_PROBLEM_TYPES: dict[str, frozenset[str]] = {
     "stats": frozenset({"python"}),
     "pyb": frozenset({"python"}),
     "pyi": frozenset({"python"}),
+    "sqli": frozenset({"sql"}),
     "kpi": frozenset({"sql"}),
     "story": frozenset({"sql"}),
 }
 # Courses mixing lesson-only topics and topics with problems: a topic without problems needs a lesson + quiz.
-MIXED_COURSES = frozenset({"kpi", "story", "git"})
+MIXED_COURSES = frozenset({"sql", "sqli", "kpi", "story", "git", "pbi"})
 # Courses whose problems must all be graded as plain functions (checker.function).
 FUNCTION_COURSES = frozenset({"pyb", "pyi"})
 

@@ -1,6 +1,6 @@
-# Toàn cảnh chuyến xe Lumora trong một dòng
+# Tổng quan KPI chuyến xe trong một dòng
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

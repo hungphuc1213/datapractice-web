@@ -18,14 +18,14 @@ questions:
   prompt_vi: '`git restore report.sql` làm gì với chỉnh sửa chưa stage trong report.sql?'
   options:
   - 'Discards them: the file returns to the last committed (or staged) version'
-  - Stages them
-  - Commits them
-  - Moves them to the stash
+  - Stages them, so they are ready for the next commit
+  - Commits them with a default message on the current branch
+  - Moves them to the stash so you can bring them back later
   options_vi:
   - 'Hủy chúng: file trở về phiên bản commit (hoặc stage) gần nhất'
-  - Stage chúng
-  - Commit chúng
-  - Đưa chúng vào stash
+  - Stage chúng để sẵn sàng cho commit tiếp theo
+  - Commit chúng với message mặc định trên nhánh hiện tại
+  - Đưa chúng vào stash để lấy lại sau
   answer: 0
   explanation: The edits are lost, so be sure before running it.
   explanation_vi: Chỉnh sửa sẽ mất, nên hãy chắc chắn trước khi chạy.

@@ -1,6 +1,6 @@
-# Maintenance Budget vs Spend
+# Maintenance Budget vs Actual Spend
 
-> Topic: **Joins & Unions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Combining Tables: JOIN & UNION** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

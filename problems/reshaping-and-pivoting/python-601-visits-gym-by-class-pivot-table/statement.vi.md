@@ -1,10 +1,12 @@
-# Lượt tập: ma trận chi nhánh × lớp
+# Lượt tập theo chi nhánh × lớp (pivot_table)
 
-> Chủ đề: **Pivot table & xoay chiều dữ liệu** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Pivot table & đổi cấu trúc bảng** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **FitTrack**, một chuỗi phòng tập (hư cấu) ở TP.HCM. `class_attendance` ở dạng **dài** (mỗi hội viên, chi nhánh, lớp và tuần một dòng) còn `member_survey` ở dạng **rộng** (mỗi câu hỏi khảo sát một cột). Quản lý vận hành muốn mỗi chi nhánh một dòng và mỗi loại lớp một cột với tổng lượt tập.
+
+Bài này chỉ dùng bảng `class_attendance`.
 
 ## Dữ liệu
 

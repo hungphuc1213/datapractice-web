@@ -1,4 +1,4 @@
-# Tách dòng sản phẩm của đơn
+# Tách dòng sản phẩm của đơn hàng
 
 > Chủ đề: **Comprehension & cách lặp kiểu Python** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

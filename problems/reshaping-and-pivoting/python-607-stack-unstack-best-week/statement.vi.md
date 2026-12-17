@@ -1,10 +1,12 @@
 # Tuần tốt nhất của mỗi lớp (unstack / stack)
 
-> Chủ đề: **Pivot table & xoay chiều dữ liệu** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Pivot table & đổi cấu trúc bảng** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **FitTrack**, một chuỗi phòng tập (hư cấu) ở TP.HCM. `class_attendance` ở dạng **dài** (mỗi hội viên, chi nhánh, lớp và tuần một dòng) còn `member_survey` ở dạng **rộng** (mỗi câu hỏi khảo sát một cột). Với mỗi lớp, tìm tuần có nhiều lượt tập nhất trên mọi chi nhánh.
+
+Bài này chỉ dùng bảng `class_attendance`.
 
 ## Dữ liệu
 

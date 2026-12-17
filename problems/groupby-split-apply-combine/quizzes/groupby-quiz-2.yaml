@@ -51,15 +51,15 @@ questions:
 - prompt: 'Top 2 categories per seller by revenue:'
   prompt_vi: 'Top 2 category doanh thu cao nhất mỗi seller:'
   options:
-  - rev.nlargest(2, 'amount')
+  - rev.groupby('seller').amount.nlargest(2), which keeps the category
   - rev.sort_values(['seller','amount'], ascending=[True, False]).groupby('seller').head(2)
-  - rev.groupby('seller').max()
-  - rev.head(2)
+  - rev.sort_values('amount', ascending=False).head(2) per seller
+  - rev.groupby('seller').head(2) without sorting by amount first
   options_vi:
-  - rev.nlargest(2, 'amount')
+  - rev.groupby('seller').amount.nlargest(2), vẫn giữ category
   - rev.sort_values(['seller','amount'], ascending=[True, False]).groupby('seller').head(2)
-  - rev.groupby('seller').max()
-  - rev.head(2)
+  - rev.sort_values('amount', ascending=False).head(2) cho mỗi seller
+  - rev.groupby('seller').head(2) mà không sắp theo amount trước
   answer: 1
   explanation: Sort within groups, then head(n) per group. nlargest alone gives the top 2 overall.
   explanation_vi: Sắp trong nhóm rồi head(n) mỗi nhóm. nlargest đơn thuần cho top 2 toàn bảng.

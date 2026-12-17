@@ -59,7 +59,7 @@ export const EN_REVIEW = {
   "plans.trustTitle": "Paying is simple",
   "plans.trust.qr": "Scan the VietQR code: the amount and the transfer note are filled in for you.",
   "plans.trust.account": "The bank account and its holder's name are shown at the payment step.",
-  "plans.trust.activate": "Premium is switched on as soon as the center matches your transfer; the bell tells you.",
+  "plans.trust.activate": "Premium is switched on as soon as the center matches your transfer; you get a bell notification and an email.",
   "plans.zalo": "Ask on Zalo",
 
   // Rankings podium
@@ -128,7 +128,7 @@ export const VI_REVIEW: Record<keyof typeof EN_REVIEW, string> = {
   "plans.trustTitle": "Thanh toán đơn giản",
   "plans.trust.qr": "Quét mã VietQR: số tiền và nội dung chuyển khoản được điền sẵn.",
   "plans.trust.account": "Số tài khoản và tên chủ tài khoản hiển thị rõ ở bước thanh toán.",
-  "plans.trust.activate": "Premium được kích hoạt ngay khi trung tâm đối soát xong, bạn nhận thông báo qua chuông.",
+  "plans.trust.activate": "Premium được kích hoạt ngay khi trung tâm đối soát xong, bạn nhận thông báo qua chuông và email.",
   "plans.zalo": "Tư vấn Zalo",
 
   "rank.podium.empty": "Chỗ này dành cho bạn",

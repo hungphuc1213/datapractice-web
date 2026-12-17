@@ -1,0 +1,134 @@
+=== 1/2 Discuss posts ===
+BEGIN
+UPDATE 1
+UPDATE 1
+ id |                   title                   | still_old 
+----+-------------------------------------------+-----------
+  3 | Hỏi đáp lộ trình: nên học khoá nào trước? | f
+  4 | Thử thách tuần #1: 3 bài SQL Easy         | f
+(2 rows)
+
+COMMIT
+=== 2/2 Deploy the web ===
+=== 1/3 Check the server API answers: https://population-downtown-bookstore-fence.trycloudflare.com ===
+{"google":true,"github":true}
+=== 2/3 Deploy the web to Vercel ===
+Vercel CLI 69.4.0
+Deploying community.lydata.vercel.app
+Uploading [--------------------] (0.0B/153.6KB)
+Uploading [======--------------] (48.4KB/153.6KB)
+Uploading [==========----------] (80.1KB/153.6KB)
+Uploading [===============-----] (115.3KB/153.6KB)
+Uploading [====================] (153.6KB/153.6KB)
+  Inspect         https://vercel.com/lehungphuc1407-9380/community.lydata.vercel.app/G2j59R2EZpWQGMrLJbPRco6rALvZ
+  Production      https://communitylydatavercel-ic405kbqe-lehungphuc1407-9380.vercel.app
+https://communitylydatavercel-ic405kbqe-lehungphuc1407-9380.vercel.appBuilding…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Downloading 335 deployment files...
+Downloaded 335 deployment files: 5.034s
+Restored build cache from previous deployment (3Hy1wLST3FzAY1WTR95HC1DQvp3T)
+Running "vercel build"
+Vercel CLI 69.2.0
+Installing dependencies...
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+up to date in 1s
+279 packages are looking for funding
+run `npm fund` for details
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Detected Next.js version: 14.2.18
+Running "npm run build"
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+> web@0.1.0 build
+> next build
+▲ Next.js 14.2.18
+Creating an optimized production build ...
+✓ Compiled successfully
+Linting and checking validity of types ...
+Collecting page data ...
+Generating static pages (0/39) ...
+Generating static pages (9/39)
+Generating static pages (19/39)
+Generating static pages (29/39)
+✓ Generating static pages (39/39)
+Finalizing page optimization ...
+Collecting build traces ...
+Route (app)                                     Size     First Load JS
+┌ ○ /                                           10.5 kB         175 kB
+├ ○ /_not-found                                 162 B          89.7 kB
+├ ○ /about                                      2.2 kB          161 kB
+├ ○ /admin/analytics                            14.2 kB         173 kB
+├ ○ /admin/payments                             2.24 kB         161 kB
+├ ○ /certificates                               2.42 kB         164 kB
+├ ○ /courses                                    162 B          89.7 kB
+├ ○ /courses/critical-thinking-problem-solving  1.89 kB         173 kB
+├ ○ /courses/data-foundations                   1.89 kB         173 kB
+├ ○ /courses/data-storytelling                  162 B           175 kB
+├ ○ /courses/data-visualization                 1.89 kB         173 kB
+├ ○ /courses/excel-for-data-analysis            162 B           175 kB
+├ ○ /courses/git-for-data-analysts              161 B           175 kB
+├ ○ /courses/intermediate-sql                   162 B           175 kB
+├ ○ /courses/kpi-metrics                        161 B           175 kB
+├ ○ /courses/power-bi-fundamentals              161 B           175 kB
+├ ○ /courses/python-for-beginners               161 B           175 kB
+├ ○ /courses/python-for-data-analysis           161 B           175 kB
+├ ○ /courses/python-for-intermediate            161 B           175 kB
+├ ƒ /courses/sql-for-data-analysis              162 B          89.7 kB
+├ ○ /courses/sql-fundamentals                   161 B           175 kB
+├ ○ /courses/statistics-for-data-analysis       161 B           175 kB
+├ ○ /data-deletion                              2.47 kB         162 kB
+├ ○ /discuss                                    5.56 kB         165 kB
+├ ƒ /discuss/[id]                               4 kB            163 kB
+├ ○ /forgot-password                            2.76 kB         150 kB
+├ ○ /icon.svg                                   0 B                0 B
+├ ƒ /lessons/[topic]                            6.12 kB         217 kB
+├ ○ /login                                      4.13 kB         151 kB
+├ ○ /notes                                      1.22 kB         160 kB
+├ ○ /pricing                                    195 B           175 kB
+├ ○ /privacy                                    7.63 kB         167 kB
+├ ƒ /problems                                   162 B          89.7 kB
+├ ƒ /problems/[topic]                           162 B          89.7 kB
+├ ƒ /problems/[topic]/[slug]                    36.2 kB         261 kB
+├ ○ /profile                                    7.92 kB         167 kB
+├ ○ /rankings                                   3.86 kB         163 kB
+├ ○ /reset-password                             3.45 kB         150 kB
+├ ƒ /revalidate/sanity                          0 B                0 B
+├ ○ /settings                                   3.82 kB         163 kB
+├ ○ /store                                      196 B           175 kB
+├ ○ /submissions                                2.78 kB         162 kB
+├ ƒ /submissions/[id]                           1.8 kB          175 kB
+└ ƒ /verify/[id]                                2 kB            163 kB
++ First Load JS shared by all                   89.6 kB
+├ chunks/2117-d1681de592d19aad.js             31.8 kB
+├ chunks/fd9d1056-fb23e7243bac42d0.js         53.6 kB
+└ other shared chunks (total)                 4.17 kB
+ƒ Middleware                                    26.7 kB
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+Traced Next.js server files in: 50.211ms
+Created all serverless functions in: 191.661ms
+Collected static files (public/, static/, .next/static): 28ms
+Build Completed in /vercel/output [52s]
+Deploying outputs...
+[2K[1A[2K[G  Production      https://communitylydatavercel-ic405kbqe-lehungphuc1407-9380.vercel.app
+Completing…
+▲ Aliased         https://community.datawithly.com
+
+✓ Ready in 1m
+
+Next steps:
+- Check the production response:
+  vercel curl https://community.datawithly.com
+- View build logs:
+  vercel inspect communitylydatavercel-ic405kbqe-lehungphuc1407-9380.vercel.app --logs
+- Create a new deployment from the same source:
+  vercel redeploy communitylydatavercel-ic405kbqe-lehungphuc1407-9380.vercel.app
+=== 3/3 Check the public site reaches the API ===
+OK https://community.datawithly.com/api/auth/providers -> {"google":true,"github":true}
+
+DONE. The local tunnel is no longer needed: scripts\go_private.cmd stops it.

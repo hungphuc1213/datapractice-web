@@ -21,15 +21,15 @@ questions:
 - prompt: '5WHY stops when:'
   prompt_vi: '5WHY dừng khi:'
   options:
-  - You have asked exactly five times
+  - After exactly five whys, as the name of the method says
   - You reach a cause you can control and fix with a process change
-  - Someone gets annoyed
-  - You find a person to blame
+  - When you find the person responsible for the mistake
+  - When the team runs out of time for the meeting
   options_vi:
-  - Đã hỏi đúng năm lần
+  - Đúng sau năm lần hỏi tại sao, như tên phương pháp
   - Gặp nguyên nhân có thể kiểm soát và sửa bằng thay đổi quy trình
-  - Có người bực mình
-  - Tìm được người để đổ lỗi
+  - Khi tìm ra người chịu trách nhiệm cho sai sót
+  - Khi buổi họp hết thời gian
   answer: 1
   explanation: Five is a guide, not a rule.
   explanation_vi: Năm lần là gợi ý, không phải quy tắc.
@@ -51,15 +51,15 @@ questions:
 - prompt: 'Pareto analysis tells you:'
   prompt_vi: 'Phân tích Pareto cho biết:'
   options:
-  - Why a cause happens
+  - Why each cause happens, by ranking them from most to least
   - 'Where to focus: the vital few causes behind most of the effect'
-  - The exact solution
-  - The sample size
+  - The exact solution for the largest category of the problem
+  - How large a sample you need before acting on the data
   options_vi:
-  - Vì sao nguyên nhân xảy ra
+  - Vì sao từng nguyên nhân xảy ra, bằng cách xếp hạng chúng
   - 'Tập trung vào đâu: số ít nguyên nhân gây ra phần lớn hệ quả'
-  - Giải pháp chính xác
-  - Cỡ mẫu
+  - Giải pháp chính xác cho nhóm lớn nhất của vấn đề
+  - Cần cỡ mẫu bao nhiêu trước khi hành động
   answer: 1
   explanation: Pareto ranks; 5WHY/fishbone explain.
   explanation_vi: Pareto xếp hạng; 5WHY/xương cá giải thích.

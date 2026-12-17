@@ -1,6 +1,6 @@
-# Danh sách sản phẩm với tên cột dễ đọc
+# Danh sách sản phẩm với alias cột dễ đọc
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

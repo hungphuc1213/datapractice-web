@@ -6,30 +6,30 @@ questions:
 - prompt: 'A problem is best expressed as:'
   prompt_vi: 'Vấn đề được diễn đạt tốt nhất là:'
   options:
-  - A solution we want to build
+  - A solution we want to build, with its expected cost
   - A gap between expectation and reality, ideally quantified
-  - A department name
-  - A dashboard request
+  - A dashboard request from a manager, with its deadline
+  - The name of the department that owns the process
   options_vi:
-  - Một giải pháp ta muốn làm
+  - Một giải pháp ta muốn làm, kèm chi phí dự kiến
   - Khoảng cách giữa kỳ vọng và thực tế, tốt nhất có lượng hóa
-  - Tên một phòng ban
-  - Một yêu cầu làm dashboard
+  - Một yêu cầu dashboard từ quản lý, kèm hạn chót
+  - Tên phòng ban chịu trách nhiệm quy trình đó
   answer: 1
   explanation: Quantifying the gap makes it measurable.
   explanation_vi: Lượng hóa khoảng cách giúp đo được.
 - prompt: Which is the best problem statement?
   prompt_vi: Đâu là problem statement tốt nhất?
   options:
-  - Improve the app.
-  - We need more vouchers to fix retention.
+  - Improve the app experience so customers come back more often in Q4.
+  - We need more vouchers for new TikTok customers to fix retention this year.
   - 30-day repeat rate of new TikTok customers fell from 28% to 21% since August; find the main drivers before the year-end campaign.
-  - Retention is bad.
+  - Retention is bad since August; build a dashboard to track it every day.
   options_vi:
-  - Cải thiện app.
-  - Cần thêm voucher để cải thiện retention.
+  - Cải thiện trải nghiệm app để khách quay lại nhiều hơn trong Q4.
+  - Cần thêm voucher cho khách mới từ TikTok để cứu retention năm nay.
   - Tỷ lệ mua lại 30 ngày của khách mới từ TikTok giảm từ 28% xuống 21% từ tháng 8; tìm nguyên nhân chính trước chiến dịch cuối năm.
-  - Retention đang tệ.
+  - Retention tệ từ tháng 8; làm dashboard theo dõi hằng ngày.
   answer: 2
   explanation: Specific, measurable, scoped and solution-free.
   explanation_vi: Cụ thể, đo được, có phạm vi và không chứa giải pháp.

@@ -1,10 +1,12 @@
-# Early February Multi-Cup Orders
+# Multi-Cup Orders in Early February
 
-> Topic: **Introduction to pandas** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. The payments team audits orders of **2 or more** cups paid by card or mobile during the first two weeks of February 2026.
+
+This problem only uses the `orders` table.
 
 ## Data
 

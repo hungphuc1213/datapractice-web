@@ -1,6 +1,6 @@
-# Danh sách phim theo người dùng
+# Danh sách phim theo người dùng (defaultdict)
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

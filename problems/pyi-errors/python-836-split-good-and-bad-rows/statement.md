@@ -1,4 +1,4 @@
-# Split good and bad rows
+# Split Valid and Invalid Rows
 
 > Topic: **Errors & Data Validation** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

@@ -1,10 +1,12 @@
 # Delivered Revenue by Category
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. The category team wants delivered revenue per category.
+
+This problem only uses the `orders` table.
 
 ## Data
 

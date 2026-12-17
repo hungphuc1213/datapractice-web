@@ -1,4 +1,4 @@
-# Learner RFM Segment Summary
+# RFM Segment Summary
 
 > Topic: **Cohort & RFM Analysis** · Difficulty: **hard** · Dialect: **PostgreSQL**
 

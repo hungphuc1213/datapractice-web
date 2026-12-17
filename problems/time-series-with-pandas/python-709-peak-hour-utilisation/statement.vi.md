@@ -1,6 +1,6 @@
 # Tỉ trọng giờ cao điểm theo trạm
 
-> Chủ đề: **Xử lý ngày tháng & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Ngày giờ & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 

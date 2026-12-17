@@ -1,0 +1,13 @@
+customer_id,full_name,city,segment
+1,Vo Ha,Can Tho,Consumer
+2,Do Minh,Ho Chi Minh City,Consumer
+3,Le Chi,Da Nang,Consumer
+4,Le Chi,Ha Noi,Consumer
+5,Le Chi,Ho Chi Minh City,Business
+6,Tran Binh,Da Nang,Consumer
+7,Do Minh,Can Tho,Business
+8,Dang Khanh,Ha Noi,Business
+9,Tran Binh,Da Nang,Business
+10,Tran Binh,Da Nang,Consumer
+11,Le Chi,Quy Nhon,Consumer
+12,Hoang Giang,Quy Nhon,Business

@@ -1,4 +1,4 @@
-# Working with Dates & Time Series
+# Dates & Time Series
 
 Time is in almost every business question: sessions per day, revenue per week, day-over-day change, 3-day rolling averages, days between visits, busiest hour. pandas has a full toolkit for it once your columns are real datetimes.
 

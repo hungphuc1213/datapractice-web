@@ -1,6 +1,6 @@
 # Work on a Feature Branch
 
-> Course: **Git for Data Analysts** · Topic: **Branches** · Difficulty: **easy** · Type: **Git commands**
+> Course: **Git for Data Analysts** · Topic: **Working with Branches** · Difficulty: **easy** · Type: **Git commands**
 
 ## Context
 

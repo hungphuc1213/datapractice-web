@@ -1,0 +1,22 @@
+{
+  "bug": "rows with an empty discount removed",
+  "bug_vi": "Lọc bỏ các dòng discount trống",
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "filter_rows",
+      "column": "discount_pct",
+      "condition": "is_not_null"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "discount_pct"
+      ]
+    }
+  ]
+}

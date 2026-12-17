@@ -1,6 +1,6 @@
-# Most watched genres
+# Most-Watched Genres (Counter)
 
-> Topic: **The collections Toolkit** · Difficulty: **easy** · Exercise: **Refactor** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **easy** · Exercise: **Refactor** · Language: **Python**
 
 ## Task
 

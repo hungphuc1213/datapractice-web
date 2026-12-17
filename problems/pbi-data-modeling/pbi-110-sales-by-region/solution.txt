@@ -1,0 +1,1 @@
+Total Revenue = SUM ( fact_orders[sales_amount] )

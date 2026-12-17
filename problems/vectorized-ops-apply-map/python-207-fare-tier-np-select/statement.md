@@ -1,10 +1,12 @@
-# Fare Tier With np.select
+# Fare Tiers (np.select)
 
 > Topic: **Column Calculations & Conditional Logic** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. Pricing wants each flight labelled by its average fare per passenger.
+
+This problem only uses the `flights` table.
 
 ## Data
 

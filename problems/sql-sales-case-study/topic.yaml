@@ -1,0 +1,8 @@
+# problems/sql-sales-case-study/topic.yaml
+slug: sql-sales-case-study
+title: 'Case Study: Sales Report'
+order: 7
+course: sql
+description: 'Put SELECT, GROUP BY and JOIN together on one grocery dataset: revenue by category, top customers, basket size and a city report.'
+title_vi: 'Case study: báo cáo bán hàng'
+description_vi: 'Kết hợp SELECT, GROUP BY và JOIN trên một bộ dữ liệu siêu thị: doanh thu theo danh mục, khách hàng top, kích thước giỏ hàng và báo cáo theo thành phố.'

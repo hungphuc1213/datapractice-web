@@ -1,10 +1,12 @@
 # Minutes by Plan and Country
 
-> Topic: **Merge, Join & Concat** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. Product compares engagement across plans and countries.
+
+This problem only uses the tables `watch_sessions`, `users`.
 
 ## Data
 

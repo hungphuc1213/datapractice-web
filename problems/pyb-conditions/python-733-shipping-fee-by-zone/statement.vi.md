@@ -1,4 +1,4 @@
-# Phí giao theo khu vực
+# Phí ship theo khu vực
 
 > Chủ đề: **Điều kiện & logic** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

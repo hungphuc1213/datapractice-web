@@ -1,4 +1,4 @@
-# Weekly report
+# Weekly Sales Report
 
 > Topic: **Loops** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

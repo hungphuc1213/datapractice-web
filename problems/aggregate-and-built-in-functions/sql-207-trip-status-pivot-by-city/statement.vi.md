@@ -1,6 +1,6 @@
-# Chuyến hoàn thành, bị hủy và khách không đến theo thành phố
+# Cơ cấu trạng thái chuyến theo thành phố
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

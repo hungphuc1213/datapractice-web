@@ -36,15 +36,15 @@ questions:
 - prompt: 'Box plots of delivery minutes: store X has median 30, box 25–35; store Y has median 30, box 20–45. Which statement is true?'
   prompt_vi: 'Box plot thời gian giao: cửa hàng X có median 30, hộp 25–35; cửa hàng Y có median 30, hộp 20–45. Phát biểu nào đúng?'
   options:
-  - Y is faster than X
+  - Y is faster than X, because its box reaches lower times
   - Same typical time, but Y is much less consistent
-  - X has more outliers
-  - Y's mean must be higher
+  - X has more outliers, because its box is narrower
+  - Y's mean must be higher, since its box is wider
   options_vi:
-  - Y giao nhanh hơn X
+  - Y nhanh hơn X, vì hộp của Y kéo xuống thời gian thấp hơn
   - Thời gian điển hình như nhau, nhưng Y kém ổn định hơn nhiều
-  - X có nhiều outlier hơn
-  - Mean của Y chắc chắn cao hơn
+  - X có nhiều ngoại lai hơn, vì hộp của X hẹp hơn
+  - Trung bình của Y chắc chắn cao hơn, vì hộp rộng hơn
   answer: 1
   explanation: Equal medians, but Y's IQR (25) is much wider than X's (10).
   explanation_vi: Median bằng nhau, nhưng IQR của Y (25) rộng hơn nhiều so với X (10).

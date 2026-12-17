@@ -1,4 +1,4 @@
-# Áp dụng một quy tắc giá
+# Áp dụng quy tắc giá
 
 > Chủ đề: **Hàm nâng cao** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

@@ -1,10 +1,12 @@
 # Subscription vs One-Off Customers
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. Is the subscription box worth pushing? Compare customers who ever bought a subscription with the others.
+
+This problem only uses the `orders` table.
 
 ## Data
 

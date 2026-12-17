@@ -1,4 +1,4 @@
-# Savings vs checking
+# Savings vs Checking Accounts (Inheritance)
 
 > Topic: **Classes & Objects** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

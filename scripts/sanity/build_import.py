@@ -1,5 +1,5 @@
 # scripts/sanity/build_import.py
-"""Sinh build/sanity-import.ndjson từ Git: chủ đề + lý thuyết, quiz, 12 khóa, chữ giao diện 5 trang (chia mục).
+"""Sinh build/sanity-import.ndjson từ Git: chủ đề + lý thuyết, quiz, 13 khóa, chữ giao diện 5 trang (chia mục).
 
     python scripts/sanity/build_import.py            # ghi build/sanity-import.ndjson + in thống kê
     python scripts/sanity/build_import.py --check    # chỉ kiểm tra, không ghi file
@@ -30,7 +30,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "packages" / "grader")]
 from content_map import UI_PAGES, course_doc, quiz_doc, topic_doc, ui_section_docs  # noqa: E402
 from grader.lessons import load_topic_learning  # noqa: E402
 
-COURSE_KEYS = ["foundations", "excel", "sql", "pyb", "pyi", "python", "stats", "git", "ct", "kpi", "viz", "story"]
+COURSE_KEYS = ["foundations", "excel", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "ct", "kpi", "viz", "story"]
 
 
 def load_i18n() -> tuple[dict[str, str], dict[str, str]]:

@@ -1,0 +1,5 @@
+-- Bug: sums sales_amount (already discounted)
+-- Bug (vi): Cộng nhầm sales_amount (đã giảm giá)
+fact_orders[gross_amount] = fact_orders[sales_amount]
+
+Gross Amount = SUM ( fact_orders[gross_amount] )

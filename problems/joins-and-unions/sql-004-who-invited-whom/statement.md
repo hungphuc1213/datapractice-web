@@ -1,6 +1,6 @@
-# Who Invited Whom?
+# Referral Pairs: Who Invited Whom
 
-> Topic: **Joins & Unions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Combining Tables: JOIN & UNION** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

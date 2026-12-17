@@ -1,4 +1,4 @@
-# Định dạng tiền
+# Định dạng số tiền
 
 > Chủ đề: **Làm việc với chuỗi** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

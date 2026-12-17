@@ -156,15 +156,15 @@ questions:
 - prompt: Why do companies keep a separate data warehouse instead of running analysis on the app's database?
   prompt_vi: Vì sao doanh nghiệp dùng data warehouse riêng thay vì chạy phân tích trên database của app?
   options:
-  - SQL does not work on app databases
+  - SQL cannot run on application databases, only on warehouses
   - Heavy analytical queries can slow the app, and the warehouse keeps cleaned history from many sources
-  - The app database cannot store numbers
-  - Warehouses are always free
+  - The app database cannot store numbers with decimals
+  - Warehouses are always free, so they cost less than the app database
   options_vi:
-  - SQL không chạy được trên database của app
+  - SQL không chạy được trên database của app, chỉ trên warehouse
   - Query phân tích nặng có thể làm app chậm, và warehouse giữ lịch sử đã làm sạch từ nhiều nguồn
-  - Database của app không lưu được số
-  - Warehouse luôn miễn phí
+  - Database của app không lưu được số thập phân
+  - Warehouse luôn miễn phí nên rẻ hơn database của app
   answer: 1
   explanation: OLTP serves the app; OLAP in the warehouse serves analysis with history from many sources.
   explanation_vi: OLTP phục vụ app; OLAP trong warehouse phục vụ phân tích với lịch sử từ nhiều nguồn.
@@ -261,15 +261,15 @@ questions:
 - prompt: Two teams report different "active users" because each uses its own formula. What fixes this?
   prompt_vi: Hai team báo cáo số "người dùng hoạt động" khác nhau vì mỗi team dùng công thức riêng. Cách nào khắc phục?
   options:
-  - Switching BI tool
+  - Move both teams to the same BI tool so the numbers match
   - One agreed metric definition, documented in governance
-  - A bigger dashboard
-  - Deleting one team's data
+  - Build one bigger dashboard that shows both versions side by side
+  - Delete the data of the team whose number looks lower
   options_vi:
-  - Đổi BI tool
+  - Chuyển cả hai nhóm sang cùng một công cụ BI để số khớp
   - Một định nghĩa chỉ số thống nhất, ghi trong tài liệu governance
-  - Dashboard to hơn
-  - Xóa dữ liệu của một team
+  - Làm một dashboard lớn hiển thị cả hai phiên bản cạnh nhau
+  - Xóa dữ liệu của nhóm có con số thấp hơn
   answer: 1
   explanation: Agreed metric definitions are part of data governance and keep everyone on the same number.
   explanation_vi: Định nghĩa chỉ số thống nhất là một phần của data governance và giúp mọi người dùng cùng một con số.
@@ -291,15 +291,15 @@ questions:
 - prompt: Which tool connects to the warehouse and lets business users filter charts and dashboards themselves?
   prompt_vi: Công cụ nào kết nối với warehouse và cho người dùng kinh doanh tự lọc biểu đồ, dashboard?
   options:
-  - An OLTP database
-  - An ETL pipeline
+  - An OLTP database such as the app's PostgreSQL
+  - An ETL pipeline that loads data into the warehouse
   - A BI tool such as Looker Studio or Power BI
-  - A data dictionary
+  - A data dictionary that documents every column
   options_vi:
-  - Database OLTP
-  - Pipeline ETL
+  - Một database OLTP như PostgreSQL của app
+  - Một pipeline ETL nạp dữ liệu vào warehouse
   - BI tool như Looker Studio hoặc Power BI
-  - Data dictionary
+  - Một data dictionary mô tả từng cột
   answer: 2
   explanation: BI tools turn warehouse tables into self-service charts and dashboards.
   explanation_vi: BI tool biến bảng trong warehouse thành biểu đồ và dashboard tự phục vụ.

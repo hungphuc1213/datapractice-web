@@ -1,16 +1,16 @@
-# Nhập môn SQL
+# SQL cơ bản: SELECT & lọc dữ liệu
 
 SQL (Structured Query Language) là ngôn ngữ truy vấn giúp analyst lấy dữ liệu từ database. Câu query mô tả **bạn muốn lấy gì**, không mô tả cách lấy; database tự quyết định cách thực hiện. Bài học này trình bày đủ kiến thức cho các bài tập trong chủ đề: `SELECT`, alias, `DISTINCT`, `WHERE` cùng các toán tử, `NULL`, `ORDER BY` và `LIMIT`.
 
 Các ví dụ dưới đây dùng bảng nhỏ `products`:
 
-| product_id | name | category | price | rating | stock |
-|---|---|---|---|---|---|
-| 1 | Cat Tower | cat | 89.0 | 4.6 | 12 |
-| 2 | Dog Leash | dog | 15.5 | 4.1 | 0 |
-| 3 | Catnip Toy | cat | 4.0 | NULL | 150 |
-| 4 | Fish Food | fish | 7.5 | 3.9 | NULL |
-| 5 | Dog Bed | dog | 45.0 | 4.8 | 7 |
+| product_id | name | category | price | rating | stock | launched_at |
+|---|---|---|---|---|---|---|
+| 1 | Cat Tower | cat | 89.0 | 4.6 | 12 | 2021-03-15 |
+| 2 | Dog Leash | dog | 15.5 | 4.1 | 0 | 2019-07-01 |
+| 3 | Catnip Toy | cat | 4.0 | NULL | 150 | 2023-01-20 |
+| 4 | Fish Food | fish | 7.5 | 3.9 | NULL | 2018-11-05 |
+| 5 | Dog Bed | dog | 45.0 | 4.8 | 7 | 2022-12-31 |
 
 ## 1. SELECT và FROM: chọn cột
 

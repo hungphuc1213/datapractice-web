@@ -1,0 +1,646 @@
+=== 0/6 Rebuild the grading sandboxes (SQL + Python + Excel + Git; cached when unchanged) ===
+sha256:7027aa28338516defbb8c64938c811d3c0228c323eac522846adc79527bee8bf
+sha256:b9a7b6763d752f2311661b22d7de79ff544853a54e44b00ffd466e164ea3b990
+sha256:be31463e496f727e81cfe292eb706b89e011c54dab792785bfd1d36894c2ece3
+sha256:017085439235827591af559ccdef090c7ad1b61dfa43217547a5ef330a41fc54
+=== 1/6 Rebuild and restart api + worker ===
+ Image practice-worker:dev Building 
+ Image practice-worker:dev Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 938B done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.10kB 0.0s done
+#2 DONE 0.1s
+
+#3 [api internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 1.3s
+
+#4 [worker internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 1.3s
+
+#5 [api internal] load build context
+#5 DONE 0.0s
+
+#6 [api excel-engine 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.1s done
+#6 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.1s done
+#6 DONE 0.1s
+
+#7 [worker stage-1  1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#7 DONE 0.1s
+
+#5 [worker internal] load build context
+#5 transferring context: 111.33kB 0.1s
+#5 transferring context: 472.36kB 0.2s done
+#5 DONE 0.2s
+
+#8 [api excel-engine 2/4] WORKDIR /opt/excel
+#8 CACHED
+
+#9 [api excel-engine 3/4] COPY sandboxes/excel/package.json sandboxes/excel/run.mjs sandboxes/excel/functions.mjs ./
+#9 CACHED
+
+#10 [api excel-engine 4/4] RUN npm install --omit=dev --no-audit --no-fund     && npm cache clean --force
+#10 CACHED
+
+#9 [worker excel-engine 3/4] COPY sandboxes/excel/package.json sandboxes/excel/run.mjs sandboxes/excel/functions.mjs ./
+#9 CACHED
+
+#8 [worker excel-engine 2/4] WORKDIR /opt/excel
+#8 CACHED
+
+#10 [worker excel-engine 4/4] RUN npm install --omit=dev --no-audit --no-fund     && npm cache clean --force
+#10 CACHED
+
+#11 [api stage-1  2/10] RUN apt-get update     && apt-get install -y --no-install-recommends libstdc++6 git     && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [worker stage-1  3/10] COPY --from=excel-engine /usr/local/bin/node /usr/local/bin/node
+#12 DONE 2.8s
+
+#13 [worker stage-1  4/10] COPY --from=excel-engine /opt/excel /opt/excel
+#13 DONE 7.4s
+
+#14 [api stage-1  5/10] WORKDIR /src
+#14 DONE 0.3s
+
+#15 [worker stage-1  6/10] COPY packages/grader packages/grader
+#15 DONE 0.1s
+
+#16 [api stage-1  7/10] COPY apps/worker apps/worker
+#16 DONE 0.1s
+
+#17 [api stage-1  8/10] COPY apps/api apps/api
+#17 DONE 0.2s
+
+#18 [worker stage-1  9/10] RUN pip install ./packages/grader ./apps/worker ./apps/api     && rm -rf /src
+#18 5.174 Processing ./packages/grader
+#18 5.186   Installing build dependencies: started
+#18 13.45   Installing build dependencies: finished with status 'done'
+#18 13.45   Getting requirements to build wheel: started
+#18 14.57   Getting requirements to build wheel: finished with status 'done'
+#18 14.58   Preparing metadata (pyproject.toml): started
+#18 15.82   Preparing metadata (pyproject.toml): finished with status 'done'
+#18 15.83 Processing ./apps/worker
+#18 15.83   Installing build dependencies: started
+#18 20.88   Installing build dependencies: finished with status 'done'
+#18 20.88   Getting requirements to build wheel: started
+#18 21.45   Getting requirements to build wheel: finished with status 'done'
+#18 21.46   Preparing metadata (pyproject.toml): started
+#18 22.19   Preparing metadata (pyproject.toml): finished with status 'done'
+#18 22.20 Processing ./apps/api
+#18 22.20   Installing build dependencies: started
+#18 28.60   Installing build dependencies: finished with status 'done'
+#18 28.60   Getting requirements to build wheel: started
+#18 29.09   Getting requirements to build wheel: finished with status 'done'
+#18 29.10   Preparing metadata (pyproject.toml): started
+#18 29.76   Preparing metadata (pyproject.toml): finished with status 'done'
+#18 30.36 Collecting pandas>=2.2 (from grader==0.2.0)
+#18 30.57   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#18 30.73 Collecting psycopg>=3.1 (from psycopg[binary]>=3.1->grader==0.2.0)
+#18 30.79   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+#18 31.05 Collecting pyarrow>=15 (from grader==0.2.0)
+#18 31.11   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+#18 31.45 Collecting pydantic>=2.6 (from grader==0.2.0)
+#18 31.51   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#18 31.82 Collecting pyyaml>=6.0 (from grader==0.2.0)
+#18 31.88   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#18 32.20 Collecting sqlglot>=25.0 (from grader==0.2.0)
+#18 32.26   Downloading sqlglot-30.40.0-py3-none-any.whl.metadata (26 kB)
+#18 32.39 Collecting arq>=0.26 (from practice-worker==0.1.0)
+#18 32.45   Downloading arq-0.28.0-py3-none-any.whl.metadata (2.8 kB)
+#18 33.11 Collecting boto3>=1.34 (from practice-worker==0.1.0)
+#18 33.17   Downloading boto3-1.45.1-py3-none-any.whl.metadata (7.5 kB)
+#18 33.30 Collecting docker>=7.1 (from practice-worker==0.1.0)
+#18 33.37   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#18 33.48 Collecting pydantic-settings>=2.3 (from practice-worker==0.1.0)
+#18 33.54   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#18 33.71 Collecting redis>=5.0 (from practice-worker==0.1.0)
+#18 33.77   Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+#18 33.95 Collecting alembic>=1.13 (from practice-api==0.1.0)
+#18 34.02   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#18 34.16 Collecting asyncpg>=0.29 (from practice-api==0.1.0)
+#18 34.22   Downloading asyncpg-0.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+#18 34.30 Collecting email-validator>=2.1 (from practice-api==0.1.0)
+#18 34.36   Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)
+#18 34.59 Collecting fastapi>=0.115 (from practice-api==0.1.0)
+#18 34.65   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+#18 34.76 Collecting httpx>=0.27 (from practice-api==0.1.0)
+#18 34.82   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#18 34.90 Collecting pwdlib>=0.2 (from pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 34.96   Downloading pwdlib-0.4.2-py3-none-any.whl.metadata (6.2 kB)
+#18 35.08 Collecting pyjwt>=2.8 (from practice-api==0.1.0)
+#18 35.14   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#18 35.95 Collecting sqlalchemy>=2.0.30 (from sqlalchemy[asyncio]>=2.0.30->practice-api==0.1.0)
+#18 36.01   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#18 36.15 Collecting tzdata (from practice-api==0.1.0)
+#18 36.26   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#18 36.43 Collecting uvicorn>=0.30 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 36.49   Downloading uvicorn-0.57.0-py3-none-any.whl.metadata (6.8 kB)
+#18 36.64 Collecting Mako (from alembic>=1.13->practice-api==0.1.0)
+#18 36.75   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#18 36.91 Collecting typing-extensions>=4.12 (from alembic>=1.13->practice-api==0.1.0)
+#18 37.00   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#18 37.40 Collecting click>=8.0 (from arq>=0.26->practice-worker==0.1.0)
+#18 37.46   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#18 37.48 Collecting redis>=5.0 (from practice-worker==0.1.0)
+#18 37.54   Downloading redis-5.3.1-py3-none-any.whl.metadata (9.2 kB)
+#18 38.29 Collecting botocore<1.46.0,>=1.45.1 (from boto3>=1.34->practice-worker==0.1.0)
+#18 38.40   Downloading botocore-1.45.1-py3-none-any.whl.metadata (5.6 kB)
+#18 38.49 Collecting jmespath<2.0.0,>=0.7.1 (from boto3>=1.34->practice-worker==0.1.0)
+#18 38.59   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#18 38.71 Collecting s3transfer<0.20.0,>=0.19.0 (from boto3>=1.34->practice-worker==0.1.0)
+#18 38.80   Downloading s3transfer-0.19.4-py3-none-any.whl.metadata (1.7 kB)
+#18 38.94 Collecting requests>=2.26.0 (from docker>=7.1->practice-worker==0.1.0)
+#18 39.00   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#18 39.15 Collecting urllib3>=1.26.0 (from docker>=7.1->practice-worker==0.1.0)
+#18 39.21   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#18 39.36 Collecting dnspython>=2.0.0 (from email-validator>=2.1->practice-api==0.1.0)
+#18 39.42   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+#18 39.57 Collecting idna>=2.0.0 (from email-validator>=2.1->practice-api==0.1.0)
+#18 39.64   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#18 39.84 Collecting starlette>=1.6.0 (from fastapi>=0.115->practice-api==0.1.0)
+#18 39.95   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#18 40.04 Collecting anyio>=4.1.0 (from fastapi>=0.115->practice-api==0.1.0)
+#18 40.15   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#18 40.28 Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->practice-api==0.1.0)
+#18 40.38   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#18 40.46 Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->practice-api==0.1.0)
+#18 40.55   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#18 40.65 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->practice-api==0.1.0)
+#18 40.71   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#18 40.83 Collecting certifi (from httpx>=0.27->practice-api==0.1.0)
+#18 40.89   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#18 41.03 Collecting httpcore==1.* (from httpx>=0.27->practice-api==0.1.0)
+#18 41.09   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#18 41.24 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->practice-api==0.1.0)
+#18 41.30   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#18 42.94 Collecting numpy>=2.0.2 (from pandas>=2.2->grader==0.2.0)
+#18 43.00   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#18 43.10 Collecting python-dateutil>=2.9.0 (from pandas>=2.2->grader==0.2.0)
+#18 43.17   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#18 43.69 Collecting psycopg-binary==3.3.10 (from psycopg[binary]>=3.1->grader==0.2.0)
+#18 43.75   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#18 43.86 Collecting argon2-cffi>=23.1.0 (from pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 43.92   Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+#18 44.02 Collecting annotated-types>=0.6.0 (from pydantic>=2.6->grader==0.2.0)
+#18 44.08   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#18 46.13 Collecting pydantic-core==2.50.5 (from pydantic>=2.6->grader==0.2.0)
+#18 46.20   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#18 46.34 Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.3->practice-worker==0.1.0)
+#18 46.41   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#18 46.84 Collecting greenlet>=1 (from sqlalchemy[asyncio]>=2.0.30->practice-api==0.1.0)
+#18 46.90   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#18 47.09 Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 47.15   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#18 47.31 Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 47.37   Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#18 47.81 Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 47.88   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#18 48.19 Collecting websockets>=13.0 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 48.25   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#18 48.36 Collecting argon2-cffi-bindings (from argon2-cffi>=23.1.0->pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 48.42   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+#18 48.88 Collecting hiredis>=3.0.0 (from redis[hiredis]<6,>=4.2.0->arq>=0.26->practice-worker==0.1.0)
+#18 48.94   Downloading hiredis-3.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (7.5 kB)
+#18 49.19 Collecting charset_normalizer<4,>=2 (from requests>=2.26.0->docker>=7.1->practice-worker==0.1.0)
+#18 49.25   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#18 50.11 Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13->practice-api==0.1.0)
+#18 50.20   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#18 50.82 Collecting cffi>=1.0.1 (from argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 50.89   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#18 50.98 Collecting pycparser (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 51.05   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#18 51.15 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#18 51.28 Downloading arq-0.28.0-py3-none-any.whl (26 kB)
+#18 51.35 Downloading asyncpg-0.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (3.8 MB)
+#18 52.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 5.5 MB/s eta 0:00:00
+#18 52.14 Downloading boto3-1.45.1-py3-none-any.whl (140 kB)
+#18 52.23 Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+#18 52.32 Downloading email_validator-2.4.0-py3-none-any.whl (36 kB)
+#18 52.39 Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+#18 52.48 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#18 52.55 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#18 52.62 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#18 54.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 7.3 MB/s eta 0:00:00
+#18 54.36 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+#18 54.45 Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#18 54.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 7.6 MB/s eta 0:00:00
+#18 55.04 Downloading pwdlib-0.4.2-py3-none-any.whl (9.9 kB)
+#18 55.11 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+#18 63.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 6.4 MB/s eta 0:00:00
+#18 63.77 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#18 63.89 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#18 64.13    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 9.8 MB/s eta 0:00:00
+#18 64.19 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#18 64.26 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#18 64.33 Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+#18 64.41    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 12.6 MB/s eta 0:00:00
+#18 64.47 Downloading redis-5.3.1-py3-none-any.whl (272 kB)
+#18 64.57 Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+#18 65.16    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 8.0 MB/s eta 0:00:00
+#18 65.22 Downloading sqlglot-30.40.0-py3-none-any.whl (878 kB)
+#18 65.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 878.4/878.4 kB 9.4 MB/s eta 0:00:00
+#18 65.40 Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+#18 65.48 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#18 65.59 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#18 65.65 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#18 65.74 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#18 65.89 Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+#18 65.96 Downloading botocore-1.45.1-py3-none-any.whl (17.7 MB)
+#18 69.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.7/17.7 MB 5.3 MB/s eta 0:00:00
+#18 69.36 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#18 69.44 Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+#18 69.54 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#18 69.62    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 9.0 MB/s eta 0:00:00
+#18 69.69 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#18 69.76 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#18 69.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 7.1 MB/s eta 0:00:00
+#18 69.93 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#18 70.00 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#18 70.06 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#18 71.92    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 8.5 MB/s eta 0:00:00
+#18 71.98 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#18 72.05 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#18 72.13 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#18 72.19 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#18 72.26 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#18 72.34 Downloading s3transfer-0.19.4-py3-none-any.whl (97 kB)
+#18 72.41 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#18 72.48 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#18 72.55 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#18 72.61 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#18 72.70 Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#18 73.18    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 10.3 MB/s eta 0:00:00
+#18 73.24 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#18 73.33 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#18 73.44 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#18 73.52 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#18 73.60 Downloading hiredis-3.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (314 kB)
+#18 73.68 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#18 73.74 Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+#18 73.86 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#18 73.96 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#18 74.56 Building wheels for collected packages: grader, practice-worker, practice-api
+#18 74.57   Building wheel for grader (pyproject.toml): started
+#18 74.95   Building wheel for grader (pyproject.toml): finished with status 'done'
+#18 74.95   Created wheel for grader: filename=grader-0.2.0-py3-none-any.whl size=86505 sha256=c476537c93e10d2bdedef980966a9997eac6675cb02d43b262400b9c46018e4c
+#18 74.95   Stored in directory: /tmp/pip-ephem-wheel-cache-_x0_xhzh/wheels/c2/6c/4e/656249b38a1f8790bf49b65ee1c08909d9aa6177a8ca8b2eea
+#18 74.96   Building wheel for practice-worker (pyproject.toml): started
+#18 75.16   Building wheel for practice-worker (pyproject.toml): finished with status 'done'
+#18 75.16   Created wheel for practice-worker: filename=practice_worker-0.1.0-py3-none-any.whl size=17913 sha256=b9fa4940c1c95841a7ae1682fada26a4e5c2370f1f58cbb0ad3f50fc921ae15c
+#18 75.16   Stored in directory: /tmp/pip-ephem-wheel-cache-_x0_xhzh/wheels/99/c0/d5/80adcf98671e5d526cfc2575c3e646c169ff446667a1e7a2b6
+#18 75.17   Building wheel for practice-api (pyproject.toml): started
+#18 75.35   Building wheel for practice-api (pyproject.toml): finished with status 'done'
+#18 75.36   Created wheel for practice-api: filename=practice_api-0.1.0-py3-none-any.whl size=127154 sha256=b580b66e448dba02445be128060905cc01d3bf983500fd8fe889e78738791121
+#18 75.36   Stored in directory: /tmp/pip-ephem-wheel-cache-_x0_xhzh/wheels/81/56/6d/98bb059abb157f43a601325c51041df6e0142cb85314849bef
+#18 75.36 Successfully built grader practice-worker practice-api
+#18 75.54 Installing collected packages: websockets, uvloop, urllib3, tzdata, typing-extensions, sqlglot, pyyaml, python-dotenv, pyjwt, pycparser, pyarrow, pwdlib, psycopg-binary, numpy, MarkupSafe, jmespath, idna, httptools, hiredis, h11, greenlet, dnspython, click, charset_normalizer, certifi, asyncpg, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, requests, redis, python-dateutil, pydantic-core, psycopg, opentelemetry-api, Mako, httpcore, email-validator, cffi, anyio, watchfiles, starlette, pydantic, pandas, httpx, docker, botocore, argon2-cffi-bindings, alembic, s3transfer, pydantic-settings, grader, fastapi, arq, argon2-cffi, boto3, practice-worker, practice-api
+#18 124.0 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 arq-0.28.0 asyncpg-0.32.0 boto3-1.45.1 botocore-1.45.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 dnspython-2.9.2 docker-7.2.0 email-validator-2.4.0 fastapi-0.168.1 grader-0.2.0 greenlet-3.5.6 h11-0.16.0 hiredis-3.5.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 jmespath-1.1.0 numpy-2.5.5 opentelemetry-api-1.46.1 pandas-3.1.2 practice-api-0.1.0 practice-worker-0.1.0 psycopg-3.3.10 psycopg-binary-3.3.10 pwdlib-0.4.2 pyarrow-26.0.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pyjwt-2.15.1 python-dateutil-4.0.0 python-dotenv-1.2.4 pyyaml-6.0.5 redis-5.3.1 requests-2.34.2 s3transfer-0.19.4 sqlalchemy-2.1.10 sqlglot-30.40.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.57.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+#18 124.0 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#18 DONE 125.1s
+
+#19 [api stage-1 10/10] WORKDIR /app
+#19 DONE 0.4s
+
+#20 [worker] exporting to image
+#20 exporting layers
+#20 ...
+
+#21 [api] exporting to image
+#21 exporting layers 44.6s done
+#21 exporting manifest sha256:2a6febf3c139178340c170ce4f7378b80d81ab38fc362267f052bdd2ee79ca31 0.0s done
+#21 exporting config sha256:0d3ba8150d96e41a63cb3fec134fb58524b1888f765d0d7590638bb82e7b3741 0.0s done
+#21 ...
+
+#20 [worker] exporting to image
+#20 exporting layers 44.6s done
+#20 exporting manifest sha256:baf14e89df094c9bbfa5226b6e0c07090ef46bde0edc5719b6150544ffac2337 0.0s done
+#20 exporting config sha256:a8a7653ee40752b46f865ffb26f0a3f363c291a4544179d820283e9af5ef7c10 0.0s done
+#20 exporting attestation manifest sha256:cb5972f24a0f7323fda5137b1693a10b6f28ab2d25e8126206227acac3847d7b
+#20 exporting attestation manifest sha256:cb5972f24a0f7323fda5137b1693a10b6f28ab2d25e8126206227acac3847d7b 0.1s done
+#20 exporting manifest list sha256:3d41183fa60792e88f6250c4d19fab1b3aa7a830b9f0bda9def7e5831e5556b6 0.0s done
+#20 naming to docker.io/library/practice-worker:dev
+#20 naming to docker.io/library/practice-worker:dev 0.0s done
+#20 unpacking to docker.io/library/practice-worker:dev
+#20 ...
+
+#21 [api] exporting to image
+#21 exporting attestation manifest sha256:503904667c4e40a953de21a3f26f9491239409a2277a65aa9ad00544d81d90dc 0.1s done
+#21 exporting manifest list sha256:6d5cd193bbc880adeab233312d0a4df8bf4f72370507aec2fddf098c48b8c550 0.0s done
+#21 naming to docker.io/library/practice-worker:dev done
+#21 ...
+
+#20 [worker] exporting to image
+#20 unpacking to docker.io/library/practice-worker:dev 49.4s done
+#20 DONE 94.3s
+
+#21 [api] exporting to image
+#21 unpacking to docker.io/library/practice-worker:dev 49.4s done
+#21 DONE 94.7s
+
+#22 [worker] resolving provenance for metadata file
+#22 ...
+
+#23 [api] resolving provenance for metadata file
+#23 DONE 0.2s
+
+#22 [worker] resolving provenance for metadata file
+#22 DONE 0.3s
+ Image practice-worker:dev Built 
+ Image practice-worker:dev Built 
+ Container practice-api-1 Recreate 
+ Container practice-worker-1 Recreate 
+ Container practice-worker-1 Recreated 
+ Container practice-api-1 Recreated 
+ Container practice-redis-1 Starting 
+ Container practice-postgres-1 Starting 
+ Container practice-postgres-1 Started 
+ Container practice-postgres-1 Waiting 
+ Container practice-redis-1 Started 
+ Container practice-redis-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-redis-1 Healthy 
+ Container practice-worker-1 Starting 
+ Container practice-api-1 Starting 
+ Container practice-worker-1 Started 
+ Container practice-api-1 Started 
+=== 2/6 Database migrations ===
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Starting 
+ Container practice-grader-postgres-1 Started 
+ Image practice-worker:dev Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 514B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.10kB 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 ...
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#6 DONE 2.3s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.4s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [excel-engine 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#8 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.1s done
+#8 DONE 0.2s
+
+#9 [stage-1  1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.2s done
+#9 DONE 0.2s
+
+#7 [internal] load build context
+#7 transferring context: 8.78kB 0.1s done
+#7 DONE 0.1s
+
+#10 [excel-engine 2/4] WORKDIR /opt/excel
+#10 CACHED
+
+#11 [excel-engine 4/4] RUN npm install --omit=dev --no-audit --no-fund     && npm cache clean --force
+#11 CACHED
+
+#12 [stage-1  4/10] COPY --from=excel-engine /opt/excel /opt/excel
+#12 CACHED
+
+#13 [stage-1  7/10] COPY apps/worker apps/worker
+#13 CACHED
+
+#14 [stage-1  2/10] RUN apt-get update     && apt-get install -y --no-install-recommends libstdc++6 git     && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [stage-1  5/10] WORKDIR /src
+#15 CACHED
+
+#16 [stage-1  6/10] COPY packages/grader packages/grader
+#16 CACHED
+
+#17 [stage-1  9/10] RUN pip install ./packages/grader ./apps/worker ./apps/api     && rm -rf /src
+#17 CACHED
+
+#18 [excel-engine 3/4] COPY sandboxes/excel/package.json sandboxes/excel/run.mjs sandboxes/excel/functions.mjs ./
+#18 CACHED
+
+#19 [stage-1  3/10] COPY --from=excel-engine /usr/local/bin/node /usr/local/bin/node
+#19 CACHED
+
+#20 [stage-1  8/10] COPY apps/api apps/api
+#20 CACHED
+
+#21 [stage-1 10/10] WORKDIR /app
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers 0.0s done
+#22 exporting manifest sha256:94c237222b39e37789e0fba845b115595baf5cc667fe4d73fd186a0b52b99334 0.1s done
+#22 exporting config sha256:351bbb601857edac704288f158c5e34fe07a35fd8dd79ec063691c4b88efcdc6
+#22 exporting config sha256:351bbb601857edac704288f158c5e34fe07a35fd8dd79ec063691c4b88efcdc6 0.1s done
+#22 exporting attestation manifest sha256:a03b9b06edb03d3bb0f217e1fc3efc030788d13407772a70972861373971b973
+#22 exporting attestation manifest sha256:a03b9b06edb03d3bb0f217e1fc3efc030788d13407772a70972861373971b973 0.0s done
+#22 exporting manifest list sha256:0bece0b317cf99e904aa193ab2d7b4b2cbdfa1c95dd17c44add578953453294c 0.0s done
+#22 naming to docker.io/library/practice-worker:dev done
+#22 unpacking to docker.io/library/practice-worker:dev 0.1s done
+#22 DONE 0.6s
+
+#23 resolving provenance for metadata file
+#23 DONE 0.1s
+ Image practice-worker:dev Built 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-ca14a2ab52c3 Creating 
+ Container practice-tools-run-ca14a2ab52c3 Created 
+=== 3/6 What changed since the last run ===
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-postgres-1 Healthy 
+ Container practice-tools-run-d90db57bb342 Creating 
+ Container practice-tools-run-d90db57bb342 Created 
+set GRADER_CHANGED=1
+set EXCEL_CHANGED=1
+set WEB_DEPS_CHANGED=0
+=== 4/6 Excel answers: Univer vs pandas reference ===
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-2654731bc769 Creating 
+ Container practice-tools-run-2654731bc769 Created 
+checked excel-301-revenue-by-region: ok
+checked excel-302-orders-and-average-by-channel: ok
+checked excel-303-revenue-in-a-date-window: ok
+checked excel-304-region-by-product-crosstab: ok
+checked excel-305-biggest-and-smallest-sales: ok
+checked excel-306-revenue-share-by-region: ok
+checked excel-307-brand-sales-with-wildcards: ok
+checked excel-308-coastal-online-sales: ok
+checked excel-309-average-discount-per-line: ok
+checked excel-310-monthly-sales-summary: ok
+ALL MATCH
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Running 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-ce78989d5cd9 Creating 
+ Container practice-tools-run-ce78989d5cd9 Created 
+checked excel-201-free-shipping-flag: ok
+checked excel-202-shipping-fee-tiers: ok
+checked excel-203-priority-gold-orders: ok
+checked excel-204-orders-to-review: ok
+checked excel-205-rating-labels: ok
+checked excel-206-tier-discount: ok
+checked excel-207-value-per-item: ok
+checked excel-208-late-delivery-voucher: ok
+checked excel-209-delivery-sla: ok
+checked excel-210-data-quality-flag: ok
+ALL MATCH
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-postgres-1 Healthy 
+ Container practice-tools-run-ed74f5ea7fab Creating 
+ Container practice-tools-run-ed74f5ea7fab Created 
+checked excel-601-nights-and-lead-time: ok
+checked excel-602-month-and-weekday: ok
+checked excel-603-days-to-arrival: ok
+checked excel-604-cancellation-and-invoice-dates: ok
+checked excel-605-working-days-to-prepare: ok
+checked excel-606-loyalty-tenure: ok
+checked excel-607-arrival-times: ok
+checked excel-608-rooms-occupied-on-date: ok
+checked excel-609-calendar-and-fiscal-periods: ok
+checked excel-610-nights-inside-a-month: ok
+ALL MATCH
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-d413698a311e Creating 
+ Container practice-tools-run-d413698a311e Created 
+checked excel-701-sorted-unique-events: ok
+checked excel-702-filter-orders-by-city: ok
+checked excel-703-sort-orders-by-amount: ok
+checked excel-704-sort-by-two-keys: ok
+checked excel-705-event-totals-in-one-formula: ok
+checked excel-706-filter-with-two-conditions: ok
+checked excel-707-top-n-orders: ok
+checked excel-708-daily-table-with-sequence: ok
+checked excel-709-average-ticket-price-with-let: ok
+checked excel-710-event-leaderboard: ok
+ALL MATCH
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Running 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-postgres-1 Healthy 
+ Container practice-tools-run-c884df304da6 Creating 
+ Container practice-tools-run-c884df304da6 Created 
+checked excel-101-weekly-revenue-totals: ok
+checked excel-102-unit-margin-per-product: ok
+checked excel-103-price-with-vat: ok
+checked excel-104-stock-value-in-vnd: ok
+checked excel-105-online-sales-stats: ok
+checked excel-106-online-share-by-week: ok
+checked excel-107-cumulative-online-revenue: ok
+checked excel-108-markup-vs-margin: ok
+checked excel-109-target-price-gap: ok
+checked excel-110-inventory-snapshot: ok
+ALL MATCH
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-a73439baf7c3 Creating 
+ Container practice-tools-run-a73439baf7c3 Created 
+checked excel-801-conversion-and-aov: ok
+checked excel-802-month-over-month-growth: ok
+checked excel-803-target-attainment: ok
+checked excel-804-year-over-year: ok
+checked excel-805-store-ranking: ok
+checked excel-806-pareto-top-three-share: ok
+checked excel-807-store-margin-health: ok
+checked excel-808-subscriber-churn: ok
+checked excel-809-cac-and-roas: ok
+checked excel-810-kpi-summary-line: ok
+ALL MATCH
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-dc773d19ee46 Creating 
+ Container practice-tools-run-dc773d19ee46 Created 
+checked excel-401-customer-name-vlookup: ok
+checked excel-402-product-name-xlookup: ok
+checked excel-403-left-lookup-index-match: ok
+checked excel-404-quantity-discount-tiers: ok
+checked excel-405-shipping-rate-matrix: ok
+checked excel-406-last-order-per-customer: ok
+checked excel-407-segment-discount-two-step: ok
+checked excel-408-product-search-wildcards: ok
+checked excel-409-most-and-least-expensive: ok
+checked excel-410-order-line-totals: ok
+ALL MATCH
+ Container practice-grader-postgres-1 Running 
+ Container practice-postgres-1 Running 
+ Container practice-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-postgres-1 Healthy 
+ Container practice-tools-run-58ef3f67e850 Creating 
+ Container practice-tools-run-58ef3f67e850 Created 
+checked excel-501-clean-names: ok
+checked excel-502-normalize-emails: ok
+checked excel-503-standardize-phones: ok
+checked excel-504-split-company-code: ok
+checked excel-505-parse-tracking-string: ok
+checked excel-506-amounts-stored-as-text: ok
+checked excel-507-join-tags: ok
+checked excel-508-extract-order-number: ok
+checked excel-509-flag-duplicate-leads: ok
+checked excel-510-contact-card: ok
+ALL MATCH
+=== 5/6 Sync problems to the DB ===
+ Container practice-postgres-1 Running 
+ Container practice-grader-postgres-1 Running 
+ Container practice-grader-postgres-1 Waiting 
+ Container practice-postgres-1 Waiting 
+ Container practice-postgres-1 Healthy 
+ Container practice-grader-postgres-1 Healthy 
+ Container practice-tools-run-5eff210a595e Creating 
+ Container practice-tools-run-5eff210a595e Created 
+validate 462 of 462 problem(s)

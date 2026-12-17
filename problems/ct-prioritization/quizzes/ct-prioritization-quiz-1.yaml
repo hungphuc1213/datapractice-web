@@ -39,15 +39,15 @@ questions:
 - prompt: 'The main value of a weighted decision table is:'
   prompt_vi: 'Giá trị chính của bảng quyết định có trọng số là:'
   options:
-  - Precise decimals
+  - Scores with precise decimals, so the winner is mathematically proven
   - Making criteria and their importance explicit and agreed
-  - Making slides longer
-  - Avoiding decisions
+  - A longer analysis that looks more rigorous to management
+  - It lets the team avoid making the decision themselves
   options_vi:
-  - Số lẻ chính xác
+  - Điểm số có số thập phân chính xác, chứng minh phương án thắng
   - Làm rõ và thống nhất tiêu chí cùng mức quan trọng
-  - Làm slide dài hơn
-  - Tránh ra quyết định
+  - Phân tích dài hơn, trông chặt chẽ hơn với ban lãnh đạo
+  - Giúp cả nhóm khỏi phải tự đưa ra quyết định
   answer: 1
   explanation: Transparency of criteria.
   explanation_vi: Minh bạch tiêu chí.

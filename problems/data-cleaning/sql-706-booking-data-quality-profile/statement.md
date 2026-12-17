@@ -1,4 +1,4 @@
-# Booking Data-Quality Profile
+# Data Quality Profile of Bookings
 
 > Topic: **Data Cleaning in SQL** · Difficulty: **medium** · Dialect: **PostgreSQL**
 

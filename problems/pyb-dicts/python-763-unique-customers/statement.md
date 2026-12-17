@@ -1,4 +1,4 @@
-# Unique customers
+# Count Unique Customers
 
 > Topic: **Dictionaries & Sets** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

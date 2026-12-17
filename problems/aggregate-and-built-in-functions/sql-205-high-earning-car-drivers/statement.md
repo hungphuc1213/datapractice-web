@@ -1,6 +1,6 @@
 # High-Earning Car Drivers (WHERE vs HAVING)
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

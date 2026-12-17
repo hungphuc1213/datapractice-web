@@ -7,14 +7,14 @@ questions:
   prompt_vi: 'Quản lý nhờ: "Em kéo giúp anh số liệu thanh toán nhé." Analyst nên làm rõ điều gì đầu tiên?'
   options:
   - Which decision the numbers will support, and by when
-  - Which chart colours to use
-  - Which SQL editor to use
-  - How many rows to export
+  - Which chart colours and template the report should use
+  - Which SQL editor and database connection to work in
+  - How many rows to export and in which file format
   options_vi:
   - Số liệu sẽ phục vụ quyết định gì, và cần trước khi nào
-  - Dùng màu gì cho biểu đồ
-  - Dùng SQL editor nào
-  - Xuất bao nhiêu dòng
+  - Báo cáo nên dùng màu biểu đồ và template nào
+  - Nên làm trên SQL editor và kết nối database nào
+  - Xuất bao nhiêu dòng và theo định dạng file nào
   answer: 0
   explanation: Starting from the decision tells you which question to answer and which metrics matter.
   explanation_vi: Bắt đầu từ quyết định giúp biết cần trả lời câu hỏi gì và metric nào quan trọng.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: Objective nào được viết theo mẫu "[hành động] thể hiện qua [metric]"?
   options:
   - Make checkout effortless, evidenced by a success rate of at least 98.5% and a median time-to-pay under 20 seconds by end of Q3
-  - Make checkout effortless
-  - Success rate 98.5%
-  - Build a new checkout page
+  - Make checkout effortless and delightful for every customer, on every device we support
+  - Reach a checkout success rate of 98.5% and a median time-to-pay of 20 seconds
+  - Build and launch a new one-page checkout with saved cards by the end of Q3
   options_vi:
   - Giúp thanh toán nhanh gọn, thể hiện qua success rate tối thiểu 98,5% và thời gian thanh toán trung vị dưới 20 giây vào cuối Q3
-  - Giúp thanh toán nhanh gọn
-  - Success rate 98,5%
-  - Xây trang checkout mới
+  - Làm cho thanh toán thật dễ dàng và dễ chịu với mọi khách, trên mọi thiết bị
+  - Đạt tỉ lệ thanh toán thành công 98,5% và thời gian trả tiền trung vị 20 giây
+  - Xây và ra mắt trang thanh toán một bước có lưu thẻ trước cuối Q3
   answer: 0
   explanation: The template joins the intent with measurable evidence, a number and a deadline.
   explanation_vi: Mẫu này kết hợp ý định với bằng chứng đo được, con số và hạn chót.

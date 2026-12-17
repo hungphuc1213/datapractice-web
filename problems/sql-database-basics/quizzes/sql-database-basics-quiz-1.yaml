@@ -1,0 +1,76 @@
+# problems/sql-database-basics/quizzes/sql-database-basics-quiz-1.yaml
+slug: sql-database-basics-quiz-1
+title: Tables, keys & grain
+title_vi: Bảng, khóa & grain
+questions:
+- prompt: In a table `orders`, one row is one order. What is the grain of the table?
+  prompt_vi: Trong bảng `orders`, mỗi dòng là một đơn hàng. Grain của bảng là gì?
+  options:
+  - One customer
+  - One order
+  - One product
+  - One day
+  options_vi:
+  - Một khách hàng
+  - Một đơn hàng
+  - Một sản phẩm
+  - Một ngày
+  answer: 1
+  explanation: 'The grain answers ''what is one row?'': here one order.'
+  explanation_vi: 'Grain trả lời câu hỏi ''mỗi dòng là gì?'': ở đây là một đơn hàng.'
+- prompt: Which column is most likely the primary key of `customers`?
+  prompt_vi: Cột nào nhiều khả năng là primary key của `customers`?
+  options: &id001
+  - full_name
+  - city
+  - customer_id
+  - signup_date
+  options_vi: *id001
+  answer: 2
+  explanation: A primary key is unique and never NULL. Names and cities repeat; ids do not.
+  explanation_vi: Primary key là duy nhất và không NULL. Tên và thành phố có thể trùng; mã thì không.
+- prompt: '`orders.customer_id` points to `customers.customer_id`. What is `orders.customer_id`?'
+  prompt_vi: '`orders.customer_id` trỏ tới `customers.customer_id`. Vậy `orders.customer_id` là gì?'
+  options:
+  - A primary key
+  - A foreign key
+  - An index
+  - A grain
+  options_vi:
+  - Primary key
+  - Foreign key
+  - Index
+  - Grain
+  answer: 1
+  explanation: A column that references the primary key of another table is a foreign key.
+  explanation_vi: Cột tham chiếu tới primary key của bảng khác là foreign key.
+- prompt: One customer has many orders. You JOIN `customers` to `orders`. What happens to the number of rows?
+  prompt_vi: Một khách có nhiều đơn. Bạn JOIN `customers` với `orders`. Số dòng thay đổi thế nào?
+  options:
+  - It stays one row per customer
+  - It becomes one row per order
+  - It becomes one row per product
+  - It is always halved
+  options_vi:
+  - Vẫn mỗi khách một dòng
+  - Thành mỗi đơn một dòng
+  - Thành mỗi sản phẩm một dòng
+  - Luôn giảm một nửa
+  answer: 1
+  explanation: Joining from the '1' side to the 'n' side repeats the customer once per order.
+  explanation_vi: JOIN từ phía '1' sang phía 'n' lặp lại khách theo từng đơn của họ.
+- prompt: Which statement about NULL is true?
+  prompt_vi: Phát biểu nào về NULL là đúng?
+  options:
+  - NULL equals 0
+  - NULL = NULL is true
+  - You test it with IS NULL
+  - COUNT(col) counts NULLs
+  options_vi:
+  - NULL bằng 0
+  - NULL = NULL là đúng
+  - Kiểm tra bằng IS NULL
+  - COUNT(cột) đếm cả NULL
+  answer: 2
+  explanation: 'NULL means unknown: comparisons with it are not true, so use IS NULL. COUNT(col) skips NULL.'
+  explanation_vi: 'NULL nghĩa là không biết: so sánh với nó không đúng, nên dùng IS NULL. COUNT(cột) bỏ qua NULL.'

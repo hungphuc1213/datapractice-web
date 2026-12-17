@@ -1,6 +1,6 @@
-# Trung bình trượt 3 tháng lượt nghe theo thể loại
+# Trung bình trượt 3 tháng của lượt nghe theo thể loại
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

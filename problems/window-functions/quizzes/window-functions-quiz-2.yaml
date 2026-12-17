@@ -36,15 +36,15 @@ questions:
 - prompt: Two releases on the same date get the same running total. Why?
   prompt_vi: Hai bài phát hành cùng ngày có cùng số lũy kế. Vì sao?
   options:
-  - A bug in PostgreSQL
+  - A known bug in PostgreSQL window functions with dates
   - The default RANGE frame includes rows that tie on the ORDER BY value
-  - PARTITION BY is missing
-  - SUM rounds
+  - PARTITION BY is missing, so the total is shared
+  - SUM rounds the values when two dates are equal
   options_vi:
-  - Lỗi của PostgreSQL
+  - Một lỗi đã biết của window function trong PostgreSQL
   - Frame RANGE mặc định gộp các dòng bằng nhau ở giá trị ORDER BY
-  - Thiếu PARTITION BY
-  - SUM làm tròn
+  - Thiếu PARTITION BY nên tổng bị dùng chung
+  - SUM làm tròn giá trị khi hai ngày bằng nhau
   answer: 1
   explanation: Use ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW (and a tie-break) for row-by-row totals.
   explanation_vi: Dùng ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW (và tiêu chí phụ) để lũy kế từng dòng.
@@ -66,15 +66,15 @@ questions:
 - prompt: '`LAST_VALUE(x) OVER (PARTITION BY g ORDER BY y)` keeps returning the current row''s x. Fix?'
   prompt_vi: '`LAST_VALUE(x) OVER (PARTITION BY g ORDER BY y)` cứ trả về x của dòng hiện tại. Sửa thế nào?'
   options:
-  - Add DISTINCT
+  - Add DISTINCT so each group returns a single value
   - Use the frame ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
-  - Remove PARTITION BY
-  - Use GROUP BY
+  - Remove PARTITION BY so the window covers the table
+  - Use GROUP BY g instead of a window function
   options_vi:
-  - Thêm DISTINCT
+  - Thêm DISTINCT để mỗi nhóm trả về một giá trị
   - Dùng frame ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
-  - Bỏ PARTITION BY
-  - Dùng GROUP BY
+  - Bỏ PARTITION BY để cửa sổ phủ cả bảng
+  - Dùng GROUP BY g thay cho window function
   answer: 1
   explanation: The default frame ends at the current row, so its 'last' value is the current row.
   explanation_vi: Frame mặc định kết thúc ở dòng hiện tại nên giá trị 'cuối' chính là dòng hiện tại.

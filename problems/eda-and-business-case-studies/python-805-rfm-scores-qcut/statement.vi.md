@@ -1,10 +1,12 @@
-# Điểm RFM bằng qcut
+# Chấm điểm RFM bằng qcut
 
-> Chủ đề: **Case study phân tích kinh doanh** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Case study kinh doanh: EDA, cohort & RFM** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **Bloomly**, một tiệm hoa trực tuyến (hư cấu) ở Việt Nam bán bó hoa và hộp hoa đăng ký theo tháng. `customers` chứa tài khoản, `orders` các đơn mua và `events` dữ liệu theo dõi website. CRM chấm điểm mọi khách có đơn theo Recency, Frequency và Monetary.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

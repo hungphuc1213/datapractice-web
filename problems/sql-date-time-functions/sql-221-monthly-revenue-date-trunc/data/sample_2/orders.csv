@@ -1,0 +1,168 @@
+order_id,store,channel,ordered_at,delivered_at,status,amount
+1,Harbor Point,in_store,2025-10-05 13:36:05,,completed,120000
+2,Lumora Riverside,in_store,2025-10-06 10:13:07,,cancelled,20000
+3,Lumora Central,delivery,2025-10-06 12:57:16,2025-10-06 14:31:46,completed,15000
+4,Lumora Riverside,in_store,2025-10-06 21:02:20,,cancelled,135000
+5,Brightwater Mall,in_store,2025-10-07 08:49:16,,cancelled,140000
+6,Lumora Central,in_store,2025-10-07 09:01:03,,completed,35000
+7,Lumora Riverside,in_store,2025-10-07 20:47:24,,completed,60000
+8,Brightwater Mall,in_store,2025-10-07 21:11:03,,completed,105000
+9,Brightwater Mall,in_store,2025-10-08 11:48:32,,completed,45000
+10,Harbor Point,delivery,2025-10-08 17:23:04,2025-10-08 17:59:55,completed,145000
+11,Harbor Point,delivery,2025-10-09 17:26:41,2025-10-09 18:46:43,completed,105000
+12,Lumora Riverside,in_store,2025-10-09 18:19:34,,completed,70000
+13,Lumora Riverside,delivery,2025-10-10 10:25:22,2025-10-10 12:10:32,completed,85000
+14,Harbor Point,delivery,2025-10-11 06:26:54,2025-10-11 08:06:35,completed,60000
+15,Brightwater Mall,delivery,2025-10-11 16:25:16,2025-10-11 17:15:19,completed,95000
+16,Lumora Riverside,in_store,2025-10-13 17:49:36,,completed,145000
+17,Harbor Point,in_store,2025-10-14 08:19:13,,completed,25000
+18,Lumora Central,in_store,2025-10-16 17:01:03,,cancelled,45000
+19,Lumora Riverside,delivery,2025-10-16 19:36:36,2025-10-16 21:19:22,completed,125000
+20,Brightwater Mall,in_store,2025-10-17 15:06:20,,completed,115000
+21,Brightwater Mall,delivery,2025-10-20 08:39:21,2025-10-20 09:13:25,completed,115000
+22,Lumora Central,delivery,2025-10-23 16:53:12,2025-10-23 17:59:31,completed,75000
+23,Brightwater Mall,delivery,2025-10-25 15:59:25,,cancelled,40000
+24,Brightwater Mall,delivery,2025-10-25 19:18:57,2025-10-25 19:48:04,completed,20000
+25,Lumora Riverside,in_store,2025-10-27 11:07:21,,completed,85000
+26,Lumora Central,delivery,2025-10-27 14:25:20,2025-10-27 16:04:34,completed,85000
+27,Lumora Central,delivery,2025-10-27 18:54:20,2025-10-27 19:28:56,completed,145000
+28,Brightwater Mall,in_store,2025-10-27 20:43:16,,completed,20000
+29,Brightwater Mall,delivery,2025-10-28 17:03:43,2025-10-28 18:10:13,completed,65000
+30,Lumora Riverside,in_store,2025-10-29 06:38:30,,completed,30000
+31,Lumora Riverside,in_store,2025-10-29 15:54:38,,completed,130000
+32,Brightwater Mall,in_store,2025-10-29 19:49:14,,completed,150000
+33,Lumora Central,in_store,2025-10-30 21:29:36,,completed,20000
+34,Lumora Riverside,in_store,2025-10-31 09:17:31,,completed,130000
+35,Lumora Central,in_store,2025-10-31 19:48:37,,completed,130000
+36,Lumora Riverside,in_store,2025-11-01 16:57:30,,completed,45000
+37,Lumora Central,delivery,2025-11-01 21:13:20,,cancelled,40000
+38,Lumora Central,in_store,2025-11-04 12:21:09,,completed,70000
+39,Brightwater Mall,in_store,2025-11-04 17:00:32,,completed,135000
+40,Harbor Point,in_store,2025-11-05 06:19:32,,completed,80000
+41,Harbor Point,delivery,2025-11-07 16:05:40,,cancelled,145000
+42,Lumora Central,in_store,2025-11-09 08:23:42,,completed,110000
+43,Harbor Point,in_store,2025-11-09 09:22:06,,completed,110000
+44,Lumora Central,delivery,2025-11-09 09:49:43,2025-11-09 10:15:07,completed,90000
+45,Lumora Central,delivery,2025-11-10 07:25:59,2025-11-10 08:25:27,completed,90000
+46,Lumora Central,delivery,2025-11-10 13:32:35,2025-11-10 15:16:52,completed,55000
+47,Lumora Central,delivery,2025-11-11 17:39:02,2025-11-11 18:52:46,completed,110000
+48,Harbor Point,in_store,2025-11-14 08:07:56,,completed,110000
+49,Lumora Central,in_store,2025-11-14 13:45:01,,completed,15000
+50,Brightwater Mall,in_store,2025-11-14 17:58:58,,completed,85000
+51,Lumora Central,delivery,2025-11-15 20:19:46,2025-11-15 21:51:21,completed,130000
+52,Brightwater Mall,in_store,2025-11-16 10:25:07,,completed,145000
+53,Lumora Riverside,in_store,2025-11-16 16:39:39,,completed,30000
+54,Harbor Point,delivery,2025-11-17 07:56:01,2025-11-17 09:33:29,completed,15000
+55,Brightwater Mall,delivery,2025-11-17 15:57:55,2025-11-17 16:22:04,completed,150000
+56,Lumora Central,in_store,2025-11-18 18:44:52,,completed,55000
+57,Lumora Riverside,delivery,2025-11-18 20:40:49,,cancelled,35000
+58,Brightwater Mall,in_store,2025-11-18 21:38:59,,completed,105000
+59,Brightwater Mall,delivery,2025-11-20 09:52:30,2025-11-20 10:34:31,completed,70000
+60,Lumora Central,in_store,2025-11-21 06:44:23,,completed,145000
+61,Lumora Central,in_store,2025-11-21 10:38:54,,completed,50000
+62,Lumora Central,delivery,2025-11-22 10:41:45,2025-11-22 12:02:25,completed,80000
+63,Lumora Central,in_store,2025-11-22 10:46:17,,completed,140000
+64,Harbor Point,delivery,2025-11-23 13:22:09,2025-11-23 14:50:06,completed,20000
+65,Harbor Point,in_store,2025-11-24 22:35:31,,cancelled,115000
+66,Brightwater Mall,delivery,2025-11-25 11:37:42,2025-11-25 13:07:25,completed,150000
+67,Lumora Riverside,in_store,2025-11-26 10:35:21,,completed,120000
+68,Lumora Riverside,in_store,2025-11-27 07:31:20,,completed,135000
+69,Brightwater Mall,in_store,2025-11-27 09:36:02,,completed,70000
+70,Lumora Riverside,in_store,2025-11-27 11:16:15,,completed,75000
+71,Harbor Point,delivery,2025-11-27 15:12:11,2025-11-27 16:53:54,completed,75000
+72,Lumora Riverside,in_store,2025-11-27 18:33:06,,completed,30000
+73,Lumora Riverside,delivery,2025-11-27 19:01:10,2025-11-27 19:36:33,completed,105000
+74,Harbor Point,in_store,2025-11-28 15:01:32,,completed,115000
+75,Brightwater Mall,in_store,2025-11-29 17:55:41,,completed,15000
+76,Brightwater Mall,in_store,2025-11-29 22:24:07,,completed,15000
+77,Lumora Riverside,in_store,2025-11-30 12:42:48,,completed,130000
+78,Brightwater Mall,in_store,2025-11-30 15:35:48,,completed,90000
+79,Lumora Riverside,in_store,2025-12-02 15:10:09,,completed,40000
+80,Lumora Central,in_store,2025-12-03 12:10:33,,cancelled,25000
+81,Harbor Point,in_store,2025-12-03 12:38:55,,completed,115000
+82,Brightwater Mall,in_store,2025-12-04 13:56:14,,completed,125000
+83,Brightwater Mall,in_store,2025-12-04 20:13:39,,completed,115000
+84,Brightwater Mall,delivery,2025-12-05 09:01:42,2025-12-05 10:22:07,completed,80000
+85,Lumora Central,in_store,2025-12-06 08:10:12,,cancelled,65000
+86,Harbor Point,in_store,2025-12-07 11:33:26,,completed,150000
+87,Harbor Point,in_store,2025-12-07 17:24:42,,cancelled,125000
+88,Harbor Point,delivery,2025-12-07 22:11:36,2025-12-07 23:36:21,completed,130000
+89,Brightwater Mall,in_store,2025-12-08 10:22:28,,completed,95000
+90,Brightwater Mall,in_store,2025-12-08 12:34:30,,completed,55000
+91,Lumora Central,in_store,2025-12-09 12:06:10,,completed,95000
+92,Lumora Riverside,in_store,2025-12-11 15:14:17,,cancelled,135000
+93,Harbor Point,in_store,2025-12-11 20:08:43,,completed,105000
+94,Harbor Point,in_store,2025-12-12 10:48:25,,completed,120000
+95,Harbor Point,delivery,2025-12-12 12:09:07,2025-12-12 13:14:09,completed,125000
+96,Brightwater Mall,in_store,2025-12-13 10:26:37,,completed,105000
+97,Harbor Point,delivery,2025-12-13 18:23:48,2025-12-13 19:21:45,completed,20000
+98,Lumora Riverside,in_store,2025-12-14 11:24:12,,completed,95000
+99,Harbor Point,delivery,2025-12-16 08:22:19,,cancelled,20000
+100,Brightwater Mall,in_store,2025-12-16 11:48:18,,completed,95000
+101,Brightwater Mall,in_store,2025-12-16 12:36:44,,completed,85000
+102,Lumora Central,delivery,2025-12-16 20:05:50,2025-12-16 20:27:37,completed,35000
+103,Brightwater Mall,delivery,2025-12-17 08:24:43,2025-12-17 08:47:00,completed,140000
+104,Harbor Point,in_store,2025-12-17 22:20:47,,completed,110000
+105,Brightwater Mall,in_store,2025-12-19 07:35:09,,completed,100000
+106,Lumora Central,in_store,2025-12-19 10:55:56,,completed,125000
+107,Harbor Point,delivery,2025-12-19 10:59:55,2025-12-19 11:25:47,completed,75000
+108,Harbor Point,in_store,2025-12-19 19:49:08,,completed,65000
+109,Lumora Riverside,in_store,2025-12-20 06:48:26,,completed,150000
+110,Harbor Point,delivery,2025-12-20 22:26:37,,cancelled,25000
+111,Lumora Riverside,delivery,2025-12-22 12:33:45,2025-12-22 13:05:02,completed,35000
+112,Lumora Riverside,in_store,2025-12-24 18:58:57,,completed,70000
+113,Brightwater Mall,delivery,2025-12-25 19:10:38,2025-12-25 20:44:08,completed,35000
+114,Harbor Point,in_store,2025-12-26 15:20:01,,completed,90000
+115,Brightwater Mall,in_store,2025-12-28 06:12:30,,completed,65000
+116,Brightwater Mall,delivery,2025-12-28 20:50:31,2025-12-28 21:59:12,completed,90000
+117,Lumora Central,in_store,2025-12-30 07:05:23,,completed,15000
+118,Harbor Point,delivery,2025-12-30 22:26:53,,cancelled,20000
+119,Harbor Point,delivery,2026-01-02 14:51:54,2026-01-02 16:08:37,completed,130000
+120,Lumora Riverside,in_store,2026-01-02 20:00:16,,completed,70000
+121,Lumora Riverside,delivery,2026-01-04 16:29:44,2026-01-04 17:27:44,completed,55000
+122,Harbor Point,delivery,2026-01-06 21:33:12,2026-01-06 22:05:24,completed,35000
+123,Brightwater Mall,in_store,2026-01-07 13:53:38,,completed,25000
+124,Harbor Point,delivery,2026-01-08 18:10:06,2026-01-08 19:22:32,completed,130000
+125,Lumora Riverside,in_store,2026-01-09 13:44:01,,completed,80000
+126,Brightwater Mall,in_store,2026-01-11 18:22:38,,completed,80000
+127,Lumora Riverside,in_store,2026-01-11 19:43:23,,completed,25000
+128,Harbor Point,in_store,2026-01-11 21:19:27,,completed,150000
+129,Brightwater Mall,in_store,2026-01-15 09:44:07,,completed,95000
+130,Lumora Riverside,delivery,2026-01-16 22:43:41,2026-01-16 23:09:17,completed,55000
+131,Brightwater Mall,in_store,2026-01-17 22:42:42,,completed,125000
+132,Brightwater Mall,in_store,2026-01-18 09:59:03,,completed,90000
+133,Harbor Point,in_store,2026-01-18 13:40:30,,completed,150000
+134,Lumora Central,delivery,2026-01-19 08:07:13,,cancelled,100000
+135,Harbor Point,delivery,2026-01-19 19:08:29,,cancelled,85000
+136,Lumora Riverside,in_store,2026-01-21 13:37:03,,cancelled,150000
+137,Harbor Point,delivery,2026-01-21 18:19:55,2026-01-21 18:44:08,completed,65000
+138,Brightwater Mall,delivery,2026-01-21 22:49:24,,cancelled,25000
+139,Brightwater Mall,delivery,2026-01-24 07:33:23,2026-01-24 08:35:59,completed,15000
+140,Harbor Point,in_store,2026-01-25 09:56:59,,completed,15000
+141,Harbor Point,delivery,2026-01-25 12:40:12,2026-01-25 13:30:58,completed,35000
+142,Harbor Point,in_store,2026-01-27 13:16:28,,completed,55000
+143,Lumora Central,delivery,2026-01-28 17:56:13,2026-01-28 19:41:36,completed,75000
+144,Brightwater Mall,in_store,2026-01-30 10:26:07,,completed,95000
+145,Brightwater Mall,in_store,2026-01-31 12:27:18,,completed,150000
+146,Lumora Central,delivery,2026-01-31 13:07:30,2026-01-31 13:56:58,completed,100000
+147,Harbor Point,in_store,2026-02-01 08:03:49,,completed,65000
+148,Lumora Central,in_store,2026-02-02 19:28:57,,cancelled,55000
+149,Lumora Riverside,delivery,2026-02-03 11:07:00,2026-02-03 11:45:08,completed,120000
+150,Brightwater Mall,in_store,2026-02-03 13:21:58,,completed,150000
+151,Harbor Point,delivery,2026-02-03 15:03:27,2026-02-03 15:31:11,completed,35000
+152,Lumora Riverside,in_store,2026-02-03 21:55:38,,cancelled,150000
+153,Lumora Riverside,in_store,2026-02-06 08:03:55,,completed,150000
+154,Lumora Central,delivery,2026-02-06 15:30:36,2026-02-06 16:59:50,completed,110000
+155,Brightwater Mall,in_store,2026-02-06 17:53:26,,completed,25000
+156,Lumora Riverside,in_store,2026-02-07 21:08:55,,completed,140000
+157,Lumora Central,in_store,2026-02-08 07:35:01,,completed,40000
+158,Brightwater Mall,in_store,2026-02-08 16:30:33,,completed,90000
+159,Lumora Riverside,in_store,2026-02-10 21:03:50,,cancelled,80000
+160,Lumora Riverside,delivery,2026-02-10 21:59:15,2026-02-10 23:15:07,completed,75000
+161,Harbor Point,in_store,2026-02-11 11:20:33,,completed,70000
+162,Lumora Riverside,delivery,2026-02-11 13:09:07,2026-02-11 13:55:26,completed,80000
+163,Lumora Central,in_store,2026-02-12 11:30:35,,cancelled,145000
+164,Lumora Central,in_store,2026-02-14 12:34:49,,completed,120000
+165,Lumora Riverside,in_store,2026-02-15 10:37:18,,cancelled,65000
+166,Lumora Central,in_store,2026-02-20 10:06:36,,completed,70000
+167,Lumora Central,delivery,2026-02-20 13:06:45,2026-02-20 14:50:54,completed,130000

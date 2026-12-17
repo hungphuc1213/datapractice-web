@@ -1,10 +1,12 @@
-# Day-Over-Day Change (shift, diff, pct_change)
+# Day-over-Day Change (shift, diff, pct_change)
 
-> Topic: **Working with Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **VoltCharge**, a (fictional) electric-vehicle charging network in Vietnam. `charging_sessions` has one row per charging session and `stations` describes the stations. The daily report compares each day's revenue with the previous day.
+
+This problem only uses the `charging_sessions` table.
 
 ## Data
 

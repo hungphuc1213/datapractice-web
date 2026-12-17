@@ -9,7 +9,7 @@ import { BRAND } from "@/lib/format";
 
 export function Logo({ dark = false, compact = false, className }: { dark?: boolean; compact?: boolean; className?: string }) {
   return (
-    <Link href="/courses" className="flex shrink-0 items-center" aria-label={BRAND}>
+    <Link href="/" className="flex shrink-0 items-center" aria-label={BRAND}>
       {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, no optimisation needed */}
       <img
         src={compact ? "/brand/lydata-logo-v4-compact.svg" : "/brand/lydata-logo-v4.svg"}

@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Award, CalendarDays, Camera, Crown, ImagePlus, Mail, Pencil, Search } from "lucide-react";
+import { Award, CalendarDays, Camera, Crown, ImagePlus, Mail, Pencil, Search, UserRound } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { PageLoading } from "@/components/ui/States";
@@ -154,7 +154,10 @@ export default function ProfilePage() {
                 {user.has_premium && <Crown className="h-5 w-5 shrink-0 text-amber-500" aria-label="Premium" />}
               </h1>
               <p className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-stone-500">
-                <span className="font-medium text-stone-600">@{user.public_name || name}</span>
+                <span className="flex items-center gap-1.5 font-medium text-stone-600" title={t("name.preview")}>
+                  {/* Public name (what other learners see), not a @handle: it can contain spaces and dots */}
+                  <UserRound className="h-4 w-4" aria-hidden="true" /> {user.public_name || name}
+                </span>
                 <span className="flex items-center gap-1.5">
                   <Mail className="h-4 w-4" /> {user.email}
                 </span>

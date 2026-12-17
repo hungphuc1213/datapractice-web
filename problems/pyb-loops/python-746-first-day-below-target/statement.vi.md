@@ -1,4 +1,4 @@
-# Ngày đầu tiên dưới mục tiêu
+# Ngày đầu tiên dưới chỉ tiêu
 
 > Chủ đề: **Vòng lặp** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

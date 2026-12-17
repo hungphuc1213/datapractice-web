@@ -1,4 +1,4 @@
-# Keyword-only flags
+# Keyword-Only Flags
 
 > Topic: **Functions in Depth** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

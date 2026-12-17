@@ -1,0 +1,112 @@
+lead_id,full_name,email,phone,source,city,budget,created_on
+1,"NGUYEN minh ","minh10@yahoo.com ",09094452,Website," Da Nang"," 4000000 ",2026-02-03
+2,vo Khanh,"khanh30@GMAIL.COM ",,Facebook Ads,"Can Tho "," 3700000 ",2026-02-25
+3,"nguyen Nam "," NAM6@GMAIL.COM",+84992066221,,HAI PHONG,1100000,2026-02-21
+4,LE minh,"minh95@Gmail.com ",0975446641,,Ha Noi,,2026-03-07
+5,"  Nguyen thao","thao52@lydemo.edu.vn ",+84978229348,Google Ads,HAI PHONG," 2100000 ",2026-02-10
+6,LE Vy,,,TikTok Ads,ho chi minh," 3300000 ",2026-02-20
+7,"vo  LAN ",lan15@gmail.com,,Website," Da Nang"," 2700000 ",2026-03-09
+8,NGUYEN thao,thao97@outlook.com,8492 741 9181,TikTok Ads,,,2026-03-13
+9,Tran Nam,"nam46@gmail.com ",,TikTok Ads,," ",2026-03-04
+10,"  LE Binh "," BINH2@GMAIL.COM",(094714156,,HAI PHONG,"500,000",2026-02-20
+11,"   Tran Vy",vy41@gmail.com,+849 365 32064,TikTok Ads,Ha Noi," 400000 ",2026-03-05
+12,"Tran dung "," DUNG73@YAHOO.COM",,,,"300,000",2026-02-02
+13,nguyen Quan,"quan11@outlook.com ",(0981026699),Google Ads,Ha Noi,"2,600,000",2026-03-01
+14,Nguyen Quan,"quan67@GMAIL.COM ",,,Ha Noi,400000,2026-02-02
+15,vo Khanh,khanh29@Gmail.com,84999919223,facebook ads,,,2026-02-05
+16,Nguyen Khanh,,0909322500,Referral,ho chi minh,3700000,2026-03-06
+17,"   nguyen CHI ",chi1@outlook.com,,Referral," Da Nang",300000,2026-03-12
+18,LE  Nam,,0952320261,Referral,HAI PHONG," ",2026-02-16
+19,"vo an ",an11@lydemo.edu.vn,8490 647 8125,Google Ads,ho chi minh,600000,2026-02-16
+20,"   NGUYEN Vy","vy3@Gmail.com ","0933 076 014 ",Facebook Ads,ho chi minh," 3300000 ",2026-02-22
+21,"  Tran dung ",dung29@Gmail.com,(0935566850),TikTok Ads,"Can Tho ",,2026-03-13
+22,nguyen Nam,nam69@lydemo.edu.vn,84931123043,facebook ads," Da Nang",,2026-03-13
+23,pham Giang,giang64@outlook.com,(097 125 8088),Facebook Ads,ho chi minh,2900000,2026-02-04
+24,Dang Nam," NAM76@YAHOO.COM",+849 647 79976,Google Ads," Da Nang","2,100,000",2026-02-06
+25,nguyen Nam,nam34@outlook.com,"0936 131 055 ",facebook ads,"Can Tho ","3,900,000 ",2026-02-27
+26,Tran  Giang,giang99@GMAIL.COM,(096 464 2053),facebook ads,"Can Tho ",2000000,2026-03-02
+27,"  Tran CHI ","chi17@yahoo.com ",8494 217 9442,,,400000,2026-03-04
+28,"bui Khanh ",,"0960 438 493 ",Facebook Ads," Da Nang"," 2500000 ",2026-02-03
+29,bui dung," ",84918188565,facebook ads,ho chi minh,"3,700,000 ",2026-02-09
+30,Nguyen an,an72@Gmail.com,+84903555541,Google Ads," Da Nang","3,800,000",2026-03-07
+31,NGUYEN LAN,lan15@gmail.com,"0914069515 ",Website,,"2,800,000 ",2026-02-13
+32,"  NGUYEN Binh","binh28@lydemo.edu.vn ",,facebook ads,ho chi minh,,2026-02-22
+33,Nguyen thao," THAO40@GMAIL.COM","0969 699 369 ",Google Ads,HAI PHONG,"600,000",2026-02-04
+34,Dang CHI,chi73@lydemo.edu.vn,(0913013351),,"Can Tho ",1100000,2026-02-28
+35,"  Tran Giang",giang76@lydemo.edu.vn,+849 064 97425,,HAI PHONG," 3800000 ",2026-02-06
+36,pham Binh," ","0939189117 ",facebook ads,HAI PHONG," ",2026-02-10
+37,Hoang Giang,giang21@GMAIL.COM,(0925120791),Facebook Ads,"Can Tho ",1500000,2026-02-12
+38,"  pham CHI ",chi90@yahoo.com,+849 392 664,facebook ads,"Can Tho ","   ",2026-02-08
+39,bui  Binh,binh32@gmail.com,"0986 633 655 ",Website,HAI PHONG,2400000,2026-02-23
+40,"  Nguyen LAN ",lan28@GMAIL.COM,+84903912794,Website,Ha Noi," 3700000 ",2026-03-04
+41,Nguyen  CHI," ","0932662013 ",Referral,Ha Noi,3900000,2026-02-09
+42,LE  Binh,binh89@gmail.com,(0989882327),Facebook Ads,HAI PHONG,"2,200,000 ",2026-02-14
+43,NGUYEN Vy,vy30@outlook.com,0973 164 530,Facebook Ads,Ha Noi,"800,000 ",2026-02-18
+44,"  Hoang Quan"," QUAN30@LYDEMO.EDU.VN",+849 030 05283,Google Ads," Da Nang",,2026-02-03
+45,Dang Nam,nam26@Gmail.com,,Referral,"Can Tho ","   ",2026-02-15
+46,"Hoang Nam ",,849834046,,ho chi minh,"1,600,000",2026-02-28
+47,"  NGUYEN ha",ha27@gmail.com,"0910 264 097 ",Google Ads,"Can Tho ","4,000,000",2026-02-13
+48,"   bui minh ",,,Referral,HAI PHONG,2300000,2026-03-07
+49,nguyen Khanh,khanh80@yahoo.com,,,ho chi minh," 1100000 ",2026-02-23
+50,Nguyen Giang,giang4@gmail.com,"0938639755 ",facebook ads," Da Nang"," 1100000 ",2026-02-25
+51,"Tran  dung "," DUNG83@OUTLOOK.COM","0908008693 ",Google Ads,"Can Tho ",700000,2026-03-02
+52,"pham  Quan ",quan32@lydemo.edu.vn,84920084493,facebook ads,"Can Tho ",3300000,2026-02-03
+53,LE Nam,nam77@yahoo.com,0939423804,,ho chi minh," 3300000 ",2026-02-27
+54,LE Khanh,khanh40@outlook.com,84999497858,Facebook Ads,HAI PHONG," 3200000 ",2026-02-27
+55,"  Tran phuong",phuong70@lydemo.edu.vn,(094 538 0653),facebook ads," Da Nang","   ",2026-02-22
+56,Nguyen an,an4@lydemo.edu.vn,0916433666,Google Ads,Ha Noi,"500,000 ",2026-02-18
+57,"LE LAN ",lan21@gmail.com,"0923228397 ",Referral," Da Nang",3300000,2026-02-11
+58,nguyen Vy,,0928232218,facebook ads,Ha Noi,300000,2026-03-12
+59,NGUYEN dung,,092940200,Referral,,1200000,2026-02-21
+60,"Dang Quan ","quan51@GMAIL.COM ",,,Ha Noi," 3700000 ",2026-02-28
+61,bui LAN," LAN63@GMAIL.COM",+849 575 68453,Referral,Ha Noi,,2026-02-01
+62,"Nguyen Giang ",giang1@Gmail.com,(0918992972),TikTok Ads,," ",2026-02-11
+63,"  LE minh",minh81@GMAIL.COM,+84992939091,,Ha Noi,"1,800,000",2026-02-25
+64,"  Tran thao "," ",84906635889,Website,HAI PHONG,,2026-03-04
+65,"  pham ha ","  ",+84965737930,Google Ads," Da Nang"," 3200000 ",2026-02-20
+66,NGUYEN Quan,quan60@GMAIL.COM,(0977987644),Website,ho chi minh," 3600000 ",2026-02-22
+67,Hoang Binh,"binh91@gmail.com ",0923 286 201,," Da Nang"," ",2026-02-06
+68,"bui Vy ",vy16@yahoo.com,0996 945 09,Google Ads,ho chi minh,,2026-03-05
+69,"nguyen  dung ",dung8@gmail.com,0951515360,,Ha Noi,1600000,2026-02-05
+70,"  Dang thao ",thao3@outlook.com,+849 479 103,TikTok Ads,," 3300000 ",2026-02-02
+71,"  Dang Nam",nam95@gmail.com,84919318573,TikTok Ads," Da Nang","3,900,000 ",2026-03-05
+72,LE ha,ha28@outlook.com,,TikTok Ads,,"700,000",2026-03-05
+73,"  LE LAN "," LAN99@GMAIL.COM",,Google Ads,,"1,400,000",2026-02-07
+74,Dang minh,minh43@yahoo.com,"0912790224 ",Referral,ho chi minh," ",2026-03-13
+75,"Nguyen dung ",dung99@yahoo.com,+84955118046,Facebook Ads," Da Nang"," 2600000 ",2026-02-17
+76,"   LE phuong ",phuong29@gmail.com,,,Ha Noi,"700,000 ",2026-02-10
+77,"Dang Quan ","quan72@GMAIL.COM ",,TikTok Ads,HAI PHONG,"2,800,000 ",2026-02-18
+78,"vo minh ",minh80@gmail.com,+849565550,Referral," Da Nang",,2026-03-01
+79,Nguyen CHI," CHI23@GMAIL.COM",8499 077 2550,TikTok Ads,"Can Tho ",,2026-02-25
+80,"  Dang Binh"," BINH71@GMAIL.COM",(092646897,TikTok Ads,,2000000,2026-03-11
+81,"pham Binh ",binh89@yahoo.com,+84952252719,Website,Ha Noi," 1800000 ",2026-03-04
+82,"   Hoang Quan",quan47@GMAIL.COM,0953828584,facebook ads,HAI PHONG,,2026-02-24
+83,LE  Quan,"  ",0910 977 259,TikTok Ads,Ha Noi,"3,200,000",2026-03-13
+84,"   Dang Quan",quan19@yahoo.com,+849 853 71223,Website,,,2026-03-03
+85,"  LE phuong","phuong4@outlook.com ",0963672711,Facebook Ads,"Can Tho "," 1900000 ",2026-02-19
+86,"bui Nam ",,"0951 492 671 ",Google Ads,HAI PHONG,"   ",2026-02-08
+87,nguyen Nam,nam99@outlook.com,,Website,HAI PHONG,"1,800,000 ",2026-03-08
+88,"  NGUYEN Quan",quan17@yahoo.com,84930913277,,ho chi minh," 1000000 ",2026-02-22
+89,NGUYEN ha,ha4@yahoo.com,"0955162750 ",Website,"Can Tho ","1,900,000",2026-03-06
+90,LE  Khanh," ",(095951681,TikTok Ads,Ha Noi,"1,100,000",2026-02-09
+91,Hoang Binh," BINH88@GMAIL.COM","0934373967 ",TikTok Ads,Ha Noi,"1,300,000 ",2026-02-18
+92,"  pham Vy","  ",,Website,"Can Tho ",,2026-02-12
+93,"  NGUYEN Binh"," BINH77@GMAIL.COM","0922963236 ",TikTok Ads,ho chi minh,,2026-03-10
+94,"nguyen Vy ",,84971360645,Referral,HAI PHONG,,2026-02-01
+95,vo Binh,binh33@yahoo.com,,Website,"Can Tho ","3,600,000 ",2026-03-05
+96,"  pham Vy ",vy22@yahoo.com,,,HAI PHONG,,2026-02-14
+97,"  Nguyen CHI",,"0952846323 ",,HAI PHONG,3400000,2026-03-13
+98,"vo Quan ",quan58@yahoo.com,84945235004,Website,ho chi minh," 3000000 ",2026-02-04
+99,"NGUYEN ha ",ha95@lydemo.edu.vn,84945833662,,"Can Tho ","2,500,000",2026-02-05
+100,"  Nguyen Binh ",binh63@GMAIL.COM,+849368151,Website,Ha Noi,,2026-02-08
+101,Nguyen  minh,minh13@Gmail.com,0993 636 926,Website,"Can Tho ","3,200,000 ",2026-03-04
+102,"  Tran LAN",lan71@lydemo.edu.vn,84964300039,Website,," ",2026-03-03
+103,"  LE Quan",quan33@Gmail.com,,TikTok Ads,,,2026-02-19
+104,vo Vy,vy2@yahoo.com,84985938393,Facebook Ads,HAI PHONG,,2026-02-21
+105,"  Hoang LAN ","lan68@GMAIL.COM ","0964247825 ",Referral,ho chi minh,3700000,2026-03-06
+106,vo CHI,,09349231,Google Ads,,,2026-02-08
+107,"  nguyen Khanh","khanh2@Gmail.com ",0977722026,facebook ads,ho chi minh,"   ",2026-03-10
+108,bui  Vy,vy62@Gmail.com,"0998669605 ",Facebook Ads," Da Nang",3500000,2026-02-16
+109,pham  Binh,"binh36@GMAIL.COM ","0918 399 218 ",Referral,ho chi minh,"1,100,000 ",2026-02-16
+110,LE Khanh,"  ","0900 578 209 ",Facebook Ads,ho chi minh,"3,300,000",2026-02-28
+111,pham ha,"ha68@Gmail.com ",+84908815746,TikTok Ads,,"   ",2026-03-05

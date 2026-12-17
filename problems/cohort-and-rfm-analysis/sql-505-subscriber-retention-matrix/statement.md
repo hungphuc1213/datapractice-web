@@ -1,4 +1,4 @@
-# Paying Learner Retention Matrix (Month 0-3)
+# Cohort Retention Matrix of Paying Learners (Month 0-3)
 
 > Topic: **Cohort & RFM Analysis** · Difficulty: **medium** · Dialect: **PostgreSQL**
 

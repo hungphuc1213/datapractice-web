@@ -1,10 +1,12 @@
-# Technicians With Electrical Skill
+# Find Technicians With Electrical Skills
 
 > Topic: **Data Cleaning with pandas** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **QuickFix**, a (fictional) home-repair service in Vietnam. Bookings come from the app, the hotline and partner shops, and nobody validated the input. `bookings` has one row per booking and `technicians` lists the repair staff. An urgent electrical job needs a list of technicians who have the skill **electrical**, plus how many skills each has.
+
+This problem only uses the `technicians` table.
 
 ## Data
 

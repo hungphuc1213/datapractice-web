@@ -1,6 +1,6 @@
-# Top 5 mà không sắp xếp toàn bộ
+# Top 5 mà không sắp xếp toàn bộ (heapq)
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

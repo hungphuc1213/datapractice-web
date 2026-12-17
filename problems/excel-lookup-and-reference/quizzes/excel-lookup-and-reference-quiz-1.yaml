@@ -17,15 +17,15 @@ questions:
 - prompt: The name is in column B, the ID in column A. Why can't VLOOKUP find the ID from a name?
   prompt_vi: Tên ở cột B, mã ở cột A. Vì sao VLOOKUP không tìm được mã từ tên?
   options:
-  - VLOOKUP only works on numbers
+  - VLOOKUP only matches numbers, and names are text values
   - VLOOKUP searches the first column of the table and returns columns to its right
-  - VLOOKUP needs sorted data
-  - It can, with column number -1
+  - VLOOKUP needs the table sorted by name to find exact matches
+  - 'It can: use column number -1 to return the column to the left'
   options_vi:
-  - VLOOKUP chỉ chạy với số
+  - VLOOKUP chỉ dò số, mà tên là giá trị chữ
   - VLOOKUP tìm ở cột đầu của bảng và chỉ trả về các cột bên phải nó
-  - VLOOKUP cần dữ liệu đã sắp xếp
-  - Được, với số cột -1
+  - VLOOKUP cần bảng sắp theo tên mới tìm đúng
+  - 'Được: dùng số cột -1 để lấy cột bên trái'
   answer: 1
   explanation: Use XLOOKUP or INDEX/MATCH for a left lookup.
   explanation_vi: Hãy dùng XLOOKUP hoặc INDEX/MATCH để tra cứu sang trái.

@@ -1,0 +1,37 @@
+slug: sql-232-safe-division-with-nullif
+title: Safe Division with NULLIF
+title_vi: Chia an toàn với NULLIF
+type: sql
+difficulty: easy
+tags:
+- nullif
+- division
+- rounding
+dialect: postgres
+timeout_s: 5
+tables:
+  campaigns:
+    campaign: TEXT
+    clicks: INTEGER
+    signups: INTEGER
+    spend: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

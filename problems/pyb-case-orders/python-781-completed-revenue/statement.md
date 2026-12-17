@@ -1,6 +1,6 @@
-# Revenue of completed orders
+# Revenue of Completed Orders
 
-> Topic: **Putting It Together: Order Data Case** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Case Study: Order Data** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

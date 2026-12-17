@@ -1,5 +1,5 @@
 // apps/web/src/components/courses/CourseHub.tsx
-// Course hub (SQL, Python, Excel, Statistics, Python Beginner/Intermediate, KPI, Storytelling): filters (left), topics as expandable lists (center),
+// Course hub (SQL, Python, Excel, Statistics, Python Fundamentals / Intermediate Python, KPI, Storytelling): filters (left), topics as expandable lists (center),
 // practice calendar (right, ≥ 1280px only: UI review 2026-12-07).
 "use client";
 
@@ -59,7 +59,7 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
         setProblems(p);
         // Open the topic from ?topic=, else the first topic that still has unsolved problems.
         const wanted = params.get("topic");
-        const first = t.find((x) => x.slug === wanted) ?? t.find((x) => x.solved_count < x.problem_count) ?? t[0];
+        const first = t.find((x) => x.slug === wanted) ?? t.find((x) => !topicDone(x)) ?? t[0];
         if (first) setOpen(new Set([first.slug]));
       })
       .catch((e: Error) => setError(e.message));
@@ -75,11 +75,15 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
 
   const solved = topics?.reduce((n, t) => n + t.solved_count, 0) ?? 0;
   const accessMode = topics ? courseAccess(topics).mode : null;
-  // Hero CTA: jump to (and open) the first topic that still has unsolved problems.
-  const nextTopic = topics?.find((x) => x.solved_count < x.problem_count) ?? topics?.[0];
+  // Hero CTA: jump to (and open) the first unfinished topic. A theory-only topic (no problems, e.g. KPI 1-3)
+  // counts as finished once its lesson is learned, so the course starts at topic 1 instead of skipping to the
+  // first topic with problems. Everything finished: "Review the course" from topic 1.
+  const firstOpen = topics?.find((x) => !topicDone(x));
+  const nextTopic = firstOpen ?? topics?.[0];
+  const started = solved > 0 || (topics ?? []).some((x) => x.lesson_learned);
   const cta: HeroCta | null = nextTopic
     ? {
-        label: tr(solved > 0 ? "catalog.resume" : "catalog.start"),
+        label: tr(!firstOpen ? "catalog.review" : started ? "catalog.resume" : "catalog.start"),
         sub: nextTopic.title,
         onClick: () => {
           setOpen((o) => new Set(o).add(nextTopic.slug));
@@ -206,7 +210,7 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
                           >
                             <StatusIcon status={p.status} />
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm font-medium text-stone-800 group-hover:text-brand-700">
+                              <span className="line-clamp-2 text-sm font-medium text-stone-800 group-hover:text-brand-700 sm:line-clamp-none sm:block sm:truncate">
                                 {p.title}
                                 {p.bookmarked && (
                                   <Bookmark className="ml-1.5 inline h-3.5 w-3.5 fill-amber-400 text-amber-400" />
@@ -256,4 +260,9 @@ export function CourseHub({ course }: { course: CourseKey }) {
       <ProblemsHub courseKey={course} />
     </Suspense>
   );
+}
+
+/** A topic with problems is done when every problem is solved; a theory-only topic when its lesson is learned. */
+function topicDone(x: { problem_count: number; solved_count: number; has_lesson: boolean; lesson_learned: boolean }): boolean {
+  return x.problem_count > 0 ? x.solved_count >= x.problem_count : !x.has_lesson || x.lesson_learned;
 }

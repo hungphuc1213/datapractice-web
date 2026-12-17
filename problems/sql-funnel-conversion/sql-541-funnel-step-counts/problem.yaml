@@ -1,0 +1,37 @@
+slug: sql-541-funnel-step-counts
+title: Funnel Step Counts
+title_vi: Số người ở từng bước phễu
+type: sql
+difficulty: easy
+tags:
+- funnel
+- count-distinct
+- values
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  events:
+    user_id: INTEGER
+    event_time: TIMESTAMP
+    event: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

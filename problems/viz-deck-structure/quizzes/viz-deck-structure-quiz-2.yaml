@@ -6,15 +6,15 @@ questions:
 - prompt: 'Your audience is the CEO (decision maker, knowledge level 1 on marketing attribution). Best adjustment:'
   prompt_vi: 'Người nghe là CEO (người quyết định, mức hiểu biết 1 về marketing attribution). Điều chỉnh tốt nhất:'
   options:
-  - Use more technical metrics
+  - Use more technical attribution metrics to show rigour
   - Lead with revenue/profit impact and add short notes on complex metrics
-  - Skip the recommendation
-  - Show raw SQL
+  - Skip the recommendation and let the CEO decide alone
+  - Show the raw SQL so the numbers can be traced
   options_vi:
-  - Dùng nhiều chỉ số kỹ thuật hơn
+  - Dùng thêm chỉ số attribution kỹ thuật để thể hiện độ chặt chẽ
   - Dẫn bằng tác động doanh thu/lợi nhuận và thêm ghi chú ngắn cho chỉ số phức tạp
-  - Bỏ đề xuất
-  - Hiện SQL gốc
+  - Bỏ khuyến nghị, để CEO tự quyết
+  - Chiếu SQL gốc để truy được nguồn số liệu
   answer: 1
   explanation: Match metrics and depth to the decision maker.
   explanation_vi: Chọn chỉ số và độ sâu phù hợp người quyết định.

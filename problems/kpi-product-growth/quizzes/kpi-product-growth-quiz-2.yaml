@@ -22,14 +22,14 @@ questions:
   prompt_vi: New = 33.000, Resurrected = 8.000, Churned = 36.000. Quick ratio là bao nhiêu và gợi ý điều gì?
   options:
   - 'About 1.1: growth barely outpaces churn and depends on acquisition'
-  - 'About 2.5: very healthy growth'
-  - 'About 0.5: MAU is shrinking fast'
-  - It cannot be computed
+  - 'About 2.5: growth is very healthy and churn is under control'
+  - 'About 0.5: MAU is shrinking fast despite strong acquisition'
+  - It cannot be computed without the number of retained users
   options_vi:
   - 'Khoảng 1,1: tăng trưởng chỉ nhỉnh hơn churn và phụ thuộc vào acquisition'
-  - 'Khoảng 2,5: tăng trưởng rất khỏe'
-  - 'Khoảng 0,5: MAU đang giảm nhanh'
-  - Không tính được
+  - 'Khoảng 2,5: tăng trưởng rất khỏe, churn đã được kiểm soát'
+  - 'Khoảng 0,5: MAU giảm nhanh dù thu hút user mới mạnh'
+  - Không tính được nếu thiếu số user được giữ chân
   answer: 0
   explanation: (33,000 + 8,000) / 36,000 ≈ 1.14; healthy consumer products are usually above 1.5.
   explanation_vi: (33.000 + 8.000) / 36.000 ≈ 1,14; sản phẩm tiêu dùng khỏe mạnh thường trên 1,5.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: 'Kênh A: lượt cài rẻ, activation 10%. Kênh B: lượt cài đắt gấp đôi, activation 40%. Kênh nào rẻ hơn tính trên mỗi người dùng đã activate?'
   options:
   - Channel B, about half the cost of A per activated user
-  - Channel A
-  - They cost the same
-  - It cannot be compared
+  - Channel A, because each install costs half as much as in B
+  - They cost the same per activated user once installs are counted
+  - They cannot be compared without the revenue per activated user
   options_vi:
   - Kênh B, chi phí khoảng một nửa kênh A trên mỗi người dùng đã activate
-  - Kênh A
-  - Hai kênh như nhau
-  - Không so sánh được
+  - Kênh A, vì mỗi lượt cài chỉ tốn một nửa so với B
+  - Chi phí mỗi user kích hoạt là như nhau khi tính cả lượt cài
+  - Không so được nếu thiếu doanh thu trên mỗi user kích hoạt
   answer: 0
   explanation: 'With install cost c: A = c / 0.10 = 10c; B = 2c / 0.40 = 5c.'
   explanation_vi: 'Với giá mỗi lượt cài là c: A = c / 0,10 = 10c; B = 2c / 0,40 = 5c.'

@@ -4,8 +4,7 @@ title: CASE, text & date functions
 title_vi: CASE, hàm chuỗi & ngày tháng
 questions:
 - prompt: distance = 5. `CASE WHEN distance < 5 THEN 'short' WHEN distance < 10 THEN 'medium' ELSE 'long' END` gives…
-  prompt_vi: distance = 5. `CASE WHEN distance < 5 THEN 'short' WHEN distance < 10 THEN 'medium' ELSE 'long' END`
-    cho ra…
+  prompt_vi: distance = 5. `CASE WHEN distance < 5 THEN 'short' WHEN distance < 10 THEN 'medium' ELSE 'long' END` cho ra…
   options:
   - short
   - medium
@@ -32,10 +31,8 @@ questions:
   - COUNT(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)
   - MAX(status = 'cancelled')
   answer: 1
-  explanation: COUNT counts every non-NULL value, including false and 0, so it returns all rows. SUM of 1/0 counts
-    matches (or COUNT(*) FILTER (WHERE …)).
-  explanation_vi: COUNT đếm mọi giá trị khác NULL, kể cả false và 0, nên ra tổng số dòng. SUM của 1/0 mới đếm đúng
-    (hoặc COUNT(*) FILTER (WHERE …)).
+  explanation: COUNT counts every non-NULL value, including false and 0, so it returns all rows. SUM of 1/0 counts matches (or COUNT(*) FILTER (WHERE …)).
+  explanation_vi: COUNT đếm mọi giá trị khác NULL, kể cả false và 0, nên ra tổng số dòng. SUM của 1/0 mới đếm đúng (hoặc COUNT(*) FILTER (WHERE …)).
 - prompt: '''Hanoi '', ''hanoi'' and ''HANOI'' should be one group. Group by…'
   prompt_vi: '''Hanoi '', ''hanoi'' và ''HANOI'' phải vào một nhóm. Gom theo…'
   options:
@@ -69,15 +66,15 @@ questions:
 - prompt: Why write `SUM(fare) / NULLIF(SUM(distance_km), 0)`?
   prompt_vi: Vì sao viết `SUM(fare) / NULLIF(SUM(distance_km), 0)`?
   options:
-  - To round the result
+  - To round the ratio to two decimals automatically
   - To return NULL instead of a division-by-zero error
-  - To skip NULL fares
-  - To cast to numeric
+  - To skip trips whose fare is NULL before dividing
+  - To cast both sums to numeric so no precision is lost
   options_vi:
-  - Để làm tròn kết quả
+  - Để tự động làm tròn tỉ số tới hai chữ số thập phân
   - Để ra NULL thay vì lỗi chia cho 0
-  - Để bỏ qua fare NULL
-  - Để ép kiểu numeric
+  - Để bỏ qua các chuyến có fare NULL trước khi chia
+  - Để ép hai tổng sang numeric cho khỏi mất độ chính xác
   answer: 1
   explanation: NULLIF(x, 0) turns 0 into NULL, and anything / NULL is NULL.
   explanation_vi: NULLIF(x, 0) biến 0 thành NULL, và mọi số / NULL đều là NULL.

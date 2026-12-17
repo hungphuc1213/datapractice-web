@@ -6,15 +6,15 @@ questions:
 - prompt: Keep only the first booking per guest. Best tool?
   prompt_vi: Chỉ giữ booking đầu tiên của mỗi khách. Công cụ tốt nhất?
   options:
-  - DISTINCT guest_id
+  - SELECT DISTINCT guest_id, booking_id, check_in FROM bookings
   - ROW_NUMBER() OVER (PARTITION BY guest_id ORDER BY check_in, booking_id) = 1
-  - MIN(booking_id)
-  - GROUP BY guest_id with SELECT *
+  - MIN(booking_id) per guest, assuming IDs follow the check-in order
+  - GROUP BY guest_id with SELECT * to keep one row per guest
   options_vi:
-  - DISTINCT guest_id
+  - SELECT DISTINCT guest_id, booking_id, check_in FROM bookings
   - ROW_NUMBER() OVER (PARTITION BY guest_id ORDER BY check_in, booking_id) = 1
-  - MIN(booking_id)
-  - GROUP BY guest_id với SELECT *
+  - MIN(booking_id) theo từng khách, giả sử ID theo thứ tự check-in
+  - GROUP BY guest_id với SELECT * để giữ một dòng mỗi khách
   answer: 1
   explanation: ROW_NUMBER keeps the full row; booking_id breaks ties on the same check-in date.
   explanation_vi: ROW_NUMBER giữ nguyên cả dòng; booking_id phân định khi trùng ngày check-in.
@@ -36,47 +36,45 @@ questions:
 - prompt: Dates '2026-03-01' and '01/03/2026' in one column. Safe approach?
   prompt_vi: Cột có cả '2026-03-01' và '01/03/2026'. Cách an toàn?
   options:
-  - check_in::date for all rows
+  - check_in::date for every row, PostgreSQL detects each format
   - CASE on the pattern (~ regex) then TO_DATE with the matching format
-  - Delete the slash rows
-  - Sort as text
+  - Delete the rows written with slashes and keep the ISO ones
+  - TO_DATE(check_in, 'YYYY-MM-DD') for all rows in one step
   options_vi:
-  - check_in::date cho mọi dòng
+  - check_in::date cho mọi dòng, PostgreSQL tự nhận định dạng
   - CASE theo mẫu (~ regex) rồi TO_DATE với định dạng tương ứng
-  - Xóa các dòng có dấu /
-  - Sắp xếp như chuỗi
+  - Xóa các dòng viết bằng dấu gạch chéo, giữ dạng ISO
+  - TO_DATE(check_in, 'YYYY-MM-DD') cho mọi dòng một lần
   answer: 1
   explanation: Convert each format explicitly; the statement tells whether 01/03 is day/month or month/day.
   explanation_vi: Chuyển từng định dạng một cách tường minh; đề cho biết 01/03 là ngày/tháng hay tháng/ngày.
 - prompt: 'Profile step: which query lists every spelling of status and how often it appears?'
   prompt_vi: 'Bước profile: query nào liệt kê mọi cách viết của status và số lần xuất hiện?'
   options:
-  - SELECT DISTINCT status
+  - SELECT DISTINCT status FROM bookings ORDER BY status
   - SELECT status, COUNT(*) FROM bookings GROUP BY status
-  - SELECT COUNT(status)
-  - SELECT MAX(status)
+  - SELECT COUNT(DISTINCT status) FROM bookings
+  - SELECT status, MAX(booking_id) FROM bookings GROUP BY status
   options_vi:
-  - SELECT DISTINCT status
+  - SELECT DISTINCT status FROM bookings ORDER BY status
   - SELECT status, COUNT(*) FROM bookings GROUP BY status
-  - SELECT COUNT(status)
-  - SELECT MAX(status)
+  - SELECT COUNT(DISTINCT status) FROM bookings
+  - SELECT status, MAX(booking_id) FROM bookings GROUP BY status
   answer: 1
   explanation: DISTINCT lists variants but not how much each one matters.
   explanation_vi: DISTINCT liệt kê biến thể nhưng không cho biết mỗi loại nhiều hay ít.
-- prompt: A guest has NULL name in one booking but 'Nguyen An' in three others. The statement says 'fill from the
-    guest's other bookings'. You…
-  prompt_vi: Một khách bị NULL tên ở một booking nhưng là 'Nguyen An' ở ba booking khác. Đề nói 'điền từ các booking
-    khác của khách'. Bạn…
+- prompt: A guest has NULL name in one booking but 'Nguyen An' in three others. The statement says 'fill from the guest's other bookings'. You…
+  prompt_vi: Một khách bị NULL tên ở một booking nhưng là 'Nguyen An' ở ba booking khác. Đề nói 'điền từ các booking khác của khách'. Bạn…
   options:
-  - COALESCE(guest_name, 'Unknown')
-  - Drop the row
+  - COALESCE(guest_name, 'Unknown') so no name stays empty
+  - Drop the booking, since a row without a name is unreliable
   - Join a per-guest name (e.g. MODE() per guest_id) and COALESCE
-  - Leave NULL
+  - Leave it NULL, because the name cannot be known for sure
   options_vi:
-  - COALESCE(guest_name, 'Unknown')
-  - Bỏ dòng
+  - COALESCE(guest_name, 'Unknown') để không còn tên trống
+  - Bỏ booking đó vì dòng thiếu tên không đáng tin
   - Join tên theo từng khách (ví dụ MODE() theo guest_id) rồi COALESCE
-  - Để NULL
+  - Để NULL vì không thể chắc chắn tên là gì
   answer: 2
   explanation: Fill from related rows of the same entity, as the statement asks.
   explanation_vi: Điền từ các dòng liên quan của cùng đối tượng, đúng như đề yêu cầu.

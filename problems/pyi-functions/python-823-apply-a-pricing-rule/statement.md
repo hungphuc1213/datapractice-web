@@ -1,4 +1,4 @@
-# Apply a pricing rule
+# Apply a Pricing Rule
 
 > Topic: **Functions in Depth** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

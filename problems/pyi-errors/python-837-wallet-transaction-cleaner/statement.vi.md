@@ -1,4 +1,4 @@
-# Làm sạch giao dịch ví
+# Làm sạch giao dịch ví điện tử
 
 > Chủ đề: **Lỗi & kiểm tra dữ liệu** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

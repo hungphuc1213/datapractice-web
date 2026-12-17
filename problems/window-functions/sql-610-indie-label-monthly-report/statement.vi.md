@@ -1,6 +1,6 @@
 # Báo cáo tháng cho nghệ sĩ Indie đã ký hợp đồng
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

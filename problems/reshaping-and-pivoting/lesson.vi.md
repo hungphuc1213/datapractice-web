@@ -1,4 +1,4 @@
-# Pivot table & xoay chiều dữ liệu
+# Pivot table & đổi cấu trúc bảng
 
 Cùng một dữ liệu có thể ở dạng **dài** (mỗi quan sát một dòng) hoặc **rộng** (mỗi đối tượng một dòng, mỗi loại một cột). Phân tích và vẽ biểu đồ thường cần dạng dài; báo cáo và bảng kiểu Excel cần dạng rộng. Reshape là chuyển qua lại giữa hai dạng này.
 

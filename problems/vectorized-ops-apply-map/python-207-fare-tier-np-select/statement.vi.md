@@ -1,10 +1,12 @@
-# Phân hạng giá vé bằng np.select
+# Phân hạng giá vé (np.select)
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Bộ phận giá muốn gắn nhãn mỗi chuyến theo giá vé trung bình mỗi hành khách.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 

@@ -1,4 +1,4 @@
-# Committed Learners (Derived Table)
+# Highly Engaged Learners (Derived Table)
 
 > Topic: **Subqueries & CTEs** · Difficulty: **medium** · Dialect: **PostgreSQL**
 

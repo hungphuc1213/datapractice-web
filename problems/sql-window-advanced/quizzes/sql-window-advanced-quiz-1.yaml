@@ -1,0 +1,79 @@
+# problems/sql-window-advanced/quizzes/sql-window-advanced-quiz-1.yaml
+slug: sql-window-advanced-quiz-1
+title: Frames, percentiles & patterns
+title_vi: Frame, phân vị & các mẫu bài toán
+questions:
+- prompt: 'Days with deliveries: 03-01, 03-02, 03-09. For 03-09, which frame sums only the last 7 calendar days?'
+  prompt_vi: 'Các ngày có giao: 03-01, 03-02, 03-09. Với 03-09, frame nào chỉ cộng 7 ngày lịch gần nhất?'
+  options: &id001
+  - ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+  - RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW
+  - ROWS UNBOUNDED PRECEDING
+  - No frame
+  options_vi: *id001
+  answer: 1
+  explanation: RANGE with an INTERVAL compares dates; ROWS counts rows and would include 03-01 and 03-02.
+  explanation_vi: RANGE với INTERVAL so sánh ngày; ROWS đếm dòng nên sẽ lấy cả 03-01 và 03-02.
+- prompt: Values 10, 20, 20, 30. PERCENT_RANK of 30 (ascending)?
+  prompt_vi: Giá trị 10, 20, 20, 30. PERCENT_RANK của 30 (tăng dần)?
+  options: &id002
+  - '0.75'
+  - '1'
+  - '0.667'
+  - '4'
+  options_vi: *id002
+  answer: 1
+  explanation: (rank − 1) / (n − 1) = (4 − 1) / 3 = 1.
+  explanation_vi: (hạng − 1) / (n − 1) = (4 − 1) / 3 = 1.
+- prompt: Minutes 20, 30, 40, 50. `PERCENTILE_CONT(0.5)`?
+  prompt_vi: Số phút 20, 30, 40, 50. `PERCENTILE_CONT(0.5)`?
+  options: &id003
+  - '30'
+  - '35'
+  - '40'
+  - '37.5'
+  options_vi: *id003
+  answer: 1
+  explanation: 'CONT interpolates between the two middle values: (30 + 40) / 2.'
+  explanation_vi: 'CONT nội suy giữa hai giá trị ở giữa: (30 + 40) / 2.'
+- prompt: In gaps & islands, what stays constant within a run of consecutive days?
+  prompt_vi: Trong gaps & islands, giá trị nào không đổi trong một chuỗi ngày liên tiếp?
+  options: &id004
+  - ROW_NUMBER()
+  - day − ROW_NUMBER()
+  - day + ROW_NUMBER()
+  - COUNT(*)
+  options_vi: *id004
+  answer: 1
+  explanation: Both the day and the row number grow by 1, so their difference stays the same until a gap.
+  explanation_vi: Ngày và số thứ tự cùng tăng 1, nên hiệu của chúng giữ nguyên cho tới khi có khoảng trống.
+- prompt: To keep exactly one latest row per customer even when timestamps tie, use…
+  prompt_vi: Để giữ đúng một dòng mới nhất cho mỗi khách kể cả khi trùng thời điểm, dùng…
+  options:
+  - RANK() = 1
+  - ROW_NUMBER() = 1 with a tie-breaker
+  - JOIN on MAX(updated_at)
+  - DENSE_RANK() = 1
+  options_vi:
+  - RANK() = 1
+  - ROW_NUMBER() = 1 kèm cột phá hòa
+  - JOIN theo MAX(updated_at)
+  - DENSE_RANK() = 1
+  answer: 1
+  explanation: ROW_NUMBER never repeats a number; the others return every tied row.
+  explanation_vi: ROW_NUMBER không bao giờ lặp số; các cách khác trả mọi dòng đồng hạng.
+- prompt: Without a frame, `SUM(x) OVER (ORDER BY revenue DESC)` gives two products with equal revenue…
+  prompt_vi: Không ghi frame, `SUM(x) OVER (ORDER BY revenue DESC)` cho hai sản phẩm bằng doanh thu…
+  options:
+  - different running totals
+  - the same running total
+  - 'NULL'
+  - an error
+  options_vi:
+  - tổng lũy kế khác nhau
+  - cùng một tổng lũy kế
+  - 'NULL'
+  - lỗi
+  answer: 1
+  explanation: 'The default frame is RANGE: peers share the total up to the last of them.'
+  explanation_vi: 'Frame mặc định là RANGE: các peer dùng chung tổng tính đến dòng cuối của nhóm.'

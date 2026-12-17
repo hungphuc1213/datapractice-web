@@ -1,4 +1,4 @@
-# Story Structure
+# Story Structure: SCQA & Pyramid
 
 A story is ideas in the right order. Three structures cover almost every business presentation.
 

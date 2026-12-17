@@ -1,4 +1,4 @@
-# Wallet transaction cleaner
+# Wallet Transaction Cleaner
 
 > Topic: **Errors & Data Validation** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

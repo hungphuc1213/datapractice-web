@@ -29,14 +29,14 @@ questions:
   prompt_vi: Câu hỏi nào là kết quả tốt nhất khi áp dụng 5W1H cho yêu cầu "xem tình hình thanh toán"?
   options:
   - Why did card-payment failures on Android rise from 1.8% to 2.6% in the last 14 days, and which error code and bank explain most of it?
-  - How are payments?
-  - Can you make a payment dashboard?
-  - What is the total payment volume?
+  - How are payments doing this month compared with last month, across all methods?
+  - Can you build a payment dashboard with volume, success rate and failures by bank?
+  - What is the total payment volume and the number of failed payments this quarter?
   options_vi:
   - Vì sao tỷ lệ thanh toán thẻ thất bại trên Android tăng từ 1,8% lên 2,6% trong 14 ngày qua, và mã lỗi, ngân hàng nào giải thích phần lớn mức tăng?
-  - Tình hình thanh toán thế nào?
-  - Làm giúp một dashboard thanh toán được không?
-  - Tổng giá trị thanh toán là bao nhiêu?
+  - Thanh toán tháng này so với tháng trước thế nào, trên mọi phương thức?
+  - Có thể làm dashboard thanh toán gồm volume, tỉ lệ thành công và lỗi theo ngân hàng không?
+  - Tổng giá trị thanh toán và số giao dịch lỗi trong quý này là bao nhiêu?
   answer: 0
   explanation: It states what, who, when, where, why and how to break it down, so it leads directly to a decision.
   explanation_vi: Câu này nêu rõ cái gì, ai, khi nào, ở đâu, vì sao và chia nhỏ thế nào, nên dẫn thẳng tới quyết định.
@@ -44,14 +44,14 @@ questions:
   prompt_vi: 'Mục tiêu: giúp người học mới hình thành thói quen học. Metric nào gần với mục tiêu nhất?'
   options:
   - '% of new learners who study on at least 3 different days in their first 2 weeks'
-  - Total app downloads
-  - Number of marketing emails sent
-  - Number of lessons published
+  - Total app downloads from new learners in their first 2 weeks
+  - Number of reminder emails sent to new learners each week
+  - Number of new lessons published during the learners' first month
   options_vi:
   - '% người học mới học vào ít nhất 3 ngày khác nhau trong 2 tuần đầu'
-  - Tổng lượt tải app
-  - Số email marketing đã gửi
-  - Số bài học đã xuất bản
+  - Tổng lượt tải app của học viên mới trong 2 tuần đầu
+  - Số email nhắc học gửi cho học viên mới mỗi tuần
+  - Số bài học mới đăng trong tháng đầu của học viên
   answer: 0
   explanation: A habit is repeated behaviour over days; downloads, emails and published lessons do not show it.
   explanation_vi: Thói quen là hành vi lặp lại qua nhiều ngày; lượt tải, email và số bài học xuất bản không thể hiện điều đó.
@@ -74,14 +74,14 @@ questions:
   prompt_vi: Metric nào đo kết quả (outcome) thay vì hoạt động?
   options:
   - Repeat purchase rate of customers acquired by the campaign
-  - Number of campaigns launched
-  - Number of posts published
-  - Hours spent in meetings
+  - Number of campaigns launched by the marketing team this quarter
+  - Number of social posts published for the campaign each week
+  - Ad budget spent on the campaign compared with the plan
   options_vi:
   - Tỷ lệ mua lại của khách hàng đến từ chiến dịch
-  - Số chiến dịch đã chạy
-  - Số bài đăng đã xuất bản
-  - Số giờ họp
+  - Số chiến dịch đội marketing triển khai trong quý
+  - Số bài đăng mạng xã hội cho chiến dịch mỗi tuần
+  - Ngân sách quảng cáo đã chi so với kế hoạch
   answer: 0
   explanation: Launching campaigns or publishing posts is work done; repeat purchases show whether the work created value.
   explanation_vi: Chạy chiến dịch hay đăng bài là công việc đã làm; tỷ lệ mua lại cho thấy công việc đó có tạo ra giá trị không.

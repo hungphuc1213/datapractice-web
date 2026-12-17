@@ -66,15 +66,15 @@ questions:
 - prompt: Nationality has 'VN', 'Vietnam', 'viet nam'. The most maintainable fix for many variants is…
   prompt_vi: Nationality có 'VN', 'Vietnam', 'viet nam'. Cách bảo trì tốt nhất khi có nhiều biến thể là…
   options:
-  - Delete the odd rows
+  - WHERE LOWER(nationality) LIKE '%viet%' in every query
   - A mapping table / VALUES list joined on LOWER(TRIM(…))
-  - LIKE '%viet%'
-  - Keep them separate
+  - Delete the rows with unusual spellings before analysis
+  - A long nested REPLACE() in each query that needs it
   options_vi:
-  - Xóa các dòng lạ
+  - WHERE LOWER(nationality) LIKE '%viet%' trong mọi query
   - Bảng mapping / danh sách VALUES join theo LOWER(TRIM(…))
-  - LIKE '%viet%'
-  - Để riêng
+  - Xóa các dòng viết khác thường trước khi phân tích
+  - Một chuỗi REPLACE() lồng nhau trong mỗi query cần dùng
   answer: 1
   explanation: A mapping keeps all variants in one place. LIKE '%viet%' may match unrelated text.
   explanation_vi: Bảng mapping gom mọi biến thể một chỗ. LIKE '%viet%' có thể khớp nhầm.

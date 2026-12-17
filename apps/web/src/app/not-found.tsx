@@ -29,7 +29,7 @@ export default function NotFound() {
             </Link>
           ))}
         </div>
-        <Link href="/courses" className="mt-8 inline-block rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-bold text-white">
+        <Link href="/" className="mt-8 inline-block rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-bold text-white">
           {t("nf.courses")}
         </Link>
       </main>

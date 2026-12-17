@@ -1,6 +1,6 @@
-# Each Track Next to the Catalog Average
+# Each Song's Streams vs the Catalog Average
 
-> Topic: **Master Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

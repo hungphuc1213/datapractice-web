@@ -1,10 +1,12 @@
-# Status Share per Seller
+# Order Status Mix per Seller
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. Trust & safety watches the share of cancelled and returned orders of each seller.
+
+This problem only uses the `orders` table.
 
 ## Data
 

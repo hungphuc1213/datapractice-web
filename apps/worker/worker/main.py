@@ -96,6 +96,7 @@ class WorkerSettings:
     max_jobs = get_settings().worker_concurrency
     job_timeout = get_settings().job_timeout_s
     keep_result = 60
+    poll_delay = 0.1  # pick a new job up within 0.1 s (arq default 0.5 s)
     max_tries = 2  # a crashed job is retried once; grade_sync is idempotent (claim queued only)
     handle_signals = os.name != "nt"  # Windows event loops have no add_signal_handler (Ctrl+C still works)
 

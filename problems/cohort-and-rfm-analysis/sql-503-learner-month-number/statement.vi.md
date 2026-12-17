@@ -1,4 +1,4 @@
-# Số thứ tự tháng của mỗi tháng có trả tiền
+# Số tháng kể từ lần trả tiền đầu (cohort index)
 
 > Chủ đề: **Phân tích Cohort & RFM** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 

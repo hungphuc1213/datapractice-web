@@ -1,4 +1,4 @@
-# Khóa tuần và tháng
+# Tạo khóa tuần và tháng
 
 > Chủ đề: **Ngày giờ & biểu thức chính quy** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

@@ -1,4 +1,4 @@
-# Bỏ sách hết hàng
+# Loại sách hết hàng
 
 > Chủ đề: **List & tuple** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

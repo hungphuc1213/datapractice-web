@@ -1,10 +1,12 @@
 # Acquisition Channel Quality
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. Marketing compares channels on conversion and value, not just signups.
+
+This problem only uses the tables `customers`, `orders`.
 
 ## Data
 

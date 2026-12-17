@@ -6,15 +6,15 @@ questions:
 - prompt: Order amounts have mean 900k and median 300k. This suggests…
   prompt_vi: Giá trị đơn có mean 900k và median 300k. Điều này cho thấy…
   options:
-  - a symmetric distribution
+  - a symmetric distribution where most orders are near the mean
   - a right-skewed distribution with a few very large orders
-  - a data error for sure
-  - the median is wrong
+  - a left-skewed distribution with a few very small orders
+  - a data error for sure, since mean and median must be close
   options_vi:
-  - phân phối đối xứng
+  - phân phối đối xứng, đa số đơn gần giá trị trung bình
   - phân phối lệch phải với vài đơn rất lớn
-  - chắc chắn lỗi dữ liệu
-  - median bị sai
+  - phân phối lệch trái với vài đơn rất nhỏ
+  - chắc chắn dữ liệu lỗi, vì mean và median phải gần nhau
   answer: 1
   explanation: Large values pull the mean up; the median stays robust.
   explanation_vi: Giá trị lớn kéo mean lên; median vẫn ổn định.
@@ -36,15 +36,15 @@ questions:
 - prompt: Correlation between ad spend and revenue is 0.85. You can conclude…
   prompt_vi: Tương quan giữa chi phí quảng cáo và doanh thu là 0.85. Bạn có thể kết luận…
   options:
-  - ads cause revenue
+  - ad spend causes revenue, so doubling ads will double revenue
   - they move together strongly (linearly); causation is not proven
-  - revenue causes ads
-  - nothing
+  - revenue causes ad spend, because richer months buy more ads
+  - 85% of revenue is explained by ads, the rest by other channels
   options_vi:
-  - quảng cáo gây ra doanh thu
+  - chi quảng cáo gây ra doanh thu, tăng gấp đôi quảng cáo sẽ gấp đôi doanh thu
   - chúng biến động cùng chiều mạnh (tuyến tính); chưa chứng minh nhân quả
-  - doanh thu gây ra quảng cáo
-  - không kết luận được gì
+  - doanh thu gây ra chi quảng cáo, vì tháng nhiều tiền thì mua quảng cáo nhiều
+  - 85% doanh thu do quảng cáo, phần còn lại do kênh khác
   answer: 1
   explanation: Correlation ≠ causation; seasonality could drive both.
   explanation_vi: Tương quan ≠ nhân quả; yếu tố mùa vụ có thể tác động cả hai.
@@ -66,15 +66,15 @@ questions:
 - prompt: Should flagged IQR outliers always be deleted?
   prompt_vi: Có nên luôn xóa các điểm ngoại lai theo IQR không?
   options:
-  - 'Yes'
+  - 'Yes: by definition they are errors and distort every statistic'
   - 'No: investigate; they can be real (VIP) or errors, follow the statement'
-  - Only on Mondays
-  - Only if negative
+  - Yes, but only the ones above the upper fence, not below
+  - 'No: replace them with the median so the mean stays stable'
   options_vi:
-  - Có
+  - 'Có: theo định nghĩa chúng là lỗi và làm lệch mọi thống kê'
   - 'Không: cần kiểm tra; có thể là thật (VIP) hoặc lỗi, làm theo đề'
-  - Chỉ vào thứ Hai
-  - Chỉ khi âm
+  - Có, nhưng chỉ những điểm vượt rào trên, không phải rào dưới
+  - 'Không: thay bằng median để giá trị trung bình ổn định'
   answer: 1
   explanation: Flag first, decide with business context.
   explanation_vi: Đánh dấu trước, quyết định dựa trên bối cảnh kinh doanh.

@@ -41,9 +41,15 @@ export default function AboutPage() {
         <section className="mt-12 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-extrabold text-stone-900">{t("about.instructor")}</h2>
           <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
-            <span className="grid h-20 w-20 flex-none place-items-center rounded-full bg-brand-gradient-diag text-2xl font-extrabold text-white" aria-hidden="true">
-              {(NAME || BRAND).charAt(0)}
-            </span>
+            {/* Founder photo (owner request 2026-12-15), cropped square in public/founder.jpg and filled into the circle. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/founder.jpg"
+              alt={NAME || t("about.founder")}
+              width={112}
+              height={112}
+              className="h-28 w-28 flex-none rounded-full object-cover object-[50%_30%] ring-4 ring-brand-100 shadow-sm"
+            />
             <div>
               <p className="text-lg font-bold text-stone-900">{NAME || t("about.founder")}</p>
               <p className="text-sm text-brand-700">{t("about.role")}</p>
@@ -62,7 +68,7 @@ export default function AboutPage() {
         </section>
 
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/courses" className="rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-bold text-white">{t("about.ctaCourses")}</Link>
+          <Link href="/" className="rounded-xl bg-brand-gradient px-5 py-2.5 text-sm font-bold text-white">{t("about.ctaCourses")}</Link>
           <Link href="/pricing" className="rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-bold text-stone-700">{t("about.ctaPricing")}</Link>
         </div>
       </main>

@@ -1,4 +1,4 @@
-# Average of Averages: the Right Way and the Wrong Way
+# Average of Averages: Why the Simple Mean Misleads
 
 > Topic: **Central Tendency** · Difficulty: **hard** · Language: **Python (pandas)**
 

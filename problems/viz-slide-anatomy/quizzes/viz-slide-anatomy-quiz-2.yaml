@@ -6,15 +6,15 @@ questions:
 - prompt: A slide has the tagline 'Sale performance'. What is wrong?
   prompt_vi: Một slide có tagline 'Sale performance'. Sai ở đâu?
   options:
-  - Nothing
+  - Nothing, a short topic title keeps the slide clean
   - It is a topic, not a conclusion with a number
-  - It is too short to fit
-  - It should be in red
+  - It is too short to fill the title area of the slide
+  - It should be in red to grab the audience's attention
   options_vi:
-  - Không sai gì
+  - Không sao, tiêu đề chủ đề ngắn giúp slide gọn
   - Đó là topic, không phải kết luận có số liệu
-  - Quá ngắn
-  - Nên dùng màu đỏ
+  - Quá ngắn, không lấp đầy vùng tiêu đề của slide
+  - Nên tô đỏ để thu hút sự chú ý
   answer: 1
   explanation: The tagline must state the conclusion with data backup.
   explanation_vi: Tagline phải nêu kết luận có số liệu backup.
@@ -36,15 +36,15 @@ questions:
 - prompt: 'A slide holds 4 charts and a 300-word paragraph. First fix:'
   prompt_vi: 'Một slide có 4 biểu đồ và đoạn văn 300 từ. Sửa gì trước:'
   options:
-  - Shrink everything to fit
+  - Shrink every chart and the text so everything still fits
   - Keep the 1–2 charts that prove the tagline, move the rest to the appendix, cut text to ≤100 words
-  - Add more colour
-  - Split the paragraph into two columns
+  - Add more colour so the four charts are easier to tell apart
+  - Split the paragraph into two columns beside the charts
   options_vi:
-  - Thu nhỏ mọi thứ cho vừa
+  - Thu nhỏ mọi biểu đồ và chữ để vẫn vừa slide
   - Giữ 1–2 biểu đồ chứng minh tagline, chuyển phần còn lại sang appendix, cắt chữ còn ≤100 từ
-  - Thêm màu
-  - Chia đoạn văn thành hai cột
+  - Thêm màu để dễ phân biệt bốn biểu đồ
+  - Chia đoạn văn thành hai cột cạnh các biểu đồ
   answer: 1
   explanation: ≤2 charts, ≤100 words; backup goes to the appendix.
   explanation_vi: ≤2 biểu đồ, ≤100 từ; backup để ở appendix.

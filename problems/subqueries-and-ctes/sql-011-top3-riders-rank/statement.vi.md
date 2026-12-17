@@ -1,4 +1,4 @@
-# Top 3 khách theo cước (tính cả đồng hạng)
+# Top 3 khách theo tổng cước (tính cả đồng hạng)
 
 > Chủ đề: **Subquery & CTE** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

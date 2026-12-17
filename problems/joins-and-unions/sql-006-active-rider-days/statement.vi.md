@@ -1,6 +1,6 @@
 # Ngày hoạt động của khách trong tháng 1/2026
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,10 +1,12 @@
-# Menu Sorted for Printing
+# Sort the Menu for Printing
 
-> Topic: **Introduction to pandas** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. The printed menu lists sections alphabetically, the most expensive items first inside each section.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

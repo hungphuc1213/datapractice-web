@@ -1,10 +1,12 @@
 # Orders Above Their Category Average
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. The upsell team looks for delivered orders that are bigger than the average delivered order of their category.
+
+This problem only uses the `orders` table.
 
 ## Data
 

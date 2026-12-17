@@ -1,4 +1,4 @@
-# Bảng tra SKU → giá
+# Bảng tra cứu SKU → giá
 
 > Chủ đề: **Comprehension & cách lặp kiểu Python** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

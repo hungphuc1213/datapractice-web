@@ -36,11 +36,21 @@ export function useEnrollments() {
 
   /** Enroll / leave; returns the new state. Callers make sure the learner is signed in. */
   async function setEnrolled(course: CourseKey, on: boolean): Promise<boolean> {
-    const r = await api.enroll(course, on);
+    // Optimistic (speed, 2026-12-16): the button and counts change at once, the server confirms after.
     const base = cache?.data ?? data ?? { counts: {}, mine: [], recent: [] };
+    const was = base.mine.includes(course);
     const mine = on ? Array.from(new Set([...base.mine, course])) : base.mine.filter((c) => c !== course);
-    publish({ ...base, counts: { ...base.counts, [course]: r.count }, mine }, key);
-    return r.enrolled;
+    const guess = (base.counts[course] ?? 0) + (on === was ? 0 : on ? 1 : -1);
+    publish({ ...base, counts: { ...base.counts, [course]: Math.max(0, guess) }, mine }, key);
+    try {
+      const r = await api.enroll(course, on);
+      const now = cache?.data ?? base;
+      publish({ ...now, counts: { ...now.counts, [course]: r.count } }, key);
+      return r.enrolled;
+    } catch (e) {
+      publish(base, key); // back to the state before the click
+      throw e;
+    }
   }
 
   return {

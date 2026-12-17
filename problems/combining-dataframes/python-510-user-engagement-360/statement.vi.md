@@ -1,10 +1,12 @@
-# Bức tranh tương tác 360 của người dùng
+# Bảng tương tác 360° của người dùng
 
-> Chủ đề: **Nối bảng: merge, join & concat** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Kết hợp bảng: merge, join & concat** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **CineVerse**, một dịch vụ xem phim trực tuyến (hư cấu) ở Đông Nam Á. `users` là thuê bao, `titles` là danh mục nội dung, `watch_sessions` có mỗi phiên xem một dòng và `ratings` chứa đánh giá sao. CRM muốn mỗi thuê bao một dòng, kết hợp hành vi xem và chấm điểm.
+
+Bài này chỉ dùng các bảng `users`, `watch_sessions`, `ratings`.
 
 ## Dữ liệu
 

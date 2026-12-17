@@ -1,4 +1,4 @@
-# Top 2 khóa học mỗi mảng (tính cả đồng hạng)
+# Top 2 khóa học của mỗi mảng (tính cả đồng hạng)
 
 > Chủ đề: **Subquery & CTE** · Độ khó: **khó** · Dialect: **PostgreSQL**
 

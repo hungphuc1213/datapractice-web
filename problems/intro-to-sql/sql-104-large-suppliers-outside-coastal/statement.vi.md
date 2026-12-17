@@ -1,6 +1,6 @@
 # Nhà cung cấp lớn ngoài vùng Coastal
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

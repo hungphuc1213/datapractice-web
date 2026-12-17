@@ -36,45 +36,45 @@ questions:
 - prompt: 'Users who never watched anything, using merge:'
   prompt_vi: 'User chưa từng xem gì, dùng merge:'
   options:
-  - users.merge(sessions, how='inner')
+  - users.merge(sessions, how='inner') then keep rows with no minutes
   - users.merge(sessions, how='left', indicator=True) then _merge == 'left_only'
-  - sessions.merge(users, how='left')
-  - users.merge(sessions, how='cross')
+  - sessions.merge(users, how='left', indicator=True), keep 'left_only'
+  - users.merge(sessions, how='outer') then drop rows with NaN user_id
   options_vi:
-  - users.merge(sessions, how='inner')
+  - users.merge(sessions, how='inner') rồi giữ dòng không có phút xem
   - users.merge(sessions, how='left', indicator=True) rồi _merge == 'left_only'
-  - sessions.merge(users, how='left')
-  - users.merge(sessions, how='cross')
+  - sessions.merge(users, how='left', indicator=True), giữ 'left_only'
+  - users.merge(sessions, how='outer') rồi bỏ dòng có user_id NaN
   answer: 1
   explanation: left_only rows exist only in users.
   explanation_vi: Dòng left_only chỉ có trong users.
 - prompt: Ratings and watch time both have (user_id, title_id). Merging on user_id only…
   prompt_vi: Ratings và watch time đều có (user_id, title_id). Merge chỉ theo user_id thì…
   options:
-  - works the same
+  - gives the same result, because title_id is matched automatically
   - pairs each rating with every title the user watched (row explosion)
-  - raises an error
-  - drops duplicates
+  - raises an error since two key columns share the same name
+  - keeps only the first title per user and drops the other sessions
   options_vi:
-  - vẫn như nhau
+  - cho kết quả như nhau, vì title_id được tự động ghép
   - ghép mỗi rating với mọi title user đã xem (phình dòng)
-  - báo lỗi
-  - tự bỏ trùng
+  - báo lỗi vì hai cột khóa trùng tên
+  - chỉ giữ tựa đầu tiên của mỗi user và bỏ các phiên khác
   answer: 1
   explanation: Use on=['user_id', 'title_id'] when the relationship is per user and title.
   explanation_vi: Dùng on=['user_id', 'title_id'] khi quan hệ là theo user và title.
 - prompt: user_id is int in one table and string in the other. The merge…
   prompt_vi: user_id là int ở bảng này và string ở bảng kia. Phép merge…
   options:
-  - matches normally
+  - matches normally, because pandas casts both keys to string
   - 'finds no matches (or errors): convert dtypes first'
-  - converts automatically
-  - sorts by key
+  - matches normally, because pandas casts both keys to int
+  - sorts the result by key and then matches the rows
   options_vi:
-  - khớp bình thường
+  - ghép bình thường, vì pandas tự đổi cả hai khóa sang string
   - 'không khớp dòng nào (hoặc lỗi): phải đổi kiểu trước'
-  - tự động chuyển kiểu
-  - sắp xếp theo khóa
+  - ghép bình thường, vì pandas tự đổi cả hai khóa sang int
+  - sắp xếp theo khóa rồi mới ghép các dòng
   answer: 1
   explanation: 1 and '1' are different values; align dtypes with astype.
   explanation_vi: 1 và '1' là hai giá trị khác nhau; thống nhất kiểu bằng astype.

@@ -1,6 +1,6 @@
-# Ai mời ai?
+# Cặp giới thiệu: ai mời ai
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

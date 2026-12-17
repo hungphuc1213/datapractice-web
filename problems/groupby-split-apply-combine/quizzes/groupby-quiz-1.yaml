@@ -6,19 +6,18 @@ questions:
 - prompt: Which gives a DataFrame with columns seller and revenue?
   prompt_vi: Câu nào cho DataFrame có cột seller và revenue?
   options:
-  - df.groupby('seller').amount.sum()
+  - df.groupby('seller').amount.sum().rename('revenue')
   - df.groupby('seller', as_index=False).agg(revenue=('amount', 'sum'))
-  - df.groupby('amount').seller.sum()
-  - df.sum('seller')
+  - df.groupby('seller').agg(revenue=('amount', 'sum'))
+  - df.groupby('seller', as_index=False).amount.sum()
   options_vi:
-  - df.groupby('seller').amount.sum()
+  - df.groupby('seller').amount.sum().rename('revenue')
   - df.groupby('seller', as_index=False).agg(revenue=('amount', 'sum'))
-  - df.groupby('amount').seller.sum()
-  - df.sum('seller')
+  - df.groupby('seller').agg(revenue=('amount', 'sum'))
+  - df.groupby('seller', as_index=False).amount.sum()
   answer: 1
   explanation: Named aggregation + as_index=False gives clean columns. Option 1 returns a Series indexed by seller.
-  explanation_vi: Named aggregation + as_index=False cho các cột gọn gàng. Phương án 1 trả về Series có index là
-    seller.
+  explanation_vi: Named aggregation + as_index=False cho các cột gọn gàng. Phương án 1 trả về Series có index là seller.
 - prompt: Seller S1 has 3 orders, only 1 with a voucher. `groupby('seller').voucher.count()` for S1 is…
   prompt_vi: Seller S1 có 3 đơn, chỉ 1 đơn có voucher. `groupby('seller').voucher.count()` của S1 là…
   options:
@@ -67,15 +66,15 @@ questions:
 - prompt: '`df.groupby([''category'',''month'']).amount.sum().unstack(fill_value=0)` produces…'
   prompt_vi: '`df.groupby([''category'',''month'']).amount.sum().unstack(fill_value=0)` tạo ra…'
   options:
-  - a long table
+  - a long table with one row per category and month
   - a category × month grid with 0 for empty cells
-  - a Series
-  - an error
+  - a month × category grid with NaN for empty cells
+  - a Series indexed by category with months as values
   options_vi:
-  - bảng dạng dài
+  - một bảng dài, mỗi dòng là một cặp category và month
   - lưới category × month với 0 ở ô trống
-  - một Series
-  - lỗi
+  - một lưới month × category với NaN ở ô trống
+  - một Series có index là category, giá trị là month
   answer: 1
   explanation: unstack moves month into columns, like a pivot table.
   explanation_vi: unstack chuyển month thành cột, giống pivot table.

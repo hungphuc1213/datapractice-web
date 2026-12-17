@@ -1,4 +1,4 @@
-# Kiểm tra sức khỏe danh mục
+# Kiểm tra chất lượng dữ liệu danh mục
 
 > Chủ đề: **Comprehension & cách lặp kiểu Python** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

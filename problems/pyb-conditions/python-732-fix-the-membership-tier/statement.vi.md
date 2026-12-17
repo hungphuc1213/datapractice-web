@@ -1,4 +1,4 @@
-# Sửa lỗi hạng thành viên
+# Sửa lỗi xếp hạng thành viên
 
 > Chủ đề: **Điều kiện & logic** · Độ khó: **dễ** · Dạng bài: **Sửa lỗi** · Ngôn ngữ: **Python**
 

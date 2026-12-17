@@ -1,0 +1,87 @@
+# problems/sql-funnel-conversion/quizzes/sql-funnel-conversion-quiz-1.yaml
+slug: sql-funnel-conversion-quiz-1
+title: Funnels
+title_vi: Phễu chuyển đổi
+questions:
+- prompt: A user viewed products 5 times. How many times does the user count at the view_product step?
+  prompt_vi: Một người xem sản phẩm 5 lần. Người đó được tính bao nhiêu lần ở bước view_product?
+  options:
+  - '5'
+  - '1'
+  - '0'
+  - Depends on the day
+  options_vi:
+  - '5'
+  - '1'
+  - '0'
+  - Tùy ngày
+  answer: 1
+  explanation: Funnels count distinct users per step.
+  explanation_vi: Funnel đếm người dùng khác nhau ở mỗi bước.
+- prompt: Step conversion of add_to_cart =
+  prompt_vi: Step conversion của add_to_cart =
+  options:
+  - cart users / visit users
+  - cart users / view users
+  - view users / cart users
+  - purchases / carts
+  options_vi:
+  - người thêm giỏ / người visit
+  - người thêm giỏ / người xem sản phẩm
+  - người xem / người thêm giỏ
+  - số mua / số giỏ
+  answer: 1
+  explanation: Step conversion divides by the previous step; overall conversion divides by the first step.
+  explanation_vi: Step conversion chia cho bước ngay trước; overall conversion chia cho bước đầu.
+- prompt: In an ordered funnel, a user added to cart before any product view. Is the cart counted?
+  prompt_vi: Trong funnel có thứ tự, một người thêm giỏ trước khi xem sản phẩm. Lượt thêm giỏ có được tính?
+  options:
+  - 'Yes'
+  - 'No'
+  - Only if they purchased
+  - Only on weekends
+  options_vi:
+  - Có
+  - Không
+  - Chỉ khi họ mua
+  - Chỉ cuối tuần
+  answer: 1
+  explanation: An ordered funnel requires each step after the previous one.
+  explanation_vi: Funnel có thứ tự đòi hỏi mỗi bước diễn ra sau bước trước.
+- prompt: A daily chart must show days without purchases. Which builds the list of days?
+  prompt_vi: Biểu đồ theo ngày phải có cả ngày không có đơn mua. Cái gì tạo danh sách ngày?
+  options: &id001
+  - GROUP BY event_time::date
+  - generate_series(start, stop, INTERVAL '1 day')
+  - DISTINCT event_time
+  - LIMIT 14
+  options_vi: *id001
+  answer: 1
+  explanation: generate_series creates the calendar; LEFT JOIN the events to it.
+  explanation_vi: generate_series tạo dãy ngày; rồi LEFT JOIN sự kiện vào.
+- prompt: Signed up on 2026-02-02. Which purchase is within the first 7 days?
+  prompt_vi: Đăng ký ngày 2026-02-02. Lần mua nào nằm trong 7 ngày đầu?
+  options: &id002
+  - 2026-02-09 00:00
+  - 2026-02-08 23:30
+  - 2026-02-10 08:00
+  - 2026-02-09 12:00
+  options_vi: *id002
+  answer: 1
+  explanation: Within 7 days = before signup_date + 7 = 2026-02-09 00:00.
+  explanation_vi: Trong 7 ngày = trước signup_date + 7 = 2026-02-09 00:00.
+- prompt: Why report the median time to convert rather than the mean?
+  prompt_vi: Vì sao báo cáo trung vị thời gian chuyển đổi thay vì trung bình?
+  options:
+  - The median is always larger
+  - A few very slow buyers pull the mean up
+  - The mean cannot be computed in SQL
+  - The median ignores NULL
+  options_vi:
+  - Trung vị luôn lớn hơn
+  - Vài người mua rất chậm kéo trung bình lên
+  - SQL không tính được trung bình
+  - Trung vị bỏ qua NULL
+  answer: 1
+  explanation: Time to convert is right-skewed; the median describes the typical buyer.
+  explanation_vi: Thời gian chuyển đổi lệch phải; trung vị mô tả người mua điển hình.

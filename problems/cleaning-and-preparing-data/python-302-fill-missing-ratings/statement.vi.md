@@ -1,10 +1,12 @@
-# Điền đánh giá bị thiếu bằng trung vị
+# Điền rating bị thiếu bằng median
 
 > Chủ đề: **Làm sạch dữ liệu với pandas** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **QuickFix**, một dịch vụ sửa chữa tại nhà (hư cấu) ở Việt Nam. Lượt đặt đến từ app, tổng đài và cửa hàng đối tác, và không ai kiểm tra dữ liệu đầu vào. `bookings` có mỗi lượt đặt một dòng và `technicians` liệt kê đội thợ. Dashboard chất lượng không thể hiện đánh giá trống. Đánh giá bị thiếu được điền bằng trung vị của các đánh giá đã có, và được đánh dấu.
+
+Bài này chỉ dùng bảng `bookings`.
 
 ## Dữ liệu
 

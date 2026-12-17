@@ -39,15 +39,15 @@ questions:
 - prompt: B2 holds =SUMIFS(sales!H2:H31,sales!C2:C31,$A2). What happens when you fill it down to B3?
   prompt_vi: B2 chứa =SUMIFS(sales!H2:H31,sales!C2:C31,$A2). Chuyện gì xảy ra khi kéo xuống B3?
   options:
-  - Nothing changes
+  - Nothing changes, because the sheet name locks the ranges
   - The ranges become H3:H32 and C3:C32, missing row 2
-  - Only $A2 changes to $A3
-  - 'Excel shows #REF!'
+  - Only $A2 changes to $A3, the sales ranges stay fixed
+  - 'Excel shows #REF! because the ranges move off the sheet'
   options_vi:
-  - Không có gì thay đổi
+  - Không đổi gì, vì tên sheet đã khóa các vùng
   - Các vùng thành H3:H32 và C3:C32, bỏ sót dòng 2
-  - Chỉ $A2 đổi thành $A3
-  - 'Excel hiện #REF!'
+  - Chỉ $A2 đổi thành $A3, các vùng sales giữ nguyên
+  - 'Excel báo #REF! vì vùng bị dời ra ngoài sheet'
   answer: 1
   explanation: Relative ranges slide with the formula. Data ranges in a report must be absolute ($H$2:$H$31).
   explanation_vi: Vùng tương đối trượt theo công thức. Vùng dữ liệu trong báo cáo phải tuyệt đối ($H$2:$H$31).

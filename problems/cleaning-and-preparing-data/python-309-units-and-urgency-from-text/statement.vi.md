@@ -1,10 +1,12 @@
-# Số thiết bị và mức khẩn cấp từ mô tả dịch vụ
+# Tách số thiết bị và mức khẩn cấp từ mô tả dịch vụ
 
 > Chủ đề: **Làm sạch dữ liệu với pandas** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **QuickFix**, một dịch vụ sửa chữa tại nhà (hư cấu) ở Việt Nam. Lượt đặt đến từ app, tổng đài và cửa hàng đối tác, và không ai kiểm tra dữ liệu đầu vào. `bookings` có mỗi lượt đặt một dòng và `technicians` liệt kê đội thợ. Mô tả dịch vụ ẩn chứa hai thông tin hữu ích: số thiết bị được phục vụ và việc có khẩn cấp không.
+
+Bài này chỉ dùng bảng `bookings`.
 
 ## Dữ liệu
 

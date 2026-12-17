@@ -1,0 +1,35 @@
+# problems/pbi-case-study/quizzes/pbi-case-study-quiz-1.yaml
+slug: pbi-case-study-quiz-1
+title: 'Sharing and the case study'
+title_vi: 'Chia sẻ và case study'
+questions:
+- prompt: You send your .pbix file to a colleague, who gets errors on Refresh. What is the usual cause?
+  prompt_vi: Bạn gửi file .pbix cho đồng nghiệp và họ bị lỗi khi Refresh. Nguyên nhân thường gặp là gì?
+  options:
+  - The paths to the source CSV / Excel files point to your computer
+  - A .pbix file cannot be opened on another computer
+  - Measures are deleted when the file is copied
+  - Refresh needs Power BI Service
+  options_vi:
+  - Đường dẫn tới file CSV / Excel nguồn đang trỏ về máy của bạn
+  - File .pbix không mở được trên máy khác
+  - Measure bị xóa khi copy file
+  - Refresh bắt buộc phải có Power BI Service
+  answer: 0
+  explanation: Fix them with Transform data → Data source settings → Change Source.
+  explanation_vi: Sửa bằng Transform data → Data source settings → Change Source.
+- prompt: The AOV card of the case study divides the completed revenue by every order of 2025. What happens?
+  prompt_vi: Card AOV trong case study lấy doanh thu đơn hoàn tất chia cho mọi đơn của 2025. Điều gì xảy ra?
+  options:
+  - The AOV is understated, because cancelled and returned orders are counted in the denominator only
+  - The AOV is overstated
+  - The AOV is right, statuses do not matter
+  - The card shows an error
+  options_vi:
+  - AOV thấp hơn thực tế, vì đơn hủy và đơn trả hàng chỉ được tính ở mẫu số
+  - AOV cao hơn thực tế
+  - AOV vẫn đúng, status không ảnh hưởng
+  - Card báo lỗi
+  answer: 0
+  explanation: Numerator and denominator must count the same orders.
+  explanation_vi: Tử số và mẫu số phải tính trên cùng một tập đơn.

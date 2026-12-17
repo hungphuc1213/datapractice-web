@@ -1,10 +1,12 @@
-# Các cột cho bảng menu
+# Chọn cột cho bảng menu
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Nhóm thiết kế đang in bảng menu mới và chỉ cần ba cột với tên dễ hiểu hơn.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

@@ -1,0 +1,8 @@
+# problems/pbi-visualization/topic.yaml
+slug: pbi-visualization
+title: Visualization
+order: 1205
+course: pbi
+description: Choose the right visual, slicers and interactions, formatting and the layout of a one-page dashboard.
+title_vi: Trực quan hóa dữ liệu
+description_vi: Chọn đúng visual, slicer và tương tác, định dạng và bố cục một trang dashboard.

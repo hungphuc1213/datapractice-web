@@ -1,4 +1,4 @@
-# Putting It Together: Order Data Case
+# Case Study: Order Data
 
 Real data arrives as a list of records: one dict per order. In this case you combine everything from the course — strings, conditions, loops, lists, dicts and functions — on 30-45 orders of NestNow, a homeware shop.
 

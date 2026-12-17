@@ -1,16 +1,16 @@
 // apps/web/src/app/settings/page.tsx
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Crown, KeyRound, Palette, UserRound } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
+import { PlanStatus } from "@/components/profile/PlanStatus";
 import { ErrorBox, PageLoading, Spinner } from "@/components/ui/States";
 import { api, ApiError } from "@/lib/api/client";
 import { useI18n, type Lang } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
-import { publicName, formatDate } from "@/lib/format";
+import { publicName } from "@/lib/format";
 import { setCachedUser, useAuth } from "@/lib/useUser";
 
 function Card({ icon: Icon, title, children }: { icon: typeof UserRound; title: string; children: React.ReactNode }) {
@@ -213,22 +213,7 @@ export default function SettingsPage() {
         </Card>
 
         <Card icon={Crown} title={t("settings.plan")}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm text-stone-700">
-              <b>{t(user.has_premium ? "user.plan.premium" : "user.plan.free")}</b>
-              {user.has_premium && user.plan === "premium" && (
-                <span className="ml-2 text-stone-500">
-                  {t("settings.premiumUntil")}{" "}
-                  {user.premium_until ? formatDate(user.premium_until) : t("settings.noExpiry")}
-                </span>
-              )}
-            </div>
-            {!user.has_premium && (
-              <Link href="/pricing" className="rounded-lg bg-brand-gradient px-4 py-2 text-sm font-semibold text-white">
-                {t("user.upgrade")}
-              </Link>
-            )}
-          </div>
+          <PlanStatus user={user} lang={lang} />
         </Card>
       </main>
     </>

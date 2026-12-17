@@ -66,15 +66,15 @@ questions:
 - prompt: 'Asked a question you cannot answer in the meeting:'
   prompt_vi: 'Được hỏi một câu không trả lời được trong buổi họp:'
   options:
-  - Guess confidently
+  - Guess confidently so the meeting keeps its momentum
   - Admit it and promise a follow-up with a date
-  - Change the topic
-  - Blame the data team
+  - Change the topic and come back to it if they insist
+  - Say the data team owns that number, not you
   options_vi:
-  - Đoán một cách tự tin
+  - Đoán thật tự tin để buổi họp không bị chững
   - Thừa nhận và hứa cập nhật kèm thời hạn
-  - Đổi chủ đề
-  - Đổ lỗi cho team dữ liệu
+  - Chuyển chủ đề, nếu họ hỏi lại thì quay lại sau
+  - Nói rằng số đó thuộc team dữ liệu, không phải bạn
   answer: 1
   explanation: 'The correct answer is: Admit it and promise a follow-up with a date.'
   explanation_vi: 'Đáp án đúng: Thừa nhận và hứa cập nhật kèm thời hạn.'

@@ -1,4 +1,4 @@
-# Month-over-Month Revenue per Track
+# MoM Revenue Growth by Track
 
 > Topic: **Subqueries & CTEs** · Difficulty: **hard** · Dialect: **PostgreSQL**
 

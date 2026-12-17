@@ -1,4 +1,4 @@
-# Prices with VAT, in one line
+# Prices With VAT in One Line
 
 > Topic: **Comprehensions & Pythonic Iteration** · Difficulty: **easy** · Exercise: **Refactor** · Language: **Python**
 

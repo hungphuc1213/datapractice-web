@@ -18,14 +18,14 @@ questions:
   prompt_vi: Khi nào nên dùng bar ngang thay vì column?
   options:
   - When category names are long or there are many categories
-  - When the x-axis is time
-  - When showing a single total
-  - Never
+  - When the x-axis is time, such as months or weeks
+  - When showing a single total for one category
+  - 'Never: columns are always easier to compare'
   options_vi:
   - Khi tên nhóm dài hoặc có nhiều nhóm
-  - Khi trục x là thời gian
-  - Khi thể hiện một tổng duy nhất
-  - Không bao giờ
+  - Khi trục x là thời gian, như tháng hoặc tuần
+  - Khi chỉ hiển thị một tổng cho một nhóm
+  - 'Không bao giờ: cột luôn dễ so sánh hơn'
   answer: 0
   explanation: Horizontal bars keep long labels readable and are easy to rank.
   explanation_vi: Bar ngang giữ nhãn dài dễ đọc và dễ xếp hạng.

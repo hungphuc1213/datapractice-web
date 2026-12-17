@@ -1,4 +1,4 @@
-# A readable repr
+# A Readable __repr__
 
 > Topic: **Classes & Objects** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

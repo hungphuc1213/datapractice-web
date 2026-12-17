@@ -1,0 +1,5 @@
+-- Bug: divides by the number of customers
+-- Bug (vi): Chia cho số khách hàng
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+AOV = DIVIDE ( [Total Revenue], DISTINCTCOUNT ( fact_orders[customer_id] ) )

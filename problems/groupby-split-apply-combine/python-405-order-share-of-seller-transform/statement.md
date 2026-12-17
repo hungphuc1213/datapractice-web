@@ -1,10 +1,12 @@
 # Each Order's Share of Its Seller (transform)
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. To spot one-off big orders, analysts compare each delivered order with the total delivered amount of its seller.
+
+This problem only uses the `orders` table.
 
 ## Data
 

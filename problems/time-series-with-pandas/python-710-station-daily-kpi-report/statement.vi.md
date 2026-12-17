@@ -1,6 +1,6 @@
 # Báo cáo KPI hằng ngày của trạm
 
-> Chủ đề: **Xử lý ngày tháng & chuỗi thời gian** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Ngày giờ & chuỗi thời gian** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 

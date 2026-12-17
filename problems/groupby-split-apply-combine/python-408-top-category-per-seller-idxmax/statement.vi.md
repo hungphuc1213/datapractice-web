@@ -1,6 +1,6 @@
-# Ngành hàng chủ lực của từng người bán
+# Ngành hàng bán chạy nhất của từng người bán (idxmax)
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 

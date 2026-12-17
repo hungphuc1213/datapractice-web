@@ -1,4 +1,4 @@
-# Cấu trúc câu chuyện
+# Cấu trúc câu chuyện: SCQA & Pyramid
 
 Câu chuyện là các ý được sắp đúng thứ tự. Ba cấu trúc sau bao quát gần như mọi bài trình bày kinh doanh.
 

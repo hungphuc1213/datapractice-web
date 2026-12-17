@@ -1,6 +1,6 @@
 # Doanh thu theo tháng
 
-> Chủ đề: **Tổng hợp: case dữ liệu đơn hàng** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Case study: dữ liệu đơn hàng** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

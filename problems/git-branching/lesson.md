@@ -1,4 +1,4 @@
-# Branches
+# Working with Branches
 
 A branch lets you work on a change without disturbing anyone else: a new dashboard, an experiment with a metric definition, a bug fix. In git a branch is cheap, so professional teams create one for every piece of work and merge it back when it is reviewed.
 

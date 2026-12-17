@@ -1,4 +1,4 @@
-# Xếp loại KPI
+# Xếp loại mức đạt KPI
 
 > Chủ đề: **Điều kiện & logic** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

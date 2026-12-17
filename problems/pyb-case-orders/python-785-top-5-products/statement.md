@@ -1,6 +1,6 @@
-# Top 5 products
+# Top 5 Products
 
-> Topic: **Putting It Together: Order Data Case** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Case Study: Order Data** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

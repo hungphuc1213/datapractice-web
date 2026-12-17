@@ -1,4 +1,4 @@
-# Revenue per Available Seat-km
+# Revenue per Available Seat-km (RASK)
 
 > Topic: **Column Calculations & Conditional Logic** · Difficulty: **medium** · Language: **Python (pandas)**
 

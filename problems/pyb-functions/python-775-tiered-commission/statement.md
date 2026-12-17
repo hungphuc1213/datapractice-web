@@ -1,4 +1,4 @@
-# Tiered commission
+# Tiered Commission
 
 > Topic: **Functions** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

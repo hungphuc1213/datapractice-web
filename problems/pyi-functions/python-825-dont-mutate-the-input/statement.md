@@ -1,4 +1,4 @@
-# Don't mutate the input
+# Don't Mutate the Input
 
 > Topic: **Functions in Depth** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 

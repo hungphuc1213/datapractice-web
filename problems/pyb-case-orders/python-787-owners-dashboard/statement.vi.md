@@ -1,6 +1,6 @@
 # Dashboard cho chủ shop
 
-> Chủ đề: **Tổng hợp: case dữ liệu đơn hàng** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
+> Chủ đề: **Case study: dữ liệu đơn hàng** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

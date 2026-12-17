@@ -1,0 +1,17 @@
+{
+  "bug": "duplicates kept",
+  "bug_vi": "Chưa xóa dòng trùng",
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "status"
+      ]
+    }
+  ]
+}

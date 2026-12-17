@@ -262,7 +262,12 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
         },
         darkMode: document.documentElement.classList.contains("dark"),
         presets: [
-          UniverSheetsCorePreset({ container: host.current }),
+          UniverSheetsCorePreset({
+            container: host.current,
+            // UX review 2026-12-15: in a half-width pane the zoom slider and footer menus squeezed the sheet tabs
+            // to "…swer", so the data tabs could not be found. Adding sheets is blocked anyway (guard below).
+            footer: { zoomSlider: false, menus: false, addSheetButtonConfig: { show: false } },
+          }),
           UniverSheetsFilterPreset(),
           UniverSheetsFindReplacePreset(),
           UniverSheetsConditionalFormattingPreset(),
@@ -385,8 +390,8 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
             <Lock className="h-3.5 w-3.5" /> {t("sheet.locked")}
           </span>
         ) : (
-          <span className="flex items-center gap-1 truncate">
-            <Info className="h-3.5 w-3.5 shrink-0" />
+          <span className="flex items-start gap-1 leading-snug">
+            <Info className="mt-px h-3.5 w-3.5 shrink-0" />
             {error
               ? t("sheet.engineError")
               : !data

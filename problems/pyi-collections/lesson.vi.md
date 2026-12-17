@@ -1,4 +1,4 @@
-# Bộ công cụ collections
+# Module collections
 
 Câu hỏi đếm, gom nhóm và "top N" xuất hiện trong mọi bài phân tích. Thư viện chuẩn có sẵn công cụ nhanh cho chúng, giúp bạn thôi viết đi viết lại cùng một vòng lặp.
 

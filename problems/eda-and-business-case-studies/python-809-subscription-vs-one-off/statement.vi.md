@@ -1,10 +1,12 @@
 # Khách đăng ký định kỳ và khách mua lẻ
 
-> Chủ đề: **Case study phân tích kinh doanh** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Case study kinh doanh: EDA, cohort & RFM** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **Bloomly**, một tiệm hoa trực tuyến (hư cấu) ở Việt Nam bán bó hoa và hộp hoa đăng ký theo tháng. `customers` chứa tài khoản, `orders` các đơn mua và `events` dữ liệu theo dõi website. Hộp hoa đăng ký có đáng đẩy mạnh không? So sánh khách từng mua gói đăng ký với những khách còn lại.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

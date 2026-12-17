@@ -1,10 +1,12 @@
-# Affordable Espresso Drinks
+# Filter Espresso Drinks Under a Price Cap
 
-> Topic: **Introduction to pandas** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. A student promotion will feature espresso drinks that cost **less than 4.50 USD**.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

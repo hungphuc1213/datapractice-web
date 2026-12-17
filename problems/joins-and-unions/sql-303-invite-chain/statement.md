@@ -1,6 +1,6 @@
-# Invite Chain: Inviter, Grand-Inviter and Direct Invites
+# Referral Chain: Inviter, Inviter's Inviter and Direct Referrals
 
-> Topic: **Joins & Unions** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **Combining Tables: JOIN & UNION** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

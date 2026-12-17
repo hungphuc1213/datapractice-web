@@ -1,4 +1,4 @@
-# Số vé tùy ý
+# Nhận số lượng vé tùy ý (*args)
 
 > Chủ đề: **Hàm nâng cao** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

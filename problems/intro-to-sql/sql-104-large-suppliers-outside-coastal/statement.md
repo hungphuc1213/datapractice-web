@@ -1,6 +1,6 @@
 # Large Suppliers Outside the Coastal Region
 
-> Topic: **Introduction to SQL** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

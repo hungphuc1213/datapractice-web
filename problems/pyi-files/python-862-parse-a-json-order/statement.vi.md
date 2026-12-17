@@ -1,6 +1,6 @@
-# Đọc một đơn hàng JSON
+# Đọc đơn hàng dạng JSON
 
-> Chủ đề: **File: CSV & JSON** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Làm việc với file CSV & JSON** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

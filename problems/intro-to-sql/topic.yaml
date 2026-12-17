@@ -1,6 +1,6 @@
 slug: intro-to-sql
 title: "SQL Basics: SELECT & Filtering"
-order: 1
+order: 2
 description: "SELECT, WHERE, comparison and logical operators, BETWEEN / IN / LIKE, NULL handling, DISTINCT, ORDER BY and LIMIT."
 title_vi: "SQL cơ bản: SELECT & lọc dữ liệu"
 description_vi: "SELECT, WHERE, toán tử so sánh và logic, BETWEEN / IN / LIKE, xử lý NULL, DISTINCT, ORDER BY và LIMIT."

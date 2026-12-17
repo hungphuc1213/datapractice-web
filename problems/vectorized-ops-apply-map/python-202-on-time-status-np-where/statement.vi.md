@@ -1,10 +1,12 @@
-# Đúng giờ, trễ hay bị hủy
+# Gắn nhãn chuyến bay: đúng giờ, trễ hay hủy
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Dashboard vận hành hiển thị trạng thái cho mỗi chuyến. Một chuyến được coi là đúng giờ khi đến trễ tối đa 15 phút.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 

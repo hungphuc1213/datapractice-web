@@ -1,6 +1,6 @@
 # Số năm kể từ bài trước của nghệ sĩ
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

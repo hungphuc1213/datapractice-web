@@ -37,14 +37,14 @@ questions:
   prompt_vi: Analyst JOIN `orders` với `order_items` rồi cộng `orders.amount`. Điều gì bị sai?
   options:
   - Each order's amount is repeated once per item, so GMV is inflated
-  - Nothing, the result is correct
-  - The query cannot run
-  - Cancelled orders disappear
+  - 'Nothing: SUM ignores repeated rows that come from a join'
+  - The query cannot run because amount exists in both tables
+  - Cancelled orders disappear because they have no order items
   options_vi:
   - Giá trị mỗi đơn bị lặp lại theo số sản phẩm, nên GMV bị thổi phồng
-  - Không sai gì, kết quả đúng
-  - Câu query không chạy được
-  - Đơn hủy bị biến mất
+  - 'Không sao: SUM bỏ qua các dòng lặp do join'
+  - Query không chạy được vì amount có ở cả hai bảng
+  - Đơn bị hủy biến mất vì không có order item nào
   answer: 0
   explanation: Aggregate each table to the same grain (one row per order) before joining.
   explanation_vi: Hãy tổng hợp mỗi bảng về cùng một grain (mỗi đơn một dòng) trước khi JOIN.
@@ -67,14 +67,14 @@ questions:
   prompt_vi: TPV của một ví điện tử tăng 15% trong tháng, nhưng số người dùng có giao dịch giảm 8%. Cách hiểu hợp lý nhất là gì?
   options:
   - 'Volume is concentrated in fewer users, possibly a few large transfers: investigate before celebrating'
-  - The business is clearly healthier
-  - TPV and users always move together, so the data is wrong
-  - Take rate must have doubled
+  - 'The business is clearly healthier: more money is flowing through it'
+  - TPV and users always move together, so the data must be wrong
+  - The take rate must have doubled to explain the growth in volume
   options_vi:
   - 'Giá trị giao dịch tập trung vào ít người dùng hơn, có thể là vài giao dịch chuyển tiền lớn: cần tìm hiểu trước khi ăn mừng'
-  - Kinh doanh rõ ràng khỏe hơn
-  - TPV và số người dùng luôn biến động cùng chiều, nên dữ liệu sai
-  - Take rate chắc chắn đã tăng gấp đôi
+  - 'Doanh nghiệp rõ ràng khỏe hơn: tiền đi qua hệ thống nhiều hơn'
+  - TPV và số user luôn đi cùng nhau, nên dữ liệu chắc chắn sai
+  - Take rate phải tăng gấp đôi mới giải thích được mức tăng
   answer: 0
   explanation: TPV must be read together with transacting users and frequency.
   explanation_vi: TPV phải được đọc cùng số người dùng có giao dịch và tần suất.

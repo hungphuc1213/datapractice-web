@@ -1,4 +1,4 @@
-# N đơn lớn nhất
+# Top N đơn lớn nhất
 
 > Chủ đề: **Mảng động** · Độ khó: **trung bình** · Công cụ: **Excel (công thức)**
 

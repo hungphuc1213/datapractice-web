@@ -1,4 +1,4 @@
-# Files: CSV & JSON
+# Working with CSV & JSON Files
 
 Most data you receive is a CSV export or a JSON response from an API. In this topic the file content is given to your function as text, exactly what you would get after `open(path).read()` or `response.text`.
 

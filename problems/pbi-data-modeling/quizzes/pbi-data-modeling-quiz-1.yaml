@@ -1,0 +1,80 @@
+# problems/pbi-data-modeling/quizzes/pbi-data-modeling-quiz-1.yaml
+slug: pbi-data-modeling-quiz-1
+title: 'Star schema, relationships and the date table'
+title_vi: 'Star schema, relationship và bảng Date'
+questions:
+- prompt: Which UrbanCart table is a fact table?
+  prompt_vi: Bảng nào của UrbanCart là bảng fact?
+  options:
+  - fact_orders, one row per order with quantity and sales_amount
+  - dim_customer, one row per customer with city and region
+  - dim_product, one row per product with category and brand
+  - dim_channel, one row per sales channel
+  options_vi:
+  - fact_orders, mỗi dòng một đơn hàng với quantity và sales_amount
+  - dim_customer, mỗi dòng một khách hàng với city và region
+  - dim_product, mỗi dòng một sản phẩm với category và brand
+  - dim_channel, mỗi dòng một kênh bán
+  answer: 0
+  explanation: A fact table records events (orders) and holds the measures that are summed or counted.
+  explanation_vi: Bảng fact ghi lại sự kiện (đơn hàng) và chứa các số đo để cộng hoặc đếm.
+- prompt: Every row of a table visual "sales by region" shows the same total. What is the most likely cause?
+  prompt_vi: Mọi dòng của table visual "doanh số theo vùng" đều hiện cùng một con số tổng. Nguyên nhân khả dĩ nhất là gì?
+  options:
+  - There is no relationship between dim_customer and fact_orders
+  - The sales_amount column is formatted as text
+  - The region column is hidden
+  - The visual is a table instead of a chart
+  options_vi:
+  - Không có relationship giữa dim_customer và fact_orders
+  - Cột sales_amount bị định dạng text
+  - Cột region đang bị ẩn
+  - Visual là table thay vì biểu đồ
+  answer: 0
+  explanation: Without a relationship the region filter cannot reach fact_orders, so each row sums the whole table.
+  explanation_vi: Thiếu relationship thì bộ lọc region không tới được fact_orders, nên dòng nào cũng cộng cả bảng.
+- prompt: In the relationship between dim_customer and fact_orders, where is the "1" side?
+  prompt_vi: Trong relationship giữa dim_customer và fact_orders, phía "1" nằm ở đâu?
+  options:
+  - On dim_customer[customer_id], where each customer appears once
+  - On fact_orders[customer_id], where each order appears once
+  - On both sides (one-to-one)
+  - It depends on which table was loaded first
+  options_vi:
+  - Ở dim_customer[customer_id], nơi mỗi khách hàng xuất hiện một lần
+  - Ở fact_orders[customer_id], nơi mỗi đơn xuất hiện một lần
+  - Ở cả hai phía (một-một)
+  - Tùy bảng nào được load trước
+  answer: 0
+  explanation: The dimension's key is unique (1); a customer has many orders in the fact table (*).
+  explanation_vi: Khóa của dimension là duy nhất (1); một khách hàng có nhiều đơn trong bảng fact (*).
+- prompt: How many rows does CALENDAR(DATE(2024,1,1), DATE(2024,12,31)) return?
+  prompt_vi: CALENDAR(DATE(2024,1,1), DATE(2024,12,31)) trả về bao nhiêu dòng?
+  options:
+  - '366'
+  - '365'
+  - '364'
+  - '12'
+  options_vi:
+  - '366'
+  - '365'
+  - '364'
+  - '12'
+  answer: 0
+  explanation: CALENDAR includes both dates, and 2024 is a leap year.
+  explanation_vi: CALENDAR lấy cả hai đầu, và 2024 là năm nhuận.
+- prompt: The months of a chart appear as Apr, Aug, Dec, Feb... How do you fix the order?
+  prompt_vi: Các tháng trên biểu đồ hiện theo thứ tự Apr, Aug, Dec, Feb... Sửa thứ tự bằng cách nào?
+  options:
+  - Sort the MonthName column by the Month column (Column tools → Sort by column)
+  - Rename the months 01-Jan, 02-Feb...
+  - Turn off the date table
+  - Sort the chart by the sales value
+  options_vi:
+  - Sort cột MonthName theo cột Month (Column tools → Sort by column)
+  - Đổi tên tháng thành 01-Jan, 02-Feb...
+  - Bỏ mark date table
+  - Sort biểu đồ theo doanh số
+  answer: 0
+  explanation: Sort by column tells Power BI to order a text column by another column.
+  explanation_vi: Sort by column bảo Power BI sắp một cột text theo thứ tự của cột khác.

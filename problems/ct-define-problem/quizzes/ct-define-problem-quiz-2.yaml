@@ -6,15 +6,15 @@ questions:
 - prompt: 'A manager says ''Sales are bad, look into it.'' Your first clarifying question:'
   prompt_vi: 'Quản lý nói ''Doanh số tệ, xem thử đi.'' Câu hỏi làm rõ đầu tiên của bạn:'
   options:
-  - Which chart type do you like?
+  - Which chart type do you prefer for the sales report?
   - Bad compared with what — target, last year? Which products/regions, since when?
-  - Can I use Python?
-  - How many slides?
+  - Should I use Python or SQL to analyse the sales data?
+  - How many slides do you want in the final presentation?
   options_vi:
-  - Anh thích loại biểu đồ nào?
+  - Anh/chị muốn loại biểu đồ nào cho báo cáo doanh số?
   - Tệ so với cái gì — mục tiêu, năm ngoái? Sản phẩm/khu vực nào, từ khi nào?
-  - Em dùng Python được không?
-  - Bao nhiêu slide?
+  - Em nên dùng Python hay SQL để phân tích doanh số?
+  - Bài trình bày cuối cần bao nhiêu slide ạ?
   answer: 1
   explanation: Establish the gap, scope and timing.
   explanation_vi: Xác định khoảng cách, phạm vi và thời điểm.
@@ -58,15 +58,15 @@ questions:
 - prompt: Which question is most actionable for a marketing budget decision?
   prompt_vi: Câu hỏi nào hành động được nhất cho quyết định ngân sách marketing?
   options:
-  - How many users opened the app yesterday?
+  - How many users opened the app yesterday, split by device?
   - Which channel brings customers with the highest 90-day value per đồng spent?
-  - Do people like our logo?
-  - What is the history of our company?
+  - Which channel brought the most new sign-ups last month?
+  - Which ad got the most likes and shares on social media?
   options_vi:
-  - Hôm qua bao nhiêu người mở app?
+  - Hôm qua có bao nhiêu user mở app, chia theo thiết bị?
   - Kênh nào mang lại khách có giá trị 90 ngày cao nhất trên mỗi đồng chi?
-  - Mọi người có thích logo không?
-  - Lịch sử công ty là gì?
+  - Kênh nào mang về nhiều lượt đăng ký mới nhất tháng trước?
+  - Quảng cáo nào được nhiều like và share nhất trên mạng xã hội?
   answer: 1
   explanation: Its answer directly reallocates budget.
   explanation_vi: Câu trả lời trực tiếp giúp phân bổ lại ngân sách.

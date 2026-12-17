@@ -1,4 +1,4 @@
-# Learner RFM Code with Deterministic NTILE Scores
+# RFM Code per Learner (NTILE Scores)
 
 > Topic: **Cohort & RFM Analysis** · Difficulty: **medium** · Dialect: **PostgreSQL**
 

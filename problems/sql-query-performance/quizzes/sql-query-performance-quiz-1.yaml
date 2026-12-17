@@ -1,0 +1,72 @@
+# problems/sql-query-performance/quizzes/sql-query-performance-quiz-1.yaml
+slug: sql-query-performance-quiz-1
+title: How queries run
+title_vi: Query chạy thế nào
+questions:
+- prompt: What does `EXPLAIN` (without ANALYZE) do?
+  prompt_vi: '`EXPLAIN` (không có ANALYZE) làm gì?'
+  options:
+  - Runs the query and times it
+  - Shows the estimated plan without running it
+  - Creates an index
+  - Rewrites the query
+  options_vi:
+  - Chạy query và đo thời gian
+  - Hiện kế hoạch ước tính mà không chạy
+  - Tạo index
+  - Viết lại query
+  answer: 1
+  explanation: EXPLAIN ANALYZE runs the query; EXPLAIN only plans it.
+  explanation_vi: EXPLAIN ANALYZE mới chạy query; EXPLAIN chỉ lập kế hoạch.
+- prompt: Which filter can use an index on `ordered_at`?
+  prompt_vi: Điều kiện nào dùng được index trên `ordered_at`?
+  options: &id001
+  - WHERE DATE(ordered_at) = '2026-03-14'
+  - WHERE EXTRACT(DAY FROM ordered_at) = 14
+  - WHERE ordered_at >= '2026-03-14' AND ordered_at < '2026-03-15'
+  - WHERE ordered_at::text LIKE '2026-03-14%'
+  options_vi: *id001
+  answer: 2
+  explanation: Keep the column bare; functions on the column hide it from the index.
+  explanation_vi: Để cột trần; hàm bọc cột làm index không dùng được.
+- prompt: A filter keeps 70% of a big table. What will the optimizer most likely do?
+  prompt_vi: Điều kiện lọc giữ 70% một bảng lớn. Optimizer nhiều khả năng sẽ làm gì?
+  options:
+  - Index Scan
+  - Seq Scan
+  - Refuse to run
+  - Sort first
+  options_vi:
+  - Index Scan
+  - Seq Scan
+  - Từ chối chạy
+  - Sắp xếp trước
+  answer: 1
+  explanation: Reading most of the table is cheaper sequentially than jumping through an index.
+  explanation_vi: Đọc phần lớn bảng thì quét tuần tự rẻ hơn nhảy qua index.
+- prompt: In EXPLAIN ANALYZE, estimated rows = 10, actual rows = 2,000,000. What does it suggest?
+  prompt_vi: Trong EXPLAIN ANALYZE, rows ước tính = 10, thực tế = 2.000.000. Điều đó gợi ý gì?
+  options:
+  - The query is fast
+  - The optimizer misjudges the data and may pick a bad plan
+  - The index is perfect
+  - Nothing
+  options_vi:
+  - Query nhanh
+  - Optimizer hiểu sai dữ liệu và có thể chọn kế hoạch tệ
+  - Index hoàn hảo
+  - Không có gì
+  answer: 1
+  explanation: Large estimate errors usually lead to poor join methods or orders.
+  explanation_vi: Ước tính lệch lớn thường dẫn tới cách JOIN hoặc thứ tự JOIN kém.
+- prompt: Which is the safer anti-join when the subquery column can be NULL?
+  prompt_vi: Anti-join nào an toàn hơn khi cột trong subquery có thể NULL?
+  options: &id002
+  - NOT IN (subquery)
+  - NOT EXISTS (subquery)
+  - <> ALL (subquery)
+  - EXCEPT ALL
+  options_vi: *id002
+  answer: 1
+  explanation: One NULL makes NOT IN return no rows; NOT EXISTS is unaffected.
+  explanation_vi: Một giá trị NULL khiến NOT IN không trả dòng nào; NOT EXISTS không bị ảnh hưởng.

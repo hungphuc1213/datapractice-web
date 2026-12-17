@@ -1,4 +1,4 @@
-# KPI attainment
+# KPI Attainment Rate
 
 > Topic: **Functions** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

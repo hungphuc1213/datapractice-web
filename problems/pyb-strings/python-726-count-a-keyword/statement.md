@@ -1,4 +1,4 @@
-# Count a keyword in reviews
+# Count a Keyword in Reviews
 
 > Topic: **Working with Strings** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

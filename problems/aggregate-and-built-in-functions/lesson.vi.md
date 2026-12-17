@@ -1,4 +1,4 @@
-# Hàm tổng hợp & hàm có sẵn
+# Tổng hợp dữ liệu & hàm có sẵn
 
 Dữ liệu thô hiếm khi trả lời trực tiếp câu hỏi kinh doanh; chính các số liệu tổng hợp mới làm được điều đó. Bài học này gồm: hàm tổng hợp (aggregate), `GROUP BY` / `HAVING`, logic điều kiện với `CASE`, và các hàm có sẵn cho chuỗi, số, ngày tháng để biến các cột dữ liệu chưa sạch thành chỉ số đáng tin cậy.
 

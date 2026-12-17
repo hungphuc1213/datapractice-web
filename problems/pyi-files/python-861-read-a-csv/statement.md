@@ -1,6 +1,6 @@
-# Read a CSV export
+# Read a CSV Export
 
-> Topic: **Files: CSV & JSON** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
+> Topic: **Working with CSV & JSON Files** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 
 ## Task
 

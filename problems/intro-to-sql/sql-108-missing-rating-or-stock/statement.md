@@ -1,6 +1,6 @@
 # Recent Products With Missing Rating or Stock
 
-> Topic: **Introduction to SQL** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

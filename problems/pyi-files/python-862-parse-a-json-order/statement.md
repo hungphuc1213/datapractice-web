@@ -1,6 +1,6 @@
-# Parse a JSON order
+# Parse a JSON Order
 
-> Topic: **Files: CSV & JSON** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Working with CSV & JSON Files** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

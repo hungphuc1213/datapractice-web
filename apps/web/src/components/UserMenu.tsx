@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Award, Crown, Landmark, LogOut, NotebookPen, Settings, UserRound } from "lucide-react";
+import { Award, BarChart3, Crown, Landmark, LogOut, NotebookPen, Settings, UserRound } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { initials } from "@/lib/format";
 import { useI18n, type Key } from "@/lib/i18n";
@@ -36,7 +36,7 @@ export function UserMenu({ dark = false }: { dark?: boolean }) {
   async function logout() {
     await api.logout().catch(() => undefined);
     clearUserCache();
-    window.location.href = "/courses"; // full reload: every component sees the guest state
+    window.location.href = "/"; // full reload: every component sees the guest state
   }
 
   return (
@@ -90,6 +90,15 @@ export function UserMenu({ dark = false }: { dark?: boolean }) {
               <it.icon className="h-4 w-4" /> {t(it.label)}
             </Link>
           ))}
+          {user.role === "admin" && (
+            <Link
+              href="/admin/analytics"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 hover:bg-brand-50 hover:text-brand-700"
+            >
+              <BarChart3 className="h-4 w-4" /> {t("menu.adminAnalytics")}
+            </Link>
+          )}
           {user.role === "admin" && (
             <Link
               href="/admin/payments"

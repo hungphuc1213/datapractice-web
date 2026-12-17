@@ -1,4 +1,4 @@
-# Pipeline chuỗi lạnh
+# Pipeline dữ liệu chuỗi lạnh
 
 > Chủ đề: **NumPy & một pipeline dữ liệu nhỏ** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

@@ -1,0 +1,41 @@
+slug: sql-231-best-contact-with-coalesce
+title: Best Contact with COALESCE
+title_vi: Kênh liên hệ với COALESCE
+type: sql
+difficulty: easy
+tags:
+- coalesce
+- nullif
+- 'null'
+dialect: postgres
+timeout_s: 5
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    source: TEXT
+    city: TEXT
+    budget: TEXT
+    created_on: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

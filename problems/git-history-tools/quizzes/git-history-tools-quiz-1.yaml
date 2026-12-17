@@ -7,14 +7,14 @@ questions:
   prompt_vi: '`git stash pop` và `git stash apply` khác nhau thế nào?'
   options:
   - pop re-applies and removes the entry; apply re-applies and keeps it
-  - They are identical
-  - apply removes the entry; pop keeps it
-  - pop deletes the changes
+  - apply re-applies and removes the entry; pop re-applies and keeps it
+  - They are identical; pop is just a shorter alias of apply
+  - pop re-applies to a new branch; apply to the current branch
   options_vi:
   - pop áp dụng lại và xóa mục đó; apply áp dụng lại và giữ mục đó
-  - Hai lệnh giống hệt nhau
-  - apply xóa mục; pop giữ mục
-  - pop xóa các thay đổi
+  - apply áp dụng lại và xóa mục; pop áp dụng lại và giữ mục
+  - Hai lệnh giống hệt; pop chỉ là tên ngắn của apply
+  - pop áp dụng lại vào nhánh mới; apply vào nhánh hiện tại
   answer: 0
   explanation: Use pop for the usual park-and-return flow.
   explanation_vi: Dùng pop cho quy trình cất tạm rồi lấy lại thông thường.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: Đứng ở `feature`, `git rebase main` làm gì?
   options:
   - Replays the feature commits on top of the current main (new hashes)
-  - Merges feature into main
-  - Deletes main
-  - Copies main into a new branch
+  - Merges feature into main with a merge commit on main
+  - Replays the main commits on top of feature, keeping hashes
+  - Copies main into a new branch named after the feature
   options_vi:
   - Áp dụng lại các commit của feature lên trên main hiện tại (hash mới)
-  - Merge feature vào main
-  - Xóa main
-  - Sao chép main sang một nhánh mới
+  - Merge feature vào main bằng một merge commit trên main
+  - Đặt lại các commit của main lên trên feature, giữ hash
+  - Chép main sang một nhánh mới mang tên feature
   answer: 0
   explanation: Afterwards main can fast-forward to feature.
   explanation_vi: Sau đó main có thể fast-forward tới feature.
@@ -52,14 +52,14 @@ questions:
   prompt_vi: Rebase những commit nào là an toàn?
   options:
   - Commits that only exist on your side (not pushed / not shared)
-  - Any commit on main
-  - Commits teammates already pulled
-  - Tagged release commits
+  - Any commit on main, since main is the shared history
+  - Commits your teammates already pulled, to clean them up
+  - Tagged release commits, so the tags point to tidy history
   options_vi:
   - Commit chỉ có ở phía bạn (chưa push / chưa chia sẻ)
-  - Bất kỳ commit nào trên main
-  - Commit đồng đội đã pull về
-  - Commit phát hành đã gắn tag
+  - Bất kỳ commit nào trên main, vì main là lịch sử chung
+  - Commit đồng đội đã pull về, để dọn cho gọn
+  - Commit đã gắn tag release, để tag trỏ vào lịch sử gọn
   answer: 0
   explanation: 'Rebase rewrites history: never rewrite what others have.'
   explanation_vi: 'Rebase viết lại lịch sử: không bao giờ viết lại thứ người khác đã có.'
@@ -67,14 +67,14 @@ questions:
   prompt_vi: Khác biệt chính giữa tag và nhánh là gì?
   options:
   - A tag stays on one commit; a branch moves forward with new commits
-  - A tag can hold uncommitted changes
-  - A branch cannot be pushed
-  - There is no difference
+  - A tag can hold uncommitted changes; a branch cannot
+  - A branch cannot be pushed to a remote; a tag can
+  - There is no difference except the command used
   options_vi:
   - Tag luôn đứng yên ở một commit; nhánh tiến lên theo commit mới
-  - Tag có thể chứa thay đổi chưa commit
-  - Nhánh không push được
-  - Không có khác biệt
+  - Tag giữ được thay đổi chưa commit; nhánh thì không
+  - Nhánh không push lên remote được; tag thì được
+  - Không khác gì ngoài câu lệnh dùng để tạo
   answer: 0
   explanation: That is why tags mark releases.
   explanation_vi: Vì vậy tag được dùng để đánh dấu bản phát hành.

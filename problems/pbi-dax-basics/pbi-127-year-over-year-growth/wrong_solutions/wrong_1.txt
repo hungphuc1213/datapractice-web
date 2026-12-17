@@ -1,0 +1,11 @@
+-- Bug: divides by this year's revenue
+-- Bug (vi): Chia cho doanh thu năm nay
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+Revenue =
+CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )
+
+Revenue LY =
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue] )

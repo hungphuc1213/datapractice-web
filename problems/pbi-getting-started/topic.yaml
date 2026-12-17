@@ -1,0 +1,8 @@
+# problems/pbi-getting-started/topic.yaml
+slug: pbi-getting-started
+title: Getting Started with Power BI
+order: 1201
+course: pbi
+description: What BI is, how Power BI's Power Query, model, DAX and visuals fit together, and how you practise all of it in the browser.
+title_vi: Làm quen Power BI
+description_vi: BI là gì, Power Query, model, DAX và visual ghép với nhau ra sao, và cách luyện tập tất cả ngay trên trình duyệt.

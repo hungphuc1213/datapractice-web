@@ -1,6 +1,6 @@
 # Station Daily KPI Report
 
-> Topic: **Working with Dates & Time Series** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Dates & Time Series** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

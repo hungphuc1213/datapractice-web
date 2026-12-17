@@ -1,4 +1,4 @@
-# Master GroupBy & Aggregation
+# GroupBy & Aggregation
 
 `groupby` is pandas' `GROUP BY`, built on the idea **split → apply → combine**: split rows into groups, apply a function to each group, combine the results. Knowing *which* apply step you need (aggregate, transform or filter) is what this topic is about.
 

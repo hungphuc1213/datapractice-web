@@ -51,14 +51,14 @@ questions:
 - prompt: p = 0.03 with α = 0.05. Which conclusion is correct?
   prompt_vi: p = 0,03 với α = 0,05. Kết luận nào đúng?
   options:
-  - H0 has a 3% chance of being true
-  - The effect is 3% large
-  - Keep H0
+  - H0 has a 3% chance of being true, so the change is proven
+  - The effect is 3% large, which is too small to matter
+  - Keep H0, because p must be below 0.01 to reject it
   - 'Reject H0: the difference is statistically significant; still check its size'
   options_vi:
-  - H0 có 3% khả năng đúng
-  - Tác động lớn 3%
-  - Giữ H0
+  - H0 có 3% khả năng đúng, nên thay đổi đã được chứng minh
+  - Hiệu ứng lớn 3%, quá nhỏ để quan tâm
+  - Giữ H0, vì p phải dưới 0,01 mới bác bỏ được
   - 'Bác bỏ H0: khác biệt có ý nghĩa thống kê; vẫn cần xem độ lớn của nó'
   answer: 3
   explanation: p < α means reject H0; the p-value is not the probability of H0 nor the effect size.

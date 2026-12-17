@@ -66,15 +66,15 @@ questions:
 - prompt: '"80% of churned users had contacted support, so contacting support causes churn." What is the main reasoning error?'
   prompt_vi: '"80% người rời bỏ đã từng liên hệ hỗ trợ, nên liên hệ hỗ trợ gây ra rời bỏ." Lỗi suy luận chính là gì?'
   options:
-  - Using percentages instead of counts
-  - None, the claim follows from the data
+  - Using percentages instead of counts hides how many users churned
+  - 'None: if 80% of churners contacted support, support causes churn'
   - Confusing P(contacted | churned) with P(churned | contacted), and ignoring causation
-  - The addition rule was not applied
+  - The addition rule was not applied to the two probabilities
   options_vi:
-  - Dùng phần trăm thay vì số đếm
-  - Không có lỗi, kết luận suy ra từ dữ liệu
+  - Dùng phần trăm thay vì số lượng che mất số user rời đi
+  - 'Không sai: 80% người rời đi đã liên hệ hỗ trợ nên hỗ trợ gây ra rời bỏ'
   - Nhầm P(liên hệ | rời bỏ) với P(rời bỏ | liên hệ), và kết luận nhân quả vội vàng
-  - Chưa áp dụng quy tắc cộng
+  - Chưa áp dụng quy tắc cộng cho hai xác suất
   answer: 2
   explanation: We need the churn rate among users who contacted support versus those who did not, and even then it is only an association.
   explanation_vi: Cần so tỷ lệ rời bỏ giữa người có và không liên hệ hỗ trợ, và kể cả khi đó cũng chỉ là liên quan.

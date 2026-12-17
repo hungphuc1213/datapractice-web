@@ -1,4 +1,4 @@
-# Gộp hai danh mục
+# Gộp hai danh mục sản phẩm
 
 > Chủ đề: **List & tuple** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

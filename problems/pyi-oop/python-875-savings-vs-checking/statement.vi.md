@@ -1,4 +1,4 @@
-# Tài khoản tiết kiệm và thanh toán
+# Tài khoản tiết kiệm và thanh toán (kế thừa)
 
 > Chủ đề: **Class & đối tượng** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

@@ -1,4 +1,4 @@
-# Học viên gắn bó (bảng dẫn xuất)
+# Học viên gắn bó cao (bảng dẫn xuất)
 
 > Chủ đề: **Subquery & CTE** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

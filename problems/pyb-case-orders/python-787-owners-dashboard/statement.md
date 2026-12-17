@@ -1,6 +1,6 @@
-# Owner's dashboard
+# Shop Owner's Dashboard
 
-> Topic: **Putting It Together: Order Data Case** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
+> Topic: **Case Study: Order Data** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 
 ## Task
 

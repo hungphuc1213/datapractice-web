@@ -1,0 +1,19 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "remove_duplicates",
+      "columns": []
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "status"
+      ]
+    }
+  ]
+}

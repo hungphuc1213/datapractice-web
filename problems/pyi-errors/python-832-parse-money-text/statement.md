@@ -1,4 +1,4 @@
-# Parse money text
+# Parse Money Text
 
 > Topic: **Errors & Data Validation** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

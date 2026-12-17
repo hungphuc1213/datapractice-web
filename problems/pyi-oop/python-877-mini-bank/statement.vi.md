@@ -1,4 +1,4 @@
-# Ngân hàng thu nhỏ
+# Mô phỏng ngân hàng thu nhỏ
 
 > Chủ đề: **Class & đối tượng** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

@@ -1,4 +1,4 @@
-# Fix the shared history
+# Fix the Shared Transaction History
 
 > Topic: **Classes & Objects** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 

@@ -1,6 +1,6 @@
 // apps/studio/structure.ts — sidebar tiếng Việt, sắp theo cách tìm nội dung trên web:
 //   Lý thuyết & Quiz → khóa (theo lộ trình) → chủ đề (đánh số) → bài lý thuyết + các quiz của chủ đề đó
-//   Thông tin khóa học → 12 khóa (theo lộ trình)
+//   Thông tin khóa học → 13 khóa (theo lộ trình)
 //   Chữ giao diện → trang → mục (đặt tên theo vị trí trên trang)
 import type { StructureResolver } from "sanity/structure";
 import { COURSES, UI_PAGES } from "./courses";

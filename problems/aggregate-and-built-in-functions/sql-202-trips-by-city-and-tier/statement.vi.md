@@ -1,6 +1,6 @@
-# Chuyến xe theo thành phố và hạng xe
+# Số chuyến theo thành phố và hạng dịch vụ
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

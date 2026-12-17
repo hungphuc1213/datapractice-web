@@ -1,0 +1,69 @@
+# problems/sql-database-basics/quizzes/sql-database-basics-quiz-2.yaml
+slug: sql-database-basics-quiz-2
+title: Types & practice
+title_vi: Kiểu dữ liệu & cách luyện tập
+questions:
+- prompt: In PostgreSQL, what does `SELECT 7 / 2` return?
+  prompt_vi: Trong PostgreSQL, `SELECT 7 / 2` trả về gì?
+  options:
+  - '3.5'
+  - '3'
+  - '4'
+  - An error
+  options_vi:
+  - '3.5'
+  - '3'
+  - '4'
+  - Lỗi
+  answer: 1
+  explanation: Both are integers, so the division is an integer division. Use 7 / 2.0 for 3.5.
+  explanation_vi: Cả hai là số nguyên nên phép chia là chia số nguyên. Dùng 7 / 2.0 để được 3.5.
+- prompt: Which type fits money amounts with exact decimals?
+  prompt_vi: Kiểu nào phù hợp cho số tiền có phần thập phân chính xác?
+  options: &id001
+  - TEXT
+  - NUMERIC
+  - BOOLEAN
+  - DATE
+  options_vi: *id001
+  answer: 1
+  explanation: NUMERIC stores exact decimals.
+  explanation_vi: NUMERIC lưu số thập phân chính xác.
+- prompt: How do you write a text value in SQL?
+  prompt_vi: Viết một giá trị chuỗi trong SQL thế nào?
+  options: &id002
+  - '"Ha Noi"'
+  - '''Ha Noi'''
+  - '`Ha Noi`'
+  - (Ha Noi)
+  options_vi: *id002
+  answer: 1
+  explanation: Text goes in single quotes; double quotes are for identifiers (column or table names).
+  explanation_vi: Chuỗi đặt trong nháy đơn; nháy kép dành cho tên cột hoặc tên bảng.
+- prompt: Your query returns the right numbers on the sample data but fails on Submit. The most likely reason?
+  prompt_vi: Query ra đúng số trên dữ liệu mẫu nhưng Submit thì sai. Lý do nhiều khả năng nhất?
+  options:
+  - The site is broken
+  - The query hardcodes values or misses an edge case of the hidden data
+  - Submit uses another language
+  - The sample data is always wrong
+  options_vi:
+  - Web bị lỗi
+  - Query gõ cứng giá trị hoặc bỏ sót trường hợp đặc biệt của dữ liệu ẩn
+  - Submit dùng ngôn ngữ khác
+  - Dữ liệu mẫu luôn sai
+  answer: 1
+  explanation: Submit also grades a hidden dataset with new values and edge cases (NULLs, ties, empty groups).
+  explanation_vi: Submit chấm thêm bộ dữ liệu ẩn có giá trị mới và trường hợp đặc biệt (NULL, đồng hạng, nhóm rỗng).
+- kind: order
+  prompt: Put the clauses of a query in the order you write them.
+  prompt_vi: Xếp các mệnh đề của query theo thứ tự viết.
+  items:
+  - SELECT
+  - FROM
+  - WHERE
+  - GROUP BY
+  - ORDER BY
+  code: false
+  explanation: 'Written order: SELECT, FROM, WHERE, GROUP BY, ORDER BY (logical execution starts with FROM).'
+  explanation_vi: 'Thứ tự viết: SELECT, FROM, WHERE, GROUP BY, ORDER BY (thứ tự thực thi logic bắt đầu từ FROM).'

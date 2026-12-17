@@ -1,4 +1,4 @@
-# Grade KPI attainment
+# Grade KPI Attainment
 
 > Topic: **Conditions & Logic** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

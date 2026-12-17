@@ -1,4 +1,4 @@
-# Top 3 prices
+# Top 3 Prices
 
 > Topic: **Lists & Tuples** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

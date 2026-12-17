@@ -2,6 +2,7 @@
 # scripts/server/deploy.sh — build and (re)start LYDATA on the Linux server. Run from anywhere:
 #   bash /opt/lydata/scripts/server/deploy.sh          # normal deploy (sync only changed problems)
 #   bash /opt/lydata/scripts/server/deploy.sh full     # re-validate every problem with the grader
+#   bash /opt/lydata/scripts/server/deploy.sh force    # rebuild every problem version (datasets, expected)
 # Usually started by scripts\deploy_server.cmd on Windows (upload + this script). Idempotent.
 # LYDATA_MODE=tunnel on the first run (DEPLOY_MODE=tunnel in scripts\server.cmd): server without a public IP
 # (home / office LAN). The API is published through a Cloudflare quick tunnel instead of Caddy on ports 80/443.
@@ -31,9 +32,20 @@ if [[ ! -f "$ENV_FILE" ]]; then
   chmod 600 "$ENV_FILE"
   echo "Created $ENV_FILE."
 fi
+# Values with spaces or < > & … (e.g. SMTP_FROM=Name <mail>) must be quoted before bash can source the file.
+# shellcheck source=scripts/server/env_quote.sh
+source "$ROOT/scripts/server/env_quote.sh"
+env_quote_file "$ENV_FILE"
 # shellcheck disable=SC1090
 set -a; source "$ENV_FILE"; set +a
 mkdir -p build/practice-public build/practice-grading
+
+# Lesson / quiz / topic texts edited in Sanity overwrite the Git copies just written by sync_problems.py
+# (architecture §12). No-op when CONTENT_SOURCE != sanity; a failure only warns (the Git texts stay).
+sync_sanity() {
+  "${COMPOSE[@]}" exec -T api python -m app.cli sync-sanity \
+    || echo "WARN: Sanity sync failed or skipped some documents. Check: ${COMPOSE[*]} exec api python -m app.cli sync-sanity"
+}
 
 say "1/6 Grading sandboxes (cached when unchanged)"
 docker build -q -f sandboxes/sql/Dockerfile -t practice-sandbox-sql:latest .
@@ -53,6 +65,9 @@ say "4/6 Database migrations"
 say "5/6 Sync problems (datasets, expected answers, DB rows)"
 VALIDATE=()
 [[ "${1:-}" == "full" ]] && VALIDATE=(--validate-all)
+# "force": rebuild every problem version even when unchanged, e.g. after a grader fix that changes the files
+# written per version (expected.csv). Usage on Windows: scripts\deploy_server.cmd force
+[[ "${1:-}" == "force" ]] && VALIDATE=(--force)
 "${COMPOSE[@]}" --profile tools run --rm tools python scripts/sync_problems.py problems/ --db "${VALIDATE[@]}"
 "${COMPOSE[@]}" --profile tools stop grader-postgres >/dev/null 2>&1 || true
 
@@ -61,6 +76,7 @@ if [[ "${LYDATA_TUNNEL:-}" == "1" ]]; then
   "${COMPOSE[@]}" stop caddy >/dev/null 2>&1 || true
   "${COMPOSE[@]}" --profile tunnel up -d --remove-orphans api worker backup tunnel
   docker image prune -f >/dev/null
+  sync_sanity
   url="$(bash scripts/server/tunnel_url.sh || true)"
   [[ -n "$url" ]] || { echo "Tunnel address not found. Check: ${COMPOSE[*]} --profile tunnel logs tunnel"; exit 1; }
   say "Health check $url/api/auth/providers"
@@ -78,6 +94,7 @@ fi
 say "6/6 Start api, worker, caddy, backup"
 "${COMPOSE[@]}" up -d --remove-orphans api worker caddy backup
 docker image prune -f >/dev/null
+sync_sanity
 
 say "Health check https://$API_DOMAIN/api/auth/providers"
 if curl -fsS --retry 20 --retry-delay 3 --retry-all-errors --max-time 10 "https://$API_DOMAIN/api/auth/providers"; then

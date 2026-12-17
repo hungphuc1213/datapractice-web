@@ -1,4 +1,4 @@
-# Khoảng giá
+# Khoảng giá (min-max)
 
 > Chủ đề: **List & tuple** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

@@ -1,4 +1,4 @@
-# Flatten order lines
+# Flatten Order Lines
 
 > Topic: **Comprehensions & Pythonic Iteration** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

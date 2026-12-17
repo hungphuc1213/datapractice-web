@@ -1,0 +1,35 @@
+# problems/pbi-dax-basics/quizzes/pbi-dax-basics-quiz-1.yaml
+slug: pbi-dax-basics-quiz-1
+title: 'Columns, measures and CALCULATE'
+title_vi: 'Column, measure và CALCULATE'
+questions:
+- prompt: You want a slicer "Large / Medium / Small" based on the amount of each order. What do you create?
+  prompt_vi: Bạn muốn có slicer "Large / Medium / Small" theo giá trị từng đơn. Bạn tạo gì?
+  options:
+  - A calculated column in fact_orders
+  - A measure
+  - A new relationship
+  - A quick measure
+  options_vi:
+  - Một calculated column trong fact_orders
+  - Một measure
+  - Một relationship mới
+  - Một quick measure
+  answer: 0
+  explanation: Slicers, axes and groups need a column. Measures cannot be put in a slicer.
+  explanation_vi: Slicer, trục và nhóm cần một cột. Measure không đặt vào slicer được.
+- prompt: In a table by region filtered on 2025, what does CALCULATE([Revenue], ALL(dim_customer[region])) return in the North row?
+  prompt_vi: Trong table theo region, lọc năm 2025, CALCULATE([Revenue], ALL(dim_customer[region])) trả về gì ở dòng North?
+  options:
+  - The 2025 revenue of every region
+  - The 2025 revenue of North
+  - The revenue of every region over both years
+  - BLANK
+  options_vi:
+  - Doanh thu 2025 của mọi vùng
+  - Doanh thu 2025 của North
+  - Doanh thu của mọi vùng trong cả hai năm
+  - BLANK
+  answer: 0
+  explanation: ALL on the region column removes the region filter only; the year filter stays.
+  explanation_vi: ALL trên cột region chỉ gỡ bộ lọc vùng; bộ lọc năm vẫn giữ.

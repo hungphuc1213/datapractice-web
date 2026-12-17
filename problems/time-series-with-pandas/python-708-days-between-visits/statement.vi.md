@@ -1,10 +1,12 @@
-# Số ngày giữa các lần sạc
+# Số ngày giữa hai lần sạc
 
-> Chủ đề: **Xử lý ngày tháng & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Ngày giờ & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **VoltCharge**, một mạng lưới trạm sạc xe điện (hư cấu) ở Việt Nam. `charging_sessions` có mỗi phiên sạc một dòng và `stations` mô tả các trạm. Bộ phận giữ chân khách xem các xe chờ bao lâu giữa các lần sạc.
+
+Bài này chỉ dùng bảng `charging_sessions`.
 
 ## Dữ liệu
 

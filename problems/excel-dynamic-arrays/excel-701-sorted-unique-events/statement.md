@@ -1,4 +1,4 @@
-# Sorted List of Events
+# Sorted Unique List of Events
 
 > Topic: **Dynamic Arrays** · Difficulty: **easy** · Tool: **Excel (formulas)**
 

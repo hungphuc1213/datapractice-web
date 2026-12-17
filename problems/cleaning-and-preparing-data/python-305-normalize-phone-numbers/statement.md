@@ -6,6 +6,8 @@
 
 You are a Data Analyst at **QuickFix**, a (fictional) home-repair service in Vietnam. Bookings come from the app, the hotline and partner shops, and nobody validated the input. `bookings` has one row per booking and `technicians` lists the repair staff. The SMS system needs every phone in one format: 10 digits starting with `0`.
 
+This problem only uses the `bookings` table.
+
 ## Data
 
 **`bookings`**

@@ -7,14 +7,14 @@ questions:
   prompt_vi: North Star Metric nên thể hiện điều gì?
   options:
   - The value customers get from the product, leading to long-term revenue
-  - This month's revenue
-  - The number of employees
-  - The marketing budget
+  - This month's revenue, so every team works toward the same number
+  - The number of employees, as a proxy for the company's growth
+  - The marketing budget, because it drives every other metric
   options_vi:
   - Giá trị khách hàng nhận được từ sản phẩm, dẫn dắt doanh thu dài hạn
-  - Doanh thu tháng này
-  - Số lượng nhân viên
-  - Ngân sách marketing
+  - Doanh thu tháng này, để mọi team cùng hướng tới một con số
+  - Số nhân viên, như một thước đo đại diện cho tăng trưởng
+  - Ngân sách marketing, vì nó quyết định mọi chỉ số khác
   answer: 0
   explanation: Revenue is the result of delivering value; the North Star measures the value itself.
   explanation_vi: Doanh thu là kết quả của việc mang lại giá trị; North Star đo chính giá trị đó.
@@ -52,14 +52,14 @@ questions:
   prompt_vi: OMTM (One Metric That Matters) khác North Star thế nào?
   options:
   - The OMTM is one team's focus for its current bottleneck and changes over time; the North Star is company-wide and stable for years
-  - The OMTM is always revenue
-  - They are the same metric
-  - The OMTM never changes
+  - The OMTM is always revenue for the whole company; the North Star is always a product usage metric owned by one team
+  - 'They are the same metric: product teams call it the North Star and growth teams call it the OMTM, nothing else differs'
+  - The OMTM is set once by the CEO for the whole company and never changes; the North Star is reviewed by each team every sprint
   options_vi:
   - OMTM là trọng tâm của một team cho điểm nghẽn hiện tại và thay đổi theo thời gian; North Star áp dụng toàn công ty và ổn định nhiều năm
-  - OMTM luôn là doanh thu
-  - Chúng là cùng một metric
-  - OMTM không bao giờ thay đổi
+  - OMTM luôn là doanh thu của cả công ty; North Star luôn là chỉ số sử dụng sản phẩm do một team phụ trách
+  - 'Hai cái là một: team product gọi là North Star, team growth gọi là OMTM, ngoài ra không khác gì'
+  - OMTM do CEO đặt một lần cho cả công ty và không đổi; North Star được từng team xem lại mỗi sprint
   answer: 0
   explanation: During onboarding work a team may focus on activation; after a pricing change, on trial-to-paid conversion.
   explanation_vi: Khi làm onboarding, team có thể tập trung vào activation; sau khi đổi giá, tập trung vào tỷ lệ chuyển từ dùng thử sang trả phí.

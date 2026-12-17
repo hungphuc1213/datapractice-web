@@ -1,4 +1,4 @@
-# Poisson: bếp bị quá tải bao thường xuyên?
+# Poisson: bếp bị quá tải thường xuyên đến mức nào?
 
 > Chủ đề: **Biến ngẫu nhiên & phân phối thường gặp** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 

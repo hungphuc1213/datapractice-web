@@ -1,4 +1,4 @@
-# End-to-End Cleaned Bookings Table
+# Clean Bookings Table, End to End
 
 > Topic: **Data Cleaning in SQL** · Difficulty: **hard** · Dialect: **PostgreSQL**
 

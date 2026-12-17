@@ -1,6 +1,6 @@
-# Fast membership with a set
+# Fast Membership Checks With a Set
 
-> Topic: **The collections Toolkit** · Difficulty: **medium** · Exercise: **Refactor** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **medium** · Exercise: **Refactor** · Language: **Python**
 
 ## Task
 

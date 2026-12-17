@@ -1,6 +1,6 @@
-# Đọc file CSV xuất ra
+# Đọc file CSV xuất từ hệ thống
 
-> Chủ đề: **File: CSV & JSON** · Độ khó: **dễ** · Dạng bài: **Điền vào chỗ trống** · Ngôn ngữ: **Python**
+> Chủ đề: **Làm việc với file CSV & JSON** · Độ khó: **dễ** · Dạng bài: **Điền vào chỗ trống** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

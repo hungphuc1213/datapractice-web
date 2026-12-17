@@ -1,6 +1,6 @@
-# Cách trung bình thể loại bao xa?
+# Chênh lệch lượt nghe so với trung bình thể loại
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

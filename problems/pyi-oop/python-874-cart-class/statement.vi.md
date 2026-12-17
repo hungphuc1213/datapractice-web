@@ -1,4 +1,4 @@
-# Class giỏ hàng
+# Tạo class giỏ hàng
 
 > Chủ đề: **Class & đối tượng** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

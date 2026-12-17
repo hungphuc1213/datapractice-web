@@ -1,4 +1,4 @@
-# GroupBy & tổng hợp dữ liệu chuyên sâu
+# GroupBy & tổng hợp dữ liệu
 
 `groupby` là `GROUP BY` của pandas, xây trên ý tưởng **split → apply → combine**: chia dòng thành nhóm, áp hàm lên từng nhóm, ghép kết quả lại. Chủ đề này xoay quanh việc biết mình cần bước apply *nào* (aggregate, transform hay filter).
 

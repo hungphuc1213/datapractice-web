@@ -1,4 +1,4 @@
-# Discount factory
+# Discount Function Factory (Closure)
 
 > Topic: **Functions in Depth** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

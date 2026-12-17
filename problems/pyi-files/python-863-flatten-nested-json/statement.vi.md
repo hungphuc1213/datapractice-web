@@ -1,6 +1,6 @@
 # Làm phẳng JSON lồng nhau
 
-> Chủ đề: **File: CSV & JSON** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Làm việc với file CSV & JSON** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 
