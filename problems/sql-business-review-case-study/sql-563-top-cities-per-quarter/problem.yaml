@@ -1,0 +1,42 @@
+slug: sql-563-top-cities-per-quarter
+title: Top Two Cities per Quarter
+title_vi: Hai thành phố dẫn đầu mỗi quý
+type: sql
+difficulty: medium
+tags:
+- dense-rank
+- top-n-per-group
+- case-study
+dialect: postgres
+timeout_s: 5
+tables:
+  customers:
+    customer_id: INTEGER
+    city: TEXT
+    signup_date: DATE
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+    status: TEXT
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

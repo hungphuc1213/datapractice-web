@@ -1,10 +1,12 @@
 # Users Who Never Watched (Anti-Join)
 
-> Topic: **Merge, Join & Concat** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. Lifecycle marketing wants subscribers with no viewing session at all.
+
+This problem only uses the tables `users`, `watch_sessions`.
 
 ## Data
 

@@ -1,4 +1,4 @@
-# Joins & Unions
+# Combining Tables: JOIN & UNION
 
 Business data is split across tables: riders in one, rides in another, stations in a third. **Joins** put columns side by side by matching keys; **unions** stack rows on top of each other. Choosing the wrong join is the most common reason a query returns "almost right" numbers.
 

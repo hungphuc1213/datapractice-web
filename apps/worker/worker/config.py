@@ -51,6 +51,8 @@ class WorkerSettings(BaseSettings):
     sandbox_volume: str | None = None
     sandbox_volume_root: str = "/jobs"
     worker_concurrency: int = 2
+    # Tests of one submission graded at the same time (one sandbox container each). 1 = one after another.
+    test_parallelism: int = 5
     job_timeout_s: int = 600
     stored_output_rows: int = 200  # learner output kept for visible tests (architecture §6)
 

@@ -1,0 +1,8 @@
+# problems/sql-business-review-case-study/topic.yaml
+slug: sql-business-review-case-study
+title: 'Case Study: E-commerce Business Review'
+order: 19
+course: sqli
+description: 'A monthly business review in SQL: revenue trend and MoM growth, new vs returning customers, top cities per quarter and repeat purchase.'
+title_vi: 'Case study: business review e-commerce'
+description_vi: 'Business review hằng tháng bằng SQL: xu hướng doanh thu và MoM, khách mới và khách quay lại, top thành phố mỗi quý và mua lặp lại.'

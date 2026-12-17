@@ -1,4 +1,4 @@
-# Catalog health check
+# Catalog Health Check
 
 > Topic: **Comprehensions & Pythonic Iteration** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

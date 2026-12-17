@@ -1,4 +1,4 @@
-# Các dòng hóa đơn
+# Tạo các dòng hóa đơn
 
 > Chủ đề: **Làm việc với chuỗi** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

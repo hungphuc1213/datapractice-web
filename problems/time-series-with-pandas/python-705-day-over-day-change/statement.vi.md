@@ -1,10 +1,12 @@
-# Thay đổi so với ngày trước (shift, diff, pct_change)
+# Biến động so với ngày trước (shift, diff, pct_change)
 
-> Chủ đề: **Xử lý ngày tháng & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Ngày giờ & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **VoltCharge**, một mạng lưới trạm sạc xe điện (hư cấu) ở Việt Nam. `charging_sessions` có mỗi phiên sạc một dòng và `stations` mô tả các trạm. Báo cáo ngày so sánh doanh thu mỗi ngày với ngày trước đó.
+
+Bài này chỉ dùng bảng `charging_sessions`.
 
 ## Dữ liệu
 

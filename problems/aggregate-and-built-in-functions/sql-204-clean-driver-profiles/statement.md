@@ -1,6 +1,6 @@
 # Clean Up Driver Profiles
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

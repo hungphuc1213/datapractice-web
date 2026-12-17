@@ -1,4 +1,4 @@
-# Sum of daily sales
+# Total Daily Sales
 
 > Topic: **Loops** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

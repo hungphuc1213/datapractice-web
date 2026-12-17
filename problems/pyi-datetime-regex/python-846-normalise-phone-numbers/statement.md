@@ -1,4 +1,4 @@
-# Normalise phone numbers
+# Normalize Phone Numbers
 
 > Topic: **Dates, Times & Regular Expressions** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

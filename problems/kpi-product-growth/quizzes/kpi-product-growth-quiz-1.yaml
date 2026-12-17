@@ -49,14 +49,14 @@ questions:
   prompt_vi: Trong growth accounting, nhóm nào là "resurrected" trong tháng M?
   options:
   - Active in M, not active in M−1, but active in some earlier month
-  - Active in both M and M−1
-  - Active in M for the first time ever
-  - Active in M−1 but not in M
+  - Active in both M and M−1, so they were retained this month
+  - Active in M for the very first time since they signed up
+  - Active in M−1 but no longer active in M, so they churned
   options_vi:
   - Hoạt động trong M, không hoạt động trong M−1, nhưng từng hoạt động ở một tháng trước đó
-  - Hoạt động trong cả M và M−1
-  - Hoạt động trong M lần đầu tiên
-  - Hoạt động trong M−1 nhưng không hoạt động trong M
+  - Hoạt động cả ở M và M−1, nên được giữ chân tháng này
+  - Hoạt động ở M lần đầu tiên kể từ khi đăng ký
+  - Hoạt động ở M−1 nhưng không còn ở M, nên đã rời đi
   answer: 0
   explanation: The other options are retained, new and churned users.
   explanation_vi: Các lựa chọn còn lại lần lượt là retained, new và churned.

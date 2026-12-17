@@ -14,7 +14,7 @@ import { clearUserCache, useAuth } from "@/lib/useUser";
 
 function safeNext(next: string | null): string {
   // Only same-site paths: never redirect to another origin after login.
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/courses";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
 }
 
 function GoogleIcon() {
@@ -159,7 +159,7 @@ function LoginCard() {
         <Suspense>
           <LoginForm />
         </Suspense>
-        <Link href="/courses" className="mt-6 block text-center text-xs text-stone-500 hover:text-brand-700">
+        <Link href="/" className="mt-6 block text-center text-xs text-stone-500 hover:text-brand-700">
           ← {t("login.back")}
         </Link>
       </div>

@@ -1,10 +1,12 @@
-# Seller Scorecard With Named Aggregation
+# Seller Scorecard (Named Aggregation)
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. Account managers review one scorecard row per seller, built from all its orders.
+
+This problem only uses the `orders` table.
 
 ## Data
 

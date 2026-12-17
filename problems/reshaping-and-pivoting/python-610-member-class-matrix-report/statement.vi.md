@@ -1,6 +1,6 @@
-# Ma trận hội viên × lớp kèm lớp yêu thích
+# Ma trận hội viên × lớp kèm lớp yêu thích nhất
 
-> Chủ đề: **Pivot table & xoay chiều dữ liệu** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Pivot table & đổi cấu trúc bảng** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 

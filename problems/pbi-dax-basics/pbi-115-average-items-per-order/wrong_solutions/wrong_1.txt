@@ -1,0 +1,3 @@
+-- Bug: maximum instead of average
+-- Bug (vi): Lấy MAX thay vì trung bình
+Avg Quantity = MAX ( fact_orders[quantity] )

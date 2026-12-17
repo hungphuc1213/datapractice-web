@@ -1,10 +1,12 @@
-# Mọi nội dung kèm tổng số phút xem
+# Mọi nội dung kèm tổng phút xem (kể cả 0 phút)
 
-> Chủ đề: **Nối bảng: merge, join & concat** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Kết hợp bảng: merge, join & concat** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **CineVerse**, một dịch vụ xem phim trực tuyến (hư cấu) ở Đông Nam Á. `users` là thuê bao, `titles` là danh mục nội dung, `watch_sessions` có mỗi phiên xem một dòng và `ratings` chứa đánh giá sao. Buổi rà soát danh mục cần mọi nội dung, kể cả nội dung không ai xem.
+
+Bài này chỉ dùng các bảng `titles`, `watch_sessions`.
 
 ## Dữ liệu
 

@@ -1,10 +1,12 @@
 # Tỉ trọng của mỗi đơn trong người bán (transform)
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **ShopSphere**, một sàn thương mại điện tử (hư cấu) ở Đông Nam Á. `orders` có mỗi đơn một dòng và `sellers` mô tả các shop bán trên sàn. Để phát hiện đơn lớn đột xuất, analyst so sánh mỗi đơn đã giao với tổng giá trị đã giao của người bán đó.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

@@ -1,10 +1,12 @@
-# Drop Re-Sent Bookings
+# Remove Duplicate Re-Sent Bookings
 
 > Topic: **Data Cleaning with pandas** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **QuickFix**, a (fictional) home-repair service in Vietnam. Bookings come from the app, the hotline and partner shops, and nobody validated the input. `bookings` has one row per booking and `technicians` lists the repair staff. A bug in the app re-sends some bookings: the copy is identical except for a new `booking_id`.
+
+This problem only uses the `bookings` table.
 
 ## Data
 

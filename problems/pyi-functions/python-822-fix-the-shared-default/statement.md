@@ -1,4 +1,4 @@
-# Fix the shared default
+# Fix the Shared Default Argument
 
 > Topic: **Functions in Depth** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 

@@ -1,0 +1,8 @@
+# problems/sql-date-time-functions/topic.yaml
+slug: sql-date-time-functions
+title: Date & Time Functions
+order: 4
+course: sql
+description: DATE_TRUNC, EXTRACT, INTERVAL, AGE and TO_CHAR; grouping by week, month and quarter; half-open date ranges and durations.
+title_vi: Xử lý ngày giờ
+description_vi: DATE_TRUNC, EXTRACT, INTERVAL, AGE và TO_CHAR; gom theo tuần, tháng, quý; khoảng ngày nửa mở và tính thời lượng.

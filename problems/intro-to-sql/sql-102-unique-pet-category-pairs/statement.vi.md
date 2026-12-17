@@ -1,6 +1,6 @@
-# Các cặp loại thú cưng và nhóm sản phẩm không trùng
+# Các cặp loại thú cưng × danh mục không trùng lặp
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

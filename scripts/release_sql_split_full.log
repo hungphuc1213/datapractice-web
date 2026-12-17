@@ -1,0 +1,529 @@
+=== 1/6 Off-site backup (pull_backup.cmd) ===
+=== Backup lydata@192.168.1.30 -> G:\My Drive\Web\LYDATA-backups\lydata-20261217-0911.dump ===
+OK: 1970384 bytes
+=== 2/6 Learner data BEFORE ===
+ progress_rows | submissions | lessons_learned | enrolled_sql | enrolled_sqli | certificates 
+---------------+-------------+-----------------+--------------+---------------+--------------
+           206 |         558 |              98 |           49 |            48 |            4
+(1 row)
+
+=== 3/6 Pack the code without Power BI ===
+package OK, no problems/pbi-*
+=== 4/6 Upload and deploy the server ===
+
+=== 1/6 Grading sandboxes (cached when unchanged) ===
+sha256:ab88d3919e5e16dbe6165bc927e06e2abb40c72e68fde31f6e561422422f843a
+sha256:7363d476cd7b54af6ef14bed254b5ee3640306e854ca1bf7e8caecd09f7512e9
+sha256:f7ebea018ba010e3a55ebe5533be5e6cd35588a0378be3f439aa1f56c7ed43f4
+sha256:6d6d119d2cacc29315ca6f24abb13bbf09cfb33fcafef9f29dff0fb5c3e795c6
+
+=== 2/6 App image (api + worker + tools) ===
+ Image lydata-app:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 479B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.10kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/node:22-bookworm-slim
+#4 DONE 0.3s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.3s
+
+#5 [excel-engine 1/4] FROM docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#5 resolve docker.io/library/node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1  1/10] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 473.80kB done
+#7 DONE 0.0s
+
+#8 [stage-1  4/10] COPY --from=excel-engine /opt/excel /opt/excel
+#8 CACHED
+
+#9 [excel-engine 2/4] WORKDIR /opt/excel
+#9 CACHED
+
+#10 [excel-engine 3/4] COPY sandboxes/excel/package.json sandboxes/excel/run.mjs sandboxes/excel/functions.mjs ./
+#10 CACHED
+
+#11 [stage-1  6/10] COPY packages/grader packages/grader
+#11 CACHED
+
+#12 [stage-1  2/10] RUN apt-get update     && apt-get install -y --no-install-recommends libstdc++6 git     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-1  5/10] WORKDIR /src
+#13 CACHED
+
+#14 [excel-engine 4/4] RUN npm install --omit=dev --no-audit --no-fund     && npm cache clean --force
+#14 CACHED
+
+#15 [stage-1  3/10] COPY --from=excel-engine /usr/local/bin/node /usr/local/bin/node
+#15 CACHED
+
+#16 [stage-1  7/10] COPY apps/worker apps/worker
+#16 CACHED
+
+#17 [stage-1  8/10] COPY apps/api apps/api
+#17 DONE 0.1s
+
+#18 [stage-1  9/10] RUN pip install ./packages/grader ./apps/worker ./apps/api     && rm -rf /src
+#18 0.998 Processing ./packages/grader
+#18 1.000   Installing build dependencies: started
+#18 3.887   Installing build dependencies: finished with status 'done'
+#18 3.888   Getting requirements to build wheel: started
+#18 4.095   Getting requirements to build wheel: finished with status 'done'
+#18 4.096   Preparing metadata (pyproject.toml): started
+#18 4.389   Preparing metadata (pyproject.toml): finished with status 'done'
+#18 4.391 Processing ./apps/worker
+#18 4.393   Installing build dependencies: started
+#18 7.151   Installing build dependencies: finished with status 'done'
+#18 7.152   Getting requirements to build wheel: started
+#18 7.363   Getting requirements to build wheel: finished with status 'done'
+#18 7.363   Preparing metadata (pyproject.toml): started
+#18 7.651   Preparing metadata (pyproject.toml): finished with status 'done'
+#18 7.652 Processing ./apps/api
+#18 7.653   Installing build dependencies: started
+#18 10.51   Installing build dependencies: finished with status 'done'
+#18 10.51   Getting requirements to build wheel: started
+#18 10.72   Getting requirements to build wheel: finished with status 'done'
+#18 10.72   Preparing metadata (pyproject.toml): started
+#18 11.02   Preparing metadata (pyproject.toml): finished with status 'done'
+#18 11.57 Collecting pandas>=2.2 (from grader==0.2.0)
+#18 11.77   Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#18 11.89 Collecting psycopg>=3.1 (from psycopg[binary]>=3.1->grader==0.2.0)
+#18 11.95   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+#18 12.10 Collecting pyarrow>=15 (from grader==0.2.0)
+#18 12.16   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+#18 12.30 Collecting pydantic>=2.6 (from grader==0.2.0)
+#18 12.36   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#18 12.59 Collecting pyyaml>=6.0 (from grader==0.2.0)
+#18 12.65   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#18 12.80 Collecting sqlglot>=25.0 (from grader==0.2.0)
+#18 12.86   Downloading sqlglot-30.40.0-py3-none-any.whl.metadata (26 kB)
+#18 12.96 Collecting arq>=0.26 (from practice-worker==0.1.0)
+#18 13.02   Downloading arq-0.28.0-py3-none-any.whl.metadata (2.8 kB)
+#18 13.38 Collecting boto3>=1.34 (from practice-worker==0.1.0)
+#18 13.44   Downloading boto3-1.45.2-py3-none-any.whl.metadata (7.5 kB)
+#18 13.53 Collecting docker>=7.1 (from practice-worker==0.1.0)
+#18 13.59   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#18 13.69 Collecting pydantic-settings>=2.3 (from practice-worker==0.1.0)
+#18 13.75   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#18 13.86 Collecting redis>=5.0 (from practice-worker==0.1.0)
+#18 13.92   Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+#18 14.02 Collecting alembic>=1.13 (from practice-api==0.1.0)
+#18 14.08   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#18 14.19 Collecting asyncpg>=0.29 (from practice-api==0.1.0)
+#18 14.25   Downloading asyncpg-0.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+#18 14.33 Collecting email-validator>=2.1 (from practice-api==0.1.0)
+#18 14.39   Downloading email_validator-2.4.0-py3-none-any.whl.metadata (26 kB)
+#18 14.52 Collecting fastapi>=0.115 (from practice-api==0.1.0)
+#18 14.58   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+#18 14.69 Collecting httpx>=0.27 (from practice-api==0.1.0)
+#18 14.75   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#18 14.83 Collecting pwdlib>=0.2 (from pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 14.89   Downloading pwdlib-0.4.2-py3-none-any.whl.metadata (6.2 kB)
+#18 15.00 Collecting pyjwt>=2.8 (from practice-api==0.1.0)
+#18 15.06   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#18 15.33 Collecting sqlalchemy>=2.0.30 (from sqlalchemy[asyncio]>=2.0.30->practice-api==0.1.0)
+#18 15.39   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#18 15.49 Collecting tzdata (from practice-api==0.1.0)
+#18 15.55   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#18 15.65 Collecting uvicorn>=0.30 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 15.71   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#18 15.82 Collecting Mako (from alembic>=1.13->practice-api==0.1.0)
+#18 15.88   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#18 15.97 Collecting typing-extensions>=4.12 (from alembic>=1.13->practice-api==0.1.0)
+#18 16.03   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#18 16.12 Collecting click>=8.0 (from arq>=0.26->practice-worker==0.1.0)
+#18 16.18   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#18 16.20 Collecting redis>=5.0 (from practice-worker==0.1.0)
+#18 16.26   Downloading redis-5.3.1-py3-none-any.whl.metadata (9.2 kB)
+#18 16.65 Collecting botocore<1.46.0,>=1.45.2 (from boto3>=1.34->practice-worker==0.1.0)
+#18 16.72   Downloading botocore-1.45.2-py3-none-any.whl.metadata (5.6 kB)
+#18 16.80 Collecting jmespath<2.0.0,>=0.7.1 (from boto3>=1.34->practice-worker==0.1.0)
+#18 16.86   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#18 16.95 Collecting s3transfer<0.20.0,>=0.19.0 (from boto3>=1.34->practice-worker==0.1.0)
+#18 17.01   Downloading s3transfer-0.19.4-py3-none-any.whl.metadata (1.7 kB)
+#18 17.11 Collecting requests>=2.26.0 (from docker>=7.1->practice-worker==0.1.0)
+#18 17.18   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#18 17.26 Collecting urllib3>=1.26.0 (from docker>=7.1->practice-worker==0.1.0)
+#18 17.32   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#18 17.41 Collecting dnspython>=2.0.0 (from email-validator>=2.1->practice-api==0.1.0)
+#18 17.47   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+#18 17.56 Collecting idna>=2.0.0 (from email-validator>=2.1->practice-api==0.1.0)
+#18 17.62   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#18 17.73 Collecting starlette>=1.6.0 (from fastapi>=0.115->practice-api==0.1.0)
+#18 17.78   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#18 17.87 Collecting anyio>=4.1.0 (from fastapi>=0.115->practice-api==0.1.0)
+#18 17.93   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#18 18.03 Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->practice-api==0.1.0)
+#18 18.09   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#18 18.17 Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->practice-api==0.1.0)
+#18 18.23   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#18 18.32 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->practice-api==0.1.0)
+#18 18.38   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#18 18.48 Collecting certifi (from httpx>=0.27->practice-api==0.1.0)
+#18 18.53   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#18 18.62 Collecting httpcore==1.* (from httpx>=0.27->practice-api==0.1.0)
+#18 18.68   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#18 18.77 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27->practice-api==0.1.0)
+#18 18.83   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#18 19.07 Collecting numpy>=2.0.2 (from pandas>=2.2->grader==0.2.0)
+#18 19.13   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#18 19.21 Collecting python-dateutil>=2.9.0 (from pandas>=2.2->grader==0.2.0)
+#18 19.27   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#18 19.46 Collecting psycopg-binary==3.3.10 (from psycopg[binary]>=3.1->grader==0.2.0)
+#18 19.52   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#18 19.62 Collecting argon2-cffi>=23.1.0 (from pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 19.68   Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+#18 19.76 Collecting annotated-types>=0.6.0 (from pydantic>=2.6->grader==0.2.0)
+#18 19.82   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#18 20.36 Collecting pydantic-core==2.50.5 (from pydantic>=2.6->grader==0.2.0)
+#18 20.42   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#18 20.52 Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.3->practice-worker==0.1.0)
+#18 20.58   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#18 20.76 Collecting greenlet>=1 (from sqlalchemy[asyncio]>=2.0.30->practice-api==0.1.0)
+#18 20.82   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#18 20.94 Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 21.00   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#18 21.11 Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 21.17   Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#18 21.30 Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 21.36   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#18 21.52 Collecting websockets>=13.0 (from uvicorn[standard]>=0.30->practice-api==0.1.0)
+#18 21.58   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#18 21.68 Collecting argon2-cffi-bindings (from argon2-cffi>=23.1.0->pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 21.74   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+#18 21.96 Collecting hiredis>=3.0.0 (from redis[hiredis]<6,>=4.2.0->arq>=0.26->practice-worker==0.1.0)
+#18 22.03   Downloading hiredis-3.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (7.5 kB)
+#18 22.19 Collecting charset_normalizer<4,>=2 (from requests>=2.26.0->docker>=7.1->practice-worker==0.1.0)
+#18 22.25   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#18 22.55 Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13->practice-api==0.1.0)
+#18 22.61   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#18 22.76 Collecting cffi>=1.0.1 (from argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 22.82   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#18 22.89 Collecting pycparser (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi>=23.1.0->pwdlib[argon2]>=0.2->practice-api==0.1.0)
+#18 22.95   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#18 23.03 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#18 23.16 Downloading arq-0.28.0-py3-none-any.whl (26 kB)
+#18 23.22 Downloading asyncpg-0.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (3.8 MB)
+#18 23.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 22.4 MB/s eta 0:00:00
+#18 23.46 Downloading boto3-1.45.2-py3-none-any.whl (140 kB)
+#18 23.53 Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+#18 23.59 Downloading email_validator-2.4.0-py3-none-any.whl (36 kB)
+#18 23.65 Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+#18 23.71 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#18 23.77 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#18 23.84 Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#18 23.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 84.2 MB/s eta 0:00:00
+#18 24.04 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+#18 24.11 Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#18 24.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 47.2 MB/s eta 0:00:00
+#18 24.26 Downloading pwdlib-0.4.2-py3-none-any.whl (9.9 kB)
+#18 24.32 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+#18 25.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 77.1 MB/s eta 0:00:00
+#18 25.10 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#18 25.16 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#18 25.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 131.0 MB/s eta 0:00:00
+#18 25.23 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#18 25.29 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#18 25.35 Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+#18 25.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 188.6 MB/s eta 0:00:00
+#18 25.43 Downloading redis-5.3.1-py3-none-any.whl (272 kB)
+#18 25.49 Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+#18 25.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 76.8 MB/s eta 0:00:00
+#18 25.61 Downloading sqlglot-30.40.0-py3-none-any.whl (878 kB)
+#18 25.61    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 878.4/878.4 kB 298.4 MB/s eta 0:00:00
+#18 25.67 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#18 25.73 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#18 25.79 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#18 25.85 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#18 25.92 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#18 25.98 Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+#18 26.04 Downloading botocore-1.45.2-py3-none-any.whl (17.7 MB)
+#18 26.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.7/17.7 MB 77.2 MB/s eta 0:00:00
+#18 26.33 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#18 26.39 Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+#18 26.45 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#18 26.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 73.9 MB/s eta 0:00:00
+#18 26.52 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#18 26.58 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#18 26.58    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 585.8 MB/s eta 0:00:00
+#18 26.64 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#18 26.71 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#18 26.77 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#18 26.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 81.0 MB/s eta 0:00:00
+#18 27.02 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#18 27.08 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#18 27.14 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#18 27.21 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#18 27.27 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#18 27.33 Downloading s3transfer-0.19.4-py3-none-any.whl (97 kB)
+#18 27.39 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#18 27.45 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#18 27.51 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#18 27.57 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#18 27.64 Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#18 27.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 76.9 MB/s eta 0:00:00
+#18 27.77 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#18 27.83 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#18 27.89 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#18 27.95 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#18 28.02 Downloading hiredis-3.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (314 kB)
+#18 28.08 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#18 28.14 Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+#18 28.20 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#18 28.27 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#18 28.42 Building wheels for collected packages: grader, practice-worker, practice-api
+#18 28.42   Building wheel for grader (pyproject.toml): started
+#18 28.51   Building wheel for grader (pyproject.toml): finished with status 'done'
+#18 28.51   Created wheel for grader: filename=grader-0.2.0-py3-none-any.whl size=106977 sha256=c6b543ed777799c5b68da29c95d203cfa18c03402bfa28ff2596486e81b1b414
+#18 28.51   Stored in directory: /tmp/pip-ephem-wheel-cache-x75i6g44/wheels/c2/6c/4e/656249b38a1f8790bf49b65ee1c08909d9aa6177a8ca8b2eea
+#18 28.51   Building wheel for practice-worker (pyproject.toml): started
+#18 28.59   Building wheel for practice-worker (pyproject.toml): finished with status 'done'
+#18 28.59   Created wheel for practice-worker: filename=practice_worker-0.1.0-py3-none-any.whl size=17501 sha256=311a9cbe497df2867a7278bb437f3fdca4dab0df86ed87259401c2f8b638cb51
+#18 28.59   Stored in directory: /tmp/pip-ephem-wheel-cache-x75i6g44/wheels/99/c0/d5/80adcf98671e5d526cfc2575c3e646c169ff446667a1e7a2b6
+#18 28.59   Building wheel for practice-api (pyproject.toml): started
+#18 28.68   Building wheel for practice-api (pyproject.toml): finished with status 'done'
+#18 28.68   Created wheel for practice-api: filename=practice_api-0.1.0-py3-none-any.whl size=127062 sha256=03ec111726368b8f639c0a8903f128cd93684da1c1b42d7df6e880643232547a
+#18 28.68   Stored in directory: /tmp/pip-ephem-wheel-cache-x75i6g44/wheels/81/56/6d/98bb059abb157f43a601325c51041df6e0142cb85314849bef
+#18 28.68 Successfully built grader practice-worker practice-api
+#18 28.77 Installing collected packages: websockets, uvloop, urllib3, tzdata, typing-extensions, sqlglot, pyyaml, python-dotenv, pyjwt, pycparser, pyarrow, pwdlib, psycopg-binary, numpy, MarkupSafe, jmespath, idna, httptools, hiredis, h11, greenlet, dnspython, click, charset_normalizer, certifi, asyncpg, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, requests, redis, python-dateutil, pydantic-core, psycopg, opentelemetry-api, Mako, httpcore, email-validator, cffi, anyio, watchfiles, starlette, pydantic, pandas, httpx, docker, botocore, argon2-cffi-bindings, alembic, s3transfer, pydantic-settings, grader, fastapi, arq, argon2-cffi, boto3, practice-worker, practice-api
+#18 38.81 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 arq-0.28.0 asyncpg-0.32.0 boto3-1.45.2 botocore-1.45.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 dnspython-2.9.2 docker-7.2.0 email-validator-2.4.0 fastapi-0.168.1 grader-0.2.0 greenlet-3.5.6 h11-0.16.0 hiredis-3.5.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 jmespath-1.1.0 numpy-2.5.5 opentelemetry-api-1.46.1 pandas-3.1.2 practice-api-0.1.0 practice-worker-0.1.0 psycopg-3.3.10 psycopg-binary-3.3.10 pwdlib-0.4.2 pyarrow-26.0.1 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.4 pyjwt-2.15.1 python-dateutil-4.0.0 python-dotenv-1.2.4 pyyaml-6.0.5 redis-5.3.1 requests-2.34.2 s3transfer-0.19.4 sqlalchemy-2.1.10 sqlglot-30.40.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.58.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4
+#18 38.81 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#18 DONE 39.5s
+
+#19 [stage-1 10/10] WORKDIR /app
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 12.8s done
+#20 exporting manifest sha256:b9011b1488813be460010824e0a376b21a50b8990ba3bb48d5697e712e54775f done
+#20 exporting config sha256:ddb6a298d07a141e976050e734f9eab12da4b8d210dee51eea9b058833261831 done
+#20 exporting attestation manifest sha256:9428d5a6433c69926e1982e43dcddbbfc60f1b0ff29eeeccdbecd903b7410009 0.0s done
+#20 exporting manifest list sha256:e39442f6a3bb2a97ff3883dd3af17f3baafa8de33952876d628d6ab79bf6e456 done
+#20 naming to docker.io/library/lydata-app:latest done
+#20 unpacking to docker.io/library/lydata-app:latest
+#20 unpacking to docker.io/library/lydata-app:latest 1.9s done
+#20 DONE 14.7s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image lydata-app:latest Built 
+
+=== 3/6 Database + Redis ===
+ Container lydata-postgres-1 Running 
+ Container lydata-redis-1 Running 
+ Container lydata-postgres-1 Waiting 
+ Container lydata-redis-1 Waiting 
+ Container lydata-redis-1 Healthy 
+ Container lydata-postgres-1 Healthy 
+
+=== 4/6 Database migrations ===
+ Container lydata-postgres-1 Running 
+ Container lydata-grader-postgres-1 Starting 
+ Container lydata-grader-postgres-1 Started 
+ Container lydata-grader-postgres-1 Waiting 
+ Container lydata-postgres-1 Waiting 
+ Container lydata-postgres-1 Healthy 
+ Container lydata-grader-postgres-1 Healthy 
+ Container lydata-tools-run-2470e5b0e20a Creating 
+ Container lydata-tools-run-2470e5b0e20a Created 
+
+=== 5/6 Sync problems (datasets, expected answers, DB rows) ===
+ Container lydata-postgres-1 Running 
+ Container lydata-grader-postgres-1 Running 
+ Container lydata-grader-postgres-1 Waiting 
+ Container lydata-postgres-1 Waiting 
+ Container lydata-grader-postgres-1 Healthy 
+ Container lydata-postgres-1 Healthy 
+ Container lydata-tools-run-b31e616cf3ce Creating 
+ Container lydata-tools-run-b31e616cf3ce Created 
+validate 0 of 483 problem(s)
+built 0: -
+skipped (version already built) 483: sql-101-product-list-aliases@1f33bf8dcc34, sql-102-unique-pet-category-pairs@65c846076563, sql-103-catalog-variety-counts@2d042bfd0cc5, sql-104-large-suppliers-outside-coastal@ae61d1a3e006, sql-105-bird-and-fish-launches-2018-2022@2c4913d05078, sql-106-newsletter-eligible-products@cba491e53212, sql-107-names-starting-with-cat@9d54fc42db22, sql-108-missing-rating-or-stock@2f44190b8249, sql-109-merchandiser-catalog-view@44c28402ff4c, sql-110-top5-rated-dog-products@e9e5dab0479d, sql-201-lumora-trips-in-one-row@a8f251e45eae, sql-202-trips-by-city-and-tier@d21ac028c8f7, sql-203-label-trip-punctuality@2ddd1039741c, sql-204-clean-driver-profiles@c74f783e0dd9, sql-205-high-earning-car-drivers@f00c2ac91256, sql-206-trip-distance-bands@ec0482b1de78, sql-207-trip-status-pivot-by-city@88844bc79503, sql-208-trip-calendar-and-cutoff@5718db3d55b1, sql-209-zone-density-by-city@4b5797c51bc4, sql-210-common-words-in-trip-feedback@c79726538863, sql-221-monthly-revenue-date-trunc@8517f012144d, sql-222-sales-by-weekday@ba5d5a23074b, sql-223-orders-by-day-part@0accd1329c99, sql-224-last-week-revenue-by-store@7d2dca546b00, sql-225-average-delivery-minutes@991cb68c46c9, sql-226-member-age-and-tenure@180c369d6fb3, sql-227-quarterly-report-labels@9a80706c739b, sql-228-store-activity-span@1cfef644d785, sql-231-best-contact-with-coalesce@2bafee366101, sql-232-safe-division-with-nullif@7c0cb06d23b5, sql-233-leads-by-email-domain@cdcd0b0e0b35, sql-234-search-leads-with-ilike@6969abb4baea, sql-235-budget-text-to-number@cf7e5b9aacba, sql-236-mailing-labels-with-concat-ws@a79be721db99, sql-237-boxes-and-shipping-weight@3cfea2442307, sql-238-normalize-phone-numbers@3287956e6bec, sql-001-revenue-by-station-type@ae1456b126f3, sql-002-riders-without-completed-ride@db7e8ab0636c, sql-003-fare-per-rider@169dc66d103a, sql-004-who-invited-whom@cb435fcb929d, sql-005-combine-rental-channels@381041b3aa2e, sql-006-active-rider-days@6ad00176446b, sql-007-maintenance-budget-vs-spend@9812d6414c80, sql-301-revenue-for-every-district@7a77204c3d70, sql-302-station-type-week-grid@d1599834c178, sql-303-invite-chain@5c922a4f9a3b, sql-311-revenue-by-category@f15cb07d40b6, sql-312-top-five-customers@7d8c3b1ae52c, sql-313-customers-without-purchase@b5d97440d425, sql-314-monthly-channel-report@44825da17995, sql-315-basket-size-by-city@0a395da33569, sql-316-city-sales-summary@e6ef60c9137d, sql-008-above-average-fare@5dc944450fb0, sql-009-above-rider-average@1c59924abe66, sql-010-stations-above-avg-revenue@9c3c18b64a0d, sql-011-top3-riders-rank@3697401210f3, sql-401-enrollments-of-data-learners@08f3dd8f18d8, sql-402-learners-never-paid-for-design@6192e884f7dc, sql-403-enrollment-share-of-track@7607e0dbc543, sql-404-committed-learners-derived-table@4922a56bf678, sql-405-monthly-track-revenue-mom@16cda6d3c2e7, sql-406-top2-courses-per-track@5da6ff0657a3, sql-411-customers-in-both-channels@54d682b6e9b1, sql-412-lapsed-customers-with-except@e045062a36d0, sql-413-region-category-rollup@3fee7bf19542, sql-414-revenue-by-grouping-sets@7a7577f398b8, sql-415-region-scorecard-with-filter@900104abc3d1, sql-416-category-month-pivot@638abda510f3, sql-417-single-channel-customers@0fea13746004, sql-418-year-quarter-report@26f298b5cbe2, sql-601-streams-vs-catalog-average@a3599d5a17c8, sql-602-streams-vs-genre-average@0074b190f2d4, sql-603-three-ways-to-rank-ratings@a75d1b37947e, sql-604-years-between-track-releases@944b8f132f70, sql-605-running-streams-per-artist@cb316227b43d, sql-606-top2-tracks-per-genre@bd2fd37205e9, sql-607-genre-streams-moving-average@a9e1921e8488, sql-608-longest-and-shortest-track@4f03368454d2, sql-609-label-streams-ladder@6f6ac5687f90, sql-610-indie-label-monthly-report@4bc17248ea8b, sql-621-rolling-seven-calendar-days@0fc9bf5c398b, sql-622-kit-percentiles@a9e890381747, sql-623-median-delivery-time@c40b682f9ad9, sql-624-spend-quartiles-with-ntile@62402eb02ef1, sql-625-longest-login-streak@aec6ce540916, sql-626-sessions-from-app-opens@44f4e6a12167, sql-627-current-address-per-customer@0bb4a2c6d2d9, sql-628-pareto-abc-classes@ca4bbda78fd4, sql-701-repeated-guest-names@d5202b129b1f, sql-702-standardize-booking-status@f9724e078717, sql-703-unify-guest-nationality@44fb33e82191, sql-704-fill-missing-guest-names@362bbafad6d0, sql-705-clean-nightly-rates-per-hotel@eb0dee379b9c, sql-706-booking-data-quality-profile@b8de67642256, sql-707-first-booking-per-guest@c35f62992a1d, sql-708-exact-duplicate-bookings@e95ae20a63e3, sql-709-parse-mixed-check-in-dates@ce295deb013b, sql-710-end-to-end-clean-bookings@c7e043c6b893, sql-541-funnel-step-counts@893756e38e12, sql-542-ordered-funnel@950a1cff4b71, sql-543-step-conversion-rates@10eb8902788d, sql-544-time-to-first-purchase@9c0c1c2fa20d, sql-545-daily-purchases-with-calendar@d4523eb9396d, sql-546-conversion-by-channel@60b1edcab0a0, sql-547-purchase-within-seven-days@9e150676f09c, sql-548-funnel-drop-off-report@52713f40f48f, sql-012-monthly-rider-retention@13bdc086d9e0, sql-013-rider-rfm-scores@db491e68d497, sql-501-first-paid-month@30eb11c79a0e, sql-502-new-learners-per-cohort@a85afb1e267a, sql-503-learner-month-number@9f66d7cda772, sql-504-learner-rfm-raw-values@9be78a604fc5, sql-505-subscriber-retention-matrix@2a2e4e355fe7, sql-506-install-day1-day7-retention@53d4799d3d05, sql-507-learner-rfm-code@fda6325ad0cf, sql-508-learner-rfm-segments@98abf676451c, sql-561-monthly-revenue-trend@a0d18b10785f, sql-562-new-vs-returning-revenue@5883fd8356b8, sql-563-top-cities-per-quarter@4a721e2bb61c, sql-564-repeat-purchase-30-days@ca22a6de76fd, sql-565-order-status-mix@971d5a987710, sql-566-monthly-kpi-table@49101028c8bd, python-101-menu-board-columns@db9235a484e9, python-102-affordable-espresso-drinks@c90e06784461, python-103-large-tea-and-cold-brew@94941f411f6c, python-104-items-missing-calories@3d4f4466b9ad, python-105-menu-sorted-for-print@88b4c8ee5616, python-106-price-with-tax-and-per-100-kcal@8339a53c01df, python-107-three-priciest-items-with-ties@cd7a337b568b, python-108-early-february-card-orders@cdb404209007, python-109-latte-drinks-without-decaf@0ce66c48bf88, python-110-menu-cleanup-shortlist@af91a284d8a7, python-201-flight-load-factor@afd9696919af, python-202-on-time-status-np-where@76fcc5b01b27, python-203-aircraft-family-map@163157282a4a, python-204-route-distance-bands-cut@721a1f46efd5, python-205-revenue-per-seat-km-map-series@398d20d38794, python-206-delay-compensation-clip@4102eea93741, python-207-fare-tier-np-select@b61c2546b53f, python-208-load-factor-quartiles-qcut@de4a619d7bca, python-209-status-message-apply@cdcbf5b5cae2, python-210-flight-review-flags@a8e99e44ace0, python-401-revenue-by-category@1bab9a1e8474, python-402-seller-scorecard-named-agg@dc3e078b7f77, python-403-voucher-usage-count-vs-size@e94d789faee9, python-404-status-share-per-seller@0555d168404d, python-405-order-share-of-seller-transform@66be7943e0b5, python-406-category-month-pivot-multikey@d58bdb75a42c, python-407-sellers-with-enough-orders-filter@c6c2ccb40767, python-408-top-category-per-seller-idxmax@7c3e63d29f51, python-409-orders-above-category-average@2bb96e422165, python-410-tier-performance-report@262522d143d1, python-301-drop-resent-bookings@ea5138f4c82f, python-302-fill-missing-ratings@a7f5d87f244c, python-303-clean-city-names@dde0c8e09954, python-304-parse-quoted-prices@15a6af3addc7, python-305-normalize-phone-numbers@cd323b4a5cb8, python-306-standardize-status-counts@7f59819c635a, python-307-technicians-with-electrical-skill@e7506827f425, python-308-billable-bookings@eea80e79eb3d, python-309-units-and-urgency-from-text@e4a39cb39309, python-310-clean-revenue-by-city@d1b7d3752332, python-501-sessions-with-title-details@178d8e65ecc1, python-502-users-who-never-watched-anti-join@f9aa4ef62d4c, python-503-titles-with-zero-minutes@f9bfb4586a2e, python-504-orphan-sessions-right-only@12bbada54b21, python-505-rating-vs-minutes-two-keys@d986c4184d18, python-506-minutes-by-plan-left-right-on@353539d82294, python-507-average-rating-vs-genre-suffixes@4156075e3c2e, python-508-stack-mobile-and-tv-concat@6abfb2ec3008, python-509-fill-plan-gaps-combine-first@a007641d6822, python-510-user-engagement-360@a50283e10abd, python-601-visits-gym-by-class-pivot-table@1a602bb91d0c, python-602-survey-wide-to-long-melt@4e779c3e1c8c, python-603-average-score-gym-by-aspect@5f121d9abc4d, python-604-weekly-visits-pivot@2559e445579c, python-605-class-mix-crosstab-normalize@518dadb724e3, python-606-pivot-with-margins@974103883dc7, python-607-stack-unstack-best-week@06ce63e68bf4, python-608-goals-explode@6dc232ed57d1, python-609-goals-one-hot-get-dummies@d7358dc37b1b, python-610-member-class-matrix-report@2a94aa457a41, python-701-session-duration-and-hour@7c05e68e19d7, python-702-daily-energy-resample@07b2da37ad2c, python-703-sessions-per-day-reindex@305c20e5a2ee, python-704-rolling-3-day-energy@810b851237da, python-705-day-over-day-change@55842e0024eb, python-706-weekly-revenue-by-city-resample@867f043e8f0e, python-707-vehicle-cumulative-energy@12738494fba1, python-708-days-between-visits@d84532fde479, python-709-peak-hour-utilisation@9f3324b772b1, python-710-station-daily-kpi-report@7c0a70b665c0, python-801-order-amount-summary-describe@195155920293, python-802-iqr-outlier-orders@979df28cf168, python-803-customer-metrics-correlation@14bd7b77e761, python-804-monthly-cohort-retention@8fd7ed6b7cba, python-805-rfm-scores-qcut@d5c3be2293fa, python-806-website-funnel@f47075e5e0ce, python-807-channel-quality-report@003a7ceca5e2, python-808-time-to-second-order@e1d2d44d597e, python-809-subscription-vs-one-off@ccd76dd364c3, python-810-monthly-business-review@c90fbb0da55c, excel-101-weekly-revenue-totals@f1bba448b1c2, excel-102-unit-margin-per-product@e01c57888445, excel-103-price-with-vat@949c63769e2c, excel-104-stock-value-in-vnd@bc1f8475e402, excel-105-online-sales-stats@e2ff5f0f6932, excel-106-online-share-by-week@ee369fff0366, excel-107-cumulative-online-revenue@88e1b9473f29, excel-108-markup-vs-margin@29e7aafe834c, excel-109-target-price-gap@4e77fc8be91a, excel-110-inventory-snapshot@f09a34fe7361, excel-201-free-shipping-flag@59ed44326594, excel-202-shipping-fee-tiers@c886c967f5bc, excel-203-priority-gold-orders@17695209fdcb, excel-204-orders-to-review@5082aa75d23a, excel-205-rating-labels@d0d308d188df, excel-206-tier-discount@6e41b2afe63a, excel-207-value-per-item@bbc90bce3363, excel-208-late-delivery-voucher@06d5c8ad3ef0, excel-209-delivery-sla@0a9f79b05600, excel-210-data-quality-flag@eb42d9a9a05e, excel-301-revenue-by-region@0152f31f4dde, excel-302-orders-and-average-by-channel@60afcc63761c, excel-303-revenue-in-a-date-window@053dae18f8a8, excel-304-region-by-product-crosstab@cb10b1683237, excel-305-biggest-and-smallest-sales@17238d93672f, excel-306-revenue-share-by-region@5bda356af017, excel-307-brand-sales-with-wildcards@3d17cff1316c, excel-308-coastal-online-sales@2f95aed776e6, excel-309-average-discount-per-line@a2aee520045a, excel-310-monthly-sales-summary@4397792a9283, excel-401-customer-name-vlookup@2e133ea216d2, excel-402-product-name-xlookup@ec45770ff02c, excel-403-left-lookup-index-match@8e9a76bccf4d, excel-404-quantity-discount-tiers@5c53bea08614, excel-405-shipping-rate-matrix@ba62675027c2, excel-406-last-order-per-customer@36871c720400, excel-407-segment-discount-two-step@35b5cceea4e1, excel-408-product-search-wildcards@70b88ccabddc, excel-409-most-and-least-expensive@a63d54da8477, excel-410-order-line-totals@266cb0f6170b, excel-501-clean-names@99af335a2113, excel-502-normalize-emails@a1a6da9b3f72, excel-503-standardize-phones@23ea6974531b, excel-504-split-company-code@9348cb76b490, excel-505-parse-tracking-string@9238c1e31254, excel-506-amounts-stored-as-text@d77efadcc0e8, excel-507-join-tags@813897796010, excel-508-extract-order-number@f52f03f15a4f, excel-509-flag-duplicate-leads@968806b8d621, excel-510-contact-card@5f2f7d081da6, excel-601-nights-and-lead-time@9d672ceeb554, excel-602-month-and-weekday@aa61b4ba48f2, excel-603-days-to-arrival@82e10388bfcf, excel-604-cancellation-and-invoice-dates@ed41e187feec, excel-605-working-days-to-prepare@46d394f883c3, excel-606-loyalty-tenure@a75457503195, excel-607-arrival-times@1687399e48f4, excel-608-rooms-occupied-on-date@cc9746027fcf, excel-609-calendar-and-fiscal-periods@1a83903af34c, excel-610-nights-inside-a-month@f8915b96b37b, excel-701-sorted-unique-events@6fc35954067c, excel-702-filter-orders-by-city@f5bd6ad33241, excel-703-sort-orders-by-amount@b6c5a1693921, excel-704-sort-by-two-keys@2e380a27996d, excel-705-event-totals-in-one-formula@5462d5ca79c0, excel-706-filter-with-two-conditions@8672a7971335, excel-707-top-n-orders@c51c99f642f4, excel-708-daily-table-with-sequence@d433b4c614b5, excel-709-average-ticket-price-with-let@470fcca1e255, excel-710-event-leaderboard@b300e2de5344, excel-801-conversion-and-aov@730d024901e5, excel-802-month-over-month-growth@eebbf813a75c, excel-803-target-attainment@07c72d80eb7f, excel-804-year-over-year@07c4d6e6dd93, excel-805-store-ranking@e1241356c212, excel-806-pareto-top-three-share@c9e8f9d7b1b3, excel-807-store-margin-health@c34954c2acbb, excel-808-subscriber-churn@228efb5feea1, excel-809-cac-and-roas@48afbe835e2d, excel-810-kpi-summary-line@3400bd609abd, python-911-cups-mean-median-mode@4181cb072439, python-912-weighted-aov-by-channel@b18b538d8be5, python-913-average-of-averages@72a2025bcad3, python-914-trimmed-mean-basket-size@7f6dfb04146e, python-915-mode-of-categories@4638164f4b85, python-921-revenue-stability-sd-cv@b1d77f36be59, python-922-delivery-outliers-iqr-z@247f2283817d, python-923-quartiles-iqr-fences@86c25a8e6614, python-924-range-and-sample-sd@aff2a3335b18, python-925-unusual-days-z-score@5f3eb992defe, python-931-price-band-frequency@07f277641792, python-932-delivery-time-percentiles@95752bb27675, python-933-normal-late-rate@2cae04fa36bb, python-934-empirical-cdf-delivery@2ec36c22ed39, python-935-skewness-mean-vs-median@d7d464e35377, python-941-repeat-purchase-probability@fb70c881cf17, python-942-purchase-given-promo@2fe3b3014aa5, python-943-bayes-fraud-alert@a5fa4e6de138, python-944-addition-rule-card-or-wallet@f102765de53f, python-945-independence-promo-purchase@5e7c9ab12e6e, python-951-voucher-expected-profit@f518ec4624ab, python-952-binomial-at-least-k@781bd30f48c0, python-953-poisson-over-capacity@249b668e34f0, python-954-expected-value-variance-table@5b26bfd5793a, python-955-normal-probability-hit-target@9ff121cf0860, python-961-aov-confidence-interval@4ff8d75f9910, python-962-conversion-rate-ci@22b9f517d9c0, python-963-ci-width-vs-sample-size@94f730a37a4d, python-964-sample-size-margin-of-error@f15c554f646b, python-965-stratified-estimate@0e4991ae59ce, python-971-welch-t-test-two-stores@aa187a358d60, python-972-chi-square-channel-payment@4003caf5477f, python-973-one-sample-t-test-sla@2b7ddb444c56, python-974-paired-t-test-layout@b6e24b498cf4, python-975-bonferroni-multiple-testing@8825387b39cd, python-981-ad-spend-revenue-correlation@72e746bb07dd, python-982-pearson-vs-spearman-outlier@c9233775617e, python-983-simple-linear-regression-forecast@13ce6d15cde9, python-984-correlation-ranking@05124db405a4, python-985-r-squared-and-mae@583a7dec7753, python-991-ab-test-uplift-z-test@0ac9f248235f, python-992-rollout-decision-with-guardrail@752f107637fc, python-993-ab-sample-size@5608e542a9cc, python-994-sample-ratio-mismatch@8c4214b96fc8, python-995-novelty-effect-by-week@aa541aab4db6, python-711-order-total@75cec9569887, python-712-add-vat@021d4364a386, python-713-fix-the-discount@bd734dce434f, python-714-cups-per-box@4397128e8988, python-715-text-to-numbers@94d9fdb0da81, python-716-break-even-cups@5c875cc135cd, python-717-daily-sales-summary@4a896fd53f89, python-721-clean-customer-names@f91fa31006f8, python-722-order-code-parts@02825e94da7c, python-723-fix-the-phone-mask@39bb6848e737, python-724-format-money@0e15f230e243, python-725-build-sku@5f1b4b3733db, python-726-count-a-keyword@ddf9ab22b7ec, python-727-invoice-lines@2d28273e2a42, python-731-free-shipping@4becc20fe703, python-732-fix-the-membership-tier@fc2271331061, python-733-shipping-fee-by-zone@e85acba24f06, python-734-approve-orders@1b58dc1decb1, python-735-grade-kpi@3bd0b5fde4d1, python-736-validate-quantity@be88cd12351a, python-737-best-voucher@25cf56f504b6, python-741-sum-daily-sales@44b119edd073, python-742-fix-the-average@bca335f26c23, python-743-best-day@62ec6536cbc4, python-744-months-to-goal@5af4462e7d29, python-745-running-total@74f89799a853, python-746-first-day-below-target@32c35163cf8e, python-747-weekly-report@5cb9bf241107, python-751-top-3-prices@e4add6f0d6d1, python-752-fix-the-sort@5e2203ae0958, python-753-remove-out-of-stock@108662503297, python-754-price-range@6d2335b70450, python-755-merge-two-catalogs@16ca9a16de4f, python-756-median-price@4ae7d26f3155, python-757-bestseller-board@28a0f0406ddd, python-761-look-up-prices@36d162f3ba7e, python-762-fix-the-counter@315f7ae05c62, python-763-unique-customers@9a2fa4cedb42, python-764-revenue-per-category@1a5e09001274, python-765-returning-customers@bf96543760f6, python-766-skus-by-category@8f2da2344e49, python-767-customer-profiles@593675a5fe2e, python-771-commission@e8da28d6721c, python-772-default-bonus-rate@4953a93110c0, python-773-fix-the-early-return@62de9f276c33, python-774-kpi-attainment@478bbbf4e49f, python-775-tiered-commission@2e3b2c1eac58, python-776-rank-sales-reps@e72b069aac1f, python-777-monthly-payout@5f9508bdb911, python-781-completed-revenue@da3b513db53c, python-782-fix-the-city-totals@d35d7e30e63e, python-783-aov-by-category@1dce073d3f21, python-784-skip-bad-rows@1e3ae0dc666f, python-785-top-5-products@e3da8b25a22b, python-786-monthly-revenue@9556abbd47fb, python-787-owners-dashboard@54e63a7ed9a6, python-811-prices-with-vat@1c4098579b93, python-812-sku-price-map@b03e2d1359c8, python-813-sort-by-two-keys@56465d5ab2d6, python-814-order-audit@183b2821958f, python-815-flatten-order-lines@ce613f49e729, python-816-refactor-brand-report@fefc65b06d71, python-817-catalog-health-check@5da00d3c3e3d, python-821-any-number-of-tickets@2215151b0f0d, python-822-fix-the-shared-default@a7a30a6ada50, python-823-apply-a-pricing-rule@e9d09329a54f, python-824-discount-factory@7ba115f2c30f, python-825-dont-mutate-the-input@5f5a2cdc978e, python-826-keyword-only-flags@f0e6d410da89, python-827-promotion-engine@db0e2eca3359, python-831-safe-divide@391a86338feb, python-832-parse-money-text@c9279b4d3dbe, python-833-catch-the-right-error@3418b4e6881d, python-834-validate-signups@3ac7945092ac, python-835-raise-for-bad-withdrawals@36977d622c2e, python-836-split-good-and-bad-rows@29fed4e180ba, python-837-wallet-transaction-cleaner@f9ce0ad193a2, python-841-parse-delivery-dates@b58f0820fecc, python-842-extract-order-codes@b52751371c62, python-843-fix-the-sla-check@41b8a3032a60, python-844-week-and-month-keys@b6783aa723d3, python-845-business-days@509b76004d59, python-846-normalise-phone-numbers@5443c1a4d0d7, python-847-first-response-sla@6d503143529b, python-851-most-watched-genres@d3dc8eb3a5df, python-852-titles-by-user@58dfd371a7ce, python-853-top-videos-with-heapq@3f6e88f72b54, python-854-fast-membership@dc57499af8a5, python-855-dense-rank@f55ab4371759, python-856-stream-with-a-generator@2f7b935e3002, python-857-engagement-leaderboard@32e759f85c86, python-861-read-a-csv@ddfc11168249, python-862-parse-a-json-order@750b3d090080, python-863-flatten-nested-json@6c02e064b47f, python-864-explode-line-items@1cbb96adb793, python-865-csv-to-json@9d0167af33e6, python-866-join-two-files@a8d7101bad90, python-867-daily-export-job@cbbefd8bc2a0, python-871-account-class@c26f4ce28ac4, python-872-nice-repr@8b51f4214038, python-873-fix-the-shared-attribute@87ea582f644a, python-874-cart-class@bf7985016b6b, python-875-savings-vs-checking@a42166eef382, python-876-comparable-transactions@bef522e57468, python-877-mini-bank@7571df2a7ec8, python-881-array-basics@1d1529a4c9ae, python-882-vectorize-the-loop@337bff4e0ff4, python-883-boolean-mask@942d194a4b7b, python-884-np-where-labels@235b8e3ec7ea, python-885-aggregate-by-axis@bc6cc86c9830, python-886-handle-nan@9d9709a8d8e7, python-887-cold-chain-pipeline@16833dc23840, sql-842-daily-ecommerce-kpis@2fd96066ba44, sql-843-mrr-churn-arpu@c0d280baaa2e, sql-844-ctr-cpa-roas-by-channel@1e967c39db48, sql-845-ltv-to-cac-by-channel@2aaa82e3cd91, sql-852-conversion-two-definitions@7e85924ddf30, sql-853-d7-retention-two-definitions@322483725d64, sql-854-clean-success-rate@0416ea53cba5, sql-862-dau-mau-stickiness@1aa005b506ac, sql-863-cohort-retention-d1-d7-d30@d1d1a49f4ddf, sql-864-activation-rate-by-channel@68db361f0850, sql-865-mau-growth-accounting@f5a7c74b2397, sql-871-actual-vs-target-vs-last-month@a5c740404adc, sql-872-volume-vs-aov-effect@e554c2dff5da, sql-873-mix-effect@fd1f5a325fb6, sql-874-drill-down-the-drop@b4e953e40d43, sql-882-seasonal-monthly-targets@6bcd0e472ed9, sql-883-kpi-alert-flags@833473be09d2, sql-913-fact-to-comparison@bb6809930d15, sql-923-big-idea-for-the-cfo@547ae60fc5ff, sql-933-scqa-find-the-complication@c04819127537, sql-943-divergence-and-hidden-gem@8a2e9d2dc24a, sql-944-storyboard-the-funnel@2d2dbff25803, sql-954-size-the-recommendation@6223e3a91da7, sql-955-churned-players-profile@fd4c3f2b922d, sql-963-points-to-annotate@123ecdcb2258, sql-973-weekly-update-message@5948f26b3e2b, git-101-first-commit@17dbea68e6ff, git-102-commit-a-change@b8380d50d115, git-103-gitignore@3226eaed5920, git-201-unstage-a-file@14af6bdb0779, git-202-amend-last-commit@f8bfaed110f4, git-203-revert-a-commit@25c0ef9df95e, git-301-feature-branch@3a770be96939, git-302-rename-and-delete-branches@c6e8eff44fb8, git-303-fast-forward-merge@acfed73bfa1d, git-401-merge-commit@087bd9d01753, git-402-resolve-with-theirs@2e48fb5b9305, git-403-update-feature-branch@51ced9f11abf, git-501-push-a-new-branch@c4be0bbb091e, git-502-pull-then-push@4cd1b18c82e3, git-503-pull-rebase@023f624d321d, git-601-stash-for-a-hotfix@5df9c9aa0204, git-602-cherry-pick@4350f3754bcf, git-603-rebase-and-tag@137ac411c482
+manifest: /repo/build/manifest.json
+db: 101 topic(s), 0 problem(s) inserted, 483 updated, 1834 test row(s); unpublished topics: -; unpublished problems: -
+
+=== 6/6 Start api, worker, backup, tunnel ===
+ Container lydata-postgres-1 Running 
+ Container lydata-tunnel-1 Running 
+ Container lydata-redis-1 Running 
+ Container lydata-backup-1 Running 
+ Container lydata-api-1 Recreate 
+ Container lydata-worker-1 Recreate 
+ Container lydata-worker-1 Recreated 
+ Container lydata-api-1 Recreated 
+ Container lydata-postgres-1 Waiting 
+ Container lydata-redis-1 Waiting 
+ Container lydata-redis-1 Healthy 
+ Container lydata-postgres-1 Healthy 
+ Container lydata-worker-1 Starting 
+ Container lydata-api-1 Starting 
+ Container lydata-worker-1 Started 
+ Container lydata-api-1 Started 
+{
+ "topics_seen": 101,
+ "quizzes_seen": 187,
+ "topics_updated": 0,
+ "quizzes_updated": 0,
+ "skipped": []
+}
+
+=== Health check https://population-downtown-bookstore-fence.trycloudflare.com/api/auth/providers ===
+{"google":true,"github":true}
+DEPLOY OK. API_URL (tunnel, changes after a reboot): https://population-downtown-bookstore-fence.trycloudflare.com
+Next on Windows: scripts\deploy_web.cmd (reads this address by itself when DEPLOY_MODE=tunnel).
+=== 5/6 Learner data AFTER + topics per course ===
+ progress_rows | submissions | lessons_learned | enrolled_sql | enrolled_sqli | certificates 
+---------------+-------------+-----------------+--------------+---------------+--------------
+           206 |         558 |              98 |           49 |            48 |            4
+(1 row)
+
+ course | topics |                                                                                               string_agg                                                                                               
+--------+--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ sql    |      7 | sql-database-basics, intro-to-sql, aggregate-and-built-in-functions, sql-date-time-functions, sql-strings-nulls-casting, joins-and-unions, sql-sales-case-study
+ sqli   |      9 | subqueries-and-ctes, sql-set-ops-grouping, window-functions, sql-window-advanced, data-cleaning, sql-funnel-conversion, cohort-and-rfm-analysis, sql-query-performance, sql-business-review-case-study
+(2 rows)
+
+ version_num 
+-------------
+ 0029
+(1 row)
+
+=== 6/6 Deploy the web (Vercel) ===
+=== 1/3 Check the server API answers: https://population-downtown-bookstore-fence.trycloudflare.com ===
+{"google":true,"github":true}
+=== 2/3 Deploy the web to Vercel ===
+Vercel CLI 69.4.0
+Deploying community.lydata.vercel.app
+Uploading [--------------------] (0.0B/88.9KB)
+Uploading [=====---------------] (22.4KB/88.9KB)
+Uploading [==========----------] (45.6KB/88.9KB)
+Uploading [================----] (71.2KB/88.9KB)
+Uploading [====================] (88.9KB/88.9KB)
+  Inspect         https://vercel.com/lehungphuc1407-9380/community.lydata.vercel.app/Bd8RxSquFpgUrK5DXYQi46o1Ey9f
+  Production      https://communitylydatavercel-25fi9b8ms-lehungphuc1407-9380.vercel.app
+https://communitylydatavercel-25fi9b8ms-lehungphuc1407-9380.vercel.appBuilding…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 2 cores, 8 GB
+Retrieving list of deployment files...
+Downloading 339 deployment files...
+Downloaded 339 deployment files: 706.000ms
+Restored build cache from previous deployment (G2j59R2EZpWQGMrLJbPRco6rALvZ)
+Running "vercel build"
+Vercel CLI 69.2.0
+Installing dependencies...
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+up to date in 1s
+279 packages are looking for funding
+run `npm fund` for details
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Detected Next.js version: 14.2.18
+Running "npm run build"
+npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+> web@0.1.0 build
+> next build
+▲ Next.js 14.2.18
+Creating an optimized production build ...
+✓ Compiled successfully
+Linting and checking validity of types ...
+Collecting page data ...
+Generating static pages (0/39) ...
+Generating static pages (9/39)
+Generating static pages (19/39)
+Generating static pages (29/39)
+✓ Generating static pages (39/39)
+Finalizing page optimization ...
+Collecting build traces ...
+Route (app)                                     Size     First Load JS
+┌ ○ /                                           10.5 kB         174 kB
+├ ○ /_not-found                                 162 B          89.7 kB
+├ ○ /about                                      2.19 kB         161 kB
+├ ○ /admin/analytics                            14.2 kB         173 kB
+├ ○ /admin/payments                             2.24 kB         161 kB
+├ ○ /certificates                               3.3 kB          166 kB
+├ ○ /courses                                    162 B          89.7 kB
+├ ○ /courses/critical-thinking-problem-solving  1.89 kB         172 kB
+├ ○ /courses/data-foundations                   1.89 kB         172 kB
+├ ○ /courses/data-storytelling                  160 B           174 kB
+├ ○ /courses/data-visualization                 1.89 kB         172 kB
+├ ○ /courses/excel-for-data-analysis            160 B           174 kB
+├ ○ /courses/git-for-data-analysts              160 B           174 kB
+├ ○ /courses/intermediate-sql                   160 B           174 kB
+├ ○ /courses/kpi-metrics                        160 B           174 kB
+├ ○ /courses/power-bi-fundamentals              160 B           174 kB
+├ ○ /courses/python-for-beginners               160 B           174 kB
+├ ○ /courses/python-for-data-analysis           160 B           174 kB
+├ ○ /courses/python-for-intermediate            160 B           174 kB
+├ ƒ /courses/sql-for-data-analysis              162 B          89.7 kB
+├ ○ /courses/sql-fundamentals                   160 B           174 kB
+├ ○ /courses/statistics-for-data-analysis       160 B           174 kB
+├ ○ /data-deletion                              2.47 kB         161 kB
+├ ○ /discuss                                    5.56 kB         164 kB
+├ ƒ /discuss/[id]                               4 kB            163 kB
+├ ○ /forgot-password                            2.53 kB         149 kB
+├ ○ /icon.svg                                   0 B                0 B
+├ ƒ /lessons/[topic]                            6.2 kB          217 kB
+├ ○ /login                                      3.89 kB         151 kB
+├ ○ /notes                                      1.21 kB         160 kB
+├ ○ /pricing                                    196 B           174 kB
+├ ○ /privacy                                    7.63 kB         166 kB
+├ ƒ /problems                                   162 B          89.7 kB
+├ ƒ /problems/[topic]                           162 B          89.7 kB
+├ ƒ /problems/[topic]/[slug]                    36.3 kB         261 kB
+├ ○ /profile                                    7.92 kB         167 kB
+├ ○ /rankings                                   3.86 kB         163 kB
+├ ○ /reset-password                             3.22 kB         150 kB
+├ ƒ /revalidate/sanity                          0 B                0 B
+├ ○ /settings                                   3.82 kB         163 kB
+├ ○ /store                                      193 B           174 kB
+├ ○ /submissions                                2.77 kB         162 kB
+├ ƒ /submissions/[id]                           1.8 kB          175 kB
+└ ƒ /verify/[id]                                2.27 kB         165 kB
++ First Load JS shared by all                   89.6 kB
+├ chunks/2117-d1681de592d19aad.js             31.8 kB
+├ chunks/fd9d1056-fb23e7243bac42d0.js         53.6 kB
+└ other shared chunks (total)                 4.17 kB
+ƒ Middleware                                    26.7 kB
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+Traced Next.js server files in: 65.483ms
+Created all serverless functions in: 211.449ms
+Collected static files (public/, static/, .next/static): 28.75ms
+Build Completed in /vercel/output [49s]
+Deploying outputs...
+[2K[1A[2K[G  Production      https://communitylydatavercel-25fi9b8ms-lehungphuc1407-9380.vercel.app
+Completing…
+▲ Aliased         https://community.datawithly.com
+
+✓ Ready in 1m
+
+Next steps:
+- Check the production response:
+  vercel curl https://community.datawithly.com
+- View build logs:
+  vercel inspect communitylydatavercel-25fi9b8ms-lehungphuc1407-9380.vercel.app --logs
+- Create a new deployment from the same source:
+  vercel redeploy communitylydatavercel-25fi9b8ms-lehungphuc1407-9380.vercel.app
+=== 3/3 Check the public site reaches the API ===
+OK https://community.datawithly.com/api/auth/providers -> {"google":true,"github":true}
+
+DONE. The local tunnel is no longer needed: scripts\go_private.cmd stops it.

@@ -1,4 +1,4 @@
-# Invoice lines
+# Build Invoice Lines
 
 > Topic: **Working with Strings** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

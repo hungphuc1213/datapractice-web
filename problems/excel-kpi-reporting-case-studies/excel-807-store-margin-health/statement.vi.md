@@ -1,4 +1,4 @@
-# Sức khỏe biên lợi nhuận cửa hàng
+# Sức khỏe biên lợi nhuận theo cửa hàng
 
 > Chủ đề: **Báo cáo KPI & tình huống kinh doanh** · Độ khó: **trung bình** · Công cụ: **Excel (công thức)**
 

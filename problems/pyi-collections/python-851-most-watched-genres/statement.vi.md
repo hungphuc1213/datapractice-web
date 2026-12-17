@@ -1,6 +1,6 @@
-# Thể loại được xem nhiều nhất
+# Thể loại được xem nhiều nhất (Counter)
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **dễ** · Dạng bài: **Viết lại cho gọn** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **dễ** · Dạng bài: **Viết lại cho gọn** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

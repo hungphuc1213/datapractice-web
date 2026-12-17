@@ -1,10 +1,12 @@
-# Delay Compensation With clip
+# Cap Delay Compensation (clip)
 
 > Topic: **Column Calculations & Conditional Logic** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. SkyRoute pays a voucher per passenger for long delays: 2 USD for every minute beyond the first 60 minutes, capped at 200 USD. A cancelled flight always gets the maximum.
+
+This problem only uses the `flights` table.
 
 ## Data
 

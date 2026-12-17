@@ -6,15 +6,15 @@ questions:
 - prompt: 'The end of a story should:'
   prompt_vi: 'Phần kết của câu chuyện nên:'
   options:
-  - Say "Questions?"
+  - End with "Questions?" so the audience can take over
   - Answer the opening question and call for a specific action
-  - Show the raw data
-  - Introduce a new topic
+  - Show the raw data so people can check the numbers
+  - Introduce the next topic to keep the energy up
   options_vi:
-  - Nói "Có câu hỏi nào không?"
+  - Kết bằng "Có câu hỏi nào không?" để khán giả tiếp lời
   - Trả lời câu hỏi mở đầu và kêu gọi hành động cụ thể
-  - Hiện dữ liệu thô
-  - Mở ra chủ đề mới
+  - Chiếu dữ liệu thô để mọi người tự kiểm tra
+  - Giới thiệu chủ đề tiếp theo để giữ năng lượng
   answer: 1
   explanation: 'The correct answer is: Answer the opening question and call for a specific action.'
   explanation_vi: 'Đáp án đúng: Trả lời câu hỏi mở đầu và kêu gọi hành động cụ thể.'
@@ -47,15 +47,15 @@ questions:
 - prompt: 'Supporting arguments in a pyramid group should be:'
   prompt_vi: 'Các lập luận hỗ trợ trong một nhóm của pyramid nên:'
   options:
-  - As many as possible
+  - As many as possible, so no objection is left unanswered
   - Of the same kind and MECE, usually about 3
-  - Random
-  - Only numbers
+  - Varied in kind, mixing facts, opinions and actions
+  - Only numbers, since words are not evidence
   options_vi:
-  - Càng nhiều càng tốt
+  - Càng nhiều càng tốt để không bỏ sót phản biện nào
   - Cùng loại và MECE, thường khoảng 3
-  - Ngẫu nhiên
-  - Chỉ là con số
+  - Đa dạng loại, trộn sự kiện, ý kiến và hành động
+  - Chỉ con số, vì lời nói không phải bằng chứng
   answer: 1
   explanation: 'The correct answer is: Of the same kind and MECE, usually about 3.'
   explanation_vi: 'Đáp án đúng: Cùng loại và MECE, thường khoảng 3.'

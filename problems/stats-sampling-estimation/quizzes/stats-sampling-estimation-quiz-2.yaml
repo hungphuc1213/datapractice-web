@@ -51,15 +51,15 @@ questions:
 - prompt: A survey of 50,000 app users who opened a push notification shows 92% satisfaction. What is the main problem?
   prompt_vi: Khảo sát 50.000 người dùng app đã mở thông báo đẩy cho kết quả 92% hài lòng. Vấn đề chính là gì?
   options:
-  - The sample is too small
-  - 92% is too high to be computed
+  - The sample is too small to say anything about all customers
+  - 92% is too high to be a reliable survey result
   - 'Sampling bias: the large sample does not represent all customers'
-  - The CI is too wide
+  - The confidence interval is too wide with 50,000 answers
   options_vi:
-  - Mẫu quá nhỏ
-  - 92% quá cao để tính được
+  - Mẫu quá nhỏ để nói gì về toàn bộ khách hàng
+  - 92% quá cao để là kết quả khảo sát đáng tin
   - 'Sampling bias: mẫu lớn nhưng không đại diện cho mọi khách hàng'
-  - Khoảng tin cậy quá rộng
+  - Khoảng tin cậy quá rộng với 50.000 câu trả lời
   answer: 2
   explanation: A bigger biased sample only gives a more precise wrong answer.
   explanation_vi: Mẫu thiên lệch lớn hơn chỉ cho ra một đáp án sai trông chính xác hơn.

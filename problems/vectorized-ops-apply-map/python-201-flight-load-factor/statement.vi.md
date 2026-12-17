@@ -1,10 +1,12 @@
-# Hệ số lấp đầy của mỗi chuyến bay
+# Load factor của mỗi chuyến bay
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Bộ phận quản lý doanh thu theo dõi **hệ số lấp đầy**: tỉ lệ ghế được bán trên mỗi chuyến bay.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 

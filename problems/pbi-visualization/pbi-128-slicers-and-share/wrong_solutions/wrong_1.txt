@@ -1,0 +1,7 @@
+-- Bug: ALL on the whole product table and the date table
+-- Bug (vi): ALL trên cả bảng sản phẩm và bảng Date
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+All Categories = CALCULATE ( [Total Revenue], ALL ( dim_product ), ALL ( dim_date ) )
+
+Category Share = DIVIDE ( [Total Revenue], [All Categories] )

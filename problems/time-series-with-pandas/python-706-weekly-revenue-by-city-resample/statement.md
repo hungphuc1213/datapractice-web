@@ -1,6 +1,6 @@
 # Weekly Revenue by City
 
-> Topic: **Working with Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

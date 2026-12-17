@@ -1,6 +1,6 @@
-# Average order value by category
+# Average Order Value (AOV) by Category
 
-> Topic: **Putting It Together: Order Data Case** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Case Study: Order Data** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

@@ -1,10 +1,12 @@
 # Lượt tập hằng tuần theo lớp (pivot)
 
-> Chủ đề: **Pivot table & xoay chiều dữ liệu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Pivot table & đổi cấu trúc bảng** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **FitTrack**, một chuỗi phòng tập (hư cấu) ở TP.HCM. `class_attendance` ở dạng **dài** (mỗi hội viên, chi nhánh, lớp và tuần một dòng) còn `member_survey` ở dạng **rộng** (mỗi câu hỏi khảo sát một cột). Bảng xu hướng hằng tuần: mỗi tuần một dòng, mỗi lớp một cột, tổng lượt tập.
+
+Bài này chỉ dùng bảng `class_attendance`.
 
 ## Dữ liệu
 

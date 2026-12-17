@@ -1,4 +1,4 @@
-# Mặt nạ boolean
+# Lọc dữ liệu bằng boolean mask
 
 > Chủ đề: **NumPy & một pipeline dữ liệu nhỏ** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

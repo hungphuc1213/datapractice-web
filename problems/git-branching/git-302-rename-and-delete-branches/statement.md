@@ -1,6 +1,6 @@
 # Rename and Clean Up Branches
 
-> Course: **Git for Data Analysts** · Topic: **Branches** · Difficulty: **medium** · Type: **Git commands**
+> Course: **Git for Data Analysts** · Topic: **Working with Branches** · Difficulty: **medium** · Type: **Git commands**
 
 ## Context
 

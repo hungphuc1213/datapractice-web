@@ -1,4 +1,4 @@
-# Fix the SLA check
+# Fix the SLA Check
 
 > Topic: **Dates, Times & Regular Expressions** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 

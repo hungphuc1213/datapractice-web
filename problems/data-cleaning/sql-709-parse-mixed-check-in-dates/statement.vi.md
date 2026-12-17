@@ -1,4 +1,4 @@
-# Đọc ngày nhận phòng nhiều định dạng
+# Chuẩn hóa ngày nhận phòng nhiều định dạng
 
 > Chủ đề: **Làm sạch dữ liệu bằng SQL** · Độ khó: **khó** · Dialect: **PostgreSQL**
 

@@ -1,4 +1,4 @@
-# Mã hàng theo nhóm
+# Mã SKU theo nhóm hàng
 
 > Chủ đề: **Dictionary & set** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

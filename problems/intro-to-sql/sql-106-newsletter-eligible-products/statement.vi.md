@@ -1,6 +1,6 @@
 # Sản phẩm đủ điều kiện lên bản tin khuyến mãi
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

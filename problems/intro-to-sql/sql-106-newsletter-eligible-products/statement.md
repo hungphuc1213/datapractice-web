@@ -1,6 +1,6 @@
 # Products Eligible for the Newsletter Promo
 
-> Topic: **Introduction to SQL** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

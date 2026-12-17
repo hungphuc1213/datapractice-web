@@ -60,14 +60,14 @@ questions:
   prompt_vi: Vì sao nên gắn tag cho commit đã tạo ra một dashboard quý đã công bố?
   options:
   - To reproduce exactly the same numbers later from that version of the code
-  - To make the dashboard load faster
-  - Because tags back up the data
-  - To lock the main branch
+  - To make the dashboard load faster from the tagged commit
+  - Because a tag backs up the data behind the dashboard
+  - To lock the main branch so nobody changes the queries
   options_vi:
   - Để sau này tái tạo đúng các con số từ phiên bản code đó
-  - Để dashboard tải nhanh hơn
-  - Vì tag sao lưu dữ liệu
-  - Để khóa nhánh main
+  - Để dashboard tải nhanh hơn từ commit được gắn tag
+  - Vì tag sao lưu luôn dữ liệu phía sau dashboard
+  - Để khóa nhánh main, không ai sửa query được nữa
   answer: 0
   explanation: A tag gives a permanent name to the exact code version.
   explanation_vi: Tag đặt một cái tên vĩnh viễn cho đúng phiên bản code đó.

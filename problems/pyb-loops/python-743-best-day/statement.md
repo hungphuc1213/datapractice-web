@@ -1,4 +1,4 @@
-# Best day
+# Best Sales Day
 
 > Topic: **Loops** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

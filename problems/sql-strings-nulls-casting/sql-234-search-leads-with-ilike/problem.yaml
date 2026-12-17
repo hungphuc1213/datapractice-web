@@ -1,0 +1,42 @@
+slug: sql-234-search-leads-with-ilike
+title: Search Leads with ILIKE
+title_vi: Tìm lead với ILIKE
+type: sql
+difficulty: easy
+tags:
+- ilike
+- like
+- initcap
+- string-functions
+dialect: postgres
+timeout_s: 5
+tables:
+  leads:
+    lead_id: INTEGER
+    full_name: TEXT
+    email: TEXT
+    phone: TEXT
+    source: TEXT
+    city: TEXT
+    budget: TEXT
+    created_on: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

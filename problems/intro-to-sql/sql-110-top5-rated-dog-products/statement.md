@@ -1,6 +1,6 @@
 # Top 5 Rated Dog Products (2019-2023)
 
-> Topic: **Introduction to SQL** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

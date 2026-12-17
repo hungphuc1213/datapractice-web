@@ -1,0 +1,8 @@
+# problems/sql-query-performance/topic.yaml
+slug: sql-query-performance
+title: Query Performance & Clean SQL
+order: 18
+course: sqli
+description: How PostgreSQL runs a query, EXPLAIN, indexes, filters that can use an index, avoiding SELECT * and a style guide for readable SQL.
+title_vi: Hiệu năng & viết SQL sạch
+description_vi: PostgreSQL chạy query thế nào, EXPLAIN, index, điều kiện lọc dùng được index, tránh SELECT * và quy ước viết SQL dễ đọc.

@@ -7,14 +7,14 @@ questions:
   prompt_vi: Marketing báo conversion 3,1%, Product báo 7,4% cho cùng một tuần. Analyst nên làm gì đầu tiên?
   options:
   - Compare the two definitions (numerator, denominator, grain, filters) and label them explicitly
-  - Average them to 5.25%
-  - Report the higher number
-  - Ask both teams to rerun their queries
+  - Average the two figures to 5.25% and report that as the agreed number
+  - Report the higher number, since Product owns the conversion funnel
+  - Ask both teams to rerun their queries and see whether the numbers converge
   options_vi:
   - So sánh hai định nghĩa (tử số, mẫu số, grain, bộ lọc) và gắn nhãn rõ ràng cho từng cái
-  - Lấy trung bình thành 5,25%
-  - Báo cáo con số cao hơn
-  - Yêu cầu hai team chạy lại query
+  - Lấy trung bình hai số thành 5,25% và báo cáo đó là số thống nhất
+  - Báo cáo số cao hơn vì team Product sở hữu phễu chuyển đổi
+  - Nhờ hai team chạy lại query xem số có khớp nhau không
   answer: 0
   explanation: Both numbers can be correct for different definitions (for example per session vs per user). Mixing them is the problem.
   explanation_vi: Cả hai con số có thể đều đúng với hai định nghĩa khác nhau (ví dụ theo phiên và theo người dùng). Trộn lẫn chúng mới là vấn đề.
@@ -22,14 +22,14 @@ questions:
   prompt_vi: Câu query retention bắt đầu từ bảng `events`, nên người dùng không có hoạt động nào sau khi cài app không xuất hiện. Hệ quả là gì?
   options:
   - They drop out of the denominator and retention looks better than it is
-  - Retention becomes 0%
-  - Nothing changes
-  - The query fails
+  - Retention becomes 0% for every cohort that started after the change
+  - Nothing changes, because inactive users do not count anyway
+  - The query fails, since those users have no event rows to join
   options_vi:
   - Họ bị loại khỏi mẫu số và retention trông tốt hơn thực tế
-  - Retention thành 0%
-  - Không có gì thay đổi
-  - Câu query báo lỗi
+  - Retention thành 0% cho mọi cohort bắt đầu sau thay đổi
+  - Không đổi gì, vì user không hoạt động vốn không được tính
+  - Query lỗi vì những user đó không có dòng event nào để join
   answer: 0
   explanation: Start from the cohort (installs) and LEFT JOIN the activity, so users who never came back stay in the denominator.
   explanation_vi: Hãy bắt đầu từ cohort (danh sách cài app) rồi LEFT JOIN dữ liệu hoạt động, để người dùng không quay lại vẫn nằm trong mẫu số.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: Ngày 15/6, dashboard cho thấy doanh thu tháng 6 thấp hơn tháng 5 tới 48%. Giải thích khả dĩ nhất là gì?
   options:
   - 'June is only half over: an incomplete month is compared with a complete one'
-  - A severe business crisis
-  - A definition change
-  - Seasonality
+  - A severe business crisis that started at the beginning of June
+  - A change in the revenue definition rolled out in early June
+  - 'Seasonality: June is always the weakest month of the year'
   options_vi:
   - 'Tháng 6 mới qua một nửa: đang so một tháng chưa trọn vẹn với một tháng đã trọn vẹn'
-  - Khủng hoảng kinh doanh nghiêm trọng
-  - Thay đổi định nghĩa
-  - Tính mùa vụ
+  - Một khủng hoảng kinh doanh nghiêm trọng từ đầu tháng 6
+  - Định nghĩa doanh thu được đổi từ đầu tháng 6
+  - 'Tính mùa vụ: tháng 6 luôn là tháng yếu nhất trong năm'
   answer: 0
   explanation: Compare complete periods, or month-to-date with the same days of the previous month.
   explanation_vi: Hãy so các kỳ đã trọn vẹn, hoặc so lũy kế tháng này với cùng số ngày của tháng trước.
@@ -67,14 +67,14 @@ questions:
   prompt_vi: Một team đổi định nghĩa retention D7 từ đúng ngày sang rolling, và retention nhảy từ 18% lên 41%. Nên báo cáo thế nào?
   options:
   - 'As a definition change: version it in the metric dictionary, recompute history and annotate the dashboard'
-  - As a product improvement
-  - Keep it quiet
-  - Delete the old data
+  - As a product improvement, since users now come back more often
+  - Quietly, so that the trend line on the dashboard stays smooth
+  - Delete the old data so only the new definition remains
   options_vi:
   - 'Là thay đổi định nghĩa: đánh phiên bản trong metric dictionary, tính lại lịch sử và ghi chú trên dashboard'
-  - Là cải thiện sản phẩm
-  - Không nói gì
-  - Xóa dữ liệu cũ
+  - Như một cải thiện sản phẩm, vì user quay lại nhiều hơn
+  - Lặng lẽ cập nhật để đường xu hướng trên dashboard không bị gãy
+  - Xóa dữ liệu cũ để chỉ còn định nghĩa mới
   answer: 0
   explanation: A jump caused by a definition change is not performance.
   explanation_vi: Bước nhảy do đổi định nghĩa không phải là thành tích.

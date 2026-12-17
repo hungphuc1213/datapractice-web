@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_2025_q4"
+    }
+  ]
+}

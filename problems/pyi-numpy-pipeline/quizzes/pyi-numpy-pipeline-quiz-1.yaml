@@ -62,15 +62,15 @@ questions:
 - prompt: Why not replace missing temperatures with 0?
   prompt_vi: Vì sao không thay nhiệt độ bị thiếu bằng 0?
   options:
-  - 0 is not a float
+  - 0 is an int, and the temperature array only accepts floats
   - '0 °C is a real reading: it creates false alerts and lowers the mean'
-  - NumPy forbids it
-  - It is slower
+  - NumPy forbids writing 0 into an array that contains NaN
+  - Replacing NaN with 0 is slower than leaving it missing
   options_vi:
-  - 0 không phải số thực
+  - 0 là int, mà mảng nhiệt độ chỉ nhận float
   - '0 °C là số đo thật: tạo cảnh báo giả và kéo trung bình xuống'
-  - NumPy cấm điều đó
-  - Vì chậm hơn
+  - NumPy không cho ghi 0 vào mảng đang có NaN
+  - Thay NaN bằng 0 chậm hơn để nguyên giá trị thiếu
   answer: 1
   explanation: Missing must stay missing (NaN) and be counted separately.
   explanation_vi: Giá trị thiếu phải giữ là thiếu (NaN) và đếm riêng.

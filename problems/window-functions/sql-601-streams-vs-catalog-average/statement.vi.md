@@ -1,6 +1,6 @@
-# Mỗi bài hát cạnh trung bình toàn danh mục
+# Lượt nghe của mỗi bài so với trung bình toàn danh mục
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

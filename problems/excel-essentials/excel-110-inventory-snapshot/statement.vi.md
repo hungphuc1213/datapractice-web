@@ -1,4 +1,4 @@
-# Ảnh chụp nhanh tồn kho
+# Báo cáo nhanh tồn kho
 
 > Chủ đề: **Nền tảng bảng tính & tham chiếu ô** · Độ khó: **khó** · Công cụ: **Excel (công thức)**
 

@@ -1,6 +1,6 @@
 # Years Since the Artist's Previous Release
 
-> Topic: **Master Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,7 @@
 slug: data-cleaning
 title: "Data Cleaning in SQL"
-order: 7
+order: 15
+course: sqli
 description: "Find and fix duplicates, inconsistent text, NULLs and invalid values, standardize categories and dates, and keep the first record per entity."
 title_vi: "Làm sạch dữ liệu bằng SQL"
 description_vi: "Tìm và sửa bản trùng, văn bản không thống nhất, NULL và giá trị không hợp lệ, chuẩn hóa nhóm và ngày tháng, giữ bản ghi đầu tiên của mỗi đối tượng."

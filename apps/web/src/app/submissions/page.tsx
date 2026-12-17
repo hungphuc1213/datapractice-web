@@ -135,7 +135,7 @@ export default function SubmissionsPage() {
         {error && <ErrorBox message={error} />}
         {!items && !error && <PageLoading />}
         {items && items.length === 0 && (
-          <EmptyState icon={FileCode2} title={t("empty.subsTitle")} body={t("sub.empty")} cta={{ label: t("sub.browse"), href: "/courses" }} />
+          <EmptyState icon={FileCode2} title={t("empty.subsTitle")} body={t("sub.empty")} cta={{ label: t("sub.browse"), href: "/" }} />
         )}
         {items && items.length > 0 && (
           <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white shadow-sm">

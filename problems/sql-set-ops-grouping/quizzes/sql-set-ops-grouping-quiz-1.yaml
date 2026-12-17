@@ -1,0 +1,83 @@
+# problems/sql-set-ops-grouping/quizzes/sql-set-ops-grouping-quiz-1.yaml
+slug: sql-set-ops-grouping-quiz-1
+title: Sets & grouping sets
+title_vi: Tập hợp & grouping sets
+questions:
+- prompt: 'Customers who bought online AND in a store:'
+  prompt_vi: 'Khách mua cả online VÀ tại cửa hàng:'
+  options: &id001
+  - UNION
+  - INTERSECT
+  - EXCEPT
+  - UNION ALL
+  options_vi: *id001
+  answer: 1
+  explanation: INTERSECT keeps rows present in both results.
+  explanation_vi: INTERSECT giữ dòng có trong cả hai kết quả.
+- prompt: 'Customers of 2025 who have not bought in 2026:'
+  prompt_vi: 'Khách năm 2025 chưa mua lại trong 2026:'
+  options: &id002
+  - 2025 EXCEPT 2026
+  - 2026 EXCEPT 2025
+  - 2025 INTERSECT 2026
+  - 2025 UNION 2026
+  options_vi: *id002
+  answer: 0
+  explanation: A EXCEPT B keeps A's rows missing from B; the order matters.
+  explanation_vi: A EXCEPT B giữ dòng của A không có trong B; thứ tự quan trọng.
+- prompt: Which grouping sets does `ROLLUP (region, category)` produce?
+  prompt_vi: '`ROLLUP (region, category)` tạo những grouping set nào?'
+  options: &id003
+  - (region, category), (region), ()
+  - (region, category), (category), ()
+  - (region), (category)
+  - (region, category), (region), (category), ()
+  options_vi: *id003
+  answer: 0
+  explanation: ROLLUP drops columns from the right; the last option is CUBE.
+  explanation_vi: ROLLUP bỏ dần cột từ bên phải; phương án cuối là CUBE.
+- prompt: On a ROLLUP total row, `GROUPING(category)` equals…
+  prompt_vi: Ở dòng tổng của ROLLUP, `GROUPING(category)` bằng…
+  options:
+  - '0'
+  - '1'
+  - 'NULL'
+  - the number of categories
+  options_vi:
+  - '0'
+  - '1'
+  - 'NULL'
+  - số danh mục
+  answer: 1
+  explanation: 1 means the column was rolled up on that row; 0 means real data.
+  explanation_vi: 1 nghĩa là cột đã bị gộp ở dòng đó; 0 là dữ liệu thật.
+- prompt: '`SUM(amount) FILTER (WHERE channel = ''online'')` for a region without online sales returns…'
+  prompt_vi: '`SUM(amount) FILTER (WHERE channel = ''online'')` với vùng không có giao dịch online trả về…'
+  options:
+  - '0'
+  - 'NULL'
+  - An error
+  - The total amount
+  options_vi:
+  - '0'
+  - 'NULL'
+  - Lỗi
+  - Tổng amount
+  answer: 1
+  explanation: 'SUM over no rows is NULL: wrap it in COALESCE(…, 0).'
+  explanation_vi: 'SUM trên tập rỗng là NULL: bọc bằng COALESCE(…, 0).'
+- prompt: To compute a return rate per region, where do you put the 'not returned' condition for revenue?
+  prompt_vi: Để tính tỉ lệ trả hàng theo vùng, điều kiện 'không bị trả' cho doanh thu đặt ở đâu?
+  options:
+  - In WHERE
+  - In a FILTER on the revenue aggregate
+  - In HAVING
+  - In ORDER BY
+  options_vi:
+  - Trong WHERE
+  - Trong FILTER của hàm tổng hợp doanh thu
+  - Trong HAVING
+  - Trong ORDER BY
+  answer: 1
+  explanation: WHERE would remove the returned rows needed by the rate.
+  explanation_vi: WHERE sẽ xóa các dòng bị trả mà tỉ lệ cần đếm.

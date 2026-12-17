@@ -21,45 +21,45 @@ questions:
 - prompt: '`validate=''many_to_one''` in a merge…'
   prompt_vi: '`validate=''many_to_one''` trong merge…'
   options:
-  - drops duplicate keys
+  - silently drops duplicate keys from the right table before merging
   - raises an error if the right table has duplicate keys
-  - sorts the result
-  - turns the merge into inner
+  - raises an error if the left table has duplicate keys
+  - turns the merge into an inner join on the right table's keys
   options_vi:
-  - bỏ khóa trùng
+  - âm thầm bỏ khóa trùng của bảng phải trước khi merge
   - báo lỗi nếu bảng bên phải có khóa trùng
-  - sắp xếp kết quả
-  - biến merge thành inner
+  - báo lỗi nếu bảng trái có khóa trùng
+  - biến merge thành inner join theo khóa của bảng phải
   answer: 1
   explanation: It protects you from silent fan-out.
   explanation_vi: Nó bảo vệ bạn khỏi fan-out âm thầm.
 - prompt: Both tables have a column rating. After merge you get…
   prompt_vi: Cả hai bảng có cột rating. Sau khi merge bạn nhận được…
   options:
-  - one rating column
+  - one rating column, the right table's values overwrite the left
   - rating_x and rating_y (unless you set suffixes)
-  - an error
-  - the left one only
+  - an error, pandas refuses to merge tables sharing a column name
+  - two columns named rating, and selecting df['rating'] gives both
   options_vi:
-  - một cột rating
+  - một cột rating, giá trị bảng phải ghi đè bảng trái
   - rating_x và rating_y (trừ khi đặt suffixes)
-  - lỗi
-  - chỉ cột bên trái
+  - lỗi, pandas không merge hai bảng có cột trùng tên
+  - hai cột cùng tên rating, df['rating'] trả về cả hai
   answer: 1
   explanation: suffixes=('_title', '_genre') gives meaningful names.
   explanation_vi: suffixes=('_title', '_genre') cho tên có nghĩa.
 - prompt: '`pd.concat([mobile, tv])` without ignore_index…'
   prompt_vi: '`pd.concat([mobile, tv])` không có ignore_index…'
   options:
-  - fails
+  - fails because the two frames have overlapping index values
   - keeps the original indexes, so index values repeat
-  - removes duplicates
-  - joins on index
+  - renumbers the index from 0 automatically, like ignore_index
+  - drops rows whose index already appears in the first frame
   options_vi:
-  - bị lỗi
+  - báo lỗi vì hai bảng có giá trị index trùng nhau
   - giữ index gốc nên giá trị index bị lặp
-  - bỏ dòng trùng
-  - join theo index
+  - tự đánh lại index từ 0, giống ignore_index
+  - bỏ những dòng có index đã xuất hiện ở bảng đầu
   answer: 1
   explanation: Use ignore_index=True for a clean 0..n-1 index.
   explanation_vi: Dùng ignore_index=True để có index sạch 0..n-1.

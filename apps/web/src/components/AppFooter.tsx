@@ -13,7 +13,7 @@ const COLUMNS: { title: Key; links: { href: string; label: Key; signedIn?: boole
   {
     title: "foot.learn",
     links: [
-      { href: "/courses", label: "nav.courses" },
+      { href: "/", label: "nav.courses" },
       { href: "/courses/data-foundations", label: "foot.startHere" },
       { href: "/certificates", label: "foot.certificates", signedIn: true },
     ],

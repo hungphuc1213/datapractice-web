@@ -1,6 +1,6 @@
-# Engagement leaderboard
+# Engagement Leaderboard
 
-> Topic: **The collections Toolkit** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 
 ## Task
 

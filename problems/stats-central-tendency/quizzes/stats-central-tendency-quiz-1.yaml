@@ -66,15 +66,15 @@ questions:
 - prompt: When should you use a weighted average instead of a plain average?
   prompt_vi: Khi nào nên dùng trung bình có trọng số thay vì trung bình cộng?
   options:
-  - When the data is categorical
+  - When the data is categorical, such as region names
   - When averaging the averages of groups of different sizes
-  - Only when there are outliers
-  - Whenever the data has decimals
+  - Only when the data contains outliers that skew the mean
+  - Whenever the values have decimals instead of integers
   options_vi:
-  - Khi dữ liệu là dữ liệu phân loại
+  - Khi dữ liệu là dạng phân loại, như tên vùng
   - Khi lấy trung bình các giá trị trung bình của những nhóm có quy mô khác nhau
-  - Chỉ khi có outlier
-  - Mỗi khi dữ liệu có số thập phân
+  - Chỉ khi dữ liệu có ngoại lai làm lệch trung bình
+  - Bất cứ khi nào giá trị có số thập phân
   answer: 1
   explanation: Groups of different size must count in proportion to their size, otherwise small groups weigh too much.
   explanation_vi: Các nhóm có quy mô khác nhau phải được tính theo quy mô, nếu không nhóm nhỏ sẽ nặng ký quá mức.

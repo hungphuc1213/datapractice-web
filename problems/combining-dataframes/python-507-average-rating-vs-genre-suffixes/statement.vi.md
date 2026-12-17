@@ -1,10 +1,12 @@
-# Điểm của nội dung so với điểm thể loại
+# Rating của nội dung so với rating trung bình thể loại
 
-> Chủ đề: **Nối bảng: merge, join & concat** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Kết hợp bảng: merge, join & concat** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **CineVerse**, một dịch vụ xem phim trực tuyến (hư cấu) ở Đông Nam Á. `users` là thuê bao, `titles` là danh mục nội dung, `watch_sessions` có mỗi phiên xem một dòng và `ratings` chứa đánh giá sao. Biên tập viên muốn biết một nội dung được chấm cao hay thấp hơn thể loại của nó.
+
+Bài này chỉ dùng các bảng `ratings`, `titles`.
 
 ## Dữ liệu
 

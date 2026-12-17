@@ -1,4 +1,4 @@
-# Months to a savings goal
+# Months to Reach a Savings Goal
 
 > Topic: **Loops** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

@@ -21,15 +21,15 @@ questions:
 - prompt: '`pd.qcut(frequency, 5)` fails with ''Bin edges must be unique''. Why?'
   prompt_vi: '`pd.qcut(frequency, 5)` báo ''Bin edges must be unique''. Vì sao?'
   options:
-  - frequency has NaN
+  - frequency contains NaN, and qcut cannot handle missing values
   - many customers share the same frequency, so quantile edges coincide
-  - 5 is too large always
-  - qcut needs labels
+  - 5 bins is always too many for a customer-level column
+  - qcut requires labels=... whenever more than 4 bins are used
   options_vi:
-  - frequency có NaN
+  - frequency có NaN, mà qcut không xử lý được giá trị thiếu
   - nhiều khách cùng frequency nên các mốc phân vị trùng nhau
-  - 5 luôn quá lớn
-  - qcut cần labels
+  - 5 nhóm luôn là quá nhiều cho cột ở mức khách hàng
+  - qcut bắt buộc có labels=... khi dùng hơn 4 nhóm
   answer: 1
   explanation: Rank first (rank(method='first')) or use duplicates='drop', as the statement defines.
   explanation_vi: Xếp hạng trước (rank(method='first')) hoặc dùng duplicates='drop', theo định nghĩa của đề.

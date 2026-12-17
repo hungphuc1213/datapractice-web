@@ -1,6 +1,6 @@
 # Service Zone Density by City
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

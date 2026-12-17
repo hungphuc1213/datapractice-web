@@ -1,10 +1,12 @@
 # Giá sau thuế và giá trên 100 kcal
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Bộ phận Tài chính muốn thêm hai cột để so sánh món: giá đã gồm thuế 8% và giá của 100 kcal.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

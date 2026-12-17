@@ -43,15 +43,15 @@ questions:
 - prompt: 'The first step of a guesstimate is:'
   prompt_vi: 'Bước đầu tiên của guesstimate là:'
   options:
-  - Calculate
+  - Calculate quickly with the first numbers that come to mind
   - Clarify the question (units, period, scope)
-  - Sanity-check
-  - Draw a chart
+  - Sanity-check the final number against a known benchmark
+  - Draw a chart of the assumptions before any calculation
   options_vi:
-  - Tính toán
+  - Tính nhanh với những con số đầu tiên nghĩ ra
   - Làm rõ câu hỏi (đơn vị, thời gian, phạm vi)
-  - Kiểm tra hợp lý
-  - Vẽ biểu đồ
+  - Đối chiếu kết quả cuối với một mốc đã biết
+  - Vẽ biểu đồ các giả định trước khi tính
   answer: 1
   explanation: Clarify → structure → estimate → calculate → check.
   explanation_vi: Làm rõ → cấu trúc → ước lượng → tính → kiểm tra.

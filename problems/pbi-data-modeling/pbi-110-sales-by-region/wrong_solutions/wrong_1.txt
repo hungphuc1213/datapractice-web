@@ -1,0 +1,3 @@
+-- Bug: averages the sales instead of summing them
+-- Bug (vi): Lấy trung bình thay vì tổng
+Total Revenue = AVERAGE ( fact_orders[sales_amount] )

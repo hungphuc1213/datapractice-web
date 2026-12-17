@@ -1,4 +1,4 @@
-# Bộ máy khuyến mãi
+# Bộ máy tính khuyến mãi
 
 > Chủ đề: **Hàm nâng cao** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

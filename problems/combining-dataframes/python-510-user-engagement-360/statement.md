@@ -1,10 +1,12 @@
-# User Engagement 360
+# 360° User Engagement Table
 
-> Topic: **Merge, Join & Concat** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. CRM wants one row per subscriber that combines viewing and rating behaviour.
+
+This problem only uses the tables `users`, `watch_sessions`, `ratings`.
 
 ## Data
 

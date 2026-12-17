@@ -1,4 +1,4 @@
-# Số ngày làm việc
+# Đếm số ngày làm việc
 
 > Chủ đề: **Ngày giờ & biểu thức chính quy** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

@@ -1,4 +1,4 @@
-# Số ly hòa vốn
+# Số ly cần bán để hòa vốn
 
 > Chủ đề: **Python cơ bản: biến, kiểu dữ liệu & toán tử** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

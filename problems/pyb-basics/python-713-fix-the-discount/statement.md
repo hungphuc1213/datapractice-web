@@ -1,4 +1,4 @@
-# Fix the discount
+# Fix the Discount Calculation
 
 > Topic: **Python Basics: Variables, Types & Operators** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

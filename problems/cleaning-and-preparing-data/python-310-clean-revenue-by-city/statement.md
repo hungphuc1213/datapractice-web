@@ -1,10 +1,12 @@
-# Clean Revenue by City (Full Pipeline)
+# Revenue by City After Cleaning (Full Pipeline)
 
 > Topic: **Data Cleaning with pandas** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **QuickFix**, a (fictional) home-repair service in Vietnam. Bookings come from the app, the hotline and partner shops, and nobody validated the input. `bookings` has one row per booking and `technicians` lists the repair staff. Management wants completed revenue per city, computed only after every cleaning step.
+
+This problem only uses the `bookings` table.
 
 ## Data
 

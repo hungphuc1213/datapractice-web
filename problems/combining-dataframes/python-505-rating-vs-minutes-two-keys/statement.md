@@ -1,10 +1,12 @@
-# Ratings Next to Watch Time
+# Ratings vs Watch Time (Join on Two Keys)
 
-> Topic: **Merge, Join & Concat** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. Do people who rate a title highly also watch it longer? Compare each rating with that user's minutes on that title.
+
+This problem only uses the tables `watch_sessions`, `ratings`.
 
 ## Data
 

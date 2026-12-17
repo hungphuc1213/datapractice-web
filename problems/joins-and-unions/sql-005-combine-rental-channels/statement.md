@@ -1,6 +1,6 @@
 # Combine App and Kiosk Rentals
 
-> Topic: **Joins & Unions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Combining Tables: JOIN & UNION** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,4 +1,4 @@
-# Numbers stored as text
+# Convert Numbers Stored as Text
 
 > Topic: **Python Basics: Variables, Types & Operators** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

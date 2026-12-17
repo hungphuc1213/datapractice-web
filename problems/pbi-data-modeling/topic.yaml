@@ -1,0 +1,8 @@
+# problems/pbi-data-modeling/topic.yaml
+slug: pbi-data-modeling
+title: Data Modeling Basics
+order: 1203
+course: pbi
+description: Fact and dimension tables, the star schema, one-to-many relationships and a date table.
+title_vi: Data Modeling cơ bản
+description_vi: Bảng fact và dimension, star schema, relationship một-nhiều và bảng Date.

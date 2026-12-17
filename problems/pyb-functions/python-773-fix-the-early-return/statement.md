@@ -1,4 +1,4 @@
-# Fix the early return
+# Fix the Early Return
 
 > Topic: **Functions** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

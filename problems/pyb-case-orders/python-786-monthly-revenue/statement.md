@@ -1,6 +1,6 @@
-# Monthly revenue
+# Monthly Revenue
 
-> Topic: **Putting It Together: Order Data Case** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Case Study: Order Data** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

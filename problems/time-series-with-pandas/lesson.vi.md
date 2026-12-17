@@ -1,4 +1,4 @@
-# Xử lý ngày tháng & chuỗi thời gian
+# Ngày giờ & chuỗi thời gian
 
 Thời gian có mặt trong hầu hết câu hỏi kinh doanh: số phiên mỗi ngày, doanh thu mỗi tuần, thay đổi so với hôm trước, trung bình trượt 3 ngày, số ngày giữa hai lần ghé, giờ cao điểm. pandas có bộ công cụ đầy đủ, miễn là cột của bạn là datetime thật.
 

@@ -1,10 +1,12 @@
-# Ba món đắt nhất (tính cả đồng hạng)
+# Top 3 món đắt nhất (tính cả đồng hạng)
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Cho banner *món cao cấp*, nhóm muốn 3 món đắt nhất. Nếu có món khác cùng giá đúng bằng món ở vị trí thứ 3, món đó cũng được lên banner.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

@@ -1,4 +1,4 @@
-# Hồ sơ khách hàng
+# Tạo hồ sơ khách hàng
 
 > Chủ đề: **Dictionary & set** · Độ khó: **khó** · Dạng bài: **Case tổng hợp** · Ngôn ngữ: **Python**
 

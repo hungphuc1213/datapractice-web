@@ -16,8 +16,10 @@ import { ErrorBox, PageLoading } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
 import type { Lesson, QuizAttemptResult } from "@/lib/api/models";
 import { COURSE, THEORY_ONLY, courseHref, courseText, topicHref } from "@/lib/courses";
+import { notifyCourseProgress } from "@/lib/courseProgress";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/useUser";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 export default function LessonPage() {
   const { topic } = useParams<{ topic: string }>();
@@ -28,6 +30,7 @@ export default function LessonPage() {
   const [error, setError] = useState<string | null>(null);
   const [openQuiz, setOpenQuiz] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  usePageTitle(lesson?.topic_title);
 
   const load = useCallback(() => {
     api
@@ -79,9 +82,21 @@ export default function LessonPage() {
     if (!user) return openGate("login", next);
     if (locked) return; // locked: the button links to /pricing instead
     setOpenQuiz(slug);
+    // Opening a quiz means the lesson has been read (owner rule 2026-12-17): mark it as learned once.
+    if (lesson && !lesson.learned) {
+      setLesson((l) => (l ? { ...l, learned: true, learned_at: new Date().toISOString() } : l));
+      api
+        .setLearned(topic, true)
+        .catch(() => setLesson((l) => (l ? { ...l, learned: false, learned_at: null } : l)));
+    }
   }
 
   function graded(slug: string, r: QuizAttemptResult) {
+    if (lesson) {
+      // Every quiz of this lesson attempted: if this is the course's last topic, the certificate pop-up may open.
+      const quizzesDone = lesson.quizzes.every((q) => q.slug === slug || q.attempts > 0);
+      notifyCourseProgress({ course: lesson.course, topic: lesson.topic_slug, kind: "quiz", quizzesDone });
+    }
     setLesson((l) =>
       l
         ? {
@@ -128,7 +143,7 @@ export default function LessonPage() {
 
             <article className="mt-6 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
               {locked ? null : lesson.lesson_md ? (
-                <Markdown>{lesson.lesson_md}</Markdown>
+                <Markdown>{withoutLeadingTitle(lesson.lesson_md)}</Markdown>
               ) : (
                 <p className="text-sm text-stone-500">{t("lesson.empty")}</p>
               )}
@@ -264,4 +279,10 @@ export default function LessonPage() {
       </main>
     </>
   );
+}
+
+/** The page already shows the topic title as <h1>; a leading "# ..." in the lesson body would repeat it (or show an
+ * older title when the lesson was written before the topic was renamed). */
+function withoutLeadingTitle(md: string): string {
+  return md.replace(/^\s*#\s+[^\n]*\n+/, "");
 }

@@ -1,4 +1,4 @@
-# Customer profiles
+# Build Customer Profiles
 
 > Topic: **Dictionaries & Sets** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

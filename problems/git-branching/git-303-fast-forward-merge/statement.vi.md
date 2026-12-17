@@ -1,4 +1,4 @@
-# Fast-forward một nhánh đã xong
+# Fast-forward một nhánh đã hoàn thành
 
 > Khóa: **Git cho Data Analyst** · Chủ đề: **Làm việc với nhánh (branch)** · Độ khó: **trung bình** · Dạng bài: **Lệnh Git**
 

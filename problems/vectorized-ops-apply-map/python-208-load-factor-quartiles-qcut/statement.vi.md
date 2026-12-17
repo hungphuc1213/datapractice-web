@@ -1,10 +1,12 @@
-# Chia tứ phân vị hệ số lấp đầy bằng qcut
+# Chia load factor thành 4 nhóm tứ phân vị (qcut)
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Bộ phận quản lý doanh thu chia các chuyến đã khai thác thành bốn nhóm bằng nhau theo hệ số lấp đầy.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 

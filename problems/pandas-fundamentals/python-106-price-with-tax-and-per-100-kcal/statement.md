@@ -1,10 +1,12 @@
 # Price With Tax and Price per 100 kcal
 
-> Topic: **Introduction to pandas** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. Finance wants two new columns to compare items: the price including the 8% sales tax and how much 100 kcal costs.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

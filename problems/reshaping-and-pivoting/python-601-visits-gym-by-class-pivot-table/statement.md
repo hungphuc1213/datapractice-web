@@ -1,10 +1,12 @@
-# Visits: Gym × Class Matrix
+# Visits by Gym × Class (pivot_table)
 
 > Topic: **Pivot Tables & Reshaping** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **FitTrack**, a (fictional) chain of fitness clubs in Ho Chi Minh City. `class_attendance` is in **long** format (one row per member, gym, class and week) and `member_survey` is in **wide** format (one column per survey question). The operations manager wants one row per gym and one column per class type with total visits.
+
+This problem only uses the `class_attendance` table.
 
 ## Data
 

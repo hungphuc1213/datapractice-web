@@ -1,4 +1,4 @@
-# Raise errors for bad withdrawals
+# Raise Errors for Invalid Withdrawals
 
 > Topic: **Errors & Data Validation** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

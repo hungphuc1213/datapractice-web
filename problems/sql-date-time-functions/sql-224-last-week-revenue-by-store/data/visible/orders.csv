@@ -1,0 +1,22 @@
+order_id,store,channel,ordered_at,delivered_at,status,amount
+1,Harbor Point,delivery,2026-03-14 21:15:00,2026-03-14 21:55:00,completed,65000
+2,Lumora Central,in_store,2026-03-08 00:00:00,,cancelled,55000
+3,Lumora Central,delivery,2026-03-01 13:25:04,,cancelled,95000
+4,Lumora Central,in_store,2026-03-04 17:07:16,,completed,130000
+5,Brightwater Mall,delivery,2026-03-04 17:24:47,2026-03-04 17:54:42,completed,25000
+6,Harbor Point,in_store,2026-03-06 09:29:16,,completed,15000
+7,Harbor Point,in_store,2026-03-14 21:15:00,,completed,75000
+8,Harbor Point,in_store,2026-03-08 00:00:00,,completed,75000
+9,Lumora Central,in_store,2026-03-07 21:56:31,,completed,35000
+10,Harbor Point,delivery,2026-03-14 21:15:00,2026-03-14 21:55:00,completed,15000
+11,Lumora Riverside,in_store,2026-03-08 10:27:51,,completed,100000
+12,Lumora Central,in_store,2026-03-15 00:00:00,,completed,60000
+13,Lumora Central,in_store,2026-03-11 08:22:47,,completed,150000
+14,Brightwater Mall,in_store,2026-03-14 23:59:30,,completed,85000
+15,Harbor Point,delivery,2026-03-14 12:53:27,2026-03-14 14:13:08,completed,75000
+16,Harbor Point,in_store,2026-03-15 07:08:13,,completed,35000
+17,Lumora Riverside,in_store,2026-03-07 23:59:59,,completed,45000
+18,Brightwater Mall,in_store,2026-03-17 06:11:26,,completed,105000
+19,Lumora Riverside,in_store,2026-03-14 23:59:30,,completed,95000
+20,Brightwater Mall,in_store,2026-03-18 21:48:41,,completed,150000
+21,Brightwater Mall,delivery,2026-03-20 11:40:52,2026-03-20 12:39:29,completed,85000

@@ -58,15 +58,15 @@ questions:
 - prompt: Why split a payout calculation into `tiered_commission` and `kpi_bonus`?
   prompt_vi: Vì sao tách phép tính thu nhập thành `tiered_commission` và `kpi_bonus`?
   options:
-  - It runs faster
+  - Two small functions run faster than one large function
   - Each part can be checked and reused separately
-  - Python requires it
-  - To avoid return
+  - Python requires functions to stay under a few lines each
+  - So that the payout function can avoid using return
   options_vi:
-  - Chạy nhanh hơn
+  - Hai hàm nhỏ chạy nhanh hơn một hàm lớn
   - Mỗi phần kiểm tra và dùng lại được riêng
-  - Python bắt buộc
-  - Để tránh return
+  - Python bắt buộc mỗi hàm chỉ được vài dòng
+  - Để hàm tính payout không cần dùng return
   answer: 1
   explanation: Small named functions are easy to test, read and reuse.
   explanation_vi: Hàm nhỏ có tên rõ ràng dễ kiểm thử, dễ đọc và dùng lại.

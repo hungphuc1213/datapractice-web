@@ -9,7 +9,9 @@ import { BRAND } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 
 /** Contact address shown on the legal pages: set NEXT_PUBLIC_CONTACT_EMAIL on Vercel / in apps/web/.env.local. */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
+// The center's admin Gmail (owner request 2026-12-15) unless NEXT_PUBLIC_CONTACT_EMAIL overrides it. Without it
+// the pricing FAQ said "email the center" but showed no address.
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "lizlearning1@gmail.com";
 
 export type Section = { h: string; p: string[]; ul?: string[] };
 

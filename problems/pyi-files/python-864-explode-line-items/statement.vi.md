@@ -1,6 +1,6 @@
-# Tách từng món của đơn
+# Tách từng sản phẩm của đơn hàng
 
-> Chủ đề: **File: CSV & JSON** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Làm việc với file CSV & JSON** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

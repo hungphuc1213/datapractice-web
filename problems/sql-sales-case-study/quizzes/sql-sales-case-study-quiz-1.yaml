@@ -1,0 +1,68 @@
+# problems/sql-sales-case-study/quizzes/sql-sales-case-study-quiz-1.yaml
+slug: sql-sales-case-study-quiz-1
+title: Building a sales report
+title_vi: Dựng báo cáo bán hàng
+questions:
+- prompt: After joining `orders` with `order_items`, how do you count orders?
+  prompt_vi: Sau khi JOIN `orders` với `order_items`, đếm số đơn thế nào?
+  options: &id001
+  - COUNT(*)
+  - COUNT(order_id)
+  - COUNT(DISTINCT order_id)
+  - SUM(quantity)
+  options_vi: *id001
+  answer: 2
+  explanation: Each order repeats once per line, so only distinct ids count orders.
+  explanation_vi: Mỗi đơn lặp lại theo số dòng hàng, nên chỉ đếm mã không trùng mới ra số đơn.
+- prompt: AOV (average order value) equals…
+  prompt_vi: AOV (giá trị đơn trung bình) bằng…
+  options:
+  - AVG of line revenue
+  - total revenue / number of orders
+  - total revenue / number of customers
+  - MAX of order revenue
+  options_vi:
+  - AVG doanh thu dòng hàng
+  - tổng doanh thu / số đơn
+  - tổng doanh thu / số khách
+  - MAX doanh thu đơn
+  answer: 1
+  explanation: AOV is per order; the average of lines answers a different question.
+  explanation_vi: AOV tính trên mỗi đơn; trung bình theo dòng hàng là câu hỏi khác.
+- prompt: You need every city, including cities without buyers. Which join from `customers`?
+  prompt_vi: Cần mọi thành phố, kể cả thành phố không có người mua. JOIN từ `customers` kiểu gì?
+  options: &id002
+  - INNER JOIN
+  - LEFT JOIN
+  - CROSS JOIN
+  - SELF JOIN
+  options_vi: *id002
+  answer: 1
+  explanation: LEFT JOIN keeps every row of the left table.
+  explanation_vi: LEFT JOIN giữ mọi dòng của bảng bên trái.
+- prompt: Where does the condition `o.status = 'cancelled'` go so that customers without orders stay in a LEFT JOIN?
+  prompt_vi: Điều kiện `o.status = 'cancelled'` đặt ở đâu để khách chưa có đơn vẫn còn trong LEFT JOIN?
+  options:
+  - In WHERE
+  - In the ON clause
+  - In HAVING
+  - In ORDER BY
+  options_vi:
+  - Trong WHERE
+  - Trong mệnh đề ON
+  - Trong HAVING
+  - Trong ORDER BY
+  answer: 1
+  explanation: In WHERE it removes the NULL rows created by the LEFT JOIN.
+  explanation_vi: Ở WHERE nó xóa các dòng NULL do LEFT JOIN tạo ra.
+- prompt: Two customers are both called 'Nguyen An'. How should a top-customer report group?
+  prompt_vi: Hai khách cùng tên 'Nguyen An'. Báo cáo top khách hàng nên GROUP BY thế nào?
+  options: &id003
+  - GROUP BY full_name
+  - GROUP BY customer_id, full_name
+  - GROUP BY city
+  - No GROUP BY
+  options_vi: *id003
+  answer: 1
+  explanation: Group by the key; the name is only for display.
+  explanation_vi: GROUP BY theo khóa; tên chỉ để hiển thị.

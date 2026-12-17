@@ -1,4 +1,4 @@
-# Aggregate & Built-in Functions
+# Aggregation & Built-in Functions
 
 Raw rows rarely answer a business question; summaries do. This lesson covers aggregate functions, `GROUP BY` / `HAVING`, conditional logic with `CASE`, and the built-in text, number and date functions you need to turn messy columns into clean metrics.
 

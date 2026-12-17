@@ -1,4 +1,4 @@
-# File: CSV & JSON
+# Làm việc với file CSV & JSON
 
 Phần lớn dữ liệu bạn nhận được là file CSV xuất ra hoặc JSON trả về từ API. Trong chủ đề này nội dung file được đưa vào hàm dưới dạng chữ, đúng như những gì bạn có sau `open(path).read()` hoặc `response.text`.
 

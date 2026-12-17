@@ -1,4 +1,4 @@
-# Fix the phone mask
+# Fix the Phone Number Mask
 
 > Topic: **Working with Strings** · Difficulty: **easy** · Exercise: **Fix the bug** · Language: **Python**
 

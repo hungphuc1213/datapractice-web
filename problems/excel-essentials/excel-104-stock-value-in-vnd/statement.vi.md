@@ -1,4 +1,4 @@
-# Giá trị tồn kho quy đổi VND
+# Giá trị tồn kho quy đổi sang VND
 
 > Chủ đề: **Nền tảng bảng tính & tham chiếu ô** · Độ khó: **trung bình** · Công cụ: **Excel (công thức)**
 

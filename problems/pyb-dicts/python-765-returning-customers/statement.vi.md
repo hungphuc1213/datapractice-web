@@ -1,4 +1,4 @@
-# Khách quay lại, khách mới và khách rời đi
+# Khách quay lại, khách mới và khách rời bỏ
 
 > Chủ đề: **Dictionary & set** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

@@ -31,15 +31,15 @@ questions:
 - prompt: 'A 40-category bar chart is unreadable on the sales team''s phones. The best fix is:'
   prompt_vi: 'Biểu đồ cột 40 nhóm không đọc được trên điện thoại của team sales. Cách sửa tốt nhất là:'
   options:
-  - Shrink the font to 6pt
+  - Shrink the font to 6pt so all 40 names fit
   - Show the top 8 and group the rest, with a drill-down for detail
-  - Switch to a 3D pie
-  - Remove the axis labels
+  - Switch to a 3D pie chart with a legend
+  - Remove the axis labels to give the bars room
   options_vi:
-  - Giảm font xuống 6pt
+  - Giảm cỡ chữ xuống 6pt cho vừa 40 tên
   - Hiện top 8, gộp phần còn lại, có drill-down để xem chi tiết
-  - Đổi sang pie 3D
-  - Bỏ nhãn trục
+  - Đổi sang biểu đồ tròn 3D có chú thích
+  - Bỏ nhãn trục để nhường chỗ cho các cột
   answer: 1
   explanation: Scalable charts adapt to the screen and move depth into drill-downs.
   explanation_vi: Biểu đồ scalable thích nghi màn hình và đưa chi tiết vào drill-down.
@@ -47,29 +47,29 @@ questions:
   prompt_vi: 'Biểu đồ đường thể hiện số đăng ký lũy kế nhưng không ghi rõ, tiêu đề là ''Đăng ký tăng liên tục''. Vấn đề chính là:'
   options:
   - 'Accuracy: a cumulative line always rises, hiding a possible slowdown'
-  - Too few colours
-  - The line should be dashed
-  - The chart should be a pie
+  - Too few colours to separate the sign-up channels
+  - The line should be dashed to show it is a forecast
+  - Sign-ups should be shown as a pie chart instead
   options_vi:
   - 'Độ chính xác: đường lũy kế luôn đi lên, che mất khả năng đang chậm lại'
-  - Quá ít màu
-  - Đường nên là nét đứt
-  - Biểu đồ nên là pie
+  - Quá ít màu để phân biệt các kênh đăng ký
+  - Đường nên là nét đứt để thể hiện là dự báo
+  - Số đăng ký nên được vẽ bằng biểu đồ tròn
   answer: 0
   explanation: Unlabelled cumulative totals mislead; show daily/weekly values or label it clearly.
   explanation_vi: Số lũy kế không ghi rõ gây hiểu lầm; hãy hiện giá trị theo ngày/tuần hoặc ghi rõ.
 - prompt: Which is the first test before sharing a chart?
   prompt_vi: Đâu là phép thử đầu tiên trước khi chia sẻ một biểu đồ?
   options:
-  - Does it use at least five colours?
+  - Does it use at least five colours to look rich?
   - Can someone state the main message in one sentence after 5 seconds?
-  - Does it fill the whole slide?
-  - Does it use 3D?
+  - Does it fill the whole slide without empty space?
+  - Does it use a 3D effect to stand out?
   options_vi:
-  - Có dùng ít nhất năm màu không?
+  - Có dùng ít nhất năm màu cho phong phú không?
   - Sau 5 giây, người xem có nói được thông điệp chính trong một câu không?
-  - Có lấp đầy cả slide không?
-  - Có dùng 3D không?
+  - Có lấp kín slide, không chừa khoảng trống không?
+  - Có dùng hiệu ứng 3D để nổi bật không?
   answer: 1
   explanation: A good chart is understood in a few seconds.
   explanation_vi: Biểu đồ tốt được hiểu trong vài giây.

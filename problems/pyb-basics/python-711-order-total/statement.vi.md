@@ -1,4 +1,4 @@
-# Tổng tiền một đơn
+# Tổng tiền một đơn hàng
 
 > Chủ đề: **Python cơ bản: biến, kiểu dữ liệu & toán tử** · Độ khó: **dễ** · Dạng bài: **Điền vào chỗ trống** · Ngôn ngữ: **Python**
 

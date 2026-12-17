@@ -1,10 +1,12 @@
-# Ánh xạ loại máy bay sang hãng sản xuất
+# Map loại máy bay sang hãng sản xuất
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Báo cáo kỹ thuật được nhóm theo hãng sản xuất. Hãy ánh xạ mỗi mã máy bay sang hãng sản xuất.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 

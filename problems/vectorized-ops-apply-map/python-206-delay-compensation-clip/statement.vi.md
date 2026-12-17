@@ -1,10 +1,12 @@
-# Tiền bồi thường trễ chuyến bằng clip
+# Giới hạn tiền bồi thường trễ chuyến (clip)
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. SkyRoute tặng voucher cho mỗi hành khách khi chuyến trễ lâu: 2 USD cho mỗi phút vượt quá 60 phút đầu, tối đa 200 USD. Chuyến bị hủy luôn được mức tối đa.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 

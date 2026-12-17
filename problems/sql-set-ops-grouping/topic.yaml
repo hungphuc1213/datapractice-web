@@ -1,0 +1,8 @@
+# problems/sql-set-ops-grouping/topic.yaml
+slug: sql-set-ops-grouping
+title: Set Operations & Advanced GROUP BY
+order: 12
+course: sqli
+description: INTERSECT and EXCEPT, GROUPING SETS, ROLLUP and CUBE, the GROUPING() function, FILTER (WHERE …) and pivot reports with subtotals.
+title_vi: Set operations & GROUP BY nâng cao
+description_vi: INTERSECT và EXCEPT, GROUPING SETS, ROLLUP và CUBE, hàm GROUPING(), FILTER (WHERE …) và báo cáo pivot có tổng phụ.

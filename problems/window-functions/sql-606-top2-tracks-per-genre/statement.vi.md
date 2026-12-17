@@ -1,6 +1,6 @@
-# Top 2 bài được nghe nhiều nhất mỗi thể loại
+# Top 2 bài hát được nghe nhiều nhất mỗi thể loại
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

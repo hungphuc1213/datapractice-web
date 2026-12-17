@@ -47,7 +47,7 @@ def redirect_uri(provider: Provider, settings: Settings) -> str:
 
 def safe_next(next_path: str | None) -> str:
     """Same-site paths only (never redirect to another origin)."""
-    return next_path if next_path and next_path.startswith("/") and not next_path.startswith("//") else "/courses"
+    return next_path if next_path and next_path.startswith("/") and not next_path.startswith("//") else "/"
 
 
 def make_state(provider: Provider, next_path: str | None, settings: Settings) -> tuple[str, str]:

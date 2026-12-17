@@ -1,4 +1,4 @@
-# Cold-chain pipeline
+# Cold-Chain Data Pipeline
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

@@ -1,4 +1,4 @@
-# Doanh thu trên mỗi ghế-km
+# Doanh thu trên mỗi ghế-km khả dụng (RASK)
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 

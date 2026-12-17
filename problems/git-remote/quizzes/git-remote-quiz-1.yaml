@@ -7,14 +7,14 @@ questions:
   prompt_vi: '`origin/main` là gì?'
   options:
   - Your local, read-only picture of main on the remote, updated by fetch / pull
-  - The main branch on your computer
-  - A branch you can commit on directly
-  - The remote server itself
+  - The main branch on your computer, where you commit day to day
+  - A branch on the remote that you can commit to directly
+  - The remote server itself, addressed by its short name
   options_vi:
   - Hình ảnh chỉ đọc trên máy bạn của nhánh main trên remote, được cập nhật khi fetch / pull
-  - Nhánh main trên máy bạn
-  - Một nhánh có thể commit trực tiếp
-  - Chính server remote
+  - Nhánh main trên máy bạn, nơi bạn commit hằng ngày
+  - Một nhánh trên remote mà bạn commit trực tiếp vào được
+  - Chính server remote, gọi bằng tên ngắn của nó
   answer: 0
   explanation: It does not change until you fetch or pull.
   explanation_vi: Nó không thay đổi cho tới khi bạn fetch hoặc pull.
@@ -22,14 +22,14 @@ questions:
   prompt_vi: '`git fetch` và `git pull` khác nhau thế nào?'
   options:
   - fetch only downloads; pull downloads and integrates into the current branch
-  - They are identical
-  - pull only downloads; fetch integrates
-  - fetch uploads your commits
+  - pull only downloads; fetch downloads and integrates into the branch
+  - They are identical; fetch is the older name of pull
+  - fetch uploads your commits; pull downloads the others' commits
   options_vi:
   - fetch chỉ tải về; pull tải về và tích hợp vào nhánh hiện tại
-  - Hai lệnh giống hệt nhau
-  - pull chỉ tải về; fetch thì tích hợp
-  - fetch đẩy commit của bạn lên
+  - pull chỉ tải về; fetch tải về và tích hợp vào nhánh
+  - Hai lệnh giống hệt; fetch là tên cũ của pull
+  - fetch đẩy commit của bạn lên; pull tải commit người khác về
   answer: 0
   explanation: fetch is always safe; pull changes your branch.
   explanation_vi: fetch luôn an toàn; pull thay đổi nhánh của bạn.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: '`-u` trong `git push -u origin feature/retention` có tác dụng gì?'
   options:
   - Sets origin/feature/retention as the upstream of the local branch
-  - Undoes the last push
-  - Updates all branches
-  - Pushes untracked files
+  - Undoes the previous push of feature/retention before pushing again
+  - Updates every local branch from origin before pushing this one
+  - Pushes untracked files together with the committed ones
   options_vi:
   - Đặt origin/feature/retention làm upstream của nhánh local
-  - Hoàn tác lần push trước
-  - Cập nhật mọi nhánh
-  - Push các file untracked
+  - Hoàn tác lần push trước của feature/retention rồi mới push lại
+  - Cập nhật mọi nhánh local từ origin trước khi push nhánh này
+  - Đẩy cả file chưa được theo dõi cùng với file đã commit
   answer: 0
   explanation: Later `git push` / `git pull` work without arguments.
   explanation_vi: Các lần `git push` / `git pull` sau không cần tham số.
@@ -67,14 +67,14 @@ questions:
   prompt_vi: '`git pull --rebase` làm gì khi cả bạn và remote đều có commit mới?'
   options:
   - Replays your local commits on top of the remote ones, without a merge commit
-  - Creates a merge commit
-  - Deletes your local commits
-  - Pushes your commits first
+  - Creates a merge commit that joins your work with the remote's
+  - Deletes your local commits and keeps only the remote ones
+  - Pushes your local commits first, then downloads the remote ones
   options_vi:
   - Đặt lại các commit local của bạn lên trên commit của remote, không tạo merge commit
-  - Tạo merge commit
-  - Xóa các commit local
-  - Push commit của bạn trước
+  - Tạo một merge commit nối công việc của bạn với remote
+  - Xóa commit local của bạn và chỉ giữ commit trên remote
+  - Đẩy commit local của bạn lên trước rồi mới tải commit remote về
   answer: 0
   explanation: History stays linear.
   explanation_vi: Lịch sử giữ được tuyến tính.

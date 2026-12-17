@@ -66,14 +66,14 @@ questions:
   prompt_vi: Hai analyst định nghĩa lại `active_user` theo hai cách khác nhau, gây conflict. Cách xử lý tốt nhất là gì?
   options:
   - Talk to the other author and agree on the business definition before resolving
-  - Always keep your own version
-  - Always keep the newest commit
-  - Delete the metric
+  - Always keep your own version since you wrote it first
+  - Always keep the newest commit, it reflects the latest view
+  - Delete the metric from both versions to end the conflict
   options_vi:
   - Trao đổi với người viết kia và thống nhất định nghĩa nghiệp vụ trước khi xử lý
-  - Luôn giữ phiên bản của mình
-  - Luôn giữ commit mới nhất
-  - Xóa metric đó
+  - Luôn giữ phiên bản của mình vì mình viết trước
+  - Luôn giữ commit mới nhất vì đó là quan điểm mới nhất
+  - Xóa metric khỏi cả hai bản để hết conflict
   answer: 0
   explanation: A conflict on a metric definition is often a real disagreement, not a text problem.
   explanation_vi: Conflict về định nghĩa metric thường là bất đồng thật sự, không chỉ là chuyện văn bản.

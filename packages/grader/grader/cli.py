@@ -1,7 +1,7 @@
 # packages/grader/grader/cli.py
 """`grader-run` entrypoint used by the sandbox images (architecture §7).
 
-    grader-run --type sql|python|excel|git --job /job --data /data --out /out [--timeout SECONDS]
+    grader-run --type sql|python|excel|git|pbi --job /job --data /data --out /out [--timeout SECONDS]
 
 Inputs (read-only mounts):
   /job/code          learner code (UTF-8); excel: answer JSON {"B2": "=...", ...}
@@ -63,7 +63,7 @@ def _write_meta(out_dir: Path, status: str, error: str | None, runtime_ms: int) 
 
 def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="grader-run", description="Run learner code for one test.")
-    parser.add_argument("--type", required=True, choices=["sql", "python", "excel", "git"], dest="problem_type")
+    parser.add_argument("--type", required=True, choices=["sql", "python", "excel", "git", "pbi"], dest="problem_type")
     parser.add_argument("--job", required=True, type=Path, help="dir with `code` and `tables.json`")
     parser.add_argument("--data", required=True, type=Path, help="dir with <table>.csv of one test")
     parser.add_argument("--out", required=True, type=Path, help="writable output dir")
@@ -108,6 +108,12 @@ def run(problem_type: str, job_dir: Path, data_dir: Path, out_dir: Path, timeout
 
             git = json.loads((job_dir / GIT_FILE).read_text(encoding="utf-8"))
             result = run_git(code, tables, data_dir, git, max_rows=MAX_OUTPUT_ROWS, timeout_s=timeout_s)
+        elif problem_type == "pbi":  # DAX / Power Query, interpreted (decision 2026-12-16)
+            from grader.runners.pbi import run_pbi
+            from grader.spec import PbiSpec
+
+            spec = PbiSpec.model_validate(json.loads((job_dir / "pbi.json").read_text(encoding="utf-8")))
+            result = run_pbi(code, tables, data_dir, spec, max_rows=MAX_OUTPUT_ROWS, timeout_s=timeout_s)
         elif (job_dir / FUNCTION_FILE).is_file():  # python "pyfunc" mode: call a plain function
             from grader.runners.function import run_function
 

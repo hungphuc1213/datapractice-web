@@ -55,6 +55,11 @@ def run_code(
     """Run `code` on one test's input in-process and return the normalized output."""
     spec = problem.spec
     input_dir = problem.data_dir(test_id)
+    if spec.type is ProblemType.PBI:  # DAX measures / Power Query steps, interpreted (no learner code runs)
+        from grader.runners.pbi import run_pbi
+
+        assert spec.checker.pbi is not None  # ProblemSpec guarantees it
+        return run_pbi(code, spec.tables, input_dir, spec.checker.pbi, timeout_s=spec.timeout_s)
     if spec.type is ProblemType.SQL:
         from grader.runners.sql import run_sql
 

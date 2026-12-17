@@ -1,4 +1,4 @@
-# Repeated Guest Names
+# Find Duplicate Guest Names
 
 > Topic: **Data Cleaning in SQL** · Difficulty: **easy** · Dialect: **PostgreSQL**
 

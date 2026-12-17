@@ -1,10 +1,12 @@
-# Sessions With Title Details
+# Add Title Details to Watch Sessions
 
-> Topic: **Merge, Join & Concat** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. The content team wants every viewing session next to the title's name and genre. Sessions of removed titles are left out.
+
+This problem only uses the tables `watch_sessions`, `titles`.
 
 ## Data
 

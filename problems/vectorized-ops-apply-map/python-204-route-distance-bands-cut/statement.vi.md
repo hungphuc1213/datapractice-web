@@ -1,10 +1,12 @@
-# Phân nhóm quãng đường bằng cut
+# Phân nhóm tuyến bay theo khoảng cách (cut)
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Bộ phận hoạch định mạng bay nhóm các đường bay theo quãng đường.
+
+Bài này chỉ dùng bảng `routes`.
 
 ## Dữ liệu
 

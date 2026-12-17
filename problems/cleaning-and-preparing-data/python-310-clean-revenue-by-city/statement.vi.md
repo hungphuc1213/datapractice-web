@@ -1,10 +1,12 @@
-# Doanh thu sạch theo thành phố (quy trình đầy đủ)
+# Doanh thu theo thành phố sau khi làm sạch (quy trình đầy đủ)
 
 > Chủ đề: **Làm sạch dữ liệu với pandas** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **QuickFix**, một dịch vụ sửa chữa tại nhà (hư cấu) ở Việt Nam. Lượt đặt đến từ app, tổng đài và cửa hàng đối tác, và không ai kiểm tra dữ liệu đầu vào. `bookings` có mỗi lượt đặt một dòng và `technicians` liệt kê đội thợ. Ban lãnh đạo muốn doanh thu đã hoàn thành theo thành phố, chỉ tính sau khi làm đủ các bước làm sạch.
+
+Bài này chỉ dùng bảng `bookings`.
 
 ## Dữ liệu
 

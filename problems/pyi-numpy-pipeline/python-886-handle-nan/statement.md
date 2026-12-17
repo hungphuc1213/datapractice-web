@@ -1,4 +1,4 @@
-# Handle missing readings (NaN)
+# Handle Missing Readings (NaN)
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 

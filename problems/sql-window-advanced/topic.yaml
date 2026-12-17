@@ -1,0 +1,8 @@
+# problems/sql-window-advanced/topic.yaml
+slug: sql-window-advanced
+title: Advanced Window Functions
+order: 14
+course: sqli
+description: ROWS vs RANGE frames, PERCENT_RANK and CUME_DIST, PERCENTILE_CONT, gaps & islands, sessionization and keeping the latest record.
+title_vi: Window function nâng cao
+description_vi: Frame ROWS và RANGE, PERCENT_RANK và CUME_DIST, PERCENTILE_CONT, gaps & islands, sessionization và lấy bản ghi mới nhất.

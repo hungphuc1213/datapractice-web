@@ -1,4 +1,4 @@
-# Validate sign-up forms
+# Validate Sign-Up Forms
 
 > Topic: **Errors & Data Validation** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

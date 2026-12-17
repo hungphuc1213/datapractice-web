@@ -1,10 +1,12 @@
-# Tỉ trọng trạng thái của từng người bán
+# Cơ cấu trạng thái đơn của từng người bán
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **ShopSphere**, một sàn thương mại điện tử (hư cấu) ở Đông Nam Á. `orders` có mỗi đơn một dòng và `sellers` mô tả các shop bán trên sàn. Bộ phận an toàn giao dịch theo dõi tỉ trọng đơn hủy và hoàn của từng người bán.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

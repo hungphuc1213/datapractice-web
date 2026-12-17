@@ -1,4 +1,4 @@
-# Validate quantities
+# Validate Quantities
 
 > Topic: **Conditions & Logic** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

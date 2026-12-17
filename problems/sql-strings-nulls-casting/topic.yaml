@@ -1,0 +1,8 @@
+# problems/sql-strings-nulls-casting/topic.yaml
+slug: sql-strings-nulls-casting
+title: Strings, NULLs & Casting
+order: 5
+course: sql
+description: COALESCE and NULLIF, CAST, SPLIT_PART, ILIKE, CONCAT_WS, REGEXP_REPLACE, safe division and rounding.
+title_vi: Chuỗi, NULL & ép kiểu
+description_vi: COALESCE và NULLIF, CAST, SPLIT_PART, ILIKE, CONCAT_WS, REGEXP_REPLACE, chia an toàn và làm tròn.

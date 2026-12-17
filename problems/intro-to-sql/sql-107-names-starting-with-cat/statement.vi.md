@@ -1,6 +1,6 @@
 # Tên sản phẩm bắt đầu bằng từ "Cat"
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

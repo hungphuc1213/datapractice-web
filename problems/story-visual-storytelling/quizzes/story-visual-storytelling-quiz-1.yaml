@@ -21,15 +21,15 @@ questions:
 - prompt: Which is a message title?
   prompt_vi: Đâu là tiêu đề thông điệp?
   options:
-  - Revenue by month, 2026
+  - Monthly revenue in 2026, by month (VND billion)
   - Revenue recovered in June after two months of decline
-  - Chart 3
-  - Monthly data
+  - 'Chart 3: revenue data for the first half'
+  - Revenue by month, January to June 2026
   options_vi:
-  - Doanh thu theo tháng, 2026
+  - Doanh thu theo tháng năm 2026 (tỷ VND)
   - Doanh thu phục hồi trong tháng 6 sau hai tháng giảm
-  - Biểu đồ 3
-  - Dữ liệu tháng
+  - 'Biểu đồ 3: dữ liệu doanh thu nửa đầu năm'
+  - Doanh thu theo tháng, từ tháng 1 đến tháng 6/2026
   answer: 1
   explanation: 'The correct answer is: Revenue recovered in June after two months of decline.'
   explanation_vi: 'Đáp án đúng: Doanh thu phục hồi trong tháng 6 sau hai tháng giảm.'
@@ -66,15 +66,15 @@ questions:
 - prompt: 'Annotations are most useful to:'
   prompt_vi: 'Chú thích hữu ích nhất để:'
   options:
-  - Fill empty space
+  - Fill the empty space around the plot area
   - Explain a spike or event right where it happens
-  - Repeat the title
-  - Show the data source only
+  - Repeat the title inside the chart for emphasis
+  - Show the data source, and nothing else
   options_vi:
-  - Lấp chỗ trống
+  - Lấp khoảng trống quanh vùng biểu đồ
   - Giải thích điểm đột biến hoặc sự kiện ngay tại chỗ
-  - Lặp lại tiêu đề
-  - Chỉ ghi nguồn dữ liệu
+  - Lặp lại tiêu đề trong biểu đồ để nhấn mạnh
+  - Ghi nguồn dữ liệu và không gì khác
   answer: 1
   explanation: 'The correct answer is: Explain a spike or event right where it happens.'
   explanation_vi: 'Đáp án đúng: Giải thích điểm đột biến hoặc sự kiện ngay tại chỗ.'

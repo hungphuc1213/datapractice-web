@@ -8,7 +8,7 @@ if not exist scripts\server.cmd (
 )
 call scripts\server.cmd
 if not exist build mkdir build
-findstr /r /b "GOOGLE_CLIENT_ GITHUB_CLIENT_ SMTP_ ANTHROPIC_API_KEY= INSIGHT_MODEL= GEMINI_API_KEY= TUTOR_PROVIDER= TUTOR_MODEL= PAYMENT_BANKS= GOOGLE_SHEET_ ADMIN_NOTIFY_EMAILS=" .env > build\secrets.env
+findstr /r /b "GOOGLE_CLIENT_ GITHUB_CLIENT_ SMTP_ ANTHROPIC_API_KEY= INSIGHT_MODEL= GEMINI_API_KEY= TUTOR_PROVIDER= TUTOR_MODEL= PAYMENT_BANKS= GOOGLE_SHEET_ ADMIN_NOTIFY_EMAILS= CONTENT_SOURCE= SANITY_READ_TOKEN= SANITY_WEBHOOK_SECRET=" .env > build\secrets.env
 scp build\secrets.env %SERVER%:/tmp/lydata-secrets.env
 set "ERR=%errorlevel%"
 del build\secrets.env >nul 2>&1

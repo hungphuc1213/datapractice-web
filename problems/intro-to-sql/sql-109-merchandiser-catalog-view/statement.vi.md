@@ -1,6 +1,6 @@
-# Bảng danh mục cho nhóm merchandising
+# Báo cáo danh mục cho team merchandising
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

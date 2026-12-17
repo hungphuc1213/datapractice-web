@@ -1,4 +1,4 @@
-# Giữ chân khách theo cohort tháng
+# Retention theo cohort tháng của khách đi xe
 
 > Chủ đề: **Phân tích Cohort & RFM** · Độ khó: **khó** · Dialect: **PostgreSQL**
 

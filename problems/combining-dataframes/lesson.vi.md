@@ -1,4 +1,4 @@
-# Nối bảng: merge, join & concat
+# Kết hợp bảng: merge, join & concat
 
 `merge` là JOIN của pandas; `concat` là UNION ALL. Kiến thức ở chủ đề join trong SQL áp dụng trực tiếp: xác định dòng nào phải giữ, kiểm tra khóa, và cảnh giác số dòng tăng vọt.
 

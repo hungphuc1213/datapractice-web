@@ -1,6 +1,6 @@
-# Sản phẩm mới thiếu điểm đánh giá hoặc tồn kho
+# Sản phẩm mới thiếu rating hoặc tồn kho
 
-> Chủ đề: **Nhập môn SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **SQL cơ bản: SELECT & lọc dữ liệu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

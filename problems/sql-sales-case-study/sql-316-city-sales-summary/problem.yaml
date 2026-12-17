@@ -1,0 +1,55 @@
+slug: sql-316-city-sales-summary
+title: City Sales Summary
+title_vi: Tổng hợp bán hàng theo thành phố
+type: sql
+difficulty: hard
+tags:
+- left-join
+- cte
+- fan-out
+- coalesce
+- case-study
+dialect: postgres
+timeout_s: 5
+tables:
+  customers:
+    customer_id: INTEGER
+    full_name: TEXT
+    city: TEXT
+    segment: TEXT
+  products:
+    product_id: INTEGER
+    product_name: TEXT
+    category: TEXT
+    unit_price: INTEGER
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+    channel: TEXT
+    status: TEXT
+  order_items:
+    order_id: INTEGER
+    product_id: INTEGER
+    quantity: INTEGER
+    discount_pct: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

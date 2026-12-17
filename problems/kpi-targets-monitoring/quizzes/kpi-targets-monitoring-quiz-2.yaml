@@ -22,14 +22,14 @@ questions:
   prompt_vi: Ngày 20/6, GMV lũy kế tháng là 30 tỷ so với target tháng 46 tỷ. Cách so sánh đúng là gì?
   options:
   - Compare with the target to date (pro-rated, ideally by seasonality), not with the full-month target
-  - Compare 30B with 46B and mark it red
-  - Wait until the end of the month to say anything
-  - Compare with last year's December
+  - Compare 30B with the full 46B target and mark the month red
+  - Wait until the end of the month before saying anything at all
+  - Compare with last December, the strongest month of last year
   options_vi:
   - So với target lũy kế đến nay (phân bổ theo thời gian, tốt nhất là theo mùa vụ), không so với target cả tháng
-  - So 30 tỷ với 46 tỷ và đánh dấu đỏ
-  - Đợi hết tháng mới nhận xét
-  - So với tháng 12 năm trước
+  - So 30 tỷ với cả mục tiêu 46 tỷ và tô đỏ tháng này
+  - Đợi hết tháng rồi mới nhận xét gì
+  - So với tháng 12 năm ngoái, tháng mạnh nhất năm trước
   answer: 0
   explanation: Two thirds of the month has passed; the to-date target is about 46B × 20/30 ≈ 30.7B, so the month is roughly on track.
   explanation_vi: Đã qua hai phần ba tháng; target lũy kế khoảng 46 tỷ × 20/30 ≈ 30,7 tỷ, nên tháng này gần như đúng tiến độ.
@@ -52,14 +52,14 @@ questions:
   prompt_vi: Team trực nhận 40 cảnh báo mỗi ngày và đã bắt đầu phớt lờ chúng. Nên làm gì?
   options:
   - Tune thresholds on historical data, route each alert to an owner and add context
-  - Turn off all alerts
-  - Add more alerts
-  - Send alerts to the whole company
+  - Turn off all alerts until the team has time to review them
+  - Add more alerts so that no possible problem is ever missed
+  - Send every alert to the whole company so someone reacts
   options_vi:
   - Tinh chỉnh ngưỡng trên dữ liệu lịch sử, chuyển mỗi cảnh báo tới đúng owner và kèm ngữ cảnh
-  - Tắt toàn bộ cảnh báo
-  - Thêm cảnh báo
-  - Gửi cảnh báo cho toàn công ty
+  - Tắt hết cảnh báo cho đến khi team có thời gian xem
+  - Thêm cảnh báo để không bỏ sót vấn đề nào
+  - Gửi mọi cảnh báo cho toàn công ty để ai đó xử lý
   answer: 0
   explanation: Alert fatigue makes real problems invisible; fewer, better-targeted alerts get acted on.
   explanation_vi: Nhờn cảnh báo khiến vấn đề thật bị bỏ qua; ít cảnh báo hơn nhưng đúng người, đúng ngưỡng sẽ được xử lý.

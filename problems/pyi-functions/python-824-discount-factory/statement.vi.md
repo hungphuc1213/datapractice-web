@@ -1,4 +1,4 @@
-# Nhà máy tạo hàm giảm giá
+# Hàm tạo hàm giảm giá (closure)
 
 > Chủ đề: **Hàm nâng cao** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

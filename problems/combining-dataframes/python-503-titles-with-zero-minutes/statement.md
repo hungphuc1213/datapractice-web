@@ -1,10 +1,12 @@
 # Every Title With Its Total Minutes
 
-> Topic: **Merge, Join & Concat** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. The catalogue review needs every title, including those nobody watched.
+
+This problem only uses the tables `titles`, `watch_sessions`.
 
 ## Data
 

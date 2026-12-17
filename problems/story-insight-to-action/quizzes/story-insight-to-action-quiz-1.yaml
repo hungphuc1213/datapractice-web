@@ -6,15 +6,15 @@ questions:
 - prompt: Which answers "so what?"
   prompt_vi: Câu nào trả lời "so what?"
   options:
-  - Early churn is 60%.
+  - Early churn is 60%, measured over the first three days.
   - Most churn happens before players reach the fun part, so acquisition money is wasted.
-  - We have 3 channels.
-  - Level 5 exists.
+  - We have three acquisition channels with different costs.
+  - Level 5 exists and most players have not reached it yet.
   options_vi:
-  - Churn nhóm đầu là 60%.
+  - Tỉ lệ rời bỏ sớm là 60%, đo trong ba ngày đầu.
   - Phần lớn churn xảy ra trước khi người chơi đến phần thú vị, nên tiền thu hút bị lãng phí.
-  - Ta có 3 kênh.
-  - Có level 5.
+  - Chúng ta có ba kênh thu hút user với chi phí khác nhau.
+  - Màn 5 đã có và đa số người chơi chưa tới đó.
   answer: 1
   explanation: 'The correct answer is: Most churn happens before players reach the fun part, so acquisition money is wasted..'
   explanation_vi: 'Đáp án đúng: Phần lớn churn xảy ra trước khi người chơi đến phần thú vị, nên tiền thu hút bị lãng phí..'

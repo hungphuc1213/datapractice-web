@@ -1,6 +1,6 @@
-# Stream with a generator
+# Process a Stream With a Generator
 
-> Topic: **The collections Toolkit** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
+> Topic: **The collections Module** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

@@ -1,0 +1,44 @@
+cpus=12 mem=15783MB load=0.42 0.51 0.32
+API_WORKERS=2
+WORKER_CONCURRENCY=3
+SANDBOX_RUNTIME=runc
+  type  |  mode  |  n  | wait_p50 | wait_p90 | grade_p50 | grade_p90 
+--------+--------+-----+----------+----------+-----------+-----------
+ excel  | run    |   3 |     0.26 |     0.37 |      5.64 |      5.93
+ excel  | submit |  41 |     0.34 |     0.49 |      5.67 |      5.85
+ python | run    |  78 |     0.28 |     0.48 |      3.85 |      4.62
+ python | submit |  53 |     0.30 |     0.49 |      7.96 |     12.18
+ sql    | run    |  39 |     0.34 |     0.53 |      4.27 |      4.51
+ sql    | submit | 119 |     0.25 |     0.45 |      7.25 |      8.54
+(6 rows)
+
+  type  | tests_per_problem | max_tests 
+--------+-------------------+-----------
+ excel  |               3.1 |         4
+ sql    |               4.1 |         5
+ python |               4.3 |         5
+ git    |               3.0 |         3
+(4 rows)
+
+ wait | grade | type |  mode  
+------+-------+------+--------
+ 0.07 |  4.78 | sql  | submit
+ 0.14 |  4.61 | sql  | submit
+ 0.40 |  3.91 | sql  | run
+ 0.07 |  3.75 | sql  | run
+ 0.25 |  5.98 | sql  | submit
+ 0.30 |  4.10 | sql  | run
+ 0.10 |  4.61 | sql  | submit
+ 0.12 |  4.59 | sql  | submit
+ 0.44 |  2.16 | sql  | run
+ 0.49 |  2.11 | sql  | run
+ 0.27 |  3.37 | sql  | run
+ 0.36 |  4.74 | sql  | submit
+(12 rows)
+
+0
+--- worker
+worker-1  | 2026-12-16 08:05:44,959 INFO worker: worker ready (concurrency=3, images: sql=practice-sandbox-sql:latest, python=practice-sandbox-python:latest, excel=practice-sandbox-excel:latest, git=practice-sandbox-git:latest)
+api Up About a minute
+worker Up About a minute
+DONE

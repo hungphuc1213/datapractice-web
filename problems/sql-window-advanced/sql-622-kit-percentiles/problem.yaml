@@ -1,0 +1,36 @@
+slug: sql-622-kit-percentiles
+title: Kit Popularity Percentiles
+title_vi: Phân vị độ phổ biến của bộ nguyên liệu
+type: sql
+difficulty: medium
+tags:
+- percent-rank
+- cume-dist
+- window-function
+dialect: postgres
+timeout_s: 5
+tables:
+  kits:
+    kit_id: INTEGER
+    cuisine: TEXT
+    orders: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

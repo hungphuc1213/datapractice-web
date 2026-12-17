@@ -1,0 +1,37 @@
+slug: sql-627-current-address-per-customer
+title: Current Address per Customer
+title_vi: Địa chỉ hiện tại của mỗi khách
+type: sql
+difficulty: medium
+tags:
+- row-number
+- deduplication
+- window-function
+dialect: postgres
+timeout_s: 5
+tables:
+  address_changes:
+    change_id: INTEGER
+    customer_id: INTEGER
+    address: TEXT
+    updated_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

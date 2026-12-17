@@ -1,4 +1,4 @@
-# Mã RFM của học viên với điểm NTILE ổn định
+# Mã RFM của từng học viên (điểm NTILE)
 
 > Chủ đề: **Phân tích Cohort & RFM** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

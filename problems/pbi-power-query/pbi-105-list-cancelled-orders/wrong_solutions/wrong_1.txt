@@ -1,0 +1,40 @@
+{
+  "bug": "filter before cleaning",
+  "bug_vi": "Lọc trước khi làm sạch",
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "remove_duplicates",
+      "columns": []
+    },
+    {
+      "op": "filter_rows",
+      "column": "status",
+      "condition": "equals",
+      "value": "Cancelled"
+    },
+    {
+      "op": "trim",
+      "columns": [
+        "status"
+      ]
+    },
+    {
+      "op": "capitalize_each_word",
+      "columns": [
+        "status"
+      ]
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "customer_id",
+        "status"
+      ]
+    }
+  ]
+}

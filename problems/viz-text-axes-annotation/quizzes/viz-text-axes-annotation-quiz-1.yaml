@@ -37,29 +37,29 @@ questions:
   prompt_vi: 'Biểu đồ cột phải bắt đầu từ 0 vì:'
   options:
   - Bar length encodes value; a raised baseline exaggerates differences
-  - BI tools require it
-  - It looks better
-  - Lines cannot start at zero
+  - Most BI tools refuse to draw bars with another baseline
+  - It looks better and leaves less empty space
+  - Line charts cannot start at zero, so bars must
   options_vi:
   - Độ dài cột mã hóa giá trị; baseline nâng lên phóng đại chênh lệch
-  - BI tool bắt buộc
-  - Trông đẹp hơn
-  - Đường không thể bắt đầu từ 0
+  - Đa số công cụ BI không cho vẽ cột với mốc khác
+  - Trông đẹp hơn và ít khoảng trống hơn
+  - Biểu đồ đường không bắt đầu từ 0 được nên cột phải vậy
   answer: 0
   explanation: Length must be proportional to value.
   explanation_vi: Độ dài phải tỷ lệ với giá trị.
 - prompt: 'Category labels are long and you rotated them 90°. Better option:'
   prompt_vi: 'Nhãn nhóm dài và bạn đã xoay 90°. Phương án tốt hơn:'
   options:
-  - Rotate 45°
+  - Rotate the labels 45° instead of 90°
   - Switch to horizontal bars so labels stay horizontal
-  - Remove labels
-  - Use smaller font
+  - Remove the labels and rely on a legend
+  - Use a much smaller font for the labels
   options_vi:
-  - Xoay 45°
+  - Xoay nhãn 45° thay vì 90°
   - Đổi sang bar ngang để nhãn nằm ngang
-  - Bỏ nhãn
-  - Dùng font nhỏ hơn
+  - Bỏ nhãn và dùng chú thích
+  - Dùng chữ nhỏ hơn nhiều cho nhãn
   answer: 1
   explanation: Keep text horizontal.
   explanation_vi: Giữ chữ nằm ngang.

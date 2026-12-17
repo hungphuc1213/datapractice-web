@@ -1,6 +1,6 @@
-# ROW_NUMBER, RANK và DENSE_RANK
+# So sánh ROW_NUMBER, RANK và DENSE_RANK
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

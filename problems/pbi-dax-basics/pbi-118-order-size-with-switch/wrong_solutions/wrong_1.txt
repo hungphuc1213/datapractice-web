@@ -1,0 +1,8 @@
+-- Bug: Medium tested first
+-- Bug (vi): Xét Medium trước
+fact_orders[order_size] =
+SWITCH ( TRUE (), fact_orders[sales_amount] >= 1000000, "Medium", fact_orders[sales_amount] >= 5000000, "Large", "Small" )
+
+Total Orders = COUNTROWS ( fact_orders )
+
+Total Revenue = SUM ( fact_orders[sales_amount] )

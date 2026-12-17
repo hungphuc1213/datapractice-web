@@ -1,4 +1,4 @@
-# Promotion engine
+# Promotion Engine
 
 > Topic: **Functions in Depth** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

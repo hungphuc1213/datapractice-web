@@ -28,7 +28,7 @@ call scripts\deploy_web.cmd || goto :fail
 rem The local tunnel is no longer needed.
 docker compose --profile public stop tunnel >nul 2>&1
 echo.
-echo ALL DONE. https://community-lydata.vercel.app now uses the server; this computer can be turned off.
+echo ALL DONE. the public site now uses the server; this computer can be turned off.
 pause
 exit /b 0
 

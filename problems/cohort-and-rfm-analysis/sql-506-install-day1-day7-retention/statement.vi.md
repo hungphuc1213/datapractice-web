@@ -1,4 +1,4 @@
-# Giữ chân Day-1 và Day-7 theo cohort cài đặt
+# Retention D1 và D7 theo cohort ngày cài app
 
 > Chủ đề: **Phân tích Cohort & RFM** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

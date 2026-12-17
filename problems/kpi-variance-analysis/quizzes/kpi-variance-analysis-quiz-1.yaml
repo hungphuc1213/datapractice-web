@@ -7,14 +7,14 @@ questions:
   prompt_vi: Doanh thu 105 tỷ, target 100 tỷ, tháng trước 108 tỷ. Phát biểu nào đúng?
   options:
   - '+5% vs target and about −2.8% vs last month: both need to be reported'
-  - +5% vs last month
-  - −3% vs target
-  - The numbers contradict each other
+  - +5% vs last month and on target, so only good news to report
+  - −3% vs target and +5% vs last month, both need to be reported
+  - The numbers contradict each other, so one of them must be wrong
   options_vi:
   - '+5% so với target và khoảng −2,8% so với tháng trước: cả hai đều cần báo cáo'
-  - +5% so với tháng trước
-  - −3% so với target
-  - Các con số mâu thuẫn nhau
+  - +5% so với tháng trước và đạt mục tiêu, chỉ có tin tốt
+  - −3% so với mục tiêu và +5% so với tháng trước, cần báo cả hai
+  - Các con số mâu thuẫn nhau, chắc chắn có một số sai
   answer: 0
   explanation: (105 − 100) / 100 = +5%; (105 − 108) / 108 ≈ −2.8%. Different references answer different questions.
   explanation_vi: (105 − 100) / 100 = +5%; (105 − 108) / 108 ≈ −2,8%. Mỗi mốc tham chiếu trả lời một câu hỏi khác nhau.
@@ -37,14 +37,14 @@ questions:
   prompt_vi: Conversion tăng ở cả desktop lẫn mobile, nhưng conversion tổng lại giảm. Nguyên nhân khả dĩ nhất là gì?
   options:
   - The traffic mix shifted toward mobile, which converts less (mix effect)
-  - A calculation error is certain
-  - Both segments got worse
-  - Seasonality
+  - A calculation error is certain, since this cannot happen
+  - Both segments actually got worse; the rises are rounding noise
+  - Seasonality lowered conversion everywhere during this period
   options_vi:
   - Cơ cấu traffic dịch chuyển sang mobile, nơi conversion thấp hơn (mix effect)
-  - Chắc chắn có lỗi tính toán
-  - Cả hai nhóm đều xấu đi
-  - Tính mùa vụ
+  - Chắc chắn tính sai, vì điều này không thể xảy ra
+  - Thực ra cả hai nhóm đều tệ đi; mức tăng chỉ do làm tròn
+  - Tính mùa vụ làm conversion giảm ở mọi nơi trong giai đoạn này
   answer: 0
   explanation: 'This is Simpson''s paradox: show segment rates and segment shares side by side.'
   explanation_vi: 'Đây là nghịch lý Simpson: hãy trình bày tỷ lệ và tỷ trọng của từng nhóm cạnh nhau.'

@@ -1,6 +1,6 @@
-# Chuỗi mời: người mời, người mời cấp trên và lượt mời trực tiếp
+# Chuỗi giới thiệu: người mời, người mời cấp trên và số lượt mời trực tiếp
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

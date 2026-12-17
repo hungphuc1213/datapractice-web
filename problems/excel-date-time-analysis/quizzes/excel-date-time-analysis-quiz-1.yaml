@@ -54,15 +54,15 @@ questions:
 - prompt: Why should a report use a report-date cell instead of TODAY()?
   prompt_vi: Vì sao báo cáo nên dùng ô ngày báo cáo thay cho TODAY()?
   options:
-  - TODAY() is slower
+  - TODAY() recalculates slowly and makes the workbook lag
   - TODAY() changes every day, so results cannot be reproduced
-  - TODAY() ignores weekends
-  - TODAY() returns text
+  - TODAY() skips weekends, so Monday reports are wrong
+  - TODAY() returns text, so date math does not work with it
   options_vi:
-  - TODAY() chậm hơn
+  - TODAY() tính lại chậm và làm file bị giật
   - TODAY() đổi mỗi ngày nên kết quả không tái tạo được
-  - TODAY() bỏ qua cuối tuần
-  - TODAY() trả về chữ
+  - TODAY() bỏ qua cuối tuần nên báo cáo thứ Hai bị sai
+  - TODAY() trả về chữ nên không tính ngày được
   answer: 1
   explanation: A fixed cell makes yesterday's report give yesterday's numbers.
   explanation_vi: Một ô cố định giúp báo cáo hôm qua vẫn cho số liệu của hôm qua.

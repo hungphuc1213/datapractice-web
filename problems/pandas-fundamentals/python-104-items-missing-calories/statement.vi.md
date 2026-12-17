@@ -1,10 +1,12 @@
-# Món chưa có lượng calo
+# Tìm món bị thiếu dữ liệu calo
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Quy định mới yêu cầu ghi calo cho mọi món. Nhóm dinh dưỡng cần danh sách các món chưa được đo calo.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

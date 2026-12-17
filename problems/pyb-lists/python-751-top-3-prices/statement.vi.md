@@ -1,4 +1,4 @@
-# 3 giá cao nhất
+# 3 mức giá cao nhất
 
 > Chủ đề: **List & tuple** · Độ khó: **dễ** · Dạng bài: **Điền vào chỗ trống** · Ngôn ngữ: **Python**
 

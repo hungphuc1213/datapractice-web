@@ -1,4 +1,4 @@
-# Tạo dòng liên hệ sạch
+# Tạo dòng thông tin liên hệ sạch
 
 > Chủ đề: **Hàm văn bản & làm sạch dữ liệu** · Độ khó: **trung bình** · Công cụ: **Excel (công thức)**
 

@@ -1,4 +1,4 @@
-# Tổng hợp phân khúc RFM của học viên
+# Tổng hợp theo phân khúc RFM
 
 > Chủ đề: **Phân tích Cohort & RFM** · Độ khó: **khó** · Dialect: **PostgreSQL**
 

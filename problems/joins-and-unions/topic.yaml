@@ -1,6 +1,6 @@
 slug: joins-and-unions
 title: "Combining Tables: JOIN & UNION"
-order: 3
+order: 6
 description: "Combine tables with INNER, LEFT, FULL and SELF JOIN, handle NULLs from outer joins, and stack results with UNION / UNION ALL."
 title_vi: "Kết hợp bảng: JOIN & UNION"
 description_vi: "Kết hợp bảng bằng INNER, LEFT, FULL và SELF JOIN, xử lý NULL từ outer join, và xếp chồng kết quả bằng UNION / UNION ALL."

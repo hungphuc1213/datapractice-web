@@ -1,4 +1,4 @@
-# Sort by two keys
+# Sort by Two Keys
 
 > Topic: **Comprehensions & Pythonic Iteration** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

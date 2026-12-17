@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "products"
+    }
+  ]
+}

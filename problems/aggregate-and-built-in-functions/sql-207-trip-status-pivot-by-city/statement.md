@@ -1,6 +1,6 @@
-# Completed, Cancelled and No-Show Trips per City
+# Trip Status Breakdown by City
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

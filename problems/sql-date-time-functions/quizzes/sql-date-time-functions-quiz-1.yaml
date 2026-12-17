@@ -1,0 +1,75 @@
+# problems/sql-date-time-functions/quizzes/sql-date-time-functions-quiz-1.yaml
+slug: sql-date-time-functions-quiz-1
+title: Dates & times
+title_vi: Ngày & giờ
+questions:
+- prompt: Data spans 2025 and 2026. Which groups revenue by calendar month correctly?
+  prompt_vi: Dữ liệu trải qua 2025 và 2026. Cách nào gom doanh thu theo tháng đúng?
+  options: &id001
+  - GROUP BY EXTRACT(MONTH FROM ordered_at)
+  - GROUP BY DATE_TRUNC('month', ordered_at)
+  - GROUP BY ordered_at::date
+  - GROUP BY TO_CHAR(ordered_at, 'Month')
+  options_vi: *id001
+  answer: 1
+  explanation: DATE_TRUNC keeps the year; EXTRACT(MONTH) and the month name merge January of both years.
+  explanation_vi: DATE_TRUNC giữ năm; EXTRACT(MONTH) và tên tháng gộp tháng 1 của hai năm làm một.
+- prompt: '`ordered_at` is a TIMESTAMP. Which filter keeps every order of 2026-03-14?'
+  prompt_vi: '`ordered_at` là TIMESTAMP. Điều kiện nào giữ mọi đơn của ngày 2026-03-14?'
+  options: &id002
+  - ordered_at = '2026-03-14'
+  - ordered_at BETWEEN '2026-03-14' AND '2026-03-14'
+  - ordered_at >= '2026-03-14' AND ordered_at < '2026-03-15'
+  - ordered_at <= '2026-03-14'
+  options_vi: *id002
+  answer: 2
+  explanation: '''2026-03-14'' means midnight. A half-open range covers the whole day.'
+  explanation_vi: '''2026-03-14'' nghĩa là 0 giờ. Khoảng nửa mở bao trọn cả ngày.'
+- prompt: A delivery took 1 h 05 min. What does `EXTRACT(MINUTE FROM delivered_at - ordered_at)` return?
+  prompt_vi: Một lần giao mất 1 giờ 05 phút. `EXTRACT(MINUTE FROM delivered_at - ordered_at)` trả về gì?
+  options: &id003
+  - '65'
+  - '5'
+  - '1.08'
+  - '3900'
+  options_vi: *id003
+  answer: 1
+  explanation: MINUTE reads only the minutes field. EXTRACT(EPOCH …) / 60 gives 65.
+  explanation_vi: MINUTE chỉ đọc phần phút. EXTRACT(EPOCH …) / 60 mới ra 65.
+- prompt: Which gives Sunday = 7?
+  prompt_vi: Biểu thức nào cho Chủ Nhật = 7?
+  options: &id004
+  - EXTRACT(DOW FROM ts)
+  - EXTRACT(ISODOW FROM ts)
+  - EXTRACT(DAY FROM ts)
+  - TO_CHAR(ts, 'D')
+  options_vi: *id004
+  answer: 1
+  explanation: 'ISODOW: Monday = 1 … Sunday = 7. DOW numbers Sunday 0.'
+  explanation_vi: 'ISODOW: Thứ Hai = 1 … Chủ Nhật = 7. DOW đánh số Chủ Nhật là 0.'
+- prompt: Born 2000-12-31. Age on 2026-01-01?
+  prompt_vi: Sinh ngày 2000-12-31. Tuổi vào ngày 2026-01-01?
+  options:
+  - '26'
+  - '25'
+  - 25.0 rounded up
+  - '24'
+  options_vi:
+  - '26'
+  - '25'
+  - 25.0 làm tròn lên
+  - '24'
+  answer: 1
+  explanation: 'EXTRACT(YEAR FROM AGE(''2026-01-01'', ''2000-12-31'')) = 25: the 26th birthday is on 2026-12-31.'
+  explanation_vi: 'EXTRACT(YEAR FROM AGE(''2026-01-01'', ''2000-12-31'')) = 25: sinh nhật thứ 26 là ngày 2026-12-31.'
+- prompt: '`TO_CHAR(DATE ''2025-11-20'', ''YYYY-"Q"Q'')` returns…'
+  prompt_vi: '`TO_CHAR(DATE ''2025-11-20'', ''YYYY-"Q"Q'')` trả về…'
+  options: &id005
+  - 2025-Q4
+  - 2025-44
+  - 2025-Q11
+  - Q4-2025
+  options_vi: *id005
+  answer: 0
+  explanation: The quoted Q is printed as a letter, the bare Q is the quarter number.
+  explanation_vi: Chữ Q trong ngoặc kép in nguyên văn, chữ Q đứng riêng là số quý.

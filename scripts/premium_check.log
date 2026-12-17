@@ -1,0 +1,5 @@
+role | end date | accounts (plan = premium)
+admin|running|1
+student|running|4
+--- premium-check
+{"reminded": 0, "expired": 0}

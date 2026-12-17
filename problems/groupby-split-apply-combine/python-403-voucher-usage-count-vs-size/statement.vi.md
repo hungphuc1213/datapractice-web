@@ -1,10 +1,12 @@
-# Tỉ lệ dùng voucher: count và size
+# Tỷ lệ dùng voucher: count và size
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **ShopSphere**, một sàn thương mại điện tử (hư cấu) ở Đông Nam Á. `orders` có mỗi đơn một dòng và `sellers` mô tả các shop bán trên sàn. Marketing muốn biết mỗi ngành dùng voucher thường xuyên thế nào. `discount` bị thiếu khi không dùng voucher.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

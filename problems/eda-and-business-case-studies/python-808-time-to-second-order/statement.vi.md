@@ -1,10 +1,12 @@
-# Thời gian đến đơn thứ hai
+# Thời gian đến đơn hàng thứ hai
 
-> Chủ đề: **Case study phân tích kinh doanh** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Case study kinh doanh: EDA, cohort & RFM** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **Bloomly**, một tiệm hoa trực tuyến (hư cấu) ở Việt Nam bán bó hoa và hộp hoa đăng ký theo tháng. `customers` chứa tài khoản, `orders` các đơn mua và `events` dữ liệu theo dõi website. Một chỉ số trung thành quan trọng là khách mất bao nhiêu ngày để đặt đơn thứ hai.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

@@ -14,7 +14,7 @@ const Monaco = dynamic(() => import("@monaco-editor/react"), { ssr: false, loadi
 interface Props {
   value: string;
   onChange: (value: string) => void;
-  language: "sql" | "python" | "shell";
+  language: "sql" | "python" | "shell" | "dax";
   onRun?: () => void; // Ctrl/Cmd + Enter
   onSubmit?: () => void; // Ctrl/Cmd + Shift + Enter
   onReady?: () => void; // Monaco mounted: typing goes to the real editor from now on
@@ -36,6 +36,33 @@ export function CodeEditor({ value, onChange, language, onRun, onSubmit, onReady
   // operators (UNION, JOIN, AND, NOT, IN, IS, NULL…) as `operator.sql`: they get the keyword colour so they never
   // look like comments.
   const beforeMount: BeforeMount = (monaco) => {
+    // DAX (Power BI course, 2026-12-16): Monaco has no grammar for it, so a small Monarch one.
+    if (!monaco.languages.getLanguages().some((l: { id: string }) => l.id === "dax")) {
+      monaco.languages.register({ id: "dax" });
+      monaco.languages.setMonarchTokensProvider("dax", {
+        ignoreCase: true,
+        keywords: ["VAR", "RETURN", "TRUE", "FALSE", "IN", "NOT"],
+        tokenizer: {
+          root: [
+            [/\/\/.*$/, "comment"],
+            [/--.*$/, "comment"],
+            [/\/\*/, "comment", "@comment"],
+            [/"([^"]|"")*"/, "string"],
+            [/'([^']|'')*'/, "type"],
+            [/\[[^\]]*\]/, "variable"],
+            [/\d+(\.\d+)?/, "number"],
+            [/[A-Za-z_][\w.]*(?=\s*\()/, "predefined"],
+            [/[A-Za-z_][\w.]*/, { cases: { "@keywords": "keyword", "@default": "type" } }],
+            [/:=|&&|\|\||<>|<=|>=|[=<>+\-*\/&^]/, "operator"],
+            [/[(){},]/, "delimiter"],
+          ],
+          comment: [
+            [/\*\//, "comment", "@pop"],
+            [/./, "comment"],
+          ],
+        },
+      });
+    }
     monaco.editor.defineTheme("practice-dark", {
       base: "vs-dark",
       inherit: true,

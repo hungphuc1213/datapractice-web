@@ -1,0 +1,5 @@
+-- Bug: starts from Total Revenue (all statuses)
+-- Bug (vi): Dùng Total Revenue làm gốc (mọi status)
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+App Revenue = CALCULATE ( [Total Revenue], dim_channel[channel_name] = "App" )

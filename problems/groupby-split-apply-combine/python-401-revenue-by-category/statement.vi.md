@@ -1,10 +1,12 @@
-# Doanh thu đã giao theo ngành hàng
+# Doanh thu đơn đã giao theo ngành hàng
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **ShopSphere**, một sàn thương mại điện tử (hư cấu) ở Đông Nam Á. `orders` có mỗi đơn một dòng và `sellers` mô tả các shop bán trên sàn. Nhóm ngành hàng muốn doanh thu đã giao theo từng ngành.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

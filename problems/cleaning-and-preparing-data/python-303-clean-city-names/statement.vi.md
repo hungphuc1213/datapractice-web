@@ -6,6 +6,8 @@
 
 Bạn là Data Analyst tại **QuickFix**, một dịch vụ sửa chữa tại nhà (hư cấu) ở Việt Nam. Lượt đặt đến từ app, tổng đài và cửa hàng đối tác, và không ai kiểm tra dữ liệu đầu vào. `bookings` có mỗi lượt đặt một dòng và `technicians` liệt kê đội thợ. Tên thành phố được gõ tự do. Marketing cần một tên chính thức cho mỗi thành phố.
 
+Bài này chỉ dùng bảng `bookings`.
+
 ## Dữ liệu
 
 **`bookings`**

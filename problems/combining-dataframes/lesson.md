@@ -1,4 +1,4 @@
-# Merge, Join & Concat
+# Combining Tables: merge, join & concat
 
 `merge` is pandas' SQL JOIN; `concat` is UNION ALL. The ideas from the SQL joins topic carry over directly: decide which rows must survive, check the keys, and watch for row explosions.
 

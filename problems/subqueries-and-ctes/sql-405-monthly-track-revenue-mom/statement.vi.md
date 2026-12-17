@@ -1,4 +1,4 @@
-# Doanh thu theo tháng của mỗi mảng so với tháng trước
+# Tăng trưởng doanh thu MoM theo mảng
 
 > Chủ đề: **Subquery & CTE** · Độ khó: **khó** · Dialect: **PostgreSQL**
 

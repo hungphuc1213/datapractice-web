@@ -1,0 +1,361 @@
+customer_id,full_name,gender,birth_year,city,segment,signup_date
+C0001,  Nguyen Huu Tam  ,Male,1990,Nha Trang,Consumer,2023-05-15
+C0002,  LE bao my ,Female,1971,Ha Noi,Business,2023-07-22
+C0003,nguyen van long,Male,1983,Danang,Consumer,2023-07-20
+C0004,pham minh giang,Female,1970,Nha Trang,Consumer,2022-07-04
+C0005,NGUYEN VAN THANG,Male,1972,Hanoi,Consumer,2023-11-28
+C0006, pham khanh thao,Female,1991,HN,Business,2022-08-17
+C0007, nguyen duc khoa  ,Male,1981,Nha Trang,Consumer,2022-09-08
+C0008,pham ngoc mai,Female,1984,Nha Trang,Consumer,2023-01-02
+C0009,Tran Bao Quynh,Female,1981,Ho Chi Minh,Consumer,2023-09-22
+C0010,nguyen thanh lan,Female,1980,Can Tho,Consumer,2023-01-05
+C0011,DANG GIA HUY,Male,2002,HN,Consumer,2023-05-01
+C0012,Bui Thu Vy,Female,1982,Hai Phong,Consumer,2023-10-01
+C0013,  NGUYEN BAO LINH,Female,1979,Hai Phong,Consumer,2022-02-28
+C0014,NGUYEN THANH QUYNH,Female,1987,Da Nang,Consumer,2022-06-02
+C0015,VU thanh son,Male,1982,Ha Noi,Consumer,2023-06-27
+C0016,  nguyen anh thang ,Male,1978,Ho Chi Minh City,Consumer,2022-12-21
+C0017,LE minh binh,Male,1976,HN,Consumer,2022-07-03
+C0018,Nguyen Phuong Nhi,Female,1973,Danang,Consumer,2022-08-21
+C0019,Hoang Khanh Oanh,Female,1979,Ha Noi,Consumer,2022-11-25
+C0020,Tran Bao Quynh,Female,2000,Ho Chi Minh City,Consumer,2023-11-16
+C0021,  Pham Quoc Thang  ,Male,2003,Ha Noi,Consumer,2022-12-15
+C0022,le minh quynh,Female,1999,TP HCM,Consumer,2023-04-14
+C0023, DUONG QUOC DUNG,Male,1982,Ha Noi,Consumer,2023-05-19
+C0024,NGUYEN minh hoa,Female,2004,Ho Chi Minh City,Consumer,2022-09-01
+C0025,  NGUYEN GIA SON ,Male,1988,Hanoi,Business,2022-07-14
+C0026, PHAN minh hoang  ,Male,1972,Hai Phong,Consumer,2023-02-21
+C0027, Nguyen Gia Thang,Male,1992,Nha Trang,Consumer,2023-07-10
+C0028,PHAN PHUONG HANH,Female,1996,,Consumer,2022-11-21
+C0029,Huynh Minh Huong,Female,1988,Da Nang,Consumer,2022-05-30
+C0030,NGUYEN thu my,Female,1975,Ho Chi Minh City,Consumer,2022-06-10
+C0031, Ho Thanh Ha,Female,1975,HN,Business,2023-11-08
+C0032,  LY thu nhi,Female,1970,Ho Chi Minh City,Consumer,2022-10-15
+C0033,Tran Ngoc Mai,Female,1991,Ho Chi Minh City,Business,2023-12-29
+C0034,NGUYEN MINH KHOA,Male,2003,Ho Chi Minh City,Consumer,2023-12-25
+C0035,pham quoc hai,Male,1992,Nha Trang,Consumer,2022-01-19
+C0036,do khanh trang,Female,2001,Ha Noi,Consumer,2023-02-22
+C0037,Hoang Phuong Mai,Female,1982,Ha Noi,Consumer,2023-07-24
+C0038, VU KHANH QUYNH,Female,1988,Hai Phong,Business,2023-06-18
+C0039,Hoang Khanh Nga,Female,1987,Ha Noi,Consumer,2023-06-27
+C0040, Phan Thi My,Female,1996,Ha Noi,Business,2022-11-22
+C0041,  Nguyen Thanh Nhi,Female,2004,TP HCM,Consumer,2023-12-25
+C0042, PHAN QUOC HUY,Male,1997,TP HCM,Consumer,2023-08-30
+C0043,Ho Thanh Huong,Female,1989,Danang,Consumer,2022-05-02
+C0044,vo thanh diep,Female,2003,TP HCM,Consumer,2022-10-21
+C0045,HUYNH NGOC PHUONG,Female,1975,Ha Noi,Consumer,2023-01-20
+C0046,pham minh huong,Female,1980,Ha Noi,Consumer,2023-11-11
+C0047,Nguyen Gia Dung,Male,1989,Da Nang,Consumer,2022-01-02
+C0048, NGUYEN khanh anh  ,Female,2000,Ho Chi Minh City,Consumer,2022-08-09
+C0049,NGUYEN thi diep,Female,1981,Ha Noi,Consumer,2023-07-18
+C0050,NGUYEN PHUONG MY,Female,1983,Hanoi,Consumer,2022-03-20
+C0051,TRAN thi nga,Female,1995,Hue,Business,2023-11-12
+C0052, tran ngoc trang ,Female,1970,Ha Noi,Consumer,2023-12-30
+C0053,ngo ngoc huong,Female,2003,Hai Phong,Consumer,2023-11-01
+C0054,VO THANH TUAN,Male,1977,Danang,Consumer,2022-04-03
+C0055,Nguyen Phuong Chi,Female,1989,Can Tho,Consumer,2023-03-14
+C0056, LE minh my,Female,2003,Nha Trang,Consumer,2022-10-07
+C0057,TRAN bao lan,Female,1976,Ha Noi,Consumer,2022-12-12
+C0058,  VO huu an ,Male,2001,HN,Consumer,2022-06-17
+C0059, Vu Thanh Trung,Male,1991,Da Nang,Consumer,2023-11-08
+C0060, huynh minh hai,Male,1987,Hai Phong,Consumer,2023-05-20
+C0061, le van binh,Male,1985,Hanoi,Consumer,2023-02-25
+C0062,NGUYEN KHANH LAN,Female,1987,Hai Phong,Consumer,2023-05-31
+C0063, le thu vy ,Female,1975,Ha Noi,Consumer,2022-03-13
+C0064, nguyen huu trung ,Male,1986,Ho Chi Minh City,Consumer,2022-05-28
+C0065,Nguyen Van Son,Male,1986,Hai Phong,Consumer,2022-11-29
+C0066,  Dang Van Nam,Male,1993,Hue,Consumer,2022-12-26
+C0067,NGUYEN THANH ANH,Female,1981,Da Nang,Consumer,2022-11-08
+C0068,  Ho Van Tuan,Male,1997,Can Tho,Consumer,2022-06-06
+C0069,  PHAN QUOC CUONG,Male,2004,Hai Phong,Consumer,2023-01-16
+C0070,Le Thanh An,Male,1975,Hai Phong,Consumer,2023-10-21
+C0071,Nguyen Ngoc Ha,Female,2001,Can Tho,Consumer,2022-10-22
+C0072,  PHAN van dung  ,Male,1985,Ha Noi,Consumer,2023-06-25
+C0073,NGUYEN HUU TRUNG,Male,1989,Ha Noi,Consumer,2023-02-20
+C0074,nguyen minh viet,Male,1985,Hue,Consumer,2023-10-10
+C0075,huynh thi oanh,Female,2001,Can Tho,Consumer,2023-10-24
+C0076,Ho Khanh Chi,Female,1983,Hanoi,Consumer,2022-01-29
+C0077,HOANG huu dung,Male,2003,Ho Chi Minh City,Business,2022-02-13
+C0078,Nguyen Khanh Thao,Female,1992,Ha Noi,Consumer,2023-12-21
+C0079,Hoang Anh Huy,Male,1984,Ha Noi,Business,2023-02-17
+C0080,  Vo Bao Vy,Female,1970,HN,Business,2022-01-22
+C0081,Ngo Van Dung,Male,1997,Hanoi,Consumer,2023-05-19
+C0082,NGUYEN minh hai,Male,1978,Hai Phong,Consumer,2023-11-08
+C0083,HOANG minh giang,Female,1981,TP HCM,Business,2022-12-14
+C0084,LE thanh hoa,Female,2003,Ha Noi,Consumer,2023-06-03
+C0085,VU KHANH TRANG,Female,1997,Ha Noi,Consumer,2023-06-04
+C0086,HUYNH DUC HAI,Male,2005,Nha Trang,Consumer,2022-06-04
+C0087,LE KHANH HOA,Female,1994,TP HCM,Consumer,2022-01-03
+C0088,Vu Minh Huy,Male,1980,Ho Chi Minh City,Consumer,2023-03-09
+C0089,nguyen bao linh,Female,1978,Ho Chi Minh,Business,2023-01-03
+C0090, Nguyen Phuong Hanh  ,Female,2004,Ha Noi,Consumer,2023-11-23
+C0091,tran thanh my,Female,1977,Ho Chi Minh City,Consumer,2023-09-18
+C0092,  Do Minh Hieu,Male,1989,TP HCM,Consumer,2022-01-03
+C0093,Le Bao Nga,Female,1997,Ha Noi,Consumer,2022-12-19
+C0094, Hoang Anh Cuong,Male,1988,Danang,Business,2023-06-22
+C0095,  tran bao phuong  ,Female,1970,Da Nang,Consumer,2023-05-20
+C0096,TRAN MINH OANH,Female,1995,Ha Noi,Consumer,2022-12-08
+C0097,  NGUYEN THU ANH ,Female,1988,Ha Noi,Consumer,2023-05-29
+C0098, Tran Thanh Tam ,Male,1983,Ha Noi,Consumer,2023-10-11
+C0099,Nguyen Bao Oanh,Female,1974,Hanoi,Consumer,2022-01-20
+C0100,  Hoang Khanh Thao,Female,1976,Danang,Consumer,2022-09-23
+C0101,NGUYEN KHANH MAI,Female,1986,Ha Noi,Business,2023-06-20
+C0102,Tran Thanh Mai,Female,1988,Can Tho,Consumer,2023-01-24
+C0103,  Huynh Anh Dung  ,Male,1976,Hanoi,Consumer,2023-09-16
+C0104,TRAN GIA QUAN,Male,2002,Ha Noi,Business,2023-03-29
+C0105,  TRAN PHUONG PHUONG ,Female,1980,Ho Chi Minh City,Business,2022-05-18
+C0106,  Huynh Ngoc Anh ,Female,1978,Ho Chi Minh City,Business,2022-11-12
+C0107,  HUYNH ANH VIET ,Male,1978,,Consumer,2023-12-18
+C0108,  Phan Minh Vinh  ,Male,1987,Ho Chi Minh City,Consumer,2023-02-08
+C0109,  LE THANH HOA ,Female,1990,TP HCM,Consumer,2022-04-20
+C0110,NGUYEN THI HANH,Female,1971,Ho Chi Minh City,Business,2023-04-22
+C0111,Hoang Anh Tuan,Male,1971,Hai Phong,Consumer,2022-02-05
+C0112,Do Quoc Huy,Male,1991,TP HCM,Consumer,2022-09-03
+C0113,Nguyen Anh Quan,Male,1997,Can Tho,Consumer,2022-10-02
+C0114, NGUYEN van huy,Male,2001,Da Nang,Consumer,2023-01-12
+C0115,NGUYEN NGOC HANH,Female,1975,Ha Noi,Consumer,2023-11-05
+C0116,nguyen minh lan,Female,1972,Ha Noi,Consumer,2022-05-24
+C0117,Huynh Gia Long,Male,1971,Ha Noi,Consumer,2022-11-19
+C0118,vu ngoc vy,Female,1972,Hue,Consumer,2022-08-20
+C0119, nguyen anh thang  ,Male,1995,Ho Chi Minh,Consumer,2023-07-12
+C0120,NGUYEN VAN PHUC,Male,1999,,Business,2022-01-18
+C0121,VU NGOC HANH,Female,1980,Nha Trang,Consumer,2022-05-20
+C0122,DUONG THU MY,Female,1991,Ho Chi Minh,Business,2022-09-16
+C0123,Tran Minh Tam,Male,1988,HCM,Consumer,2023-02-06
+C0124,DANG DUC HAI,Male,1992,Hanoi,Consumer,2022-11-07
+C0125,  pham anh dung ,Male,2001,Hue,Business,2023-04-12
+C0126,Phan Phuong Lan,Female,2002,Ho Chi Minh City,Consumer,2023-04-08
+C0127,NGUYEN GIA PHUC,Male,1982,Hue,Consumer,2023-11-20
+C0128,  VO ANH VINH,Male,2002,Hai Phong,Consumer,2023-08-04
+C0129,  HO THI ANH ,Female,1992,,Consumer,2022-03-10
+C0130,NGUYEN gia huy,Male,1980,Ho Chi Minh City,Business,2023-12-13
+C0131,NGUYEN van cuong,Male,1992,Ha Noi,Consumer,2022-02-25
+C0132,Le Huu Khoa,Male,1984,TP HCM,Consumer,2022-12-11
+C0133,NGUYEN THANH HAI,Male,1978,Ha Noi,Consumer,2022-09-30
+C0134,tran gia tuan,Male,1984,Ha Noi,Consumer,2023-03-26
+C0135,Ly Phuong Thao,Female,1971,Hanoi,Consumer,2023-06-04
+C0136,Nguyen Duc Vinh,Male,2001,TP HCM,Consumer,2023-01-30
+C0137, NGUYEN THI MY,Female,1997,Ha Noi,Consumer,2022-06-11
+C0138, TRAN ngoc giang  ,Female,1975,Can Tho,Consumer,2023-05-24
+C0139,Hoang Minh Vy,Female,1985,Ha Noi,Consumer,2023-07-18
+C0140,le minh quynh,Female,2002,,Consumer,2023-04-21
+C0141,PHAM van hai,Male,1970,Nha Trang,Consumer,2022-10-10
+C0142,  HO MINH GIANG,Female,1987,Nha Trang,Business,2023-07-15
+C0143,DANG thanh linh,Female,1983,Da Nang,Consumer,2022-02-22
+C0144,Nguyen Bao My,Female,2003,Ho Chi Minh City,Consumer,2023-05-02
+C0145,LY GIA HUY,Male,1991,HCM,Consumer,2022-02-07
+C0146,HO THU MAI,Female,1978,Ho Chi Minh City,Consumer,2022-06-16
+C0147,le ngoc my,Female,1995,Hanoi,Business,2023-05-18
+C0148,LE PHUONG HUONG,Female,2004,,Consumer,2022-06-09
+C0149,  DO GIA TAM,Male,1992,Ha Noi,Consumer,2023-04-27
+C0150,  Tran Gia Tuan  ,Male,2002,Hai Phong,Consumer,2023-01-27
+C0151, VU NGOC DIEP  ,Female,1988,Ha Noi,Business,2022-06-14
+C0152, ly duc son  ,Male,1985,Ho Chi Minh City,Consumer,2022-08-07
+C0153,PHAN thi linh,Female,1984,Can Tho,Consumer,2022-04-20
+C0154,TRAN DUC PHUC,Male,1984,Hai Phong,Consumer,2022-09-23
+C0155,ho duc nam,Male,1989,HN,Consumer,2022-03-02
+C0156,DANG thanh long,Male,1994,Ho Chi Minh,Consumer,2023-09-28
+C0157,HOANG PHUONG ANH,Female,1984,,Consumer,2022-04-10
+C0158,  Vo Thanh Quynh ,Female,1986,Can Tho,Business,2022-11-11
+C0159,  Tran Bao Anh  ,Female,1973,Hai Phong,Consumer,2023-02-14
+C0160,VO MINH HA,Female,1996,Ho Chi Minh City,Consumer,2023-02-21
+C0161,LE thanh trang,Female,1994,Ho Chi Minh City,Consumer,2022-05-21
+C0162,bui gia huy,Male,1986,Ha Noi,Consumer,2023-06-18
+C0163,PHAN VAN SON,Male,1991,Ha Noi,Consumer,2022-04-24
+C0164,Tran Anh Vinh,Male,1984,Ho Chi Minh City,Consumer,2023-09-29
+C0165,Ly Quoc Tam,Male,1988,Hai Phong,Business,2023-11-28
+C0166,  NGUYEN KHANH HA  ,Female,1988,Hai Phong,Consumer,2023-03-23
+C0167,le bao nhi,Female,2000,Ho Chi Minh City,Business,2023-10-14
+C0168,BUI quoc thang,Male,1977,Ho Chi Minh City,Consumer,2022-05-11
+C0169,Vo Minh Anh,Female,1995,Hai Phong,Consumer,2022-06-08
+C0170,NGUYEN KHANH ANH,Female,1996,Ha Noi,Consumer,2023-03-07
+C0171,DO THU MY,Female,1982,Danang,Consumer,2023-12-06
+C0172,PHAM MINH NHI,Female,1980,Can Tho,Consumer,2022-07-23
+C0173,Nguyen Thanh An,Male,2004,Hai Phong,Consumer,2023-04-03
+C0174,Dang Thanh Lan,Female,1973,Ho Chi Minh City,Consumer,2022-08-23
+C0175,Do Gia Cuong,Male,2005,HN,Consumer,2023-07-21
+C0176, PHAM THANH HANH  ,Female,1991,Ho Chi Minh City,Consumer,2023-09-01
+C0177,  NGUYEN THI MAI  ,Female,1980,Hue,Consumer,2023-12-29
+C0178, Le Duc Hieu ,Male,2000,Ho Chi Minh City,Consumer,2023-04-21
+C0179,  Do Thi Chi  ,Female,2003,Nha Trang,Consumer,2022-02-08
+C0180,vo anh khoa,Male,1998,Hai Phong,Business,2023-05-12
+C0181,NGUYEN VAN TRUNG,Male,2001,Ha Noi,Consumer,2022-10-30
+C0182,hoang thi linh,Female,1983,Hue,Consumer,2023-08-05
+C0183,NGUYEN anh dung,Male,1997,Danang,Consumer,2023-11-10
+C0184, Pham Ngoc Quynh,Female,2000,Hanoi,Consumer,2023-08-25
+C0185,Nguyen Thi Oanh,Female,1984,Can Tho,Consumer,2023-12-07
+C0186,nguyen thanh diep,Female,1979,Hanoi,Consumer,2022-03-13
+C0187,NGUYEN BAO ANH,Female,2002,Hue,Consumer,2022-06-03
+C0188,  Hoang Anh Hai ,Male,1975,Hanoi,Consumer,2023-01-08
+C0189,Pham Thu Quynh,Female,2004,Hue,Consumer,2023-03-04
+C0190, NGUYEN DUC HUY ,Male,1977,,Consumer,2022-02-16
+C0191,le phuong trang,Female,1989,Hue,Consumer,2023-08-11
+C0192,nguyen thanh dung,Male,1987,Hanoi,Consumer,2023-08-09
+C0193,  nguyen thanh lan ,Female,1986,Ho Chi Minh City,Consumer,2022-03-07
+C0194,nguyen van an,Male,1977,Can Tho,Consumer,2022-10-08
+C0195, huynh thu quynh,Female,1980,Hue,Consumer,2023-01-14
+C0196,Ngo Quoc Hieu,Male,1991,Ho Chi Minh City,Consumer,2022-02-10
+C0197,  nguyen bao phuong,Female,1971,HCM,Consumer,2022-07-18
+C0198,Ly Huu Thang,Male,1997,Ha Noi,Consumer,2022-04-16
+C0199,LE bao thao,Female,1985,HCM,Consumer,2022-08-18
+C0200, Nguyen Thanh Linh ,Female,2004,Ho Chi Minh,Consumer,2023-06-14
+C0201,VO THI MY,Female,2005,Hai Phong,Consumer,2022-02-14
+C0202,  DUONG GIA BINH ,Male,1996,Ha Noi,Consumer,2023-08-09
+C0203,HOANG THI ANH,Female,1989,HCM,Consumer,2022-04-16
+C0204,nguyen quoc son,Male,1987,Can Tho,Consumer,2023-07-15
+C0205,LE duc phuc,Male,2000,Ha Noi,Consumer,2023-10-21
+C0206,Ho Duc Hoang,Male,2000,Ho Chi Minh City,Consumer,2023-12-31
+C0207,Phan Phuong Giang,Female,1975,Ha Noi,Consumer,2023-04-22
+C0208, Pham Anh Quan,Male,1984,Ha Noi,Consumer,2023-10-26
+C0209,TRAN minh oanh,Female,1974,HN,Business,2023-09-04
+C0210,  HO thanh tam ,Male,1973,Da Nang,Consumer,2023-11-24
+C0211,nguyen thi giang,Female,1994,Ha Noi,Business,2022-09-17
+C0212,BUI bao mai,Female,1973,Ha Noi,Consumer,2023-02-23
+C0213,nguyen thanh lan,Female,1989,Ha Noi,Consumer,2023-07-28
+C0214,  dang anh tam  ,Male,2004,Can Tho,Consumer,2023-04-18
+C0215,PHAM NGOC QUYNH,Female,1979,Ho Chi Minh City,Consumer,2023-01-29
+C0216,NGUYEN NGOC GIANG,Female,1992,Da Nang,Consumer,2023-02-08
+C0217, Nguyen Phuong Hoa  ,Female,1995,Ho Chi Minh City,Consumer,2022-02-11
+C0218, LE khanh nga  ,Female,1978,Hai Phong,Consumer,2022-06-09
+C0219, NGO huu son ,Male,1993,Ho Chi Minh City,Consumer,2023-04-10
+C0220,VO gia long,Male,1979,Ho Chi Minh,Consumer,2023-11-22
+C0221,Ho Phuong Diep,Female,1975,HCM,Consumer,2023-09-24
+C0222, tran minh phuc,Male,1998,Ho Chi Minh City,Consumer,2023-03-05
+C0223,TRAN bao lan,Female,1986,Ho Chi Minh City,Business,2023-10-05
+C0224,NGUYEN duc khoa,Male,1980,Ha Noi,Consumer,2023-09-12
+C0225, nguyen minh nam  ,Male,2000,Da Nang,Consumer,2022-03-30
+C0226,LE HUU AN,Male,1996,Ho Chi Minh,Consumer,2022-03-05
+C0227, PHAM NGOC ANH  ,Female,1994,Danang,Business,2022-04-20
+C0228,  LE GIA PHUC,Male,1976,Can Tho,Consumer,2022-12-10
+C0229,Huynh Thu Trang,Female,1976,Danang,Consumer,2022-03-13
+C0230, Vu Minh Quan ,Male,1998,Ho Chi Minh City,Business,2023-12-05
+C0231, NGUYEN BAO HOA,Female,2004,Can Tho,Consumer,2023-01-11
+C0232,nguyen huu hoang,Male,1996,Hue,Consumer,2023-09-25
+C0233,NGUYEN HUU NAM,Male,1997,Ho Chi Minh City,Consumer,2023-01-12
+C0234,NGUYEN minh trung,Male,1978,Hanoi,Consumer,2023-08-08
+C0235,tran minh nhi,Female,1999,Hanoi,Consumer,2023-02-24
+C0236, LE phuong oanh  ,Female,1985,Danang,Business,2022-02-02
+C0237,le van an,Male,1999,Hanoi,Consumer,2023-11-13
+C0238, Nguyen Khanh Hoa,Female,1993,Ho Chi Minh,Consumer,2023-04-09
+C0239, Phan Van Hieu  ,Male,2001,Hanoi,Consumer,2022-06-18
+C0240,Tran Bao Mai,Female,1998,Da Nang,Consumer,2023-01-25
+C0241,  Le Ngoc Thao  ,Female,1992,Hue,Consumer,2022-02-18
+C0242,LY GIA AN,Male,1970,Can Tho,Consumer,2023-09-29
+C0243,Hoang Anh Hoang,Male,1989,Nha Trang,Consumer,2022-12-08
+C0244,  nguyen huu huy,Male,1981,HN,Consumer,2023-06-05
+C0245, Nguyen Thanh Trang,Female,1984,Ha Noi,Business,2023-06-05
+C0246, TRAN thanh huy  ,Male,1973,Ho Chi Minh City,Consumer,2023-08-29
+C0247,nguyen quoc binh,Male,1996,Hanoi,Consumer,2023-12-10
+C0248,PHAN KHANH VY,Female,2002,,Consumer,2022-01-20
+C0249, Pham Duc Huy ,Male,1988,Hai Phong,Consumer,2022-09-18
+C0250,Huynh Minh Tuan,Male,1991,Ho Chi Minh,Consumer,2022-07-12
+C0251,HUYNH ngoc trang,Female,1997,Ho Chi Minh,Consumer,2022-12-23
+C0252,ly khanh oanh,Female,1970,Ho Chi Minh City,Consumer,2022-01-28
+C0253,LY THU HUONG,Female,1973,Ho Chi Minh City,Consumer,2022-07-09
+C0254,NGUYEN thi huong,Female,1989,Ha Noi,Consumer,2023-07-12
+C0255,Nguyen Thi Vy,Female,1974,Danang,Consumer,2022-09-28
+C0256,tran duc nam,Male,1998,Nha Trang,Consumer,2022-03-22
+C0257,Nguyen Bao Phuong,Female,1993,Ha Noi,Consumer,2022-09-06
+C0258,HOANG BAO HUONG,Female,1993,Hanoi,Consumer,2022-11-27
+C0259,PHAN ANH TRUNG,Male,1970,Da Nang,Consumer,2023-07-05
+C0260,Nguyen Huu Hoang,Male,1981,Da Nang,Consumer,2022-08-05
+C0261,LY thi hoa,Female,1982,HCM,Consumer,2022-01-05
+C0262,HUYNH HUU BINH,Male,1970,Ha Noi,Consumer,2022-01-22
+C0263,nguyen duc khoa,Male,1998,Nha Trang,Consumer,2023-04-19
+C0264,Duong Thanh Hoa,Female,1984,HN,Consumer,2023-11-28
+C0265,Ngo Bao My,Female,1997,Ho Chi Minh City,Consumer,2022-06-10
+C0266,NGUYEN minh linh,Female,2003,Ho Chi Minh City,Consumer,2022-01-11
+C0267,NGUYEN THANH ANH,Female,1993,Hanoi,Consumer,2023-07-02
+C0268,Vo Minh Phuong,Female,1998,HCM,Consumer,2022-09-18
+C0269,Vu Huu Tam,Male,1988,Da Nang,Consumer,2022-02-12
+C0270, NGUYEN MINH KHOA ,Male,1994,Ho Chi Minh City,Consumer,2022-02-25
+C0271,HO THANH TAM,Male,1981,Ho Chi Minh City,Business,2023-09-09
+C0272,HUYNH MINH NHI,Female,1993,HN,Consumer,2022-01-17
+C0273,  PHAN khanh thao,Female,1983,Ho Chi Minh City,Consumer,2022-03-20
+C0274, Le Minh Phuong,Female,1981,Hue,Consumer,2022-04-23
+C0275,PHAM minh my,Female,1989,HN,Consumer,2023-06-22
+C0276, pham khanh diep,Female,1991,Ho Chi Minh City,Consumer,2022-06-19
+C0277,  HUYNH KHANH NGA  ,Female,1976,Danang,Consumer,2023-08-04
+C0278, LE THANH PHUONG,Female,2000,Can Tho,Consumer,2023-01-16
+C0279,vo minh linh,Female,1992,HCM,Consumer,2023-02-24
+C0280,Tran Thu Chi,Female,1996,HN,Consumer,2022-11-25
+C0281,Le Van Trung,Male,1995,Ho Chi Minh City,Consumer,2022-03-22
+C0282,  LE thi chi,Female,1974,Ho Chi Minh City,Consumer,2022-12-06
+C0283,  do minh son,Male,1996,Hai Phong,Consumer,2023-03-18
+C0284, Vo Phuong Hanh ,Female,1974,Hue,Consumer,2023-08-04
+C0285,pham ngoc ha,Female,1993,HN,Consumer,2022-11-18
+C0286,VU duc dung,Male,1976,HN,Consumer,2022-01-28
+C0287,  dang bao mai  ,Female,1971,Ha Noi,Consumer,2023-06-28
+C0288, Ngo Khanh Mai,Female,1972,Can Tho,Consumer,2023-10-07
+C0289, Tran Bao Oanh  ,Female,1974,Danang,Consumer,2022-01-27
+C0290,NGUYEN THI LAN,Female,1996,Danang,Consumer,2022-10-27
+C0291,  Vu Thanh Nam,Male,1985,Ha Noi,Consumer,2023-07-25
+C0292,VU THANH BINH,Male,1996,Da Nang,Business,2022-06-09
+C0293,NGUYEN huu trung,Male,1993,Ha Noi,Business,2022-01-26
+C0294,Le Quoc Nam,Male,1993,Hue,Consumer,2023-07-20
+C0295,Bui Minh Giang,Female,1996,Ho Chi Minh City,Consumer,2023-05-24
+C0296,Vu Thanh Hieu,Male,1998,Ho Chi Minh City,Consumer,2023-07-22
+C0297,Tran Khanh Hoa,Female,1982,Ho Chi Minh City,Consumer,2023-06-23
+C0298,nguyen thanh linh,Female,1993,Ha Noi,Consumer,2023-02-28
+C0299,Nguyen Thi Hoa,Female,1992,Da Nang,Consumer,2023-12-22
+C0300,LE GIA DUNG,Male,1993,Nha Trang,Business,2023-10-14
+C0301, le minh trung,Male,1971,Hanoi,Consumer,2022-09-01
+C0302,  Ngo Duc Tuan  ,Male,1999,Ha Noi,Consumer,2023-12-27
+C0303,NGUYEN phuong vy,Female,1996,Nha Trang,Consumer,2023-01-24
+C0304,Vo Gia Dung,Male,1971,HN,Consumer,2023-12-12
+C0305,Vo Minh Viet,Male,1976,Ho Chi Minh City,Business,2022-08-10
+C0306,LE minh giang,Female,1972,Ha Noi,Consumer,2022-06-24
+C0307,nguyen thanh thang,Male,1999,Ho Chi Minh City,Consumer,2022-05-26
+C0308,Nguyen Anh Quan,Male,2005,Hue,Consumer,2022-06-11
+C0309,huynh thanh thao,Female,1983,Ha Noi,Consumer,2022-10-24
+C0310,Nguyen Bao Trang,Female,1987,Hue,Consumer,2022-06-10
+C0311, bui khanh quynh ,Female,2002,Hai Phong,Consumer,2023-10-29
+C0312, nguyen van tuan ,Male,1995,Ho Chi Minh City,Consumer,2023-08-30
+C0313,  Ngo Minh Diep ,Female,1999,Da Nang,Consumer,2022-12-11
+C0314,Tran Minh Phuong,Female,1996,Da Nang,Consumer,2022-12-15
+C0315,Ho Thi Hoa,Female,1981,Ha Noi,Consumer,2022-10-07
+C0316, Do Quoc Dung ,Male,1983,Nha Trang,Consumer,2022-02-13
+C0317,TRAN ngoc oanh,Female,1999,Hai Phong,Consumer,2023-07-21
+C0318,VO QUOC BINH,Male,1972,Ho Chi Minh City,Consumer,2023-12-25
+C0319,  Le Khanh Thao ,Female,1994,Ha Noi,Consumer,2022-04-25
+C0320,Tran Duc Cuong,Male,1986,Ha Noi,Business,2023-04-21
+C0321,  Phan Thanh Dung,Male,1994,Ho Chi Minh City,Consumer,2023-03-27
+C0322, Ly Khanh Vy ,Female,1987,Da Nang,Consumer,2022-05-25
+C0323,Pham Thanh Dung,Male,1971,Ha Noi,Consumer,2023-11-16
+C0324,Tran Duc Hieu,Male,1999,Hai Phong,Consumer,2023-05-30
+C0325, nguyen thu phuong  ,Female,1995,Nha Trang,Consumer,2022-04-27
+C0326,VU THANH QUYNH,Female,1989,HN,Consumer,2022-01-16
+C0327,NGUYEN DUC VIET,Male,1987,TP HCM,Consumer,2023-10-07
+C0328,Huynh Ngoc Anh,Female,1980,Hanoi,Consumer,2022-09-23
+C0329, TRAN BAO HOA  ,Female,1995,Nha Trang,Consumer,2023-04-26
+C0330,Nguyen Huu Khoa,Male,1971,Danang,Consumer,2023-04-30
+C0331,Pham Quoc Khoa,Male,1997,Nha Trang,Consumer,2023-08-23
+C0332,Phan Thanh Trung,Male,1989,Hue,Consumer,2023-09-19
+C0333,  NGUYEN THI CHI,Female,1991,,Consumer,2023-07-12
+C0334,LE THANH SON,Male,2000,Danang,Consumer,2023-03-24
+C0335,nguyen minh phuc,Male,1976,Ho Chi Minh City,Consumer,2023-06-02
+C0336, Nguyen Bao Linh  ,Female,1992,Ha Noi,Consumer,2022-06-22
+C0337,pham bao oanh,Female,1973,Ho Chi Minh City,Consumer,2023-01-12
+C0338,Huynh Thu Mai,Female,1978,Hai Phong,Consumer,2023-07-31
+C0339,Tran Anh Khoa,Male,1995,Hai Phong,Consumer,2023-01-23
+C0340, nguyen duc tuan  ,Male,1999,Ha Noi,Consumer,2022-01-07
+C0341,LE BAO PHUONG,Female,1985,Ho Chi Minh,Consumer,2023-09-12
+C0342,  NGUYEN gia phuc ,Male,1987,Ho Chi Minh,Business,2022-06-23
+C0343, Nguyen Thanh Linh,Female,1982,HN,Consumer,2023-01-26
+C0344,HOANG MINH HOA,Female,2002,TP HCM,Consumer,2022-02-11
+C0345,LE THANH ANH,Female,1994,Ha Noi,Consumer,2023-06-22
+C0346,TRAN khanh my,Female,1996,Ha Noi,Business,2022-09-03
+C0347, TRAN KHANH CHI,Female,2000,Ha Noi,Consumer,2023-01-02
+C0348,Ngo Minh Nhi,Female,1994,Ho Chi Minh City,Consumer,2022-08-24
+C0349,Phan Khanh Vy,Female,1981,Ho Chi Minh City,Consumer,2023-08-07
+C0350,nguyen thu nhi,Female,1985,Ha Noi,Business,2023-05-22
+C0351,duong thu chi,Female,1974,HN,Business,2023-05-10
+C0352,PHAM van vinh,Male,2003,Ho Chi Minh City,Consumer,2022-05-20
+C0353, Le Thanh My  ,Female,2003,Hai Phong,Consumer,2023-06-21
+C0354,  hoang thi diep  ,Female,1997,Da Nang,Consumer,2022-10-01
+C0355, HUYNH THI NGA,Female,1977,Ho Chi Minh City,Consumer,2023-09-16
+C0356,Nguyen Duc Khoa,Male,2005,Hanoi,Consumer,2022-03-15
+C0357,  HOANG HUU HIEU ,Male,2004,Ha Noi,Consumer,2022-02-26
+C0358,TRAN khanh nhi,Female,2000,Ho Chi Minh,Consumer,2022-12-11
+C0359,Huynh Bao Lan,Female,1974,TP HCM,Consumer,2022-10-23
+C0360,Tran Ngoc Mai,Female,1974,Hue,Consumer,2022-05-27

@@ -1,0 +1,8 @@
+-- Bug: shifts one month instead of one year
+-- Bug (vi): Lùi một tháng thay vì một năm
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+Revenue =
+CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )
+
+Revenue LY = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )

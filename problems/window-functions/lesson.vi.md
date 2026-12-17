@@ -1,4 +1,4 @@
-# Window Function chuyên sâu
+# Window function
 
 `GROUP BY` gộp dòng: mỗi nhóm còn một dòng. **Window function** tính trên một nhóm dòng nhưng **giữ nguyên từng dòng**. Nhờ vậy bạn có thể đặt "streams của bài này" cạnh "trung bình của genre", xếp hạng bài hát, tính lũy kế hay so sánh với bài phát hành trước.
 

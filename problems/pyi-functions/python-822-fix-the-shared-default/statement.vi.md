@@ -1,4 +1,4 @@
-# Sửa lỗi giá trị mặc định dùng chung
+# Sửa lỗi tham số mặc định dùng chung
 
 > Chủ đề: **Hàm nâng cao** · Độ khó: **trung bình** · Dạng bài: **Sửa lỗi** · Ngôn ngữ: **Python**
 

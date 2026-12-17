@@ -1,10 +1,12 @@
-# Bảng điểm người bán bằng named aggregation
+# Scorecard người bán (named aggregation)
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **ShopSphere**, một sàn thương mại điện tử (hư cấu) ở Đông Nam Á. `orders` có mỗi đơn một dòng và `sellers` mô tả các shop bán trên sàn. Quản lý tài khoản xem mỗi người bán một dòng bảng điểm, tính trên mọi đơn của họ.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

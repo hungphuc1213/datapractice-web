@@ -1,6 +1,6 @@
-# Sessions per Station per Day (date_range + reindex)
+# Daily Sessions per Station, Including Zero Days (reindex)
 
-> Topic: **Working with Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Dates & Time Series** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

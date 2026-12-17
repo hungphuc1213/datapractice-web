@@ -1,4 +1,4 @@
-# Làm sạch giá đêm theo khách sạn
+# Làm sạch giá phòng mỗi đêm theo khách sạn
 
 > Chủ đề: **Làm sạch dữ liệu bằng SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

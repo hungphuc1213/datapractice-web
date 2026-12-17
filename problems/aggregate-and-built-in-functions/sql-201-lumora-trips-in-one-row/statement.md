@@ -1,6 +1,6 @@
-# Lumora Trips in One Row
+# Trip KPI Summary in One Row
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

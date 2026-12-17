@@ -1,4 +1,4 @@
-# Boolean mask
+# Filter With a Boolean Mask
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

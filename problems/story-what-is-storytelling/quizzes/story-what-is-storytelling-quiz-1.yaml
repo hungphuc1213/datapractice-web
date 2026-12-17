@@ -21,30 +21,30 @@ questions:
 - prompt: 'Data + visuals without narrative tends to:'
   prompt_vi: 'Data + visuals mà không có narrative thường:'
   options:
-  - Drive change
+  - Drive change on its own, because the numbers are clear
   - Enlighten but leave the meaning to the audience
-  - Mislead always
-  - Be unreadable
+  - Always mislead, because charts hide the context
+  - Be unreadable for anyone outside the data team
   options_vi:
-  - Tạo ra thay đổi
+  - Tự tạo ra thay đổi vì con số đã rõ ràng
   - Giúp khai sáng nhưng để người xem tự hiểu ý nghĩa
-  - Luôn gây hiểu lầm
-  - Không đọc được
+  - Luôn gây hiểu lầm vì biểu đồ che mất bối cảnh
+  - Không ai ngoài team dữ liệu đọc được
   answer: 1
   explanation: Narrative supplies the 'so what'.
   explanation_vi: Narrative mang lại phần 'so what'.
 - prompt: Which is an insight, not just a fact?
   prompt_vi: Câu nào là insight, không chỉ là fact?
   options:
-  - Mobile conversion is 1.7%.
+  - Mobile conversion is 1.7% this month, down from 1.9% last month and 2.1% in April.
   - Mobile converts at a third of desktop because checkout needs 7 steps, so mobile growth is not becoming revenue.
-  - We had 12,000 sessions.
-  - June had 30 days.
+  - We had 12,000 sessions this month, 60% of them on mobile and 40% on desktop.
+  - Desktop converts at 5.1%, three times mobile, across all 12,000 sessions in June.
   options_vi:
-  - Conversion mobile là 1,7%.
+  - Tỉ lệ chuyển đổi mobile tháng này là 1,7%, giảm từ 1,9% tháng trước và 2,1% hồi tháng 4.
   - Mobile chỉ chuyển đổi bằng một phần ba desktop vì thanh toán cần 7 bước, nên tăng trưởng mobile không thành doanh thu.
-  - Có 12.000 phiên.
-  - Tháng 6 có 30 ngày.
+  - Tháng này có 12.000 phiên truy cập, 60% trên mobile và 40% trên desktop.
+  - Desktop chuyển đổi 5,1%, gấp ba mobile, trên toàn bộ 12.000 phiên của tháng 6.
   answer: 1
   explanation: It connects facts, explains and implies a consequence.
   explanation_vi: Nó kết nối fact, giải thích và hàm ý hệ quả.
@@ -66,15 +66,15 @@ questions:
 - prompt: 'Storytelling is:'
   prompt_vi: 'Storytelling là:'
   options:
-  - Pure art
-  - Pure science
+  - 'Pure art: the words matter more than the data'
+  - 'Pure science: the data speaks if it is correct'
   - 'Both: correct data plus choices of order and words'
-  - Decoration
+  - Decoration added after the analysis is done
   options_vi:
-  - Thuần nghệ thuật
-  - Thuần khoa học
+  - 'Thuần nghệ thuật: câu chữ quan trọng hơn dữ liệu'
+  - 'Thuần khoa học: dữ liệu đúng thì tự nói'
   - 'Cả hai: dữ liệu đúng cộng với lựa chọn thứ tự và câu chữ'
-  - Trang trí
+  - Phần trang trí thêm sau khi phân tích xong
   answer: 2
   explanation: 'The correct answer is: Both: correct data plus choices of order and words.'
   explanation_vi: 'Đáp án đúng: Cả hai: dữ liệu đúng cộng với lựa chọn thứ tự và câu chữ.'

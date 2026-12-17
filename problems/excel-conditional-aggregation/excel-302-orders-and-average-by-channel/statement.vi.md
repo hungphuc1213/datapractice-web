@@ -1,4 +1,4 @@
-# Số đơn và giá trị trung bình theo kênh
+# Số đơn và AOV theo kênh
 
 > Chủ đề: **Tổng hợp có điều kiện** · Độ khó: **dễ** · Công cụ: **Excel (công thức)**
 

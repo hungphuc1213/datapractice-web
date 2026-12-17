@@ -1,0 +1,79 @@
+# problems/sql-strings-nulls-casting/quizzes/sql-strings-nulls-casting-quiz-1.yaml
+slug: sql-strings-nulls-casting-quiz-1
+title: Text & NULLs
+title_vi: Chuỗi & NULL
+questions:
+- prompt: email = '  ' (spaces only), phone = '0912'. What does `COALESCE(NULLIF(TRIM(email), ''), phone)` return?
+  prompt_vi: email = '  ' (chỉ khoảng trắng), phone = '0912'. `COALESCE(NULLIF(TRIM(email), ''), phone)` trả về gì?
+  options: &id001
+  - '''  '''
+  - ''''''
+  - '''0912'''
+  - 'NULL'
+  options_vi: *id001
+  answer: 2
+  explanation: TRIM gives '', NULLIF turns it into NULL, COALESCE moves on to the phone.
+  explanation_vi: TRIM ra '', NULLIF đổi thành NULL, COALESCE chuyển sang phone.
+- prompt: clicks = 0. What does `signups * 100.0 / NULLIF(clicks, 0)` return?
+  prompt_vi: clicks = 0. `signups * 100.0 / NULLIF(clicks, 0)` trả về gì?
+  options:
+  - '0'
+  - 'NULL'
+  - An error
+  - '100'
+  options_vi:
+  - '0'
+  - 'NULL'
+  - Lỗi
+  - '100'
+  answer: 1
+  explanation: Dividing by NULL gives NULL instead of a division-by-zero error.
+  explanation_vi: Chia cho NULL ra NULL thay vì lỗi chia cho 0.
+- prompt: city is NULL. What does `CONCAT_WS(' - ', 'Le Chi', city)` return?
+  prompt_vi: city là NULL. `CONCAT_WS(' - ', 'Le Chi', city)` trả về gì?
+  options: &id002
+  - 'NULL'
+  - '''Le Chi - '''
+  - '''Le Chi'''
+  - ''' - Le Chi'''
+  options_vi: *id002
+  answer: 2
+  explanation: CONCAT_WS skips NULL pieces and their separator; || would return NULL.
+  explanation_vi: CONCAT_WS bỏ qua phần NULL cùng dấu phân cách; || sẽ trả NULL.
+- prompt: Which finds 'NGUYEN An' and 'nguyen an' alike?
+  prompt_vi: Điều kiện nào tìm được cả 'NGUYEN An' và 'nguyen an'?
+  options: &id003
+  - full_name LIKE '%Nguyen%'
+  - full_name ILIKE '%nguyen%'
+  - full_name = 'nguyen'
+  - full_name IN ('Nguyen')
+  options_vi: *id003
+  answer: 1
+  explanation: ILIKE ignores letter case; LIKE does not.
+  explanation_vi: ILIKE không phân biệt hoa thường; LIKE thì có.
+- prompt: budget = '' (empty text). What does `budget::numeric` do?
+  prompt_vi: budget = '' (chuỗi rỗng). `budget::numeric` làm gì?
+  options:
+  - Returns 0
+  - Returns NULL
+  - Raises an error
+  - Returns ''
+  options_vi:
+  - Trả về 0
+  - Trả về NULL
+  - Báo lỗi
+  - Trả về ''
+  answer: 2
+  explanation: An empty string is not a valid number. Use NULLIF(budget, '')::numeric.
+  explanation_vi: Chuỗi rỗng không phải số hợp lệ. Dùng NULLIF(budget, '')::numeric.
+- prompt: 13 kits, 6 per box. Which gives the number of boxes (3)?
+  prompt_vi: 13 bộ, mỗi thùng 6 bộ. Biểu thức nào cho số thùng (3)?
+  options: &id004
+  - 13 / 6
+  - ROUND(13 / 6.0)
+  - CEIL(13 / 6.0)
+  - FLOOR(13 / 6.0)
+  options_vi: *id004
+  answer: 2
+  explanation: CEIL rounds up; 13 / 6 is an integer division (2).
+  explanation_vi: CEIL làm tròn lên; 13 / 6 là chia số nguyên (2).

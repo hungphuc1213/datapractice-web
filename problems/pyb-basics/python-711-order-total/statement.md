@@ -1,4 +1,4 @@
-# Order total
+# Order Total
 
 > Topic: **Python Basics: Variables, Types & Operators** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

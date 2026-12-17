@@ -6,30 +6,30 @@ questions:
 - prompt: 'Under ''Why did cost rise?'', a child reads ''Launch a loyalty programme''. Problem:'
   prompt_vi: 'Dưới ''Vì sao chi phí tăng?'' có nút con ''Ra mắt chương trình khách hàng thân thiết''. Vấn đề:'
   options:
-  - None
+  - None, every branch may hold actions as long as it is specific
   - It is an action, not a reason — breaks vertical logic
-  - Too long
-  - Should be in red
+  - It is too long; children should be three words or fewer
+  - It should sit at the top level, next to the key question
   options_vi:
-  - Không có
+  - Không sao, nhánh nào cũng được ghi hành động nếu đủ cụ thể
   - Đó là hành động, không phải lý do — phá vỡ logic dọc
-  - Quá dài
-  - Nên tô đỏ
+  - Quá dài; nhánh con nên ngắn từ ba chữ trở xuống
+  - Nên đặt ở tầng trên cùng, cạnh câu hỏi chính
   answer: 1
   explanation: Children must answer the parent's 'why'.
   explanation_vi: Nút con phải trả lời câu 'tại sao' của nút cha.
 - prompt: 'Customers split into seven 10-year age bands. Improvement:'
   prompt_vi: 'Khách được chia thành bảy nhóm tuổi cách 10 năm. Cải thiện:'
   options:
-  - Add more bands
+  - Add more bands, e.g. 5-year bands, to be more precise
   - Use a meaningful 2–5 split, e.g. online / takeaway / dine-in
-  - Remove the level
-  - Nothing, MECE is enough
+  - Remove the age level entirely, it is never useful
+  - 'Nothing: seven bands are MECE, so the split is fine'
   options_vi:
-  - Thêm nhóm tuổi
+  - Thêm nhóm, ví dụ chia 5 tuổi một nhóm, cho chính xác hơn
   - Dùng cách chia 2–5 nhánh có ý nghĩa, ví dụ online / mang đi / tại chỗ
-  - Bỏ tầng này
-  - Không cần, MECE là đủ
+  - Bỏ hẳn tầng tuổi, tầng này không bao giờ hữu ích
+  - 'Không cần: bảy nhóm đã MECE nên cách chia ổn'
   answer: 1
   explanation: MECE is necessary but not sufficient.
   explanation_vi: MECE là cần nhưng chưa đủ.

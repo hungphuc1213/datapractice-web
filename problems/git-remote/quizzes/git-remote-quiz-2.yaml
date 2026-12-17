@@ -7,14 +7,14 @@ questions:
   prompt_vi: Lần push lên `main` dùng chung bị từ chối. Một đồng nghiệp gợi ý `git push --force`. Vì sao làm vậy là sai?
   options:
   - It overwrites origin/main and deletes your teammates' commits
-  - It is slower
-  - It only works on GitHub
-  - It creates a merge commit
+  - It is slower because git has to re-upload the whole history
+  - It only works on GitHub, not on GitLab or Bitbucket
+  - It creates an extra merge commit that clutters the history
   options_vi:
   - Nó ghi đè origin/main và xóa commit của đồng đội
-  - Nó chậm hơn
-  - Nó chỉ chạy trên GitHub
-  - Nó tạo merge commit
+  - Nó chậm hơn vì git phải tải lại toàn bộ lịch sử
+  - Nó chỉ chạy trên GitHub, không chạy trên GitLab hay Bitbucket
+  - Nó tạo thêm một merge commit làm rối lịch sử
   answer: 0
   explanation: Pull (or pull --rebase) first, then push normally.
   explanation_vi: Hãy pull (hoặc pull --rebase) trước, rồi push bình thường.
@@ -57,9 +57,9 @@ questions:
   prompt_vi: Bạn muốn xem đồng đội đã push gì trước khi thay đổi nhánh của mình. Dùng lệnh nào?
   options: &id001
   - git fetch, then git log --oneline main..origin/main
-  - git pull
-  - git push
-  - git reset --hard origin/main
+  - git pull, rồi git log --oneline để đọc commit mới
+  - git push, rồi xem phản hồi của remote có commit mới không
+  - git reset --hard origin/main, rồi git log --oneline
   options_vi: *id001
   answer: 0
   explanation: fetch updates origin/main without touching your branch; the log lists the new commits.
@@ -68,14 +68,14 @@ questions:
   prompt_vi: Vì sao data team review thay đổi SQL qua pull request?
   options:
   - To catch wrong joins, double counting and definition drift before they reach dashboards
-  - Because git cannot merge without one
-  - To make history longer
-  - To avoid writing commit messages
+  - Because git cannot merge a branch into main without a PR
+  - To make the commit history longer and easier to audit
+  - So that analysts no longer need to write commit messages
   options_vi:
   - Để bắt lỗi JOIN sai, đếm trùng và định nghĩa bị lệch trước khi lên dashboard
-  - Vì git không merge được nếu thiếu pull request
-  - Để lịch sử dài hơn
-  - Để khỏi phải viết commit message
+  - Vì git không merge được vào main nếu không có PR
+  - Để lịch sử commit dài hơn và dễ kiểm toán hơn
+  - Để analyst không cần viết commit message nữa
   answer: 0
   explanation: Review is a quality gate for analytics logic.
   explanation_vi: Review là cửa kiểm soát chất lượng cho logic phân tích.

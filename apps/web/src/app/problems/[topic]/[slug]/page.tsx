@@ -3,6 +3,7 @@
 
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { usePageTitle } from "@/lib/usePageTitle";
 import { AccessGateDialog } from "@/components/AccessGate";
 import { AppHeader } from "@/components/AppHeader";
 import { ErrorBox, PageLoading } from "@/components/ui/States";
@@ -13,6 +14,7 @@ import type { ProblemDetail } from "@/lib/api/models";
 export default function ProblemPage() {
   const { slug } = useParams<{ topic: string; slug: string }>();
   const [problem, setProblem] = useState<ProblemDetail | null>(null);
+  usePageTitle(problem?.title);
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<"login" | "premium" | null>(null);
 

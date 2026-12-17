@@ -1,4 +1,4 @@
-# Remove out-of-stock books
+# Remove Out-of-Stock Books
 
 > Topic: **Lists & Tuples** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

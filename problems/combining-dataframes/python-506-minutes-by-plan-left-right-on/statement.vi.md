@@ -1,10 +1,12 @@
 # Số phút xem theo gói và quốc gia
 
-> Chủ đề: **Nối bảng: merge, join & concat** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Kết hợp bảng: merge, join & concat** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **CineVerse**, một dịch vụ xem phim trực tuyến (hư cấu) ở Đông Nam Á. `users` là thuê bao, `titles` là danh mục nội dung, `watch_sessions` có mỗi phiên xem một dòng và `ratings` chứa đánh giá sao. Bộ phận sản phẩm so sánh mức độ tương tác giữa các gói và quốc gia.
+
+Bài này chỉ dùng các bảng `watch_sessions`, `users`.
 
 ## Dữ liệu
 

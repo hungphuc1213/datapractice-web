@@ -1,0 +1,37 @@
+{
+  "bug": "subcategory expanded instead of category",
+  "bug_vi": "Expand nhầm subcategory",
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_2025_q4"
+    },
+    {
+      "op": "merge_queries",
+      "table": "products",
+      "left_on": [
+        "product_id"
+      ],
+      "right_on": [
+        "product_id"
+      ],
+      "join_kind": "left_outer",
+      "expand": [
+        "subcategory"
+      ],
+      "prefix": false
+    },
+    {
+      "op": "rename_column",
+      "column": "subcategory",
+      "new_name": "category"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "category"
+      ]
+    }
+  ]
+}

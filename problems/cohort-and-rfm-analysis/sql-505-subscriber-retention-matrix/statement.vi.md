@@ -1,4 +1,4 @@
-# Ma trận giữ chân học viên trả tiền (tháng 0-3)
+# Ma trận retention theo cohort của học viên trả tiền (tháng 0-3)
 
 > Chủ đề: **Phân tích Cohort & RFM** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

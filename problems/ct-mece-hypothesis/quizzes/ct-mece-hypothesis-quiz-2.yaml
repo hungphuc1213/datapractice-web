@@ -58,15 +58,15 @@ questions:
 - prompt: 'Key question: ''Why did repeat rate fall?'' Which is a well-formed hypothesis?'
   prompt_vi: 'Câu hỏi chính: ''Vì sao tỷ lệ mua lại giảm?'' Đâu là giả thuyết tốt?'
   options:
-  - Things got worse
+  - Customers are behaving strangely since August, so look into it
   - Delivery got slower since August; check delivery time by week
-  - Customers are strange
-  - We need AI
+  - Repeat rate fell because things got worse in many areas
+  - We need an AI model to predict who will stop buying
   options_vi:
-  - Mọi thứ tệ đi
+  - Khách hàng cư xử lạ từ tháng 8, cần xem xét
   - Giao hàng chậm hơn từ tháng 8; kiểm tra thời gian giao theo tuần
-  - Khách hàng kỳ lạ
-  - Cần AI
+  - Tỉ lệ mua lại giảm vì nhiều thứ đều tệ đi
+  - Cần mô hình AI để dự đoán ai sẽ ngừng mua
   answer: 1
   explanation: Specific, testable, with the data needed.
   explanation_vi: Cụ thể, kiểm chứng được, có dữ liệu cần thiết.

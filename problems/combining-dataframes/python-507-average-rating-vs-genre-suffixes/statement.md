@@ -1,10 +1,12 @@
 # Title Rating vs Genre Rating
 
-> Topic: **Merge, Join & Concat** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. Editors want to see whether a title is rated above or below its genre.
+
+This problem only uses the tables `ratings`, `titles`.
 
 ## Data
 

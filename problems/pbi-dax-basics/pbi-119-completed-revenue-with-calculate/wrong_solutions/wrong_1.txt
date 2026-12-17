@@ -1,0 +1,5 @@
+-- Bug: no status filter
+-- Bug (vi): Thiếu bộ lọc status
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+Revenue = [Total Revenue]

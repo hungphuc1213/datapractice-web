@@ -1,4 +1,4 @@
-# Monthly payout
+# Monthly Payout
 
 > Topic: **Functions** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

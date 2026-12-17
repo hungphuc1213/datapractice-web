@@ -1,4 +1,4 @@
-# Kiểm tra đơn với any / all
+# Kiểm tra đơn hàng với any / all
 
 > Chủ đề: **Comprehension & cách lặp kiểu Python** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

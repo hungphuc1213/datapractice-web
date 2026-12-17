@@ -1,10 +1,12 @@
 # Danh sách rút gọn menu
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Menu đang quá dài. Nhóm sản phẩm xem lại các món thường (không theo mùa) có calo cao, hoặc món bánh chưa biết calo.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

@@ -1,6 +1,6 @@
-# Số phiên mỗi trạm mỗi ngày (date_range + reindex)
+# Số phiên mỗi ngày của từng trạm, kể cả ngày bằng 0 (reindex)
 
-> Chủ đề: **Xử lý ngày tháng & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Ngày giờ & chuỗi thời gian** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 

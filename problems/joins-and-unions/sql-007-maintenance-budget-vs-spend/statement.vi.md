@@ -1,6 +1,6 @@
-# Ngân sách và chi phí bảo dưỡng
+# Ngân sách bảo dưỡng so với chi phí thực tế
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

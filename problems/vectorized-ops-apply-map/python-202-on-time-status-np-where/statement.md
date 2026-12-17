@@ -1,10 +1,12 @@
-# On-Time, Delayed or Cancelled
+# Label Flights: On-Time, Delayed or Cancelled
 
 > Topic: **Column Calculations & Conditional Logic** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **SkyRoute**, a (fictional) airline flying domestic and international routes from Vietnam. `flights` has one row per flight and `routes` describes each route. The operations dashboard shows a status for every flight. A flight counts as on time when it arrives at most 15 minutes late.
+
+This problem only uses the `flights` table.
 
 ## Data
 

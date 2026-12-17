@@ -58,15 +58,15 @@ questions:
 - prompt: Why should `with_fee(bookings)` not change the dicts it receives?
   prompt_vi: Vì sao `with_fee(bookings)` không nên sửa các dict nó nhận vào?
   options:
-  - It is slower
+  - Changing dicts in place is slower than building new ones
   - Other code using the same data would see changed values
-  - Python forbids it
-  - Dicts cannot be changed
+  - Python forbids changing a dict that was passed as an argument
+  - Dicts are immutable, so the change would raise an error
   options_vi:
-  - Vì chậm hơn
+  - Sửa dict tại chỗ chậm hơn tạo dict mới
   - Code khác dùng cùng dữ liệu sẽ thấy giá trị bị thay đổi
-  - Python cấm điều đó
-  - Dict không thể thay đổi
+  - Python cấm sửa dict được truyền vào làm tham số
+  - Dict là bất biến nên sửa sẽ gây lỗi
   answer: 1
   explanation: Mutating inputs creates hidden side effects; return new objects instead.
   explanation_vi: Sửa đầu vào tạo ra tác dụng phụ ẩn; hãy trả về đối tượng mới.

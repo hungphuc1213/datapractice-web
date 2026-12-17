@@ -1,6 +1,6 @@
 # Trips by City and Service Tier
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

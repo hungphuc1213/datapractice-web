@@ -1,4 +1,4 @@
-# Số khách hàng khác nhau
+# Đếm số khách hàng duy nhất
 
 > Chủ đề: **Dictionary & set** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

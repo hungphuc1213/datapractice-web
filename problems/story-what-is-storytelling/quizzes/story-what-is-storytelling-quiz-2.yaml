@@ -46,15 +46,15 @@ questions:
 - prompt: 'A regulatory report to the central bank should mainly be:'
   prompt_vi: 'Báo cáo theo quy định gửi ngân hàng nhà nước chủ yếu cần:'
   options:
-  - Dramatic
+  - Dramatic, so the key risks get attention
   - Accurate, complete and in the required format
-  - Short and funny
-  - Story-driven
+  - Short and light, so it is quick to read
+  - Story-driven, with a clear narrative arc
   options_vi:
-  - Kịch tính
+  - Kịch tính để các rủi ro chính được chú ý
   - Chính xác, đầy đủ, đúng định dạng yêu cầu
-  - Ngắn và hài hước
-  - Dẫn dắt bằng câu chuyện
+  - Ngắn và nhẹ nhàng cho dễ đọc
+  - Dẫn dắt bằng câu chuyện, có mạch kể rõ ràng
   answer: 1
   explanation: 'The correct answer is: Accurate, complete and in the required format.'
   explanation_vi: 'Đáp án đúng: Chính xác, đầy đủ, đúng định dạng yêu cầu.'

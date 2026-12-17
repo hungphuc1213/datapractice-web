@@ -6,45 +6,45 @@ questions:
 - prompt: 'The marketing lead needs:'
   prompt_vi: 'Trưởng marketing cần:'
   options:
-  - Server logs
+  - Server logs and error rates of the marketing website
   - Performance by channel and where to move budget
-  - Payroll
-  - Table schemas
+  - Payroll and headcount of the marketing department
+  - Table schemas of the campaign tracking database
   options_vi:
-  - Log máy chủ
+  - Log server và tỉ lệ lỗi của website marketing
   - Hiệu quả theo kênh và nên chuyển ngân sách đi đâu
-  - Bảng lương
-  - Schema của bảng
+  - Bảng lương và số nhân sự của phòng marketing
+  - Schema các bảng của database theo dõi chiến dịch
   answer: 1
   explanation: 'The correct answer is: Performance by channel and where to move budget.'
   explanation_vi: 'Đáp án đúng: Hiệu quả theo kênh và nên chuyển ngân sách đi đâu.'
 - prompt: 'The engineer on call needs:'
   prompt_vi: 'Kỹ sư trực cần:'
   options:
-  - Brand strategy
+  - The brand strategy and how the incident affects it
   - What broke, when, on which version, how to reproduce
-  - Quarterly OKRs
-  - A slogan
+  - The quarterly OKRs and the team's progress on them
+  - A slogan to reassure customers during the outage
   options_vi:
-  - Chiến lược thương hiệu
+  - Chiến lược thương hiệu và sự cố ảnh hưởng thế nào
   - Cái gì hỏng, khi nào, ở phiên bản nào, cách tái hiện
-  - OKR quý
-  - Một slogan
+  - OKR của quý và tiến độ của team
+  - Một khẩu hiệu để trấn an khách trong lúc sự cố
   answer: 1
   explanation: 'The correct answer is: What broke, when, on which version, how to reproduce.'
   explanation_vi: 'Đáp án đúng: Cái gì hỏng, khi nào, ở phiên bản nào, cách tái hiện.'
 - prompt: Which big idea meets all three criteria?
   prompt_vi: Big idea nào đạt cả ba tiêu chí?
   options:
-  - Register and DAU analysis
-  - DAU is interesting
+  - 'Register and DAU analysis: registrations, DAU and their trend this quarter.'
+  - DAU is interesting this quarter and worth a closer look by the growth team.
   - 'Registrations beat the KPI but DAU is 15% below, so we are buying users who do not stay: shift budget to activation.'
-  - What about DAU?
+  - What is going on with DAU now that registrations beat the KPI this quarter?
   options_vi:
-  - Phân tích Register và DAU
-  - DAU rất thú vị
+  - 'Phân tích đăng ký và DAU: số đăng ký, DAU và xu hướng trong quý.'
+  - DAU quý này rất đáng chú ý và team growth nên xem kỹ hơn.
   - 'Lượt đăng ký vượt KPI nhưng DAU thấp hơn 15%, nghĩa là ta đang mua người dùng không ở lại: chuyển ngân sách sang activation.'
-  - Còn DAU thì sao?
+  - Chuyện gì đang xảy ra với DAU khi số đăng ký vượt KPI trong quý?
   answer: 2
   explanation: 'The correct answer is: Registrations beat the KPI but DAU is 15% below, so we are buying users who do not stay: shift budget to activation..'
   explanation_vi: 'Đáp án đúng: Lượt đăng ký vượt KPI nhưng DAU thấp hơn 15%, nghĩa là ta đang mua người dùng không ở lại: chuyển ngân sách sang activation..'
@@ -66,15 +66,15 @@ questions:
 - prompt: 'You cannot write your big idea yet. You should:'
   prompt_vi: 'Bạn chưa viết được big idea. Bạn nên:'
   options:
-  - Start the slides anyway
+  - Start the slides anyway; the message will appear along the way
   - Go back to the analysis until the message is clear
-  - Copy last month's
-  - Ask the audience to decide
+  - Copy last month's big idea and update the numbers
+  - Ask the audience to decide the message during the meeting
   options_vi:
-  - Cứ làm slide
+  - Cứ làm slide trước, thông điệp sẽ hiện ra trong lúc làm
   - Quay lại phân tích đến khi thông điệp rõ ràng
-  - Chép của tháng trước
-  - Nhờ người nghe tự quyết
+  - Chép big idea tháng trước và cập nhật số
+  - Nhờ khán giả tự chọn thông điệp trong buổi họp
   answer: 1
   explanation: 'The correct answer is: Go back to the analysis until the message is clear.'
   explanation_vi: 'Đáp án đúng: Quay lại phân tích đến khi thông điệp rõ ràng.'

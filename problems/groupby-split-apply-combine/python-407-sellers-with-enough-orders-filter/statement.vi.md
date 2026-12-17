@@ -1,10 +1,12 @@
 # Người bán có ít nhất 5 đơn đã giao (filter)
 
-> Chủ đề: **GroupBy & tổng hợp dữ liệu chuyên sâu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **GroupBy & tổng hợp dữ liệu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **ShopSphere**, một sàn thương mại điện tử (hư cấu) ở Đông Nam Á. `orders` có mỗi đơn một dòng và `sellers` mô tả các shop bán trên sàn. Giá trị đơn trung bình chỉ được báo cáo cho người bán có đủ lịch sử: ít nhất 5 đơn đã giao.
+
+Bài này chỉ dùng bảng `orders`.
 
 ## Dữ liệu
 

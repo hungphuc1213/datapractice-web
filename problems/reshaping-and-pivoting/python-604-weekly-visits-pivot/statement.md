@@ -6,6 +6,8 @@
 
 You are a Data Analyst at **FitTrack**, a (fictional) chain of fitness clubs in Ho Chi Minh City. `class_attendance` is in **long** format (one row per member, gym, class and week) and `member_survey` is in **wide** format (one column per survey question). A weekly trend table: one row per week, one column per class, total visits.
 
+This problem only uses the `class_attendance` table.
+
 ## Data
 
 **`class_attendance`**

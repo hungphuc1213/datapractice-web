@@ -1,4 +1,4 @@
-# Running total
+# Running Total of Revenue
 
 > Topic: **Loops** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

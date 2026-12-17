@@ -1,10 +1,12 @@
 # RFM Scores With qcut
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. CRM scores every customer with orders on Recency, Frequency and Monetary value.
+
+This problem only uses the `orders` table.
 
 ## Data
 

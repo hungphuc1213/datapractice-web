@@ -18,9 +18,9 @@ export const VERDICT_LABEL: Record<Verdict, string> = {
 
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
 
-export const TYPE_LABEL = { sql: "SQL", python: "Python", excel: "Excel", git: "Git" } as const;
+export const TYPE_LABEL = { sql: "SQL", python: "Python", excel: "Excel", git: "Git", pbi: "Power BI" } as const;
 
-export const DIALECT_LABEL = { sql: "PostgreSQL 16", python: "Python 3.12", excel: "Excel", git: "Git" } as const;
+export const DIALECT_LABEL = { sql: "PostgreSQL 16", python: "Python 3.12", excel: "Excel", git: "Git", pbi: "DAX / Power Query" } as const;
 
 export function initials(name: string, email: string): string {
   const source = name.trim() || email;

@@ -1,4 +1,4 @@
-# Free shipping?
+# Free Shipping Eligibility
 
 > Topic: **Conditions & Logic** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

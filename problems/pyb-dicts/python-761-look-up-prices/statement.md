@@ -1,4 +1,4 @@
-# Look up prices
+# Look Up Prices
 
 > Topic: **Dictionaries & Sets** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

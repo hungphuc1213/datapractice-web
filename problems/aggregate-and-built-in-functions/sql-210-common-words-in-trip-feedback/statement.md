@@ -1,6 +1,6 @@
-# Common Words in Trip Feedback
+# Most Frequent Words in Trip Feedback
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

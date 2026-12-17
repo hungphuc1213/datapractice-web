@@ -42,45 +42,45 @@ questions:
 - prompt: 'A CEO asks "Is this difference real or noise?" The best prepared answer:'
   prompt_vi: 'CEO hỏi "Khác biệt này là thật hay nhiễu?" Câu trả lời đã chuẩn bị tốt nhất:'
   options:
-  - '"Trust me."'
+  - '"Trust me, I have been looking at this data for weeks."'
   - '"It held for 6 weeks on 40k users each; a test shows it is very unlikely to be chance."'
-  - '"Maybe."'
-  - '"Data is always noisy."'
+  - '"Maybe; it is hard to say with data like this."'
+  - '"Data is always noisy, so we can never be sure."'
   options_vi:
-  - '"Hãy tin tôi."'
+  - '"Anh/chị cứ tin em, em đã xem dữ liệu này nhiều tuần."'
   - '"Nó duy trì trong 6 tuần trên 40 nghìn người dùng mỗi nhóm; kiểm định cho thấy rất khó là do ngẫu nhiên."'
-  - '"Có thể."'
-  - '"Dữ liệu lúc nào cũng nhiễu."'
+  - '"Có thể; với dữ liệu như vậy thì khó nói."'
+  - '"Dữ liệu luôn có nhiễu nên không bao giờ chắc được."'
   answer: 1
   explanation: 'The correct answer is: "It held for 6 weeks on 40k users each; a test shows it is very unlikely to be chance.".'
   explanation_vi: 'Đáp án đúng: "Nó duy trì trong 6 tuần trên 40 nghìn người dùng mỗi nhóm; kiểm định cho thấy rất khó là do ngẫu nhiên.".'
 - prompt: 'A one-chart message in a chat should have:'
   prompt_vi: 'Thông điệp một biểu đồ trong chat nên có:'
   options:
-  - No title
+  - No title, so the chart speaks for itself
   - A message title and one highlighted point
-  - 10 series
-  - A legend only
+  - Ten series, so every product is represented
+  - Only a legend, so readers can find each line
   options_vi:
-  - Không tiêu đề
+  - Không có tiêu đề để biểu đồ tự nói
   - Tiêu đề thông điệp và một điểm được làm nổi bật
-  - 10 chuỗi dữ liệu
-  - Chỉ chú giải
+  - Mười chuỗi dữ liệu để sản phẩm nào cũng có mặt
+  - Chỉ có chú thích để người đọc tìm từng đường
   answer: 1
   explanation: 'The correct answer is: A message title and one highlighted point.'
   explanation_vi: 'Đáp án đúng: Tiêu đề thông điệp và một điểm được làm nổi bật.'
 - prompt: 'During a live presentation you should:'
   prompt_vi: 'Khi trình bày trực tiếp bạn nên:'
   options:
-  - Read every slide
+  - Read every slide word by word so nothing is missed
   - Open with the big idea and pause after the key chart
-  - Show all 40 charts
-  - Skip the recommendation
+  - Show all 40 charts to prove the work was thorough
+  - Skip the recommendation if time runs short
   options_vi:
-  - Đọc từng slide
+  - Đọc từng chữ trên mọi slide để không sót gì
   - Mở đầu bằng big idea và dừng lại sau biểu đồ quan trọng
-  - Chiếu cả 40 biểu đồ
-  - Bỏ qua đề xuất
+  - Chiếu cả 40 biểu đồ để chứng minh làm kỹ
+  - Bỏ phần khuyến nghị nếu hết giờ
   answer: 1
   explanation: 'The correct answer is: Open with the big idea and pause after the key chart.'
   explanation_vi: 'Đáp án đúng: Mở đầu bằng big idea và dừng lại sau biểu đồ quan trọng.'

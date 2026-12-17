@@ -1,0 +1,43 @@
+slug: sql-562-new-vs-returning-revenue
+title: New vs Returning Revenue
+title_vi: Doanh thu khách mới và khách quay lại
+type: sql
+difficulty: hard
+tags:
+- window-function
+- filter
+- cohort
+- case-study
+dialect: postgres
+timeout_s: 5
+tables:
+  customers:
+    customer_id: INTEGER
+    city: TEXT
+    signup_date: DATE
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+    status: TEXT
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

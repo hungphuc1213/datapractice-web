@@ -1,4 +1,4 @@
-# Số bị lưu dưới dạng chữ
+# Chuyển số bị lưu dạng text
 
 > Chủ đề: **Python cơ bản: biến, kiểu dữ liệu & toán tử** · Độ khó: **dễ** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

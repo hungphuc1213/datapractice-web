@@ -1,10 +1,12 @@
 # Monthly Cohort Retention Matrix
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. Growth wants a cohort table: customers grouped by the month of their **first order**, and the share still ordering in later months.
+
+This problem only uses the tables `orders`, `customers`.
 
 ## Data
 

@@ -83,7 +83,7 @@ export function AccessGateDialog({
                 {t("gate.later")}
               </button>
             ) : (
-              <Link href="/courses" className="rounded-xl px-4 py-2 text-sm font-medium text-stone-500 hover:bg-stone-100">
+              <Link href="/" className="rounded-xl px-4 py-2 text-sm font-medium text-stone-500 hover:bg-stone-100">
                 {t("login.back")}
               </Link>
             )}

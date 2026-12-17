@@ -338,7 +338,7 @@ const GIT_VI: Record<string, string> = {
   values: "Trạng thái repository khác với mong đợi. So sánh kết quả của bạn với trạng thái mong đợi của Test case 1.",
 };
 
-export type HintFlavor = "sql" | "python" | "excel" | "pyfunc" | "git";
+export type HintFlavor = "sql" | "python" | "excel" | "pyfunc" | "git" | "pbi"; // pbi never gets a diagnosis (no visible test)
 
 export function renderHint(hint: DiagnosisHint, lang: Lang, problemType: HintFlavor): string {
   const variant = (lang === "vi" ? VI : EN)[hint.code];

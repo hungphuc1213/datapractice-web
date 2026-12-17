@@ -1,4 +1,4 @@
-# Nhập môn pandas
+# pandas cơ bản: chọn, lọc & sắp xếp
 
 pandas là thư viện Python mà analyst dùng để làm việc với bảng. **DataFrame** là một bảng (dòng × cột có tên); **Series** là một cột. Trong mọi bài của khóa này bạn viết hàm `solve(...)` nhận mỗi bảng đầu vào là một DataFrame và **trả về một DataFrame**. Checker so sánh các cột và giá trị bạn trả về với kết quả mong đợi.
 

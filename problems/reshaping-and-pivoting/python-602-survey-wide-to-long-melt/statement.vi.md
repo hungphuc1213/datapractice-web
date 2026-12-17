@@ -1,10 +1,12 @@
-# Đưa khảo sát từ dạng rộng sang dạng dài (melt)
+# Chuyển khảo sát từ dạng wide sang long (melt)
 
-> Chủ đề: **Pivot table & xoay chiều dữ liệu** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Pivot table & đổi cấu trúc bảng** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **FitTrack**, một chuỗi phòng tập (hư cấu) ở TP.HCM. `class_attendance` ở dạng **dài** (mỗi hội viên, chi nhánh, lớp và tuần một dòng) còn `member_survey` ở dạng **rộng** (mỗi câu hỏi khảo sát một cột). Công cụ BI cần mỗi hội viên và câu hỏi một dòng thay vì mỗi câu hỏi một cột.
+
+Bài này chỉ dùng bảng `member_survey`.
 
 ## Dữ liệu
 

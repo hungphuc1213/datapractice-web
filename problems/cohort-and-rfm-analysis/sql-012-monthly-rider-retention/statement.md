@@ -1,4 +1,4 @@
-# Monthly Rider Cohort Retention
+# Monthly Cohort Retention of Riders
 
 > Topic: **Cohort & RFM Analysis** · Difficulty: **hard** · Dialect: **PostgreSQL**
 

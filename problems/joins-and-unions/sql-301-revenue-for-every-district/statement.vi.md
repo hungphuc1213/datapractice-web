@@ -1,6 +1,6 @@
-# Doanh thu của mọi quận
+# Doanh thu của mọi quận (kể cả quận chưa có doanh thu)
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

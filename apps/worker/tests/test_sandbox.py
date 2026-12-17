@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 from typing import Any
 
@@ -136,7 +137,12 @@ def test_outcomes(
     result = DockerSandbox(client).run("sql", *dirs, lim)
     assert (result.status, result.error, result.result_path is not None) == (status, error, has_result)
     container = client.created[0]
-    assert container.removed  # never leave a container behind
+    # Never leave a container behind (removed in the background, right after the result is read).
+    for _ in range(200):
+        if container.removed:
+            break
+        time.sleep(0.01)
+    assert container.removed
     assert container.wait_timeout == lim.timeout_s + lim.overhead_s
     assert container.killed == (scenario == "hang")
     if scenario == "ok":

@@ -1,6 +1,6 @@
-# Signed Indie Artists Monthly Report
+# Monthly Report for Signed Indie Artists
 
-> Topic: **Master Window Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

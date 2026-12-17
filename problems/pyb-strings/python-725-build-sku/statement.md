@@ -1,4 +1,4 @@
-# Build SKUs
+# Build SKU Codes
 
 > Topic: **Working with Strings** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

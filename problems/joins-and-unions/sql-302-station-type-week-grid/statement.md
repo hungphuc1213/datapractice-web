@@ -1,6 +1,6 @@
-# Station Type x Week Revenue Grid
+# Weekly Revenue by Station Type (Pivot)
 
-> Topic: **Joins & Unions** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **Combining Tables: JOIN & UNION** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,0 +1,6 @@
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+All Categories =
+CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )
+
+Category Share = DIVIDE ( [Total Revenue], [All Categories] )

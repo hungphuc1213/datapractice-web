@@ -8,7 +8,7 @@ Learner:  GET  /api/payments/config                      plans + the center's ba
           (new orders and reported transfers: bell notification + email to the admins, decision 2026-12-03)
           POST /api/payments/orders/{code}/cancel
 Admin:    GET  /api/admin/payments?status=open|all
-          POST /api/admin/payments/{code}/confirm        money arrived -> Premium extended
+          POST /api/admin/payments/{code}/confirm        money arrived -> Premium extended, learner emailed
           POST /api/admin/payments/{code}/reject
 """
 
@@ -152,11 +152,25 @@ async def admin_list(
 
 @router.post("/admin/payments/{code}/confirm", response_model=AdminOrderOut)
 async def admin_confirm(
-    code: str, body: DecisionIn, admin: AdminUser, session: SessionDep, settings: SettingsDep, tasks: BackgroundTasks
+    code: str,
+    body: DecisionIn,
+    admin: AdminUser,
+    session: SessionDep,
+    settings: SettingsDep,
+    tasks: BackgroundTasks,
+    mailer: MailerDep,
 ) -> AdminOrderOut:
     order, user = await payments.admin_order(session, code)
     await payments.confirm(session, order, user, admin, body.note)
     _sheet(tasks, settings, "paid", order, user)
+    # Besides the bell notification, the learner gets an email (account email + the order's contact email).
+    # Sent after the response; an SMTP failure is only logged.
+    tasks.add_task(
+        payments.email_admins,
+        mailer,
+        payments.learner_recipients(order, user),
+        *payments.premium_activated_email(order, user, settings.public_base_url),
+    )
     return _admin_out(order, user, settings)
 
 

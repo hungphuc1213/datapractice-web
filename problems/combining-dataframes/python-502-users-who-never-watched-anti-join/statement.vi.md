@@ -1,10 +1,12 @@
 # Người dùng chưa từng xem (anti-join)
 
-> Chủ đề: **Nối bảng: merge, join & concat** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Kết hợp bảng: merge, join & concat** · Độ khó: **dễ** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **CineVerse**, một dịch vụ xem phim trực tuyến (hư cấu) ở Đông Nam Á. `users` là thuê bao, `titles` là danh mục nội dung, `watch_sessions` có mỗi phiên xem một dòng và `ratings` chứa đánh giá sao. Marketing vòng đời muốn danh sách thuê bao chưa có phiên xem nào.
+
+Bài này chỉ dùng các bảng `users`, `watch_sessions`.
 
 ## Dữ liệu
 

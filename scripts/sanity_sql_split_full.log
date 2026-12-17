@@ -1,0 +1,34 @@
+=== 1/2 Course, topic, quiz documents + pricing strings ===
+OK: 22 documents created or replaced, 3 pricing sections patched (transaction NhDSnJjN8bxWf0qFSOYMZn)
+[{"_id":"course-sql","title":"SQL Fundamentals","titleVi":"SQL Fundamentals"},{"_id":"course-sqli","title":"Intermediate SQL","titleVi":"Intermediate SQL"}]
+=== 2/2 Deploy the Studio ===
+- Checking project info
+✓ Checking project info
+- Clean output folder
+✓ Clean output folder (7ms)
+- Build Sanity Studio
+✓ Build Sanity Studio (20548ms)
+- Extracting manifest
+✓ Extracted manifest (7583ms)
+↳ Read manifest from D:\Web - Practice SQL\apps\studio\dist\static\create-manifest.json (last modified: 2026-12-17T01:50:46.516Z)
+✓ Deployed 1/1 schemas
+↳ List deployed schemas with: sanity schema list
+- Verifying local content
+✓ Verifying local content
+- Deploying to sanity.studio
+✓ Deploying to sanity.studio
+
+Success! Studio deployed to https://lydata.sanity.studio/
+
+Add appId: 'lqhmiq120kewnattm3tnhlne'
+to the `deployment` section in sanity.cli.js or sanity.cli.ts
+to avoid prompting for application id on next deploy.
+
+Example:
+export default defineCliConfig({
+  //…
+  deployment: {
+    appId: 'lqhmiq120kewnattm3tnhlne',
+  },
+  //…
+})

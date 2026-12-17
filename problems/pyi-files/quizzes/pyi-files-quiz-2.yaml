@@ -63,10 +63,10 @@ questions:
 - prompt: '`o[''voucher''][''code'']` fails when voucher is null. The safe version is:'
   prompt_vi: '`o[''voucher''][''code'']` lỗi khi voucher là null. Cách an toàn là:'
   options: &id002
-  - o['voucher'].get('code')
+  - o['voucher'].get('code'), trả về None khi thiếu
   - o['voucher']['code'] if o['voucher'] else None
-  - str(o['voucher'])
-  - o.get('code')
+  - str(o['voucher'])['code'], đổi null sang chữ trước
+  - o.get('code'), vì get() tìm luôn trong dict lồng
   options_vi: *id002
   answer: 1
   explanation: Check the optional object before reaching inside it.

@@ -32,7 +32,7 @@ import type {
   QuizAnswer,
   QuizAttemptResult,
   ProblemTimer, Enrollments, EnrollResult, TutorState, TutorReply,
-  PaymentConfig, PaymentOrder, AdminPaymentOrder, PlanAudience, PlanMonths, BuyerInfo, Certificate, CertificateVerify } from "./models";
+  PaymentConfig, PaymentOrder, AdminPaymentOrder, AdminAnalytics, AnalyticsPeriod, PlanAudience, PlanMonths, BuyerInfo, Certificate, CertificateVerify } from "./models";
 
 import { storedLang } from "../lang";
 
@@ -147,6 +147,8 @@ export const api = {
   myOrders: () => request<PaymentOrder[]>("GET", "/payments/orders"),
   markTransferred: (code: string) => request<PaymentOrder>("POST", `/payments/orders/${encodeURIComponent(code)}/transferred`),
   cancelOrder: (code: string) => request<PaymentOrder>("POST", `/payments/orders/${encodeURIComponent(code)}/cancel`),
+  adminAnalytics: (period: AnalyticsPeriod, tz: string, lang: string) =>
+    request<AdminAnalytics>("GET", "/admin/analytics", undefined, { period, tz, lang }),
   adminPayments: (status: "open" | "all") => request<AdminPaymentOrder[]>("GET", "/admin/payments", undefined, { status }),
   adminConfirmPayment: (code: string, note?: string) =>
     request<AdminPaymentOrder>("POST", `/admin/payments/${encodeURIComponent(code)}/confirm`, { note: note || null }),
@@ -180,7 +182,8 @@ export const api = {
   submit: (problemSlug: string, code: string, mode: SubmissionMode) =>
     request<SubmissionAccepted>("POST", "/submissions", { problem_slug: problemSlug, code, mode }),
   activity: (query: { from: string; to: string; tz: string }) => request<Activity>("GET", "/me/activity", undefined, query),
-  submission: (id: string) => request<Submission>("GET", `/submissions/${encodeURIComponent(id)}`),
+  submission: (id: string, waitMs = 0) =>
+    request<Submission>("GET", `/submissions/${encodeURIComponent(id)}`, undefined, waitMs ? { wait_ms: waitMs } : undefined),
   submissions: (query?: { problem_slug?: string; mode?: SubmissionMode; before?: string; limit?: number }) =>
     request<SubmissionListItem[]>("GET", "/submissions", undefined, query),
 
@@ -222,23 +225,24 @@ export function timerBeacon(slug: string, elapsedMs: number): void {
   }
 }
 
-/** Poll a submission until it is done/failed (or `timeoutMs` passes). */
+/** Wait for a submission to be done/failed (or `timeoutMs` passes). Speed (2026-12-16): long polling, the
+ * API holds each request until grading ends (at most LONG_POLL_MS), so the result shows ~0.1 s after it is
+ * ready instead of on the next one-second poll. `firstDelayMs` is kept for callers; it is no longer waited. */
+const LONG_POLL_MS = 8000;
 export async function waitForSubmission(
   id: string,
   firstDelayMs: number,
   onUpdate?: (s: Submission) => void,
   timeoutMs = 90_000,
 ): Promise<Submission> {
+  void firstDelayMs;
   const started = Date.now();
-  let delay = firstDelayMs || 1000;
   for (;;) {
-    await new Promise((r) => setTimeout(r, delay));
-    const sub = await api.submission(id);
+    const sub = await api.submission(id, LONG_POLL_MS);
     onUpdate?.(sub);
     if (sub.status === "done" || sub.status === "failed") return sub;
     if (Date.now() - started > timeoutMs) {
       throw new ApiError(504, "grading_timeout", "Grading is taking too long. Check Submissions later.");
     }
-    delay = Math.min(sub.poll_after_ms ?? delay, 3000);
   }
 }

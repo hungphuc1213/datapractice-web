@@ -1,0 +1,8 @@
+-- Bug: ALL on the region instead of the city
+-- Bug (vi): ALL trên region thay vì city
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+Revenue =
+CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )
+
+City % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )

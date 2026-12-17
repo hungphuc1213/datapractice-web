@@ -76,6 +76,9 @@ services:
       GOOGLE_SHEET_WEBHOOK_URL: ${GOOGLE_SHEET_WEBHOOK_URL:-}
       GOOGLE_SHEET_SECRET: ${GOOGLE_SHEET_SECRET:-}
       ADMIN_NOTIFY_EMAILS: ${ADMIN_NOTIFY_EMAILS:-}
+      CONTENT_SOURCE: ${CONTENT_SOURCE:-git}            # "sanity": lesson/quiz texts from Sanity (architecture §12)
+      SANITY_READ_TOKEN: ${SANITY_READ_TOKEN:-}
+      SANITY_WEBHOOK_SECRET: ${SANITY_WEBHOOK_SECRET:-}
     volumes:
       - ./build/practice-public:/public:ro   # visible data only; hidden tests are never mounted here
     restart: unless-stopped

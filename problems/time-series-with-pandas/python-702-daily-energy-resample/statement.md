@@ -1,10 +1,12 @@
-# Daily Energy With resample
+# Daily Energy Delivered (resample)
 
-> Topic: **Working with Dates & Time Series** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Dates & Time Series** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **VoltCharge**, a (fictional) electric-vehicle charging network in Vietnam. `charging_sessions` has one row per charging session and `stations` describes the stations. Finance wants total energy delivered per calendar day, including days with no session.
+
+This problem only uses the `charging_sessions` table.
 
 ## Data
 

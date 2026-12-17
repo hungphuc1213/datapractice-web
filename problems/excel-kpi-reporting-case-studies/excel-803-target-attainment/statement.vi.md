@@ -1,4 +1,4 @@
-# Mức hoàn thành chỉ tiêu theo cửa hàng
+# Tỷ lệ hoàn thành chỉ tiêu theo cửa hàng
 
 > Chủ đề: **Báo cáo KPI & tình huống kinh doanh** · Độ khó: **dễ** · Công cụ: **Excel (công thức)**
 

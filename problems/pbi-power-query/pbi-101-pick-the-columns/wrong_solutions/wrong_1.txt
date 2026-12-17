@@ -1,0 +1,19 @@
+{
+  "bug": "status column missing",
+  "bug_vi": "Thiếu cột status",
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_raw"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "order_date",
+        "customer_id",
+        "quantity"
+      ]
+    }
+  ]
+}

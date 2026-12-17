@@ -43,6 +43,12 @@ export function QuestionTab({
         </section>
       )}
 
+      {problem.type === "pbi" && (
+        <section className="rounded-xl border border-teal-200 bg-teal-50/60 p-4 text-sm text-stone-700">
+          <Markdown>{t(problem.checker_public?.pbi?.mode === "pq" ? "q.pqHow" : "q.daxHow")}</Markdown>
+        </section>
+      )}
+
       {problem.type === "git" && (
         <section className="rounded-xl border border-orange-200 bg-orange-50/60 p-4 text-sm text-stone-700">
           <Markdown>{t("q.gitHow")}</Markdown>

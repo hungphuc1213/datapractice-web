@@ -27,14 +27,14 @@ questions:
   prompt_vi: Hôm qua số đơn giảm 20%, chỉ ở app phiên bản 5.3, và chỉ thiếu sự kiện `checkout_viewed`. Nên kiểm tra gì đầu tiên?
   options:
   - A tracking or pipeline issue in version 5.3 before treating it as a business drop
-  - A marketing campaign ending
-  - Seasonality
-  - A competitor's promotion
+  - A marketing campaign that ended the day before the drop
+  - Seasonality, since the same drop happened a year ago
+  - A competitor's promotion that pulled customers away
   options_vi:
   - Lỗi tracking hoặc pipeline ở phiên bản 5.3, trước khi coi đây là sụt giảm kinh doanh
-  - Một chiến dịch marketing vừa kết thúc
-  - Tính mùa vụ
-  - Khuyến mãi của đối thủ
+  - Một chiến dịch marketing vừa kết thúc ngày hôm trước
+  - Tính mùa vụ, vì năm ngoái cũng giảm như vậy
+  - Khuyến mãi của đối thủ kéo khách đi
   answer: 0
   explanation: A drop limited to one version and one missing event points to data collection, not customers.
   explanation_vi: Sụt giảm chỉ ở một phiên bản và thiếu đúng một sự kiện cho thấy vấn đề nằm ở khâu thu thập dữ liệu, không phải ở khách hàng.
@@ -42,14 +42,14 @@ questions:
   prompt_vi: Ba dòng đứng đầu khi drill-down là "Android", "khu vực miền Nam" và "app phiên bản 5.3". Cần kiểm tra gì trước khi báo cáo ba nguyên nhân?
   options:
   - Whether they are the same problem seen through different dimensions
-  - Which one starts with the letter A
-  - Whether to report only the largest
-  - Nothing, report all three
+  - Which of the three has the largest drop in absolute numbers
+  - Whether to report only the largest one to keep the message short
+  - 'Nothing: three dimensions mean three independent causes to report'
   options_vi:
   - Chúng có phải cùng một vấn đề nhìn qua các chiều khác nhau không
-  - Dòng nào bắt đầu bằng chữ A
-  - Có nên chỉ báo cáo dòng lớn nhất không
-  - Không cần, báo cáo cả ba
+  - Trong ba cái, cái nào giảm nhiều nhất về số tuyệt đối
+  - Có nên chỉ báo cáo cái lớn nhất cho ngắn gọn không
+  - 'Không cần: ba chiều nghĩa là ba nguyên nhân độc lập cần báo cáo'
   answer: 0
   explanation: If most Southern users are on Android 5.3, it is one root cause, not three.
   explanation_vi: Nếu phần lớn người dùng miền Nam dùng Android 5.3, đó là một nguyên nhân gốc, không phải ba.
@@ -57,15 +57,14 @@ questions:
   prompt_vi: Tin nhắn nào gửi quản lý theo đúng cấu trúc "chuyện gì, vì sao, làm gì tiếp"?
   options:
   - June revenue fell 8% vs May (−210M). Fewer orders from Android users in the South after the 5.3 payment bug explain −300M; higher AOV offset +90M. The fix shipped on 20 June; we expect recovery in July.
-  - Revenue is down. Please see the attached 15 charts.
-  - Revenue fell, probably because of the market.
-  - We should improve conversion.
+  - Revenue is down 8% this month. Please see the 15 attached charts by region, platform, product and app version for the details of what happened.
+  - June revenue fell 8% vs May, probably because of the market. We will keep monitoring the numbers and come back if the situation changes in July.
+  - We should improve conversion on Android in the South. Please approve two more engineers so we can start on the checkout redesign next sprint.
   options_vi:
-  - Doanh thu tháng 6 giảm 8% so với tháng 5 (−210 triệu). Số đơn từ người dùng Android miền Nam giảm sau lỗi thanh toán của bản 5.3, làm mất 300 triệu; AOV tăng bù lại 90 triệu. Bản sửa đã phát hành ngày
-    20/6; dự kiến phục hồi trong tháng 7.
-  - Doanh thu giảm. Anh xem giúp em 15 biểu đồ đính kèm.
-  - Doanh thu giảm, chắc do thị trường.
-  - Chúng ta nên cải thiện conversion.
+  - Doanh thu tháng 6 giảm 8% so với tháng 5 (−210 triệu). Số đơn từ người dùng Android miền Nam giảm sau lỗi thanh toán của bản 5.3, làm mất 300 triệu; AOV tăng bù lại 90 triệu. Bản sửa đã phát hành ngày 20/6; dự kiến phục hồi trong tháng 7.
+  - Doanh thu tháng này giảm 8%. Vui lòng xem 15 biểu đồ đính kèm theo vùng, nền tảng, sản phẩm và phiên bản app để biết chi tiết chuyện gì đã xảy ra.
+  - Doanh thu tháng 6 giảm 8% so với tháng 5, có lẽ do thị trường. Chúng tôi sẽ tiếp tục theo dõi và báo lại nếu tình hình tháng 7 thay đổi.
+  - Chúng ta nên cải thiện conversion trên Android ở miền Nam. Mong anh/chị duyệt thêm hai kỹ sư để bắt đầu làm lại trang thanh toán từ sprint sau.
   answer: 0
   explanation: It quantifies what happened, names the main driver with numbers, and gives an action with an expected outcome.
   explanation_vi: Tin nhắn định lượng chuyện đã xảy ra, nêu nguyên nhân chính kèm con số, và đưa ra hành động cùng kết quả kỳ vọng.

@@ -1,6 +1,6 @@
-# Tổng lượt nghe lũy kế theo nghệ sĩ
+# Lượt nghe lũy kế theo nghệ sĩ
 
-> Chủ đề: **Window Function chuyên sâu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Window function** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

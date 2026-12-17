@@ -6,15 +6,15 @@ questions:
 - prompt: 'A bar chart of 12 months uses 12 different colours, and the tagline is about March missing KPI. Best fix:'
   prompt_vi: 'Biểu đồ cột 12 tháng dùng 12 màu khác nhau, tagline nói về tháng 3 không đạt KPI. Cách sửa tốt nhất:'
   options:
-  - Keep 12 colours, add a legend
+  - Keep the 12 colours and add a legend for the months
   - All bars grey, March in the accent colour with a label
-  - Make March bar 3D
-  - Use a rainbow gradient
+  - Make the March bar 3D so it stands out
+  - Use a rainbow gradient from January to December
   options_vi:
-  - Giữ 12 màu, thêm chú giải
+  - Giữ 12 màu và thêm chú thích cho các tháng
   - Tất cả cột màu xám, tháng 3 màu nhấn kèm nhãn
-  - Cho cột tháng 3 dạng 3D
-  - Dùng gradient cầu vồng
+  - Làm cột tháng 3 dạng 3D cho nổi bật
+  - Dùng dải màu cầu vồng từ tháng 1 đến tháng 12
   answer: 1
   explanation: Highlight only what the tagline talks about.
   explanation_vi: Chỉ làm nổi bật điều tagline nói tới.
@@ -36,15 +36,15 @@ questions:
 - prompt: A KPI table colours 'profit growth +12%' in red. Problem?
   prompt_vi: Bảng KPI tô màu đỏ cho 'lợi nhuận tăng +12%'. Vấn đề là gì?
   options:
-  - None
+  - None, red simply draws attention to the key number
   - Red conventionally means bad; it contradicts the meaning
-  - Red is too light
-  - Should be bold
+  - Red is too light to read on a white background
+  - The number should be bold rather than coloured
   options_vi:
-  - Không có
+  - Không sao, màu đỏ chỉ để gây chú ý vào số chính
   - Đỏ theo quy ước nghĩa là xấu; mâu thuẫn với ý nghĩa
-  - Đỏ quá nhạt
-  - Nên in đậm
+  - Màu đỏ quá nhạt để đọc trên nền trắng
+  - Con số nên in đậm thay vì tô màu
   answer: 1
   explanation: 'Respect colour meanings: green/neutral for good, red for bad.'
   explanation_vi: 'Tôn trọng ý nghĩa màu: xanh/trung tính cho tốt, đỏ cho xấu.'
@@ -67,14 +67,14 @@ questions:
   prompt_vi: 'Biểu đồ đường có 9 dòng sản phẩm với 9 màu pastel gần giống nhau. Cách sửa tốt nhất:'
   options:
   - Highlight the 1–2 lines that matter, grey out the rest, label directly
-  - Add 9 more colours
-  - Use thicker lines for all
-  - Switch to a pie
+  - Add 9 more distinct colours so every line differs
+  - Use thicker lines for all nine products
+  - Switch to a pie chart of the latest month
   options_vi:
   - Nhấn 1–2 đường quan trọng, làm xám phần còn lại, gắn nhãn trực tiếp
-  - Thêm 9 màu nữa
-  - Làm dày tất cả các đường
-  - Đổi sang pie
+  - Thêm 9 màu khác biệt để đường nào cũng khác nhau
+  - Làm dày cả chín đường sản phẩm
+  - Đổi sang biểu đồ tròn của tháng gần nhất
   answer: 0
   explanation: Too many similar colours cannot be told apart; focus and label.
   explanation_vi: Quá nhiều màu giống nhau không phân biệt được; hãy tập trung và gắn nhãn.

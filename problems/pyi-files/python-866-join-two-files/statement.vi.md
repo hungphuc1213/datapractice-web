@@ -1,6 +1,6 @@
-# Ghép hai file
+# Ghép dữ liệu hai file
 
-> Chủ đề: **File: CSV & JSON** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Làm việc với file CSV & JSON** · Độ khó: **khó** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

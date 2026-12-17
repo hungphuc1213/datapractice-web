@@ -1,4 +1,4 @@
-# Bắt đúng loại lỗi
+# Bắt đúng loại exception
 
 > Chủ đề: **Lỗi & kiểm tra dữ liệu** · Độ khó: **trung bình** · Dạng bài: **Sửa lỗi** · Ngôn ngữ: **Python**
 

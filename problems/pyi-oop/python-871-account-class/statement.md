@@ -1,4 +1,4 @@
-# An Account class
+# Build an Account Class
 
 > Topic: **Classes & Objects** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

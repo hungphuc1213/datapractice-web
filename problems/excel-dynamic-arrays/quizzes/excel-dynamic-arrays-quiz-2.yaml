@@ -54,15 +54,15 @@ questions:
 - prompt: What is the main benefit of LET?
   prompt_vi: Lợi ích chính của LET là gì?
   options:
-  - It makes formulas spill
+  - It makes any formula spill its result into the cells below
   - It names an intermediate result so it is written and computed once
-  - It replaces FILTER
-  - 'It fixes #SPILL! errors'
+  - It replaces FILTER and SORT with a single shorter function
+  - 'It fixes #SPILL! errors by clearing the blocked cells'
   options_vi:
-  - Nó làm công thức tràn
+  - Nó làm mọi công thức tràn kết quả xuống các ô bên dưới
   - Nó đặt tên cho kết quả trung gian để chỉ viết và tính một lần
-  - Nó thay thế FILTER
-  - 'Nó sửa lỗi #SPILL!'
+  - Nó thay FILTER và SORT bằng một hàm ngắn hơn
+  - 'Nó sửa lỗi #SPILL! bằng cách xóa các ô bị chắn'
   answer: 1
   explanation: LET shortens long formulas and avoids repeating the same sub-expression.
   explanation_vi: LET làm công thức dài ngắn lại và tránh lặp cùng một biểu thức con.

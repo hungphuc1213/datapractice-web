@@ -1,10 +1,12 @@
-# Visit Totals With Margins
+# Visit Pivot With Grand Totals (margins)
 
 > Topic: **Pivot Tables & Reshaping** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **FitTrack**, a (fictional) chain of fitness clubs in Ho Chi Minh City. `class_attendance` is in **long** format (one row per member, gym, class and week) and `member_survey` is in **wide** format (one column per survey question). The monthly report needs the gym × class matrix with a **Total** row and a **Total** column.
+
+This problem only uses the `class_attendance` table.
 
 ## Data
 

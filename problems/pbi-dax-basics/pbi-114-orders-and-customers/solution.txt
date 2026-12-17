@@ -1,0 +1,3 @@
+Total Orders = COUNTROWS ( fact_orders )
+
+Customers = DISTINCTCOUNT ( fact_orders[customer_id] )

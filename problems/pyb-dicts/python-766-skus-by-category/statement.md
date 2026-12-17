@@ -1,4 +1,4 @@
-# SKUs by category
+# SKUs by Category
 
 > Topic: **Dictionaries & Sets** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
 

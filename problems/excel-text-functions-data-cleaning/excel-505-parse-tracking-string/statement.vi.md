@@ -1,4 +1,4 @@
-# Tách chuỗi theo dõi
+# Tách chuỗi mã vận chuyển
 
 > Chủ đề: **Hàm văn bản & làm sạch dữ liệu** · Độ khó: **khó** · Công cụ: **Excel (công thức)**
 

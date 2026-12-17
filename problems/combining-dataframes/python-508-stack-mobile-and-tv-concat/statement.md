@@ -1,10 +1,12 @@
-# Stack Two Device Reports With concat
+# Combine Mobile and TV Reports (concat)
 
-> Topic: **Merge, Join & Concat** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Combining Tables: merge, join & concat** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **CineVerse**, a (fictional) video streaming service in Southeast Asia. `users` are subscribers, `titles` is the catalogue, `watch_sessions` has one row per viewing session and `ratings` holds star ratings. Two teams produce separate tables: one for Mobile sessions, one for TV sessions. Build one combined table.
+
+This problem only uses the `watch_sessions` table.
 
 ## Data
 

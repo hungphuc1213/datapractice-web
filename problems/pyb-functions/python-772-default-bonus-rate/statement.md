@@ -1,4 +1,4 @@
-# Default bonus rate
+# Default Bonus Rate
 
 > Topic: **Functions** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

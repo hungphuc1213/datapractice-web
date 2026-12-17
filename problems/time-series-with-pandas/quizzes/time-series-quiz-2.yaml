@@ -51,30 +51,30 @@ questions:
 - prompt: Cumulative kWh per vehicle comes out wrong. Most likely cause?
   prompt_vi: kWh lũy kế theo từng xe bị sai. Nguyên nhân có khả năng nhất?
   options:
-  - cumsum is buggy
+  - cumsum is buggy when kwh contains decimal values
   - rows were not sorted by vehicle and time before groupby.cumsum
-  - kwh has decimals
-  - missing reset_index
+  - kwh has decimals, so the running total loses precision
+  - reset_index() was not called before groupby.cumsum
   options_vi:
-  - cumsum bị lỗi
+  - cumsum bị lỗi khi kwh có số thập phân
   - chưa sắp theo xe và thời gian trước groupby.cumsum
-  - kwh có số lẻ
-  - thiếu reset_index
+  - kwh có số thập phân nên tổng lũy kế mất độ chính xác
+  - chưa gọi reset_index() trước groupby.cumsum
   answer: 1
   explanation: cumsum follows the current row order.
   explanation_vi: cumsum đi theo thứ tự dòng hiện tại.
 - prompt: 'Days since the previous visit of the same vehicle:'
   prompt_vi: 'Số ngày kể từ lần ghé trước của cùng một xe:'
   options:
-  - df.started_at.diff().dt.days
+  - df.started_at.diff().dt.days on the whole table
   - (df.started_at - df.groupby('vehicle').started_at.shift(1)).dt.days after sorting
-  - df.groupby('vehicle').started_at.max()
-  - df.started_at.dt.day
+  - df.groupby('vehicle').started_at.diff().dt.days without sorting
+  - df.groupby('vehicle').started_at.max() - started_at
   options_vi:
-  - df.started_at.diff().dt.days
+  - df.started_at.diff().dt.days trên cả bảng
   - (df.started_at - df.groupby('vehicle').started_at.shift(1)).dt.days sau khi sắp xếp
-  - df.groupby('vehicle').started_at.max()
-  - df.started_at.dt.day
+  - df.groupby('vehicle').started_at.diff().dt.days mà không sắp xếp
+  - df.groupby('vehicle').started_at.max() - started_at
   answer: 1
   explanation: A plain diff mixes different vehicles; groupby.shift restarts per vehicle.
   explanation_vi: diff thông thường trộn lẫn các xe; groupby.shift bắt đầu lại cho từng xe.

@@ -1,0 +1,36 @@
+slug: sql-545-daily-purchases-with-calendar
+title: Daily Purchases with a Calendar
+title_vi: Số đơn mua mỗi ngày với dãy ngày
+type: sql
+difficulty: medium
+tags:
+- generate-series
+- date-spine
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  events:
+    user_id: INTEGER
+    event_time: TIMESTAMP
+    event: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

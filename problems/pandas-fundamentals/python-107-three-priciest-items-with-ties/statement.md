@@ -1,10 +1,12 @@
-# The Three Priciest Items (With Ties)
+# Top 3 Most Expensive Items (With Ties)
 
-> Topic: **Introduction to pandas** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **pandas Basics: Select, Filter & Sort** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **BrewHaven**, a (fictional) chain of four coffee shops. The `menu_items` table is the menu and `orders` holds one row per ordered item. For a *premium picks* banner the team wants the 3 most expensive items. If other items cost exactly the same as the item in 3rd place, they go on the banner too.
+
+This problem only uses the `menu_items` table.
 
 ## Data
 

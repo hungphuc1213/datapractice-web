@@ -1,6 +1,6 @@
 # Top 2 Most-Streamed Tracks per Genre
 
-> Topic: **Master Window Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,4 +1,4 @@
-# First-response SLA report
+# First-Response SLA Report
 
 > Topic: **Dates, Times & Regular Expressions** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

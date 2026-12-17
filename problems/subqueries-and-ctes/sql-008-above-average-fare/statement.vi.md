@@ -1,4 +1,4 @@
-# Chuyến có cước trên trung bình
+# Chuyến có cước cao hơn mức trung bình
 
 > Chủ đề: **Subquery & CTE** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 

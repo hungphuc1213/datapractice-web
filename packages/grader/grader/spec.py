@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 VISIBLE_TEST_ID = "visible"
 
 IDENTIFIER_RE = re.compile(r"^[a-z_][a-z0-9_]*$")
-SLUG_RE = re.compile(r"^(sql|python|excel|git)-\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+SLUG_RE = re.compile(r"^(sql|python|excel|git|pbi)-\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOPIC_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TEST_ID_RE = re.compile(r"^[a-z0-9_]+$")
 _NUMERIC_RE = re.compile(r"^(?:NUMERIC|DECIMAL)\s*\(\s*(\d{1,4})\s*,\s*(\d{1,4})\s*\)$")
@@ -74,11 +74,14 @@ def canonical_type(raw: str) -> str:
 TablesSchema = dict[str, dict[str, str]]
 
 
-def validate_tables_schema(tables: TablesSchema) -> TablesSchema:
+def validate_tables_schema(tables: TablesSchema, allow_empty: bool = False) -> TablesSchema:
     """Validate `{table: {column: TYPE}}` and return it with canonical type names.
 
-    Shared by ProblemSpec and the sandbox CLI (which reads /job/tables.json).
+    Shared by ProblemSpec and the sandbox CLI (which reads /job/tables.json). `allow_empty`: pbi problems
+    have no input tables (the data is a dataset learners download), checked in ProblemSpec.
     """
+    if not tables and allow_empty:
+        return {}
     if not tables:
         raise ValueError("at least one table must be declared")
     out: TablesSchema = {}
@@ -104,6 +107,7 @@ class ProblemType(StrEnum):
     PYTHON = "python"
     EXCEL = "excel"
     GIT = "git"
+    PBI = "pbi"  # Power BI (decision 2026-12-16): DAX measures or Power Query steps, evaluated by the grader
 
 
 class Difficulty(StrEnum):
@@ -218,6 +222,65 @@ class GitSpec(_StrictModel):
         return self
 
 
+_PBI_COL_RE = re.compile(r"^'?[A-Za-z_][A-Za-z0-9_ ]*'?\[[^\]]+\]$")
+_PBI_REL_RE = re.compile(r"^([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)\s*->\s*([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)$")
+
+
+class PbiVisual(_StrictModel):
+    """The table visual a DAX problem is graded on: `rows` (group-by columns, `table[column]`), slicer `filters`
+    ({`table[column]`: [values]}) and `values` (names of the measures the learner must define)."""
+
+    rows: list[str] = Field(default_factory=list, max_length=4)
+    values: Annotated[list[str], Field(min_length=1, max_length=6)]
+    filters: dict[str, list[Any]] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _check(self) -> PbiVisual:
+        bad = [c for c in [*self.rows, *self.filters] if not _PBI_COL_RE.match(c)]
+        if bad:
+            raise ValueError(f"checker.pbi.visual columns must look like table[column]: {bad}")
+        if len({v.casefold() for v in self.values}) != len(self.values):
+            raise ValueError("checker.pbi.visual.values must be different measure names")
+        return self
+
+
+class PbiSpec(_StrictModel):
+    """`checker.pbi` of a Power BI problem (decision 2026-12-16: practised on the web, no Power BI Desktop).
+
+    mode "dax": the code defines measures / calculated columns (grader/dax.py); the result is the `visual`
+    evaluated on the star schema made of the problem tables, `relationships` ("fact.col -> dim.col", one-to-many,
+    single direction) and the marked `date_table` ("dim_date.date").
+    mode "pq": the code is a list of Power Query steps (JSON, grader/powerquery.py) applied to the problem tables;
+    the result is the table the last step returns.
+    """
+
+    mode: Literal["dax", "pq"]
+    relationships: list[str] = Field(default_factory=list)
+    date_table: str | None = None
+    visual: PbiVisual | None = None
+
+    @model_validator(mode="after")
+    def _check(self) -> PbiSpec:
+        bad = [r for r in self.relationships if not _PBI_REL_RE.match(r)]
+        if bad:
+            raise ValueError(f"checker.pbi.relationships must look like 'fact.col -> dim.col': {bad}")
+        if self.date_table is not None and not re.fullmatch(r"[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*", self.date_table):
+            raise ValueError("checker.pbi.date_table must look like 'dim_date.date'")
+        if self.mode == "dax" and self.visual is None:
+            raise ValueError("checker.pbi.visual is required in dax mode")
+        if self.mode == "pq" and (self.visual or self.relationships or self.date_table):
+            raise ValueError("pq mode uses no visual / relationships / date_table")
+        return self
+
+    def relationship_tuples(self) -> list[tuple[str, str, str, str]]:
+        out = []
+        for r in self.relationships:
+            m = _PBI_REL_RE.match(r)
+            assert m
+            out.append((m.group(1), m.group(2), m.group(3), m.group(4)))
+        return out
+
+
 class CheckerConfig(_StrictModel):
     order_matters: bool = False
     check_column_names: bool = True
@@ -228,6 +291,7 @@ class CheckerConfig(_StrictModel):
     target_cells: list[str] = Field(default_factory=list)  # excel only
     function: FunctionSpec | None = None  # python only: grade a plain function instead of solve(df)
     git: GitSpec | None = None  # git only: repository state checked after the learner's commands
+    pbi: PbiSpec | None = None  # pbi only: DAX visual or Power Query problem (grader/dax.py, grader/powerquery.py)
 
 
 class TestSpec(_StrictModel):
@@ -265,7 +329,8 @@ class TopicSpec(_StrictModel):
     # topics may have no problem (lesson + quizzes only).
     # "stats" (Statistics) holds python problems (python-9TN, T = topic position) + lessons and quizzes.
     # "git" (Git for Data Analysts, decision 2026-12-01) holds git problems + lessons and quizzes.
-    course: Literal["sql", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git"] = "sql"
+    # "pbi" (Power BI Fundamentals, decision 2026-12-16) holds pbi problems + lessons and quizzes.
+    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi"] = "sql"
     # Vietnamese UI (optional; the English text is shown when missing).
     title_vi: str | None = None
     description_vi: str | None = None
@@ -323,6 +388,22 @@ class ProblemSpec(_StrictModel):
         duplicates = sorted({i for i in ids if ids.count(i) > 1})
         if duplicates:
             raise ValueError(f"duplicate test ids: {duplicates}")
+        if (self.type is ProblemType.PBI) != (self.checker.pbi is not None):
+            raise ValueError("checker.pbi is required for pbi problems and only valid for them")
+        if self.type is ProblemType.PBI:
+            c, p = self.checker, self.checker.pbi
+            assert p is not None
+            if c.function is not None or c.git is not None or c.required_functions or c.target_cells:
+                raise ValueError("pbi problems only use checker.pbi (no function / git / excel options)")
+            names = {t.casefold() for t in self.tables}
+            for many, many_col, one, one_col in p.relationship_tuples():
+                for t, col in ((many, many_col), (one, one_col)):
+                    if t not in names or col not in self.tables.get(t, {}):
+                        raise ValueError(f"checker.pbi.relationships: {t}.{col} is not a declared column")
+            if p.date_table:
+                t, col = p.date_table.split(".")
+                if col not in self.tables.get(t, {}):
+                    raise ValueError(f"checker.pbi.date_table: {p.date_table} is not a declared column")
         # Public tests (decision 2026-11-18): 'visible' (Test 1) plus optional public samples whose
         # data, expected output and learner output are shown after a submit; at least one hidden test
         # (private data) stops answers hard-coded from the public expecteds. Public tests come first.

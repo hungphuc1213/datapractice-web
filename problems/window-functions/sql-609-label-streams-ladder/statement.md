@@ -1,6 +1,6 @@
-# Record Label Streams Ladder
+# Record Labels Ranked by Streams
 
-> Topic: **Master Window Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

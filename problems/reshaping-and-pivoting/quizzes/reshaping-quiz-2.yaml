@@ -6,15 +6,15 @@ questions:
 - prompt: Columns member_id, score_staff, score_clean → long format with aspect and score. Use…
   prompt_vi: Các cột member_id, score_staff, score_clean → dạng dài với aspect và score. Dùng…
   options:
-  - pivot
+  - pivot(index='member_id', columns='aspect', values='score')
   - melt(id_vars='member_id', var_name='aspect', value_name='score')
-  - stack only
-  - get_dummies
+  - stack() alone, which already names the columns aspect and score
+  - get_dummies(df, columns=['score_staff', 'score_clean'])
   options_vi:
-  - pivot
+  - pivot(index='member_id', columns='aspect', values='score')
   - melt(id_vars='member_id', var_name='aspect', value_name='score')
-  - chỉ stack
-  - get_dummies
+  - chỉ stack(), vì nó tự đặt tên cột aspect và score
+  - get_dummies(df, columns=['score_staff', 'score_clean'])
   answer: 1
   explanation: melt turns columns into rows (wide → long).
   explanation_vi: melt biến cột thành dòng (rộng → dài).

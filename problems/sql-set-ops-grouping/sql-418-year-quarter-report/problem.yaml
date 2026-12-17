@@ -1,0 +1,41 @@
+slug: sql-418-year-quarter-report
+title: Year and Quarter Report
+title_vi: Báo cáo theo năm và quý
+type: sql
+difficulty: hard
+tags:
+- rollup
+- grouping
+- scalar-subquery
+dialect: postgres
+timeout_s: 5
+tables:
+  sales:
+    sale_id: INTEGER
+    sale_date: DATE
+    customer_id: INTEGER
+    region: TEXT
+    channel: TEXT
+    category: TEXT
+    amount: INTEGER
+    returned: BOOLEAN
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

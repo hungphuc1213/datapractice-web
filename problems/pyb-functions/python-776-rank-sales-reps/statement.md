@@ -1,4 +1,4 @@
-# Rank sales reps
+# Rank Sales Reps
 
 > Topic: **Functions** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
 

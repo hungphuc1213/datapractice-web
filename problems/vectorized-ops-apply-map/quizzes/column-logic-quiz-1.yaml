@@ -21,15 +21,15 @@ questions:
 - prompt: Four fare tiers by price. The cleanest tool is…
   prompt_vi: Bốn hạng giá theo mức fare. Công cụ gọn nhất là…
   options:
-  - nested np.where
+  - three nested np.where calls, one per boundary
   - np.select(conditions, choices, default=…)
-  - a for loop
-  - map
+  - a for loop over the rows with if / elif
+  - df.fare.map({...}) with one entry per price
   options_vi:
-  - np.where lồng nhau
+  - ba lệnh np.where lồng nhau, mỗi lệnh một ngưỡng
   - np.select(conditions, choices, default=…)
-  - vòng lặp for
-  - map
+  - vòng for qua từng dòng với if / elif
+  - df.fare.map({...}) với mỗi giá một mục
   answer: 1
   explanation: np.select handles any number of ordered conditions, like CASE.
   explanation_vi: np.select xử lý nhiều điều kiện có thứ tự, giống CASE.
@@ -66,15 +66,15 @@ questions:
 - prompt: '`df.apply(f, axis=1)` passes to f…'
   prompt_vi: '`df.apply(f, axis=1)` truyền vào f…'
   options:
-  - one column at a time
+  - one column at a time, as a Series indexed by row labels
   - one row at a time (Series indexed by column names)
-  - the whole DataFrame
-  - one cell at a time
+  - the whole DataFrame once, so f must loop itself
+  - one cell at a time, like applymap
   options_vi:
-  - từng cột
+  - từng cột một, dạng Series có index là nhãn dòng
   - từng dòng (Series có index là tên cột)
-  - cả DataFrame
-  - từng ô
+  - cả DataFrame một lần, f phải tự lặp
+  - từng ô một, giống applymap
   answer: 1
   explanation: 'axis=1 = row-wise. It is a Python loop: use it when no vectorized tool fits.'
   explanation_vi: 'axis=1 = theo dòng. Đây là vòng lặp Python: chỉ dùng khi không có công cụ vectorized.'

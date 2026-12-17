@@ -1,4 +1,4 @@
-# Business Analysis Case Studies
+# Business Case Studies: EDA, Cohort & RFM
 
 This topic puts everything together on real analyst questions: summarising a metric, spotting outliers, correlations, cohort retention, RFM, funnels, channel quality, repeat purchase timing and a monthly business review. Each section is a reusable recipe.
 

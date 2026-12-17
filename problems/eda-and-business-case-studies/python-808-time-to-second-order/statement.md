@@ -1,10 +1,12 @@
 # Time to Second Order
 
-> Topic: **Business Analysis Case Studies** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Business Case Studies: EDA, Cohort & RFM** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **Bloomly**, a (fictional) online flower shop in Vietnam selling bouquets and a monthly subscription box. `customers` holds accounts, `orders` the purchases and `events` the website tracking. A key loyalty metric is how many days customers take to place a second order.
+
+This problem only uses the `orders` table.
 
 ## Data
 

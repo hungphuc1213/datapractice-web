@@ -80,7 +80,15 @@ function CellValue({ value, premium }: { value: Cell; premium?: boolean }) {
 }
 
 export default function StorePage() {
-  const { t, lang } = useI18n();
+  const { t, lang, faq } = useI18n();
+  // FAQ sửa trên Sanity (nếu có), không thì 7 câu mặc định trong code.
+  const faqItems = faq.length
+    ? faq.map((f, i) => ({
+        id: `sanity-${i}`,
+        q: (lang === "vi" ? f.questionVi || f.question : f.question || f.questionVi),
+        a: (lang === "vi" ? f.answerVi || f.answer : f.answer || f.answerVi),
+      }))
+    : FAQ.map((f) => ({ id: f.q, q: t(f.q), a: t(f.a) }));
   const user = useUser();
   const openGate = useGate();
   const [config, setConfig] = useState<PaymentConfig | null>(null);
@@ -232,7 +240,7 @@ export default function StorePage() {
 
           <div className="mt-5 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
             {!user?.has_premium && (
-              <Link href="/courses" className="rounded-xl border border-stone-300 px-6 py-3 text-center text-sm font-bold text-stone-700 hover:bg-stone-50">
+              <Link href="/" className="rounded-xl border border-stone-300 px-6 py-3 text-center text-sm font-bold text-stone-700 hover:bg-stone-50">
                 {user ? t("plans.keepFree") : t("store.startFree")}
               </Link>
             )}
@@ -377,11 +385,11 @@ export default function StorePage() {
               )}
             </aside>
             <div className="space-y-3">
-              {FAQ.map((f, i) => {
+              {faqItems.map((f, i) => {
                 const open = faqOpen === i;
                 return (
                   <div
-                    key={f.q}
+                    key={f.id}
                     className={clsx(
                       "overflow-hidden rounded-2xl border bg-white transition-all",
                       open
@@ -402,7 +410,7 @@ export default function StorePage() {
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className={clsx("flex-1 text-[15px] font-semibold", open ? "text-brand-800" : "text-stone-900")}>{t(f.q)}</span>
+                      <span className={clsx("flex-1 text-[15px] font-semibold", open ? "text-brand-800" : "text-stone-900")}>{f.q}</span>
                       <span
                         className={clsx(
                           "grid h-8 w-8 flex-none place-items-center rounded-full transition-colors",
@@ -413,7 +421,7 @@ export default function StorePage() {
                       </span>
                     </button>
                     {open && (
-                      <p className="border-t border-brand-100 bg-brand-50/40 px-5 py-4 pl-[4.25rem] text-sm leading-relaxed text-stone-700">{t(f.a)}</p>
+                      <p className="border-t border-brand-100 bg-brand-50/40 px-5 py-4 pl-[4.25rem] text-sm leading-relaxed text-stone-700">{f.a}</p>
                     )}
                   </div>
                 );

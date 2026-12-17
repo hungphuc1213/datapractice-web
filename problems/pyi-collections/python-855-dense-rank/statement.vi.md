@@ -1,6 +1,6 @@
-# Xếp hạng liền mạch (dense rank)
+# Xếp hạng dense rank
 
-> Chủ đề: **Bộ công cụ collections** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
+> Chủ đề: **Module collections** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 
 ## Đề bài
 

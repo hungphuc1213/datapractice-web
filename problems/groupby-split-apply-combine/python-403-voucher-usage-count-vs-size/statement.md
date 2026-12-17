@@ -1,10 +1,12 @@
-# Voucher Usage: count vs size
+# Voucher Usage Rate: count vs size
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. Marketing wants to know how often each category uses vouchers. `discount` is missing when no voucher was used.
+
+This problem only uses the `orders` table.
 
 ## Data
 

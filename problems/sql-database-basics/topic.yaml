@@ -1,0 +1,8 @@
+# problems/sql-database-basics/topic.yaml
+slug: sql-database-basics
+title: 'Databases & SQL: First Steps'
+order: 1
+course: sql
+description: Relational databases, tables, rows and columns, primary and foreign keys, PostgreSQL data types, reading a schema and how practice works here.
+title_vi: Database & SQL nhập môn
+description_vi: Database quan hệ, bảng, dòng và cột, primary key và foreign key, kiểu dữ liệu PostgreSQL, đọc schema và cách luyện tập trên web.

@@ -1,10 +1,12 @@
 # Sellers With at Least 5 Delivered Orders (filter)
 
-> Topic: **Master GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **GroupBy & Aggregation** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 
 You are a Data Analyst at **ShopSphere**, a (fictional) online marketplace in Southeast Asia. `orders` has one row per order and `sellers` describes the shops selling on the platform. Average order values are only reported for sellers with enough history: at least 5 delivered orders.
+
+This problem only uses the `orders` table.
 
 ## Data
 

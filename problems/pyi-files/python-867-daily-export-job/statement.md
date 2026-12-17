@@ -1,6 +1,6 @@
-# Daily export job
+# Daily Export Job
 
-> Topic: **Files: CSV & JSON** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
+> Topic: **Working with CSV & JSON Files** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 
 ## Task
 

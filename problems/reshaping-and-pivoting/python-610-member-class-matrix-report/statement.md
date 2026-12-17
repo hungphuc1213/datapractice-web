@@ -1,4 +1,4 @@
-# Member × Class Matrix With Favourite
+# Member × Class Matrix With Favourite Class
 
 > Topic: **Pivot Tables & Reshaping** · Difficulty: **hard** · Language: **Python (pandas)**
 

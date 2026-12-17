@@ -1,6 +1,6 @@
-# Trip Calendar and Bonus Cut-off
+# Trip Date Parts and Bonus Cut-off
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

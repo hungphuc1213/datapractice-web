@@ -1,6 +1,6 @@
-# Tổng cước của mọi khách
+# Tổng cước của từng khách (kể cả khách chưa đi)
 
-> Chủ đề: **Nối bảng & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Kết hợp bảng: JOIN & UNION** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

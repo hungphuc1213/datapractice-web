@@ -1,6 +1,6 @@
-# Join two files
+# Join Two Files
 
-> Topic: **Files: CSV & JSON** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
+> Topic: **Working with CSV & JSON Files** · Difficulty: **hard** · Exercise: **Write the function** · Language: **Python**
 
 ## Task
 

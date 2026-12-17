@@ -1,10 +1,12 @@
-# Thợ có kỹ năng điện
+# Tìm thợ có kỹ năng điện
 
 > Chủ đề: **Làm sạch dữ liệu với pandas** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **QuickFix**, một dịch vụ sửa chữa tại nhà (hư cấu) ở Việt Nam. Lượt đặt đến từ app, tổng đài và cửa hàng đối tác, và không ai kiểm tra dữ liệu đầu vào. `bookings` có mỗi lượt đặt một dòng và `technicians` liệt kê đội thợ. Một việc điện khẩn cấp cần danh sách thợ có kỹ năng **electrical**, kèm số kỹ năng mỗi người có.
+
+Bài này chỉ dùng bảng `technicians`.
 
 ## Dữ liệu
 

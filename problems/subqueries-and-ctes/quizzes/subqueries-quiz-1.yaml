@@ -6,15 +6,15 @@ questions:
 - prompt: Rows with fare above the overall average. Which WHERE works?
   prompt_vi: Lấy dòng có fare trên mức trung bình toàn bảng. WHERE nào chạy đúng?
   options:
-  - WHERE fare > AVG(fare)
+  - WHERE fare > AVG(fare), since AVG sees the whole table
   - WHERE fare > (SELECT AVG(fare) FROM rides)
-  - HAVING fare > AVG(fare)
-  - WHERE AVG(fare) < fare
+  - HAVING fare > AVG(fare), since HAVING allows aggregates
+  - WHERE fare > AVG(fare) OVER () in the same query level
   options_vi:
-  - WHERE fare > AVG(fare)
+  - WHERE fare > AVG(fare), vì AVG nhìn được cả bảng
   - WHERE fare > (SELECT AVG(fare) FROM rides)
-  - HAVING fare > AVG(fare)
-  - WHERE AVG(fare) < fare
+  - HAVING fare > AVG(fare), vì HAVING cho dùng hàm tổng hợp
+  - WHERE fare > AVG(fare) OVER () ở cùng cấp query
   answer: 1
   explanation: Aggregates are not allowed in WHERE; compute the average in a scalar subquery.
   explanation_vi: WHERE không dùng được hàm tổng hợp; tính trung bình bằng scalar subquery.
@@ -66,15 +66,15 @@ questions:
 - prompt: '''Average number of courses per learner'' needs…'
   prompt_vi: '''Số khóa trung bình mỗi learner'' cần…'
   options:
-  - AVG(COUNT(*))
+  - AVG(COUNT(*)) grouped by learner in a single query
   - COUNT per learner in a subquery/CTE, then AVG outside
-  - COUNT(*) / COUNT(*)
-  - AVG(course_id)
+  - COUNT(*) / COUNT(DISTINCT learner_id) on the enrolments
+  - AVG(course_id) grouped by learner_id
   options_vi:
-  - AVG(COUNT(*))
+  - AVG(COUNT(*)) nhóm theo learner trong một query
   - COUNT theo learner trong subquery/CTE, rồi AVG bên ngoài
-  - COUNT(*) / COUNT(*)
-  - AVG(course_id)
+  - COUNT(*) / COUNT(DISTINCT learner_id) trên bảng enrolment
+  - AVG(course_id) nhóm theo learner_id
   answer: 1
   explanation: Aggregates cannot be nested directly; aggregate in two steps.
   explanation_vi: Không lồng trực tiếp hàm tổng hợp; phải tổng hợp hai bước.

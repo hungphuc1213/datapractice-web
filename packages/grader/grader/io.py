@@ -242,9 +242,12 @@ def write_expected_csv(df: pd.DataFrame, path: Path) -> None:
     with path.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow([str(c) for c in norm.columns])
+        # Read column by column: `norm.iloc[i]` builds one Series per row with a common dtype, so a row mixing an
+        # int column with a float column came out as floats ("101.0" instead of "101" in the expected output).
+        columns = [[normalize_value(x) for x in norm.iloc[:, j].tolist()] for j in range(norm.shape[1])]
         for i in range(len(norm)):
             row = []
-            for v in (normalize_value(x) for x in norm.iloc[i].tolist()):
+            for v in (col[i] for col in columns):
                 if v is None:
                     row.append("")
                 elif isinstance(v, bool):

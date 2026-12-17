@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 import type { ImperativePanelHandle } from "react-resizable-panels";
+import { notifyCourseProgress } from "@/lib/courseProgress";
 import { api, ApiError, waitForSubmission } from "@/lib/api/client";
 import type { ProblemDetail, SubmissionMode, VisibleData } from "@/lib/api/models";
 import { DIALECT_LABEL, TYPE_LABEL } from "@/lib/format";
@@ -41,6 +42,7 @@ import { useMediaQuery } from "@/lib/useMediaQuery";
 import { DiscussionTab, InsightTab, NotesTab, SolutionTab } from "./OtherTabs";
 import { topicHref } from "@/lib/courses";
 import { OutputPanel, OutputTabs, type OutputView, type RunState } from "./OutputPanel";
+import { PqBuilder } from "./PqBuilder";
 import { QuestionTab } from "./QuestionTab";
 import { TutorDrawer, TutorTab } from "./TutorTab";
 import { SubmissionsTab } from "./SubmissionsTab";
@@ -87,6 +89,8 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
   const draftKey = `draft:${initial.slug}`;
   // Excel: `starter` is the Answer sheet template; the code is the answer {"B2": "=..."}, empty at first.
   const isExcel = initial.type === "excel";
+  // Power BI (2026-12-16): "pq" problems are built with the step builder (JSON code), "dax" ones typed in Monaco.
+  const isPq = initial.type === "pbi" && initial.checker_public?.pbi?.mode === "pq";
   const blank = isExcel ? EMPTY_ANSWER : initial.starter;
   // Unsaved draft first, then the learner's accepted solution, then the starter: decided once, before the first
   // render, so nothing replaces what the learner types afterwards (audit B1).
@@ -95,7 +99,7 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
   // Latest code, updated synchronously: Run / Submit right after an edit (blur, Ctrl+Enter) must send it.
   const codeRef = useRef(startCode);
   // Excel has its own sheet (ready when shown); Monaco reports when it mounted.
-  const [editorReady, setEditorReady] = useState(isExcel);
+  const [editorReady, setEditorReady] = useState(isExcel || isPq);
   // Set by UniverSheet: commits the cell being edited before Run / Submit read the answer.
   const flushSheet = useRef<(() => Promise<void>) | null>(null);
   const setCode = useCallback((value: string) => {
@@ -143,8 +147,11 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
       setMobileView("result");
       setRun({ mode, status: "sending", result: null, error: null });
       try {
-        if (mode === "submit") await timer.flush(); // the solve time must include everything until this submit
+        // The solve time must include everything until this submit: saved in parallel (it lands long before
+        // grading ends), so the submission itself is not delayed by an extra round trip.
+        const flushed = mode === "submit" ? timer.flush() : null;
         const accepted = await api.submit(problem.slug, current, mode);
+        await flushed;
         setRun({ mode, status: accepted.status, result: null, error: null });
         const done = await waitForSubmission(accepted.id, accepted.poll_after_ms, (s) =>
           setRun((r) => (r && !r.result ? { ...r, status: s.status } : r)),
@@ -158,14 +165,17 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
             status: done.verdict === "AC" || p.status === "solved" ? "solved" : "attempted",
             best_score: Math.max(p.best_score ?? 0, done.score ?? 0),
           }));
-          if (done.verdict === "AC") void timer.refresh(); // comes back frozen (solve_ms)
+          if (done.verdict === "AC") {
+            void timer.refresh(); // comes back frozen (solve_ms)
+            notifyCourseProgress({ course: problem.topic?.course, topic: problem.topic?.slug, kind: "solve" }); // last topic done: certificate pop-up
+          }
         }
       } catch (e) {
         const message = e instanceof ApiError ? e.message : t("ws.error");
         setRun({ mode, status: "failed", result: null, error: message });
       }
     },
-    [busy, editorReady, user, draftKey, openGate, isExcel, problem.slug, t, timer],
+    [busy, editorReady, user, draftKey, openGate, isExcel, problem.slug, problem.topic?.course, problem.topic?.slug, t, timer],
   );
 
   async function toggleBookmark() {
@@ -180,8 +190,14 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
     setConfirmReset(true); // in-app dialog (audit B4); resets to the starter code
   }
 
-  const language = problem.type === "python" ? "python" : problem.type === "excel" ? "excel" : problem.type === "git" ? "git" : "sql";
-  const fileName = { python: "solution.py", excel: "answer.xlsx", sql: "solution.sql", git: "commands.sh" }[language];
+  const language =
+    problem.type === "python" ? "python" : problem.type === "excel" ? "excel" : problem.type === "git" ? "git" : problem.type === "pbi" ? "pbi" : "sql";
+  const fileName =
+    language === "pbi"
+      ? isPq
+        ? "query.pq"
+        : "measures.dax"
+      : { python: "solution.py", excel: "answer.xlsx", sql: "solution.sql", git: "commands.sh" }[language];
 
   const leftPane = (
           <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-stone-200">
@@ -204,12 +220,17 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
                   <button
                     key={id}
                     onClick={() => setTab(id)}
+                    title={t(label)}
+                    aria-label={t(label)}
                     className={clsx(
                       "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition",
                       tab === id ? "bg-white text-brand-700 shadow-sm" : "text-stone-500 hover:text-stone-800",
                     )}
                   >
-                    <Icon className="h-4 w-4" /> {t(label)}
+                    <Icon className="h-4 w-4" />
+                    {/* UX review 2026-12-15: in a half-width pane the 5 labels overflowed (cut tab + scrollbar).
+                        Below 2xl only the open tab keeps its label; the others show the icon (name on hover). */}
+                    <span className={tab === id ? undefined : "hidden 2xl:inline"}>{t(label)}</span>
                   </button>
                 ))}
               </nav>
@@ -292,7 +313,9 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
                   </TutorDrawer>
                 )}
                 <div className="min-h-0 flex-1">
-                  {isExcel ? (
+                  {isPq ? (
+                    <PqBuilder code={code} onChange={changeCode} schema={problem.tables_schema} />
+                  ) : isExcel ? (
                     <UniverSheet
                       template={problem.starter}
                       code={code}
@@ -307,7 +330,7 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
                     <CodeEditor
                       value={code}
                       onChange={changeCode}
-                      language={language === "python" ? "python" : language === "git" ? "shell" : "sql"}
+                      language={language === "python" ? "python" : language === "git" ? "shell" : language === "pbi" ? "dax" : "sql"}
                       onRun={() => execute("run")}
                       onSubmit={() => execute("submit")}
                       onReady={() => setEditorReady(true)}

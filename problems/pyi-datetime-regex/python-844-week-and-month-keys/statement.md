@@ -1,4 +1,4 @@
-# Week and month keys
+# Week and Month Keys
 
 > Topic: **Dates, Times & Regular Expressions** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

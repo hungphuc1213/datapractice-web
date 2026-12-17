@@ -1,10 +1,12 @@
 # Mọi loại latte, trừ decaf
 
-> Chủ đề: **Nhập môn pandas** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **pandas cơ bản: chọn, lọc & sắp xếp** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **BrewHaven**, một chuỗi bốn quán cà phê (hư cấu). Bảng `menu_items` là thực đơn, còn `orders` lưu mỗi món được gọi một dòng. Ngày hội Latte sắp đến. Nhóm cần mọi đồ uống có chữ **latte** trong tên với chữ hoa thường bất kỳ, trừ đồ uống decaf.
+
+Bài này chỉ dùng bảng `menu_items`.
 
 ## Dữ liệu
 

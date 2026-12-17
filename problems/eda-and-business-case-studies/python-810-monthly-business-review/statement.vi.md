@@ -1,10 +1,12 @@
-# Bảng tổng kết kinh doanh hằng tháng
+# Bảng tổng kết kinh doanh hằng tháng (MBR)
 
-> Chủ đề: **Case study phân tích kinh doanh** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Case study kinh doanh: EDA, cohort & RFM** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **Bloomly**, một tiệm hoa trực tuyến (hư cấu) ở Việt Nam bán bó hoa và hộp hoa đăng ký theo tháng. `customers` chứa tài khoản, `orders` các đơn mua và `events` dữ liệu theo dõi website. Buổi tổng kết tháng của CEO cần mỗi tháng đặt hàng một dòng với các KPI tăng trưởng và cơ cấu khách.
+
+Bài này chỉ dùng các bảng `customers`, `orders`.
 
 ## Dữ liệu
 

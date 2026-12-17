@@ -1,4 +1,4 @@
-# Trung bình của trung bình: cách đúng và cách sai
+# Trung bình của trung bình: vì sao trung bình đơn giản bị sai lệch
 
 > Chủ đề: **Xu hướng trung tâm** · Độ khó: **khó** · Ngôn ngữ: **Python (pandas)**
 

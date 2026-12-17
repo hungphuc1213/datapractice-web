@@ -1,4 +1,4 @@
-# Daily sales summary
+# Daily Sales Summary
 
 > Topic: **Python Basics: Variables, Types & Operators** · Difficulty: **hard** · Exercise: **Mini case** · Language: **Python**
 

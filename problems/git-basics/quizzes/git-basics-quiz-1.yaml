@@ -22,14 +22,14 @@ questions:
   prompt_vi: '`git status` hiển thị `?? notes.txt`. Điều đó có nghĩa là gì?'
   options:
   - 'notes.txt is untracked: git has never recorded it'
-  - notes.txt is staged
-  - notes.txt has a conflict
-  - notes.txt was deleted
+  - notes.txt is staged and will be included in the next commit
+  - notes.txt has a merge conflict that must be resolved
+  - notes.txt was deleted from disk but is still tracked
   options_vi:
   - 'notes.txt là untracked: git chưa từng ghi nhận nó'
-  - notes.txt đã được stage
-  - notes.txt đang bị conflict
-  - notes.txt đã bị xóa
+  - notes.txt đã được stage và sẽ vào commit tiếp theo
+  - notes.txt đang bị conflict khi merge, cần xử lý
+  - notes.txt đã bị xóa khỏi ổ đĩa nhưng vẫn được theo dõi
   answer: 0
   explanation: '`??` marks untracked files.'
   explanation_vi: '`??` đánh dấu file untracked.'
@@ -48,9 +48,9 @@ questions:
   prompt_vi: Commit message nào theo đúng thực hành tốt?
   options: &id002
   - Exclude test accounts from conversion rate
-  - update
-  - fixed some stuff
-  - final version 2
+  - update query files and some other small fixes
+  - fixed stuff in the conversion query (final)
+  - Final version 2 of the conversion rate report
   options_vi: *id002
   answer: 0
   explanation: Imperative mood, specific about what changed.
@@ -59,14 +59,14 @@ questions:
   prompt_vi: '`secrets.env` đã bị commit từ tuần trước. Giờ bạn thêm pattern `.env` vào `.gitignore`. File đã commit sẽ ra sao?'
   options:
   - It stays tracked and in the history; you also need `git rm --cached` and should rotate the secret
-  - It disappears from the history automatically
-  - It is deleted from disk
-  - Git refuses to commit the .gitignore
+  - Git removes it from every past commit once .gitignore matches it
+  - Git deletes secrets.env from your disk at the next commit
+  - Git refuses to commit a .gitignore that matches a tracked file
   options_vi:
   - Nó vẫn được theo dõi và nằm trong lịch sử; cần thêm `git rm --cached` và nên đổi secret
-  - Nó tự biến mất khỏi lịch sử
-  - Nó bị xóa khỏi ổ đĩa
-  - Git từ chối commit file .gitignore
+  - Git tự xóa file khỏi mọi commit cũ khi .gitignore khớp
+  - Git xóa secrets.env khỏi ổ đĩa ở commit tiếp theo
+  - Git từ chối commit .gitignore khớp với file đang được theo dõi
   answer: 0
   explanation: .gitignore only affects untracked files, and a committed secret must be considered leaked.
   explanation_vi: .gitignore chỉ có tác dụng với file untracked, và secret đã commit phải coi như đã lộ.

@@ -4,10 +4,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const COOKIE = "practice_session"; // apps/api Settings.cookie_name
+// The old Vercel address sends every page to the custom domain (owner request 2026-12-15), so sign-in,
+// cookies and links always use one origin. Other *.vercel.app hosts (previews) are left alone.
+const OLD_HOSTS = new Set(["community-lydata.vercel.app"]);
+const CANONICAL_ORIGIN = "https://community.datawithly.com";
 const PRIVATE_PATHS = ["/submissions", "/profile", "/certificates", "/notes", "/settings"];
 
 export function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+  if (OLD_HOSTS.has((req.headers.get("host") ?? "").toLowerCase())) {
+    return NextResponse.redirect(new URL(pathname + search, CANONICAL_ORIGIN), 308);
+  }
   const isPrivate = PRIVATE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const hasSession = Boolean(req.cookies.get(COOKIE)?.value);
 

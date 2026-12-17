@@ -80,7 +80,7 @@ export function EnrollToast({ courseKey }: { courseKey: CourseKey }) {
         </span>
         <span className="min-w-0 text-sm leading-snug">
           <span className="text-stone-600">
-            <b className="text-stone-900">{item.name}</b> {t("enroll.didJoin")}
+            <b className="text-stone-900">{t("enroll.you")}</b> {t("enroll.youJoined")}
           </span>
           <span className="mt-0.5 block font-bold text-emerald-800">{title}</span>
           <span className="mt-1 block text-xs text-stone-400">

@@ -1,6 +1,6 @@
-# How Far From the Genre Average?
+# Streams Gap vs the Genre Average
 
-> Topic: **Master Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Topic: **Window Functions** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

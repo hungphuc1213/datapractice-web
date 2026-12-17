@@ -36,15 +36,15 @@ questions:
 - prompt: You need exactly one row per genre (its single top track, ties broken by track_id). Use…
   prompt_vi: Cần đúng một dòng mỗi genre (bài top, đồng hạng thì theo track_id). Dùng…
   options:
-  - RANK() … = 1
-  - DENSE_RANK() … = 1
+  - RANK() OVER (PARTITION BY genre ORDER BY streams DESC) = 1
+  - DENSE_RANK() OVER (PARTITION BY genre ORDER BY streams DESC) = 1
   - ROW_NUMBER() OVER (PARTITION BY genre ORDER BY streams DESC, track_id) = 1
-  - MAX(streams)
+  - MAX(streams) per genre joined back to the tracks table
   options_vi:
-  - RANK() … = 1
-  - DENSE_RANK() … = 1
+  - RANK() OVER (PARTITION BY genre ORDER BY streams DESC) = 1
+  - DENSE_RANK() OVER (PARTITION BY genre ORDER BY streams DESC) = 1
   - ROW_NUMBER() OVER (PARTITION BY genre ORDER BY streams DESC, track_id) = 1
-  - MAX(streams)
+  - MAX(streams) theo genre rồi join lại bảng track
   answer: 2
   explanation: RANK/DENSE_RANK keep all tied rows; ROW_NUMBER with a tie-break gives exactly one.
   explanation_vi: RANK/DENSE_RANK giữ mọi dòng đồng hạng; ROW_NUMBER có tiêu chí phụ cho đúng một dòng.

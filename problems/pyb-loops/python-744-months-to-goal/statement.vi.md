@@ -1,4 +1,4 @@
-# Bao nhiêu tháng để đạt mục tiêu tiết kiệm
+# Số tháng để đạt mục tiêu tiết kiệm
 
 > Chủ đề: **Vòng lặp** · Độ khó: **trung bình** · Dạng bài: **Viết hàm** · Ngôn ngữ: **Python**
 

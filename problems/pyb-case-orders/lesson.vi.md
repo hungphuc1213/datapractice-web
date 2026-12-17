@@ -1,4 +1,4 @@
-# Tổng hợp: case dữ liệu đơn hàng
+# Case study: dữ liệu đơn hàng
 
 Dữ liệu thật thường đến dưới dạng danh sách bản ghi: mỗi đơn là một dict. Trong case này bạn kết hợp mọi thứ của khóa học — chuỗi, điều kiện, vòng lặp, list, dict và hàm — trên 30-45 đơn hàng của NestNow, một shop đồ gia dụng.
 

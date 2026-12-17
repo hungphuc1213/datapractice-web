@@ -19,6 +19,7 @@ import os
 import shutil
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -30,6 +31,14 @@ log = logging.getLogger(__name__)
 SandboxStatus = Literal["ok", "ce", "re", "tle", "mle", "se"]
 _META_STATUSES = {"ok", "ce", "re", "tle"}
 SANDBOX_UID = "10001"
+_CLEANUP = ThreadPoolExecutor(max_workers=4, thread_name_prefix="sandbox-rm")
+
+
+def _remove(container: Any) -> None:
+    try:
+        container.remove(force=True)
+    except Exception:
+        log.warning("could not remove sandbox container", exc_info=True)
 
 
 @dataclass(frozen=True)
@@ -59,7 +68,7 @@ def limits_for(problem_type: str, timeout_s: float, settings: WorkerSettings) ->
             settings.sandbox_tmp_mb_sql,
             settings.sandbox_overhead_s_sql,
         )
-    elif problem_type == "python":
+    elif problem_type in ("python", "pbi"):  # pbi: the DAX / Power Query interpreters live in the grader package
         image, tmp_mb = settings.sandbox_image_python, settings.sandbox_tmp_mb_python
         overhead = settings.sandbox_overhead_s_python
     elif problem_type == "excel":
@@ -201,10 +210,9 @@ class DockerSandbox:
             return SandboxResult("se", None, _elapsed(started), None)
         finally:
             if container is not None:
-                try:
-                    container.remove(force=True)
-                except Exception:
-                    log.warning("could not remove sandbox container", exc_info=True)
+                # The container has stopped and its output is read: remove it in the background so the
+                # learner's result does not wait for Docker's clean-up (speed, 2026-12-16).
+                _CLEANUP.submit(_remove, container)
             if staged is not None:
                 shutil.rmtree(staged, ignore_errors=True)
 

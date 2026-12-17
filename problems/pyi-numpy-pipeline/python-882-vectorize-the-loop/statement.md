@@ -1,4 +1,4 @@
-# Vectorize the loop
+# Vectorize the Loop
 
 > Topic: **NumPy & a Mini Data Pipeline** · Difficulty: **easy** · Exercise: **Refactor** · Language: **Python**
 

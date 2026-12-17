@@ -1,4 +1,4 @@
-# SKU → price map
+# SKU-to-Price Lookup
 
 > Topic: **Comprehensions & Pythonic Iteration** · Difficulty: **easy** · Exercise: **Write the function** · Language: **Python**
 

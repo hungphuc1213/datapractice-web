@@ -1,6 +1,6 @@
 # Product Names Starting With the Word "Cat"
 
-> Topic: **Introduction to SQL** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **SQL Basics: SELECT & Filtering** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

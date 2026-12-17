@@ -1,0 +1,5 @@
+-- Bug: COUNT instead of DISTINCTCOUNT
+-- Bug (vi): Dùng COUNT thay vì DISTINCTCOUNT
+Total Orders = COUNTROWS ( fact_orders )
+
+Customers = COUNT ( fact_orders[customer_id] )

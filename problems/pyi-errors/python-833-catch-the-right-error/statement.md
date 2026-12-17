@@ -1,4 +1,4 @@
-# Catch the right error
+# Catch the Right Exception
 
 > Topic: **Errors & Data Validation** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 

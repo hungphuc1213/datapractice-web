@@ -51,7 +51,7 @@ export default function NotesPage() {
         {error && <ErrorBox message={error} />}
         {!notes && !error && <PageLoading />}
         {notes && notes.length === 0 && (
-          <EmptyState icon={NotebookPen} title={t("empty.notesTitle")} body={t("notes.empty")} cta={{ label: t("sub.browse"), href: "/courses" }} />
+          <EmptyState icon={NotebookPen} title={t("empty.notesTitle")} body={t("notes.empty")} cta={{ label: t("sub.browse"), href: "/" }} />
         )}
         <ul className="space-y-3">
           {shown.map((n) => (

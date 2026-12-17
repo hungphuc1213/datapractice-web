@@ -16,8 +16,7 @@ questions:
   - '5'
   - '6'
   answer: 3
-  explanation: 'Every left row pairs with every right row: 2 × 3 = 6, so SUMs are inflated. Aggregate each side
-    first.'
+  explanation: 'Every left row pairs with every right row: 2 × 3 = 6, so SUMs are inflated. Aggregate each side first.'
   explanation_vi: 'Mỗi dòng trái ghép với mọi dòng phải: 2 × 3 = 6, nên SUM bị phóng đại. Tổng hợp từng bên trước.'
 - prompt: To show each rider next to the name of the rider who invited them, you…
   prompt_vi: Để hiển thị mỗi rider cạnh tên người đã mời họ, bạn…
@@ -52,15 +51,15 @@ questions:
 - prompt: Weeks with zero rides must appear with 0. The usual pattern is…
   prompt_vi: Tuần không có chuyến nào vẫn phải hiện số 0. Công thức thường dùng là…
   options:
-  - INNER JOIN rides and weeks
+  - INNER JOIN rides to the weeks table and COUNT the rides
   - build a grid (CROSS JOIN) then LEFT JOIN the rides and COUNT
-  - WHERE rides IS NULL
-  - UNION a row of zeros
+  - Filter WHERE rides IS NULL and set those weeks to 0
+  - UNION ALL a row of zeros for every week after counting
   options_vi:
-  - INNER JOIN rides với weeks
+  - INNER JOIN rides với bảng tuần rồi COUNT số chuyến
   - tạo lưới (CROSS JOIN) rồi LEFT JOIN rides và COUNT
-  - WHERE rides IS NULL
-  - UNION thêm một dòng số 0
+  - Lọc WHERE rides IS NULL rồi gán 0 cho các tuần đó
+  - UNION ALL thêm một dòng 0 cho mỗi tuần sau khi đếm
   answer: 1
   explanation: The grid guarantees every combination exists; LEFT JOIN + COUNT(col) gives 0 for empty cells.
   explanation_vi: Lưới đảm bảo mọi tổ hợp đều tồn tại; LEFT JOIN + COUNT(col) cho ra 0 ở ô trống.

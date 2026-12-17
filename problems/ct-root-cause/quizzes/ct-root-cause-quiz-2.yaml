@@ -6,15 +6,15 @@ questions:
 - prompt: 'Customers complain about a cashier. 5WHY ends at ''not trained; probation review skipped''. Best solution:'
   prompt_vi: 'Khách phàn nàn về thu ngân. 5WHY dừng ở ''chưa được đào tạo; bỏ qua đánh giá thử việc''. Giải pháp tốt nhất:'
   options:
-  - Replace the cashier
+  - Replace the cashier, since the complaints are about that person
   - Review the training programme and tighten probation assessment
-  - Install cameras
-  - Give a discount
+  - Install cameras at the counter to monitor every cashier
+  - Give unhappy customers a discount on their next visit
   options_vi:
-  - Thay thu ngân
+  - Thay nhân viên thu ngân vì khiếu nại nhắm vào người đó
   - Rà soát chương trình đào tạo và siết đánh giá thử việc
-  - Lắp camera
-  - Giảm giá cho khách
+  - Lắp camera ở quầy để giám sát mọi thu ngân
+  - Giảm giá cho khách không hài lòng ở lần mua sau
   answer: 1
   explanation: Fix the cause, or the next cashier repeats it.
   explanation_vi: Sửa nguyên nhân, nếu không người sau sẽ lặp lại.
@@ -36,15 +36,15 @@ questions:
 - prompt: 'Complaints: late 45%, wrong item 25%, damaged 12%, other 18%. Pareto suggests:'
   prompt_vi: 'Phàn nàn: trễ 45%, sai hàng 25%, hư hỏng 12%, khác 18%. Pareto gợi ý:'
   options:
-  - Fix all four equally
+  - Fix all four types equally so no complaint is ignored
   - Focus on late delivery and wrong item first (70%)
-  - Start with 'other'
-  - Ignore complaints
+  - Start with 'other' because it hides many small problems
+  - Focus on damaged items first since they cost the most
   options_vi:
-  - Sửa cả bốn như nhau
+  - Xử lý đều cả bốn loại để không bỏ sót khiếu nại nào
   - Tập trung giao trễ và sai hàng trước (70%)
-  - Bắt đầu với 'khác'
-  - Bỏ qua phàn nàn
+  - Bắt đầu với 'other' vì nó gom nhiều lỗi nhỏ
+  - Ưu tiên hàng hư trước vì tốn chi phí nhất
   answer: 1
   explanation: The top two explain 70% of complaints.
   explanation_vi: Hai lý do đầu chiếm 70% phàn nàn.

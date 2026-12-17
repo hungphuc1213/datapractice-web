@@ -218,7 +218,7 @@ async def confirm(session: AsyncSession, order: PaymentOrder, user: User, admin:
         "system",
         "Premium đã được kích hoạt / Premium activated",
         f"Đơn {order.code}: Premium có hiệu lực đến {until}. / Order {order.code}: Premium is active until {until}.",
-        "/courses",
+        "/",
     )
     await session.commit()
     return order
@@ -324,10 +324,79 @@ def order_email(order: PaymentOrder, account_email: str, event: str, admin_url: 
     return subject, text, html
 
 
+def learner_recipients(order: PaymentOrder, user: User) -> list[str]:
+    """The account email, plus the contact email typed in the order form when it is a different address."""
+    out: list[str] = []
+    for addr in (user.email, order.buyer_email):
+        addr = (addr or "").strip()
+        if "@" in addr and addr.lower() not in (a.lower() for a in out):
+            out.append(addr)
+    return out
+
+
+def premium_activated_email(order: PaymentOrder, user: User, base_url: str) -> tuple[str, str, str]:
+    """(subject, plain text, html) sent to the learner when an admin confirms the payment.
+    Vietnamese first (the center's learners), with an English line. Learner-typed fields are escaped in the HTML."""
+    vn = dt.timezone(dt.timedelta(hours=7))
+    until = user.premium_until.astimezone(vn).strftime("%d/%m/%Y") if user.premium_until else "không giới hạn"
+    price_txt = f"{order.amount:,}".replace(",", ".") + "đ"
+    name = (order.buyer_name or user.full_name or "").strip()
+    hello = f"Chào {name}," if name else "Chào bạn,"
+    link = f"{base_url.rstrip('/')}/"
+    subject = f"[LYDATA] Premium đã được kích hoạt - đơn {order.code}"
+    rows = [
+        ("Mã đơn", order.code),
+        ("Gói", f"Premium {order.months} tháng"),
+        ("Số tiền", price_txt),
+        ("Premium có hiệu lực đến", until),
+    ]
+    text = (
+        f"{hello}\n\n"
+        "LYDATA đã nhận được thanh toán của bạn và kích hoạt Premium cho tài khoản này.\n\n"
+        + "\n".join(f"{k}: {v}" for k, v in rows)
+        + f"\n\nBắt đầu học ngay: {link}\n\n"
+        f"Your payment for order {order.code} was confirmed: Premium is active until {until}.\n\n"
+        "Cảm ơn bạn đã đồng hành cùng LYDATA!\n"
+    )
+    cells = "".join(
+        f'<tr><td style="padding:6px 12px 6px 0;color:#78716c;white-space:nowrap">{_esc(k)}</td>'
+        f'<td style="padding:6px 0;font-weight:bold">{_esc(str(v))}</td></tr>'
+        for k, v in rows
+    )
+    html = f"""<!doctype html>
+<html><body style="margin:0;background:#f5f5f4;font-family:Arial,Helvetica,sans-serif;color:#1c1917">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px">
+    <tr><td align="center">
+      <table role="presentation" width="520" cellpadding="0" cellspacing="0"
+             style="max-width:520px;background:#ffffff;border:1px solid #e7e5e4;border-radius:16px;padding:28px">
+        <tr><td>
+          <h1 style="margin:0 0 12px;font-size:20px">Premium đã được kích hoạt 🎉</h1>
+          <p style="margin:0 0 12px;font-size:14px;line-height:1.6">{_esc(hello)}</p>
+          <p style="margin:0 0 16px;font-size:14px;line-height:1.6">
+            LYDATA đã nhận được thanh toán của bạn và kích hoạt Premium cho tài khoản này.
+            Toàn bộ khóa học, lý thuyết, quiz và bài tập đã được mở.
+          </p>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="font-size:14px">{cells}</table>
+          <p style="margin:24px 0">
+            <a href="{_esc(link)}" style="display:inline-block;background:#974c86;color:#ffffff;text-decoration:none;
+               font-weight:bold;font-size:14px;padding:12px 20px;border-radius:8px">Bắt đầu học ngay</a>
+          </p>
+          <p style="margin:0 0 8px;font-size:12px;color:#78716c">
+            Your payment for order {_esc(order.code)} was confirmed: Premium is active until {_esc(until)}.
+          </p>
+          <p style="margin:0;font-size:12px;color:#78716c">Cảm ơn bạn đã đồng hành cùng LYDATA!</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>"""
+    return subject, text, html
+
+
 async def email_admins(mailer: Mailer, recipients: list[str], subject: str, text: str, html: str) -> None:
     """Background task: one email per recipient; a failure is logged and never reaches the learner."""
     for to in recipients:
         try:
             await mailer.send(to, subject, text, html)
         except Exception:  # noqa: BLE001 - SMTP down / bad credentials: the bell notification still exists
-            log.exception("Premium order email to %s failed", to)
+            log.exception("Premium email to %s failed", to)

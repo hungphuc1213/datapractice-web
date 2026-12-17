@@ -6,6 +6,8 @@
 
 You are a Data Analyst at **FitTrack**, a (fictional) chain of fitness clubs in Ho Chi Minh City. `class_attendance` is in **long** format (one row per member, gym, class and week) and `member_survey` is in **wide** format (one column per survey question). The BI tool needs one row per member and question instead of one column per question.
 
+This problem only uses the `member_survey` table.
+
 ## Data
 
 **`member_survey`**

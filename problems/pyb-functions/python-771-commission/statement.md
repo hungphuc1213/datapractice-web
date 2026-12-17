@@ -1,4 +1,4 @@
-# Sales commission
+# Sales Commission
 
 > Topic: **Functions** · Difficulty: **easy** · Exercise: **Fill in the blanks** · Language: **Python**
 

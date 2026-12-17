@@ -1,4 +1,4 @@
-# Lượt đặt phòng trùng y hệt
+# Lượt đặt phòng trùng lặp hoàn toàn
 
 > Chủ đề: **Làm sạch dữ liệu bằng SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

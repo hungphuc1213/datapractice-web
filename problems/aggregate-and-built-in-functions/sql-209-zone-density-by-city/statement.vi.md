@@ -1,6 +1,6 @@
-# Mật độ khu vực phục vụ theo thành phố
+# Mật độ vùng phục vụ theo thành phố
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,6 +1,6 @@
-# Fix the city totals
+# Fix the City Totals
 
-> Topic: **Putting It Together: Order Data Case** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
+> Topic: **Case Study: Order Data** · Difficulty: **medium** · Exercise: **Fix the bug** · Language: **Python**
 
 ## Task
 

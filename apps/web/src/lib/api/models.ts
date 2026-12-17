@@ -2,7 +2,7 @@
 // Response shapes of the FastAPI app (apps/api/app/schemas/*). Hand-written for now; replace with the
 // generated src/lib/api/types.ts (openapi-typescript, architecture §9) once that CI job exists.
 
-export type ProblemType = "sql" | "python" | "excel" | "git";
+export type ProblemType = "sql" | "python" | "excel" | "git" | "pbi"; // pbi: Power BI (DAX or Power Query)
 export type Difficulty = "easy" | "medium" | "hard";
 export type ProblemStatus = "todo" | "attempted" | "solved";
 export type Verdict = "AC" | "WA" | "RE" | "TLE" | "MLE" | "CE" | "SE";
@@ -64,7 +64,8 @@ export interface TutorReply {
 /** Course a topic belongs to (apps/api Course). */
 // foundations, viz, ct: theory-only (lessons + quizzes); pyb, pyi: python functions; kpi, story: lessons + sql
 export type CourseKey =
-  | "sql"
+  | "sql" // SQL Fundamentals (free; split from SQL for Data Analysis 2026-12-17)
+  | "sqli" // Intermediate SQL (topics 4-7, split 2026-12-17)
   | "python"
   | "excel"
   | "foundations"
@@ -75,8 +76,16 @@ export type CourseKey =
   | "pyi"
   | "kpi"
   | "story"
-  | "git"; // git commands graded on the repository state (grader/runners/git.py)
+  | "git" // git commands graded on the repository state (grader/runners/git.py)
+  | "pbi"; // Power BI Fundamentals: DAX measures / Power Query steps on the web (grader/dax.py, grader/powerquery.py)
 
+/** checker.pbi of a Power BI problem (apps/api PbiPublic): DAX (model + visual to build) or Power Query. */
+export interface PbiPublic {
+  mode: "dax" | "pq";
+  relationships: string[]; // "fact_orders.customer_id -> dim_customer.customer_id"
+  date_table: string | null; // "dim_date.date"
+  visual: { rows: string[]; values: string[]; filters: Record<string, (string | number)[]> } | null;
+}
 /** How a pyfunc problem receives each input table (grader/runners/function.py). */
 export type ArgKind = "records" | "list" | "scalar" | "mapping" | "keyed" | "rows" | "array" | "matrix";
 
@@ -131,6 +140,7 @@ export interface ProblemDetail {
     check_column_names: boolean;
     // python problems graded as a plain function (Python for Beginner / Intermediate)
     function?: { entry: string; args: Record<string, ArgKind> } | null;
+    pbi?: PbiPublic | null; // Power BI problems
   };
   status: ProblemStatus;
   best_score: number | null;
@@ -570,4 +580,85 @@ export interface Certificate {
 export interface CertificateVerify {
   valid: boolean;
   certificate: Certificate | null;
+}
+
+// ---- Admin analytics (apps/api/app/services/analytics.py)
+export type AnalyticsPeriod = "7d" | "30d" | "90d" | "365d" | "all";
+export interface AnalyticsWindow {
+  signups: number;
+  active: number;
+  submits: number;
+  solves: number;
+  enrollments: number;
+  paid_orders: number;
+  revenue: number;
+}
+export type ParticipationStep = "lessons" | "quizzes" | "runs" | "submits" | "solves" | "enrollments" | "paid";
+export type FunnelStep = "signed_up" | "enrolled" | "started" | "submitted" | "solved1" | "solved10" | "paid";
+export interface AnalyticsCourse {
+  course: CourseKey;
+  theory: boolean;
+  problems: number;
+  lessons: number;
+  enrolled: number;
+  new_enrolled: number;
+  started: number;
+  solvers: number;
+  completed: number;
+  avg_progress: number;
+  submits: number;
+  accepted: number;
+}
+export interface AnalyticsLearner {
+  name: string;
+  email: string;
+  joined_at: string;
+  last_active: string | null;
+  courses: number;
+  solved: number;
+  period_solved: number;
+  premium: boolean;
+}
+export interface AdminAnalytics {
+  period: AnalyticsPeriod;
+  since: string;
+  data_start: string; // counting starts here (older accounts and events are left out)
+  unit: "day" | "week" | "month";
+  generated_at: string;
+  totals: { learners: number; premium_active: number; active_7d: number; ever_active: number };
+  current: AnalyticsWindow;
+  previous: AnalyticsWindow | null;
+  participation: {
+    visited: number; // signed up, signed in or did any learning action in the period
+    signed_up: number;
+    returning: number; // older accounts that came back
+    steps: { key: ParticipationStep; users: number; actions: number }[];
+  };
+  funnel: { key: FunnelStep; count: number }[];
+  series: { date: string; signups: number; active: number; submits: number; solves: number }[];
+  courses: AnalyticsCourse[];
+  hardest: { slug: string; title: string; topic_slug: string; course: CourseKey; attempted: number; solved: number; avg_attempts: number }[];
+  recent: AnalyticsLearner[];
+  top: AnalyticsLearner[];
+  records: AnalyticsRecords;
+}
+/** r = Run, s = Submit, a = accepted Submit, v = first solve, l = lesson learned, q = quiz, e = enrolled. */
+export type AnalyticsEventKind = "r" | "s" | "a" | "v" | "l" | "q" | "e";
+export interface AnalyticsRecordLearner {
+  i: number;
+  name: string;
+  email: string;
+  joined_at: string;
+  last_login: string | null;
+  last_active: string | null;
+  premium: boolean;
+  premium_until: string | null;
+  phone: string | null;
+  occupation: string | null;
+  goal: string | null;
+  paid: [string, number, number][]; // [local day, amount VND, months]
+}
+export interface AnalyticsRecords {
+  learners: AnalyticsRecordLearner[];
+  events: [number, string, CourseKey, AnalyticsEventKind, number][]; // [learner i, local day, course, kind, count]
 }

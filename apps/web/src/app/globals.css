@@ -253,3 +253,25 @@ html.dark .catalog-card .text-stone-500 { color: #b3aabb; }
 .tok-constant { color: #f78c6c; }
 .tok-operator { color: #89ddff; }
 .tok-comment { color: #7a7f8c; font-style: italic; }
+
+/* Admin analytics charts (owner request 2026-12-15): series 1 = brand plum, series 2 = contrasting amber,
+   soft = light brand for secondary marks. Validated with the dataviz palette checker (light on #ffffff,
+   dark on #1f1f24): both pairs pass lightness, chroma, CVD and normal-vision separation. */
+:root {
+  --viz-1: #974c86;
+  --viz-2: #d9893a;
+  --viz-1-mid: #b97aa9;
+  --viz-1-soft: #e4c4dc;
+  --viz-track: #f4ebf2;
+  --viz-axis: #d6d3d1;
+  --viz-text: #78716c;
+}
+html.dark {
+  --viz-1: #c27bb3;
+  --viz-2: #c98535;
+  --viz-1-mid: #8f5683;
+  --viz-1-soft: #5a2f50;
+  --viz-track: #2a2330;
+  --viz-axis: #45404c;
+  --viz-text: #a8a2ae;
+}

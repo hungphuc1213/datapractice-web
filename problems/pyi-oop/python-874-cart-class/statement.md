@@ -1,4 +1,4 @@
-# A Cart class
+# Build a Cart Class
 
 > Topic: **Classes & Objects** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

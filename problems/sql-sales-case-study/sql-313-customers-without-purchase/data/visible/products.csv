@@ -1,0 +1,10 @@
+product_id,product_name,category,unit_price
+1,Fresh milk 1L,Dairy,32000
+2,Yogurt 4-pack,Dairy,28000
+3,Cheddar 200g,Dairy,89000
+4,Jasmine rice 5kg,Pantry,135000
+5,Fish sauce,Pantry,45000
+6,Instant noodles x10,Pantry,52000
+7,Bananas 1kg,Produce,25000
+8,Mango 1kg,Produce,60000
+9,Lettuce,Produce,15000

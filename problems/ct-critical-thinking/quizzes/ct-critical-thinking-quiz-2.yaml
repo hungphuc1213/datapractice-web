@@ -6,15 +6,15 @@ questions:
 - prompt: 'Cinema revenue on one day dropped to 7M vs a usual ~60M. A colleague says the campaign failed. Your first move:'
   prompt_vi: 'Doanh thu rạp một ngày tụt còn 7 triệu so với ~60 triệu thường ngày. Đồng nghiệp nói chiến dịch thất bại. Việc đầu tiên của bạn:'
   options:
-  - Agree and stop the campaign
+  - Agree, stop the campaign and move the budget elsewhere
   - Check what else happened that day (holiday, outage, event)
-  - Delete the outlier
-  - Average it with nearby days
+  - Delete that day from the data so it does not distort the trend
+  - Average it with the nearby days and report the smoothed value
   options_vi:
-  - Đồng ý và dừng chiến dịch
+  - Đồng ý, dừng chiến dịch và chuyển ngân sách sang chỗ khác
   - Kiểm tra hôm đó còn chuyện gì (lễ, sự cố, sự kiện)
-  - Xóa outlier
-  - Lấy trung bình với các ngày lân cận
+  - Xóa ngày đó khỏi dữ liệu để không làm lệch xu hướng
+  - Lấy trung bình với các ngày lân cận rồi báo cáo số đã làm mượt
   answer: 1
   explanation: Look for alternative explanations before concluding.
   explanation_vi: Tìm lời giải thích khác trước khi kết luận.
@@ -36,15 +36,15 @@ questions:
 - prompt: '''Conversion is 3.1%.'' The most useful critical question is:'
   prompt_vi: '''Conversion là 3,1%.'' Câu hỏi phản biện hữu ích nhất là:'
   options:
-  - Can we make it bold?
+  - Which SQL query produced the 3.1% and who wrote it?
   - Compared with what — last month, target, industry?
-  - Who wrote the query?
-  - Is 3.1 a prime number?
+  - Can we show 3.1% in a bigger font on the dashboard?
+  - Should we round it to 3% so the number is easier to read?
   options_vi:
-  - Có thể in đậm không?
+  - Query SQL nào ra con số 3.1% và ai đã viết nó?
   - So với cái gì — tháng trước, mục tiêu, ngành?
-  - Ai viết query?
-  - 3,1 có phải số nguyên tố không?
+  - Có thể hiển thị 3.1% bằng chữ to hơn trên dashboard không?
+  - Có nên làm tròn thành 3% cho dễ đọc không?
   answer: 1
   explanation: A number without a benchmark means little.
   explanation_vi: Con số không có mốc so sánh thì ít ý nghĩa.

@@ -1,4 +1,4 @@
-# Hồ sơ chất lượng dữ liệu đặt phòng
+# Profile chất lượng dữ liệu đặt phòng
 
 > Chủ đề: **Làm sạch dữ liệu bằng SQL** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 

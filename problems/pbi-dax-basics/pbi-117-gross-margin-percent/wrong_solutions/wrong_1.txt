@@ -1,0 +1,7 @@
+-- Bug: divides by the cost (markup, not margin)
+-- Bug (vi): Chia cho giá vốn (markup, không phải margin)
+Total Revenue = SUM ( fact_orders[sales_amount] )
+
+Total Cost = SUM ( fact_orders[cost_amount] )
+
+Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Cost] )

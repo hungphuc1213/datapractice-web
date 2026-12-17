@@ -1,4 +1,4 @@
-# Nối bảng & UNION
+# Kết hợp bảng: JOIN & UNION
 
 Dữ liệu kinh doanh nằm rải rác ở nhiều bảng: rider một bảng, chuyến đi một bảng, trạm một bảng. **JOIN** đặt các cột cạnh nhau bằng cách khớp khóa; **UNION** xếp các dòng chồng lên nhau. Chọn sai loại join là nguyên nhân phổ biến nhất khiến query cho ra con số "gần đúng" mà khó phát hiện.
 

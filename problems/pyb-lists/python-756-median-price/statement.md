@@ -1,4 +1,4 @@
-# Median price
+# Median Price
 
 > Topic: **Lists & Tuples** · Difficulty: **medium** · Exercise: **Write the function** · Language: **Python**
 

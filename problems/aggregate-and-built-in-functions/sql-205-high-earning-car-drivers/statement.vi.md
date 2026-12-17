@@ -1,6 +1,6 @@
-# Tài xế ô tô thu nhập cao (WHERE và HAVING)
+# Tài xế ô tô có thu nhập cao (WHERE vs HAVING)
 
-> Chủ đề: **Hàm tổng hợp & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Chủ đề: **Tổng hợp dữ liệu & hàm có sẵn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

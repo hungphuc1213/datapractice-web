@@ -1,4 +1,4 @@
-# Tỷ lệ rời bỏ và biến động thuê bao
+# Churn và biến động thuê bao ròng
 
 > Chủ đề: **Báo cáo KPI & tình huống kinh doanh** · Độ khó: **trung bình** · Công cụ: **Excel (công thức)**
 

@@ -1,10 +1,12 @@
 # Cơ cấu lớp theo chi nhánh (crosstab)
 
-> Chủ đề: **Pivot table & xoay chiều dữ liệu** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
+> Chủ đề: **Pivot table & đổi cấu trúc bảng** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **FitTrack**, một chuỗi phòng tập (hư cấu) ở TP.HCM. `class_attendance` ở dạng **dài** (mỗi hội viên, chi nhánh, lớp và tuần một dòng) còn `member_survey` ở dạng **rộng** (mỗi câu hỏi khảo sát một cột). Marketing so sánh cơ cấu lớp của từng chi nhánh: bao nhiêu phần trăm lượt tập của chi nhánh dành cho mỗi lớp?
+
+Bài này chỉ dùng bảng `class_attendance`.
 
 ## Dữ liệu
 

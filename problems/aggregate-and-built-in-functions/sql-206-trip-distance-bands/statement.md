@@ -1,6 +1,6 @@
-# Trip Distance Bands
+# Group Trips into Distance Bands
 
-> Topic: **Master Aggregate & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Topic: **Aggregation & Built-in Functions** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

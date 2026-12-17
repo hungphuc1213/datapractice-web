@@ -1,10 +1,12 @@
-# Thông báo trạng thái cho hành khách bằng apply
+# Tạo thông báo trạng thái cho hành khách (apply)
 
 > Chủ đề: **Tính toán cột & logic điều kiện** · Độ khó: **trung bình** · Ngôn ngữ: **Python (pandas)**
 
 ## Bối cảnh
 
 Bạn là Data Analyst tại **SkyRoute**, một hãng hàng không (hư cấu) khai thác đường bay nội địa và quốc tế từ Việt Nam. `flights` có mỗi chuyến bay một dòng và `routes` mô tả từng đường bay. Ứng dụng di động hiển thị một thông báo ngắn cho mỗi chuyến, ghép từ nhiều cột.
+
+Bài này chỉ dùng bảng `flights`.
 
 ## Dữ liệu
 
