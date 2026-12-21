@@ -17,7 +17,15 @@ import {
   LocaleType,
   mergeLocales,
 } from "@univerjs/presets";
-import { DocSelectionManagerService, IEditorService, UniverSheetsCorePreset } from "@univerjs/preset-sheets-core";
+import {
+  deserializeRangeWithSheet,
+  DocSelectionManagerService,
+  IEditorService,
+  IRenderManagerService,
+  RefSelectionsRenderService,
+  sequenceNodeType,
+  UniverSheetsCorePreset,
+} from "@univerjs/preset-sheets-core";
 import { UniverSheetsFilterPreset } from "@univerjs/preset-sheets-filter";
 import { UniverSheetsFindReplacePreset } from "@univerjs/preset-sheets-find-replace";
 import { UniverSheetsConditionalFormattingPreset } from "@univerjs/preset-sheets-conditional-formatting";
@@ -89,6 +97,7 @@ const BLOCKED_EVERYWHERE = new Set([
 ]);
 const SET_VALUES = "sheet.mutation.set-range-values";
 const TOGGLE_ABSOLUTE = "formula-ui.operation.change-ref-to-absolute"; // F4
+const EDIT_CELL = "sheet.operation.set-cell-edit-visible";
 // Univer's own protection menus: the guard below already locks the layout, and a learner must not lock answer cells.
 const HIDDEN_MENUS = Object.fromEntries(
   [
@@ -302,6 +311,42 @@ function syncEditors(univer: Univer) {
   if (text?.startsWith("=")) editors.getEditor(id === CELL_EDITOR ? FORMULA_BAR : CELL_EDITOR)?.replaceText(text, false);
 }
 
+/**
+ * While the next range is picked, Univer rewrites the earlier references from the coloured frames on the sheet, and the
+ * frames do not know about "$": =SUMIFS($H$2:$H$31, … lost its locks. Copy them back from the formula being typed.
+ * Called when a cell opens for editing: the frames do not exist yet when the workbook is created.
+ */
+const lockedFrames = new WeakSet<RefSelectionsRenderService>();
+function keepLocks(univer: Univer) {
+  const injector = univer.univer.__getInjector();
+  const workbookId = univer.univerAPI.getActiveWorkbook()?.getId() ?? "";
+  const frames = injector.get(IRenderManagerService).getRenderUnitById(workbookId)?.with(RefSelectionsRenderService);
+  if (!frames || lockedFrames.has(frames)) return;
+  lockedFrames.add(frames);
+  const editors = injector.get(IEditorService);
+  const lexer = univer.univerAPI.getFormula().lexerTreeBuilder;
+  const read = frames.getSelectionDataWithStyle.bind(frames);
+  frames.getSelectionDataWithStyle = () => {
+    const selections = read();
+    const text = editors.getEditor(editors.getFocusId() ?? undefined)?.getDocumentData().body?.dataStream.replace(/\r\n$/, "");
+    if (!text?.startsWith("=") || !text.includes("$")) return selections;
+    const open = univer.univerAPI.getActiveWorkbook()?.getActiveSheet().getSheetName();
+    const refs = (lexer.sequenceNodesBuilder(text) ?? [])
+      .flatMap((node) => (typeof node === "object" && node.nodeType === sequenceNodeType.REFERENCE ? [deserializeRangeWithSheet(node.token)] : []))
+      .filter((ref) => (ref.sheetName || ANSWER_SHEET) === open)
+      .map((ref) => ref.range);
+    return selections.map((sel) => {
+      const at = sel.rangeWithCoord;
+      const i = refs.findIndex(
+        (ref) => ref.startRow === at.startRow && ref.endRow === at.endRow && ref.startColumn === at.startColumn && ref.endColumn === at.endColumn,
+      );
+      if (i < 0) return sel;
+      const [{ startAbsoluteRefType, endAbsoluteRefType }] = refs.splice(i, 1);
+      return { ...sel, rangeWithCoord: { ...at, startAbsoluteRefType, endAbsoluteRefType } };
+    });
+  };
+}
+
 type CellMap = Record<string, Record<string, { v?: unknown; f?: unknown; si?: unknown; p?: unknown } | null>>;
 
 function touchesValues(cellValue: CellMap | undefined, allowed: (r: number, c: number) => boolean): boolean {
@@ -380,6 +425,7 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
     // Guard: data sheets are read-only; on Answer only the highlighted cells take values; no structural edits.
     const guard = api.addEvent(api.Event.BeforeCommandExecute, (event) => {
       if (loading.current) return;
+      if (event.id === EDIT_CELL) keepLocks(instance);
       if (event.id === TOGGLE_ABSOLUTE) {
         if (lockWholeRange(instance)) event.cancel = true;
         return;
