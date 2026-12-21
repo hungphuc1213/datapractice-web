@@ -29,7 +29,7 @@ Index Scan using ix_orders_customer on orders  (cost=0.43..12.50 rows=9 width=64
 
 ## 3. Indexes
 
-An **index** is like the index at the back of a book: instead of reading every page, the database looks up the index and jumps to the right place. A B-tree index (the default) helps `=`, `<`, `>`, `BETWEEN`, `LIKE 'abc%'` and `ORDER BY` on the indexed column.
+An **index** is like the index at the back of a book: instead of reading every page, the database looks up the index and jumps to the right place. A B-tree index (the default) helps `=`, `<`, `>`, `BETWEEN`, `LIKE 'abc%'` (in PostgreSQL only with the `C` collation or `text_pattern_ops`) and `ORDER BY` on the indexed column.
 
 The price: indexes take space and slow down INSERT / UPDATE. An index pays off when the filter keeps a **small fraction** of the table; to fetch 60% of a table, a full scan is faster.
 

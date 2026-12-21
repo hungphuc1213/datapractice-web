@@ -3,9 +3,9 @@
 -- Bug (vi): || không có COALESCE → card_label là NULL khi thiếu dòng xe
 WITH cleaned AS (
     SELECT driver_id,
-           INITCAP(REGEXP_REPLACE(TRIM(full_name), '\s+', ' ', 'g')) AS full_name,
+           INITCAP(TRIM(REGEXP_REPLACE(full_name, '\s+', ' ', 'g'))) AS full_name,
            REPLACE(UPPER(TRIM(plate_number)), '.', '') AS plate,
-           INITCAP(NULLIF(REGEXP_REPLACE(TRIM(vehicle_model), '\s+', ' ', 'g'), '')) AS vehicle_model
+           INITCAP(NULLIF(TRIM(REGEXP_REPLACE(vehicle_model, '\s+', ' ', 'g')), '')) AS vehicle_model
     FROM drivers
     WHERE home_city = 'Lumora'
 )

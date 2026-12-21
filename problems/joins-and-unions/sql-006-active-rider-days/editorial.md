@@ -20,7 +20,7 @@ WHERE unlock_date BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
 
 ## Common mistakes
 
-- Unlock_date < '2026-01-31' → the last day of the month is lost
+- unlock_date < '2026-01-31' → the last day of the month is lost
 - WHERE only on the second SELECT → app unlocks outside January leak in
 - UNION ALL → duplicate rows remain
 

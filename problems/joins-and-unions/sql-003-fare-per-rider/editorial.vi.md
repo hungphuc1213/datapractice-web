@@ -23,7 +23,7 @@ GROUP BY p.rider_id, p.rider_name, p.home_district;
 
 ## Lỗi thường gặp
 
-- COUNT(*) thay cho COUNT(t.ride_id) → khách không có chuyến bị tính là 1
+- COUNT(*) thay cho COUNT(rd.ride_id) → khách không có chuyến bị tính là 1
 - INNER JOIN → khách không có chuyến biến mất
 - Không có COALESCE → total_fare là NULL thay vì 0
 

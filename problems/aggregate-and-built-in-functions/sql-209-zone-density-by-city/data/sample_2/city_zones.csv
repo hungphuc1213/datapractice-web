@@ -5,7 +5,7 @@ zone_id,city,zone_name,area_km2,population,launch_year
 4,kessel bay,D,0.01,9,2024
 5,,E,4.00,400,
 6,,F,9.00,900,2026
-7,	brightwater,G,25.00,12345,2026
+7,  brightwater,G,25.00,12345,2026
 8,Silver  Pine,H,1.00,1,2025
 9,silver pine ,I,1.00,2,2025
 10,Northfield,J,2.56,25600,2023

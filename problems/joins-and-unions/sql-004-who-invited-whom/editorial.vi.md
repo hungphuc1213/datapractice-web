@@ -19,7 +19,7 @@ LEFT JOIN riders inv
 ## Lỗi thường gặp
 
 - INNER JOIN → khách không có người mời biến mất
-- Đảo điều kiện join (u.rider_id = r.invited_by) → trả về những người khách đã mời, không phải người mời họ
+- Đảo điều kiện join (p.rider_id = inv.invited_by) → trả về những người khách đã mời, không phải người mời họ
 
 ## Tự làm lại
 

@@ -5,7 +5,7 @@ type: sql
 difficulty: medium
 tags: [correlated-subquery, subquery-in-select]
 dialect: postgres
-timeout_s: 5
+timeout_s: 10
 tables:
   rides:
     ride_id: INTEGER

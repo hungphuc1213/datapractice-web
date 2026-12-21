@@ -26,8 +26,8 @@ GROUP BY p.rider_id, p.rider_name, inv.rider_name, ginv.rider_name;
 
 ## Common mistakes
 
-- COUNT(*) instead of COUNT(d.rider_id) → riders who invited nobody get 1
-- Second self join uses u.invited_by instead of r.invited_by → grand_inviter_name repeats the inviter
+- COUNT(*) instead of COUNT(invitee.rider_id) → riders who invited nobody get 1
+- Second self join uses p.invited_by instead of inv.invited_by → grand_inviter_name repeats the inviter
 - INNER JOIN for the inviter's inviter → riders whose inviter has no (existing) inviter disappear
 
 ## Try it yourself

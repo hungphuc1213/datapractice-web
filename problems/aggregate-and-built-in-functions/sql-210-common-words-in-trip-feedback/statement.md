@@ -56,7 +56,7 @@ Exact column names, in this order:
 
 ## Notes
 
-- `regexp_split_to_table(text, '\s+')` (or `string_to_table`) returns one row per piece; leading/trailing spaces can produce empty pieces.
+- `regexp_split_to_table(text, '\s+')` returns one row per piece; leading/trailing spaces can produce empty pieces.
 - `regexp_replace(text, '[^a-z]', '', 'g')` removes unwanted characters.
 - Only `SELECT` / `WITH` statements are allowed (one statement).
 - Your query is graded on Test cases 1-3 (public data, shown with the expected output after you submit) and on a hidden check with new, private data; do not hardcode values.

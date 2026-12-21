@@ -1,6 +1,6 @@
 ## Hướng làm
 
-1. Chuẩn hóa tên thành phố trong một CTE: cắt khoảng trắng, gộp khoảng trắng bên trong, `INITCAP`, và biến chuỗi rỗng thành NULL rồi thành 'Unknown' bằng `COALESCE(NULLIF(...), 'Unknown')`. Nếu không, một thành phố sẽ bị tách thành nhiều nhóm.
+1. Chuẩn hóa tên thành phố trong một CTE: gộp mọi chuỗi khoảng trắng thành một dấu cách, rồi `TRIM`, `INITCAP`, và biến chuỗi rỗng thành NULL rồi thành 'Unknown' bằng `COALESCE(NULLIF(...), 'Unknown')`. Nếu không, một thành phố sẽ bị tách thành nhiều nhóm.
 2. Nhóm theo tên thành phố đã làm sạch, đếm số khu vực và cộng dân số.
 3. Mật độ là tỉ số của các tổng, `SUM(population) / SUM(area_km2)`, không phải trung bình mật độ từng khu vực. Bảo vệ phép chia bằng `NULLIF(..., 0)`.
 4. Các cột còn lại dùng `SQRT`, `LENGTH(population::text)` và `COUNT(*) FILTER (...)`.
@@ -11,7 +11,7 @@
 WITH normalised AS (
     SELECT
         COALESCE(
-            INITCAP(NULLIF(REGEXP_REPLACE(TRIM(city), '\s+', ' ', 'g'), '')),
+            INITCAP(NULLIF(TRIM(REGEXP_REPLACE(city, '\s+', ' ', 'g')), '')),
             'Unknown'
         )            AS city,
         area_km2,

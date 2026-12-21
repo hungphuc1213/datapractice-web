@@ -62,7 +62,7 @@ GROUP BY a.cohort_start, a.month_number, s.cohort_size;
 
 - Cohort is based on every ride (cancelled included) → riders land in the wrong cohort
 - Counts rides instead of distinct riders
-- Month_number = days / 30 → wrong at month boundaries (Jan 31 → Feb 1 gives 0)
+- month_number = days / 30 → wrong at month boundaries (Jan 31 → Feb 1 gives 0)
 
 ## Try it yourself
 

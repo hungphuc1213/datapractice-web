@@ -25,8 +25,8 @@ GROUP BY d.district_id, d.district_name;
 
 ## Lỗi thường gặp
 
-- Districts LEFT JOIN stations LEFT JOIN rides, rồi COUNT(DISTINCT m.station_id) → đếm cả trạm không có chuyến hoàn thành
-- Rides LEFT JOIN stations LEFT JOIN districts → mất các quận trống và chuyến không gắn được quận tạo thành dòng quận NULL
+- districts LEFT JOIN stations LEFT JOIN rides, rồi COUNT(DISTINCT s.station_id) → đếm cả trạm không có chuyến hoàn thành
+- rides LEFT JOIN stations LEFT JOIN districts → mất các quận trống và chuyến không gắn được quận tạo thành dòng quận NULL
 - Đặt ride_status = 'completed' ở WHERE sau RIGHT JOIN → quận không có chuyến hoàn thành biến mất
 
 ## Tự làm lại

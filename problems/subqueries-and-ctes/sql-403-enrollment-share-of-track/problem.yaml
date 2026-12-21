@@ -5,7 +5,7 @@ type: sql
 difficulty: easy
 tags: [subquery-in-select, correlated-subquery, percentage]
 dialect: postgres
-timeout_s: 5
+timeout_s: 10
 tables:
   enrollments:
     enrollment_id: INTEGER

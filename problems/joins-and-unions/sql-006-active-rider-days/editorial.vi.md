@@ -20,7 +20,7 @@ WHERE unlock_date BETWEEN DATE '2026-01-01' AND DATE '2026-01-31';
 
 ## Lỗi thường gặp
 
-- Unlock_date < '2026-01-31' → mất ngày cuối cùng của tháng
+- unlock_date < '2026-01-31' → mất ngày cuối cùng của tháng
 - WHERE chỉ ở SELECT thứ hai → lượt mở khóa bằng app ngoài tháng 1 lọt vào
 - UNION ALL → các dòng trùng vẫn còn
 

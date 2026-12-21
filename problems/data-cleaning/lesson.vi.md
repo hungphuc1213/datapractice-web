@@ -30,12 +30,12 @@ Một câu `SELECT status, COUNT(*) FROM bookings GROUP BY status` cho bạn th�
 ## 2. Chuỗi: trim, hoa thường, khoảng trắng
 
 ```sql
-SELECT INITCAP(REGEXP_REPLACE(TRIM(guest_name), '\s+', ' ', 'g')) AS guest_name,
+SELECT INITCAP(TRIM(REGEXP_REPLACE(guest_name, '\s+', ' ', 'g'))) AS guest_name,
        LOWER(TRIM(status)) AS status
 FROM bookings;
 ```
 
-- `TRIM` bỏ khoảng trắng đầu/cuối; `REGEXP_REPLACE(…, '\s+', ' ', 'g')` gộp nhiều khoảng trắng ở giữa thành một.
+- `REGEXP_REPLACE(…, '\s+', ' ', 'g')` gộp mọi chuỗi khoảng trắng (kể cả tab, xuống dòng) thành một dấu cách; sau đó `TRIM` bỏ dấu cách đầu/cuối. Riêng `TRIM` chỉ bỏ dấu cách, không bỏ tab, nên đặt sau cùng.
 - Chuẩn hóa hoa thường **trước** khi so sánh hay gom nhóm: `LOWER(TRIM(x))`.
 - Chuỗi rỗng không phải NULL: `NULLIF(TRIM(x), '')` biến ô trống thành NULL để `COUNT` và `COALESCE` coi là thiếu.
 
@@ -95,7 +95,7 @@ Quyết định có chủ đích: bỏ dòng, điền mặc định, hay điền
 ```sql
 SELECT DISTINCT * FROM bookings;                      -- loại bỏ
 SELECT booking_id, COUNT(*) FROM bookings
-GROUP BY booking_id, guest_name, status, nightly_rate, check_in
+GROUP BY booking_id, guest_name, nationality, status, nightly_rate, check_in
 HAVING COUNT(*) > 1;                                  -- liệt kê
 ```
 

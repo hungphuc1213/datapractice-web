@@ -72,7 +72,7 @@ ORDER BY cohort_month;
 ## Common mistakes
 
 - Active * 100 / cohort_size with integers → percentages are truncated (33 instead of 33.33)
-- Month_number = month - month only → Dec → Jan activity is lost / misplaced
+- month_number = month - month only → Dec → Jan activity is lost / misplaced
 - Pivots a long retention table with MAX(CASE ...) → NULL instead of 0.00 when nobody was active
 
 ## Try it yourself

@@ -41,9 +41,9 @@ ORDER BY c.station_type, w.week_start;
 
 ## Lỗi thường gặp
 
-- Ride_date BETWEEN week_start AND week_start + 7 → chuyến vào Thứ Hai kế tiếp bị tính vào hai tuần
+- ride_date BETWEEN week_start AND week_start + 7 → chuyến vào Thứ Hai kế tiếp bị tính vào hai tuần
 - COUNT(*) sau LEFT JOIN → ô loại trạm-tuần trống có ride_count = 1 thay vì 0
-- Ride_status = 'completed' ở WHERE sau LEFT JOIN → ô trống (và loại trạm không có chuyến hoàn thành) biến mất
+- ride_status = 'completed' ở WHERE sau LEFT JOIN → ô trống (và loại trạm không có chuyến hoàn thành) biến mất
 
 ## Tự làm lại
 

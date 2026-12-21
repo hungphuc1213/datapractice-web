@@ -23,7 +23,7 @@ GROUP BY p.rider_id, p.rider_name, p.home_district;
 
 ## Common mistakes
 
-- COUNT(*) instead of COUNT(t.ride_id) → riders without rides are counted as 1
+- COUNT(*) instead of COUNT(rd.ride_id) → riders without rides are counted as 1
 - INNER JOIN → riders without rides disappear
 - No COALESCE → total_fare is NULL instead of 0
 

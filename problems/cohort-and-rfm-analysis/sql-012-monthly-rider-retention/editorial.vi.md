@@ -62,7 +62,7 @@ GROUP BY a.cohort_start, a.month_number, s.cohort_size;
 
 - Cohort dựa trên mọi chuyến (kể cả bị hủy) → khách rơi vào sai cohort
 - Đếm số chuyến thay vì số khách khác nhau
-- Month_number = số ngày / 30 → sai ở ranh giới tháng (31/1 → 1/2 ra 0)
+- month_number = số ngày / 30 → sai ở ranh giới tháng (31/1 → 1/2 ra 0)
 
 ## Tự làm lại
 

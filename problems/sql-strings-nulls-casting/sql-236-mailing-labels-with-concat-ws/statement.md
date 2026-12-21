@@ -23,7 +23,7 @@ You are a Data Analyst at LeadHub, a fictional training center. Sign-up forms fr
 
 ## Requirements
 
-- `badge`: the clean name, then ` - `, then the clean city, e.g. `Nguyen An - Ha Noi`. Clean = spaces at both ends removed and every word capitalised (`INITCAP(TRIM(...))`).
+- `badge`: the clean name, then ` - `, then the clean city, e.g. `Nguyen An - Ha Noi`. Clean = spaces at both ends removed and every word capitalised (`INITCAP(TRIM(...))`); extra spaces **between** words are kept as they are and count in the length.
 - When the city is NULL the badge is only the name (no trailing ` - `).
 - `name_length`: number of characters of the clean name.
 

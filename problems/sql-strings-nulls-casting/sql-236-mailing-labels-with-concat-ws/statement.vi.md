@@ -23,7 +23,7 @@ Bạn là Data Analyst tại LeadHub, một trung tâm đào tạo giả lập. 
 
 ## Yêu cầu
 
-- `badge`: tên đã làm sạch, rồi ` - `, rồi thành phố đã làm sạch, ví dụ `Nguyen An - Ha Noi`. Làm sạch = bỏ khoảng trắng hai đầu và viết hoa chữ đầu mỗi từ (`INITCAP(TRIM(...))`).
+- `badge`: tên đã làm sạch, rồi ` - `, rồi thành phố đã làm sạch, ví dụ `Nguyen An - Ha Noi`. Làm sạch = bỏ khoảng trắng hai đầu và viết hoa chữ đầu mỗi từ (`INITCAP(TRIM(...))`); khoảng trắng thừa **giữa** các từ được giữ nguyên và vẫn tính vào độ dài.
 - Khi city là NULL, badge chỉ có tên (không có ` - ` ở cuối).
 - `name_length`: số ký tự của tên đã làm sạch.
 

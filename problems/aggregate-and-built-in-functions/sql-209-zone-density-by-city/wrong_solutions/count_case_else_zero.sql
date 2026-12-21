@@ -2,7 +2,7 @@
 -- Bug: COUNT(CASE ... ELSE 0 END) -> counts every zone, not only recent launches
 -- Bug (vi): COUNT(CASE ... ELSE 0 END) → đếm mọi khu vực, không chỉ các khu vực mới triển khai
 WITH normalised AS (
-    SELECT COALESCE(INITCAP(NULLIF(REGEXP_REPLACE(TRIM(city), '\s+', ' ', 'g'), '')), 'Unknown') AS city,
+    SELECT COALESCE(INITCAP(NULLIF(TRIM(REGEXP_REPLACE(city, '\s+', ' ', 'g')), '')), 'Unknown') AS city,
            area_km2, population, launch_year
     FROM city_zones
 )

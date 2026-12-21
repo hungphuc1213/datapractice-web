@@ -25,8 +25,8 @@ GROUP BY d.district_id, d.district_name;
 
 ## Common mistakes
 
-- Districts LEFT JOIN stations LEFT JOIN rides, then COUNT(DISTINCT m.station_id) → also counts stations with no completed ride
-- Rides LEFT JOIN stations LEFT JOIN districts → empty districts are lost and unmappable rides form a NULL district row
+- districts LEFT JOIN stations LEFT JOIN rides, then COUNT(DISTINCT s.station_id) → also counts stations with no completed ride
+- rides LEFT JOIN stations LEFT JOIN districts → empty districts are lost and unmappable rides form a NULL district row
 - Puts ride_status = 'completed' in WHERE after the RIGHT JOIN → districts without completed rides disappear
 
 ## Try it yourself

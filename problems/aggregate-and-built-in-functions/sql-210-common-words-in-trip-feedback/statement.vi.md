@@ -56,7 +56,7 @@ Tên cột chính xác, theo đúng thứ tự:
 
 ## Ghi chú
 
-- `regexp_split_to_table(text, '\s+')` (hoặc `string_to_table`) trả về mỗi mảnh một dòng; khoảng trắng đầu/cuối có thể sinh ra mảnh rỗng.
+- `regexp_split_to_table(text, '\s+')` trả về mỗi mảnh một dòng; khoảng trắng đầu/cuối có thể sinh ra mảnh rỗng.
 - `regexp_replace(text, '[^a-z]', '', 'g')` xóa các ký tự không mong muốn.
 - Chỉ cho phép câu lệnh `SELECT` / `WITH` (một câu lệnh).
 - Câu truy vấn của bạn được chấm trên Test case 1-3 (dữ liệu công khai, hiện kèm expected output sau khi nộp) và một bài kiểm tra ẩn với dữ liệu mới, giữ kín; không gán cứng giá trị.

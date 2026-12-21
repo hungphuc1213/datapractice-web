@@ -5,12 +5,16 @@ title_vi: Frame, phân vị & các mẫu bài toán
 questions:
 - prompt: 'Days with deliveries: 03-01, 03-02, 03-09. For 03-09, which frame sums only the last 7 calendar days?'
   prompt_vi: 'Các ngày có giao: 03-01, 03-02, 03-09. Với 03-09, frame nào chỉ cộng 7 ngày lịch gần nhất?'
-  options: &id001
+  options:
   - ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
   - RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW
   - ROWS UNBOUNDED PRECEDING
   - No frame
-  options_vi: *id001
+  options_vi:
+  - ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+  - RANGE BETWEEN INTERVAL '6 days' PRECEDING AND CURRENT ROW
+  - ROWS UNBOUNDED PRECEDING
+  - Không ghi frame
   answer: 1
   explanation: RANGE with an INTERVAL compares dates; ROWS counts rows and would include 03-01 and 03-02.
   explanation_vi: RANGE với INTERVAL so sánh ngày; ROWS đếm dòng nên sẽ lấy cả 03-01 và 03-02.

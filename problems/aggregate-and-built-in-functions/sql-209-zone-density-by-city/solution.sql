@@ -1,7 +1,7 @@
 WITH normalised AS (
     SELECT
         COALESCE(
-            INITCAP(NULLIF(REGEXP_REPLACE(TRIM(city), '\s+', ' ', 'g'), '')),
+            INITCAP(NULLIF(TRIM(REGEXP_REPLACE(city, '\s+', ' ', 'g')), '')),
             'Unknown'
         )            AS city,
         area_km2,

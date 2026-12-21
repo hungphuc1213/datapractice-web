@@ -26,8 +26,8 @@ GROUP BY p.rider_id, p.rider_name, inv.rider_name, ginv.rider_name;
 
 ## Lỗi thường gặp
 
-- COUNT(*) thay cho COUNT(d.rider_id) → khách không mời ai có giá trị 1
-- Self join lần hai dùng u.invited_by thay vì r.invited_by → grand_inviter_name lặp lại người mời
+- COUNT(*) thay cho COUNT(invitee.rider_id) → khách không mời ai có giá trị 1
+- Self join lần hai dùng p.invited_by thay vì inv.invited_by → grand_inviter_name lặp lại người mời
 - INNER JOIN cho người mời của người mời → khách có người mời không có người mời (còn tồn tại) bị biến mất
 
 ## Tự làm lại

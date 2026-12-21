@@ -33,7 +33,7 @@ ORDER BY l.learner_id;
 ## Lỗi thường gặp
 
 - Đặt paid_amount >= 200 cho từng lượt ghi danh (WHERE) thay vì cho tổng đã tổng hợp
-- Total_paid > 200 → mất học viên trả đúng 200 USD
+- total_paid > 200 → mất học viên trả đúng 200 USD
 - Quên status = 'paid' → lượt ghi danh bị hoàn tiền vẫn được đếm và cộng
 
 ## Tự làm lại

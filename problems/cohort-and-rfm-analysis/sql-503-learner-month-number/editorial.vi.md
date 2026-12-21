@@ -49,8 +49,8 @@ INNER JOIN cohort c
 
 ## Lỗi thường gặp
 
-- Month_number = số ngày từ lần mua đầu / 30 → sai ở ranh giới tháng
-- Month_number = chỉ lấy tháng trừ tháng → tháng 12/2025 → tháng 1/2026 ra -11
+- month_number = số ngày từ lần mua đầu / 30 → sai ở ranh giới tháng
+- month_number = chỉ lấy tháng trừ tháng → tháng 12/2025 → tháng 1/2026 ra -11
 - Không có DISTINCT → mỗi giao dịch một dòng thay vì mỗi tháng hoạt động một dòng
 
 ## Tự làm lại

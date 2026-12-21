@@ -26,7 +26,7 @@ GROUP BY 1;
 
 ## Lỗi thường gặp
 
-- Distance_km < 8 cho Medium → đúng 8 km rơi vào Long
+- distance_km < 8 cho Medium → đúng 8 km rơi vào Long
 - Quên status = 'completed' → yêu cầu bị hủy / khách không xuất hiện làm phình nhóm Unknown
 - Không có nhánh NULL → chuyến mất GPS rơi vào ELSE 'Very Long'
 

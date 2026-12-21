@@ -37,8 +37,8 @@ GROUP BY v.learner_id, s.snapshot_date;
 ## Lỗi thường gặp
 
 - Frequency = COUNT(DISTINCT purchased_at) → hai giao dịch cùng ngày chỉ tính một lần
-- Snapshot_date = MAX(purchased_at) của bảng gốc + 1 → một dòng thất bại / quà tặng xảy ra sau làm lệch recency
-- Snapshot_date = MAX(purchased_at) (quên + 1 ngày) → recency lệch một ngày
+- snapshot_date = MAX(purchased_at) của bảng gốc + 1 → một dòng thất bại / quà tặng xảy ra sau làm lệch recency
+- snapshot_date = MAX(purchased_at) (quên + 1 ngày) → recency lệch một ngày
 
 ## Tự làm lại
 

@@ -28,7 +28,7 @@ Bạn là Data Analyst tại **PedalGo**, công ty xe đạp chia sẻ trong th�
 |---|---|---|
 | `ride_id` | INTEGER | Mã chuyến (khóa chính, duy nhất) |
 | `rider_id` | INTEGER | Khách đi xe (FK → `riders.rider_id`), có thể NULL (chuyến trả bằng vé khách vãng lai dùng một lần) |
-| `station_id` | INTEGER | Trạm xuất phát (FK → `stations.station_id`), có thể trỏ tới trạm không tồn tại |
+| `station_id` | INTEGER | Trạm xuất phát (FK → `stations.station_id`), có thể NULL hoặc trỏ tới trạm không tồn tại |
 | `ride_date` | DATE | Ngày đi |
 | `fare` | INTEGER | Cước tính bằng cent Mỹ, luôn > 0 |
 | `ride_status` | TEXT | `'completed'` / `'cancelled'` / `'refunded'` |

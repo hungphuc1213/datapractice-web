@@ -2,7 +2,7 @@
 -- Bug: averages per-zone densities instead of dividing the two sums
 -- Bug (vi): Lấy trung bình mật độ từng khu vực thay vì chia hai tổng
 WITH normalised AS (
-    SELECT COALESCE(INITCAP(NULLIF(REGEXP_REPLACE(TRIM(city), '\s+', ' ', 'g'), '')), 'Unknown') AS city,
+    SELECT COALESCE(INITCAP(NULLIF(TRIM(REGEXP_REPLACE(city, '\s+', ' ', 'g')), '')), 'Unknown') AS city,
            area_km2, population, launch_year
     FROM city_zones
 )

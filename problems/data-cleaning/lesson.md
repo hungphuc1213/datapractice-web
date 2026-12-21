@@ -30,12 +30,12 @@ A quick `SELECT status, COUNT(*) FROM bookings GROUP BY status` shows every spel
 ## 2. Text: trim, case, spaces
 
 ```sql
-SELECT INITCAP(REGEXP_REPLACE(TRIM(guest_name), '\s+', ' ', 'g')) AS guest_name,
+SELECT INITCAP(TRIM(REGEXP_REPLACE(guest_name, '\s+', ' ', 'g'))) AS guest_name,
        LOWER(TRIM(status)) AS status
 FROM bookings;
 ```
 
-- `TRIM` removes leading/trailing spaces; `REGEXP_REPLACE(…, '\s+', ' ', 'g')` collapses inner runs of spaces.
+- `REGEXP_REPLACE(…, '\s+', ' ', 'g')` collapses every run of whitespace (tabs and line breaks included) into one space; `TRIM` then removes the leading/trailing space. `TRIM` alone removes only spaces, not tabs, so it goes last.
 - Normalize case **before** comparing or grouping: `LOWER(TRIM(x))`.
 - Empty string is not NULL: `NULLIF(TRIM(x), '')` turns blanks into NULL so that `COUNT` and `COALESCE` treat them as missing.
 
@@ -95,7 +95,7 @@ Decide deliberately: drop the row, fill a default, or fill from related data. Th
 ```sql
 SELECT DISTINCT * FROM bookings;                      -- remove them
 SELECT booking_id, COUNT(*) FROM bookings
-GROUP BY booking_id, guest_name, status, nightly_rate, check_in
+GROUP BY booking_id, guest_name, nationality, status, nightly_rate, check_in
 HAVING COUNT(*) > 1;                                  -- list them
 ```
 

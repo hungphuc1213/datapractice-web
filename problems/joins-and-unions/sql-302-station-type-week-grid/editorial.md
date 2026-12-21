@@ -41,9 +41,9 @@ ORDER BY c.station_type, w.week_start;
 
 ## Common mistakes
 
-- Ride_date BETWEEN week_start AND week_start + 7 → a ride on the next Monday is counted in two weeks
+- ride_date BETWEEN week_start AND week_start + 7 → a ride on the next Monday is counted in two weeks
 - COUNT(*) after the LEFT JOIN → an empty station_type-week cell gets ride_count = 1 instead of 0
-- Ride_status = 'completed' in WHERE after the LEFT JOIN → empty cells (and station types without completed rides) disappear
+- ride_status = 'completed' in WHERE after the LEFT JOIN → empty cells (and station types without completed rides) disappear
 
 ## Try it yourself
 

@@ -26,7 +26,7 @@ GROUP BY 1;
 
 ## Common mistakes
 
-- Distance_km < 8 for Medium → exactly 8 km lands in Long
+- distance_km < 8 for Medium → exactly 8 km lands in Long
 - Forgets status = 'completed' → cancelled / no-show requests inflate the Unknown band
 - No NULL branch → GPS-lost trips land in ELSE 'Very Long'
 

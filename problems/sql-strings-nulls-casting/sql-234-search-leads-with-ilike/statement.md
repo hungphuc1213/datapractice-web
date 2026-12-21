@@ -25,7 +25,7 @@ You are a Data Analyst at LeadHub, a fictional training center. Sign-up forms fr
 
 - Keep leads whose `full_name` contains `nguyen` in **any** letter case (`Nguyen`, `NGUYEN`, `nguyen`).
 - and whose `source` starts with `facebook` in any letter case (`Facebook Ads`, `facebook ads`).
-- `clean_name`: `full_name` with the spaces at both ends removed and every word capitalised (`INITCAP(TRIM(...))`).
+- `clean_name`: `full_name` with the spaces at both ends removed and every word capitalised (`INITCAP(TRIM(...))`). Extra spaces **between** words are kept as they are.
 
 ## Output
 

@@ -60,7 +60,7 @@ FROM rfm_score;
 
 - Không lọc ride_status → chuyến bị hủy/hoàn tiền lọt vào R, F và M
 - Sắp recency tăng dần → khách gần đây nhất bị điểm 1 (bị đảo ngược)
-- Snapshot_date = MAX(ride_date) (quên + 1 ngày) → recency lệch một ngày
+- snapshot_date = MAX(ride_date) (quên + 1 ngày) → recency lệch một ngày
 
 ## Tự làm lại
 

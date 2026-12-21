@@ -29,7 +29,7 @@ Index Scan using ix_orders_customer on orders  (cost=0.43..12.50 rows=9 width=64
 
 ## 3. Index
 
-**Index** giống mục lục cuối sách: thay vì đọc cả cuốn, database tra mục lục để nhảy tới đúng trang. Index B-tree (mặc định) giúp các điều kiện `=`, `<`, `>`, `BETWEEN`, `LIKE 'abc%'` và `ORDER BY` trên cột được đánh index.
+**Index** giống mục lục cuối sách: thay vì đọc cả cuốn, database tra mục lục để nhảy tới đúng trang. Index B-tree (mặc định) giúp các điều kiện `=`, `<`, `>`, `BETWEEN`, `LIKE 'abc%'` (PostgreSQL cần collation `C` hoặc `text_pattern_ops`) và `ORDER BY` trên cột được đánh index.
 
 Cái giá: index chiếm dung lượng và làm chậm INSERT / UPDATE. Index đáng giá khi điều kiện lọc giữ lại **một phần nhỏ** của bảng; lấy 60% bảng thì quét cả bảng còn nhanh hơn.
 

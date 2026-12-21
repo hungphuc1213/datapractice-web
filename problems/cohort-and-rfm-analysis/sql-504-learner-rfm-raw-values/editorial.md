@@ -37,8 +37,8 @@ GROUP BY v.learner_id, s.snapshot_date;
 ## Common mistakes
 
 - Frequency = COUNT(DISTINCT purchased_at) → two purchases on the same day count once
-- Snapshot_date = MAX(purchased_at) of the raw table + 1 → a later failed / gift row shifts recency
-- Snapshot_date = MAX(purchased_at) (forgets + 1 day) → recency off by one
+- snapshot_date = MAX(purchased_at) of the raw table + 1 → a later failed / gift row shifts recency
+- snapshot_date = MAX(purchased_at) (forgets + 1 day) → recency off by one
 
 ## Try it yourself
 

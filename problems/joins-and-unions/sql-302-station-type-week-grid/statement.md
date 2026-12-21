@@ -28,7 +28,7 @@ You are a Data Analyst at **PedalGo**, a city bike-sharing company. Riders unloc
 |---|---|---|
 | `ride_id` | INTEGER | Ride ID (primary key, unique) |
 | `rider_id` | INTEGER | Rider (FK → `riders.rider_id`), may be NULL (ride paid with a one-off guest pass) |
-| `station_id` | INTEGER | Start station (FK → `stations.station_id`), may point to a station that does not exist |
+| `station_id` | INTEGER | Start station (FK → `stations.station_id`), may be NULL or point to a station that does not exist |
 | `ride_date` | DATE | Ride date |
 | `fare` | INTEGER | Fare in US cents, always > 0 |
 | `ride_status` | TEXT | `'completed'` / `'cancelled'` / `'refunded'` |

@@ -1,6 +1,6 @@
 ## Approach
 
-1. Normalise the city name in a CTE: trim, collapse inner spaces, `INITCAP`, and turn empty strings into NULL then 'Unknown' with `COALESCE(NULLIF(...), 'Unknown')`. Otherwise one city splits into several groups.
+1. Normalise the city name in a CTE: collapse every run of whitespace into one space, then `TRIM`, `INITCAP`, and turn empty strings into NULL then 'Unknown' with `COALESCE(NULLIF(...), 'Unknown')`. Otherwise one city splits into several groups.
 2. Group by the cleaned city and count zones, sum population.
 3. Density is the ratio of the sums, `SUM(population) / SUM(area_km2)`, not the average of each zone's density. Protect the division with `NULLIF(..., 0)`.
 4. The other columns use `SQRT`, `LENGTH(population::text)` and `COUNT(*) FILTER (...)`.
@@ -11,7 +11,7 @@
 WITH normalised AS (
     SELECT
         COALESCE(
-            INITCAP(NULLIF(REGEXP_REPLACE(TRIM(city), '\s+', ' ', 'g'), '')),
+            INITCAP(NULLIF(TRIM(REGEXP_REPLACE(city, '\s+', ' ', 'g')), '')),
             'Unknown'
         )            AS city,
         area_km2,

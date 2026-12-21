@@ -25,7 +25,7 @@ Bạn là Data Analyst tại LeadHub, một trung tâm đào tạo giả lập. 
 
 - Giữ các lead có `full_name` chứa `nguyen` ở **mọi** kiểu hoa thường (`Nguyen`, `NGUYEN`, `nguyen`).
 - và có `source` bắt đầu bằng `facebook` ở mọi kiểu hoa thường (`Facebook Ads`, `facebook ads`).
-- `clean_name`: `full_name` đã bỏ khoảng trắng hai đầu và viết hoa chữ cái đầu mỗi từ (`INITCAP(TRIM(...))`).
+- `clean_name`: `full_name` đã bỏ khoảng trắng hai đầu và viết hoa chữ cái đầu mỗi từ (`INITCAP(TRIM(...))`). Khoảng trắng thừa **giữa** các từ được giữ nguyên.
 
 ## Kết quả
 

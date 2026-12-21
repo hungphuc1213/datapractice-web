@@ -49,8 +49,8 @@ INNER JOIN cohort c
 
 ## Common mistakes
 
-- Month_number = days since the first purchase / 30 → wrong at month boundaries
-- Month_number = month - month only → Dec 2025 → Jan 2026 gives -11
+- month_number = days since the first purchase / 30 → wrong at month boundaries
+- month_number = month - month only → Dec 2025 → Jan 2026 gives -11
 - No DISTINCT → one row per purchase instead of one row per active month
 
 ## Try it yourself

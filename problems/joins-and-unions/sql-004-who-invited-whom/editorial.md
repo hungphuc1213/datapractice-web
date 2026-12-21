@@ -19,7 +19,7 @@ LEFT JOIN riders inv
 ## Common mistakes
 
 - INNER JOIN → riders without an inviter disappear
-- Reversed join condition (u.rider_id = r.invited_by) → returns the people a rider invited, not their inviter
+- Reversed join condition (p.rider_id = inv.invited_by) → returns the people a rider invited, not their inviter
 
 ## Try it yourself
 

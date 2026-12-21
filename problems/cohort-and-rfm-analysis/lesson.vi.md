@@ -65,7 +65,7 @@ ORDER BY cohort_month;
 | cohort_month | m0 | m1 | m2 | m1_pct |
 |---|---|---|---|---|
 | 2026-01-01 | 200 | 80 | 60 | 40.0 |
-| 2026-02-01 | 150 | 66 | NULL… | 44.0 |
+| 2026-02-01 | 150 | 66 | 0 | 44.0 |
 
 Mẫu số luôn là **quy mô cohort** (m0), không phải tháng liền trước.
 

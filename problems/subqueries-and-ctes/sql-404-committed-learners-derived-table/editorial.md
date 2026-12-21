@@ -33,7 +33,7 @@ ORDER BY l.learner_id;
 ## Common mistakes
 
 - Puts paid_amount >= 200 on individual enrollments (WHERE) instead of on the aggregated total
-- Total_paid > 200 → learners who paid exactly 200 USD are lost
+- total_paid > 200 → learners who paid exactly 200 USD are lost
 - Forgets status = 'paid' → refunded enrollments are counted and summed
 
 ## Try it yourself

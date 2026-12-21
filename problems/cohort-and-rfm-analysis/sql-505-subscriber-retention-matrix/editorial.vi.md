@@ -72,7 +72,7 @@ ORDER BY cohort_month;
 ## Lỗi thường gặp
 
 - Active * 100 / cohort_size với số nguyên → phần trăm bị cắt (33 thay vì 33.33)
-- Month_number = chỉ lấy tháng trừ tháng → hoạt động tháng 12 → tháng 1 bị mất / đặt sai chỗ
+- month_number = chỉ lấy tháng trừ tháng → hoạt động tháng 12 → tháng 1 bị mất / đặt sai chỗ
 - Xoay một bảng giữ chân dạng dài bằng MAX(CASE ...) → NULL thay vì 0.00 khi không ai hoạt động
 
 ## Tự làm lại

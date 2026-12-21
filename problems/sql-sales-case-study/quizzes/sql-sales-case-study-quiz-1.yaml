@@ -57,12 +57,16 @@ questions:
   explanation_vi: Ở WHERE nó xóa các dòng NULL do LEFT JOIN tạo ra.
 - prompt: Two customers are both called 'Nguyen An'. How should a top-customer report group?
   prompt_vi: Hai khách cùng tên 'Nguyen An'. Báo cáo top khách hàng nên GROUP BY thế nào?
-  options: &id003
+  options:
   - GROUP BY full_name
   - GROUP BY customer_id, full_name
   - GROUP BY city
   - No GROUP BY
-  options_vi: *id003
+  options_vi:
+  - GROUP BY full_name
+  - GROUP BY customer_id, full_name
+  - GROUP BY city
+  - Không GROUP BY
   answer: 1
   explanation: Group by the key; the name is only for display.
   explanation_vi: GROUP BY theo khóa; tên chỉ để hiển thị.

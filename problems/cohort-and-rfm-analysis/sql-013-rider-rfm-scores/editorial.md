@@ -60,7 +60,7 @@ FROM rfm_score;
 
 - Does not filter ride_status → cancelled/refunded rides leak into R, F and M
 - Orders recency ascending → the most recent riders get score 1 (reversed)
-- Snapshot_date = MAX(ride_date) (forgets + 1 day) → recency is off by one
+- snapshot_date = MAX(ride_date) (forgets + 1 day) → recency is off by one
 
 ## Try it yourself
 
