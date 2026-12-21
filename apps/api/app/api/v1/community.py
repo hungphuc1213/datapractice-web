@@ -83,6 +83,10 @@ async def create_post(body: PostCreate, user: CurrentUser, session: SessionDep) 
     if body.category == "announcement":
         await notifications.broadcast_announcement(session, user.id, title, text, f"/discuss/{post_id}")
         await session.commit()
+    elif user.role != "admin":
+        who = public_name(user.full_name, user.display_name, user.id)
+        await notifications.notify_admins(session, f"{who} đăng thảo luận mới: “{title}”", text, f"/discuss/{post_id}")
+        await session.commit()
     post = await community.get_post(session, post_id, user.id, user.role == "admin")
     assert post is not None
     return post
@@ -106,12 +110,16 @@ async def add_comment(post_id: int, body: CommentCreate, user: CurrentUser, sess
     if await community.add_comment(session, post_id, user.id, body.body.strip()) is None:
         raise not_found("Post")
     owner, title = await community.post_owner(session, post_id)
+    who = public_name(user.full_name, user.display_name, user.id)
     if owner is not None and owner != user.id:
-        who = public_name(user.full_name, user.display_name, user.id)
         await notifications.notify(
             session, owner, "reply", f"{who} replied to “{title}”", body.body.strip(), f"/discuss/{post_id}"
         )
-        await session.commit()
+    if user.role != "admin":  # an admin who owns the post already got the reply notification above
+        await notifications.notify_admins(
+            session, f"{who} bình luận trong “{title}”", body.body, f"/discuss/{post_id}", skip=owner
+        )
+    await session.commit()
     post = await community.get_post(session, post_id, user.id, user.role == "admin")
     assert post is not None
     return post

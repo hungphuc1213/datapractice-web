@@ -353,7 +353,8 @@ export interface DiscussPost {
   title: string;
   locked?: boolean; // problem thread: body + comments hidden until the viewer solved the problem
   body: string;
-  problem_slug: string | null;
+  problem_slug: string | null; // as chosen by the author: a topic slug or a problem slug
+  problem?: { slug: string; topic_slug: string } | null; // the problem the post is about (null: a whole topic)
   author: DiscussAuthor;
   created_at: string;
   can_delete: boolean;

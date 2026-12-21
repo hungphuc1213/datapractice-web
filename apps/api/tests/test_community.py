@@ -214,6 +214,30 @@ def test_problem_threads_open_only_after_solving(client: Any, admin: Any, anon: 
     assert admin.get(f"/api/discuss/posts/{unsolved['id']}").json()["locked"] is False
 
 
+def test_topic_posts_link_to_the_problem_named_in_the_title(client: Any, admin: Any, board: Any) -> None:
+    """The topic picker stores a topic slug: the page linked to it as a problem ("Problem not found") and stayed locked."""
+    row = board.execute(
+        "SELECT t.slug FROM problems p JOIN topics t ON t.id = p.topic_id WHERE p.slug = 'sql-004-self-join'"
+    ).fetchone()
+    topic = row[0]
+
+    def post(title: str, slug: str) -> dict[str, Any]:
+        made = admin.post(
+            "/api/discuss/posts", json={"category": "problem", "title": title, "body": "Why 16?", "problem_slug": slug}
+        ).json()
+        return client.get(f"/api/discuss/posts/{made['id']}").json()
+
+    named = post("Testcase 02 - SQL-004-self-join", topic)
+    assert named["problem"] == {"slug": "sql-004-self-join", "topic_slug": topic} and named["locked"] is True
+    assert named["problem_slug"] == topic
+    whole_topic = post("A question about this topic", topic)
+    assert whole_topic["problem"] is None and whole_topic["locked"] is False and whole_topic["body"] == "Why 16?"
+    from_problem = post("Hint?", "sql-004-self-join")
+    assert from_problem["problem"] == {"slug": "sql-004-self-join", "topic_slug": topic} and from_problem["locked"] is True
+    listed = {i["title"]: i["locked"] for i in client.get("/api/discuss/posts").json()["items"]}
+    assert listed == {"Testcase 02 - SQL-004-self-join": True, "A question about this topic": False, "Hint?": True}
+
+
 def test_only_admins_post_announcements_and_they_are_pinned(client: Any, admin: Any, board: Any) -> None:
     body = {"category": "announcement", "title": "New topic released", "body": "Window functions are live"}
     assert client.post("/api/discuss/posts", json=body).status_code == 403

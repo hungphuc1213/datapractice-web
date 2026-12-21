@@ -116,8 +116,8 @@ export default function DiscussPostPage({ params }: { params: { id: string } }) 
                 <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
                   <p className="font-semibold">{t("discuss.lockedTitle")}</p>
                   <p className="mt-1">{t("discuss.lockedBody")}</p>
-                  {post.problem_slug && (
-                    <Link href={`/problems/x/${post.problem_slug}`} className="mt-2 inline-block font-semibold text-brand-700 underline">
+                  {post.problem && (
+                    <Link href={`/problems/${post.problem.topic_slug}/${post.problem.slug}`} className="mt-2 inline-block font-semibold text-brand-700 underline">
                       {t("discuss.lockedCta")}
                     </Link>
                   )}

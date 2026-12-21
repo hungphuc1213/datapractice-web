@@ -76,13 +76,19 @@ class CommentOut(BaseModel):
     can_delete: bool
 
 
+class LinkedProblem(BaseModel):
+    slug: str
+    topic_slug: str
+
+
 class PostOut(BaseModel):
     id: int
     category: Category
     title: str
     body: str  # "" when locked
     locked: bool = False  # problem thread: body and comments hidden until the viewer solved the problem
-    problem_slug: str | None
+    problem_slug: str | None  # as chosen by the author: a topic slug or a problem slug
+    problem: LinkedProblem | None = None  # the published problem the post is about (None: a whole topic)
     author: Author
     created_at: dt.datetime
     can_delete: bool

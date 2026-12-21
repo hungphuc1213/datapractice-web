@@ -21,8 +21,9 @@ from app.api.deps import CurrentUser, LangDep, OptionalUser, SessionDep, Setting
 from app.core.errors import ApiError, not_found
 from app.schemas.community import CommentCreate
 from app.schemas.learning import LearnedOut, LessonOut, QuizAttemptIn, QuizAttemptOut, QuizOut
-from app.services import learning
+from app.services import learning, notifications
 from app.services.access import can_open_topic
+from app.services.names import public_name
 
 PRIVATE = {"Cache-Control": "private, no-store", "Vary": "Cookie, Authorization, Accept-Language"}
 
@@ -82,6 +83,12 @@ async def add_comment(
         can_open=lambda topic, course: can_open_topic(user, topic, settings, course),
     )
     assert lesson is not None
+    if user.role != "admin":
+        who = public_name(user.full_name, user.display_name, user.id)
+        await notifications.notify_admins(
+            session, f"{who} bình luận trong bài học “{lesson.topic_title}”", text_, f"/lessons/{slug}"
+        )
+        await session.commit()
     return lesson
 
 

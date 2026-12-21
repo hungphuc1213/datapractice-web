@@ -10,7 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.services.names import public_name_sql
-from app.schemas.community import Author, CommentOut, PostListItem, PostOut, RankingEntry
+from app.schemas.community import Author, CommentOut, LinkedProblem, PostListItem, PostOut, RankingEntry
 
 # Points for each solved problem, counted once, at the moment it was first solved.
 POINTS = {"easy": 10, "medium": 20, "hard": 30}
@@ -101,21 +101,36 @@ async def rankings(
 
 # ---------------------------------------------------------------- Discuss
 
+# discuss_posts.problem_slug holds a problem slug (post started from a problem page) or a TOPIC slug (topic picker).
+# The problem a post is about: that problem, else the problem of the chosen topic whose slug is written in the title
+# ("Testcase 02 - sql-204-clean-driver-profiles"). No row = the post is about a whole topic: nothing to solve first.
+LINKED_PROBLEM_JOIN = """
+    LEFT JOIN LATERAL (
+        SELECT p.slug AS linked_slug, t.slug AS linked_topic
+        FROM problems p JOIN topics t ON t.id = p.topic_id AND t.is_published
+        WHERE p.is_published
+          AND (p.slug = d.problem_slug OR (t.slug = d.problem_slug AND strpos(lower(d.title), p.slug) > 0))
+        ORDER BY (p.slug = d.problem_slug) DESC, length(p.slug) DESC
+        LIMIT 1
+    ) lp ON true
+"""
+
 POSTS_SQL = text(
     f"""
     SELECT d.id, d.user_id, d.category, d.title, left(regexp_replace(d.body, '\\s+', ' ', 'g'), 180) AS excerpt,
-           d.problem_slug, d.created_at,
+           d.problem_slug, lp.linked_slug, d.created_at,
            {NAME} AS author_name,
            u.role = 'admin' AS author_admin,
            count(c.id) AS comment_count,
            GREATEST(d.created_at, COALESCE(max(c.created_at), d.created_at)) AS last_activity_at
     FROM discuss_posts d
     JOIN users u ON u.id = d.user_id
+    {LINKED_PROBLEM_JOIN}
     LEFT JOIN discuss_comments c ON c.post_id = d.id
     WHERE (CAST(:category AS text) IS NULL OR d.category = CAST(:category AS text))
       AND (CAST(:q AS text) IS NULL OR d.title ILIKE '%' || CAST(:q AS text) || '%'
            OR d.body ILIKE '%' || CAST(:q AS text) || '%')
-    GROUP BY d.id, u.id
+    GROUP BY d.id, u.id, lp.linked_slug
     ORDER BY (d.category = 'announcement') DESC, last_activity_at DESC, d.id DESC
     LIMIT :limit
     """
@@ -125,10 +140,11 @@ COUNTS_SQL = text("SELECT category, count(*) AS n FROM discuss_posts GROUP BY ca
 
 POST_SQL = text(
     f"""
-    SELECT d.id, d.user_id, d.category, d.title, d.body, d.problem_slug, d.created_at,
+    SELECT d.id, d.user_id, d.category, d.title, d.body, d.problem_slug, lp.linked_slug, lp.linked_topic, d.created_at,
            {NAME} AS author_name,
            u.role = 'admin' AS author_admin
     FROM discuss_posts d JOIN users u ON u.id = d.user_id
+    {LINKED_PROBLEM_JOIN}
     WHERE d.id = :id
     """
 )
@@ -177,16 +193,17 @@ async def solved_slugs(session: AsyncSession, viewer: uuid.UUID | None) -> set[s
 
 
 def spoiler_locked(
-    category: str, problem_slug: str | None, author: uuid.UUID, viewer: uuid.UUID | None, viewer_admin: bool, solved: set[str]
+    category: str, linked_slug: str | None, author: uuid.UUID, viewer: uuid.UUID | None, viewer_admin: bool, solved: set[str]
 ) -> bool:
     """Problem threads (solutions, hints) open only after the viewer solved that problem (owner request 2026-12-03).
 
+    `linked_slug`: the problem the post is about, None for a post about a whole topic (never locked: it could never open).
     The author and admins always see them."""
-    if category != "problem" or not problem_slug or viewer_admin:
+    if category != "problem" or not linked_slug or viewer_admin:
         return False
     if viewer is not None and author == viewer:
         return False
-    return problem_slug not in solved
+    return linked_slug not in solved
 
 
 async def list_posts(
@@ -201,7 +218,7 @@ async def list_posts(
     solved = await solved_slugs(session, viewer)
     out: list[PostListItem] = []
     for r in rows:
-        locked = spoiler_locked(r.category, r.problem_slug, r.user_id, viewer, viewer_admin, solved)
+        locked = spoiler_locked(r.category, r.linked_slug, r.user_id, viewer, viewer_admin, solved)
         out.append(
             PostListItem(
             id=r.id,
@@ -232,7 +249,7 @@ async def get_post(session: AsyncSession, post_id: int, viewer: uuid.UUID | None
     if row is None:
         return None
     locked = spoiler_locked(
-        row.category, row.problem_slug, row.user_id, viewer, viewer_admin, await solved_slugs(session, viewer)
+        row.category, row.linked_slug, row.user_id, viewer, viewer_admin, await solved_slugs(session, viewer)
     )
     comments = [] if locked else (await session.execute(COMMENTS_SQL, {"id": post_id})).all()
     return PostOut(
@@ -242,6 +259,7 @@ async def get_post(session: AsyncSession, post_id: int, viewer: uuid.UUID | None
         body="" if locked else row.body,
         locked=locked,
         problem_slug=row.problem_slug,
+        problem=LinkedProblem(slug=row.linked_slug, topic_slug=row.linked_topic) if row.linked_slug else None,
         author=Author(name=row.author_name, is_admin=row.author_admin),
         created_at=row.created_at,
         can_delete=viewer_admin or (viewer is not None and row.user_id == viewer),

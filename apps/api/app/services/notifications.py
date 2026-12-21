@@ -1,5 +1,6 @@
 # apps/api/app/services/notifications.py
-"""In-app notifications: announcements (to every active learner), replies to your Discuss posts."""
+"""In-app notifications: announcements (to every active learner), replies to your Discuss posts,
+and new discussion by learners (to every admin)."""
 
 from __future__ import annotations
 
@@ -35,6 +36,14 @@ NOTIFY_SQL = text(
     VALUES (:user_id, :kind, :title, :body, :link)
     """
 )
+NOTIFY_ADMINS_SQL = text(
+    """
+    INSERT INTO notifications (user_id, kind, title, body, link)
+    SELECT id, 'system', CAST(:title AS text), CAST(:body AS text), CAST(:link AS text)
+    FROM users
+    WHERE is_active AND role = 'admin' AND id IS DISTINCT FROM CAST(:skip AS uuid)
+    """
+)
 
 
 async def list_for_user(
@@ -65,3 +74,11 @@ async def notify(session: AsyncSession, user_id: uuid.UUID, kind: str, title: st
     await session.execute(
         NOTIFY_SQL, {"user_id": user_id, "kind": kind, "title": title, "body": body[:160], "link": link}
     )
+
+
+async def notify_admins(
+    session: AsyncSession, title: str, body: str, link: str, skip: uuid.UUID | None = None
+) -> None:
+    """A learner started or joined a discussion (owner request 2026-12-21). `skip`: an admin already told another way."""
+    excerpt = " ".join(body.split())[:160]
+    await session.execute(NOTIFY_ADMINS_SQL, {"title": title, "body": excerpt, "link": link, "skip": skip})
