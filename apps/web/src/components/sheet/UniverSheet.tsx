@@ -82,6 +82,17 @@ const BLOCKED_EVERYWHERE = new Set([
   "sheet.mutation.add-worksheet-merge",
 ]);
 const SET_VALUES = "sheet.mutation.set-range-values";
+// Univer's own protection menus: the guard below already locks the layout, and a learner must not lock answer cells.
+const HIDDEN_MENUS = Object.fromEntries(
+  [
+    "sheet.contextMenu.permission",
+    "sheet.command.add-range-protection-from-toolbar",
+    "sheet.command.add-range-protection-from-sheet-bar",
+    "sheet.command.delete-worksheet-protection-from-sheet-bar",
+    "sheet.command.change-sheet-protection-from-sheet-bar",
+    "sheet.command.view-sheet-permission-from-sheet-bar",
+  ].map((id) => [id, { hidden: true }]),
+);
 
 const STYLES = {
   hdr: { bl: 1, bg: { rgb: "#F3E8F5" }, cl: { rgb: "#4A2C55" } },
@@ -218,6 +229,36 @@ function readAnswer(univer: Univer, ranges: Range[]): Answer {
   return out;
 }
 
+/**
+ * Give every sheet a selected cell, then return to Answer. Univer treats a sheet without a selection as protected:
+ * typing a formula, opening a data tab for the first time and typing on showed "This range is protected".
+ */
+function selectFirstCells(univer: Univer) {
+  const workbook = univer.univerAPI.getActiveWorkbook();
+  const answer = workbook?.getSheetBySheetId(ANSWER_ID);
+  if (!workbook || !answer) return;
+  for (const sheet of [...workbook.getSheets().filter((s) => s.getSheetId() !== ANSWER_ID), answer]) {
+    workbook.setActiveSheet(sheet);
+    sheet.getRange(0, 0).activate();
+  }
+}
+
+/**
+ * Univer's formula tokenizer drops the spaces at the end of a formula being typed. After "=SUMIFS(A1:A31, " the cursor
+ * then matches no token and picking the next range with the mouse did nothing. Put those spaces back.
+ */
+function keepTrailingSpaces(univer: Univer) {
+  const lexer = univer.univerAPI.getFormula().lexerTreeBuilder;
+  const build = lexer.sequenceNodesBuilder.bind(lexer);
+  lexer.sequenceNodesBuilder = (formula) => {
+    const nodes = build(formula);
+    if (!nodes) return nodes;
+    const body = formula.replace(/^=/, "");
+    const missing = body.slice(nodes.reduce((n, node) => n + (typeof node === "string" ? node : node.token).length, 0));
+    return /^ +$/.test(missing) ? [...nodes, ...missing] : nodes;
+  };
+}
+
 type CellMap = Record<string, Record<string, { v?: unknown; f?: unknown; si?: unknown; p?: unknown } | null>>;
 
 function touchesValues(cellValue: CellMap | undefined, allowed: (r: number, c: number) => boolean): boolean {
@@ -267,6 +308,7 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
             // UX review 2026-12-15: in a half-width pane the zoom slider and footer menus squeezed the sheet tabs
             // to "…swer", so the data tabs could not be found. Adding sheets is blocked anyway (guard below).
             footer: { zoomSlider: false, menus: false, addSheetButtonConfig: { show: false } },
+            menu: HIDDEN_MENUS,
           }),
           UniverSheetsFilterPreset(),
           UniverSheetsFindReplacePreset(),
@@ -278,6 +320,7 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
       return;
     }
     univerRef.current = instance;
+    keepTrailingSpaces(instance);
     const api = instance.univerAPI;
     const ranges = editableRanges(parseTemplate(template));
     const editable = (r: number, c: number) => ranges.some((rng) => inRange(r, c, rng));
@@ -366,6 +409,7 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
       const formula = api.getFormula();
       const applied = formula.onCalculationResultApplied(20000);
       api.createWorkbook(buildWorkbook(tpl, parseAnswer(code), data, tablesSchema));
+      selectFirstCells(instance);
       lastEmitted.current = code;
       // Formulas reading a spill range (A2#) need a second pass once the spills exist (same as run.mjs).
       void applied.then(() => formula.executeCalculation()).catch(() => undefined);
