@@ -10,8 +10,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
-import { createUniver, LocaleType, mergeLocales } from "@univerjs/presets";
-import { UniverSheetsCorePreset } from "@univerjs/preset-sheets-core";
+import {
+  createUniver,
+  DOCS_FORMULA_BAR_EDITOR_UNIT_ID_KEY as FORMULA_BAR,
+  DOCS_NORMAL_EDITOR_UNIT_ID_KEY as CELL_EDITOR,
+  LocaleType,
+  mergeLocales,
+} from "@univerjs/presets";
+import { DocSelectionManagerService, IEditorService, UniverSheetsCorePreset } from "@univerjs/preset-sheets-core";
 import { UniverSheetsFilterPreset } from "@univerjs/preset-sheets-filter";
 import { UniverSheetsFindReplacePreset } from "@univerjs/preset-sheets-find-replace";
 import { UniverSheetsConditionalFormattingPreset } from "@univerjs/preset-sheets-conditional-formatting";
@@ -82,6 +88,7 @@ const BLOCKED_EVERYWHERE = new Set([
   "sheet.mutation.add-worksheet-merge",
 ]);
 const SET_VALUES = "sheet.mutation.set-range-values";
+const TOGGLE_ABSOLUTE = "formula-ui.operation.change-ref-to-absolute"; // F4
 // Univer's own protection menus: the guard below already locks the layout, and a learner must not lock answer cells.
 const HIDDEN_MENUS = Object.fromEntries(
   [
@@ -120,7 +127,7 @@ function answerCell(text: string, style?: string): CellData {
 }
 
 /** Workbook snapshot: Answer (template + answer) first, then one read-only sheet per table (Test case 1 data). */
-function buildWorkbook(tpl: Template, answer: Answer, data: VisibleData, schema: Record<string, Record<string, string>>) {
+function buildWorkbook(id: string, tpl: Template, answer: Answer, data: VisibleData, schema: Record<string, Record<string, string>>) {
   const styles: Record<string, object> = { ...STYLES };
   const ranges = editableRanges(tpl);
   const answerCells: Record<number, Record<number, CellData>> = {};
@@ -204,7 +211,7 @@ function buildWorkbook(tpl: Template, answer: Answer, data: VisibleData, schema:
     };
     order.push(name);
   }
-  return { id: WORKBOOK_ID, name: "answer", appVersion: "1.5.2", sheetOrder: order, styles, sheets };
+  return { id, name: "answer", appVersion: "1.5.2", sheetOrder: order, styles, sheets };
 }
 
 /** Read the answer back from the editable cells (formulas, or typed constants). */
@@ -259,6 +266,42 @@ function keepTrailingSpaces(univer: Univer) {
   };
 }
 
+/**
+ * F4 right after a range (where the cursor is once the range was picked with the mouse): lock both corners, like Excel.
+ * Univer locked only the last one (A2:$A$31), so copying the formula down shifted the range and gave wrong results.
+ * Returns false when the cursor is anywhere else; Univer's own F4 handles that.
+ */
+function lockWholeRange(univer: Univer): boolean {
+  const injector = univer.univer.__getInjector();
+  const editors = injector.get(IEditorService);
+  const editor = editors.getEditor(editors.getFocusId() ?? undefined);
+  const cursor = injector.get(DocSelectionManagerService).getActiveTextRange()?.endOffset;
+  const text = editor?.getDocumentData().body?.dataStream.replace(/\r\n$/, "");
+  if (!editor || !cursor || !text?.startsWith("=")) return false;
+  const m = /\$?([A-Za-z]{1,3})\$?(\d+):\$?([A-Za-z]{1,3})\$?(\d+)$/.exec(text.slice(0, cursor));
+  if (!m || /^[\w$]/.test(text.slice(cursor))) return false;
+  const corner = m[0].split(":")[1];
+  // Excel's order: A1 → $A$1 → A$1 → $A1 → A1
+  const [col, row] = /^\$.*\$/.test(corner) ? ["", "$"] : corner.startsWith("$") ? ["", ""] : corner.includes("$") ? ["$", ""] : ["$", "$"];
+  const next = `${col}${m[1]}${row}${m[2]}:${col}${m[3]}${row}${m[4]}`;
+  const end = m.index + next.length;
+  editor.replaceText(text.slice(0, m.index) + next + text.slice(cursor), [{ startOffset: end, endOffset: end, collapsed: true }]);
+  syncEditors(univer);
+  return true;
+}
+
+/**
+ * After F4 Univer updates only the editor that has the focus (cell or formula bar). The other one kept the old text, and
+ * the next characters typed in the formula bar landed in the wrong place ("=SUM(A2:A7\r\n)+1+1+1"). Copy the text over.
+ */
+function syncEditors(univer: Univer) {
+  const editors = univer.univer.__getInjector().get(IEditorService);
+  const id = editors.getFocusId();
+  if (id !== CELL_EDITOR && id !== FORMULA_BAR) return;
+  const text = editors.getEditor(id)?.getDocumentData().body?.dataStream.replace(/\r\n$/, "");
+  if (text?.startsWith("=")) editors.getEditor(id === CELL_EDITOR ? FORMULA_BAR : CELL_EDITOR)?.replaceText(text, false);
+}
+
 type CellMap = Record<string, Record<string, { v?: unknown; f?: unknown; si?: unknown; p?: unknown } | null>>;
 
 function touchesValues(cellValue: CellMap | undefined, allowed: (r: number, c: number) => boolean): boolean {
@@ -279,6 +322,7 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
   const univerRef = useRef<Univer | null>(null);
   const lastEmitted = useRef<string | null>(null);
   const loading = useRef(false);
+  const builds = useRef(0);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
   const shortcuts = useRef({ onRun, onSubmit });
@@ -336,6 +380,10 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
     // Guard: data sheets are read-only; on Answer only the highlighted cells take values; no structural edits.
     const guard = api.addEvent(api.Event.BeforeCommandExecute, (event) => {
       if (loading.current) return;
+      if (event.id === TOGGLE_ABSOLUTE) {
+        if (lockWholeRange(instance)) event.cancel = true;
+        return;
+      }
       const params = (event.params ?? {}) as { subUnitId?: string; cellValue?: CellMap };
       const options = (event.options ?? {}) as { applyFormulaCalculationResult?: boolean; onlyLocal?: boolean };
       if (options.applyFormulaCalculationResult) return;
@@ -354,6 +402,7 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
     });
     // Every value change on Answer: send the new answer up (synchronously enough for a Run click right after).
     const sync = api.addEvent(api.Event.CommandExecuted, (event) => {
+      if (event.id === TOGGLE_ABSOLUTE) syncEditors(instance);
       if (loading.current || event.id !== SET_VALUES) return;
       const params = (event.params ?? {}) as { subUnitId?: string };
       const options = (event.options ?? {}) as { applyFormulaCalculationResult?: boolean };
@@ -405,10 +454,14 @@ export default function UniverSheet({ template, code, onChange, data, tablesSche
     const api = instance.univerAPI;
     loading.current = true;
     try {
-      if (api.getActiveWorkbook()) api.disposeUnit(WORKBOOK_ID);
+      const old = api.getActiveWorkbook();
+      if (old) api.disposeUnit(old.getId());
       const formula = api.getFormula();
       const applied = formula.onCalculationResultApplied(20000);
-      api.createWorkbook(buildWorkbook(tpl, parseAnswer(code), data, tablesSchema));
+      // A new id every time: after Reset, results still being calculated for the old answer were written into the new
+      // sheet and read back as typed values.
+      builds.current += 1;
+      api.createWorkbook(buildWorkbook(`${WORKBOOK_ID}-${builds.current}`, tpl, parseAnswer(code), data, tablesSchema));
       selectFirstCells(instance);
       lastEmitted.current = code;
       // Formulas reading a spill range (A2#) need a second pass once the spills exist (same as run.mjs).

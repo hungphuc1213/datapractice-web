@@ -275,3 +275,13 @@ html.dark {
   --viz-axis: #45404c;
   --viz-text: #a8a2ae;
 }
+
+/* Excel sheet: while a formula is typed, the function hint and (on a data tab) the open cell editor lie over cells the
+   learner wants to pick. Let the mouse through to those cells; the hint's own buttons and scroll area still work. */
+.univer-host [data-u-comp="rect-popup"]:has(> .univer-w-\[250px\]),
+.univer-host [data-u-comp="editor"]:has([data-u-comp="sheet-cell-editor-address"]) {
+  pointer-events: none;
+}
+.univer-host [data-u-comp="rect-popup"] > .univer-w-\[250px\] :is(.univer-cursor-pointer, .univer-overflow-y-auto) {
+  pointer-events: auto;
+}
