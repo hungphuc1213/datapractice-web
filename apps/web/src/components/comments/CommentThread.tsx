@@ -50,7 +50,7 @@ export function Composer({
   submitLabel: string;
   initial?: string;
   autoFocus?: boolean;
-  onSend: (input: CommentInput) => Promise<void>;
+  onSend: (input: CommentInput) => Promise<void | false>; // false: not sent (sign in first), keep the text
   onCancel?: () => void;
 }) {
   const { t } = useI18n();
@@ -65,7 +65,7 @@ export function Composer({
     setBusy(true);
     setError(null);
     try {
-      await onSend({ body: body.trim(), attachment });
+      if ((await onSend({ body: body.trim(), attachment })) === false) return;
       setBody("");
       setAttachment(null);
     } catch (e) {
@@ -96,7 +96,7 @@ interface ThreadProps {
   comments: DiscussComment[];
   signedIn: boolean;
   onSignIn: () => void;
-  onReply: (input: CommentInput) => Promise<void>;
+  onReply: (input: CommentInput) => Promise<void | false>;
   onReact: (id: number, kind: ReactionKind | null) => Promise<Reactions>;
   onDelete: (id: number) => Promise<void>;
 }
@@ -216,7 +216,7 @@ function Thread({
               submitLabel={t("cmt.reply")}
               onCancel={() => setAnswering(null)}
               onSend={async (input) => {
-                await onReply({ ...input, parent_id: answering.id });
+                if ((await onReply({ ...input, parent_id: answering.id })) === false) return false;
                 setAnswering(null);
               }}
             />

@@ -35,7 +35,10 @@ export default function DiscussPostPage({ params }: { params: { id: string } }) 
 
   const signIn = () => openGate("login", `/discuss/${id}`);
   const send = async (input: CommentInput) => {
-    if (!user) return signIn();
+    if (!user) {
+      signIn();
+      return false;
+    }
     setPost(await api.addDiscussComment(id, input));
   };
 
