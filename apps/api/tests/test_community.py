@@ -276,3 +276,86 @@ def test_seed_discuss_is_idempotent(database_url: str, board: Any, monkeypatch: 
     assert cli.seed_discuss("admin@example.com") == 0  # run again: nothing duplicated
     with pytest.raises(SystemExit):
         cli.seed_discuss("student@example.com")  # not an admin
+
+
+def _post(c: Any, **extra: Any) -> dict[str, Any]:
+    r = c.post("/api/discuss/posts", json={"category": "idea", "title": "Dark mode", "body": "please", **extra})
+    assert r.status_code == 201, r.text
+    return r.json()
+
+
+def _comment(c: Any, post_id: int, **body: Any) -> dict[str, Any]:
+    r = c.post(f"/api/discuss/posts/{post_id}/comments", json=body)
+    assert r.status_code == 201, r.text
+    return max(r.json()["comments"], key=lambda x: x["id"])
+
+
+def test_replies_stay_one_level_deep_and_follow_their_thread(client: Any, admin: Any, board: Any) -> None:
+    post, other = _post(client), _post(client)
+    first = _comment(client, post["id"], body="First")
+    reply = _comment(admin, post["id"], body="Reply", parent_id=first["id"])
+    nested = _comment(client, post["id"], body="Reply to the reply", parent_id=reply["id"])
+    assert first["parent_id"] is None
+    assert reply["parent_id"] == nested["parent_id"] == first["id"]
+    # A comment of another post, or none at all, cannot be answered here.
+    for parent in (_comment(client, other["id"], body="Elsewhere")["id"], 999_999):
+        r = client.post(f"/api/discuss/posts/{post['id']}/comments", json={"body": "x", "parent_id": parent})
+        assert r.status_code == 404
+    # Deleting the first comment removes its thread.
+    assert client.delete(f"/api/discuss/comments/{first['id']}").status_code == 204
+    assert client.get(f"/api/discuss/posts/{post['id']}").json()["comments"] == []
+
+
+def test_reply_notifies_the_answered_person_once(client: Any, admin: Any, board: Any) -> None:
+    board.execute("DELETE FROM notifications")
+    post = _post(admin)  # the admin owns the post AND the answered comment: one notification, not three
+    first = _comment(admin, post["id"], body="Question?")
+    reply = _comment(client, post["id"], attachment="sticker/thanks", parent_id=first["id"])
+    items = admin.get("/api/notifications").json()["items"]
+    assert [(i["kind"], i["body"]) for i in items] == [("reply", "[Nhãn dán]")]
+    assert "phản hồi bình luận của bạn" in items[0]["title"]
+    assert items[0]["link"] == f"/discuss/{post['id']}#comment-{reply['id']}"
+    board.execute("DELETE FROM notifications")
+
+
+def test_stickers_replace_or_join_the_text(client: Any, board: Any) -> None:
+    post = _post(client, attachment="gif/party")
+    assert post["attachment"] == "gif/party"
+    only = _comment(client, post["id"], attachment="sticker/thanks")
+    assert (only["body"], only["attachment"]) == ("", "sticker/thanks")
+    url = f"/api/discuss/posts/{post['id']}/comments"
+    assert client.post(url, json={"body": "  "}).status_code == 422
+    for bad in ("sticker/nope", "https://evil.example/x.gif", "../secret"):
+        assert client.post(url, json={"body": "x", "attachment": bad}).status_code == 422
+
+
+def test_reactions_one_per_person_change_and_remove(client: Any, admin: Any, anon: Any, board: Any) -> None:
+    post = _post(client)
+    comment = _comment(client, post["id"], body="Hi")
+    for url in (f"/api/discuss/posts/{post['id']}/reaction", f"/api/discuss/comments/{comment['id']}/reaction"):
+        assert client.put(url, json={"kind": "like"}).json()["counts"] == {"like": 1}
+        admin.put(url, json={"kind": "like"})
+        changed = client.put(url, json={"kind": "love"}).json()
+        assert changed["counts"] == {"like": 1, "love": 1} and changed["total"] == 2 and changed["mine"] == "love"
+        assert "Student" in changed["names"] and "example.com" not in str(changed)
+        removed = client.put(url, json={"kind": None}).json()
+        assert removed["counts"] == {"like": 1} and removed["mine"] is None
+        assert client.put(url, json={"kind": "poop"}).status_code == 422
+    anon.cookies.clear()
+    seen = anon.get(f"/api/discuss/posts/{post['id']}").json()
+    assert seen["reactions"]["total"] == 1 and seen["reactions"]["mine"] is None
+    assert seen["comments"][0]["reactions"]["counts"] == {"like": 1}
+    assert anon.put(f"/api/discuss/posts/{post['id']}/reaction", json={"kind": "like"}).status_code == 401
+    listed = client.get("/api/discuss/posts").json()["items"]
+    assert next(p for p in listed if p["id"] == post["id"])["reactions"]["total"] == 1
+    assert client.put("/api/discuss/posts/999999/reaction", json={"kind": "like"}).status_code == 404
+    assert client.put("/api/discuss/comments/999999/reaction", json={"kind": "like"}).status_code == 404
+
+
+def test_locked_thread_cannot_be_reacted_to(client: Any, admin: Any, board: Any) -> None:
+    post = _post(admin, category="problem", problem_slug="sql-008-subquery")  # not solved by the student
+    comment = _comment(admin, post["id"], body="Spoiler", attachment="gif/idea")
+    seen = client.get(f"/api/discuss/posts/{post['id']}").json()
+    assert seen["locked"] and seen["comments"] == []
+    for url in (f"/api/discuss/posts/{post['id']}/reaction", f"/api/discuss/comments/{comment['id']}/reaction"):
+        assert client.put(url, json={"kind": "like"}).status_code == 403

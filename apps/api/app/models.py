@@ -389,8 +389,12 @@ class QuizAttempt(Base):
 class LessonComment(Base):
     __tablename__ = "lesson_comments"
     __table_args__ = (
-        CheckConstraint("char_length(body) BETWEEN 1 AND 5000", name="lesson_comments_body_check"),
+        CheckConstraint(
+            "char_length(body) <= 5000 AND (char_length(body) >= 1 OR attachment IS NOT NULL)",
+            name="lesson_comments_body_check",
+        ),
         Index("ix_lesson_comments_topic", "topic_id", "created_at"),
+        Index("ix_lesson_comments_parent", "parent_id"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
@@ -400,7 +404,11 @@ class LessonComment(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", name="lesson_comments_user_id_fkey", ondelete="CASCADE"), nullable=False
     )
-    body: Mapped[str] = mapped_column(Text, nullable=False)
+    parent_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("lesson_comments.id", name="fk_lesson_comments_parent", ondelete="CASCADE")
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)  # "" only with an attachment
+    attachment: Mapped[str | None] = mapped_column(Text)  # "sticker/<id>" | "gif/<id>" (app.media_ids)
     created_at: Mapped[dt.datetime] = _now()
 
 
@@ -419,6 +427,7 @@ class DiscussPost(Base):
     category: Mapped[str] = mapped_column(Text, nullable=False)
     title: Mapped[str] = mapped_column(Text, nullable=False)
     body: Mapped[str] = mapped_column(Text, nullable=False)
+    attachment: Mapped[str | None] = mapped_column(Text)
     problem_slug: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[dt.datetime] = _now()
     updated_at: Mapped[dt.datetime] = _now()
@@ -426,7 +435,13 @@ class DiscussPost(Base):
 
 class DiscussComment(Base):
     __tablename__ = "discuss_comments"
-    __table_args__ = (CheckConstraint("char_length(body) BETWEEN 1 AND 5000", name="ck_discuss_comments_body"),)
+    __table_args__ = (
+        CheckConstraint(
+            "char_length(body) <= 5000 AND (char_length(body) >= 1 OR attachment IS NOT NULL)",
+            name="ck_discuss_comments_body",
+        ),
+        Index("ix_discuss_comments_parent", "parent_id"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
     post_id: Mapped[int] = mapped_column(
@@ -435,7 +450,41 @@ class DiscussComment(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", name="fk_discuss_comments_user", ondelete="CASCADE"), nullable=False
     )
-    body: Mapped[str] = mapped_column(Text, nullable=False)
+    parent_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("discuss_comments.id", name="fk_discuss_comments_parent", ondelete="CASCADE")
+    )
+    body: Mapped[str] = mapped_column(Text, nullable=False)  # "" only with an attachment
+    attachment: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = _now()
+
+
+class Reaction(Base):
+    """One emoji per person on a post, a comment or a lesson comment (exactly one target column is set)."""
+
+    __tablename__ = "reactions"
+    __table_args__ = (
+        CheckConstraint("kind IN ('like', 'love', 'care', 'haha', 'wow', 'sad', 'angry')", name="ck_reactions_kind"),
+        CheckConstraint("num_nonnulls(post_id, comment_id, lesson_comment_id) = 1", name="ck_reactions_target"),
+        UniqueConstraint("post_id", "user_id", name="uq_reactions_post"),
+        UniqueConstraint("comment_id", "user_id", name="uq_reactions_comment"),
+        UniqueConstraint("lesson_comment_id", "user_id", name="uq_reactions_lesson_comment"),
+        Index("ix_reactions_user", "user_id"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", name="fk_reactions_user", ondelete="CASCADE"), nullable=False
+    )
+    kind: Mapped[str] = mapped_column(Text, nullable=False)
+    post_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("discuss_posts.id", name="fk_reactions_post", ondelete="CASCADE")
+    )
+    comment_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("discuss_comments.id", name="fk_reactions_comment", ondelete="CASCADE")
+    )
+    lesson_comment_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("lesson_comments.id", name="fk_reactions_lesson_comment", ondelete="CASCADE")
+    )
     created_at: Mapped[dt.datetime] = _now()
 
 

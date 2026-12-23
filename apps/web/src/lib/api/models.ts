@@ -321,6 +321,22 @@ export interface DiscussAuthor {
   is_admin: boolean;
 }
 
+export type ReactionKind = "like" | "love" | "care" | "haha" | "wow" | "sad" | "angry";
+
+export interface Reactions {
+  counts: Partial<Record<ReactionKind, number>>;
+  total: number;
+  mine: ReactionKind | null;
+  names: string[]; // public names, oldest first, capped by the API
+}
+
+/** New comment: text, a sticker / GIF ("sticker/thanks") or both; parent_id = the comment being answered. */
+export interface CommentInput {
+  body: string;
+  attachment: string | null;
+  parent_id?: number;
+}
+
 export interface DiscussPostListItem {
   id: number;
   category: DiscussCategory;
@@ -331,6 +347,7 @@ export interface DiscussPostListItem {
   author: DiscussAuthor;
   created_at: string;
   comment_count: number;
+  reactions: Reactions;
   last_activity_at: string;
 }
 
@@ -341,6 +358,9 @@ export interface DiscussPostList {
 
 export interface DiscussComment {
   id: number;
+  parent_id: number | null; // the first-level comment this reply belongs to
+  attachment: string | null;
+  reactions: Reactions;
   body: string;
   author: DiscussAuthor;
   created_at: string;
@@ -353,6 +373,8 @@ export interface DiscussPost {
   title: string;
   locked?: boolean; // problem thread: body + comments hidden until the viewer solved the problem
   body: string;
+  attachment: string | null;
+  reactions: Reactions;
   problem_slug: string | null; // as chosen by the author: a topic slug or a problem slug
   problem?: { slug: string; topic_slug: string } | null; // the problem the post is about (null: a whole topic)
   author: DiscussAuthor;
@@ -365,6 +387,7 @@ export interface DiscussPostCreate {
   category: DiscussCategory;
   title: string;
   body: string;
+  attachment?: string | null;
   problem_slug?: string | null;
 }
 

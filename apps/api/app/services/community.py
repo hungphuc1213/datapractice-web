@@ -9,6 +9,7 @@ import uuid
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.services import reactions
 from app.services.names import public_name_sql
 from app.schemas.community import Author, CommentOut, LinkedProblem, PostListItem, PostOut, RankingEntry
 
@@ -140,7 +141,7 @@ COUNTS_SQL = text("SELECT category, count(*) AS n FROM discuss_posts GROUP BY ca
 
 POST_SQL = text(
     f"""
-    SELECT d.id, d.user_id, d.category, d.title, d.body, d.problem_slug, lp.linked_slug, lp.linked_topic, d.created_at,
+    SELECT d.id, d.user_id, d.category, d.title, d.body, d.attachment, d.problem_slug, lp.linked_slug, lp.linked_topic, d.created_at,
            {NAME} AS author_name,
            u.role = 'admin' AS author_admin
     FROM discuss_posts d JOIN users u ON u.id = d.user_id
@@ -151,7 +152,7 @@ POST_SQL = text(
 
 COMMENTS_SQL = text(
     f"""
-    SELECT c.id, c.user_id, c.body, c.created_at,
+    SELECT c.id, c.user_id, c.parent_id, c.body, c.attachment, c.created_at,
            {NAME} AS author_name,
            u.role = 'admin' AS author_admin
     FROM discuss_comments c JOIN users u ON u.id = c.user_id
@@ -162,16 +163,17 @@ COMMENTS_SQL = text(
 
 INSERT_POST_SQL = text(
     """
-    INSERT INTO discuss_posts (user_id, category, title, body, problem_slug)
-    VALUES (:user_id, :category, :title, :body, :problem_slug)
+    INSERT INTO discuss_posts (user_id, category, title, body, problem_slug, attachment)
+    VALUES (:user_id, :category, :title, :body, :problem_slug, :attachment)
     RETURNING id
     """
 )
 
 INSERT_COMMENT_SQL = text(
     """
-    INSERT INTO discuss_comments (post_id, user_id, body)
-    SELECT CAST(:post_id AS bigint), CAST(:user_id AS uuid), CAST(:body AS text)
+    INSERT INTO discuss_comments (post_id, user_id, body, attachment, parent_id)
+    SELECT CAST(:post_id AS bigint), CAST(:user_id AS uuid), CAST(:body AS text), CAST(:attachment AS text),
+           CAST(:parent_id AS bigint)
     WHERE EXISTS (SELECT 1 FROM discuss_posts WHERE id = CAST(:post_id AS bigint))
     RETURNING id
     """
@@ -216,6 +218,7 @@ async def list_posts(
 ) -> list[PostListItem]:
     rows = (await session.execute(POSTS_SQL, {"category": category, "q": q, "limit": limit})).all()
     solved = await solved_slugs(session, viewer)
+    reacted = await reactions.summaries(session, "post", [r.id for r in rows], viewer)
     out: list[PostListItem] = []
     for r in rows:
         locked = spoiler_locked(r.category, r.linked_slug, r.user_id, viewer, viewer_admin, solved)
@@ -230,6 +233,7 @@ async def list_posts(
             author=Author(name=r.author_name, is_admin=r.author_admin),
             created_at=r.created_at,
             comment_count=r.comment_count,
+            reactions=reacted[r.id],
             last_activity_at=r.last_activity_at,
             )
         )
@@ -252,11 +256,14 @@ async def get_post(session: AsyncSession, post_id: int, viewer: uuid.UUID | None
         row.category, row.linked_slug, row.user_id, viewer, viewer_admin, await solved_slugs(session, viewer)
     )
     comments = [] if locked else (await session.execute(COMMENTS_SQL, {"id": post_id})).all()
+    reacted = await reactions.summaries(session, "comment", [c.id for c in comments], viewer)
     return PostOut(
         id=row.id,
         category=row.category,
         title=row.title,
         body="" if locked else row.body,
+        attachment=None if locked else row.attachment,
+        reactions=(await reactions.summaries(session, "post", [post_id], viewer))[post_id],
         locked=locked,
         problem_slug=row.problem_slug,
         problem=LinkedProblem(slug=row.linked_slug, topic_slug=row.linked_topic) if row.linked_slug else None,
@@ -266,7 +273,10 @@ async def get_post(session: AsyncSession, post_id: int, viewer: uuid.UUID | None
         comments=[
             CommentOut(
                 id=c.id,
+                parent_id=c.parent_id,
                 body=c.body,
+                attachment=c.attachment,
+                reactions=reacted[c.id],
                 author=Author(name=c.author_name, is_admin=c.author_admin),
                 created_at=c.created_at,
                 can_delete=viewer_admin or (viewer is not None and c.user_id == viewer),
@@ -284,21 +294,63 @@ async def post_owner(session: AsyncSession, post_id: int) -> tuple[uuid.UUID | N
 
 
 async def create_post(
-    session: AsyncSession, user_id: uuid.UUID, category: str, title: str, body: str, problem_slug: str | None
+    session: AsyncSession,
+    user_id: uuid.UUID,
+    category: str,
+    title: str,
+    body: str,
+    problem_slug: str | None,
+    attachment: str | None = None,
 ) -> int:
     new_id = (
         await session.execute(
             INSERT_POST_SQL,
-            {"user_id": user_id, "category": category, "title": title, "body": body, "problem_slug": problem_slug},
+            {
+                "user_id": user_id,
+                "category": category,
+                "title": title,
+                "body": body,
+                "problem_slug": problem_slug,
+                "attachment": attachment,
+            },
         )
     ).scalar_one()
     await session.commit()
     return int(new_id)
 
 
-async def add_comment(session: AsyncSession, post_id: int, user_id: uuid.UUID, body: str) -> int | None:
+async def reply_target(session: AsyncSession, post_id: int, comment_id: int) -> tuple[int, uuid.UUID] | None:
+    """Comment being answered -> (first-level comment of its thread, its author). None: not a comment of this post."""
+    row = (
+        await session.execute(
+            text(
+                "SELECT COALESCE(parent_id, id) AS root, user_id FROM discuss_comments WHERE id = :id AND post_id = :post_id"
+            ),
+            {"id": comment_id, "post_id": post_id},
+        )
+    ).first()
+    return (row.root, row.user_id) if row else None
+
+
+async def comment_post(session: AsyncSession, comment_id: int) -> int | None:
+    return (
+        await session.execute(text("SELECT post_id FROM discuss_comments WHERE id = :id"), {"id": comment_id})
+    ).scalar()
+
+
+async def add_comment(
+    session: AsyncSession,
+    post_id: int,
+    user_id: uuid.UUID,
+    body: str,
+    attachment: str | None = None,
+    parent_id: int | None = None,
+) -> int | None:
     new_id = (
-        await session.execute(INSERT_COMMENT_SQL, {"post_id": post_id, "user_id": user_id, "body": body})
+        await session.execute(
+            INSERT_COMMENT_SQL,
+            {"post_id": post_id, "user_id": user_id, "body": body, "attachment": attachment, "parent_id": parent_id},
+        )
     ).scalar_one_or_none()
     await session.commit()
     return None if new_id is None else int(new_id)

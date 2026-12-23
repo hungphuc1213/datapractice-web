@@ -5,6 +5,7 @@ and new discussion by learners (to every admin)."""
 from __future__ import annotations
 
 import uuid
+from collections.abc import Collection
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -41,7 +42,7 @@ NOTIFY_ADMINS_SQL = text(
     INSERT INTO notifications (user_id, kind, title, body, link)
     SELECT id, 'system', CAST(:title AS text), CAST(:body AS text), CAST(:link AS text)
     FROM users
-    WHERE is_active AND role = 'admin' AND id IS DISTINCT FROM CAST(:skip AS uuid)
+    WHERE is_active AND role = 'admin' AND NOT (id = ANY(CAST(:skip AS uuid[])))
     """
 )
 
@@ -76,9 +77,14 @@ async def notify(session: AsyncSession, user_id: uuid.UUID, kind: str, title: st
     )
 
 
+def preview(body: str, attachment: str | None) -> str:
+    """Notification text of a comment; one without words says what was sent."""
+    return body or ("[GIF]" if (attachment or "").startswith("gif/") else "[Nhãn dán]")
+
+
 async def notify_admins(
-    session: AsyncSession, title: str, body: str, link: str, skip: uuid.UUID | None = None
+    session: AsyncSession, title: str, body: str, link: str, skip: Collection[uuid.UUID] = ()
 ) -> None:
-    """A learner started or joined a discussion (owner request 2026-12-21). `skip`: an admin already told another way."""
+    """A learner started or joined a discussion (owner request 2026-12-21). `skip`: people already told another way."""
     excerpt = " ".join(body.split())[:160]
-    await session.execute(NOTIFY_ADMINS_SQL, {"title": title, "body": excerpt, "link": link, "skip": skip})
+    await session.execute(NOTIFY_ADMINS_SQL, {"title": title, "body": excerpt, "link": link, "skip": list(skip)})

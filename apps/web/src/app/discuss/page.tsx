@@ -10,6 +10,8 @@ import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { TopicPicker, TopicTag } from "@/components/discuss/TopicPicker";
 import { CATEGORIES, CATEGORY } from "@/components/discuss/categories";
+import { ReactionBar, ReactionSummary } from "@/components/comments/ReactionBar";
+import { RichInput } from "@/components/comments/RichInput";
 import { ErrorBox, PageLoading, Spinner } from "@/components/ui/States";
 import { api, ApiError } from "@/lib/api/client";
 import type { DiscussCategory, DiscussPostList } from "@/lib/api/models";
@@ -115,10 +117,10 @@ function DiscussBoard() {
           <ul className="space-y-3">
             {data?.items.map((p) => (
               <li key={p.id}>
-                <Link
-                  href={`/discuss/${p.id}`}
+                {/* The title link covers the card; the reaction bar sits above it. */}
+                <div
                   className={clsx(
-                    "block rounded-2xl border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-md",
+                    "relative rounded-2xl border bg-white p-4 shadow-sm transition hover:border-brand-200 hover:shadow-md",
                     p.category === "announcement" ? "border-brand-200" : "border-stone-200",
                   )}
                 >
@@ -131,7 +133,9 @@ function DiscussBoard() {
                       <TopicTag slug={p.problem_slug} />
                     )}
                   </div>
-                  <h3 className="mt-2 font-semibold text-stone-900">{p.title}</h3>
+                  <h3 className="mt-2 font-semibold text-stone-900">
+                    <Link href={`/discuss/${p.id}`} className="after:absolute after:inset-0 after:rounded-2xl">{p.title}</Link>
+                  </h3>
                   <p className="mt-1 line-clamp-2 text-sm text-stone-500">{p.locked ? t("discuss.lockedShort") : p.excerpt}</p>
                   <div className="mt-3 flex items-center gap-4 text-xs text-stone-400">
                     <span>
@@ -143,7 +147,19 @@ function DiscussBoard() {
                       <MessageSquare className="h-3.5 w-3.5" /> {p.comment_count}
                     </span>
                   </div>
-                </Link>
+                  <div className="relative z-10 -mx-2 -mb-2 mt-2 w-fit">
+                    {p.locked ? (
+                      <ReactionSummary reactions={p.reactions} />
+                    ) : (
+                      <ReactionBar
+                        reactions={p.reactions}
+                        signedIn={!!user}
+                        onSignIn={() => openGate("login", "/discuss")}
+                        onReact={(kind) => api.reactDiscussPost(p.id, kind)}
+                      />
+                    )}
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
@@ -169,6 +185,7 @@ function NewPostForm({
   const [category, setCategory] = useState<DiscussCategory>(initialProblem ? "problem" : initialCategory);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [attachment, setAttachment] = useState<string | null>(null);
   const [problem, setProblem] = useState(initialProblem);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -183,6 +200,7 @@ function NewPostForm({
         category,
         title: title.trim(),
         body: body.trim(),
+        attachment,
         problem_slug: category === "problem" || category === "bug" ? problem.trim() || null : null,
       });
       onCreated(post.id);
@@ -230,27 +248,25 @@ function NewPostForm({
       {(category === "problem" || category === "bug") && (
         <TopicPicker value={problem} onChange={setProblem} />
       )}
-      <textarea
-        value={body}
-        onChange={(e) => setBody(e.target.value)}
-        maxLength={10000}
-        rows={5}
-        placeholder={
-          category === "problem"
-            ? t("discuss.bodyProblemPh")
-            : t("discuss.bodyPh")
-        }
-        className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm outline-none focus:border-brand-400"
-      />
-      {error && <div className="mt-3"><ErrorBox message={error} /></div>}
-      <div className="mt-3 flex justify-end">
-        <button
-          disabled={busy || title.trim().length < 3 || !body.trim()}
-          className="flex items-center gap-2 rounded-lg bg-brand-gradient px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+      <div className="mt-3 rounded-lg border border-stone-200 p-2 focus-within:border-brand-400">
+        <RichInput
+          value={body}
+          onChange={setBody}
+          attachment={attachment}
+          onAttachment={setAttachment}
+          maxLength={10000}
+          rows={5}
+          placeholder={category === "problem" ? t("discuss.bodyProblemPh") : t("discuss.bodyPh")}
         >
-          {busy && <Spinner />} Post
-        </button>
+          <button
+            disabled={busy || title.trim().length < 3 || !body.trim()}
+            className="flex items-center gap-2 rounded-lg bg-brand-gradient px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {busy && <Spinner />} {t("cmt.publish")}
+          </button>
+        </RichInput>
       </div>
+      {error && <div className="mt-3"><ErrorBox message={error} /></div>}
     </form>
   );
 }

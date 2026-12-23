@@ -6,10 +6,37 @@ from __future__ import annotations
 import datetime as dt
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+from app.media_ids import MEDIA_IDS
 
 Period = Literal["week", "month", "all"]
 Category = Literal["announcement", "bug", "idea", "problem"]
+ReactionKind = Literal["like", "love", "care", "haha", "wow", "sad", "angry"]
+
+
+class WithAttachment(BaseModel):
+    """A sticker or GIF of the site's own collection ("sticker/thanks"); never a URL typed by a user."""
+
+    attachment: str | None = Field(default=None, max_length=60)
+
+    @field_validator("attachment")
+    @classmethod
+    def known(cls, value: str | None) -> str | None:
+        if value is not None and value not in MEDIA_IDS:
+            raise ValueError("Unknown sticker or GIF")
+        return value
+
+
+class ReactionIn(BaseModel):
+    kind: ReactionKind | None  # None removes the reaction
+
+
+class ReactionsOut(BaseModel):
+    counts: dict[ReactionKind, int] = Field(default_factory=dict)
+    total: int = 0
+    mine: ReactionKind | None = None
+    names: list[str] = Field(default_factory=list)  # public names, oldest first, capped
 
 
 class RankingEntry(BaseModel):
@@ -39,15 +66,16 @@ class Author(BaseModel):
     is_admin: bool
 
 
-class PostCreate(BaseModel):
+class PostCreate(WithAttachment):
     category: Category
     title: str = Field(min_length=3, max_length=200)
     body: str = Field(min_length=1, max_length=10_000)
     problem_slug: str | None = Field(default=None, max_length=200)
 
 
-class CommentCreate(BaseModel):
-    body: str = Field(min_length=1, max_length=5_000)
+class CommentCreate(WithAttachment):
+    body: str = Field(default="", max_length=5_000)  # may be empty with a sticker or GIF
+    parent_id: int | None = None  # reply to this comment
 
 
 class PostListItem(BaseModel):
@@ -60,6 +88,7 @@ class PostListItem(BaseModel):
     author: Author
     created_at: dt.datetime
     comment_count: int
+    reactions: ReactionsOut = Field(default_factory=ReactionsOut)
     last_activity_at: dt.datetime
 
 
@@ -70,7 +99,10 @@ class PostList(BaseModel):
 
 class CommentOut(BaseModel):
     id: int
+    parent_id: int | None = None  # the first-level comment this reply belongs to
     body: str
+    attachment: str | None = None
+    reactions: ReactionsOut = Field(default_factory=ReactionsOut)
     author: Author
     created_at: dt.datetime
     can_delete: bool
@@ -86,6 +118,8 @@ class PostOut(BaseModel):
     category: Category
     title: str
     body: str  # "" when locked
+    attachment: str | None = None
+    reactions: ReactionsOut = Field(default_factory=ReactionsOut)
     locked: bool = False  # problem thread: body and comments hidden until the viewer solved the problem
     problem_slug: str | None  # as chosen by the author: a topic slug or a problem slug
     problem: LinkedProblem | None = None  # the published problem the post is about (None: a whole topic)

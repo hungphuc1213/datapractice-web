@@ -5,7 +5,8 @@ GET    /api/rankings?period=week|month|all&tz=      leaderboard (points for solv
 GET    /api/discuss/posts?category=&q=&limit=       posts, announcements pinned first
 POST   /api/discuss/posts                           new post (announcements: admins only)
 GET    /api/discuss/posts/{id}                      post + comments
-POST   /api/discuss/posts/{id}/comments             new comment
+POST   /api/discuss/posts/{id}/comments             new comment (parent_id: a reply), text and/or a sticker
+PUT    /api/discuss/posts/{id}/reaction | /comments/{id}/reaction   set, change or remove (null) my reaction
 DELETE /api/discuss/posts/{id} | /comments/{id}     author or admin
 """
 
@@ -27,9 +28,11 @@ from app.schemas.community import (
     PostList,
     PostOut,
     RankingsOut,
+    ReactionIn,
+    ReactionsOut,
 )
 from app.services.names import public_name
-from app.services import community, notifications
+from app.services import community, notifications, reactions
 
 router = APIRouter(tags=["community"])
 
@@ -79,7 +82,7 @@ async def create_post(body: PostCreate, user: CurrentUser, session: SessionDep) 
     title, text = body.title.strip(), body.body.strip()
     if len(title) < 3 or not text:
         raise ApiError(422, "empty_post", "Title and message are required")
-    post_id = await community.create_post(session, user.id, body.category, title, text, body.problem_slug or None)
+    post_id = await community.create_post(session, user.id, body.category, title, text, body.problem_slug or None, body.attachment)
     if body.category == "announcement":
         await notifications.broadcast_announcement(session, user.id, title, text, f"/discuss/{post_id}")
         await session.commit()
@@ -102,27 +105,70 @@ async def get_post(post_id: int, user: OptionalUser, session: SessionDep) -> Pos
 
 @router.post("/discuss/posts/{post_id}/comments", status_code=201, response_model=PostOut)
 async def add_comment(post_id: int, body: CommentCreate, user: CurrentUser, session: SessionDep) -> PostOut:
-    if not body.body.strip():
+    text = body.body.strip()
+    if not text and not body.attachment:
         raise ApiError(422, "empty_comment", "Comment is empty")
     before = await community.get_post(session, post_id, user.id, user.role == "admin")
     if before is not None and before.locked:
         raise ApiError(403, "solve_first", "Solve this problem first to join its discussion")
-    if await community.add_comment(session, post_id, user.id, body.body.strip()) is None:
+    parent = answered = None
+    if body.parent_id is not None:
+        target = await community.reply_target(session, post_id, body.parent_id)
+        if target is None:
+            raise not_found("Comment")
+        parent, answered = target
+    comment_id = await community.add_comment(session, post_id, user.id, text, body.attachment, parent)
+    if comment_id is None:
         raise not_found("Post")
+    preview = notifications.preview(text, body.attachment)
     owner, title = await community.post_owner(session, post_id)
     who = public_name(user.full_name, user.display_name, user.id)
-    if owner is not None and owner != user.id:
+    told = {user.id}
+    if answered is not None and answered not in told:
         await notifications.notify(
-            session, owner, "reply", f"{who} replied to “{title}”", body.body.strip(), f"/discuss/{post_id}"
+            session,
+            answered,
+            "reply",
+            f"{who} đã phản hồi bình luận của bạn trong “{title}”",
+            preview,
+            f"/discuss/{post_id}#comment-{comment_id}",
         )
-    if user.role != "admin":  # an admin who owns the post already got the reply notification above
+        told.add(answered)
+    if owner is not None and owner not in told:
+        await notifications.notify(
+            session, owner, "reply", f"{who} đã bình luận trong bài viết “{title}” của bạn", preview, f"/discuss/{post_id}"
+        )
+        told.add(owner)
+    if user.role != "admin":  # an admin who was answered above is not told twice
         await notifications.notify_admins(
-            session, f"{who} bình luận trong “{title}”", body.body, f"/discuss/{post_id}", skip=owner
+            session, f"{who} bình luận trong “{title}”", preview, f"/discuss/{post_id}", skip=told
         )
     await session.commit()
     post = await community.get_post(session, post_id, user.id, user.role == "admin")
     assert post is not None
     return post
+
+
+async def _open_post(session: SessionDep, post_id: int | None, user: CurrentUser, what: str) -> int:
+    """The post, when this learner may read it (a locked problem thread cannot be reacted to)."""
+    post = None if post_id is None else await community.get_post(session, post_id, user.id, user.role == "admin")
+    if post is None:
+        raise not_found(what)
+    if post.locked:
+        raise ApiError(403, "solve_first", "Solve this problem first to join its discussion")
+    return post.id
+
+
+@router.put("/discuss/posts/{post_id}/reaction", response_model=ReactionsOut)
+async def react_post(post_id: int, body: ReactionIn, user: CurrentUser, session: SessionDep) -> ReactionsOut:
+    await _open_post(session, post_id, user, "Post")
+    return await reactions.react(session, "post", post_id, user.id, body.kind)
+
+
+@router.put("/discuss/comments/{comment_id}/reaction", response_model=ReactionsOut)
+async def react_comment(comment_id: int, body: ReactionIn, user: CurrentUser, session: SessionDep) -> ReactionsOut:
+    await _open_post(session, await community.comment_post(session, comment_id), user, "Comment")
+    return await reactions.react(session, "comment", comment_id, user.id, body.kind)
 
 
 @router.delete("/discuss/posts/{post_id}", status_code=204)

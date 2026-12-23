@@ -8,6 +8,7 @@ import { EN_EXTRA, VI_EXTRA } from "./i18n-extra";
 import { EN_AUDIT, VI_AUDIT } from "./i18n-audit";
 import { EN_REVIEW, VI_REVIEW } from "./i18n-review";
 import { EN_LEARN, VI_LEARN } from "./i18n-learning";
+import { EN_COMMENTS, VI_COMMENTS } from "./i18n-comments";
 
 import { DEFAULT_LANG, LANG_STORAGE_KEY as STORAGE_KEY, type Lang } from "./lang";
 import type { FaqItem, UiOverrides } from "./sanity";
@@ -96,7 +97,7 @@ const EN_BASE = {
   "settings.plan": "Plan", "settings.premiumUntil": "Premium until", "settings.noExpiry": "no expiry",
 } as const;
 
-const EN = { ...EN_BASE, ...EN_EXTRA, ...EN_LEARN, ...EN_AUDIT, ...EN_REVIEW };
+const EN = { ...EN_BASE, ...EN_EXTRA, ...EN_LEARN, ...EN_AUDIT, ...EN_REVIEW, ...EN_COMMENTS };
 export type Key = keyof typeof EN;
 
 const VI_BASE: Record<keyof typeof EN_BASE, string> = {
@@ -180,7 +181,7 @@ const VI_BASE: Record<keyof typeof EN_BASE, string> = {
   "settings.plan": "Gói", "settings.premiumUntil": "Premium đến", "settings.noExpiry": "không giới hạn",
 };
 
-const VI: Record<Key, string> = { ...VI_BASE, ...VI_EXTRA, ...VI_LEARN, ...VI_AUDIT, ...VI_REVIEW };
+const VI: Record<Key, string> = { ...VI_BASE, ...VI_EXTRA, ...VI_LEARN, ...VI_AUDIT, ...VI_REVIEW, ...VI_COMMENTS };
 
 type Ctx = {
   lang: Lang;

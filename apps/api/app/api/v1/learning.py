@@ -5,6 +5,7 @@ GET    /api/topics/{slug}/lesson              lesson (learner language), "learne
 PUT    /api/topics/{slug}/lesson/learned      mark the lesson as learned  (DELETE: unmark)
 POST   /api/topics/{slug}/lesson/comments     new comment
 DELETE /api/lesson-comments/{id}              author or admin
+PUT    /api/lesson-comments/{id}/reaction     set, change or remove (null) my reaction
 GET    /api/quizzes/{slug}                    questions WITHOUT answers
 POST   /api/quizzes/{slug}/attempts           grade server-side -> score + right answers + explanations
 Access (audit A1, 2026-12-03; replaces decision 2026-11-26 "quizzes open to every learner"):
@@ -19,9 +20,9 @@ from fastapi import APIRouter, Response
 
 from app.api.deps import CurrentUser, LangDep, OptionalUser, SessionDep, SettingsDep
 from app.core.errors import ApiError, not_found
-from app.schemas.community import CommentCreate
+from app.schemas.community import CommentCreate, ReactionIn, ReactionsOut
 from app.schemas.learning import LearnedOut, LessonOut, QuizAttemptIn, QuizAttemptOut, QuizOut
-from app.services import learning, notifications
+from app.services import learning, notifications, reactions
 from app.services.access import can_open_topic
 from app.services.names import public_name
 
@@ -72,23 +73,36 @@ async def add_comment(
     slug: str, body: CommentCreate, user: CurrentUser, session: SessionDep, settings: SettingsDep, lang: LangDep
 ) -> LessonOut:
     text_ = body.body.strip()
-    if not text_:
+    if not text_ and not body.attachment:
         raise ApiError(422, "empty_comment", "Comment is empty")
     topic = await learning.topic_id(session, slug)
     if topic is None:
         raise not_found("Topic")
-    await learning.add_comment(session, topic, user.id, text_)
+    parent = answered = None
+    if body.parent_id is not None:
+        target = await learning.reply_target(session, topic, body.parent_id)
+        if target is None:
+            raise not_found("Comment")
+        parent, answered = target
+    comment_id = await learning.add_comment(session, topic, user.id, text_, body.attachment, parent)
     lesson = await learning.get_lesson(
         session, slug, user.id, user.role == "admin", lang,
         can_open=lambda topic, course: can_open_topic(user, topic, settings, course),
     )
     assert lesson is not None
+    who = public_name(user.full_name, user.display_name, user.id)
+    preview = notifications.preview(text_, body.attachment)
+    link = f"/lessons/{slug}#comment-{comment_id}"
+    told = {user.id}
+    if answered is not None and answered not in told:
+        title = f"{who} đã phản hồi bình luận của bạn trong bài học “{lesson.topic_title}”"
+        await notifications.notify(session, answered, "reply", title, preview, link)
+        told.add(answered)
     if user.role != "admin":
-        who = public_name(user.full_name, user.display_name, user.id)
         await notifications.notify_admins(
-            session, f"{who} bình luận trong bài học “{lesson.topic_title}”", text_, f"/lessons/{slug}"
+            session, f"{who} bình luận trong bài học “{lesson.topic_title}”", preview, f"/lessons/{slug}", skip=told
         )
-        await session.commit()
+    await session.commit()
     return lesson
 
 
@@ -100,6 +114,18 @@ async def delete_comment(comment_id: int, user: CurrentUser, session: SessionDep
     if result is False:
         raise ApiError(403, "forbidden", "You can only delete your own comments")
     return Response(status_code=204)
+
+
+@router.put("/lesson-comments/{comment_id}/reaction", response_model=ReactionsOut)
+async def react_comment(
+    comment_id: int, body: ReactionIn, user: CurrentUser, session: SessionDep, settings: SettingsDep
+) -> ReactionsOut:
+    found = await learning.comment_topic(session, comment_id)
+    if found is None:
+        raise not_found("Comment")
+    if not can_open_topic(user, found[0], settings, found[1]):
+        raise ApiError(403, "premium_required", "This lesson is part of Premium. Upgrade to unlock it.")
+    return await reactions.react(session, "lesson_comment", comment_id, user.id, body.kind)
 
 
 @router.get("/quizzes/{slug}", response_model=QuizOut)

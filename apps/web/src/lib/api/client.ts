@@ -9,6 +9,9 @@ import type {
   AuthProviders,
   ResetTokenStatus,
   NotificationList,
+  CommentInput,
+  ReactionKind,
+  Reactions,
   DiscussPost,
   DiscussPostCreate,
   DiscussPostList,
@@ -193,16 +196,22 @@ export const api = {
     request<DiscussPostList>("GET", "/discuss/posts", undefined, query),
   discussPost: (id: number) => request<DiscussPost>("GET", `/discuss/posts/${id}`),
   createDiscussPost: (body: DiscussPostCreate) => request<DiscussPost>("POST", "/discuss/posts", body),
-  addDiscussComment: (id: number, body: string) =>
-    request<DiscussPost>("POST", `/discuss/posts/${id}/comments`, { body }),
+  addDiscussComment: (id: number, input: CommentInput) =>
+    request<DiscussPost>("POST", `/discuss/posts/${id}/comments`, input),
+  reactDiscussPost: (id: number, kind: ReactionKind | null) =>
+    request<Reactions>("PUT", `/discuss/posts/${id}/reaction`, { kind }),
+  reactDiscussComment: (id: number, kind: ReactionKind | null) =>
+    request<Reactions>("PUT", `/discuss/comments/${id}/reaction`, { kind }),
   deleteDiscussPost: (id: number) => request<void>("DELETE", `/discuss/posts/${id}`),
   deleteDiscussComment: (id: number) => request<void>("DELETE", `/discuss/comments/${id}`),
 
   lesson: (topicSlug: string) => request<Lesson>("GET", `/topics/${encodeURIComponent(topicSlug)}/lesson`),
   setLearned: (topicSlug: string, on: boolean) =>
     request<{ learned: boolean }>(on ? "PUT" : "DELETE", `/topics/${encodeURIComponent(topicSlug)}/lesson/learned`),
-  addLessonComment: (topicSlug: string, body: string) =>
-    request<Lesson>("POST", `/topics/${encodeURIComponent(topicSlug)}/lesson/comments`, { body }),
+  addLessonComment: (topicSlug: string, input: CommentInput) =>
+    request<Lesson>("POST", `/topics/${encodeURIComponent(topicSlug)}/lesson/comments`, input),
+  reactLessonComment: (id: number, kind: ReactionKind | null) =>
+    request<Reactions>("PUT", `/lesson-comments/${id}/reaction`, { kind }),
   deleteLessonComment: (id: number) => request<void>("DELETE", `/lesson-comments/${id}`),
   quiz: (slug: string) => request<Quiz>("GET", `/quizzes/${encodeURIComponent(slug)}`),
   attemptQuiz: (slug: string, answers: QuizAnswer[]) =>

@@ -1,0 +1,720 @@
+{
+ "sticker": [
+  {
+   "id": "hello",
+   "pack": "drum",
+   "en": "Hello",
+   "vi": "Chào bạn",
+   "words": "hi chao xin"
+  },
+  {
+   "id": "thanks",
+   "pack": "drum",
+   "en": "Thank you",
+   "vi": "Cảm ơn",
+   "words": "cam on thank"
+  },
+  {
+   "id": "great",
+   "pack": "drum",
+   "en": "Great job",
+   "vi": "Giỏi quá",
+   "words": "gioi hay good"
+  },
+  {
+   "id": "accepted",
+   "pack": "drum",
+   "en": "Accepted",
+   "vi": "Accepted",
+   "words": "dung ac pass"
+  },
+  {
+   "id": "wrong",
+   "pack": "drum",
+   "en": "Wrong answer",
+   "vi": "Sai mất rồi",
+   "words": "sai wa loi"
+  },
+  {
+   "id": "help",
+   "pack": "drum",
+   "en": "Help",
+   "vi": "Cứu với",
+   "words": "cuu giup sos"
+  },
+  {
+   "id": "confused",
+   "pack": "drum",
+   "en": "Confused",
+   "vi": "Khó hiểu ghê",
+   "words": "kho hieu hoi"
+  },
+  {
+   "id": "idea",
+   "pack": "drum",
+   "en": "Got it",
+   "vi": "À ra rồi",
+   "words": "a ra roi hieu y tuong"
+  },
+  {
+   "id": "fighting",
+   "pack": "drum",
+   "en": "You can do it",
+   "vi": "Cố lên",
+   "words": "co len fighting"
+  },
+  {
+   "id": "ok",
+   "pack": "drum",
+   "en": "OK",
+   "vi": "OK luôn",
+   "words": "ok duoc dong y"
+  },
+  {
+   "id": "love",
+   "pack": "drum",
+   "en": "Love it",
+   "vi": "Yêu quá",
+   "words": "yeu thich tim heart"
+  },
+  {
+   "id": "coffee",
+   "pack": "drum",
+   "en": "Coffee first",
+   "vi": "Cà phê đã",
+   "words": "ca phe nghi"
+  },
+  {
+   "id": "coding",
+   "pack": "drum",
+   "en": "Writing SQL",
+   "vi": "Đang code",
+   "words": "code laptop lam bai"
+  },
+  {
+   "id": "study",
+   "pack": "drum",
+   "en": "Studying",
+   "vi": "Đang học",
+   "words": "hoc sach bai"
+  },
+  {
+   "id": "bug",
+   "pack": "drum",
+   "en": "A bug again",
+   "vi": "Lại bug",
+   "words": "bug loi"
+  },
+  {
+   "id": "fast",
+   "pack": "drum",
+   "en": "So fast",
+   "vi": "Nhanh quá",
+   "words": "nhanh rocket"
+  },
+  {
+   "id": "top",
+   "pack": "drum",
+   "en": "Top 1",
+   "vi": "Top 1",
+   "words": "cup vo dich rank"
+  },
+  {
+   "id": "sorry",
+   "pack": "drum",
+   "en": "Sorry",
+   "vi": "Xin lỗi nha",
+   "words": "xin loi"
+  },
+  {
+   "id": "sad",
+   "pack": "drum",
+   "en": "Sad",
+   "vi": "Hu hu",
+   "words": "buon khoc"
+  },
+  {
+   "id": "sleepy",
+   "pack": "drum",
+   "en": "Sleepy",
+   "vi": "Buồn ngủ",
+   "words": "buon ngu met"
+  },
+  {
+   "id": "cat-hi",
+   "pack": "cat",
+   "en": "Meow, hi",
+   "vi": "Meo, chào",
+   "words": "meo cat chao hi"
+  },
+  {
+   "id": "cat-love",
+   "pack": "cat",
+   "en": "Love you",
+   "vi": "Thương ghê",
+   "words": "meo cat yeu tim"
+  },
+  {
+   "id": "cat-popcorn",
+   "pack": "cat",
+   "en": "Watching",
+   "vi": "Ngồi hóng",
+   "words": "meo cat hong drama"
+  },
+  {
+   "id": "cat-angry",
+   "pack": "cat",
+   "en": "Grumpy",
+   "vi": "Dỗi rồi",
+   "words": "meo cat gian doi"
+  },
+  {
+   "id": "cat-cool",
+   "pack": "cat",
+   "en": "Cool",
+   "vi": "Chuyện nhỏ",
+   "words": "meo cat ngau kinh"
+  },
+  {
+   "id": "cat-sleep",
+   "pack": "cat",
+   "en": "Good night",
+   "vi": "Ngủ ngon",
+   "words": "meo cat ngu"
+  },
+  {
+   "id": "cat-please",
+   "pack": "cat",
+   "en": "Please",
+   "vi": "Năn nỉ đó",
+   "words": "meo cat xin please"
+  },
+  {
+   "id": "bot-ok",
+   "pack": "robot",
+   "en": "Processed",
+   "vi": "Đã xử lý",
+   "words": "robot ok xong"
+  },
+  {
+   "id": "bot-error",
+   "pack": "robot",
+   "en": "Error 404",
+   "vi": "Lỗi 404",
+   "words": "robot loi error"
+  },
+  {
+   "id": "bot-code",
+   "pack": "robot",
+   "en": "Coding",
+   "vi": "Đang tính",
+   "words": "robot code laptop"
+  },
+  {
+   "id": "bot-idea",
+   "pack": "robot",
+   "en": "Suggestion",
+   "vi": "Có gợi ý",
+   "words": "robot y tuong hint"
+  },
+  {
+   "id": "bot-what",
+   "pack": "robot",
+   "en": "Does not compute",
+   "vi": "Hả gì cơ",
+   "words": "robot khong hieu hoi"
+  },
+  {
+   "id": "bot-battery",
+   "pack": "robot",
+   "en": "Low battery",
+   "vi": "Hết pin",
+   "words": "robot met het pin"
+  },
+  {
+   "id": "duck-debug",
+   "pack": "duck",
+   "en": "Debug duck",
+   "vi": "Vịt debug",
+   "words": "vit duck debug bug"
+  },
+  {
+   "id": "duck-listen",
+   "pack": "duck",
+   "en": "I am listening",
+   "vi": "Kể nghe coi",
+   "words": "vit duck nghe ke"
+  },
+  {
+   "id": "duck-deadline",
+   "pack": "duck",
+   "en": "Deadline",
+   "vi": "Deadline dí",
+   "words": "vit duck deadline tre"
+  },
+  {
+   "id": "duck-cool",
+   "pack": "duck",
+   "en": "Easy",
+   "vi": "Dễ ợt",
+   "words": "vit duck ngau de"
+  },
+  {
+   "id": "duck-cry",
+   "pack": "duck",
+   "en": "Failed again",
+   "vi": "Lại tạch",
+   "words": "vit duck khoc rot"
+  },
+  {
+   "id": "duck-gift",
+   "pack": "duck",
+   "en": "For you",
+   "vi": "Tặng bạn",
+   "words": "vit duck qua gift"
+  },
+  {
+   "id": "boba-treat",
+   "pack": "boba",
+   "en": "My treat",
+   "vi": "Để tui bao",
+   "words": "tra sua boba bao"
+  },
+  {
+   "id": "boba-invite",
+   "pack": "boba",
+   "en": "Milk tea?",
+   "vi": "Trà sữa hông",
+   "words": "tra sua boba ru"
+  },
+  {
+   "id": "boba-fresh",
+   "pack": "boba",
+   "en": "Recharged",
+   "vi": "Nạp năng lượng",
+   "words": "tra sua boba khoe"
+  },
+  {
+   "id": "boba-broke",
+   "pack": "boba",
+   "en": "Broke",
+   "vi": "Hết tiền",
+   "words": "tra sua boba het tien ngheo"
+  },
+  {
+   "id": "boba-rich",
+   "pack": "boba",
+   "en": "Payday",
+   "vi": "Có lương",
+   "words": "tra sua boba luong tien giau"
+  },
+  {
+   "id": "null-boo",
+   "pack": "ghost",
+   "en": "Boo",
+   "vi": "Hù",
+   "words": "ma ghost null hu"
+  },
+  {
+   "id": "null-empty",
+   "pack": "ghost",
+   "en": "Head is NULL",
+   "vi": "Đầu trống rỗng",
+   "words": "ma ghost null trong"
+  },
+  {
+   "id": "null-gone",
+   "pack": "ghost",
+   "en": "Vanished",
+   "vi": "Lặn đây",
+   "words": "ma ghost null bien mat"
+  },
+  {
+   "id": "null-night",
+   "pack": "ghost",
+   "en": "Up all night",
+   "vi": "Thức đêm",
+   "words": "ma ghost null thuc khuya dem"
+  },
+  {
+   "id": "xmas",
+   "pack": "holiday",
+   "en": "Merry Christmas",
+   "vi": "Giáng sinh vui vẻ",
+   "words": "noel giang sinh christmas"
+  },
+  {
+   "id": "newyear",
+   "pack": "holiday",
+   "en": "Happy New Year",
+   "vi": "Chúc mừng năm mới",
+   "words": "tet nam moi new year"
+  },
+  {
+   "id": "lixi",
+   "pack": "holiday",
+   "en": "Lucky money",
+   "vi": "Lì xì nè",
+   "words": "tet li xi lixi"
+  },
+  {
+   "id": "birthday",
+   "pack": "holiday",
+   "en": "Happy birthday",
+   "vi": "Chúc mừng sinh nhật",
+   "words": "sinh nhat birthday qua"
+  },
+  {
+   "id": "w-coffee",
+   "pack": "words",
+   "en": "SELECT coffee",
+   "vi": "SELECT cà phê",
+   "words": "sql ca phe select"
+  },
+  {
+   "id": "w-null",
+   "pack": "words",
+   "en": "NULL is not 0",
+   "vi": "NULL khác 0",
+   "words": "sql null khac"
+  },
+  {
+   "id": "w-where",
+   "pack": "words",
+   "en": "WHERE is my bug",
+   "vi": "Bug ở đâu",
+   "words": "sql where bug"
+  },
+  {
+   "id": "w-join",
+   "pack": "words",
+   "en": "JOIN us",
+   "vi": "JOIN cùng không",
+   "words": "sql join nhom"
+  },
+  {
+   "id": "w-works",
+   "pack": "words",
+   "en": "It runs, ship it",
+   "vi": "Chạy được là được",
+   "words": "chay duoc ok"
+  },
+  {
+   "id": "w-top",
+   "pack": "words",
+   "en": "The best",
+   "vi": "Đỉnh của chóp",
+   "words": "dinh chop gioi"
+  },
+  {
+   "id": "w-deadline",
+   "pack": "words",
+   "en": "Deadline is here",
+   "vi": "Deadline tới rồi",
+   "words": "deadline tre"
+  },
+  {
+   "id": "w-100",
+   "pack": "words",
+   "en": "100 points",
+   "vi": "100 điểm",
+   "words": "100 diem tram"
+  },
+  {
+   "id": "w-hong",
+   "pack": "words",
+   "en": "Following",
+   "vi": "Hóng",
+   "words": "hong cham theo doi"
+  },
+  {
+   "id": "w-gg",
+   "pack": "words",
+   "en": "Speechless",
+   "vi": "Hết cứu",
+   "words": "het cuu bo tay"
+  }
+ ],
+ "gif": [
+  {
+   "id": "party",
+   "pack": "drum",
+   "en": "Party",
+   "vi": "Ăn mừng",
+   "words": "an mung chuc"
+  },
+  {
+   "id": "dance",
+   "pack": "drum",
+   "en": "Dance",
+   "vi": "Nhảy múa",
+   "words": "nhay mua vui"
+  },
+  {
+   "id": "wave",
+   "pack": "drum",
+   "en": "Waving",
+   "vi": "Vẫy tay",
+   "words": "chao hi bye"
+  },
+  {
+   "id": "love",
+   "pack": "drum",
+   "en": "Love",
+   "vi": "Thả tim",
+   "words": "yeu tim heart"
+  },
+  {
+   "id": "laugh",
+   "pack": "drum",
+   "en": "Laughing",
+   "vi": "Cười lăn",
+   "words": "cuoi haha lol"
+  },
+  {
+   "id": "cry",
+   "pack": "drum",
+   "en": "Crying",
+   "vi": "Khóc",
+   "words": "khoc buon hu"
+  },
+  {
+   "id": "fire",
+   "pack": "drum",
+   "en": "On fire",
+   "vi": "Cháy quá",
+   "words": "chay lua dinh"
+  },
+  {
+   "id": "mindblown",
+   "pack": "drum",
+   "en": "Mind blown",
+   "vi": "Nổ não",
+   "words": "no nao wow bat ngo"
+  },
+  {
+   "id": "loading",
+   "pack": "drum",
+   "en": "Query running",
+   "vi": "Query đang chạy",
+   "words": "doi cho loading"
+  },
+  {
+   "id": "typing",
+   "pack": "drum",
+   "en": "Typing",
+   "vi": "Đang gõ",
+   "words": "go nhan tin"
+  },
+  {
+   "id": "thinking",
+   "pack": "drum",
+   "en": "Thinking",
+   "vi": "Suy nghĩ",
+   "words": "nghi hoi kho hieu"
+  },
+  {
+   "id": "idea",
+   "pack": "drum",
+   "en": "Idea",
+   "vi": "Sáng ý",
+   "words": "y tuong bulb hieu"
+  },
+  {
+   "id": "rocket",
+   "pack": "drum",
+   "en": "Rocket",
+   "vi": "Bay lên",
+   "words": "nhanh bay tien bo"
+  },
+  {
+   "id": "bughunt",
+   "pack": "drum",
+   "en": "Bug hunt",
+   "vi": "Đuổi bug",
+   "words": "bug loi"
+  },
+  {
+   "id": "sleep",
+   "pack": "drum",
+   "en": "Sleeping",
+   "vi": "Ngủ gật",
+   "words": "ngu met"
+  },
+  {
+   "id": "accepted",
+   "pack": "drum",
+   "en": "Accepted",
+   "vi": "Accepted",
+   "words": "dung ac pass"
+  },
+  {
+   "id": "cat-dance",
+   "pack": "cat",
+   "en": "Cat dance",
+   "vi": "Mèo nhảy",
+   "words": "meo cat nhay mua"
+  },
+  {
+   "id": "cat-popcorn",
+   "pack": "cat",
+   "en": "Watching",
+   "vi": "Mèo hóng",
+   "words": "meo cat hong drama"
+  },
+  {
+   "id": "cat-love",
+   "pack": "cat",
+   "en": "Cat love",
+   "vi": "Mèo thả tim",
+   "words": "meo cat yeu tim"
+  },
+  {
+   "id": "cat-angry",
+   "pack": "cat",
+   "en": "Angry cat",
+   "vi": "Mèo giận",
+   "words": "meo cat gian"
+  },
+  {
+   "id": "bot-dance",
+   "pack": "robot",
+   "en": "Robot dance",
+   "vi": "Robot nhảy",
+   "words": "robot nhay mua"
+  },
+  {
+   "id": "bot-loading",
+   "pack": "robot",
+   "en": "Computing",
+   "vi": "Robot đang tính",
+   "words": "robot loading cho doi"
+  },
+  {
+   "id": "bot-crash",
+   "pack": "robot",
+   "en": "Crashed",
+   "vi": "Robot sập",
+   "words": "robot loi crash"
+  },
+  {
+   "id": "duck-run",
+   "pack": "duck",
+   "en": "Deadline run",
+   "vi": "Vịt chạy deadline",
+   "words": "vit duck deadline chay"
+  },
+  {
+   "id": "duck-jump",
+   "pack": "duck",
+   "en": "Happy duck",
+   "vi": "Vịt vui",
+   "words": "vit duck vui nhay"
+  },
+  {
+   "id": "duck-party",
+   "pack": "duck",
+   "en": "Duck party",
+   "vi": "Vịt ăn mừng",
+   "words": "vit duck an mung"
+  },
+  {
+   "id": "boba-shake",
+   "pack": "boba",
+   "en": "Shake it",
+   "vi": "Lắc trà sữa",
+   "words": "tra sua boba lac"
+  },
+  {
+   "id": "boba-rich",
+   "pack": "boba",
+   "en": "Raining money",
+   "vi": "Mưa tiền",
+   "words": "tra sua boba tien luong giau"
+  },
+  {
+   "id": "null-float",
+   "pack": "ghost",
+   "en": "Floating NULL",
+   "vi": "Ma NULL bay",
+   "words": "ma ghost null bay"
+  },
+  {
+   "id": "null-boo",
+   "pack": "ghost",
+   "en": "Boo",
+   "vi": "Hù",
+   "words": "ma ghost null hu"
+  },
+  {
+   "id": "xmas",
+   "pack": "holiday",
+   "en": "Merry Christmas",
+   "vi": "Giáng sinh vui vẻ",
+   "words": "noel giang sinh christmas"
+  },
+  {
+   "id": "newyear",
+   "pack": "holiday",
+   "en": "Happy New Year",
+   "vi": "Chúc mừng năm mới",
+   "words": "tet nam moi new year"
+  },
+  {
+   "id": "t-wow",
+   "pack": "words",
+   "en": "Wow",
+   "vi": "Wow",
+   "words": "wow bat ngo"
+  },
+  {
+   "id": "t-haha",
+   "pack": "words",
+   "en": "Haha",
+   "vi": "Haha",
+   "words": "cuoi haha"
+  },
+  {
+   "id": "t-go",
+   "pack": "words",
+   "en": "Go go go",
+   "vi": "Tiến lên",
+   "words": "tien len go"
+  },
+  {
+   "id": "t-ok",
+   "pack": "words",
+   "en": "OK",
+   "vi": "OK",
+   "words": "ok duoc"
+  },
+  {
+   "id": "c-up",
+   "pack": "chart",
+   "en": "Going up",
+   "vi": "Tăng trưởng",
+   "words": "bieu do tang doanh thu chart"
+  },
+  {
+   "id": "c-down",
+   "pack": "chart",
+   "en": "Going down",
+   "vi": "Tụt dốc",
+   "words": "bieu do giam doanh thu chart buon"
+  },
+  {
+   "id": "c-pie",
+   "pack": "chart",
+   "en": "Spinning pie",
+   "vi": "Biểu đồ quay",
+   "words": "bieu do tron pie chart quay"
+  },
+  {
+   "id": "c-query",
+   "pack": "chart",
+   "en": "Scanning the table",
+   "vi": "Quét bảng",
+   "words": "bang table query quet"
+  }
+ ]
+}

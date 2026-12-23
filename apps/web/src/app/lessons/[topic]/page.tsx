@@ -269,7 +269,7 @@ export default function LessonPage() {
                 setLesson((l) =>
                   fresh
                     ? { ...fresh, quizzes: l?.quizzes ?? fresh.quizzes }
-                    : l && { ...l, comments: l.comments.filter((c) => c.id !== removedId) },
+                    : l && { ...l, comments: l.comments.filter((c) => c.id !== removedId && c.parent_id !== removedId) },
                 )
               }
             />

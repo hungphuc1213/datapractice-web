@@ -240,3 +240,21 @@ def test_order_question_is_shuffled_without_indentation_and_graded(client: Any, 
         finally:
             conn.execute("DELETE FROM quiz_attempts WHERE quiz_id IN (SELECT id FROM quizzes WHERE slug = 'order-demo')")
             conn.execute("DELETE FROM quizzes WHERE slug = 'order-demo'")
+
+
+def test_lesson_comment_replies_stickers_and_reactions(client: Any, admin_client: Any) -> None:
+    url = "/api/topics/joins-and-unions/lesson/comments"
+    first = max(client.post(url, json={"body": "Question"}).json()["comments"], key=lambda c: c["id"])
+    r = admin_client.post(url, json={"attachment": "sticker/great", "parent_id": first["id"]})
+    assert r.status_code == 201
+    reply = max(r.json()["comments"], key=lambda c: c["id"])
+    assert (reply["parent_id"], reply["body"], reply["attachment"]) == (first["id"], "", "sticker/great")
+    item = client.get("/api/notifications").json()["items"][0]
+    assert item["kind"] == "reply" and item["link"] == f"/lessons/joins-and-unions#comment-{reply['id']}"
+    assert client.post(url, json={"body": "x", "parent_id": 999_999}).status_code == 404
+    reacted = client.put(f"/api/lesson-comments/{reply['id']}/reaction", json={"kind": "haha"}).json()
+    assert reacted["counts"] == {"haha": 1} and reacted["mine"] == "haha"
+    assert client.put("/api/lesson-comments/999999/reaction", json={"kind": "like"}).status_code == 404
+    assert client.delete(f"/api/lesson-comments/{first['id']}").status_code == 204  # the reply goes with it
+    left = client.get("/api/topics/joins-and-unions/lesson").json()["comments"]
+    assert not {first["id"], reply["id"]} & {c["id"] for c in left}

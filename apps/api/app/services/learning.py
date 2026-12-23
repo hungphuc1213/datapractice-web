@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.schemas.community import Author, CommentOut
+from app.schemas.community import Author, CommentOut, ReactionsOut
 from app.schemas.learning import (
     LessonOut,
     OrderAnswer,
@@ -22,6 +22,7 @@ from app.schemas.learning import (
     QuizQuestionResult,
     QuizSummary,
 )
+from app.services import reactions
 from app.services.catalog import loc
 from app.services.names import public_name_sql
 
@@ -48,7 +49,7 @@ QUIZZES_SQL = text(
 
 COMMENTS_SQL = text(
     f"""
-    SELECT c.id, c.user_id, c.body, c.created_at,
+    SELECT c.id, c.user_id, c.parent_id, c.body, c.attachment, c.created_at,
            {public_name_sql('u')} AS author_name,
            u.role = 'admin' AS author_admin
     FROM lesson_comments c JOIN users u ON u.id = c.user_id
@@ -87,11 +88,16 @@ def _json(value: Any) -> Any:
     return json.loads(value) if isinstance(value, str) else value
 
 
-def _comments(rows: Any, viewer: uuid.UUID | None, viewer_admin: bool) -> list[CommentOut]:
+def _comments(
+    rows: Any, viewer: uuid.UUID | None, viewer_admin: bool, reacted: dict[int, ReactionsOut]
+) -> list[CommentOut]:
     return [
         CommentOut(
             id=c.id,
+            parent_id=c.parent_id,
             body=c.body,
+            attachment=c.attachment,
+            reactions=reacted[c.id],
             author=Author(name=c.author_name, is_admin=c.author_admin),
             created_at=c.created_at,
             can_delete=viewer_admin or (viewer is not None and c.user_id == viewer),
@@ -115,7 +121,8 @@ async def get_lesson(
         return None
     full = can_open is None or can_open(t.slug, t.course)
     quizzes = (await session.execute(QUIZZES_SQL, {"topic_id": t.id, "user_id": viewer, "lang": lang})).all()
-    comments = (await session.execute(COMMENTS_SQL, {"topic_id": t.id})).all()
+    comments = (await session.execute(COMMENTS_SQL, {"topic_id": t.id})).all() if full else []
+    reacted = await reactions.summaries(session, "lesson_comment", [c.id for c in comments], viewer)
     return LessonOut(
         topic_slug=t.slug,
         topic_title=t.title,
@@ -130,7 +137,7 @@ async def get_lesson(
             )
             for q in quizzes
         ],
-        comments=_comments(comments, viewer, viewer_admin) if full else [],
+        comments=_comments(comments, viewer, viewer_admin, reacted),
     )
 
 
@@ -154,12 +161,50 @@ async def set_learned(session: AsyncSession, topic: int, user_id: uuid.UUID, lea
     await session.commit()
 
 
-async def add_comment(session: AsyncSession, topic: int, user_id: uuid.UUID, body: str) -> None:
-    await session.execute(
-        text("INSERT INTO lesson_comments (topic_id, user_id, body) VALUES (:t, :u, :b)"),
-        {"t": topic, "u": user_id, "b": body},
-    )
+async def reply_target(session: AsyncSession, topic: int, comment_id: int) -> tuple[int, uuid.UUID] | None:
+    """Comment being answered -> (first-level comment of its thread, its author). None: not a comment of this lesson."""
+    row = (
+        await session.execute(
+            text("SELECT COALESCE(parent_id, id) AS root, user_id FROM lesson_comments WHERE id = :id AND topic_id = :t"),
+            {"id": comment_id, "t": topic},
+        )
+    ).first()
+    return (row.root, row.user_id) if row else None
+
+
+async def comment_topic(session: AsyncSession, comment_id: int) -> tuple[str, str] | None:
+    """(topic slug, course) of a comment."""
+    row = (
+        await session.execute(
+            text(
+                "SELECT t.slug, t.course FROM lesson_comments c JOIN topics t ON t.id = c.topic_id "
+                "WHERE c.id = :id AND t.is_published"
+            ),
+            {"id": comment_id},
+        )
+    ).first()
+    return (row.slug, row.course) if row else None
+
+
+async def add_comment(
+    session: AsyncSession,
+    topic: int,
+    user_id: uuid.UUID,
+    body: str,
+    attachment: str | None = None,
+    parent_id: int | None = None,
+) -> int:
+    new_id = (
+        await session.execute(
+            text(
+                "INSERT INTO lesson_comments (topic_id, user_id, body, attachment, parent_id) "
+                "VALUES (:t, :u, :b, :a, :p) RETURNING id"
+            ),
+            {"t": topic, "u": user_id, "b": body, "a": attachment, "p": parent_id},
+        )
+    ).scalar_one()
     await session.commit()
+    return int(new_id)
 
 
 async def delete_comment(session: AsyncSession, comment_id: int, user_id: uuid.UUID, is_admin: bool) -> bool | None:
