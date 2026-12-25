@@ -1,6 +1,6 @@
 # Price or Usage? Split the Cost Difference
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Cost, BOM & Yield** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Cost, BOM and Yield** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

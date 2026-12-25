@@ -1,6 +1,6 @@
 # Vòng quay tồn kho và số ngày tồn
 
-> Khóa: **Supply Chain & Logistics Analytics** · Chủ đề: **Hoạch định tồn kho** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Supply Chain Analytics** · Chủ đề: **Hoạch định tồn kho** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

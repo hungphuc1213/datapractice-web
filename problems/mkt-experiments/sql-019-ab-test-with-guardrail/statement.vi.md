@@ -1,6 +1,6 @@
 # Kết quả A/B test kèm guardrail
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Thử nghiệm marketing** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Thử nghiệm marketing** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

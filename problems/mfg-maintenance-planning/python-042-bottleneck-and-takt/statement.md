@@ -1,6 +1,6 @@
 # Takt, Bottleneck and Missing Units
 
-> Topic: **Maintenance & Planning** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Maintenance and Planning** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

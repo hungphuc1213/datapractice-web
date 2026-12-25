@@ -1,6 +1,6 @@
 # The Later the Scrap, the Higher the Cost
 
-> Topic: **Cost, BOM & Yield** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Cost, BOM and Yield** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

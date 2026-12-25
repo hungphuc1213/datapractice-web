@@ -1,6 +1,6 @@
 # How Old Is the Unpaid Money?
 
-> Course: **Healthcare Analytics** · Topic: **Insurance Claims & Revenue** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Insurance Claims and Revenue** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

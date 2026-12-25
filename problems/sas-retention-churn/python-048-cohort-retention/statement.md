@@ -1,6 +1,6 @@
 # Cohort Retention Table
 
-> Topic: **Retention & Churn** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Retention and Churn** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

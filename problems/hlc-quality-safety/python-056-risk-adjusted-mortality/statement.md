@@ -1,6 +1,6 @@
 # The Hospital with the Highest Mortality
 
-> Topic: **Quality & Patient Safety** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Quality and Patient Safety** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

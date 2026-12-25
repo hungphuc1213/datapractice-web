@@ -1,6 +1,6 @@
 # Đối soát COD theo đơn vị vận chuyển
 
-> Khóa: **Supply Chain & Logistics Analytics** · Chủ đề: **Chi phí vận chuyển và COD** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Supply Chain Analytics** · Chủ đề: **Chi phí vận chuyển và COD** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

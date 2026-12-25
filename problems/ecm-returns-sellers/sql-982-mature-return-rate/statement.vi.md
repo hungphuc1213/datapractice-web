@@ -1,6 +1,6 @@
 # Tỷ lệ hoàn trả công bằng
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Hoàn trả và chất lượng seller** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Hoàn trả và chất lượng seller** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

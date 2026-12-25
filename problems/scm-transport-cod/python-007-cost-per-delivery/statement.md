@@ -1,6 +1,6 @@
 # The Real Cost of a Successful Delivery
 
-> Topic: **Transport Cost & COD** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Transport Cost and COD** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Ready to Go Home, Still in Bed
 
-> Topic: **Beds & Length of Stay** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Beds and Length of Stay** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Phễu tuyển dụng và chi phí mỗi người tuyển được
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Phân tích tuyển dụng** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Phân tích tuyển dụng** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

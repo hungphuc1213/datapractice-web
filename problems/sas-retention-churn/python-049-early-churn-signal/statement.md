@@ -1,6 +1,6 @@
 # Who Is Quietly Leaving?
 
-> Topic: **Retention & Churn** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Retention and Churn** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # problems/ecm-promotion-basket/topic.yaml
 slug: ecm-promotion-basket
-title: Promotions & Market Basket
+title: Promotions and Market Basket
 order: 1402
 course: ecom
 description: Baseline, incremental profit, cannibalisation, confidence and lift.

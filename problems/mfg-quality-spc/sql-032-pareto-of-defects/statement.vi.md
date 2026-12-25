@@ -1,6 +1,6 @@
 # Pareto các loại lỗi
 
-> Khóa: **Manufacturing & Quality Analytics** · Chủ đề: **Chất lượng và SPC** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Manufacturing Analytics** · Chủ đề: **Chất lượng và SPC** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

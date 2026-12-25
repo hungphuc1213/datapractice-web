@@ -683,6 +683,8 @@ export type AnalyticsEventKind = "r" | "s" | "a" | "v" | "l" | "q" | "e";
 export interface AnalyticsRecordLearner {
   i: number;
   name: string;
+  nickname: string | null; // display name the learner chose (null = not set)
+  public_name: string; // what other learners see: the nickname, or "Thảo N."
   email: string;
   joined_at: string;
   last_login: string | null;

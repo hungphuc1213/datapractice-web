@@ -1,6 +1,6 @@
 # Rule of 40 and Runway
 
-> Topic: **Growth Economics & Pricing** · Difficulty: **hard** · Tool: **Excel (formulas)**
+> Topic: **Growth Economics and Pricing** · Difficulty: **hard** · Tool: **Excel (formulas)**
 
 ## Context
 

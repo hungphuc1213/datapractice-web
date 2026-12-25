@@ -1,6 +1,6 @@
 # How Many Extra Appointments?
 
-> Topic: **Appointments & Waiting Time** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Appointments and Waiting Time** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Tìm bước yếu nhất của phễu
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Kênh marketing và phễu chuyển đổi** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Kênh marketing và phễu chuyển đổi** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

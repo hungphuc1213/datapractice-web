@@ -1,6 +1,6 @@
 # Chênh lệch lương: theo cấp bậc và toàn công ty
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Hiệu suất và lương thưởng** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Hiệu suất và lương thưởng** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

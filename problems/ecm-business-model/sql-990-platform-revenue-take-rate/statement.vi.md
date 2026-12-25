@@ -1,6 +1,6 @@
 # Doanh thu nền tảng và take rate
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Bán lẻ online kiếm tiền thế nào** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Bán lẻ online kiếm tiền thế nào** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

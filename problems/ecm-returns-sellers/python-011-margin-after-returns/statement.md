@@ -1,6 +1,6 @@
 # Margin After Returns
 
-> Topic: **Returns & Seller Quality** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Returns and Seller Quality** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

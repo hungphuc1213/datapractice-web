@@ -20,6 +20,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.services.names import public_name
+
 PERIODS: dict[str, int | None] = {"7d": 7, "30d": 30, "90d": 90, "365d": 365, "all": None}
 COURSES = ("foundations", "excel", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "pbi", "ai", "ct", "kpi", "viz", "story", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
 
@@ -391,7 +393,7 @@ async def _records(session: AsyncSession, tz: str) -> dict[str, Any]:
     people = await _rows(
         session,
         f"""SELECT u.id, coalesce(nullif(btrim(u.full_name), ''), u.email) AS name, u.email, u.created_at,
-                   u.last_login_at, u.plan, u.premium_until,
+                   u.full_name, u.display_name, u.last_login_at, u.plan, u.premium_until,
                    (SELECT max(a.at) FROM ({ACTIVITY}) a WHERE a.user_id = u.id AND a.at >= {S}) AS last_active
             FROM users u WHERE {STUDENT} ORDER BY u.created_at DESC""",
     )
@@ -407,7 +409,11 @@ async def _records(session: AsyncSession, tz: str) -> dict[str, Any]:
     learners: list[dict[str, Any]] = []
     for i, r in enumerate(people):
         learners.append({
-            "i": i, "name": r.name, "email": r.email, "joined_at": r.created_at.isoformat(),
+            "i": i, "name": r.name, "email": r.email,
+            # Nickname the learner chose (None = not set), and the name other learners see on the site.
+            "nickname": " ".join((r.display_name or "").split()) or None,
+            "public_name": public_name(r.full_name, r.display_name, r.id),
+            "joined_at": r.created_at.isoformat(),
             "last_login": r.last_login_at.isoformat() if r.last_login_at else None,
             "last_active": r.last_active.isoformat() if r.last_active else None,
             "premium": r.plan == "premium" and (r.premium_until is None or r.premium_until > now),

@@ -1,6 +1,6 @@
 # eNPS Trend with Honest Notes
 
-> Topic: **Engagement & Attrition** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Engagement and Attrition** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

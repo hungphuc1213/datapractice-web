@@ -1,6 +1,6 @@
 # Sell-through and Weeks of Cover
 
-> Course: **E-commerce & Retail Analytics** · Topic: **Assortment & Stock** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **Assortment and Stock** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

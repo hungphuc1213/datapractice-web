@@ -1,6 +1,6 @@
 # How Much Does the Window Decide?
 
-> Topic: **Attribution & Incrementality** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Attribution and Incrementality** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

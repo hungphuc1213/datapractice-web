@@ -1,6 +1,6 @@
 # RFM Segments for the CRM Team
 
-> Course: **Marketing & Growth Analytics** · Topic: **Retention & CRM** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Retention and CRM** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # How Old Is the Stock? (FIFO)
 
-> Topic: **Assortment & Stock** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Assortment and Stock** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

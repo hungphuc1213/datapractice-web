@@ -1,6 +1,6 @@
 # Bằng cùng tháng năm trước
 
-> Khóa: **Supply Chain & Logistics Analytics** · Chủ đề: **Dự báo nhu cầu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Supply Chain Analytics** · Chủ đề: **Dự báo nhu cầu** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,6 +1,6 @@
 # Testing a Higher Price
 
-> Topic: **Growth Economics & Pricing** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Growth Economics and Pricing** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

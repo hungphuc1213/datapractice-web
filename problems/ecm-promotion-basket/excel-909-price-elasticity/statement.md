@@ -1,6 +1,6 @@
 # Price Elasticity
 
-> Topic: **Promotions & Market Basket** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Promotions and Market Basket** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

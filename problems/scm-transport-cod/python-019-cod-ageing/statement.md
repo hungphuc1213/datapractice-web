@@ -1,6 +1,6 @@
 # Which COD Money Is Really Overdue?
 
-> Topic: **Transport Cost & COD** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Transport Cost and COD** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

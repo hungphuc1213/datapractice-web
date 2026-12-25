@@ -1,6 +1,6 @@
 # Products per Customer
 
-> Course: **Banking & Fintech Analytics** · Topic: **How a Bank Makes Money** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **How a Bank Makes Money** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

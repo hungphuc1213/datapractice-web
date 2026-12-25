@@ -1,6 +1,6 @@
 # OEE by Line
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Production & OEE** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Production and OEE** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

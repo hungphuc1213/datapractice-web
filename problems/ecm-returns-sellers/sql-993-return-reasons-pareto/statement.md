@@ -1,6 +1,6 @@
 # Pareto of Return Reasons
 
-> Course: **E-commerce & Retail Analytics** · Topic: **Returns & Seller Quality** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **Returns and Seller Quality** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

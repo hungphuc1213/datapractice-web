@@ -1,6 +1,6 @@
 # Tỷ lệ thanh toán thành công theo ngân hàng
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Thanh toán và gian lận** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Thanh toán và gian lận** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

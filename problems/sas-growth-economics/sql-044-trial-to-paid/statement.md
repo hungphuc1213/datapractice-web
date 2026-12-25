@@ -1,6 +1,6 @@
 # From Trial to Paid
 
-> Course: **SaaS & Product Analytics** · Topic: **Growth Economics & Pricing** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **SaaS Analytics** · Topic: **Growth Economics and Pricing** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

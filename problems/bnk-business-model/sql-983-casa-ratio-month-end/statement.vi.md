@@ -1,6 +1,6 @@
 # Tỷ lệ CASA cuối tháng
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Ngân hàng kiếm tiền thế nào** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Ngân hàng kiếm tiền thế nào** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

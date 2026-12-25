@@ -1,6 +1,6 @@
 # Bed Occupancy in June
 
-> Course: **Healthcare Analytics** · Topic: **Beds & Length of Stay** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Beds and Length of Stay** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

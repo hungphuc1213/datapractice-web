@@ -1,6 +1,6 @@
 # BOM Explosion with a Recursive Query
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Cost, BOM & Yield** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Cost, BOM and Yield** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

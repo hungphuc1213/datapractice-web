@@ -1,6 +1,6 @@
 # Three Attribution Models Side by Side
 
-> Course: **Marketing & Growth Analytics** · Topic: **Attribution & Incrementality** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Attribution and Incrementality** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

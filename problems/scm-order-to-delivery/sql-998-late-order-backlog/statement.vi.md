@@ -1,6 +1,6 @@
 # Tuổi của các đơn đang trễ
 
-> Khóa: **Supply Chain & Logistics Analytics** · Chủ đề: **Từ đơn hàng đến giao hàng** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Supply Chain Analytics** · Chủ đề: **Từ đơn hàng đến giao hàng** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

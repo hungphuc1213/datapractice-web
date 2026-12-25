@@ -1,6 +1,6 @@
 # Did the Conversion Fall, or Did the Mix Change?
 
-> Topic: **Channels & Funnel** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Channels and Funnel** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

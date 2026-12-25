@@ -1,6 +1,6 @@
 # Does the Credit Score Work?
 
-> Course: **Banking & Fintech Analytics** · Topic: **Lending Decisions & Scorecards** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **Lending Decisions and Scorecards** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

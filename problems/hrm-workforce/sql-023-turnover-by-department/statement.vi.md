@@ -1,6 +1,6 @@
 # Turnover theo phòng ban
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Nhân sự và tỷ lệ nghỉ việc** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Nhân sự và tỷ lệ nghỉ việc** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

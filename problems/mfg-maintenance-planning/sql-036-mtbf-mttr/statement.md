@@ -1,6 +1,6 @@
 # MTBF and MTTR per Machine
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Maintenance & Planning** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Maintenance and Planning** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

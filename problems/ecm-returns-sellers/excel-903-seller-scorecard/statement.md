@@ -1,6 +1,6 @@
 # Seller Scorecard
 
-> Topic: **Returns & Seller Quality** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Returns and Seller Quality** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

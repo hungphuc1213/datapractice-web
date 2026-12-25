@@ -1,6 +1,6 @@
 # Expected Loss = PD × LGD × EAD
 
-> Topic: **Lending Decisions & Scorecards** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Lending Decisions and Scorecards** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

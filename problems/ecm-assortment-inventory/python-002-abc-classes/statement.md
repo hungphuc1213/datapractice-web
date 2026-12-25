@@ -1,6 +1,6 @@
 # ABC Analysis of the Assortment
 
-> Topic: **Assortment & Stock** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Assortment and Stock** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

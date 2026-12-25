@@ -1,6 +1,6 @@
 # Phân nhóm RFM cho team CRM
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Giữ chân khách hàng và CRM** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Giữ chân khách hàng và CRM** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

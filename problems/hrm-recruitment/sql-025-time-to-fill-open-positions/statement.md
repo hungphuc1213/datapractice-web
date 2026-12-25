@@ -1,6 +1,6 @@
 # Time to Fill Without Hiding Open Positions
 
-> Course: **HR & People Analytics** · Topic: **Recruitment Analytics** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Recruitment Analytics** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

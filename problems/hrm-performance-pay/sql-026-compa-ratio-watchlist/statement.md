@@ -1,6 +1,6 @@
 # Who Is Paid Too Little for the Job?
 
-> Course: **HR & People Analytics** · Topic: **Performance & Pay** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Performance and Pay** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

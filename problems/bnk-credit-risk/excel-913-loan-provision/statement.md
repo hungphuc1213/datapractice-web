@@ -1,6 +1,6 @@
 # Loan Loss Provisions
 
-> Topic: **Credit Risk & Loan Quality** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Credit Risk and Loan Quality** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

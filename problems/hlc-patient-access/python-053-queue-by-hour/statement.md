@@ -1,6 +1,6 @@
 # How a Queue Grows during the Morning
 
-> Topic: **Appointments & Waiting Time** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Appointments and Waiting Time** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

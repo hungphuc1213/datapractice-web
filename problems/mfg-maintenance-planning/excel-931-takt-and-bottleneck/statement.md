@@ -1,6 +1,6 @@
 # Takt Time and the Bottleneck
 
-> Topic: **Maintenance & Planning** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Maintenance and Planning** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

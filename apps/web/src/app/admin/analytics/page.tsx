@@ -31,7 +31,8 @@ import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { Legend, TrendChart, type Point, type Series } from "@/components/admin/AnalyticsCharts";
 import { ErrorBox, Spinner } from "@/components/ui/States";
-import { compute, NO_FILTERS, type Computed, type Filters, type LearnerRow, type StepKey } from "@/lib/adminAnalytics";
+import { MembersDialog, Nickname, type OpenList } from "@/components/admin/CourseMembers";
+import { compute, NO_FILTERS, type MemberGroup, type Computed, type Filters, type LearnerRow, type StepKey } from "@/lib/adminAnalytics";
 import { api, ApiError } from "@/lib/api/client";
 import type { AdminAnalytics, AnalyticsPeriod, CourseKey } from "@/lib/api/models";
 import { COURSE, courseText } from "@/lib/courses";
@@ -95,7 +96,8 @@ const VI = {
   clickDay: "Bấm một ngày để lọc",
   series: { signups: "Học viên mới", active: "Học viên hoạt động", submits: "Lượt nộp bài", solves: "Bài giải được" },
   courses: "Tham gia theo khóa học",
-  coursesHelp: "Bấm một khóa để lọc cả trang theo khóa đó. % nhỏ = so với số người bắt đầu.",
+  coursesHelp: "Bấm vào con số ở cột Ghi danh, Bắt đầu, Có kết quả hoặc Hoàn thành để xem đó là những ai. Bấm tên khóa để lọc cả trang. % nhỏ = so với số người bắt đầu.",
+  whoIs: "Xem danh sách học viên",
   col: {
     course: "Khóa học",
     bars: "Ghi danh → Bắt đầu → Kết quả",
@@ -110,12 +112,13 @@ const VI = {
   theoryTag: "Lý thuyết",
   people: "Toàn bộ học viên",
   peopleHelp: (n: number) => `${n} học viên theo bộ lọc hiện tại. Kéo thanh cuộn để xem hết, bấm tiêu đề cột để sắp xếp, bấm một học viên để xem chi tiết.`,
-  search: "Tìm theo tên, email, SĐT…",
+  search: "Tìm tên, biệt danh, email, SĐT…",
   colL: {
     name: "Học viên",
+    nick: "Biệt danh",
     joined: "Ngày đăng ký",
-    last: "Hoạt động gần nhất",
-    courses: "Khóa ghi danh",
+    last: "Học gần nhất",
+    courses: "Ghi danh",
     solves: "Bài giải",
     submits: "Lượt nộp",
     lessons: "Lý thuyết",
@@ -127,6 +130,7 @@ const VI = {
   pickLearner: "Bấm một học viên trong bảng để xem chi tiết: liên hệ, gói học, khóa đã ghi danh và hoạt động.",
   d: {
     contact: "Liên hệ",
+    nick: "Biệt danh",
     joined: "Đăng ký",
     lastLogin: "Đăng nhập gần nhất",
     lastActive: "Học gần nhất",
@@ -152,6 +156,7 @@ const VI = {
     "Lọc theo khóa: chỉ giữ học viên đã ghi danh hoặc học khóa đó, và chỉ đếm hoạt động của khóa đó.",
     "Phễu: học viên đăng ký trong khoảng đang xem; mỗi bước nằm trong bước trước. Ghi danh và mua Premium tính riêng, so với số đăng ký.",
     "Có kết quả: khóa có bài tập = giải được ít nhất 1 bài; khóa lý thuyết = học ít nhất 1 bài. Hoàn thành = giải hết bài (hoặc học hết lý thuyết).",
+    "Biệt danh: tên học viên tự đặt trong hồ sơ. Ai chưa đặt thì hiện chữ xám, là tên rút gọn mà web đang cho người khác thấy (ví dụ Thảo N.).",
     "Đăng nhập: web lưu lần đăng nhập gần nhất của mỗi học viên.",
   ],
 };
@@ -185,10 +190,11 @@ const EN: Dict = {
   trendWork: "Submissions and problems solved",
   clickDay: "Click a day to filter",
   courses: "Participation by course",
-  coursesHelp: "Click a course to filter the page by it. Small % = of learners who started.",
+  coursesHelp: "Click a number to see who those learners are. Click a course name to filter the page. Small % = of learners who started.",
+  whoIs: "See the learners",
   people: "All learners",
   peopleHelp: (n: number) => `${n} learners with the current filters. Scroll to see all, click a header to sort, click a learner for details.`,
-  search: "Search name, email, phone…",
+  search: "Search name, nickname, email, phone…",
   free: "Free",
   never: "Not yet",
   detail: "Learner details",
@@ -204,7 +210,7 @@ const PERIODS: AnalyticsPeriod[] = ["7d", "30d", "90d", "365d", "all"];
 const pct = (a: number, b: number) => (b > 0 ? Math.round((1000 * a) / b) / 10 : 0);
 const BRAND_GRADIENT = "linear-gradient(90deg, #af445a 0%, #974c86 50%, #8054b3 100%)";
 
-type SortKey = "name" | "joined" | "last" | "courses" | "solves" | "submits" | "lessons";
+type SortKey = "name" | "nick" | "joined" | "last" | "courses" | "solves" | "submits" | "lessons";
 
 export default function AdminAnalyticsPage() {
   const { t, lang } = useI18n();
@@ -216,6 +222,7 @@ export default function AdminAnalyticsPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [f, setF] = useState<Filters>(NO_FILTERS);
+  const [list, setList] = useState<OpenList | null>(null); // learners behind a number of the course table
   usePageTitle(L.title);
 
   const load = useCallback(() => {
@@ -248,8 +255,8 @@ export default function AdminAnalyticsPage() {
             <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-stone-900">{L.title}</h1>
             <p className="mt-1 max-w-2xl text-sm text-stone-500">{L.subtitle}</p>
           </div>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1 shadow-sm">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2 sm:ml-auto">
+            <div className="scroll-thin inline-flex max-w-full overflow-x-auto whitespace-nowrap rounded-xl border border-stone-200 bg-white p-1 shadow-sm">
               {PERIODS.map((p) => (
                 <button
                   key={p}
@@ -305,8 +312,24 @@ export default function AdminAnalyticsPage() {
               <Funnel c={c} f={f} toggle={toggle} L={L} num={num} />
             </div>
             <Trends c={c} f={f} toggle={toggle} L={L} locale={locale} lang={lang} />
-            <Courses c={c} f={f} toggle={toggle} L={L} num={num} courseName={courseName} />
-            <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+            <Courses c={c} f={f} toggle={toggle} L={L} num={num} courseName={courseName} onOpen={(course, group) => setList({ course, group })} />
+            {list && (
+              <MembersDialog
+                row={c.courses.find((r) => r.course === list.course)!}
+                group={list.group}
+                title={courseName(list.course)}
+                range={[c.from, c.to]}
+                lang={lang}
+                onGroup={(group) => setList({ ...list, group })}
+                onClose={() => setList(null)}
+                onPick={(i) => {
+                  setList(null);
+                  setF((cur) => ({ ...cur, learner: i }));
+                  requestAnimationFrame(() => document.getElementById("learner-detail")?.scrollIntoView({ behavior: "smooth", block: "center" }));
+                }}
+              />
+            )}
+            <div id="learner-detail" className="mt-6 grid scroll-mt-32 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
               <LearnerTable c={c} f={f} toggle={toggle} L={L} lang={lang} />
               <LearnerDetail data={data} c={c} f={f} L={L} lang={lang} num={num} courseName={courseName} />
             </div>
@@ -600,7 +623,7 @@ function Trends({ c, f, toggle, L, locale, lang }: { c: Computed; f: Filters; to
         { title: L.trendPeople, series: people },
         { title: L.trendWork, series: work },
       ].map((ch) => (
-        <div key={ch.title} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <div key={ch.title} className="min-w-0 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-bold text-stone-900">
               {ch.title} <span className="text-xs font-normal text-stone-400">· {L.clickDay}</span>
@@ -628,6 +651,7 @@ function Courses({
   L,
   num,
   courseName,
+  onOpen,
 }: {
   c: Computed;
   f: Filters;
@@ -635,9 +659,27 @@ function Courses({
   L: Dict;
   num: (v: number) => string;
   courseName: (k: CourseKey) => string;
+  onOpen: (course: CourseKey, group: MemberGroup) => void;
 }) {
   const rows = [...c.courses].sort((a, b) => b.started - a.started || b.enrolled - a.enrolled);
   const max = Math.max(1, ...rows.map((r) => Math.max(r.enrolled, r.started)));
+  // A count that opens the list of its learners.
+  const count = (r: (typeof rows)[number], group: MemberGroup, label: string) =>
+    r[group] === 0 ? (
+      <span className="px-2 text-stone-400">0</span>
+    ) : (
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpen(r.course, group);
+        }}
+        title={L.whoIs}
+        aria-label={`${courseName(r.course)}, ${label}: ${r[group]}. ${L.whoIs}`}
+        className="rounded-lg px-2 py-0.5 font-semibold text-brand-700 underline decoration-brand-300 decoration-dotted underline-offset-4 transition hover:bg-brand-50 hover:decoration-solid"
+      >
+        {num(r[group])}
+      </button>
+    );
   return (
     <section className="mt-6 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-end justify-between gap-3 p-5 pb-3">
@@ -692,15 +734,15 @@ function Courses({
                       <div className="absolute inset-y-1 left-0 rounded-full" style={{ width: `${(100 * r.solvers) / max}%`, background: "var(--viz-1)" }} />
                     </div>
                   </td>
-                  <td className="px-3 py-3 text-right tabular-nums text-stone-700">{num(r.enrolled)}</td>
-                  <td className="px-3 py-3 text-right font-semibold tabular-nums text-stone-900">{num(r.started)}</td>
+                  <td className="px-3 py-3 text-right tabular-nums">{count(r, "enrolled", L.col.enrolled)}</td>
+                  <td className="px-3 py-3 text-right tabular-nums">{count(r, "started", L.col.started)}</td>
                   <td className="px-3 py-3 text-right tabular-nums">
-                    <span className="font-semibold text-stone-900">{num(r.solvers)}</span>
-                    {r.started > 0 && <span className="block text-[11px] text-stone-400">{pct(r.solvers, r.started)}%</span>}
+                    {count(r, "solvers", L.col.solvers)}
+                    {r.started > 0 && <span className="block pr-2 text-[11px] text-stone-400">{pct(r.solvers, r.started)}%</span>}
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums">
-                    <span className="font-semibold text-stone-900">{num(r.completed)}</span>
-                    {r.started > 0 && <span className="block text-[11px] text-stone-400">{pct(r.completed, r.started)}%</span>}
+                    {count(r, "completed", L.col.completed)}
+                    {r.started > 0 && <span className="block pr-2 text-[11px] text-stone-400">{pct(r.completed, r.started)}%</span>}
                   </td>
                   <td className="px-3 py-3 text-right">
                     <div className="ml-auto flex w-24 items-center gap-2">
@@ -728,12 +770,14 @@ function LearnerTable({ c, f, toggle, L, lang }: { c: Computed; f: Filters; togg
   const rows = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const list = needle
-      ? c.learners.filter((r) => [r.l.name, r.l.email, r.l.phone ?? "", r.l.occupation ?? ""].some((v) => v.toLowerCase().includes(needle)))
+      ? c.learners.filter((r) => [r.l.name, r.l.public_name, r.l.email, r.l.phone ?? "", r.l.occupation ?? ""].some((v) => v.toLowerCase().includes(needle)))
       : c.learners;
     const val = (r: LearnerRow): string | number => {
       switch (sort.key) {
         case "name":
           return r.l.name.toLowerCase();
+        case "nick":
+          return (r.l.nickname ?? "").toLowerCase();
         case "joined":
           return r.l.joined_at;
         case "last":
@@ -756,7 +800,7 @@ function LearnerTable({ c, f, toggle, L, lang }: { c: Computed; f: Filters; togg
     });
   }, [c.learners, q, sort]);
   const head = (key: SortKey, label: string, right = false) => (
-    <th className={clsx("sticky top-0 z-10 bg-stone-50 px-3 py-2.5 font-semibold", right && "text-right")}>
+    <th className={clsx("sticky top-0 z-10 bg-stone-50 px-2 py-2.5 font-semibold", right ? "text-right" : key === "name" && "pl-4")}>
       <button
         onClick={() => setSort((s) => ({ key, desc: s.key === key ? !s.desc : true }))}
         className={clsx("inline-flex items-center gap-1 uppercase tracking-wider hover:text-brand-700", sort.key === key && "text-brand-700")}
@@ -780,23 +824,24 @@ function LearnerTable({ c, f, toggle, L, lang }: { c: Computed; f: Filters; togg
       </div>
       {/* Scroll area: drag the scrollbar (both directions) to browse every learner; the header stays on top. */}
       <div className="scroll-thin max-h-[560px] overflow-auto border-t border-stone-100">
-        <table className="w-full min-w-[820px] text-sm">
+        <table className="w-full min-w-[760px] text-sm">
           <thead className="whitespace-nowrap text-left text-[11px] text-stone-500">
             <tr>
               {head("name", L.colL.name)}
+              {head("nick", L.colL.nick)}
               {head("joined", L.colL.joined)}
               {head("last", L.colL.last)}
               {head("courses", L.colL.courses, true)}
               {head("lessons", L.colL.lessons, true)}
               {head("submits", L.colL.submits, true)}
               {head("solves", L.colL.solves, true)}
-              <th className="sticky top-0 z-10 bg-stone-50 px-3 py-2.5 font-semibold uppercase tracking-wider">{L.colL.plan}</th>
+              <th className="sticky top-0 z-10 bg-stone-50 px-2 py-2.5 font-semibold uppercase tracking-wider">{L.colL.plan}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100">
             {rows.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-5 py-6 text-center text-stone-400">
+                <td colSpan={9} className="px-5 py-6 text-center text-stone-400">
                   {L.none}
                 </td>
               </tr>
@@ -805,21 +850,24 @@ function LearnerTable({ c, f, toggle, L, lang }: { c: Computed; f: Filters; togg
               const active = f.learner === r.l.i;
               return (
                 <tr key={r.l.i} onClick={() => toggle("learner", r.l.i)} className={clsx("cursor-pointer transition", active ? "bg-brand-50" : "hover:bg-stone-50")}>
-                  <td className="max-w-[240px] px-3 py-2.5">
+                  <td className="max-w-[200px] pl-4 pr-2 py-2.5">
                     <div className="truncate font-semibold text-stone-900">{r.l.name}</div>
                     <div className="truncate text-xs text-stone-400">{r.l.email}</div>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-stone-600">{formatDate(r.l.joined_at, lang)}</td>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-stone-600">
-                    {r.lastActive ? formatDateTime(r.lastActive, lang) : <span className="text-stone-300">{L.never}</span>}
+                  <td className="max-w-[130px] truncate px-2 py-2.5">
+                    <Nickname l={r.l} lang={lang} />
                   </td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-stone-700">{r.courses.length}</td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-stone-700">{r.lessons}</td>
-                  <td className="px-3 py-2.5 text-right tabular-nums text-stone-700">{r.submits}</td>
-                  <td className="px-3 py-2.5 text-right font-bold tabular-nums text-brand-700">{r.solves}</td>
-                  <td className="whitespace-nowrap px-3 py-2.5">
+                  <td className="whitespace-nowrap px-2 py-2.5 text-stone-600">{formatDate(r.l.joined_at, lang)}</td>
+                  <td className="whitespace-nowrap px-2 py-2.5 text-stone-600" title={r.lastActive ? formatDateTime(r.lastActive, lang) : undefined}>
+                    {r.lastActive ? formatDate(r.lastActive, lang) : <span className="text-stone-300">{L.never}</span>}
+                  </td>
+                  <td className="px-2 py-2.5 text-right tabular-nums text-stone-700">{r.courses.length}</td>
+                  <td className="px-2 py-2.5 text-right tabular-nums text-stone-700">{r.lessons}</td>
+                  <td className="px-2 py-2.5 text-right tabular-nums text-stone-700">{r.submits}</td>
+                  <td className="px-2 py-2.5 text-right font-bold tabular-nums text-brand-700">{r.solves}</td>
+                  <td className="whitespace-nowrap px-2 py-2.5">
                     {r.l.premium ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700">
                         <Crown className="h-3 w-3" aria-hidden="true" /> Premium
                       </span>
                     ) : (
@@ -898,6 +946,7 @@ function LearnerDetail({
         )}
       </div>
       <dl className="mt-3 divide-y divide-stone-100 border-y border-stone-100 text-sm">
+        {item(L.d.nick, <Nickname l={l} lang={lang} />)}
         {item(L.d.joined, formatDateTime(l.joined_at, lang))}
         {item(L.d.lastLogin, l.last_login ? formatDateTime(l.last_login, lang) : "—")}
         {item(L.d.lastActive, l.last_active ? formatDateTime(l.last_active, lang) : L.never)}
@@ -966,7 +1015,7 @@ function Hardest({ data, f, L, courseName }: { data: AdminAnalytics; f: Filters;
         {rows.map((h) => {
           const rate = pct(h.solved, h.attempted);
           return (
-            <li key={h.slug}>
+            <li key={h.slug} className="min-w-0">
               <div className="flex items-baseline justify-between gap-3">
                 <Link href={`/problems/${h.topic_slug}/${h.slug}`} className="truncate text-sm font-semibold text-stone-900 hover:text-brand-700">
                   {h.title}

@@ -1,6 +1,6 @@
 # NPL ratio theo quy tắc khách hàng
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Rủi ro tín dụng và chất lượng khoản vay** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Rủi ro tín dụng và chất lượng khoản vay** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

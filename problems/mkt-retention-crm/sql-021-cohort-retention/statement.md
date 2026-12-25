@@ -1,6 +1,6 @@
 # Cohort Retention from Raw Orders
 
-> Course: **Marketing & Growth Analytics** · Topic: **Retention & CRM** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Retention and CRM** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

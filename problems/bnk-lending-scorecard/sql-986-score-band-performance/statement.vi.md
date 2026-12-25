@@ -1,6 +1,6 @@
 # Điểm tín dụng có hiệu quả không?
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Quyết định cho vay và scorecard** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Quyết định cho vay và scorecard** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

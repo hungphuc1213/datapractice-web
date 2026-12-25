@@ -1,6 +1,6 @@
 # Luật velocity chống gian lận thẻ
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Thanh toán và gian lận** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Thanh toán và gian lận** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

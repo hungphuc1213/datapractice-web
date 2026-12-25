@@ -1,6 +1,6 @@
 # Merchant Risk: Chargebacks and Basis Points
 
-> Topic: **Payments & Fraud** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Payments and Fraud** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

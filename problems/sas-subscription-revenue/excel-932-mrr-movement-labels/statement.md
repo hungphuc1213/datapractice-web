@@ -1,6 +1,6 @@
 # Label Every MRR Change
 
-> Topic: **Subscription Revenue & MRR** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Subscription Revenue and MRR** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

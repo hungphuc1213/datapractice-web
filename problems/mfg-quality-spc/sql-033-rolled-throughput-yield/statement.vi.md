@@ -1,6 +1,6 @@
 # Phần sửa hàng bị giấu: rolled yield
 
-> Khóa: **Manufacturing & Quality Analytics** · Chủ đề: **Chất lượng và SPC** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Manufacturing Analytics** · Chủ đề: **Chất lượng và SPC** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

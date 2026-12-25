@@ -1,6 +1,6 @@
 # The Biggest Downtime Reason per Line
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Production & OEE** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Production and OEE** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Pareto lý do hoàn trả
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Hoàn trả và chất lượng seller** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Hoàn trả và chất lượng seller** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

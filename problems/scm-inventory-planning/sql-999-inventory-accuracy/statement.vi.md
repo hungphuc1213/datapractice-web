@@ -1,6 +1,6 @@
 # Số liệu tồn kho có đáng tin không?
 
-> Khóa: **Supply Chain & Logistics Analytics** · Chủ đề: **Hoạch định tồn kho** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Supply Chain Analytics** · Chủ đề: **Hoạch định tồn kho** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

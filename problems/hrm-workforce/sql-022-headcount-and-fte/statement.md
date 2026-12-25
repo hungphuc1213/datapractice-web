@@ -1,6 +1,6 @@
 # Headcount and FTE on 31 December
 
-> Course: **HR & People Analytics** · Topic: **Workforce & Turnover** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Workforce and Turnover** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

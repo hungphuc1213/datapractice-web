@@ -1,6 +1,6 @@
 # Infections against the Benchmark
 
-> Topic: **Quality & Patient Safety** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Quality and Patient Safety** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

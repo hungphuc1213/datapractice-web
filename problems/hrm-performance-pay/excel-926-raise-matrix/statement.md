@@ -1,6 +1,6 @@
 # A Fair Raise from Rating and Range
 
-> Topic: **Performance & Pay** · Difficulty: **hard** · Tool: **Excel (formulas)**
+> Topic: **Performance and Pay** · Difficulty: **hard** · Tool: **Excel (formulas)**
 
 ## Context
 

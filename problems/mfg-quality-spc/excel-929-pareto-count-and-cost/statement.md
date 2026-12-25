@@ -1,6 +1,6 @@
 # Pareto: by Count and by Cost
 
-> Topic: **Quality & SPC** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Quality and SPC** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

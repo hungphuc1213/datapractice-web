@@ -1,6 +1,6 @@
 # Voucher nào mang về khách mới?
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Khuyến mãi và giỏ hàng** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Khuyến mãi và giỏ hàng** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

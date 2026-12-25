@@ -1,6 +1,6 @@
 # Số sản phẩm trên mỗi khách hàng
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Ngân hàng kiếm tiền thế nào** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Ngân hàng kiếm tiền thế nào** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

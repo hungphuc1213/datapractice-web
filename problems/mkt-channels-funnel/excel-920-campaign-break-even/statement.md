@@ -1,6 +1,6 @@
 # Which Campaigns Earn Money?
 
-> Topic: **Channels & Funnel** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Channels and Funnel** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

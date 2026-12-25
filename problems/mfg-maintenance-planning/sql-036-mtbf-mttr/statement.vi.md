@@ -1,6 +1,6 @@
 # MTBF và MTTR theo máy
 
-> Khóa: **Manufacturing & Quality Analytics** · Chủ đề: **Bảo trì và kế hoạch sản xuất** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Manufacturing Analytics** · Chủ đề: **Bảo trì và kế hoạch sản xuất** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

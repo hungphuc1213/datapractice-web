@@ -1,6 +1,6 @@
 # Tỷ lệ vắng mặt theo ngày làm việc
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Gắn kết và nghỉ việc** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Gắn kết và nghỉ việc** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

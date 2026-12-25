@@ -1,6 +1,6 @@
 # Volumetric Weight and Shipping Price
 
-> Topic: **Transport Cost & COD** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Transport Cost and COD** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

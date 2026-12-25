@@ -1,6 +1,6 @@
 # Waiting Time in the Emergency Room
 
-> Course: **Healthcare Analytics** · Topic: **Appointments & Waiting Time** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Appointments and Waiting Time** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

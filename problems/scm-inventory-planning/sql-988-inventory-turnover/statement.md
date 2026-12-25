@@ -1,6 +1,6 @@
 # Inventory Turnover and Days on Hand
 
-> Course: **Supply Chain & Logistics Analytics** · Topic: **Inventory Planning** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Supply Chain Analytics** · Topic: **Inventory Planning** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

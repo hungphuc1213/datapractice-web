@@ -1,6 +1,6 @@
 # ROAS Is Not Profit
 
-> Topic: **Channels & Funnel** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Channels and Funnel** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

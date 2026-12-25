@@ -1,6 +1,6 @@
 # Find the Short Stops Nobody Writes Down
 
-> Topic: **Production & OEE** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Production and OEE** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

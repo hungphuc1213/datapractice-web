@@ -1,6 +1,6 @@
 # Did the 50/50 Split Work?
 
-> Course: **Marketing & Growth Analytics** · Topic: **Marketing Experiments** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Marketing Experiments** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

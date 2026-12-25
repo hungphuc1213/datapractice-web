@@ -1,6 +1,6 @@
 # Computing Days Past Due
 
-> Topic: **Credit Risk & Loan Quality** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Credit Risk and Loan Quality** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

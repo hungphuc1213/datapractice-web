@@ -1,6 +1,6 @@
 # Phễu hồ sơ vay
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Quyết định cho vay và scorecard** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Quyết định cho vay và scorecard** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

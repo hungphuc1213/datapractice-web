@@ -1,6 +1,6 @@
 # Ba mô hình attribution cạnh nhau
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Attribution và incrementality** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Attribution và incrementality** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

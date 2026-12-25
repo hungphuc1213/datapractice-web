@@ -1,6 +1,6 @@
 # problems/hlc-patient-access/topic.yaml
 slug: hlc-patient-access
-title: Appointments & Waiting Time
+title: Appointments and Waiting Time
 order: 2101
 course: health
 description: No-show rate, waiting time percentiles, queues and overbooking.

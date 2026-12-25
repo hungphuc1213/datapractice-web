@@ -1,6 +1,6 @@
 # From GMV to Net Revenue
 
-> Course: **E-commerce & Retail Analytics** · Topic: **How Online Retail Makes Money** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **How Online Retail Makes Money** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

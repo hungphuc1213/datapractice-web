@@ -1,6 +1,6 @@
 # Absence Rate in Working Days
 
-> Course: **HR & People Analytics** · Topic: **Engagement & Attrition** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Engagement and Attrition** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # How Often Do They Come Back? DAU / MAU
 
-> Course: **SaaS & Product Analytics** · Topic: **Activation & Product Usage** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **SaaS Analytics** · Topic: **Activation and Product Usage** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # problems/bnk-payments-fraud/topic.yaml
 slug: bnk-payments-fraud
-title: Payments & Fraud
+title: Payments and Fraud
 order: 1503
 course: bank
 description: Payment success rate, decline reasons, velocity rules and the cost of a threshold.

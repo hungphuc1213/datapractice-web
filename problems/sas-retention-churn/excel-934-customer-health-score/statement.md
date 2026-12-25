@@ -1,6 +1,6 @@
 # Customer Health Score
 
-> Topic: **Retention & Churn** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Retention and Churn** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

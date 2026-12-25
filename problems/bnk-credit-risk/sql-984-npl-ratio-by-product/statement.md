@@ -1,6 +1,6 @@
 # NPL Ratio with the Customer Rule
 
-> Course: **Banking & Fintech Analytics** · Topic: **Credit Risk & Loan Quality** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **Credit Risk and Loan Quality** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

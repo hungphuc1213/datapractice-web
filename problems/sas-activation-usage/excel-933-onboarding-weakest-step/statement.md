@@ -1,6 +1,6 @@
 # The Weakest Step of the Onboarding
 
-> Topic: **Activation & Product Usage** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Activation and Product Usage** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

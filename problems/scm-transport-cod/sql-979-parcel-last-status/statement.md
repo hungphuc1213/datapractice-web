@@ -1,6 +1,6 @@
 # Retry or Return?
 
-> Course: **Supply Chain & Logistics Analytics** · Topic: **Transport Cost & COD** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Supply Chain Analytics** · Topic: **Transport Cost and COD** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

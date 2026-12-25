@@ -1,6 +1,6 @@
 # problems/mfg-quality-spc/topic.yaml
 slug: mfg-quality-spc
-title: Quality & SPC
+title: Quality and SPC
 order: 1902
 course: mfg
 description: Pareto, first-pass yield, DPMO, control charts and Cpk.

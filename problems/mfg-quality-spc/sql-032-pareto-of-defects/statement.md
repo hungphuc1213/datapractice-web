@@ -1,6 +1,6 @@
 # Pareto of Defects
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Quality & SPC** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Quality and SPC** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Position-Based Attribution (40/20/40)
 
-> Topic: **Attribution & Incrementality** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Attribution and Incrementality** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

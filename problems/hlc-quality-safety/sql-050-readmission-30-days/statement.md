@@ -1,6 +1,6 @@
 # Back within 30 Days
 
-> Course: **Healthcare Analytics** · Topic: **Quality & Patient Safety** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Quality and Patient Safety** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

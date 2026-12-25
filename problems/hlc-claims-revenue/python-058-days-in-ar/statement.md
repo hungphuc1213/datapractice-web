@@ -1,6 +1,6 @@
 # How Many Days until the Money Arrives?
 
-> Topic: **Insurance Claims & Revenue** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Insurance Claims and Revenue** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

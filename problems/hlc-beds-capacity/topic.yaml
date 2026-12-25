@@ -1,6 +1,6 @@
 # problems/hlc-beds-capacity/topic.yaml
 slug: hlc-beds-capacity
-title: Beds & Length of Stay
+title: Beds and Length of Stay
 order: 2102
 course: health
 description: Midnight census, bed occupancy, ALOS, discharge delays and bed planning.

@@ -1,6 +1,6 @@
 # Length of Stay against the Benchmark
 
-> Course: **Healthcare Analytics** · Topic: **Beds & Length of Stay** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Beds and Length of Stay** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

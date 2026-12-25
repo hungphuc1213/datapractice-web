@@ -1,6 +1,6 @@
 # Headcount và FTE ngày 31/12
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Nhân sự và tỷ lệ nghỉ việc** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Nhân sự và tỷ lệ nghỉ việc** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

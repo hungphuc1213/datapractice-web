@@ -1,6 +1,6 @@
 # Feature Adoption, Measured Fairly
 
-> Topic: **Activation & Product Usage** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Activation and Product Usage** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

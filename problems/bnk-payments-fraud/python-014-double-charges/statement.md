@@ -1,6 +1,6 @@
 # Finding Double Charges
 
-> Topic: **Payments & Fraud** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Payments and Fraud** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

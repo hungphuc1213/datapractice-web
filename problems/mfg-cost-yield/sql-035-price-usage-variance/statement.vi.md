@@ -1,6 +1,6 @@
 # Do giá hay do lượng? Tách chênh lệch chi phí
 
-> Khóa: **Manufacturing & Quality Analytics** · Chủ đề: **Chi phí, BOM và yield** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Manufacturing Analytics** · Chủ đề: **Chi phí, BOM và yield** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

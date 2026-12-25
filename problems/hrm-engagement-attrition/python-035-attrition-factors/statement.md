@@ -1,6 +1,6 @@
 # Which Groups Leave More Often?
 
-> Topic: **Engagement & Attrition** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Engagement and Attrition** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

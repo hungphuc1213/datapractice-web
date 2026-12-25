@@ -1,6 +1,6 @@
 # Same Month Last Year
 
-> Course: **Supply Chain & Logistics Analytics** · Topic: **Demand Forecasting** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Supply Chain Analytics** · Topic: **Demand Forecasting** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

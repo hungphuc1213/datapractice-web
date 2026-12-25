@@ -1,6 +1,6 @@
 # When Do People Resign?
 
-> Topic: **Workforce & Turnover** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Workforce and Turnover** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

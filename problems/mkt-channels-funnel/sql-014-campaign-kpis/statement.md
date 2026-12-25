@@ -1,6 +1,6 @@
 # Campaign KPIs in One Table
 
-> Course: **Marketing & Growth Analytics** · Topic: **Channels & Funnel** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Channels and Funnel** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

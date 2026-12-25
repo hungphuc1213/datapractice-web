@@ -1,6 +1,6 @@
 # Control Chart: Signal or Noise?
 
-> Topic: **Quality & SPC** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Quality and SPC** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

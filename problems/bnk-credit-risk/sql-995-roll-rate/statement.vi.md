@@ -1,6 +1,6 @@
 # Roll rate giữa các nhóm nợ
 
-> Khóa: **Banking & Fintech Analytics** · Chủ đề: **Rủi ro tín dụng và chất lượng khoản vay** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Banking Analytics** · Chủ đề: **Rủi ro tín dụng và chất lượng khoản vay** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

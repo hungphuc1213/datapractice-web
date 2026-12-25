@@ -1,6 +1,6 @@
 # Centre It or Replace It?
 
-> Topic: **Quality & SPC** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Quality and SPC** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

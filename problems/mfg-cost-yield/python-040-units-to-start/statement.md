@@ -1,6 +1,6 @@
 # How Many Units Do We Have to Start?
 
-> Topic: **Cost, BOM & Yield** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Cost, BOM and Yield** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

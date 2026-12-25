@@ -1,6 +1,6 @@
 # From the Raw to the Adjusted Pay Gap
 
-> Topic: **Performance & Pay** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Performance and Pay** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Which Voucher Brings New Customers?
 
-> Course: **E-commerce & Retail Analytics** · Topic: **Promotions & Market Basket** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **Promotions and Market Basket** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

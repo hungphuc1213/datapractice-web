@@ -57,6 +57,26 @@ export interface LearnerRow {
   paidInRange: number;
 }
 
+/** One learner in one course, in the selected range. */
+export interface CourseMember {
+  l: AnalyticsRecordLearner;
+  enrolled: boolean;
+  started: boolean;
+  done: number; // problems solved (theory courses: lessons learned)
+  total: number;
+  quizzes: number;
+  submits: number;
+  last: string | null; // last day with an event in the course
+}
+/** The four counts of the course table; each one can be opened as a list of learners. */
+export type MemberGroup = "enrolled" | "started" | "solvers" | "completed";
+export const inGroup: Record<MemberGroup, (m: CourseMember) => boolean> = {
+  enrolled: (m) => m.enrolled,
+  started: (m) => m.started,
+  solvers: (m) => m.done > 0,
+  completed: (m) => m.total > 0 && m.done >= m.total,
+};
+
 export interface CourseRow {
   course: CourseKey;
   theory: boolean;
@@ -69,6 +89,7 @@ export interface CourseRow {
   avgProgress: number;
   submits: number;
   accepted: number;
+  members: CourseMember[];
 }
 
 export interface Computed {
@@ -232,27 +253,39 @@ export function compute(data: AdminAnalytics, period: AnalyticsPeriod, f: Filter
   // Courses: every course for the learners in view (the course filter itself is not applied, so the table
   // keeps showing all courses with the selected one highlighted).
   const allEvents = events.filter((e) => set.has(e[0]) && inRange(e[1]));
+  const learnerOf = new Map(people.map((r) => [r.l.i, r.l]));
   const courses: CourseRow[] = data.courses.map((m) => {
     const ev = allEvents.filter((e) => e[2] === m.course);
-    const users = (kinds: AnalyticsEventKind[]) => new Set(ev.filter((e) => kinds.includes(e[3])).map((e) => e[0]));
-    const started = users(STARTED);
-    const perUser = new Map<number, number>();
-    for (const e of ev) if (e[3] === (m.theory ? "l" : "v")) perUser.set(e[0], (perUser.get(e[0]) ?? 0) + e[4]);
     const total = m.theory ? m.lessons : m.problems;
-    const ratios = [...perUser.values()].map((k) => (total ? Math.min(1, k / total) : 0));
+    const byUser = new Map<number, CourseMember>();
+    for (const [i, d, , k, n] of ev) {
+      let who = byUser.get(i);
+      if (!who) byUser.set(i, (who = { l: learnerOf.get(i)!, enrolled: false, started: false, done: 0, total, quizzes: 0, submits: 0, last: null }));
+      if (k === "e") who.enrolled = true;
+      if (STARTED.includes(k)) who.started = true;
+      if (k === (m.theory ? "l" : "v")) who.done += n;
+      if (k === "q") who.quizzes += n;
+      if (k === "s") who.submits += n;
+      if (!who.last || d > who.last) who.last = d;
+    }
+    const members = [...byUser.values()].sort((a, b) => b.done - a.done || (b.last ?? "").localeCompare(a.last ?? ""));
+    const count = (g: MemberGroup) => members.filter(inGroup[g]).length;
+    const started = count("started");
+    const ratios = members.map((x) => (total ? Math.min(1, x.done / total) : 0));
     const sum = (k: AnalyticsEventKind) => ev.filter((e) => e[3] === k).reduce((n, e) => n + e[4], 0);
     return {
       course: m.course,
       theory: m.theory,
       problems: m.problems,
       lessons: m.lessons,
-      enrolled: users(["e"]).size,
-      started: started.size,
-      solvers: perUser.size,
-      completed: ratios.filter((x) => x >= 1).length,
-      avgProgress: started.size ? Math.round((1000 * ratios.reduce((a, b) => a + b, 0)) / started.size) / 10 : 0,
+      enrolled: count("enrolled"),
+      started,
+      solvers: count("solvers"),
+      completed: count("completed"),
+      avgProgress: started ? Math.round((1000 * ratios.reduce((a, b) => a + b, 0)) / started) / 10 : 0,
       submits: sum("s"),
       accepted: sum("a"),
+      members,
     };
   });
 

@@ -1,6 +1,6 @@
 # What Did the Voucher Really Add?
 
-> Topic: **Attribution & Incrementality** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Attribution and Incrementality** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

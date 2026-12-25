@@ -1,6 +1,6 @@
 # GMROI: What Does the Stock Earn?
 
-> Topic: **Assortment & Stock** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Assortment and Stock** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # MRR Bridge and Quick Ratio
 
-> Topic: **Subscription Revenue & MRR** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Subscription Revenue and MRR** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

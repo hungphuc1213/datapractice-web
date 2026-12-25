@@ -1,6 +1,6 @@
 # Platform Revenue and Take Rate
 
-> Course: **E-commerce & Retail Analytics** · Topic: **How Online Retail Makes Money** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **How Online Retail Makes Money** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # RFM Scores from 1 to 5
 
-> Topic: **Retention & CRM** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Retention and CRM** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

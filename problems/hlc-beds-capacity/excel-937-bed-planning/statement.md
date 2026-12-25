@@ -1,6 +1,6 @@
 # Add Beds or Shorten the Stay?
 
-> Topic: **Beds & Length of Stay** · Difficulty: **hard** · Tool: **Excel (formulas)**
+> Topic: **Beds and Length of Stay** · Difficulty: **hard** · Tool: **Excel (formulas)**
 
 ## Context
 

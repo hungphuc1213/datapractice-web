@@ -1,6 +1,6 @@
 # How Many Buyers Did the Campaign Really Add?
 
-> Course: **Marketing & Growth Analytics** · Topic: **Attribution & Incrementality** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Attribution and Incrementality** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

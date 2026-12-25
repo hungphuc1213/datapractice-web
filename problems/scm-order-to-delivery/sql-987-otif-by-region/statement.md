@@ -1,6 +1,6 @@
 # On Time, In Full
 
-> Course: **Supply Chain & Logistics Analytics** · Topic: **From Order to Delivery** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Supply Chain Analytics** · Topic: **From Order to Delivery** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # A Velocity Rule for Card Fraud
 
-> Course: **Banking & Fintech Analytics** · Topic: **Payments & Fraud** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **Payments and Fraud** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

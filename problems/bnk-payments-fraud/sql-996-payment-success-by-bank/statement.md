@@ -1,6 +1,6 @@
 # Payment Success Rate by Bank
 
-> Course: **Banking & Fintech Analytics** · Topic: **Payments & Fraud** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **Payments and Fraud** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

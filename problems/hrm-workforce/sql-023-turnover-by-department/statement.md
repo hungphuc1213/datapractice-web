@@ -1,6 +1,6 @@
 # Turnover by Department
 
-> Course: **HR & People Analytics** · Topic: **Workforce & Turnover** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Workforce and Turnover** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

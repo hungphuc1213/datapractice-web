@@ -1,6 +1,6 @@
 # Patients Who Did Not Come
 
-> Course: **Healthcare Analytics** · Topic: **Appointments & Waiting Time** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Appointments and Waiting Time** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Sell-through và số tuần tồn kho
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Danh mục hàng và tồn kho** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Danh mục hàng và tồn kho** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

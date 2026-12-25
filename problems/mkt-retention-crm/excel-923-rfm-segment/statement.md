@@ -1,6 +1,6 @@
 # RFM Segment per Customer
 
-> Topic: **Retention & CRM** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Retention and CRM** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

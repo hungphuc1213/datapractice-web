@@ -1,6 +1,6 @@
 # Margin per Theatre Hour
 
-> Topic: **Insurance Claims & Revenue** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Insurance Claims and Revenue** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

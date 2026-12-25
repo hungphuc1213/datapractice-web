@@ -1,6 +1,6 @@
 # The Hidden Rework: Rolled Yield
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Quality & SPC** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Quality and SPC** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Where Did the MRR Come From?
 
-> Course: **SaaS & Product Analytics** · Topic: **Subscription Revenue & MRR** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **SaaS Analytics** · Topic: **Subscription Revenue and MRR** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # problems/mkt-attribution/topic.yaml
 slug: mkt-attribution
-title: Attribution & Incrementality
+title: Attribution and Incrementality
 order: 1702
 course: mkt
 description: Last click, first click, linear, lookback window and holdout groups.

@@ -1,6 +1,6 @@
 # LTV to CAC by Channel
 
-> Topic: **Retention & CRM** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Retention and CRM** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

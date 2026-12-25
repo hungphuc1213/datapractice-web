@@ -1,6 +1,6 @@
 # problems/hrm-workforce/topic.yaml
 slug: hrm-workforce
-title: Workforce & Turnover
+title: Workforce and Turnover
 order: 1801
 course: hr
 description: Headcount on a date, FTE, turnover rate and types of departure.

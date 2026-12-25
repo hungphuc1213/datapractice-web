@@ -1,6 +1,6 @@
 # Paid Seats Nobody Uses
 
-> Course: **SaaS & Product Analytics** · Topic: **Growth Economics & Pricing** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **SaaS Analytics** · Topic: **Growth Economics and Pricing** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

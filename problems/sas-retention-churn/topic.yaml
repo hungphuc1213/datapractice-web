@@ -1,6 +1,6 @@
 # problems/sas-retention-churn/topic.yaml
 slug: sas-retention-churn
-title: Retention & Churn
+title: Retention and Churn
 order: 2003
 course: saas
 description: Logo churn, NRR, GRR, survival by month and early warning signs.

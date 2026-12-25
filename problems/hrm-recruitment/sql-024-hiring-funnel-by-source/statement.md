@@ -1,6 +1,6 @@
 # Hiring Funnel and Cost per Hire
 
-> Course: **HR & People Analytics** · Topic: **Recruitment Analytics** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Recruitment Analytics** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

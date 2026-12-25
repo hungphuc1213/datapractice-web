@@ -1,6 +1,6 @@
 # Annualised Turnover by Department
 
-> Topic: **Workforce & Turnover** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Workforce and Turnover** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

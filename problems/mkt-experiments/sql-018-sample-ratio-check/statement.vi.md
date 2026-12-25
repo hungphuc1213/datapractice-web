@@ -1,6 +1,6 @@
 # Việc chia 50/50 có đúng không?
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Thử nghiệm marketing** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Thử nghiệm marketing** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

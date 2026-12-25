@@ -1,6 +1,6 @@
 # Which Channel Pays Itself Back?
 
-> Topic: **Growth Economics & Pricing** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Growth Economics and Pricing** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

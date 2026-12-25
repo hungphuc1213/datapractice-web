@@ -1,6 +1,6 @@
 # Cái giá của kệ hàng trống
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Danh mục hàng và tồn kho** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Danh mục hàng và tồn kho** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

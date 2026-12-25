@@ -1,6 +1,6 @@
 # Which Products Sell Together?
 
-> Topic: **Promotions & Market Basket** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Promotions and Market Basket** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

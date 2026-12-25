@@ -1,6 +1,6 @@
 # problems/mfg-maintenance-planning/topic.yaml
 slug: mfg-maintenance-planning
-title: Maintenance & Planning
+title: Maintenance and Planning
 order: 1904
 course: mfg
 description: MTBF, MTTR, takt time, bottleneck and schedule attainment.

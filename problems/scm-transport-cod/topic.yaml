@@ -1,6 +1,6 @@
 # problems/scm-transport-cod/topic.yaml
 slug: scm-transport-cod
-title: Transport Cost & COD
+title: Transport Cost and COD
 order: 1604
 course: scm
 description: Cost per delivery, first-attempt success, load factor and COD reconciliation.

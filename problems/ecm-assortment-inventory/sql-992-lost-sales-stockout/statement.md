@@ -1,6 +1,6 @@
 # The Price of an Empty Shelf
 
-> Course: **E-commerce & Retail Analytics** · Topic: **Assortment & Stock** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **Assortment and Stock** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

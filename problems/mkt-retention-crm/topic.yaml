@@ -1,6 +1,6 @@
 # problems/mkt-retention-crm/topic.yaml
 slug: mkt-retention-crm
-title: Retention & CRM
+title: Retention and CRM
 order: 1704
 course: mkt
 description: RFM, cohort retention, churn without a subscription, LTV and CAC.

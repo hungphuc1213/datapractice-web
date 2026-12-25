@@ -1,6 +1,6 @@
 # Cohort retention từ đơn hàng thô
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Giữ chân khách hàng và CRM** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Giữ chân khách hàng và CRM** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

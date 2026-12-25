@@ -1,6 +1,6 @@
 # The Pay Gap: Per Level and Overall
 
-> Course: **HR & People Analytics** · Topic: **Performance & Pay** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Performance and Pay** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Time to fill không giấu vị trí còn trống
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Phân tích tuyển dụng** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Phân tích tuyển dụng** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

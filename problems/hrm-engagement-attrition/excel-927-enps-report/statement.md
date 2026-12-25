@@ -1,6 +1,6 @@
 # An eNPS Report That Keeps Its Promise
 
-> Topic: **Engagement & Attrition** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Engagement and Attrition** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

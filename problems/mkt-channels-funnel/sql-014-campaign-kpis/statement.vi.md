@@ -1,6 +1,6 @@
 # KPI chiến dịch trong một bảng
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Kênh marketing và phễu chuyển đổi** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Kênh marketing và phễu chuyển đổi** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,6 +1,6 @@
 # CASA Ratio at Month End
 
-> Course: **Banking & Fintech Analytics** · Topic: **How a Bank Makes Money** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **How a Bank Makes Money** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

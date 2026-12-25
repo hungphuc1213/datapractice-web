@@ -1,6 +1,6 @@
 # eNPS có bảo vệ nhóm nhỏ
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Gắn kết và nghỉ việc** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Gắn kết và nghỉ việc** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

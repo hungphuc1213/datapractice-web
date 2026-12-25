@@ -1,6 +1,6 @@
 # Who Pays the Hospital Bill?
 
-> Topic: **Insurance Claims & Revenue** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Insurance Claims and Revenue** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

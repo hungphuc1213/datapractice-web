@@ -1,6 +1,6 @@
 # OEE Calculator for Six Shifts
 
-> Topic: **Production & OEE** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Production and OEE** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

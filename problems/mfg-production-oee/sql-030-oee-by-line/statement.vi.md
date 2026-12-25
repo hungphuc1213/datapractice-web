@@ -1,6 +1,6 @@
 # OEE theo chuyền
 
-> Khóa: **Manufacturing & Quality Analytics** · Chủ đề: **Sản xuất và OEE** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Manufacturing Analytics** · Chủ đề: **Sản xuất và OEE** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

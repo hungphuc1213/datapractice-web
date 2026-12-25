@@ -1,6 +1,6 @@
 # Uplift Against a Weekday Baseline
 
-> Topic: **Promotions & Market Basket** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Promotions and Market Basket** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

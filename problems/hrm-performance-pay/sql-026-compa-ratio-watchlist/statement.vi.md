@@ -1,6 +1,6 @@
 # Ai được trả thấp so với vị trí?
 
-> Khóa: **HR & People Analytics** · Chủ đề: **Hiệu suất và lương thưởng** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **HR Analytics** · Chủ đề: **Hiệu suất và lương thưởng** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

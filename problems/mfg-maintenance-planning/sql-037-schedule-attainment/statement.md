@@ -1,6 +1,6 @@
 # Was the Production Plan Really Followed?
 
-> Course: **Manufacturing & Quality Analytics** · Topic: **Maintenance & Planning** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Manufacturing Analytics** · Topic: **Maintenance and Planning** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

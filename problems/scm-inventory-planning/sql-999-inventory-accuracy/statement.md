@@ -1,6 +1,6 @@
 # Can You Trust the Stock Figures?
 
-> Course: **Supply Chain & Logistics Analytics** · Topic: **Inventory Planning** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Supply Chain Analytics** · Topic: **Inventory Planning** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

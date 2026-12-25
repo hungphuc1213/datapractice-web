@@ -1,6 +1,6 @@
 # Time to Value
 
-> Topic: **Activation & Product Usage** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Activation and Product Usage** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

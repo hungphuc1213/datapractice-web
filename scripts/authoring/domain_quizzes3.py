@@ -1,5 +1,5 @@
 # scripts/authoring/domain_quizzes3.py
-"""Quizzes of the courses SaaS & Product Analytics (sas) and Healthcare Analytics (hlc). Same format as domain_quizzes2.py."""
+"""Quizzes of the courses SaaS Analytics (sas) and Healthcare Analytics (hlc). Same format as domain_quizzes2.py."""
 
 from __future__ import annotations
 

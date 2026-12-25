@@ -1,6 +1,6 @@
 # OEE Losses in Units
 
-> Topic: **Production & OEE** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Production and OEE** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

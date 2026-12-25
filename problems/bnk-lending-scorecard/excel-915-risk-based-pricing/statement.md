@@ -1,6 +1,6 @@
 # Risk-Based Pricing and Affordability
 
-> Topic: **Lending Decisions & Scorecards** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Lending Decisions and Scorecards** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

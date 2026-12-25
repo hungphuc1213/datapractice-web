@@ -1,6 +1,6 @@
 # The Headcount Bridge, Month by Month
 
-> Topic: **Workforce & Turnover** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Workforce and Turnover** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

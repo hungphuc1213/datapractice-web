@@ -1,6 +1,6 @@
 # Net and Gross Revenue Retention
 
-> Course: **SaaS & Product Analytics** · Topic: **Retention & Churn** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **SaaS Analytics** · Topic: **Retention and Churn** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

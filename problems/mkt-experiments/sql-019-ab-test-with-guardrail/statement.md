@@ -1,6 +1,6 @@
 # A/B Test Result with a Guardrail
 
-> Course: **Marketing & Growth Analytics** · Topic: **Marketing Experiments** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Marketing Experiments** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

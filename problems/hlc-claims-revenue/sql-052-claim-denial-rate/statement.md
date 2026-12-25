@@ -1,6 +1,6 @@
 # Which Insurer Refuses to Pay?
 
-> Course: **Healthcare Analytics** · Topic: **Insurance Claims & Revenue** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Insurance Claims and Revenue** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Find the Weakest Step of the Funnel
 
-> Course: **Marketing & Growth Analytics** · Topic: **Channels & Funnel** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Marketing Analytics** · Topic: **Channels and Funnel** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

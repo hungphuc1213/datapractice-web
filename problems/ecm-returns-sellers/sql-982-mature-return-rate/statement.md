@@ -1,6 +1,6 @@
 # A Fair Return Rate
 
-> Course: **E-commerce & Retail Analytics** · Topic: **Returns & Seller Quality** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **E-commerce Analytics** · Topic: **Returns and Seller Quality** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

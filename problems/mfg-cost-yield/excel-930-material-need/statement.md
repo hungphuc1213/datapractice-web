@@ -1,6 +1,6 @@
 # How Much Material Do We Buy?
 
-> Topic: **Cost, BOM & Yield** · Difficulty: **medium** · Tool: **Excel (formulas)**
+> Topic: **Cost, BOM and Yield** · Difficulty: **medium** · Tool: **Excel (formulas)**
 
 ## Context
 

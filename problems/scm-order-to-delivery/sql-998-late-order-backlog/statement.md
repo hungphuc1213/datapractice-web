@@ -1,6 +1,6 @@
 # Ageing of the Late Backlog
 
-> Course: **Supply Chain & Logistics Analytics** · Topic: **From Order to Delivery** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Supply Chain Analytics** · Topic: **From Order to Delivery** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

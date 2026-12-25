@@ -1,6 +1,6 @@
 # Infections per 1,000 Line Days
 
-> Course: **Healthcare Analytics** · Topic: **Quality & Patient Safety** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Healthcare Analytics** · Topic: **Quality and Patient Safety** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

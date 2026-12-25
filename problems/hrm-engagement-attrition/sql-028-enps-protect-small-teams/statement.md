@@ -1,6 +1,6 @@
 # eNPS That Protects Small Teams
 
-> Course: **HR & People Analytics** · Topic: **Engagement & Attrition** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **HR Analytics** · Topic: **Engagement and Attrition** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

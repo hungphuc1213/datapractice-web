@@ -1,6 +1,6 @@
 # The KS Statistic of a Scorecard
 
-> Topic: **Lending Decisions & Scorecards** · Difficulty: **hard** · Language: **Python (pandas)**
+> Topic: **Lending Decisions and Scorecards** · Difficulty: **hard** · Language: **Python (pandas)**
 
 ## Context
 

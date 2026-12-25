@@ -1,6 +1,6 @@
 # Prepare the Calibration Meeting
 
-> Topic: **Performance & Pay** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Performance and Pay** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

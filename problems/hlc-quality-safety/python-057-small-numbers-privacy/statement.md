@@ -1,6 +1,6 @@
 # A Table That Protects Patients
 
-> Topic: **Quality & Patient Safety** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Quality and Patient Safety** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

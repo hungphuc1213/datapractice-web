@@ -1,6 +1,6 @@
 # The Loan Application Funnel
 
-> Course: **Banking & Fintech Analytics** · Topic: **Lending Decisions & Scorecards** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Banking Analytics** · Topic: **Lending Decisions and Scorecards** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

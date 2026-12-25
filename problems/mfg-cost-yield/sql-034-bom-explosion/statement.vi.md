@@ -1,6 +1,6 @@
 # Bung BOM bằng truy vấn đệ quy
 
-> Khóa: **Manufacturing & Quality Analytics** · Chủ đề: **Chi phí, BOM và yield** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Manufacturing Analytics** · Chủ đề: **Chi phí, BOM và yield** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

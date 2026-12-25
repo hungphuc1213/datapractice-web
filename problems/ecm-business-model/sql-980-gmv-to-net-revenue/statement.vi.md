@@ -1,6 +1,6 @@
 # Từ GMV đến net revenue
 
-> Khóa: **E-commerce & Retail Analytics** · Chủ đề: **Bán lẻ online kiếm tiền thế nào** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **E-commerce Analytics** · Chủ đề: **Bán lẻ online kiếm tiền thế nào** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

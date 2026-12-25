@@ -1,6 +1,6 @@
 # problems/bnk-lending-scorecard/topic.yaml
 slug: bnk-lending-scorecard
-title: Lending Decisions & Scorecards
+title: Lending Decisions and Scorecards
 order: 1504
 course: bank
 description: Application funnel, score bands, bad rate and expected loss.

@@ -1,6 +1,6 @@
 # The Midnight Census
 
-> Topic: **Beds & Length of Stay** · Difficulty: **medium** · Language: **Python (pandas)**
+> Topic: **Beds and Length of Stay** · Difficulty: **medium** · Language: **Python (pandas)**
 
 ## Context
 

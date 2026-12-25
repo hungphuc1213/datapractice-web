@@ -1,6 +1,6 @@
 # Chiến dịch thật sự tạo thêm bao nhiêu người mua?
 
-> Khóa: **Marketing & Growth Analytics** · Chủ đề: **Attribution và incrementality** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Marketing Analytics** · Chủ đề: **Attribution và incrementality** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

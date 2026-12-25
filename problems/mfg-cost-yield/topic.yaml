@@ -1,6 +1,6 @@
 # problems/mfg-cost-yield/topic.yaml
 slug: mfg-cost-yield
-title: Cost, BOM & Yield
+title: Cost, BOM and Yield
 order: 1903
 course: mfg
 description: Bill of materials, yield, price and usage variance, cost of scrap.

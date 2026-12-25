@@ -1,6 +1,6 @@
 # Booked Long Ago, Forgotten Today
 
-> Topic: **Appointments & Waiting Time** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Appointments and Waiting Time** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 

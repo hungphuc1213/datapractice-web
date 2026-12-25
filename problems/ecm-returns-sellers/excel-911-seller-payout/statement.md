@@ -1,6 +1,6 @@
 # Weekly Seller Payout
 
-> Topic: **Returns & Seller Quality** · Difficulty: **easy** · Tool: **Excel (formulas)**
+> Topic: **Returns and Seller Quality** · Difficulty: **easy** · Tool: **Excel (formulas)**
 
 ## Context
 

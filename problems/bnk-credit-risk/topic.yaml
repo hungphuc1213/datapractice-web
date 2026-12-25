@@ -1,6 +1,6 @@
 # problems/bnk-credit-risk/topic.yaml
 slug: bnk-credit-risk
-title: Credit Risk & Loan Quality
+title: Credit Risk and Loan Quality
 order: 1502
 course: bank
 description: Days past due, NPL, roll rate and vintage analysis.

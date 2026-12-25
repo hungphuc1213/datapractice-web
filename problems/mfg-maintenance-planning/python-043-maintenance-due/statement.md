@@ -1,6 +1,6 @@
 # Which Machine Needs Service First?
 
-> Topic: **Maintenance & Planning** · Difficulty: **easy** · Language: **Python (pandas)**
+> Topic: **Maintenance and Planning** · Difficulty: **easy** · Language: **Python (pandas)**
 
 ## Context
 
