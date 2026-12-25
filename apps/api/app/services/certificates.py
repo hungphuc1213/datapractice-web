@@ -43,7 +43,7 @@ COURSE_TITLES = {
     "mkt": "Marketing Analytics",
     "hr": "HR Analytics",
     "mfg": "Manufacturing Analytics",
-    "saas": "SaaS Analytics",
+    "saas": "Product Analytics",
     "health": "Healthcare Analytics",
 }
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I: easy to read aloud and type

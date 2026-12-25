@@ -1,6 +1,6 @@
 # Activation Rate by Source
 
-> Course: **SaaS Analytics** · Topic: **Activation and Product Usage** · Difficulty: **medium** · Dialect: **PostgreSQL**
+> Course: **Product Analytics** · Topic: **Activation and Product Usage** · Difficulty: **medium** · Dialect: **PostgreSQL**
 
 ## Context
 

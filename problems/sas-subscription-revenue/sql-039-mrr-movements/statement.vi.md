@@ -1,6 +1,6 @@
 # MRR tăng nhờ đâu?
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Doanh thu thuê bao và MRR** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Doanh thu thuê bao và MRR** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

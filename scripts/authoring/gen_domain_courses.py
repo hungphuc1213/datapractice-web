@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2] / "problems"
 
 COURSES = {"ecm": ("ecom", "E-commerce Analytics"), "bnk": ("bank", "Banking Analytics"), "scm": ("scm", "Supply Chain Analytics"),
            "mkt": ("mkt", "Marketing Analytics"), "hrm": ("hr", "HR Analytics"), "mfg": ("mfg", "Manufacturing Analytics"),
-           "sas": ("saas", "SaaS Analytics"), "hlc": ("health", "Healthcare Analytics")}
+           "sas": ("saas", "Product Analytics"), "hlc": ("health", "Healthcare Analytics")}
 TOPICS = {
     "ecm-business-model": (1401, "How Online Retail Makes Money", "Bán lẻ online kiếm tiền thế nào", "GMV, net revenue, contribution margin and unit economics.", "GMV, net revenue, contribution margin và unit economics."),
     "ecm-promotion-basket": (1402, "Promotions and Market Basket", "Khuyến mãi và giỏ hàng", "Baseline, incremental profit, cannibalisation, confidence and lift.", "Baseline, lợi nhuận tăng thêm, cannibalisation, confidence và lift."),

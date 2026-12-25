@@ -1,6 +1,6 @@
 # Net và gross revenue retention
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Retention và churn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Retention và churn** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

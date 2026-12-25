@@ -1,6 +1,6 @@
 # Khách rời đi vào tháng thứ mấy?
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Retention và churn** · Độ khó: **khó** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Retention và churn** · Độ khó: **khó** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

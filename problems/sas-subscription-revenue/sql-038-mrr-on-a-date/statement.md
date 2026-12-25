@@ -1,6 +1,6 @@
 # MRR on 30 June
 
-> Course: **SaaS Analytics** · Topic: **Subscription Revenue and MRR** · Difficulty: **easy** · Dialect: **PostgreSQL**
+> Course: **Product Analytics** · Topic: **Subscription Revenue and MRR** · Difficulty: **easy** · Dialect: **PostgreSQL**
 
 ## Context
 

@@ -1,6 +1,6 @@
 # Từ dùng thử đến trả tiền
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Hiệu quả tăng trưởng và định giá** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Hiệu quả tăng trưởng và định giá** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

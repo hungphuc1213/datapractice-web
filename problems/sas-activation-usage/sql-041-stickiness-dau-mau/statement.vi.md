@@ -1,6 +1,6 @@
 # Người dùng quay lại thường xuyên không? DAU / MAU
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Activation và mức độ sử dụng** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Activation và mức độ sử dụng** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

@@ -1,6 +1,6 @@
 # Seat trả tiền mà không ai dùng
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Hiệu quả tăng trưởng và định giá** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Hiệu quả tăng trưởng và định giá** · Độ khó: **trung bình** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 

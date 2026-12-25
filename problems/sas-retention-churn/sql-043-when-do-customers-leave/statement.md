@@ -1,6 +1,6 @@
 # In Which Month Do Customers Leave?
 
-> Course: **SaaS Analytics** · Topic: **Retention and Churn** · Difficulty: **hard** · Dialect: **PostgreSQL**
+> Course: **Product Analytics** · Topic: **Retention and Churn** · Difficulty: **hard** · Dialect: **PostgreSQL**
 
 ## Context
 

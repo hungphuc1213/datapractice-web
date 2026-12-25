@@ -1,6 +1,6 @@
 # MRR tại ngày 30/6
 
-> Khóa: **SaaS Analytics** · Chủ đề: **Doanh thu thuê bao và MRR** · Độ khó: **dễ** · Dialect: **PostgreSQL**
+> Khóa: **Product Analytics** · Chủ đề: **Doanh thu thuê bao và MRR** · Độ khó: **dễ** · Dialect: **PostgreSQL**
 
 ## Bối cảnh
 
