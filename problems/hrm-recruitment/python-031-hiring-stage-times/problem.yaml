@@ -1,0 +1,24 @@
+slug: python-031-hiring-stage-times
+title: "Where Do Candidates Wait?"
+title_vi: "Ứng viên phải chờ ở đâu?"
+type: python
+difficulty: medium
+tags: [funnel, median, pivot]
+timeout_s: 10
+tables:
+  stage_log:
+    application_id: INTEGER
+    stage: TEXT
+    reached_on: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

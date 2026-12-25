@@ -1,0 +1,29 @@
+slug: python-006-wape-and-bias
+title: "Is the Forecast Any Good? WAPE and Bias"
+title_vi: "Dự báo có tốt không? WAPE và bias"
+type: python
+difficulty: hard
+tags: [forecast, wape, bias]
+timeout_s: 10
+tables:
+  forecasts:
+    sku: TEXT
+    month: DATE
+    forecast: INTEGER
+    naive_forecast: INTEGER
+  actuals:
+    sku: TEXT
+    month: DATE
+    units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

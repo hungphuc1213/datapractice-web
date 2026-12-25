@@ -1,0 +1,80 @@
+# problems/ai-eda-insight/quizzes/ai-eda-insight-quiz-1.yaml
+slug: ai-eda-insight-quiz-1
+title: Exploring with AI
+title_vi: Khám phá dữ liệu cùng AI
+questions:
+- prompt: Which request uses AI best at the start of an exploration?
+  prompt_vi: Yêu cầu nào tận dụng AI tốt nhất khi mới bắt đầu khám phá dữ liệu?
+  options:
+  - Pick the right answer for me
+  - List hypotheses and the data that would reject each
+  - Tell me why sales fell and give me the one true reason
+  - Write the final slide
+  options_vi:
+  - Chọn sẵn đáp án đúng giúp tôi
+  - Liệt kê giả thuyết và dữ liệu có thể bác bỏ từng giả thuyết
+  - Cho biết vì sao doanh số giảm và nguyên nhân duy nhất là gì
+  - Viết slide cuối cùng
+  answer: 1
+  explanation: AI is good at breadth. The data then decides which hypothesis survives.
+  explanation_vi: AI giỏi mở rộng ý tưởng. Sau đó dữ liệu sẽ quyết định giả thuyết nào còn đứng vững.
+- prompt: Conversion rises on desktop and on mobile, but the total falls. What explains it?
+  prompt_vi: Conversion tăng ở cả desktop và mobile nhưng tổng lại giảm. Điều gì giải thích được?
+  options:
+  - Traffic moved to the device with lower conversion
+  - One of the figures must be false, this is impossible
+  - Conversion cannot fall
+  - The total was rounded
+  options_vi:
+  - Traffic dịch sang thiết bị có conversion thấp hơn
+  - Chắc chắn có một số liệu sai vì điều này không thể xảy ra
+  - Conversion không thể giảm
+  - Tổng đã bị làm tròn
+  answer: 0
+  explanation: This is a mix effect, known as Simpson's paradox.
+  explanation_vi: Đây là mix effect, còn gọi là nghịch lý Simpson.
+- prompt: A has a rate of 2% (9,000 sessions), B has 6% (1,000 sessions). What is the overall rate?
+  prompt_vi: Nhóm A có tỷ lệ 2% (9.000 session), nhóm B 6% (1.000 session). Tỷ lệ chung là bao nhiêu?
+  options:
+  - 4.0%
+  - 8.0%
+  - 6.0%
+  - 2.4%
+  options_vi:
+  - 4,0%
+  - 8,0%
+  - 6,0%
+  - 2,4%
+  answer: 3
+  explanation: (180 + 60) / 10,000 = 2.4%. The simple average of 4% ignores group size.
+  explanation_vi: (180 + 60) / 10.000 = 2,4%. Lấy trung bình 4% là bỏ qua quy mô nhóm.
+- prompt: The contributions by category add up to −8 points, but revenue fell by 11%. What do you check?
+  prompt_vi: Đóng góp theo category cộng lại là −8 điểm, nhưng doanh thu giảm 11%. Bạn kiểm tra gì?
+  options:
+  - The category names in English
+  - The largest category only
+  - Categories present in only one period
+  - The font of the table
+  options_vi:
+  - Tên tiếng Anh của category
+  - Chỉ category lớn nhất
+  - Category chỉ xuất hiện ở một kỳ
+  - Font chữ của bảng
+  answer: 2
+  explanation: Discontinued or new categories disappear in an INNER JOIN between periods.
+  explanation_vi: Category ngừng bán hoặc mới ra mắt sẽ biến mất khi INNER JOIN hai kỳ.
+- prompt: You test 40 segments and one shows a surprising jump. What is the main risk?
+  prompt_vi: Bạn xem 40 segment và có một segment tăng vọt bất ngờ. Rủi ro chính là gì?
+  options:
+  - The jump proves a cause that nobody had noticed
+  - It may be chance, so confirm it on new data
+  - The segment is too large
+  - There are too few segments
+  options_vi:
+  - Mức tăng chứng minh một nguyên nhân chưa ai để ý
+  - Có thể do ngẫu nhiên, cần xác nhận trên dữ liệu mới
+  - Segment quá lớn
+  - Có quá ít segment
+  answer: 1
+  explanation: With many comparisons, something will look special by luck.
+  explanation_vi: Khi so sánh nhiều nhóm, luôn có nhóm trông đặc biệt chỉ nhờ may rủi.

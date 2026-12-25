@@ -1,0 +1,41 @@
+slug: sql-029-absence-rate-working-days
+title: Absence Rate in Working Days
+title_vi: Tỷ lệ vắng mặt theo ngày làm việc
+type: sql
+difficulty: hard
+tags:
+- hr
+- absence
+- generate-series
+dialect: postgres
+timeout_s: 5
+tables:
+  employees:
+    employee_id: INTEGER
+    department: TEXT
+  absences:
+    absence_id: INTEGER
+    employee_id: INTEGER
+    start_date: DATE
+    end_date: DATE
+    kind: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

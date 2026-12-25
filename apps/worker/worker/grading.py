@@ -19,17 +19,18 @@ import tempfile
 import uuid
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
 from grader.compare import compare_frames
-from grader.diagnose import hidden_hints, matches_output, visible_hints
+from grader.diagnose import hidden_hints, hint, matches_output, visible_hints
 from grader.excel.compare import missing_functions, required_functions_explanation
 from grader.explain import explain
 from grader.io import read_result_arrow
 from grader.normalize import frame_rows
 from grader.spec import CheckerConfig, with_arg_order
+from grader.testcases import AI_DRAFT
 from grader.verdict import TestResult, Verdict, aggregate
 from worker import repo
 from worker.config import WorkerSettings
@@ -40,6 +41,15 @@ log = logging.getLogger(__name__)
 
 SE_MESSAGE = "System error while grading. Please try again."
 _STATUS_TO_VERDICT = {"ce": Verdict.CE, "re": Verdict.RE, "tle": Verdict.TLE, "mle": Verdict.MLE, "se": Verdict.SE}
+
+
+def _killed_by_wall_clock(problem_type: str, result: TestResult, lim: SandboxLimits) -> bool:
+    """SQL only: PostgreSQL cancels a slow query itself; a wall-clock kill is a slow container start."""
+    return (
+        problem_type == "sql"
+        and result.verdict is Verdict.TLE
+        and (result.runtime_ms or 0) >= (lim.timeout_s + lim.overhead_s) * 1000
+    )
 
 
 @dataclass
@@ -126,6 +136,9 @@ def diagnose_visible(
         except Exception:  # a missing / unreadable mistake output must never break grading
             log.warning("mistake output %s unavailable", m.output_key)
     hints = [h.as_dict() for h in visible_hints(actual, expected, cfg, problem_type)]
+    if matched is not None and matched.name == AI_DRAFT:  # the exercise is to find this bug: do not name it
+        hints.insert(0, hint("draft_same", problem_type).as_dict())
+        matched = None
     return {
         "kind": "mistake" if matched else "visible",
         "mistake": matched.bug if matched else None,
@@ -260,9 +273,16 @@ def _grade(deps: Deps, conn: Any, sub: repo.ClaimedSubmission) -> str:
         outputs: dict[str, dict[str, Any] | None] = {}
         def run_test(test: repo.TestRow) -> tuple[TestResult, dict[str, Any] | None, dict[str, Any] | None]:
             result, payload, diag = _run_one(deps, sub, test, job_dir, work, lim, cfg, mistakes)
-            if result.verdict is Verdict.SE:  # infrastructure hiccup: retry this test once
-                log.warning("SE on %s test %s, retrying once", sub.slug, test.test_id)
-                result, payload, diag = _run_one(deps, sub, test, job_dir, work, lim, cfg, mistakes)
+            # A SQL query is cancelled by PostgreSQL itself at timeout_s. Only when the whole container was killed by
+            # the wall clock was the machine slow to start it (first run after a restart): not the learner's fault.
+            slow_start = _killed_by_wall_clock(sub.type, result, lim)
+            if result.verdict is Verdict.SE or slow_start:  # infrastructure hiccup: retry this test once
+                log.warning("%s on %s test %s, retrying once", result.verdict.value, sub.slug, test.test_id)
+                # A busy machine: leave the second try more time to start; the query keeps its own limit.
+                again = replace(lim, overhead_s=lim.overhead_s * 4) if slow_start else lim
+                result, payload, diag = _run_one(deps, sub, test, job_dir, work, again, cfg, mistakes)
+                if _killed_by_wall_clock(sub.type, result, again):  # never blame the query for a slow machine
+                    result, payload, diag = replace(result, verdict=Verdict.SE), None, None
             return result, payload, diag
 
         # Speed (owner request 2026-12-16): the tests of one submission run at the same time, each in its own

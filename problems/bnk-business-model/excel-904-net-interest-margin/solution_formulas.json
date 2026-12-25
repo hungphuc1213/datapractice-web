@@ -1,0 +1,6 @@
+{
+  "A2": "=ROUND((SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")-SUMIFS(book!D2:D8,book!B2:B8,\"liability\")),1)",
+  "B2": "=ROUND((SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")-SUMIFS(book!D2:D8,book!B2:B8,\"liability\"))*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"earning_asset\"),4)",
+  "C2": "=ROUND(SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"earning_asset\"),4)",
+  "D2": "=ROUND(SUMIFS(book!D2:D8,book!B2:B8,\"liability\")*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"liability\"),4)"
+}

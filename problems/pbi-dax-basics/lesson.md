@@ -1,155 +1,174 @@
-# DAX Basics
+# DAX & evaluation context
 
-**DAX** (Data Analysis Expressions) is Power BI's formula language. It looks like Excel (`SUM`, `IF`, `DIVIDE`), but DAX works on **columns and tables**, not cells. This topic goes from your first measure to `CALCULATE`, `ALL` and time intelligence: enough for every KPI of a sales dashboard. The problems use the UrbanCart star schema with `dim_date` (columns `date`, `year`, `quarter`, `month`, `month_name`), shown in the Data tab.
+In 2025 UrbanCart's orders grew by 27% while average order value (AOV) fell by 13%. The CEO asks for the AOV over both years. An analyst averages the two years and answers 1,100,967, but the report says 1,091,659. The report is right, and the reason is **evaluation context**, the most important idea in DAX.
 
-## Lesson 13. Calculated columns and measures
+![AOV by year with its total row](/pbi/visual-116.webp)
 
-| | **Calculated column** | **Measure** |
+Once you understand it, you can explain why each cell shows the number it does, decide between a measure and a column, and change the scope of a calculation with `CALCULATE`.
+
+## Measure and calculated column
+
+| | Calculated column | Measure |
 |---|---|---|
-| Computed | Once **per row**, at refresh | Whenever a visual needs it, **per cell** of the visual |
-| Stored | In the table, uses memory | Not stored: just a formula |
-| Context | **Row context**: sees the current row's values | **Filter context**: sees the cell's filters (year, region, slicers...) |
-| Use it for | Attributes to filter / group by (order size, age band) | Aggregated numbers (revenue, rates, growth) |
+| Evaluated | At refresh, stored in the model | When a visual queries it |
+| Context | Row context | Filter context |
+| Cost | Memory | CPU at query time |
+| Use for | Slicers, axes, grouping | Every aggregated number |
 
-A calculated column (**Table tools → New column**):
+![The order_size calculated column: one value per row](/pbi/dax-column.webp)
+
+To decide quickly, ask what you need the value for. If it is for filtering or grouping, create a column. If you need a number that reacts to the reader's filters, write a measure.
 
 ```dax
-gross_amount = fact_orders[quantity] * fact_orders[unit_price]
+-- Calculated column
+fact_orders[discount_amount] =
+fact_orders[quantity] * fact_orders[unit_price] - fact_orders[sales_amount]
+
+-- Measure
+Units Sold = SUM ( fact_orders[quantity] )
 ```
 
-A measure (**Home → New measure**):
+When a column has to sort rows into several bands, use `SWITCH ( TRUE (), … )`. It checks the conditions from top to bottom and stops at the first true one, just like a conditional column in Power Query:
 
 ```dax
-Total Revenue = SUM ( fact_orders[sales_amount] )
-```
-
-Rule of thumb: **need to filter / group by it → column; need a number → measure.** Most formulas of a report are measures.
-
-Write columns with their table `fact_orders[quantity]`; write measures with brackets only `[Total Revenue]`. Keep every measure in an empty `_Measures` table (Home → Enter data).
-
-> **[Screenshot to add]** The formula bar while creating `Total Revenue`, and the Data pane with the measure icon.
-
-## Lesson 14. Aggregation functions
-
-| Function | Meaning | UrbanCart example |
-|---|---|---|
-| `SUM ( column )` | Total | `Total Revenue = SUM ( fact_orders[sales_amount] )` |
-| `COUNTROWS ( table )` | Number of rows | `Total Orders = COUNTROWS ( fact_orders )` |
-| `DISTINCTCOUNT ( column )` | Number of different values | `Customers = DISTINCTCOUNT ( fact_orders[customer_id] )` |
-| `AVERAGE ( column )` | Average | `Avg Quantity = AVERAGE ( fact_orders[quantity] )` |
-| `MIN` / `MAX` | Smallest / largest | `Last Order Date = MAX ( fact_orders[order_date] )` |
-
-A measure gives a different result in each cell because each cell has its own filter context: in the `2025` row of a table visual, `[Total Revenue]` only sums 2025 orders.
-
-**In Power BI Desktop**, cards round by default (12.35bn, 5.85K); to read the whole number, select the card → Format → Callout value → **Display units = None**.
-
-## Lesson 15. DIVIDE, IF and SWITCH
-
-Always use `DIVIDE` instead of `/`: when the denominator is 0 (a month without orders) it returns BLANK instead of an error.
-
-```dax
-AOV = DIVIDE ( [Total Revenue], [Total Orders] )
-Total Cost = SUM ( fact_orders[cost_amount] )
-Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )
-```
-
-Note: a **ratio of sums**, not an average of ratios. `Margin %` divides total profit by total revenue, so big orders weigh more than small ones.
-
-`IF` gives two branches; `SWITCH ( TRUE (), ... )` gives many and reads better than nested `IF`s:
-
-```dax
-order_size =
+fact_orders[basket_type] =
 SWITCH (
     TRUE (),
-    fact_orders[sales_amount] >= 5000000, "Large",
-    fact_orders[sales_amount] >= 1000000, "Medium",
-    "Small"
+    fact_orders[quantity] >= 5, "Bulk",
+    fact_orders[quantity] >= 2, "Several items",
+    "Single item"
 )
 ```
 
-`SWITCH ( TRUE (), ... )` returns the result of the **first true condition**, so test the highest threshold first. `order_size` is a calculated column (we group by it), not a measure.
+If `>= 2` came first, an order with 6 items would stop there and the "Bulk" group would stay empty.
 
-Percent format: select the measure → **Measure tools → Format → Percentage**, 2 decimals.
+## Common aggregation functions
 
-## Lesson 16. CALCULATE basics
+| Function | Returns | Example |
+|---|---|---|
+| `SUM` | Total of a numeric column | Revenue |
+| `AVERAGE` | Mean, ignoring blanks | Items per order |
+| `COUNTROWS` | Number of rows in a table | Orders, since each row is one order |
+| `DISTINCTCOUNT` | Number of different values in a column | Customers who bought |
+| `DIVIDE` | A division that is blank when the denominator is 0 | AOV, cancellation rate |
 
-`CALCULATE` is the most important DAX function: it **evaluates an expression in a modified filter context**.
+`COUNT` counts too, but it counts the cells that have a value. A customer with three orders is counted three times by `COUNT ( fact_orders[customer_id] )` and once by `DISTINCTCOUNT`.
 
-```dax
-Revenue =
-CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )
-```
+## Which rows does a cell see?
 
-Read it as: "compute `[Total Revenue]`, adding the filter `status = Completed`". This filter stacks with the cell's existing filters (year, region, slicers). From here on **`[Revenue]` (Completed orders) is the course's main revenue KPI**: cancelled and returned orders bring no money.
+DAX has two kinds of context. **Row context** says which row the formula is standing on; it exists in calculated columns and in functions that go row by row, such as `SUMX`. **Filter context** says which rows the formula can see; it is created by the rows and columns of the visual, slicers and `CALCULATE`.
 
-You can add several filters, including on dimension columns:
+![One formula, one filter context per cell](/pbi/visual-113.webp)
 
-```dax
-App Revenue =
-CALCULATE ( [Revenue], dim_channel[channel_name] = "App" )
+With the same measure, the `App` cell only sees App orders, while the Total row sees every order. The Total is calculated again from scratch on all the data; it does not add the rows above it. Round numbers make this easier to see:
 
-Cancelled Orders =
-CALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )
+| Year | Revenue | Orders | AOV |
+|---|---|---|---|
+| 2024 | 12,000 | 10 | 1,200 |
+| 2025 | 20,000 | 20 | 1,000 |
+| Total | 32,000 | 30 | 1,067 |
 
-Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )
-```
+The average of 1,200 and 1,000 is 1,100. The Total, however, divides 32,000 by 30 orders and gets 1,067, because 2025 has twice as many orders and therefore weighs more. This is exactly where the analyst in the opening story went wrong.
 
-In `Cancellation Rate` the denominator `[Total Orders]` has no status filter, so it counts **every** order: the right definition of a cancellation rate.
+## Which numbers can be added?
 
-> **[Screenshot to add]** A table visual by `dim_channel[channel_name]` with `Total Revenue`, `Revenue` and `Cancellation Rate`.
+| Type | Example | Can rows be added? |
+|---|---|---|
+| Additive | Revenue, number of orders | Yes |
+| Non-additive | AOV, Margin %, Cancellation Rate | No, recompute from numerator and denominator |
+| Distinct count | Number of customers | No, one customer may buy in both years |
 
-## Lesson 17. Percent of total with ALL
+![415 + 460 customers, yet the total is 511](/pbi/visual-114.webp)
 
-`ALL` **removes filters** from a table or a column. Inside `CALCULATE` it gives the "grand total" denominator:
+In the picture, 2024 has 415 customers and 2025 has 460, yet the total is only 511 because many people bought in both years. The same goes for rates: divide the total numerator by the total denominator instead of averaging the rates.
 
-```dax
-Revenue % of Total =
-DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )
-```
+## Build measures in layers
 
-In the Electronics row the numerator is filtered on Electronics; the denominator removed every product filter, so it is the revenue of all categories. Other filters (the slicer's year, the status inside `[Revenue]`) **stay**.
-
-`ALL` on a **column** removes that column's filter only:
-
-```dax
-Region % =
-DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )
-```
-
-With a 2025 filter the denominator is still the 2025 revenue. `ALL ( fact_orders )` would also remove the year filter (it reaches `fact_orders` through the relationship) and divide by both years.
-
-**Quick check:** the rows of a share measure add up to 100%. If every row shows 100%, the `ALL` is missing.
-
-## Lesson 18. First steps in time intelligence
-
-Time intelligence needs a date table **marked as date table** and related to the fact table (lesson 11). Always pass `dim_date[Date]`, never `fact_orders[order_date]`.
+Write the base measures first, then use them to create KPIs:
 
 ```dax
-Revenue YTD = TOTALYTD ( [Revenue], dim_date[Date] )
-
-Revenue LY =
-CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
-
-Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+Units Sold = SUM ( fact_orders[quantity] )
+Total Orders = COUNTROWS ( fact_orders )
+Units per Order = DIVIDE ( [Units Sold], [Total Orders] )
 ```
 
-| Measure | In the June 2025 row |
+When a base definition changes, the KPIs above it update by themselves. `DIVIDE` returns a blank when the denominator is 0, so the visual shows no error.
+
+## Change the filters with CALCULATE
+
+`CALCULATE` evaluates an expression after adjusting the filters.
+
+![The Cancelled Orders measure in the formula bar](/pbi/dax-measure.webp)
+
+```dax
+Returned Revenue =
+CALCULATE ( SUM ( fact_orders[sales_amount] ), fact_orders[status] = "Returned" )
+```
+
+If the filter you add is on a different column from the visual's, both filters apply. If it is on the same column, the one in `CALCULATE` replaces the cell's filter. The table below looks at `Returned Revenue` in a visual with one row per channel:
+
+| Cell | Filter from the visual | Filter from `CALCULATE` | Rows counted |
+|---|---|---|---|
+| App | channel = App | status = Returned | Returned App orders |
+| Total | none | status = Returned | All returned orders |
+
+Now put `status` on the rows instead of `channel`. *Completed*, *Cancelled* and *Returned* all show the same number, the revenue of returned orders. Many people take this for a bug the first time, but it is the replacement rule at work. When you want to keep both filters, add `KEEPFILTERS`.
+
+## Shares with ALL
+
+To calculate a share, the denominator has to drop the row's filter while keeping the page's filters, such as the selected year.
+
+![Revenue All Regions keeps 2025 and drops the region filter](/pbi/all-regions.webp)
+
+| Expression | Filters removed |
 |---|---|
-| `[Revenue]` | Revenue of June 2025 |
-| `[Revenue YTD]` | January 1st → June 30th 2025 |
-| `[Revenue LY]` | Revenue of June 2024 |
-| `[Revenue YoY %]` | (June 2025 − June 2024) / June 2024 |
+| `ALL ( dim_customer[region] )` | The `region` column only |
+| `ALL ( dim_customer )` | Every column of `dim_customer` |
+| `ALL ( fact_orders )` | Every filter reaching the fact, the year included |
 
-At year level `SAMEPERIODLASTYEAR` shifts the whole of 2025 to 2024, so `[Revenue YoY %]` in the 2025 row is the full-year growth. The 2024 rows are blank: the date table starts in 2024.
+Choose the narrowest scope that does the job. To check, add up the rows and see whether they make 100%.
 
-> **[Screenshot to add]** A matrix by Year → Month with the four measures above.
+## Comparisons over time
 
-## DAX on the website
+| Function | Meaning | On the 03/2025 row |
+|---|---|---|
+| `TOTALYTD` | Accumulated since January 1st | Jan 1 to Mar 31, 2025 |
+| `SAMEPERIODLASTYEAR` | Same period last year | March 2024 |
+| `DATEADD ( …, -1, MONTH )` | Shift by any interval | February 2025 |
 
-1. Read **The graded visual** in the statement: rows, slicers and the measures to define (Values).
-2. Write each definition as a block starting at the beginning of a line: `Measure name = formula`, or `table[column] = formula` for a calculated column. Long formulas can span lines; indent the following lines.
-3. Use the **exact names** of the measures under Values; helper measures are fine (e.g. `Total Revenue` reused by `Revenue`).
-4. **Run** shows your visual on Test 1. **Submit** also grades it on the hidden dataset.
-5. Measures return raw numbers: a ratio is a fraction (`0.28` for 28%), no formatting needed.
+```dax
+Orders YTD = TOTALYTD ( [Total Orders], dim_date[date] )
+Orders LY = CALCULATE ( [Total Orders], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+```
 
-Comments start with `--` or `//`. Table and column names ignore case (`dim_date[Date]` = `dim_date[date]`).
+These functions need the date column of the marked Date table, not the date column in the fact table.
+
+![The Total row says 109.0% because it compares two years with one](/pbi/ly-blank.webp)
+
+Look carefully at the Total row in the result. The data starts in 2024, so that year has nothing to compare with. The Total therefore compares two years of revenue with 2024 alone and gets 109.0%, a number without meaning. The real growth is on the 2025 row: 9.0%.
+
+Write growth as `DIVIDE ( [Total Orders] - [Orders LY], [Orders LY] )`. The form `DIVIDE ( [Total Orders], [Orders LY] ) - 1` gives the same result when last year has data. When it does not, `DIVIDE` returns a blank, subtracting 1 turns it into -1, and the first year shows growth of -100% although the business lost no orders at all.
+
+## Write readable DAX
+
+When you refer to a column, include the table name, as in `fact_orders[status]`. For a measure write only `[Revenue]`, so readers can tell the two apart. Name measures in the users' own words, start a new line for each argument, and always test with a number you already know before publishing.
+
+> [!TRY]
+>
+> The team wants to know what share of all orders was completed. Write a measure that is right for every channel and on the total row.
+
+> [!ANSWER]
+>
+> ```dax
+> Completed Share =
+> DIVIDE (
+>     CALCULATE ( [Total Orders], fact_orders[status] = "Completed" ),
+>     [Total Orders]
+> )
+> ```
+>
+> Both the numerator and the denominator keep the channel filter, and only the numerator adds the status condition. On the total row both are recalculated over all channels. Format the result as a percentage; there is no need to multiply by 100.
+
+## In short
+
+Every cell of a visual has its own filters, including the total row. `CALCULATE` adds or replaces filters and `ALL` removes them. Rates are always total over total, and comparisons over time need a complete Date table.

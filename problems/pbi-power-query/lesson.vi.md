@@ -1,126 +1,127 @@
-# Get Data & Power Query
+# Chuẩn hóa dữ liệu với Power Query
 
-Dữ liệu thực tế hiếm khi sạch: số bị lưu thành text, tên gõ lẫn chữ hoa chữ thường, một thành phố có năm cách viết, đơn hàng bị xuất trùng. **Power Query** là nơi bạn xử lý tất cả những thứ đó *một lần*: mỗi thao tác được ghi lại thành một bước (Applied Steps) và tự chạy lại mỗi khi bấm Refresh với dữ liệu mới. Chủ đề này dùng các bảng thô của UrbanCart: `orders_raw`, `orders_2025_q4`, `customers_raw`, `products`.
+Hệ thống bán hàng của UrbanCart xuất ra bảng `orders_raw` gồm 2.461 dòng. Đếm kỹ lại chỉ có 2.431 đơn, vì tác vụ xuất dữ liệu đã chạy hai lần vào vài ngày. Nếu nạp thẳng vào model, doanh thu sẽ cao hơn thực tế mà không visual nào báo lỗi.
 
-## Bài 4. Kết nối Excel và CSV
+Trong bài này, bạn học cách phát hiện những vấn đề như vậy trước khi chỉnh sửa, chọn cách xử lý phù hợp cho từng loại lỗi, sắp xếp các bước cho đúng thứ tự, và dùng số dòng để chứng minh dữ liệu không bị thêm hay mất.
 
-*Trên web của khóa, bước **Source** thay cho Get data: các bảng đã được nạp sẵn, bạn chỉ chọn bảng bắt đầu.*
+## Power Query hoạt động thế nào?
 
-| Nguồn | Cách kết nối |
-|---|---|
-| File CSV / TXT | **Home → Get data → Text/CSV** |
-| File Excel | **Home → Get data → Excel workbook**, rồi tích sheet hoặc table cần lấy trong **Navigator** |
+Power Query làm công việc thường gọi là **ETL**: lấy dữ liệu từ nguồn, biến đổi, rồi nạp vào model. Mỗi thao tác của bạn được ghi lại thành một *applied step*, và cả chuỗi bước chạy lại mỗi lần refresh.
 
-Sau khi chọn file, Power BI mở cửa sổ xem trước với hai nút:
+![Power Query Editor: danh sách query, dữ liệu xem trước và Applied steps](/pbi/pq-editor.webp)
 
-- **Load**: nạp thẳng vào mô hình. Chỉ dùng khi dữ liệu đã sạch.
-- **Transform Data**: mở Power Query Editor để làm sạch trước. Đây là lựa chọn mặc định của DA.
+Dữ liệu nguồn không hề bị sửa, bạn chỉ đang mô tả cách biến đổi nó. Vì ai mở file cũng đọc được danh sách bước, bạn nên đặt tên bước có nghĩa để người sau hiểu dữ liệu đã đi qua những gì.
 
-Trong Power Query Editor:
+Với nguồn như SQL Server, Power Query còn có thể đẩy các bước lọc dòng và chọn cột về cho database xử lý, gọi là **query folding**. Đặt những bước này lên đầu sẽ giảm đáng kể lượng dữ liệu phải tải.
 
-- **Queries** (bên trái): mỗi bảng là một query.
-- **Applied Steps** (bên phải): danh sách bước. Bấm vào một bước để xem dữ liệu tại thời điểm đó; bấm dấu ✕ để xóa bước.
-- Với file CSV, Power Query tự thêm ba bước: *Source*, *Promoted Headers* (dòng đầu thành tên cột) và *Changed Type* (đoán kiểu dữ liệu).
+## Xem xét dữ liệu trước khi sửa
 
-> **[Ảnh cần chụp]** Power Query Editor với `orders_raw.csv`: khoanh vùng Queries, Applied Steps và thanh trạng thái `10 COLUMNS, 999+ ROWS`.
+Trong tab View, bạn bật *Column quality*, *Column distribution* và *Column profile*. Ba công cụ này giúp đánh giá dữ liệu theo năm tiêu chí:
 
-**Lưu ý về số dòng:** Power Query chỉ xem trước 1.000 dòng, nên thanh trạng thái ghi `999+ ROWS`. Muốn biết tổng số dòng: Duplicate query → **Transform → Count Rows**, hoặc **Close & Apply** rồi xem góc dưới của Table view.
-
-## Bài 5. Kiểu dữ liệu và profiling
-
-Biểu tượng bên trái tên cột cho biết kiểu dữ liệu: `ABC` (Text), `123` (Whole Number), `1.2` (Decimal), lịch (Date), `ABC/123` (Any: chưa xác định). Sai kiểu dữ liệu là nguồn lỗi số một: cột số mà là Text thì không cộng được, cột ngày mà là Text thì không lọc theo năm được.
-
-Đổi kiểu: bấm biểu tượng ở tiêu đề cột và chọn kiểu mới. Với ngày tháng viết theo kiểu Việt Nam (`31/12/2025`), dùng **Using Locale...** và chọn *Vietnamese (Vietnam)*.
-
-**Profiling** cho biết chất lượng từng cột (tab **View**):
-
-| Tùy chọn | Cho biết |
-|---|---|
-| **Column quality** | Tỷ lệ *Valid*, *Error*, *Empty* |
-| **Column distribution** | Số giá trị *distinct* (khác nhau) và *unique* (chỉ xuất hiện một lần) |
-| **Column profile** | Thống kê chi tiết của cột đang chọn: min, max, số giá trị trống... |
-
-**Quan trọng:** mặc định profiling chỉ tính trên **1.000 dòng đầu**. Bấm vào dòng chữ *Column profiling based on top 1000 rows* ở góc dưới trái và chọn **based on entire data set** để có số liệu đúng.
-
-> **[Ảnh cần chụp]** Cột `status` của `orders_raw.csv` với Column quality + Column distribution bật, và menu chọn *entire data set*.
-
-Power Query so sánh text **chính xác từng ký tự**: `Completed`, `completed` và ` Completed ` là ba giá trị khác nhau. Profiling giúp bạn phát hiện điều này trước khi nó làm sai báo cáo.
-
-## Bài 6. Làm sạch dữ liệu
-
-Các thao tác dùng nhiều nhất (tab **Home** và **Transform**):
-
-| Thao tác | Ở đâu | Dùng khi |
+| Tiêu chí | Câu hỏi | Dấu hiệu ở UrbanCart |
 |---|---|---|
-| **Choose Columns / Remove Columns** | Home | Bỏ cột không dùng |
-| **Rename** | Double-click tiêu đề | Đặt tên cột rõ nghĩa |
-| **Filter rows** | Mũi tên ở tiêu đề cột | Giữ / bỏ dòng theo điều kiện |
-| **Replace Values** | Transform | Thay một giá trị bằng giá trị khác (kể cả `null`) |
-| **Trim** | Transform → Format | Xóa khoảng trắng ở **đầu và cuối** text |
-| **Clean** | Transform → Format | Xóa ký tự không in được (xuống dòng, tab) |
-| **Capitalize Each Word** | Transform → Format | Viết hoa chữ đầu mỗi từ: `NGUYEN minh anh` → `Nguyen Minh Anh` |
-| **Remove Duplicates** | Home → Remove Rows | Xóa dòng trùng |
+| Completeness | Có thiếu giá trị không? | `city` trống ở 16 khách |
+| Uniqueness | Khóa có bị lặp không? | 30 dòng đơn hàng bị lặp |
+| Validity | Đúng kiểu và miền giá trị? | Ngày nhập dạng text |
+| Consistency | Một thực thể có một cách viết? | `status` có 12 biến thể cho 3 trạng thái |
+| Accuracy | Có khớp hệ thống gốc? | Đối chiếu số dòng và tổng tiền |
 
-Ba điểm hay sai:
+![Column quality trên customers_raw: cột city có 3% Empty](/pbi/pq-quality.webp)
 
-1. **Remove Duplicates xét các cột đang chọn.** Chọn tất cả các cột (Ctrl+A ở tiêu đề) để xóa dòng trùng hoàn toàn. Nếu chỉ chọn `customer_id`, Power Query giữ đúng một đơn cho mỗi khách.
-2. **Replace Values và *Match entire cell contents*.** Khi thay `HCM` bằng `Ho Chi Minh City`, hãy tích *Match entire cell contents* (trong *Advanced options*), nếu không chữ `HCM` nằm trong `TP HCM` cũng bị thay.
-3. **Làm sạch trước, lọc sau.** Lọc `status = Cancelled` trước khi Trim và Capitalize thì chỉ giữ được một trong nhiều cách viết.
+Có một chi tiết dễ bỏ sót: mặc định Power Query chỉ xét 1.000 dòng đầu. Bạn bấm vào dòng chữ ở góc dưới bên trái và chọn *based on entire data set* rồi hãy kết luận.
 
-Thứ tự các bước rất quan trọng: Power Query chạy Applied Steps từ trên xuống. Bạn có thể kéo một bước lên / xuống, nhưng hãy kiểm tra lại kết quả sau khi đổi.
+## Ô trống không phải lúc nào cũng là lỗi
 
-## Bài 7. Tạo cột mới
+Trước khi thay hay xóa một ô trống, bạn cần biết vì sao nó trống. Cùng là null nhưng ba cột dưới đây cần ba cách xử lý khác nhau:
 
-**Split Column** (Home → Split Column → By Delimiter): tách một cột text thành nhiều cột.
-
-| Tùy chọn | `Nguyen Minh Anh` tách theo dấu cách |
-|---|---|
-| Left-most delimiter | `Nguyen` · `Minh Anh` |
-| Right-most delimiter | `Nguyen Minh` · `Anh` |
-| Each occurrence of the delimiter | `Nguyen` · `Minh` · `Anh` |
-
-**Custom Column** (Add Column → Custom Column): viết công thức M dùng các cột khác, đặt tên cột trong ngoặc vuông:
-
-```m
-= [list_price] - [unit_cost]
-```
-
-Sau khi tạo, đổi kiểu dữ liệu của cột mới (custom column mặc định là *Any*).
-
-**Conditional Column** (Add Column → Conditional Column): tạo cột theo điều kiện, giống IF lồng nhau nhưng làm bằng giao diện. Các điều kiện được xét **từ trên xuống**, điều kiện đúng đầu tiên thắng, nên đặt điều kiện chặt nhất lên trước.
-
-> **[Ảnh cần chụp]** Hộp thoại Conditional Column với ba nhánh `Budget` / `Mid-range` / `Premium`.
-
-## Bài 8. Merge & Append
-
-Hai cách kết hợp bảng:
-
-| | **Merge Queries** | **Append Queries** |
+| Cột | Lý do trống | Xử lý |
 |---|---|---|
-| Tương đương | JOIN trong SQL / XLOOKUP | UNION ALL / dán nối tiếp |
-| Kết quả | Thêm **cột** từ bảng khác theo cột khóa | Thêm **dòng** của bảng khác bên dưới |
-| Ví dụ UrbanCart | Đơn hàng + category từ `products.csv` | `orders_raw.csv` + `orders_2025_q4.csv` |
+| `discount_pct` | Đơn không có khuyến mãi | Thay bằng `0` |
+| `ship_date` | Đơn bị hủy nên không giao | Giữ nguyên null |
+| `city` | Khách không khai báo | Gán `Unknown` để vẫn thấy trên báo cáo |
 
-**Merge** (Home → Merge Queries): chọn bảng thứ hai, bấm cột khóa ở cả hai bảng, chọn *Join Kind*:
+![Các đơn trống discount_pct](/pbi/pq-missing.webp)
 
-- **Left Outer** (mặc định): giữ mọi dòng của bảng thứ nhất. Dùng nhiều nhất.
-- **Inner**: chỉ giữ các dòng khớp ở cả hai bảng.
-- **Left Anti**: các dòng của bảng thứ nhất **không** có trong bảng thứ hai (tìm dữ liệu "mồ côi").
+Cách nguy hiểm nhất là xóa cả dòng chỉ vì một cột bị trống. Khi đó bạn mất luôn doanh thu thật của đơn hàng.
 
-Sau khi merge, cột mới chứa cả một bảng: bấm biểu tượng expand (hai mũi tên) để chọn cột cần lấy, và bỏ tích *Use original column name as prefix* cho tên gọn.
+## Khai báo đúng kiểu dữ liệu
 
-**Append** (Home → Append Queries → *as New*): xếp chồng dòng theo **tên cột**. Hai bảng nên có cùng tên cột; cột chỉ có ở một bảng sẽ để trống (`null`) ở các dòng của bảng kia.
+File CSV chỉ chứa text, nên sau khi kết nối bạn cần kiểm tra hai việc. Thứ nhất, dòng tiêu đề đã trở thành tên cột chưa. Nếu chưa, bạn dùng *Use First Row as Headers*. Thứ hai, mỗi cột đã mang đúng kiểu chưa: số để cộng, ngày để lọc theo thời gian, còn mã khách hàng nên để text để không mất số 0 ở đầu.
 
-> **[Ảnh cần chụp]** Hộp thoại Merge Queries giữa đơn hàng quý 4 và products, chọn Left Outer, dòng thông báo số dòng khớp ở cuối hộp thoại.
+![Menu chọn kiểu dữ liệu, có mục Using locale](/pbi/pq-types.webp)
 
-## Làm bài Power Query trên web
+Cột ngày cần cẩn thận nhất. Giá trị `03/04/2025` là ngày 3 tháng 4 theo cách viết ở Việt Nam, nhưng máy đặt theo chuẩn Mỹ sẽ đọc thành ngày 4 tháng 3. Không có lỗi nào hiện ra vì cả hai đều là ngày hợp lệ. Với loại cột này, bạn chọn *Using locale…* và khai báo định dạng gốc của file. Kết quả khi đó giống nhau trên mọi máy.
 
-Trình xây query của khóa dùng đúng tên các bước của Power Query Editor:
+## Khử trùng lặp
 
-1. Bước **Source** chọn bảng bắt đầu (tương đương Get data + Navigator).
-2. **Thêm bước…** để chọn thao tác: Choose Columns, Trim, Replace Values, Filter Rows, Split Column, Custom Column, Conditional Column, Merge Queries, Append Queries, Group By...
-3. Mỗi bước có các ô giống hộp thoại trong Power BI (cột, điều kiện, giá trị, *Match entire cell contents*...). Dùng mũi tên để đổi thứ tự bước, thùng rác để xóa.
-4. **Chạy thử** để xem bảng sau bước cuối cùng trên dữ liệu của Test 1. Bảng nguồn xem ở tab **Data**.
-5. **Nộp bài** khi bảng đã đúng các cột đề yêu cầu.
+*Remove duplicates* chỉ xét những cột bạn đang chọn, nên chọn sai cột sẽ xóa nhầm dữ liệu.
 
-Custom Column dùng công thức với tên cột trong ngoặc vuông: `[list_price] - [unit_cost]`, `[first_name] & " " & [last_name]`.
+![Khử trùng lặp theo riêng customer_id: mỗi khách chỉ còn một đơn](/pbi/pq-one-per-customer.webp)
+
+Xem ví dụ ba dòng này:
+
+| order_id | customer_id | sales_amount |
+|---|---|---|
+| 501 | C07 | 250.000 |
+| 501 | C07 | 250.000 |
+| 502 | C07 | 400.000 |
+
+Nếu chọn mọi cột, Power Query bỏ một bản của đơn 501 và tổng còn lại 650.000, đúng với thực tế. Nếu chỉ chọn `customer_id`, bảng chỉ còn một dòng 250.000 và đơn 502 biến mất. Với `orders_raw`, bạn nên chọn mọi cột để chỉ loại những dòng giống hệt nhau. Chỉ khử trùng lặp theo `order_id` khi đã biết rõ nên giữ bản ghi nào.
+
+## Chuẩn hóa text
+
+Power Query phân biệt hoa thường và khoảng trắng, nên `completed`, ` Completed` và `COMPLETED` là ba nhóm khác nhau.
+
+![Một trạng thái bị tách thành nhiều nhóm](/pbi/pq-status.webp)
+
+Thứ tự an toàn là dùng *Trim* để cắt khoảng trắng hai đầu, tiếp theo là *Capitalize Each Word* để thống nhất chữ hoa, rồi *Replace Values* để đưa về tên chuẩn, và cuối cùng mới lọc.
+
+Khi thay `HCM` bằng `Ho Chi Minh City`, bạn nhớ bật *Match entire cell contents*. Nếu quên, `TP HCM` sẽ thành `TP Ho Chi Minh City`.
+
+## Tách cột và tạo cột mới
+
+*Split Column* tách một cột thành nhiều cột theo ký tự phân cách. Bạn cần chọn vị trí tách. Với tên `Tran Thi Lan`, *Left-most delimiter* tách ở dấu cách đầu tiên và cho ra `Tran` với `Thi Lan`. *Each occurrence* tách ở mọi dấu cách và cho ra ba cột. Hãy *Trim* trước khi tách, vì một dấu cách thừa ở đầu sẽ tạo ra một cột họ trống.
+
+*Custom Column* tính giá trị mới từ các cột có sẵn, ví dụ `[quantity] * [unit_price]`. *Conditional Column* phân nhóm theo điều kiện.
+
+![Conditional column cho price_band, hai điều kiện đang bị đặt ngược thứ tự](/pbi/pq-conditional.webp)
+
+Các điều kiện của conditional column được xét từ trên xuống và dừng ở điều kiện đúng đầu tiên. Trong hình, một sản phẩm giá 300.000 đã thỏa `< 2.000.000` nên bị xếp vào Mid-range, và nhóm Budget không bao giờ xuất hiện. Muốn đúng, bạn đặt ngưỡng nhỏ nhất lên đầu.
+
+## Ghép nhiều bảng bằng Append và Merge
+
+| Thao tác | Tương đương SQL | Tác động | Ví dụ |
+|---|---|---|---|
+| Append | `UNION ALL` | Thêm dòng | Nối `orders_2025_q4` vào `orders_raw` |
+| Merge | `JOIN` | Thêm cột | Lấy `category` từ `products` |
+
+![Hộp thoại Merge với sáu loại join](/pbi/pq-join-kinds.webp)
+
+Trong sáu loại join, bạn sẽ dùng hai loại nhiều nhất. Left outer giữ mọi dòng của bảng đầu, phù hợp khi cần bổ sung thông tin cho đơn hàng. Left anti trả về những dòng không khớp, rất tiện để tìm đơn hàng trỏ tới một sản phẩm không tồn tại.
+
+Rủi ro lớn nhất khi merge là khóa ở bảng thứ hai bị lặp. Ví dụ đơn 501 trị giá 250.000 mua sản phẩm P3, mà bảng `products` lại ghi P3 hai lần. Sau khi merge, đơn 501 nằm trên hai dòng và tổng thành 500.000. Hiện tượng này gọi là **fan-out**. Để tránh, trước khi merge bạn xem *Column distribution* của khóa ở bảng thứ hai: số distinct phải bằng số unique.
+
+## Đối chiếu số dòng trước khi nạp
+
+| Bước | Số dòng |
+|---|---|
+| `orders_raw` | 2.461 |
+| Sau khi khử trùng lặp | 2.431 |
+| Append `orders_2025_q4` (533) | 2.964 |
+| `fact_orders` trong model | 2.964 |
+
+Bạn nên lưu bảng này trong tài liệu bàn giao. Khi có người nghi ngờ số liệu, đây là bằng chứng dễ hiểu nhất.
+
+> [!TRY]
+>
+> Cột `status` có ba cách viết là `" completed"`, `"COMPLETED"` và `"Completed"`. Bạn chỉ cần đơn hoàn tất và có ba bước: Filter, Capitalize Each Word, Trim. Nên xếp theo thứ tự nào, và chuyện gì xảy ra nếu lọc `Completed` trước?
+
+> [!ANSWER]
+>
+> Thứ tự đúng là Trim, rồi Capitalize Each Word, cuối cùng là Filter.
+>
+> Nếu lọc trước, Power Query chỉ giữ những dòng viết đúng `Completed` và bỏ hai cách viết còn lại. Không có thông báo lỗi nào, doanh thu chỉ thấp hơn thực tế. Bạn phát hiện được bằng cách so số dòng trước và sau khi lọc.
+
+## Tóm lại
+
+Hãy xem xét toàn bộ dữ liệu trước khi sửa, và tìm hiểu lý do của ô trống trước khi thay hoặc xóa. Chuẩn hóa text xong mới lọc và ghép bảng. Append làm bảng dài thêm, Merge làm bảng rộng thêm, và sau mỗi lần merge bạn đều nên kiểm tra lại số dòng.

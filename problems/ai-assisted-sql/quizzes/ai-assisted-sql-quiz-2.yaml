@@ -1,0 +1,80 @@
+# problems/ai-assisted-sql/quizzes/ai-assisted-sql-quiz-2.yaml
+slug: ai-assisted-sql-quiz-2
+title: Classic silent errors
+title_vi: Các lỗi thầm lặng kinh điển
+questions:
+- prompt: An order has 2 items and 3 payments. Joining both tables to orders gives how many rows for it?
+  prompt_vi: Một đơn có 2 item và 3 lần thanh toán. Join cả hai bảng vào orders thì đơn này có bao nhiêu dòng?
+  options:
+  - '3'
+  - '2'
+  - '6'
+  - '5'
+  options_vi:
+  - '3'
+  - '2'
+  - '6'
+  - '5'
+  answer: 2
+  explanation: 2 × 3 = 6. Each amount is repeated, so SUM is inflated. Aggregate each table first.
+  explanation_vi: 2 × 3 = 6. Số tiền bị lặp nên SUM bị thổi phồng. Hãy tổng hợp từng bảng trước.
+- prompt: '`LEFT JOIN orders o … WHERE o.status = ''completed''` loses stores without orders. What is the fix?'
+  prompt_vi: '`LEFT JOIN orders o … WHERE o.status = ''completed''` làm mất cửa hàng không có đơn. Sửa thế nào?'
+  options:
+  - Sort by store
+  - Move the condition into ON
+  - Add DISTINCT
+  - Replace it with INNER JOIN
+  options_vi:
+  - Sắp xếp theo cửa hàng
+  - Chuyển điều kiện vào ON
+  - Thêm DISTINCT
+  - Đổi thành INNER JOIN
+  answer: 1
+  explanation: For those stores `o.status` is NULL, so WHERE removes them.
+  explanation_vi: Với các cửa hàng này `o.status` là NULL nên WHERE loại chúng đi.
+- prompt: '`paid_at` is a TIMESTAMP. Which filter covers all of May 2026?'
+  prompt_vi: '`paid_at` có kiểu TIMESTAMP. Bộ lọc nào phủ trọn tháng 5/2026?'
+  options:
+  - '`>= ''2026-05-01'' AND < ''2026-06-01''`'
+  - '`BETWEEN ''2026-05-01'' AND ''2026-05-31''`'
+  - '`> ''2026-05-01'' AND < ''2026-05-31''`'
+  - '`BETWEEN ''2026-05-01'' AND ''2026-06-01''`'
+  options_vi:
+  - '`>= ''2026-05-01'' AND < ''2026-06-01''`'
+  - '`BETWEEN ''2026-05-01'' AND ''2026-05-31''`'
+  - '`> ''2026-05-01'' AND < ''2026-05-31''`'
+  - '`BETWEEN ''2026-05-01'' AND ''2026-06-01''`'
+  answer: 0
+  explanation: The half-open interval includes 23:59 on May 31 and excludes midnight of June 1.
+  explanation_vi: Khoảng nửa mở lấy cả 23:59 ngày 31/5 và loại 00:00 ngày 1/6.
+- prompt: The draft adds `SELECT DISTINCT` and the total suddenly looks right. What should you do?
+  prompt_vi: Bản nháp thêm `SELECT DISTINCT` và tổng bỗng trông đúng. Bạn nên làm gì?
+  options:
+  - Publish the result
+  - Add DISTINCT to every CTE to be on the safe side
+  - Delete the duplicated table
+  - Find out why the rows were duplicated
+  options_vi:
+  - Công bố kết quả
+  - Thêm DISTINCT vào mọi CTE cho chắc chắn
+  - Xóa bảng bị trùng
+  - Tìm hiểu vì sao dòng bị trùng
+  answer: 3
+  explanation: DISTINCT often hides a wrong join, and it also removes rows that are legitimately equal.
+  explanation_vi: DISTINCT thường che giấu một phép join sai, đồng thời xóa cả những dòng trùng hợp lệ.
+- prompt: Which quick check reveals most fan-out errors?
+  prompt_vi: Phép kiểm tra nhanh nào phát hiện được phần lớn lỗi fan-out?
+  options:
+  - Sort the result by date and look at the last rows
+  - Change the chart type
+  - Compare the row count before and after each join
+  - Read the query aloud
+  options_vi:
+  - Sắp xếp kết quả theo ngày rồi xem các dòng cuối
+  - Đổi loại biểu đồ
+  - So số dòng trước và sau mỗi phép join
+  - Đọc to query lên
+  answer: 2
+  explanation: If the grain should stay one row per order, the count must not change.
+  explanation_vi: Nếu grain phải giữ nguyên một dòng mỗi đơn thì số dòng không được thay đổi.

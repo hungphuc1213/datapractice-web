@@ -1,0 +1,80 @@
+# problems/hrm-performance-pay/quizzes/hrm-performance-pay-quiz-1.yaml
+slug: hrm-performance-pay-quiz-1
+title: 'Quick check: ranges and gaps'
+title_vi: 'Kiểm tra nhanh: khung lương và chênh lệch'
+questions:
+- prompt: Salary 24 million, midpoint of the range 30 million. What is the compa-ratio?
+  prompt_vi: Lương 24 triệu, midpoint của khung là 30 triệu. Compa-ratio là bao nhiêu?
+  options:
+  - '1.25'
+  - '0.20'
+  - '6.00'
+  - '0.80'
+  options_vi:
+  - 1,25
+  - 0,20
+  - 6,00
+  - 0,80
+  answer: 3
+  explanation: 24 / 30 = 0.80. The salary lies 20% below the midpoint.
+  explanation_vi: 24 / 30 = 0,80. Mức lương thấp hơn midpoint 20%.
+- prompt: What does the unadjusted pay gap mainly show?
+  prompt_vi: Chênh lệch lương chưa điều chỉnh chủ yếu cho biết điều gì?
+  options:
+  - How satisfied the employees are
+  - Which manager is the strictest
+  - Who holds the well-paid jobs
+  - Whether equal work is paid equally
+  options_vi:
+  - Nhân viên hài lòng đến mức nào
+  - Quản lý nào nghiêm khắc nhất
+  - Ai đang giữ vị trí lương cao
+  - Việc như nhau có trả như nhau không
+  answer: 2
+  explanation: It compares all men with all women, whatever their job. The adjusted gap compares equal jobs.
+  explanation_vi: Nó so mọi nam với mọi nữ, bất kể công việc. Chênh lệch điều chỉnh mới so công việc tương đương.
+- prompt: The adjusted gap is 0%, the unadjusted one 25%. What do you look at next?
+  prompt_vi: Chênh lệch điều chỉnh là 0%, chưa điều chỉnh là 25%. Bạn xem gì tiếp theo?
+  options:
+  - The rounding of the salaries
+  - Who is hired and promoted to senior level
+  - Nothing, the company is completely fair
+  - A raise of 25% for all women
+  options_vi:
+  - Cách làm tròn tiền lương
+  - Ai được tuyển và thăng lên cấp senior
+  - Không cần gì, công ty hoàn toàn công bằng
+  - Tăng 25% lương cho mọi nữ nhân viên
+  answer: 1
+  explanation: Equal pay in each level, but unequal levels. The question moves to promotion and hiring.
+  explanation_vi: Từng cấp bậc trả như nhau, nhưng phân bố cấp bậc không đều. Câu hỏi chuyển sang thăng cấp và tuyển dụng.
+- prompt: Team A has an average rating of 4.8, team B of 3.1. What is the first explanation to test?
+  prompt_vi: Team A có điểm trung bình 4,8, team B 3,1. Cần kiểm tra cách giải thích nào trước?
+  options:
+  - The managers rate differently
+  - Team B works half as much
+  - Team A has better computers
+  - Ratings follow the alphabet
+  options_vi:
+  - Hai quản lý chấm khác nhau
+  - Team B làm việc bằng một nửa
+  - Team A có máy tính tốt hơn
+  - Điểm xếp theo bảng chữ cái
+  answer: 0
+  explanation: Compare with objective results before you link a bonus to the rating.
+  explanation_vi: Hãy so với kết quả khách quan trước khi gắn thưởng vào điểm đánh giá.
+- prompt: Which group average should not be published?
+  prompt_vi: Không nên công bố trung bình của nhóm nào?
+  options:
+  - 45 people in one branch
+  - 120 people in one level
+  - 2,000 people in the company
+  - 3 people in one team
+  options_vi:
+  - 45 người ở một chi nhánh
+  - 120 người ở một cấp bậc
+  - 2.000 người toàn công ty
+  - 3 người trong một team
+  answer: 3
+  explanation: In a group of three, each member can almost calculate the salary of the others.
+  explanation_vi: Trong nhóm ba người, ai cũng gần như tính được lương của người khác.

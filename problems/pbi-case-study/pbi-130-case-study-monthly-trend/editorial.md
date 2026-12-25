@@ -1,6 +1,6 @@
 ## Walkthrough
 
-Put the month number on the axis so the months are in calendar order. The three measures are the ones of topic 4: a case study reuses them on one page.
+Put the month number on the axis so the months are in calendar order. The three measures come from the DAX topic: the capstone reuses them on one page.
 
 ## Reference solution
 

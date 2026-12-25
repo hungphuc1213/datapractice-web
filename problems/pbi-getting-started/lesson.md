@@ -1,90 +1,99 @@
-# Getting Started with Power BI
+# BI workflow & semantic model
 
-Power BI is the most widely used BI (Business Intelligence) tool in companies today. With it, a Data Analyst covers the whole workflow: get data from many sources, clean it, link the tables into a model, write formulas for the KPIs and present them as a dashboard other people filter and explore themselves. This topic installs the tool, tours the interface and sets out the 5-step workflow the whole course follows.
+UrbanCart's December revenue meeting got stuck on a single number. For the same two years, 2024-2025, Sales reported 3.24 billion VND and Finance reported 2.93 billion. Neither side miscalculated. Sales added every order, Finance only added completed ones, and the 306 million gap comes from two departments reading the word "revenue" differently.
 
-In this course you work with **UrbanCart**, a fictional e-commerce company selling electronics, home goods, fashion, beauty and sports products in 2024-2025. Every number is invented for the course.
+![Same data, two definitions: all orders and completed orders](/pbi/visual-119.webp)
 
-## Lesson 0. Power BI in your browser
+This course follows a complete BI project that solves exactly this problem. In the first lesson you meet the layers of a BI solution, see what a semantic model is for, and learn to agree on metric definitions before drawing any chart.
 
-This course **needs no Power BI Desktop install**: every exercise runs on the web, on Windows, a MacBook or a tablet.
+## The four layers of a BI solution
 
-| Part | In Power BI Desktop | On the course website |
+| Layer | Question it answers | In Power BI | Deliverable |
+|---|---|---|---|
+| Ingestion & preparation | Where does the data come from, can we trust it? | Power Query | Standardised queries |
+| Semantic model | How do entities relate, how are metrics defined? | Model view, DAX | Star schema and measures |
+| Presentation | Which decision does the reader make? | Report view | Report pages |
+| Distribution | Who sees it, how fresh is it? | Power BI Service | App, permissions, refresh schedule |
+
+When a number is wrong, trace it back through these layers. Fix the layer where the error starts and every report after it becomes correct. Fix it on a chart and only that chart is right.
+
+For example, a report shows two bars for the same city, one called "Ha Noi" and one called "ha noi". The chart only draws what it receives and the measure adds up correctly, so neither of those layers is to blame. When you reach data preparation, you find that the city column was never standardised. One extra step in Power Query fixes every report. If you simply hide one bar, the chart looks tidier but revenue is missing.
+
+## What is a semantic model?
+
+The **semantic model** is the middle layer that holds the tables, relationships and measures. A report does not store data; it only sends queries to the model.
+
+![UrbanCart's semantic model: fact_orders in the middle, four dimensions around it](/pbi/model.webp)
+
+The benefit grows with the number of reports. One `Revenue` measure serves many pages and many reports. When Finance changes the definition, you edit one formula instead of hunting through charts. Colleagues who build their own reports get the same number as you.
+
+## Getting to know Power BI Desktop
+
+![Power BI Desktop with five numbered areas](/pbi/report-numbered.webp)
+
+| No. | Area | Use it to |
 |---|---|---|
-| Power Query (topic 2) | Home / Transform / Add Column ribbons, Applied Steps | **Query builder**: add steps (Source, Trim, Replace Values, Merge...) with the same names as Power BI |
-| DAX (topics 3-6) | New measure / New column formula bar | **DAX editor**: write `Measure name = formula`, the grader builds the visual |
-| Data | Excel / CSV files | The **Data** tab of each problem: a preview of the UrbanCart tables |
+| 1 | View switcher | Move between Report, Table, Model and DAX query view |
+| 2 | Pane buttons | Open the Data, Build and Format panes |
+| 3 | Build pane | Choose the visual type, assign fields to axes and values |
+| 4 | Filters pane | Filter a visual, a page or the whole report |
+| 5 | Insert group | Add visuals and text boxes |
 
-Each problem has two buttons:
+Four commands on the Home tab appear in every project. **Get data** adds a new source. **Transform data** opens Power Query Editor, where you standardise the data. **Refresh** reads the sources again, reruns every Power Query step and updates the model. **Publish** sends the semantic model and the report to the Power BI Service.
 
-- **Run**: runs your work on Test 1's data and shows the result (the table after your Power Query steps, or the visual computed from your DAX measures).
-- **Submit**: grades it on Test 1 and on a **hidden** UrbanCart dataset (other numbers, same structure). The formula must be right: a typed-in number never passes.
+![The Get data menu with common connectors](/pbi/get-data.webp)
 
-What you learn here works as-is when you open Power BI Desktop at work: same Power Query step names, same DAX syntax.
+In Get data, pick the connector that matches the format of the source. A `.csv` file uses *Text/CSV*, an `.xlsx` file uses *Excel workbook*, and data in a database uses that database's own connector, such as *SQL Server*.
 
-> **[Screenshot to add]** A DAX problem on the website: the statement on the left, the DAX editor and the Run result on the right.
+## Choosing a storage mode
 
-## Lesson 1. What is Power BI
+The **storage mode** decides whether data is loaded into the model or stays at the source. With CSV and Excel files, Power BI always loads the data. With a database such as SQL Server, you choose when you connect. Three modes are common:
 
-**BI (Business Intelligence)** turns raw data into information people decide with. Excel can build reports too, but Power BI differs in four ways:
+| Mode | How it works | Good for | Trade-off |
+|---|---|---|---|
+| Import | Data is compressed in memory (VertiPaq engine) | Most management reports | As fresh as the last refresh |
+| DirectQuery | Each interaction queries the source | Very large or near real-time data | Speed depends on the source, some features are limited |
+| Composite | A mix of both | Large facts with small dimensions | A more complex model |
 
-| | Excel | Power BI |
+UrbanCart has a few thousand orders a year and reads its reports in the morning, so Import makes sense. Start with Import in most projects and change it only when you have a clear reason.
+
+## Agree on metric definitions before charts
+
+Before you open Power BI, sit down with the people involved and agree on definitions. For UrbanCart, the core consists of four metrics:
+
+| Metric | Definition | Scope |
 |---|---|---|
-| Volume | About 1 million rows per sheet, slower as files grow | Tens of millions of rows thanks to its compressed engine (VertiPaq) |
-| Several tables | VLOOKUP / XLOOKUP each column across | Tables linked by **relationships**, no copied columns |
-| Updates | Paste new data, fix the formulas | Click **Refresh**: Power Query replays every cleaning step |
-| Sharing | Files sent back and forth | Publish once; viewers filter it on the web or their phone |
+| Total Revenue | Sum of `sales_amount` | Every order status |
+| Revenue | Sum of `sales_amount` | Completed orders only |
+| AOV | Revenue / number of orders | Same set of orders on both sides |
+| Cancellation Rate | Cancelled orders / all orders | By order date |
 
-The Power BI family has three parts:
+The "Scope" column looks simple but prevents a lot of arguments. Suppose 100 orders include 80 completed, 12 cancelled and 8 returned. Cancelled over completed gives 12 / 80 = 15%. Cancelled over all orders gives 12 / 100 = 12%. Both are called "cancellation rate", so you have to state which one you use.
 
-- **Power BI Desktop**: the free Windows app where reports are built (cleaning, model, DAX, visuals). The course exercises reproduce it on the web.
-- **Power BI Service** (app.powerbi.com): publishing, sharing and scheduled refresh. It needs a **work or school email**: Gmail or Outlook.com addresses cannot sign up.
-- **Power BI Mobile**: the phone app to read reports.
+## How exercises work in this course
 
-Analysts use Power BI for KPI dashboards (revenue, orders, conversion), recurring reports that refresh themselves, and quick answers to ad-hoc questions by filtering and drilling down.
+Two quizzes follow each lesson. Every question comes with a Power BI screenshot: study it, choose A, B, C or D, and read the explanation as soon as you submit.
 
-## Lesson 2. The interface
+Practice comes in two forms. In Power Query exercises you pick each transformation step from a list and fill in its settings; the names match *Applied steps*. In DAX exercises you write measures in an editor and the system calculates the visual described in the task. Press **Run** to compare your result with the picture in the task, then press **Submit** once they match. You do not need Power BI Desktop.
 
-The left bar holds three views:
+Grading is based on results, so you are free to write your own way. Your answer also runs on a second dataset that you cannot see, which means a hard-coded number will not pass.
 
-| View | Used to |
-|---|---|
-| **Report view** | Drag visuals, design report pages |
-| **Table view** (formerly Data view) | See each table's data and row count, create calculated columns |
-| **Model view** | See the tables and their relationships |
+> [!TRY]
+>
+> Which layer would you fix in each case?
+>
+> 1. Revenue includes cancelled orders although Finance excludes them.
+> 2. At noon the report still shows yesterday's data.
+> 3. The CEO cannot find the main KPI.
+> 4. 30 orders appear twice.
 
-On the right of the Report view there are three panes:
+> [!ANSWER]
+>
+> 1. The semantic model, because the definition in the measure has to change.
+> 2. Distribution, specifically the refresh schedule.
+> 3. Presentation, meaning the page layout.
+> 4. Preparation, by removing duplicates in Power Query.
 
-- **Data** (formerly Fields): tables, columns and measures. Σ marks a numeric column, the calculator icon a measure.
-- **Visualizations**: pick a chart type, drop columns into its wells (X-axis, Y-axis, Legend, Values...) and format it (paint-brush icon).
-- **Filters**: filters on one visual, one page or the whole report.
+## In short
 
-The **Power Query Editor** is a separate window (Home → **Transform data**) where data is cleaned before it is loaded into the model.
-
-> **[Screenshot to add]** The Report view numbered 1-5: the three views, the Data pane, the Visualizations pane, the Filters pane, the ribbon.
-
-## Lesson 3. The 5-step workflow
-
-Every Power BI report goes through 5 steps, and so does the course:
-
-1. **Get data**: connect the sources (Excel, CSV, databases...). → Topic 2.
-2. **Transform**: clean and shape the data in Power Query. → Topic 2.
-3. **Model**: link tables with relationships, add a date table. → Topic 3.
-4. **Calculate & Visualize**: write DAX measures, build visuals. → Topics 4 and 5.
-5. **Share**: save, export and share the report. → Topic 6.
-
-### Example: the 5 steps on UrbanCart
-
-1. **Get data**: the `orders_raw` table exported from the sales system.
-2. **Transform**: remove duplicate orders, standardize `status` (`completed`, ` Completed ` → `Completed`).
-3. **Model**: link `fact_orders` with `dim_customer`, `dim_product`, `dim_channel`, `dim_date`.
-4. **Calculate & Visualize**: a `Revenue` measure = sales of Completed orders, by month and by category.
-5. **Share**: the Sales Overview page goes to the CEO, who filters it with slicers.
-
-When you click the 2025 column of a chart, the other visuals of the page filter themselves to that year. This **cross-filtering** is what makes a dashboard interactive.
-
-## How the exercises work
-
-- **Power Query problems** (topic 2): build a query with steps; the result is a table, compared with the expected table (row order does not matter).
-- **DAX problems** (topics 3-6): write measures / calculated columns. The statement describes a visual (rows, slicers, values); the grader builds it with your measures and compares it with the answer.
-
-When it is not right yet, the result says where: missing columns, more or fewer rows, or which column has wrong values, with a hint about the usual mistake.
+Numbers usually disagree because definitions do, so settle those first. When something is wrong, trace it back through the layers and fix it where it starts. Shared logic lives in the semantic model, while the report only presents it.

@@ -1,0 +1,36 @@
+slug: sql-021-cohort-retention
+title: Cohort Retention from Raw Orders
+title_vi: Cohort retention từ đơn hàng thô
+type: sql
+difficulty: hard
+tags:
+- marketing
+- cohort
+- retention
+dialect: postgres
+timeout_s: 5
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    order_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

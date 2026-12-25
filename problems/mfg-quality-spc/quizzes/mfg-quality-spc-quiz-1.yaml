@@ -1,0 +1,80 @@
+# problems/mfg-quality-spc/quizzes/mfg-quality-spc-quiz-1.yaml
+slug: mfg-quality-spc-quiz-1
+title: 'Quick check: yield and control'
+title_vi: 'Kiểm tra nhanh: yield và kiểm soát'
+questions:
+- prompt: Three steps have a first-pass yield of 90%, 95% and 98%. What is the RTY?
+  prompt_vi: Ba công đoạn có first-pass yield 90%, 95% và 98%. RTY là bao nhiêu?
+  options:
+  - 90.0%
+  - 98.0%
+  - 83.8%
+  - 94.3%
+  options_vi:
+  - 90,0%
+  - 98,0%
+  - 83,8%
+  - 94,3%
+  answer: 2
+  explanation: 0.90 × 0.95 × 0.98 = 83.8%. The average hides the rework.
+  explanation_vi: 0,90 × 0,95 × 0,98 = 83,8%. Lấy trung bình sẽ che mất phần sửa hàng.
+- prompt: Mean 100, standard deviation 2. Which value lies outside the control limits?
+  prompt_vi: Trung bình 100, độ lệch chuẩn 2. Giá trị nào nằm ngoài giới hạn kiểm soát?
+  options:
+  - '103'
+  - '107'
+  - '105'
+  - '96'
+  options_vi:
+  - '103'
+  - '107'
+  - '105'
+  - '96'
+  answer: 1
+  explanation: The limits are 100 ± 6, so 94 to 106.
+  explanation_vi: Giới hạn là 100 ± 6, tức 94 đến 106.
+- prompt: A value lies inside the limits, a little above the mean. What does the operator do?
+  prompt_vi: Một giá trị nằm trong giới hạn, hơi cao hơn trung bình. Người vận hành làm gì?
+  options:
+  - Nothing, this is normal variation
+  - Lower the setting a little
+  - Stop the line immediately
+  - Delete the measurement
+  options_vi:
+  - Không làm gì, đây là dao động bình thường
+  - Hạ cài đặt xuống một chút
+  - Dừng chuyền ngay lập tức
+  - Xóa kết quả đo
+  answer: 0
+  explanation: Reacting to noise adds variation. Only a signal deserves an adjustment.
+  explanation_vi: Phản ứng với nhiễu chỉ tạo thêm dao động. Chỉ tín hiệu mới cần điều chỉnh.
+- prompt: Where do specification limits come from?
+  prompt_vi: Specification limits đến từ đâu?
+  options:
+  - The mean of the last 20 values
+  - The largest value ever measured
+  - Three times the standard deviation
+  - The requirement of the customer
+  options_vi:
+  - Trung bình của 20 giá trị cuối
+  - Giá trị lớn nhất từng đo
+  - Ba lần độ lệch chuẩn
+  - Yêu cầu của khách hàng
+  answer: 3
+  explanation: Control limits describe what the process does, specification limits what it should do.
+  explanation_vi: Control limits mô tả quy trình đang làm gì, specification limits mô tả nó phải làm gì.
+- prompt: Specification 9.0 to 11.0, mean 10.4, σ 0.2. What is the Cpk?
+  prompt_vi: Yêu cầu kỹ thuật 9,0 đến 11,0, trung bình 10,4, σ 0,2. Cpk là bao nhiêu?
+  options:
+  - '1.67'
+  - '3.00'
+  - '1.00'
+  - '2.33'
+  options_vi:
+  - 1,67
+  - 3,00
+  - 1,00
+  - 2,33
+  answer: 2
+  explanation: 'The nearer side decides: (11.0 − 10.4) / 0.6 = 1.00.'
+  explanation_vi: 'Phía gần hơn quyết định: (11,0 − 10,4) / 0,6 = 1,00.'

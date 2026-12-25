@@ -1,0 +1,100 @@
+# problems/mfg-maintenance-planning/quizzes/mfg-maintenance-planning-quiz-2.yaml
+slug: mfg-maintenance-planning-quiz-2
+title: 'Case: three machines, one maintenance team'
+title_vi: 'Tình huống: ba máy, một đội bảo trì'
+questions:
+- prompt: What is the MTTR of the welder?
+  prompt_vi: MTTR của máy hàn là bao nhiêu?
+  options:
+  - 200 hours
+  - 20 hours
+  - 2 hours
+  - 40 hours
+  options_vi:
+  - 200 giờ
+  - 20 giờ
+  - 2 giờ
+  - 40 giờ
+  answer: 1
+  explanation: 40 hours of repair for 2 failures.
+  explanation_vi: 40 giờ sửa cho 2 lần hỏng.
+  image: /lessons/mfg-maintenance-planning/case-machines.svg
+  image_vi: /lessons/mfg-maintenance-planning/case-machines.vi.svg
+  image_alt: Run time, failures and repair time of three machines
+  image_alt_vi: Thời gian chạy, số lần hỏng và thời gian sửa của ba máy
+- prompt: Which machine fails most often?
+  prompt_vi: Máy nào hỏng thường xuyên nhất?
+  options:
+  - 'Press: every 50 hours'
+  - 'Welder: every 200 hours'
+  - 'Paint: every 100 hours'
+  - All of them equally often
+  options_vi:
+  - 'Máy ép: 50 giờ một lần'
+  - 'Máy hàn: 200 giờ một lần'
+  - 'Máy sơn: 100 giờ một lần'
+  - Cả ba như nhau
+  answer: 0
+  explanation: 400 / 8 = 50 hours.
+  explanation_vi: 400 / 8 = 50 giờ.
+  image: /lessons/mfg-maintenance-planning/case-machines.svg
+  image_vi: /lessons/mfg-maintenance-planning/case-machines.vi.svg
+  image_alt: Run time, failures and repair time of three machines
+  image_alt_vi: Thời gian chạy, số lần hỏng và thời gian sửa của ba máy
+- prompt: Which machine has the lowest technical availability?
+  prompt_vi: Máy nào có availability kỹ thuật thấp nhất?
+  options:
+  - 'Press: 98.0%'
+  - 'Paint: 97.1%'
+  - 'Press: 50.0%'
+  - 'Welder: 90.9%'
+  options_vi:
+  - 'Máy ép: 98,0%'
+  - 'Máy sơn: 97,1%'
+  - 'Máy ép: 50,0%'
+  - 'Máy hàn: 90,9%'
+  answer: 3
+  explanation: 200 / (200 + 20). Few failures, but very long repairs.
+  explanation_vi: 200 / (200 + 20). Ít hỏng nhưng mỗi lần sửa rất lâu.
+  image: /lessons/mfg-maintenance-planning/case-machines.svg
+  image_vi: /lessons/mfg-maintenance-planning/case-machines.vi.svg
+  image_alt: Run time, failures and repair time of three machines
+  image_alt_vi: Thời gian chạy, số lần hỏng và thời gian sửa của ba máy
+- prompt: Which measure fits the welder?
+  prompt_vi: Biện pháp nào phù hợp với máy hàn?
+  options:
+  - Count its oil changes as failures
+  - Buy a second press
+  - Keep the critical spare parts in stock
+  - Clean the machine every hour
+  options_vi:
+  - Tính cả thay dầu là hỏng máy
+  - Mua thêm một máy ép
+  - Trữ sẵn phụ tùng quan trọng
+  - Vệ sinh máy mỗi giờ
+  answer: 2
+  explanation: 20 hours per repair usually means waiting for a part or a specialist.
+  explanation_vi: 20 giờ mỗi lần sửa thường là do chờ phụ tùng hoặc chờ chuyên gia.
+  image: /lessons/mfg-maintenance-planning/case-machines.svg
+  image_vi: /lessons/mfg-maintenance-planning/case-machines.vi.svg
+  image_alt: Run time, failures and repair time of three machines
+  image_alt_vi: Thời gian chạy, số lần hỏng và thời gian sửa của ba máy
+- prompt: The press has short but frequent failures. What do you suggest?
+  prompt_vi: Máy ép hỏng ngắn nhưng thường xuyên. Bạn đề xuất gì?
+  options:
+  - Reduce the customer demand
+  - Find the common cause of the 8 stops
+  - Accept it, availability is 98%
+  - Repair it more slowly
+  options_vi:
+  - Giảm nhu cầu của khách
+  - Tìm nguyên nhân chung của 8 lần dừng
+  - Chấp nhận, vì availability là 98%
+  - Sửa chậm hơn
+  answer: 1
+  explanation: Eight interruptions in 400 hours often share one cause. Each stop also produces start-up scrap.
+  explanation_vi: Tám lần gián đoạn trong 400 giờ thường có chung một nguyên nhân. Mỗi lần dừng còn sinh phế phẩm khi khởi động lại.
+  image: /lessons/mfg-maintenance-planning/case-machines.svg
+  image_vi: /lessons/mfg-maintenance-planning/case-machines.vi.svg
+  image_alt: Run time, failures and repair time of three machines
+  image_alt_vi: Thời gian chạy, số lần hỏng và thời gian sửa của ba máy

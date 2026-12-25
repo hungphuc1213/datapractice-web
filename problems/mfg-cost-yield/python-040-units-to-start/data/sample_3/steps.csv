@@ -1,0 +1,9 @@
+product,step_no,step,started,good
+Frame,3,Paint,885,810
+Fork,3,Paint,473,446
+Frame,2,Weld,573,506
+Fork,1,Cut,680,613
+Basket,2,Weld,689,653
+Frame,1,Cut,555,533
+Fork,2,Weld,492,446
+Basket,1,Cut,757,659

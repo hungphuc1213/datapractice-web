@@ -80,19 +80,19 @@ html.dark body { background-color: #141216; background-image: none; color: #e9e5
 /* Surfaces */
 html.dark .bg-stone-100 { background-color: #1d1a20; }
 html.dark .bg-white { background-color: #1f1c23; }
-html.dark .bg-white\/60 { background-color: rgb(31 28 35 / 0.6); }
-html.dark .bg-white\/90 { background-color: rgb(31 28 35 / 0.92); }
-html.dark .bg-stone-50, html.dark .bg-stone-50\/60, html.dark .bg-stone-50\/70 { background-color: #26222b; }
-html.dark .bg-stone-200 { background-color: #34303a; }
+html.dark .bg-white\/60, html.dark .bg-white\/70 { background-color: rgb(31 28 35 / 0.6); }
+html.dark .bg-white\/90, html.dark .bg-white\/95 { background-color: rgb(31 28 35 / 0.92); }
+html.dark .bg-stone-50, html.dark .bg-stone-50\/60, html.dark .bg-stone-50\/70, html.dark .bg-stone-50\/80 { background-color: #26222b; }
+html.dark .bg-stone-200, html.dark .bg-stone-200\/80 { background-color: #34303a; }
 html.dark .bg-stone-300 { background-color: #45404c; }
 html.dark .bg-stone-400 { background-color: #5d5766; }
-html.dark .bg-brand-50, html.dark .bg-brand-50\/60, html.dark .bg-brand-50\/50 { background-color: rgb(151 76 134 / 0.16); }
-html.dark .bg-brand-100 { background-color: rgb(151 76 134 / 0.28); }
+html.dark .bg-brand-50, html.dark .bg-brand-50\/60, html.dark .bg-brand-50\/40, html.dark .bg-brand-50\/50, html.dark .bg-brand-50\/70, html.dark .bg-brand-50\/80 { background-color: rgb(151 76 134 / 0.16); }
+html.dark .bg-brand-100, html.dark .bg-brand-100\/80 { background-color: rgb(151 76 134 / 0.28); }
 html.dark .bg-brand-200 { background-color: rgb(151 76 134 / 0.4); }
 /* Pastel status tints (badges, alerts, callouts) -> translucent tints on dark */
-html.dark .bg-emerald-50, html.dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.16); }
-html.dark .bg-amber-50, html.dark .bg-amber-50\/70, html.dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.16); }
-html.dark .bg-rose-50, html.dark .bg-rose-100 { background-color: rgb(244 63 94 / 0.16); }
+html.dark .bg-emerald-50, html.dark .bg-emerald-50\/50, html.dark .bg-emerald-50\/70, html.dark .bg-emerald-100 { background-color: rgb(16 185 129 / 0.16); }
+html.dark .bg-amber-50, html.dark .bg-amber-50\/60, html.dark .bg-amber-50\/70, html.dark .bg-amber-100 { background-color: rgb(245 158 11 / 0.16); }
+html.dark .bg-rose-50, html.dark .bg-rose-50\/50, html.dark .bg-rose-100 { background-color: rgb(244 63 94 / 0.16); }
 html.dark .bg-sky-50 { background-color: rgb(14 165 233 / 0.16); }
 html.dark .from-brand-50\/70 { --tw-gradient-from: rgb(151 76 134 / 0.18) var(--tw-gradient-from-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
 html.dark .from-amber-50 { --tw-gradient-from: rgb(245 158 11 / 0.14) var(--tw-gradient-from-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
@@ -113,9 +113,9 @@ html.dark .text-stone-500, html.dark .text-zinc-500 { color: #a39ca9; }
 html.dark .text-stone-400, html.dark .text-zinc-400 { color: #8a8390; }
 html.dark .text-stone-300 { color: #6b6571; }
 html.dark .text-brand-500, html.dark .text-brand-600, html.dark .text-brand-700, html.dark .text-brand-800, html.dark .text-brand-900 { color: #e2a7cf; }
-html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800 { color: #6ee7b7; }
+html.dark .text-emerald-600, html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-emerald-900 { color: #6ee7b7; }
 html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800 { color: #fcd34d; }
-html.dark .text-rose-600, html.dark .text-rose-700, html.dark .text-rose-800 { color: #fda4af; }
+html.dark .text-rose-600, html.dark .text-rose-700, html.dark .text-rose-800, html.dark .text-rose-900 { color: #fda4af; }
 html.dark .text-sky-600 { color: #7dd3fc; }
 html.dark .hover\:text-stone-900:hover, html.dark .hover\:text-stone-800:hover, html.dark .hover\:text-stone-700:hover { color: #ffffff; }
 html.dark .hover\:text-brand-700:hover, html.dark .hover\:text-brand-600:hover, html.dark .hover\:text-brand-800:hover,
@@ -140,6 +140,7 @@ html.dark .ring-brand-100, html.dark .ring-brand-200, html.dark .focus\:ring-bra
 /* Form controls */
 html.dark input, html.dark textarea, html.dark select { color: #e9e5ed; }
 html.dark input::placeholder, html.dark textarea::placeholder { color: #8a8390; }
+html.dark header input:not(:focus)::placeholder { color: rgb(255 255 255 / 0.75); } /* the search box sits on the gradient bar */
 html.dark select option { background-color: #1f1c23; }
 html.dark .scroll-thin { scrollbar-color: #48424f transparent; }
 
@@ -285,3 +286,45 @@ html.dark {
 .univer-host [data-u-comp="rect-popup"] > .univer-w-\[250px\] :is(.univer-cursor-pointer, .univer-overflow-y-auto) {
   pointer-events: auto;
 }
+
+/* ------------------------------------------------------------------ Lessons (2026-12-24)
+   Reading column, quiet callouts (components/lessons/Callout.tsx) and prompt cards (PromptBlock.tsx). */
+.lesson-prose { @apply mx-auto max-w-[740px] text-[16px] leading-[1.8]; }
+.lesson-prose > h2 { @apply mb-3 mt-11 text-[22px] font-bold leading-snug tracking-tight; border-left: 0; padding-left: 0; }
+.lesson-prose > h2:first-child { @apply mt-0; }
+.lesson-prose > h3 { @apply mb-2 mt-7 text-[16.5px] font-bold; }
+.lesson-prose table { @apply text-[14.5px]; }
+.lesson-prose th { @apply text-[13.5px] normal-case tracking-normal; }
+
+.callout { @apply my-6 rounded-xl px-5 py-4; }
+.callout-try { @apply bg-stone-50; box-shadow: inset 3px 0 0 rgb(151 76 134); }
+.callout-warning { @apply bg-amber-50; box-shadow: inset 3px 0 0 rgb(214 158 46); }
+.callout-title { @apply !my-0 text-[15.5px] font-bold text-stone-900; }
+.callout-title + .callout-body { @apply mt-2; }
+.callout-body > :first-child { margin-top: 0; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout-answer { @apply -mt-3 border border-stone-200 py-3; }
+.callout-answer > summary { @apply flex cursor-pointer list-none items-center justify-between text-[14.5px] font-semibold text-brand-700; }
+.callout-answer > summary::-webkit-details-marker { display: none; }
+.callout-answer .callout-body { @apply mt-3 border-t border-stone-100 pt-3; }
+
+.callout-hint { @apply !my-2.5; }
+
+html.dark .callout-try { background-color: #26222b; box-shadow: inset 3px 0 0 #c98ab5; }
+html.dark .callout-warning { background-color: rgb(245 158 11 / 0.13); }
+html.dark .callout-title { color: #f3eff6; }
+html.dark .callout-answer, html.dark .callout-answer .callout-body { border-color: #36313c; }
+html.dark .callout-answer > summary { color: #e2a7cf; }
+
+.prompt-card { @apply my-5 overflow-hidden rounded-xl border border-stone-200; }
+.prompt-head { @apply flex items-center gap-2 border-b border-stone-100 bg-stone-50 px-4 py-2 text-[12.5px] font-semibold text-stone-500; }
+.prompt-bad .prompt-head { color: rgb(190 62 50); }
+.prompt-good .prompt-head { color: rgb(24 120 78); }
+.prompt-text { @apply px-4 py-3.5 text-[14.5px] leading-relaxed text-stone-800; }
+.prompt-key { @apply font-semibold text-stone-900; }
+html.dark .prompt-card, html.dark .prompt-head { border-color: #36313c; }
+html.dark .prompt-head { background-color: #26222b; color: #b5adbd; }
+html.dark .prompt-text { color: #e9e5ed; }
+html.dark .prompt-key { color: #fff; }
+html.dark .prompt-bad .prompt-head { color: rgb(245 150 138); }
+html.dark .prompt-good .prompt-head { color: rgb(120 212 165); }

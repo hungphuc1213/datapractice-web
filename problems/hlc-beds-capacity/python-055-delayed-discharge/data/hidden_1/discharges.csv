@@ -1,0 +1,74 @@
+stay_id,ward,ready_on,left_on,reason
+27,Surgery,2026-06-21,2026-06-21,
+24,Surgery,2026-06-17,2026-06-17,
+9,Surgery,2026-06-13,2026-06-13,
+52,Internal,2026-06-26,2026-06-26,
+57,Orthopedics,2026-06-01,2026-06-01,
+29,Orthopedics,2026-06-04,2026-06-04,
+12,Orthopedics,2026-06-02,2026-06-13,Nursing home place
+66,Orthopedics,2026-06-14,2026-06-14,
+51,Internal,2026-06-22,2026-06-23,Transport
+15,Internal,2026-06-18,2026-06-18,
+49,Surgery,2026-06-12,2026-06-24,Nursing home place
+55,Internal,2026-06-17,2026-06-17,
+61,Surgery,2026-06-03,2026-06-03,
+60,Surgery,2026-06-20,2026-06-20,
+8,Surgery,2026-06-04,2026-06-08,Waiting for papers
+32,Surgery,2026-06-25,2026-07-07,Nursing home place
+7,Internal,2026-06-14,2026-06-14,
+39,Orthopedics,2026-06-26,2026-06-26,
+30,Orthopedics,2026-06-02,2026-06-03,Family not ready
+35,Internal,2026-06-07,2026-06-07,
+67,Surgery,2026-06-26,2026-06-28,Waiting for papers
+33,Surgery,2026-06-05,2026-06-06,Transport
+34,Orthopedics,2026-06-20,2026-07-01,Nursing home place
+16,Orthopedics,2026-06-15,2026-06-15,
+47,Orthopedics,2026-06-01,2026-06-13,Nursing home place
+62,Internal,2026-06-17,2026-06-17,
+46,Surgery,2026-06-16,2026-06-16,
+14,Surgery,2026-06-21,2026-06-23,Transport
+36,Orthopedics,2026-06-12,2026-06-12,
+21,Surgery,2026-06-08,2026-06-13,Transport
+56,Surgery,2026-06-17,2026-06-20,Transport
+64,Surgery,2026-06-10,2026-06-11,Waiting for papers
+18,Orthopedics,2026-06-25,2026-06-25,
+26,Orthopedics,2026-06-15,2026-06-15,
+22,Surgery,2026-06-14,2026-06-14,
+72,Internal,2026-06-18,2026-06-21,Nursing home place
+42,Surgery,2026-06-09,2026-06-09,
+45,Surgery,2026-06-23,2026-06-26,Transport
+44,Internal,2026-06-08,2026-06-08,
+70,Orthopedics,2026-06-08,2026-06-08,
+20,Orthopedics,2026-06-01,2026-06-01,
+73,Internal,2026-06-06,2026-06-06,
+19,Surgery,2026-06-04,2026-06-04,
+3,Surgery,2026-06-17,2026-06-17,
+54,Internal,2026-06-07,2026-06-16,Nursing home place
+17,Internal,2026-06-05,2026-06-05,
+4,Internal,2026-06-26,2026-06-26,
+10,Internal,2026-06-08,2026-06-10,Family not ready
+41,Surgery,2026-06-26,2026-06-29,Waiting for papers
+23,Orthopedics,2026-06-08,2026-06-10,Family not ready
+13,Internal,2026-06-19,2026-06-19,
+43,Internal,2026-06-04,2026-06-04,
+37,Surgery,2026-06-08,2026-06-08,
+38,Internal,2026-06-14,2026-06-20,Nursing home place
+69,Surgery,2026-06-09,2026-06-09,
+28,Internal,2026-06-13,2026-06-15,Transport
+5,Internal,2026-06-14,2026-06-16,Waiting for papers
+59,Orthopedics,2026-06-17,2026-06-17,
+6,Surgery,2026-06-13,2026-06-13,
+2,Surgery,2026-06-24,2026-06-24,
+50,Surgery,2026-06-23,2026-06-23,
+53,Surgery,2026-06-14,2026-06-14,
+1,Surgery,2026-06-24,2026-06-24,
+65,Internal,2026-06-05,2026-06-06,Transport
+48,Surgery,2026-06-10,2026-06-20,Nursing home place
+63,Internal,2026-06-18,2026-06-18,
+40,Orthopedics,2026-06-11,2026-06-11,
+71,Surgery,2026-06-18,2026-06-20,Waiting for papers
+58,Internal,2026-06-20,2026-06-20,
+25,Internal,2026-06-25,2026-06-25,
+31,Surgery,2026-06-06,2026-06-07,Family not ready
+11,Surgery,2026-06-14,2026-06-17,Family not ready
+68,Internal,2026-06-13,2026-06-23,Nursing home place

@@ -83,6 +83,9 @@ const EN: Table = {
     sql: "Column `{col}` has values of a different type than expected. Check casts (::date, ::numeric, ::text).",
     python: "Column `{col}` has values of a different type than expected. Check astype(...), pd.to_datetime and dt.strftime.",
   },
+  draft_same: {
+    sql: "Your result is still identical to the AI draft, so its main mistake is not fixed yet. Compare each column with the example output: the column that differs shows which line of the query to read again.",
+  },
   values: { sql: "Some values differ from the expected output. Compare your output with the example row by row." },
 };
 
@@ -161,6 +164,9 @@ const VI: Table = {
   column_other: {
     sql: "Cột `{col}` có kiểu dữ liệu khác mong đợi. Kiểm tra phép ép kiểu (::date, ::numeric, ::text).",
     python: "Cột `{col}` có kiểu dữ liệu khác mong đợi. Kiểm tra astype(...), pd.to_datetime và dt.strftime.",
+  },
+  draft_same: {
+    sql: "Kết quả vẫn giống hệt bản nháp của AI, tức là lỗi chính chưa được sửa. Hãy so từng cột với kết quả mẫu: cột nào lệch thì đọc lại dòng code tính ra cột đó.",
   },
   values: { sql: "Một số giá trị khác kết quả mong đợi. So sánh kết quả của bạn với ví dụ từng dòng một." },
 };

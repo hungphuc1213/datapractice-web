@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "defect",
+    "B1": "cumulative_share",
+    "C1": "priority",
+    "D1": "cost",
+    "E1": "cost_rank"
+  },
+  "editable": [
+    "A2:E8"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

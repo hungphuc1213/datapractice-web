@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronRight, Link2, UserPlus } from "lucide-react";
 import { useGate } from "@/components/AccessGate";
 import { useEnrollments } from "@/lib/useEnrollments";
@@ -44,7 +44,12 @@ export function CourseHero({
   const text = courseText(t, COURSE[courseKey]);
   const meta = COURSE_META[courseKey];
   usePageTitle(text.title);
-  const user = useUser();
+  // The server renders the signed-out hero. The session can be known before this Suspense boundary hydrates, so wait
+  // for the first effect: otherwise React reports a mismatch and builds the whole page again.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const session = useUser();
+  const user = mounted ? session : null;
   const openGate = useGate();
   const enrollments = useEnrollments();
   const enrolled = enrollments.isEnrolled(courseKey);

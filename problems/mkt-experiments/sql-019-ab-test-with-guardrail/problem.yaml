@@ -1,0 +1,41 @@
+slug: sql-019-ab-test-with-guardrail
+title: A/B Test Result with a Guardrail
+title_vi: Kết quả A/B test kèm guardrail
+type: sql
+difficulty: medium
+tags:
+- marketing
+- ab-test
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  visitors:
+    visitor_id: INTEGER
+    experiment: TEXT
+    variant: TEXT
+  orders:
+    order_id: INTEGER
+    visitor_id: INTEGER
+    amount: INTEGER
+    refunded: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,80 @@
+# problems/ai-workflow/quizzes/ai-workflow-quiz-2.yaml
+slug: ai-workflow-quiz-2
+title: Measuring value
+title_vi: Đo giá trị thực
+questions:
+- prompt: 'A task took 60 minutes. With AI: 10 minutes to write, 15 to review, 5 to fix. How much time is really saved?'
+  prompt_vi: 'Một việc trước đây mất 60 phút. Với AI: 10 phút viết, 15 phút kiểm tra, 5 phút sửa. Thực tế tiết kiệm bao nhiêu?'
+  options:
+  - 60 minutes
+  - 45 minutes
+  - 30 minutes
+  - 50 minutes
+  options_vi:
+  - 60 phút
+  - 45 phút
+  - 30 phút
+  - 50 phút
+  answer: 2
+  explanation: 60 − (10 + 15 + 5) = 30. Review and rework are part of the cost.
+  explanation_vi: 60 − (10 + 15 + 5) = 30. Thời gian kiểm tra và sửa lại cũng là chi phí.
+- prompt: The team reports “1,200 prompts this month” as a success. What kind of metric is it?
+  prompt_vi: Team báo cáo thành công với “1.200 prompt trong tháng”. Đây là loại metric nào?
+  options:
+  - A financial result
+  - A vanity metric
+  - A North Star Metric
+  - A guardrail metric
+  options_vi:
+  - Kết quả tài chính
+  - Vanity metric
+  - North Star Metric
+  - Guardrail metric
+  answer: 1
+  explanation: Usage does not show value. Measure hours saved, error rate and decisions improved.
+  explanation_vi: Mức sử dụng không cho thấy giá trị. Hãy đo số giờ tiết kiệm, tỷ lệ lỗi và quyết định được cải thiện.
+- prompt: Which guardrail metric fits an AI-assisted reporting workflow?
+  prompt_vi: Guardrail metric nào phù hợp với workflow làm báo cáo có AI hỗ trợ?
+  options:
+  - Errors found after publication
+  - Number of licences bought this year
+  - Length of the prompts
+  - Number of AI tools
+  options_vi:
+  - Số lỗi phát hiện sau khi công bố
+  - Số bản quyền công cụ đã mua trong năm nay
+  - Độ dài của prompt
+  - Số công cụ AI
+  answer: 0
+  explanation: Speed must not come at the price of quality.
+  explanation_vi: Không được đánh đổi chất lượng để lấy tốc độ.
+- prompt: In SQL, `60 - 20 - rework_min` is computed where `rework_min` is NULL. What is the result?
+  prompt_vi: Trong SQL, tính `60 - 20 - rework_min` khi `rework_min` là NULL. Kết quả là gì?
+  options:
+  - '40'
+  - '0'
+  - An error
+  - 'NULL'
+  options_vi:
+  - '40'
+  - '0'
+  - Báo lỗi
+  - 'NULL'
+  answer: 3
+  explanation: NULL spreads through arithmetic, and SUM then skips the row. Use COALESCE(rework_min, 0).
+  explanation_vi: NULL lan qua phép tính, sau đó SUM bỏ qua dòng này. Hãy dùng COALESCE(rework_min, 0).
+- prompt: The assistant saves time on SQL drafts but loses time on data cleaning. What do you recommend?
+  prompt_vi: Trợ lý tiết kiệm thời gian khi viết nháp SQL nhưng làm mất thêm thời gian khi làm sạch dữ liệu. Bạn đề xuất gì?
+  options:
+  - Use it everywhere for fairness
+  - Average both results and report one number for the whole team
+  - Keep it for SQL, stop or redesign the cleaning use
+  - Stop using AI everywhere
+  options_vi:
+  - Dùng ở mọi nơi cho công bằng
+  - Lấy trung bình hai kết quả rồi báo cáo một con số chung
+  - Giữ cho SQL, dừng hoặc thiết kế lại phần làm sạch
+  - Dừng dùng AI ở mọi nơi
+  answer: 2
+  explanation: Decide per use case. An overall average hides where value is created and lost.
+  explanation_vi: Hãy quyết định theo từng trường hợp sử dụng. Con số trung bình che mất nơi tạo ra và nơi làm mất giá trị.

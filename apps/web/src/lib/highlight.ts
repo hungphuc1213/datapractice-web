@@ -67,6 +67,16 @@ function rulesFor(lang: string): Rule[] | null {
         ],
         [/^(?:==|!=|<=|>=|\*\*|\/\/|[=<>+\-*/%&|~])/, "operator"],
       ];
+    case "dax":
+      return [
+        [/^(?:--|\/\/)[^\n]*/, "comment"],
+        [/^"(?:[^"]|"")*"/, "string"],
+        [/^(?:'[^']+'|[A-Za-z_]\w*)?\[[^\]]+\]/, "type"], // table[column] or [Measure]
+        [/^\d+(?:\.\d+)?/, "number"],
+        [/^(?:VAR|RETURN|IN|NOT)\b/, "keyword"],
+        [/^[A-Za-z_][A-Za-z0-9_.]*/, (_m, next) => (/^\s*\(/.test(next) ? "function" : "plain")],
+        [/^(?:<=|>=|<>|&&|\|\||[=<>+\-*/&])/, "operator"],
+      ];
     case "bash":
     case "sh":
     case "shell":

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "position",
+    "B1": "status",
+    "C1": "days_open",
+    "D1": "time_to_hire",
+    "E1": "over_target"
+  },
+  "editable": [
+    "A2:E9"
+  ]
+}

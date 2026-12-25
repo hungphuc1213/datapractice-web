@@ -1,0 +1,29 @@
+slug: python-013-days-past-due
+title: "Computing Days Past Due"
+title_vi: "Tính số ngày quá hạn (DPD)"
+type: python
+difficulty: hard
+tags: [dpd, allocation, cumsum]
+timeout_s: 10
+tables:
+  schedule:
+    loan_id: INTEGER
+    instalment_no: INTEGER
+    due_date: DATE
+    amount_due: INTEGER
+  payments:
+    loan_id: INTEGER
+    paid_date: DATE
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

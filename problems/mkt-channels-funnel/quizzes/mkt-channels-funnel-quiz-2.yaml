@@ -1,0 +1,100 @@
+# problems/mkt-channels-funnel/quizzes/mkt-channels-funnel-quiz-2.yaml
+slug: mkt-channels-funnel-quiz-2
+title: 'Case: three campaigns, one budget'
+title_vi: 'Tình huống: ba chiến dịch, một ngân sách'
+questions:
+- prompt: Which campaign has the cheapest click?
+  prompt_vi: Chiến dịch nào có click rẻ nhất?
+  options:
+  - 'Influencer: 2,500 VND'
+  - 'Search: 4,000 VND'
+  - 'Video: 1,000 VND'
+  - 'Search: 1,000 VND'
+  options_vi:
+  - 'Influencer: 2.500 đồng'
+  - 'Search: 4.000 đồng'
+  - 'Video: 1.000 đồng'
+  - 'Search: 1.000 đồng'
+  answer: 2
+  explanation: 60 million / 60,000 = 1,000 VND. Search costs 4,000 per click and is still the best campaign in the end.
+  explanation_vi: 60 triệu / 60.000 = 1.000 đồng. Search tốn 4.000 mỗi click nhưng cuối cùng vẫn là chiến dịch tốt nhất.
+  image: /lessons/mkt-channels-funnel/case-campaigns.svg
+  image_vi: /lessons/mkt-channels-funnel/case-campaigns.vi.svg
+  image_alt: Campaign report with spend, clicks, orders and revenue
+  image_alt_vi: Báo cáo chiến dịch gồm chi phí, click, số đơn và doanh thu
+- prompt: What is the conversion rate of Search?
+  prompt_vi: Conversion rate của Search là bao nhiêu?
+  options:
+  - 40%
+  - 4.0%
+  - 0.5%
+  - 1.0%
+  options_vi:
+  - 40%
+  - 4,0%
+  - 0,5%
+  - 1,0%
+  answer: 1
+  explanation: 400 orders / 10,000 clicks. People who search already know what they want.
+  explanation_vi: 400 đơn / 10.000 click. Người chủ động tìm kiếm đã biết mình muốn gì.
+  image: /lessons/mkt-channels-funnel/case-campaigns.svg
+  image_vi: /lessons/mkt-channels-funnel/case-campaigns.vi.svg
+  image_alt: Campaign report with spend, clicks, orders and revenue
+  image_alt_vi: Báo cáo chiến dịch gồm chi phí, click, số đơn và doanh thu
+- prompt: The margin before advertising is 30%. Which campaigns earn money?
+  prompt_vi: Biên lãi trước quảng cáo là 30%. Chiến dịch nào có lãi?
+  options:
+  - Only Search
+  - Search and Influencer
+  - All three campaigns
+  - Only Video
+  options_vi:
+  - Chỉ Search
+  - Search và Influencer
+  - Cả ba chiến dịch
+  - Chỉ Video
+  answer: 0
+  explanation: The break-even ROAS is 3.33. Search has 4.0, Influencer 2.2, Video 2.0.
+  explanation_vi: ROAS hòa vốn là 3,33. Search đạt 4,0, Influencer 2,2, Video 2,0.
+  image: /lessons/mkt-channels-funnel/case-campaigns.svg
+  image_vi: /lessons/mkt-channels-funnel/case-campaigns.vi.svg
+  image_alt: Campaign report with spend, clicks, orders and revenue
+  image_alt_vi: Báo cáo chiến dịch gồm chi phí, click, số đơn và doanh thu
+- prompt: How much does Video earn or lose after advertising?
+  prompt_vi: Video lãi hay lỗ bao nhiêu sau quảng cáo?
+  options:
+  - A profit of 60 million
+  - A profit of 36 million
+  - A loss of 60 million
+  - A loss of 24 million
+  options_vi:
+  - Lãi 60 triệu
+  - Lãi 36 triệu
+  - Lỗ 60 triệu
+  - Lỗ 24 triệu
+  answer: 3
+  explanation: 120 × 30% − 60 = −24 million. Revenue minus spend (+60) forgets the cost of the products.
+  explanation_vi: 120 × 30% − 60 = −24 triệu. Lấy doanh thu trừ chi phí (+60) là quên mất giá vốn sản phẩm.
+  image: /lessons/mkt-channels-funnel/case-campaigns.svg
+  image_vi: /lessons/mkt-channels-funnel/case-campaigns.vi.svg
+  image_alt: Campaign report with spend, clicks, orders and revenue
+  image_alt_vi: Báo cáo chiến dịch gồm chi phí, click, số đơn và doanh thu
+- prompt: Before stopping Video, which question is the most useful?
+  prompt_vi: Trước khi dừng Video, câu hỏi nào hữu ích nhất?
+  options:
+  - How many followers does the brand have?
+  - Is the budget a round number?
+  - Do its viewers buy later through Search?
+  - Does the video have a good soundtrack?
+  options_vi:
+  - Thương hiệu có bao nhiêu người theo dõi?
+  - Ngân sách có phải số tròn không?
+  - Người xem video sau đó có mua qua Search không?
+  - Video có nhạc nền hay không?
+  answer: 2
+  explanation: Search may collect sales that Video prepared. A test with a region without the video would show it.
+  explanation_vi: Search có thể đang hưởng những đơn mà Video đã chuẩn bị. Thử tắt video ở một khu vực sẽ cho thấy điều đó.
+  image: /lessons/mkt-channels-funnel/case-campaigns.svg
+  image_vi: /lessons/mkt-channels-funnel/case-campaigns.vi.svg
+  image_alt: Campaign report with spend, clicks, orders and revenue
+  image_alt_vi: Báo cáo chiến dịch gồm chi phí, click, số đơn và doanh thu

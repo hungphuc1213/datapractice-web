@@ -74,7 +74,7 @@ def test_completed_course_issues_once_with_the_completion_date_and_verifies(clie
     assert first.status_code == 200, first.text
     cert = first.json()
     assert cert["id"].startswith("LY-") and len(cert["id"]) == 11
-    assert cert["kind"] == "course" and cert["title"] == "SQL for Data Analysis"
+    assert cert["kind"] == "course" and cert["title"] == "SQL Fundamentals"
     assert cert["issued_at"].startswith("2026-11-30") and cert["holder"] == "Student"
     assert client.post("/api/certificates/course/sql").json()["id"] == cert["id"]  # idempotent
     assert [c["id"] for c in client.get("/api/certificates").json()] == [cert["id"]]

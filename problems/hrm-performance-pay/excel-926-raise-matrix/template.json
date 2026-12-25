@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "employee_id",
+    "B1": "compa_ratio",
+    "C1": "raise_pct",
+    "D1": "new_salary"
+  },
+  "editable": [
+    "A2:D10"
+  ],
+  "columns": {
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "D": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

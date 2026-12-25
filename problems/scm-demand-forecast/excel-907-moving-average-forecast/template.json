@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "forecast",
+    "C1": "error",
+    "D1": "abs_pct_error"
+  },
+  "editable": [
+    "A2:D10"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "number",
+      "decimals": 1
+    },
+    "C": {
+      "format": "number",
+      "decimals": 1
+    },
+    "D": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

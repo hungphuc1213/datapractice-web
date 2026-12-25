@@ -1,10 +1,12 @@
-# Danh sách đơn bị hủy
+# Lọc đơn hủy cho chiến dịch win-back
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Bộ phận chăm sóc khách hàng gọi lại cho mọi khách có đơn bị hủy. `orders_raw` có đơn bị lặp, và `status` được gõ nhiều kiểu (`cancelled`, ` Cancelled`, `CANCELLED`...).
+Customer Success chạy chiến dịch win-back cho khách có đơn bị hủy. Danh sách phải đầy đủ: `orders_raw` có dòng trùng, và `status` được gõ nhiều kiểu (`cancelled`, ` Cancelled`, `CANCELLED`...).
+
+![Cột status khi chưa làm sạch: một trạng thái có nhiều cách viết.](/pbi/pq-status.webp)
 
 ## Yêu cầu
 

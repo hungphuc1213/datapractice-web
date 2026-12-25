@@ -1,0 +1,18 @@
+# Expected verdict: WA
+# Bug: Ignores the parallel workplaces and blames the wrong station
+# Bug (vi): Bỏ qua vị trí song song nên đổ lỗi nhầm trạm
+import numpy as np
+import pandas as pd
+
+
+def solve(stations, demand):
+    s = stations.copy()
+    s["effective"] = s["cycle_s"] * 1.0
+    b = s.sort_values(["effective", "station"], ascending=[False, True]).drop_duplicates("line").set_index("line")
+    d = demand.set_index("line")
+    sec = d["available_min"] * 60
+    d["takt_s"] = (sec / d["units_per_day"]).round(1)
+    d["bottleneck"] = b["station"]
+    d["capacity"] = np.floor((sec / b["effective"]).round(6)).astype(int)
+    d["missing_units"] = (d["units_per_day"] - d["capacity"]).clip(lower=0)
+    return d.reset_index().sort_values("line")[["line", "takt_s", "bottleneck", "capacity", "missing_units"]]

@@ -1,0 +1,80 @@
+# problems/ecm-returns-sellers/quizzes/ecm-returns-sellers-quiz-1.yaml
+slug: ecm-returns-sellers-quiz-1
+title: 'Quick check: fair return rates'
+title_vi: 'Kiểm tra nhanh: tỷ lệ hoàn trả công bằng'
+questions:
+- prompt: Customers have 30 days to return. Today is 30 June. Which delivery month is the latest one you can judge?
+  prompt_vi: Khách có 30 ngày để trả hàng. Hôm nay là 30/6. Tháng giao gần nhất có thể đánh giá là tháng nào?
+  options:
+  - May
+  - June
+  - July
+  - None
+  options_vi:
+  - Tháng 5
+  - Tháng 6
+  - Tháng 7
+  - Không tháng nào
+  answer: 0
+  explanation: The last May delivery (31 May) reaches 30 days on 30 June. June deliveries are still open.
+  explanation_vi: Đơn giao cuối tháng 5 (31/5) đủ 30 ngày vào 30/6. Đơn giao tháng 6 vẫn còn hạn trả.
+- prompt: Which denominator suits the order return rate?
+  prompt_vi: Mẫu số nào phù hợp cho tỷ lệ đơn bị trả?
+  options:
+  - All orders placed
+  - All visitors
+  - Returned orders
+  - Delivered orders
+  options_vi:
+  - Mọi đơn đã đặt
+  - Mọi khách truy cập
+  - Đơn bị trả
+  - Đơn đã giao
+  answer: 3
+  explanation: Only a delivered order can be returned.
+  explanation_vi: Chỉ đơn đã giao mới có thể bị trả.
+- prompt: A seller has 12 orders and 1 late shipment. What is the best reaction?
+  prompt_vi: Một seller có 12 đơn và 1 đơn gửi trễ. Phản ứng nào hợp lý nhất?
+  options:
+  - Ignore late shipments forever
+  - Compare with the seller's rating only
+  - Wait for a minimum volume before scoring
+  - Suspend the seller, 8.3% is above the limit
+  options_vi:
+  - Bỏ qua mọi đơn trễ mãi mãi
+  - Chỉ so với điểm rating
+  - Chờ đủ số đơn tối thiểu rồi mới chấm điểm
+  - Khóa seller ngay vì 8,3% đã vượt ngưỡng cho phép
+  answer: 2
+  explanation: One order moves the rate by 8 points. The number is too small to describe a habit.
+  explanation_vi: Một đơn đã làm tỷ lệ thay đổi 8 điểm. Con số quá nhỏ để nói lên thói quen.
+- prompt: 'The rule says: "late rate above 5% is a breach". A seller has exactly 5%. What is correct?'
+  prompt_vi: 'Quy tắc ghi: "late rate trên 5% là vi phạm". Seller có đúng 5%. Kết luận nào đúng?'
+  options:
+  - The rule cannot be applied
+  - No breach
+  - Breach
+  - Half a breach
+  options_vi:
+  - Không áp dụng được quy tắc
+  - Không vi phạm
+  - Vi phạm
+  - Vi phạm một nửa
+  answer: 1
+  explanation: '"Above" means strictly greater, so use > and not >=.'
+  explanation_vi: '"Trên" nghĩa là lớn hơn hẳn, nên dùng > chứ không dùng >=.'
+- prompt: Late rate = late orders / which orders?
+  prompt_vi: Late rate = số đơn trễ / nhóm đơn nào?
+  options:
+  - Orders really shipped
+  - All orders, cancelled included
+  - Orders with a review
+  - Orders of last year
+  options_vi:
+  - Đơn thật sự đã gửi
+  - Mọi đơn, kể cả đơn hủy
+  - Đơn có đánh giá
+  - Đơn của năm trước
+  answer: 0
+  explanation: A cancelled order never left, so it cannot be late.
+  explanation_vi: Đơn đã hủy chưa từng được gửi nên không thể trễ.

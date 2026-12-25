@@ -1,19 +1,22 @@
-# Tỷ trọng doanh thu theo category
+# Tính contribution theo category
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Hội đồng quản trị hỏi mỗi category chiếm bao nhiêu phần trăm doanh thu đơn hoàn tất.
+Hội đồng quản trị rà soát danh mục sản phẩm và muốn biết mỗi category đóng góp bao nhiêu vào doanh thu ghi nhận.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-122.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`, `Revenue` (Completed).
-- Định nghĩa `Revenue % of Total = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `Revenue % of Total`: `Revenue` của dòng chia cho `Revenue` của **mọi sản phẩm**.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_product[category]` |
 | Giá trị (measure cần định nghĩa) | `Revenue % of Total` |

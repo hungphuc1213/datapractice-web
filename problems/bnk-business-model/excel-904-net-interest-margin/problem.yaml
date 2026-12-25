@@ -1,0 +1,46 @@
+slug: excel-904-net-interest-margin
+title: Net Interest Margin
+title_vi: Net interest margin (NIM)
+type: excel
+difficulty: medium
+tags:
+- banking
+- nim
+- sumifs
+timeout_s: 10
+tables:
+  book:
+    item: TEXT
+    kind: TEXT
+    avg_balance: INTEGER
+    interest: NUMERIC(10,2)
+  settings:
+    months: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUMIFS
+  target_cells:
+  - A1:D2
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - adds_interest_paid
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - not_annualised
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - all_assets

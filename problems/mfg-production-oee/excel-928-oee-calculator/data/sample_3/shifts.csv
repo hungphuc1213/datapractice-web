@@ -1,0 +1,7 @@
+shift,shift_min,break_min,downtime_min,ideal_cycle_min,total_units,scrap_units
+S1,480,30,23,2,192,21
+S2,300,45,76,0.5,275,24
+S3,480,30,63,2,160,10
+S4,300,30,32,1,191,19
+S5,480,30,88,2,164,4
+S6,480,45,47,1,349,18

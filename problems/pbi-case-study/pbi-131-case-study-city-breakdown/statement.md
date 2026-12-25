@@ -1,19 +1,21 @@
-# Case Study 3: Revenue by City
+# Capstone 3: Revenue Contribution by City
 
-> Course: **Power BI Fundamentals** · Topic: **Share & Case Study** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **Deployment, Governance & Capstone** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-The bottom of the page breaks the 2025 Revenue down by city, with each city's share.
+The bottom tier shows where revenue is concentrated, so that the CEO can decide which markets receive budget first.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-131.webp)
 
 ## Requirements
 
-- Define `Revenue` (Completed).
-- Define `City % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[city] ) ) )`.
+- `Revenue`: `sales_amount` of Completed orders.
+- `City %`: the city's share of `Revenue` across all cities, within 2025.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_customer[city]` |
 | Values (measures to define) | `Revenue`, `City %` |

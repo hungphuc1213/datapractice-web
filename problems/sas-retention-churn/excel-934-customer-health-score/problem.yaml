@@ -1,0 +1,50 @@
+slug: excel-934-customer-health-score
+title: Customer Health Score
+title_vi: Điểm sức khỏe khách hàng
+type: excel
+difficulty: medium
+tags:
+- saas
+- churn
+- score
+timeout_s: 10
+tables:
+  accounts:
+    account: TEXT
+    usage: INTEGER
+    support: INTEGER
+    payment: INTEGER
+    mrr: INTEGER
+  weights:
+    usage_w: NUMERIC(8,4)
+    support_w: NUMERIC(8,4)
+    payment_w: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUMPRODUCT
+  - IF
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - plain_average
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - relative_weights
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - level_from_usage

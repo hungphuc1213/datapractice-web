@@ -1,0 +1,37 @@
+slug: sql-995-roll-rate
+title: Roll Rate Between Buckets
+title_vi: Roll rate giữa các nhóm nợ
+type: sql
+difficulty: hard
+tags:
+- banking
+- roll-rate
+- window-function
+dialect: postgres
+timeout_s: 5
+tables:
+  loan_status:
+    loan_id: INTEGER
+    month_end: DATE
+    dpd: INTEGER
+    outstanding: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

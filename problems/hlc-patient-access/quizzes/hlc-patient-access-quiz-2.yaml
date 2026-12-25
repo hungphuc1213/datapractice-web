@@ -1,0 +1,100 @@
+# problems/hlc-patient-access/quizzes/hlc-patient-access-quiz-2.yaml
+slug: hlc-patient-access-quiz-2
+title: 'Case: three clinics'
+title_vi: 'Tình huống: ba phòng khám'
+questions:
+- prompt: What is the no-show rate of the eye clinic?
+  prompt_vi: No-show rate của phòng khám Mắt là bao nhiêu?
+  options:
+  - 18%
+  - 9%
+  - 20%
+  - 27%
+  options_vi:
+  - 18%
+  - 9%
+  - 20%
+  - 27%
+  answer: 2
+  explanation: 44 − 4 = 40 expected, 8 missing.
+  explanation_vi: 44 − 4 = 40 người được chờ đón, thiếu 8 người.
+  image: /lessons/hlc-patient-access/case-clinics.svg
+  image_vi: /lessons/hlc-patient-access/case-clinics.vi.svg
+  image_alt: Appointments of three clinics on an average day
+  image_alt_vi: Lịch hẹn của ba phòng khám trong một ngày trung bình
+- prompt: Which clinic has the highest no-show rate?
+  prompt_vi: Phòng khám nào có no-show rate cao nhất?
+  options:
+  - Cardiology, 10%
+  - Dermatology, 30%
+  - Dermatology, 42%
+  - Eye clinic, 20%
+  options_vi:
+  - Tim mạch, 10%
+  - Da liễu, 30%
+  - Da liễu, 42%
+  - Mắt, 20%
+  answer: 1
+  explanation: 50 expected, 15 did not come. The 42% wrongly includes the cancelled appointments.
+  explanation_vi: 50 người được chờ đón, 15 người không đến. Con số 42% tính nhầm cả lịch đã hủy.
+  image: /lessons/hlc-patient-access/case-clinics.svg
+  image_vi: /lessons/hlc-patient-access/case-clinics.vi.svg
+  image_alt: Appointments of three clinics on an average day
+  image_alt_vi: Lịch hẹn của ba phòng khám trong một ngày trung bình
+- prompt: The eye clinic keeps its rate. How many bookings (after cancellations) fill its 40 slots?
+  prompt_vi: Phòng khám Mắt giữ nguyên tỷ lệ này. Cần bao nhiêu lịch (sau khi trừ lịch hủy) để lấp 40 khung giờ?
+  options:
+  - '50'
+  - '48'
+  - '44'
+  - '60'
+  options_vi:
+  - '50'
+  - '48'
+  - '44'
+  - '60'
+  answer: 0
+  explanation: 40 / (1 − 20%) = 50. With 48, only 38 come.
+  explanation_vi: 40 / (1 − 20%) = 50. Với 48 lịch chỉ có khoảng 38 người đến.
+  image: /lessons/hlc-patient-access/case-clinics.svg
+  image_vi: /lessons/hlc-patient-access/case-clinics.vi.svg
+  image_alt: Appointments of three clinics on an average day
+  image_alt_vi: Lịch hẹn của ba phòng khám trong một ngày trung bình
+- prompt: How many slots stay empty in dermatology on an average day?
+  prompt_vi: Trung bình mỗi ngày khoa Da liễu có bao nhiêu khung giờ trống?
+  options:
+  - '10'
+  - '25'
+  - '5'
+  - '15'
+  options_vi:
+  - '10'
+  - '25'
+  - '5'
+  - '15'
+  answer: 3
+  explanation: 50 slots, 35 patients. The 10 cancelled appointments were already replaced by the 60 bookings.
+  explanation_vi: 50 khung giờ, 35 bệnh nhân. 10 lịch hủy đã được bù nhờ nhận 60 lịch.
+  image: /lessons/hlc-patient-access/case-clinics.svg
+  image_vi: /lessons/hlc-patient-access/case-clinics.vi.svg
+  image_alt: Appointments of three clinics on an average day
+  image_alt_vi: Lịch hẹn của ba phòng khám trong một ngày trung bình
+- prompt: Before overbooking dermatology, what do you try first?
+  prompt_vi: Trước khi nhận hẹn dư ở khoa Da liễu, bạn thử gì trước?
+  options:
+  - Raising the fee for all patients
+  - Removing the cancel option
+  - Reminders and shorter booking times
+  - Closing the clinic on Mondays
+  options_vi:
+  - Tăng phí cho mọi bệnh nhân
+  - Bỏ chức năng hủy lịch
+  - Nhắc hẹn và rút ngắn thời gian đặt trước
+  - Đóng phòng khám vào thứ Hai
+  answer: 2
+  explanation: First reduce the cause. Overbooking accepts the no-shows and creates crowded days.
+  explanation_vi: Trước hết hãy giảm nguyên nhân. Nhận hẹn dư là chấp nhận việc vắng hẹn và có thể gây những ngày quá đông.
+  image: /lessons/hlc-patient-access/case-clinics.svg
+  image_vi: /lessons/hlc-patient-access/case-clinics.vi.svg
+  image_alt: Appointments of three clinics on an average day
+  image_alt_vi: Lịch hẹn của ba phòng khám trong một ngày trung bình

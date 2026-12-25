@@ -1,20 +1,22 @@
-# Build the Date Columns
+# Extend the Date Dimension
 
-> Course: **Power BI Fundamentals** · Topic: **Data Modeling Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **Dimensional Modeling** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-In this problem `dim_date` only has its `date` column (one row per day of 2024-2025, marked as date table). Finance reports by year and quarter, so the date table needs those columns.
+Finance closes its books by year and quarter, but this version of `dim_date` only has the `date` column (one row per day of 2024-2025, marked as date table).
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-111.webp)
 
 ## Requirements
 
-- Add the calculated column `dim_date[year] = YEAR ( dim_date[date] )`.
-- Add `dim_date[quarter]` holding `Q1` ... `Q4` (`"Q" & QUARTER ( dim_date[date] )`).
-- Define `Total Revenue` (all statuses): the visual shows it by year and quarter.
+- Calculated column `dim_date[year]`: the year of `date`, as a number.
+- Calculated column `dim_date[quarter]`: the text `Q1` to `Q4`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]`, `dim_date[quarter]` |
 | Values (measures to define) | `Total Revenue` |

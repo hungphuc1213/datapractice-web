@@ -1,0 +1,100 @@
+# problems/mfg-cost-yield/quizzes/mfg-cost-yield-quiz-2.yaml
+slug: mfg-cost-yield-quiz-2
+title: 'Case: why was June expensive?'
+title_vi: 'Tình huống: vì sao tháng 6 tốn kém?'
+questions:
+- prompt: What is the usage variance of aluminium?
+  prompt_vi: Usage variance của nhôm là bao nhiêu?
+  options:
+  - +18 million
+  - +16 million
+  - −18 million
+  - '0'
+  options_vi:
+  - +18 triệu
+  - +16 triệu
+  - −18 triệu
+  - '0'
+  answer: 0
+  explanation: (3,200 − 3,000) × 90,000 VND, unfavourable.
+  explanation_vi: (3.200 − 3.000) × 90.000 đồng, bất lợi.
+  image: /lessons/mfg-cost-yield/case-variance.svg
+  image_vi: /lessons/mfg-cost-yield/case-variance.vi.svg
+  image_alt: Standard and actual quantity and price of three materials
+  image_alt_vi: Lượng và giá chuẩn, thực tế của ba nguyên liệu
+- prompt: What is the price variance of aluminium?
+  prompt_vi: Price variance của nhôm là bao nhiêu?
+  options:
+  - +18 million
+  - +5 million
+  - −9 million
+  - '0'
+  options_vi:
+  - +18 triệu
+  - +5 triệu
+  - −9 triệu
+  - '0'
+  answer: 3
+  explanation: The price of 90,000 VND was exactly the standard. The problem lies in the quantity.
+  explanation_vi: Giá 90.000 đồng đúng bằng giá chuẩn. Vấn đề nằm ở lượng dùng.
+  image: /lessons/mfg-cost-yield/case-variance.svg
+  image_vi: /lessons/mfg-cost-yield/case-variance.vi.svg
+  image_alt: Standard and actual quantity and price of three materials
+  image_alt_vi: Lượng và giá chuẩn, thực tế của ba nguyên liệu
+- prompt: 'Paint: 480 kg at 50 instead of 500 kg at 40. What is the price variance?'
+  prompt_vi: 'Sơn: 480 kg giá 50 thay vì 500 kg giá 40. Price variance là bao nhiêu?'
+  options:
+  - −0.8 million
+  - +4.0 million
+  - +4.8 million
+  - +5.0 million
+  options_vi:
+  - −0,8 triệu
+  - +4,0 triệu
+  - +4,8 triệu
+  - +5,0 triệu
+  answer: 2
+  explanation: (50 − 40) × 480 kg, with the actual quantity. The usage variance is −0.8, so +4.0 in total.
+  explanation_vi: (50 − 40) × 480 kg, dùng lượng thực tế. Usage variance là −0,8, tổng cộng +4,0.
+  image: /lessons/mfg-cost-yield/case-variance.svg
+  image_vi: /lessons/mfg-cost-yield/case-variance.vi.svg
+  image_alt: Standard and actual quantity and price of three materials
+  image_alt_vi: Lượng và giá chuẩn, thực tế của ba nguyên liệu
+- prompt: Which material shows a favourable result?
+  prompt_vi: Nguyên liệu nào cho kết quả có lợi?
+  options:
+  - None of the three
+  - 'Tubes: −6 million'
+  - 'Paint: −4 million'
+  - 'Aluminium: −18 million'
+  options_vi:
+  - Không có nguyên liệu nào
+  - 'Ống: −6 triệu'
+  - 'Sơn: −4 triệu'
+  - 'Nhôm: −18 triệu'
+  answer: 1
+  explanation: (27 − 30) × 2,000 = −6 million, and the quantity was as planned.
+  explanation_vi: (27 − 30) × 2.000 = −6 triệu, và lượng dùng đúng kế hoạch.
+  image: /lessons/mfg-cost-yield/case-variance.svg
+  image_vi: /lessons/mfg-cost-yield/case-variance.vi.svg
+  image_alt: Standard and actual quantity and price of three materials
+  image_alt_vi: Lượng và giá chuẩn, thực tế của ba nguyên liệu
+- prompt: Whom do you ask first about the largest variance?
+  prompt_vi: Với variance lớn nhất, bạn hỏi ai trước?
+  options:
+  - 'Production: why 200 kg more?'
+  - 'Purchasing: why so expensive?'
+  - 'Sales: why so many orders?'
+  - 'IT: why so many rows?'
+  options_vi:
+  - 'Xưởng: vì sao dùng thêm 200 kg?'
+  - 'Mua hàng: vì sao đắt vậy?'
+  - 'Bán hàng: vì sao nhiều đơn vậy?'
+  - 'IT: vì sao nhiều dòng vậy?'
+  answer: 0
+  explanation: +18 million comes from usage. Look at scrap, cutting plan and weighing.
+  explanation_vi: +18 triệu đến từ lượng dùng. Hãy xem phế phẩm, sơ đồ cắt và khâu cân đo.
+  image: /lessons/mfg-cost-yield/case-variance.svg
+  image_vi: /lessons/mfg-cost-yield/case-variance.vi.svg
+  image_alt: Standard and actual quantity and price of three materials
+  image_alt_vi: Lượng và giá chuẩn, thực tế của ba nguyên liệu

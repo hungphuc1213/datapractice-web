@@ -1,0 +1,39 @@
+slug: sql-999-inventory-accuracy
+title: Can You Trust the Stock Figures?
+title_vi: Số liệu tồn kho có đáng tin không?
+type: sql
+difficulty: easy
+tags:
+- warehouse
+- cycle-count
+- accuracy
+dialect: postgres
+timeout_s: 5
+tables:
+  stock_count:
+    location_id: INTEGER
+    zone: TEXT
+    sku: TEXT
+    system_units: INTEGER
+    counted_units: INTEGER
+    unit_cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

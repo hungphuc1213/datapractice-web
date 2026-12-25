@@ -1,20 +1,22 @@
-# Slicers: Keep One Filter, Drop Another
+# Control Slicer Scope with ALL
 
-> Course: **Power BI Fundamentals** · Topic: **Visualization** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **Report Design & Interactivity** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-The Da Nang store manager uses a page with two slicers: year = 2025 and category = Fashion. She wants Fashion's revenue by month and Fashion's share of all categories in each month.
+The Fashion category manager's page has two slicers: year = 2025 and category = Fashion. The page must also show how much Fashion weighs among all categories each month, so one measure has to ignore the category slicer.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-128.webp)
 
 ## Requirements
 
-- Define `Total Revenue` (all statuses): it follows both slicers.
-- Define `All Categories = CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )`: it ignores the category slicer but keeps the year.
-- Define `Category Share = DIVIDE ( [Total Revenue], [All Categories] )`.
+- `Total Revenue`: sum of `sales_amount`, every order status. It follows both slicers.
+- `All Categories`: `Total Revenue` ignoring the category slicer and keeping year and month.
+- `Category Share`: `Total Revenue` over `All Categories`.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[month]` |
 | Values (measures to define) | `Total Revenue`, `All Categories`, `Category Share` |

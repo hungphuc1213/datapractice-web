@@ -1,19 +1,22 @@
-# Case Study 2: Monthly Trend
+# Capstone 2: Revenue Trend and YoY
 
-> Course: **Power BI Fundamentals** · Topic: **Share & Case Study** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **Deployment, Governance & Capstone** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-The middle of the Sales Overview page is a line chart of the 2025 monthly Revenue, last year's line and the growth in the tooltip.
+The middle tier explains when growth happened: a line chart of monthly revenue in 2025 against 2024, with the growth rate in the tooltip.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-130.webp)
 
 ## Requirements
 
-- Define `Revenue`, `Revenue LY` and `Revenue YoY %` (Completed orders).
-- The visual: months of 2025.
+- `Revenue`: `sales_amount` of Completed orders.
+- `Revenue LY`: `Revenue` of the same month last year.
+- `Revenue YoY %`: change relative to last year, as a fraction.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[month]` |
 | Values (measures to define) | `Revenue`, `Revenue LY`, `Revenue YoY %` |

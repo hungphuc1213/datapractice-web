@@ -1,0 +1,100 @@
+# problems/ecm-promotion-basket/quizzes/ecm-promotion-basket-quiz-2.yaml
+slug: ecm-promotion-basket-quiz-2
+title: 'Case: the weekend coffee promotion'
+title_vi: 'Tình huống: khuyến mãi cà phê cuối tuần'
+questions:
+- prompt: How many packs are incremental?
+  prompt_vi: Có bao nhiêu gói là incremental?
+  options:
+  - '900'
+  - '500'
+  - 1,400
+  - '400'
+  options_vi:
+  - '900'
+  - '500'
+  - '1.400'
+  - '400'
+  answer: 3
+  explanation: 900 − 500 = 400. The other 500 would have been sold anyway.
+  explanation_vi: 900 − 500 = 400. 500 gói còn lại đằng nào cũng bán được.
+  image: /lessons/ecm-promotion-basket/case-promo.svg
+  image_vi: /lessons/ecm-promotion-basket/case-promo.vi.svg
+  image_alt: Price, cost and volume of a coffee promotion
+  image_alt_vi: Giá bán, giá vốn và số lượng của khuyến mãi cà phê
+- prompt: What was the profit of a normal weekend?
+  prompt_vi: Lợi nhuận của một cuối tuần bình thường là bao nhiêu?
+  options:
+  - 30 million
+  - 16 million
+  - 20 million
+  - 50 million
+  options_vi:
+  - 30 triệu
+  - 16 triệu
+  - 20 triệu
+  - 50 triệu
+  answer: 2
+  explanation: 500 × (100,000 − 60,000) = 20 million.
+  explanation_vi: 500 × (100.000 − 60.000) = 20 triệu.
+  image: /lessons/ecm-promotion-basket/case-promo.svg
+  image_vi: /lessons/ecm-promotion-basket/case-promo.vi.svg
+  image_alt: Price, cost and volume of a coffee promotion
+  image_alt_vi: Giá bán, giá vốn và số lượng của khuyến mãi cà phê
+- prompt: What was the profit of the promotion weekend, banner included?
+  prompt_vi: Lợi nhuận của cuối tuần khuyến mãi, đã trừ banner, là bao nhiêu?
+  options:
+  - 34 million
+  - 16 million
+  - 18 million
+  - 72 million
+  options_vi:
+  - 34 triệu
+  - 16 triệu
+  - 18 triệu
+  - 72 triệu
+  answer: 1
+  explanation: '900 × 20,000 − 2,000,000 = 16 million: 4 million less than a normal weekend.'
+  explanation_vi: '900 × 20.000 − 2.000.000 = 16 triệu: thấp hơn cuối tuần bình thường 4 triệu.'
+  image: /lessons/ecm-promotion-basket/case-promo.svg
+  image_vi: /lessons/ecm-promotion-basket/case-promo.vi.svg
+  image_alt: Price, cost and volume of a coffee promotion
+  image_alt_vi: Giá bán, giá vốn và số lượng của khuyến mãi cà phê
+- prompt: How many packs were needed to reach the normal profit?
+  prompt_vi: Cần bán bao nhiêu gói để bằng lợi nhuận bình thường?
+  options:
+  - 1,100
+  - 1,000
+  - '900'
+  - '750'
+  options_vi:
+  - '1.100'
+  - '1.000'
+  - '900'
+  - '750'
+  answer: 0
+  explanation: (20 million + 2 million) / 20,000 = 1,100 packs.
+  explanation_vi: (20 triệu + 2 triệu) / 20.000 = 1.100 gói.
+  image: /lessons/ecm-promotion-basket/case-promo.svg
+  image_vi: /lessons/ecm-promotion-basket/case-promo.vi.svg
+  image_alt: Price, cost and volume of a coffee promotion
+  image_alt_vi: Giá bán, giá vốn và số lượng của khuyến mãi cà phê
+- prompt: Which change has the best chance of making the next promotion profitable?
+  prompt_vi: Thay đổi nào có khả năng nhất giúp lần khuyến mãi sau có lãi?
+  options:
+  - Give a 30% discount to everybody
+  - Buy a bigger banner
+  - Report the GMV of the weekend instead of profit
+  - Offer the discount only from the second pack
+  options_vi:
+  - Giảm 30% cho mọi người
+  - Mua banner lớn hơn
+  - Báo cáo GMV cuối tuần thay cho lợi nhuận
+  - Chỉ giảm giá từ gói thứ hai
+  answer: 3
+  explanation: Regular customers buying one pack pay the normal price again, so the discount goes to extra volume.
+  explanation_vi: Khách quen mua một gói vẫn trả giá thường, nên khoản giảm giá dồn vào phần bán thêm.
+  image: /lessons/ecm-promotion-basket/case-promo.svg
+  image_vi: /lessons/ecm-promotion-basket/case-promo.vi.svg
+  image_alt: Price, cost and volume of a coffee promotion
+  image_alt_vi: Giá bán, giá vốn và số lượng của khuyến mãi cà phê

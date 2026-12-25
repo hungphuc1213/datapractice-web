@@ -1,0 +1,40 @@
+slug: sql-047-emergency-waiting-time
+title: Waiting Time in the Emergency Room
+title_vi: Thời gian chờ ở phòng cấp cứu
+type: sql
+difficulty: medium
+tags:
+- healthcare
+- waiting-time
+- percentile
+dialect: postgres
+timeout_s: 5
+tables:
+  visits:
+    visit_id: INTEGER
+    level: TEXT
+    arrived_at: TIMESTAMP
+    seen_at: TIMESTAMP
+  targets:
+    level: TEXT
+    target_min: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

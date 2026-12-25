@@ -9,7 +9,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import clsx from "clsx";
 import { useI18n, type Key } from "@/lib/i18n";
 
-type Step = Record<string, unknown> & { op: string };
+export type Step = Record<string, unknown> & { op: string };
 type Schema = Record<string, Record<string, string>>;
 
 export const PQ_OPS = [

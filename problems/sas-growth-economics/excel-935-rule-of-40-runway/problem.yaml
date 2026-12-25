@@ -1,0 +1,47 @@
+slug: excel-935-rule-of-40-runway
+title: Rule of 40 and Runway
+title_vi: Rule of 40 và runway
+type: excel
+difficulty: hard
+tags:
+- saas
+- rule-of-40
+- runway
+timeout_s: 10
+tables:
+  companies:
+    company: TEXT
+    revenue_2024: INTEGER
+    revenue_2025: INTEGER
+    operating_result: INTEGER
+    cash: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  - ROUND
+  - ROUNDDOWN
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - margin_on_old_revenue
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - yearly_burn
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - text_compared

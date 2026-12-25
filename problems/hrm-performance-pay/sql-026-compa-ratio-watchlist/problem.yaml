@@ -1,0 +1,42 @@
+slug: sql-026-compa-ratio-watchlist
+title: Who Is Paid Too Little for the Job?
+title_vi: Ai được trả thấp so với vị trí?
+type: sql
+difficulty: easy
+tags:
+- hr
+- compensation
+- compa-ratio
+dialect: postgres
+timeout_s: 5
+tables:
+  employees:
+    employee_id: INTEGER
+    department: TEXT
+    level: TEXT
+    salary: INTEGER
+  salary_ranges:
+    level: TEXT
+    min_salary: INTEGER
+    midpoint: INTEGER
+    max_salary: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

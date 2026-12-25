@@ -1,19 +1,22 @@
-# Category Share of Revenue
+# Calculate Category Contribution
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-The board asks which share of the completed revenue each product category brings.
+The board is reviewing the product portfolio and asks how much each category contributes to recognised revenue.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-122.webp)
 
 ## Requirements
 
-- Define `Total Revenue`, `Revenue` (Completed).
-- Define `Revenue % of Total = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `Revenue % of Total`: `Revenue` of the row over `Revenue` of **all products**.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_product[category]` |
 | Values (measures to define) | `Revenue % of Total` |

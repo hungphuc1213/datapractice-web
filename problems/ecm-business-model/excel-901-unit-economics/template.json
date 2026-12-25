@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "channel",
+    "B1": "cm_per_order",
+    "C1": "cm_pct",
+    "D1": "verdict"
+  },
+  "editable": [
+    "A2:D7"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

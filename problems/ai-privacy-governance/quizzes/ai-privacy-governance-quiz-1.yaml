@@ -1,0 +1,80 @@
+# problems/ai-privacy-governance/quizzes/ai-privacy-governance-quiz-1.yaml
+slug: ai-privacy-governance-quiz-1
+title: Protecting data
+title_vi: Bảo vệ dữ liệu
+questions:
+- prompt: You want help with a query on customer data in a public AI chat. What do you paste?
+  prompt_vi: Bạn cần nhờ một công cụ chat AI công khai viết query trên dữ liệu khách hàng. Nên dán gì?
+  options:
+  - The database password
+  - The schema and a few invented rows
+  - The full customer table, without the names
+  - A screenshot of the CRM
+  options_vi:
+  - Mật khẩu database
+  - Schema và vài dòng dữ liệu giả lập
+  - Toàn bộ bảng khách hàng, chỉ bỏ cột tên
+  - Ảnh chụp màn hình CRM
+  answer: 1
+  explanation: The structure is enough to write a query. Real customers never need to leave the company.
+  explanation_vi: Cấu trúc bảng là đủ để viết query. Dữ liệu khách thật không cần rời khỏi công ty.
+- prompt: Names are replaced by a stable code such as C0123, and a separate table can reverse it. What is this called?
+  prompt_vi: Tên được thay bằng mã cố định như C0123, và có một bảng riêng để tra ngược. Đây gọi là gì?
+  options:
+  - Pseudonymisation
+  - Anonymisation
+  - Encryption of the report
+  - Normalisation
+  options_vi:
+  - Pseudonymisation (giả danh hóa)
+  - Anonymisation (ẩn danh hóa)
+  - Mã hóa báo cáo
+  - Normalisation (chuẩn hóa)
+  answer: 0
+  explanation: People can still be identified through the table, so the data stays personal data.
+  explanation_vi: Vẫn xác định được danh tính qua bảng tra, nên đây vẫn là dữ liệu cá nhân.
+- prompt: A summary shows one customer aged 60+ in Hue who spent 45 million. What is the risk?
+  prompt_vi: Bảng tổng hợp cho thấy có một khách trên 60 tuổi ở Huế chi 45 triệu. Rủi ro là gì?
+  options:
+  - The figure is too large
+  - The city name is short
+  - There is no risk, names are removed
+  - The person can be recognised
+  options_vi:
+  - Con số quá lớn
+  - Tên thành phố quá ngắn
+  - Không rủi ro vì đã bỏ tên
+  - Có thể nhận ra người đó
+  answer: 3
+  explanation: Small groups identify people even without names. Suppress or merge them.
+  explanation_vi: Nhóm nhỏ vẫn làm lộ danh tính dù không có tên. Hãy ẩn hoặc gộp nhóm.
+- prompt: What does data minimisation mean for a prompt?
+  prompt_vi: Data minimisation nghĩa là gì khi viết prompt?
+  options:
+  - Write in lower case
+  - Use the cheapest model
+  - Send only the fields the task needs
+  - Compress the file before you upload it
+  options_vi:
+  - Viết bằng chữ thường
+  - Dùng mô hình rẻ nhất
+  - Chỉ gửi những trường cần cho công việc
+  - Nén file lại trước khi tải lên công cụ
+  answer: 2
+  explanation: What is never sent cannot leak.
+  explanation_vi: Thứ không gửi đi thì không thể bị lộ.
+- prompt: Which data may go into an external AI tool without special approval?
+  prompt_vi: Dữ liệu nào có thể đưa vào công cụ AI bên ngoài mà không cần phê duyệt riêng?
+  options:
+  - Unreleased quarterly results
+  - Figures already published on the website
+  - The salary file
+  - Customer phone numbers
+  options_vi:
+  - Kết quả quý chưa công bố
+  - Số liệu đã công bố trên website
+  - File lương
+  - Số điện thoại khách hàng
+  answer: 1
+  explanation: 'Classify first: public, internal, confidential, personal. Then follow the company policy.'
+  explanation_vi: 'Phân loại trước: công khai, nội bộ, bảo mật, cá nhân. Sau đó làm theo quy định của công ty.'

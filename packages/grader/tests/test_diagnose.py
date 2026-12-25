@@ -113,3 +113,38 @@ def test_bug_notes_in_both_languages_and_python_comments() -> None:
     assert bug_note_vi(sql) == "Dùng INNER JOIN nên mất user"
     assert bug_note(py) == "Forgets fillna(0)" and bug_note_vi(py) == "Quên fillna(0)"
     assert bug_note_vi("-- Bug: only english") is None
+
+
+# ---------------------------------------------------------------- one mistake, one hint (2026-12-25)
+
+
+def test_wrong_sort_value_does_not_blame_the_other_columns() -> None:
+    """The wrong `cost` moves the rows: only `cost` may be named, in the hints and in the test card."""
+    from grader.explain import explain
+
+    cfg = CheckerConfig(order_matters=True)
+    exp = pd.DataFrame({"team": ["F", "M", "O"], "requests": [13, 7, 8], "cost": [4129.39, 2107.19, 2024.75]})
+    act = pd.DataFrame({"team": ["F", "O", "M"], "requests": [13, 8, 7], "cost": [3437.37, 1801.94, 1796.4]})
+    assert [(h.code, h.params["col"]) for h in visible_hints(act, exp, cfg)] == [("column_number", "cost")]
+    assert explain(act, exp, cfg)["params"]["columns"] == ["cost"]
+
+
+def test_rows_without_a_key_are_still_explained() -> None:
+    cfg = CheckerConfig(order_matters=True)
+    exp = pd.DataFrame({"city": ["A", "A"], "n": [1, 1]})
+    assert codes(pd.DataFrame({"city": ["A", "A"], "n": [5, 5]}), exp, cfg) == ["column_number"]
+
+
+def test_a_different_rate_is_not_called_rounding() -> None:
+    exp = pd.DataFrame({"device": ["Mobile", "Total"], "cr": [1.94, 5.03]})
+    assert codes(pd.DataFrame({"device": ["Mobile", "Total"], "cr": [1.94, 4.07]}), exp) == ["column_number"]
+    assert codes(pd.DataFrame({"device": ["Mobile", "Total"], "cr": [1.9444, 5.0291]}), exp) == ["column_rounding"]
+
+
+def test_ai_draft_is_not_listed_as_a_trap() -> None:
+    from grader.testcases import plan_test_cases
+
+    tests = [{"test_id": "visible", "hidden": False, "catches": ["ai_draft", "other"]}]
+    notes = {"ai_draft": ("the answer", "đáp án"), "other": ("O en", "O vi")}
+    checks = plan_test_cases(tests, notes, ["r1"], ["r1 vi"])[0]["checks"]
+    assert [c["en"] for c in checks if c["kind"] == "trap"] == ["O en"]

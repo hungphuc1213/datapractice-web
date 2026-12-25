@@ -1,77 +1,94 @@
-# Trực quan hóa dữ liệu
+# Thiết kế báo cáo & tương tác
 
-Measure đúng mới chỉ là một nửa: người xem cần **nhìn ra câu trả lời trong vài giây**. Chủ đề này giúp bạn chọn đúng visual cho từng câu hỏi, dùng slicer và tương tác giữa các visual, định dạng cho dễ đọc, và bố cục một trang dashboard gọn gàng.
+Bản nháp đầu tiên gửi CEO có đủ mọi số liệu, nhưng ba con số quan trọng nhất nằm ở cuối trang, dưới một biểu đồ tròn năm màu. CEO lướt qua rồi hỏi lại đúng những gì đã có trên trang. Dữ liệu không thiếu, chỉ là cách sắp xếp chưa giúp người đọc tìm thấy nó.
 
-## Bài 19. Chọn đúng visual
+![Trang nháp: KPI bị đẩy xuống dưới cùng](/pbi/kpi-bottom.webp)
 
-Bắt đầu từ **câu hỏi**, không bắt đầu từ biểu đồ:
+Bài này hướng dẫn bạn thiết kế một trang báo cáo bắt đầu từ quyết định của người đọc, chọn biểu đồ phù hợp, sắp xếp thông tin theo thứ tự dễ đọc, và kiểm tra slicer cùng các tương tác trước khi giao.
 
-| Câu hỏi | Visual nên dùng | Ví dụ UrbanCart |
+## Bắt đầu từ quyết định
+
+Trước khi kéo visual đầu tiên, bạn trả lời ba câu hỏi. Với UrbanCart, câu trả lời là:
+
+- Ai đọc? CEO, xem trong 5 phút mỗi sáng thứ Hai.
+- Họ cần quyết định gì? Phân bổ ngân sách cho kênh và thành phố nào.
+- Họ sẽ hỏi gì? Doanh thu có đạt kỳ vọng không, và thay đổi đến từ đâu.
+
+Visual nào không giúp trả lời ba câu này thì chuyển sang trang chi tiết.
+
+## Chọn biểu đồ
+
+| Quan hệ | Visual nên dùng | Ví dụ |
 |---|---|---|
-| Một con số chính là bao nhiêu? | **Card** (hoặc KPI) | Revenue 2025 |
-| Thay đổi theo thời gian ra sao? | **Line chart** | Revenue theo tháng, kèm Revenue LY |
-| Nhóm nào lớn nhất / nhỏ nhất? | **Bar chart** (ngang), sắp giảm dần | Revenue theo category, theo thành phố |
-| Mỗi phần chiếm bao nhiêu trong tổng? | **Bar chart 100%** hoặc **donut** (tối đa 4-5 phần) | Tỷ trọng các kênh |
-| Cần xem số chi tiết nhiều chiều? | **Table / Matrix** | Revenue theo năm × tháng |
+| Xu hướng theo thời gian | Line chart | Doanh thu 12 tháng |
+| So sánh giữa các nhóm | Bar chart đã sắp xếp | Doanh thu theo thành phố |
+| Một chỉ số chính | Card | Revenue, AOV |
+| Tỷ trọng, ít nhóm | Bar chart 100% hoặc bar kèm % | Tỷ trọng kênh bán |
+| Tra cứu chính xác | Table, matrix | Doanh thu và YoY theo tháng |
 
-Một số nguyên tắc:
+![Cùng dữ liệu: biểu đồ tròn (A) và biểu đồ thanh (B)](/pbi/pie-bar.webp)
 
-- Bar chart ngang dễ đọc tên dài (tên thành phố, sản phẩm) hơn column chart.
-- Trục giá trị của bar / column chart phải bắt đầu từ 0.
-- Donut chỉ nên dùng khi có ít phần; nhiều phần thì dùng bar chart.
-- Line chart dùng cho thời gian liên tục; đừng nối các category bằng đường.
+Mắt người so chiều dài tốt hơn nhiều so với so góc. Ở hình A, bạn khó nói chắc thành phố nào dẫn đầu. Ở hình B, câu trả lời thấy ngay, kèm cả giá trị cụ thể.
 
-> **[Ảnh cần chụp]** Cùng dữ liệu Revenue theo category vẽ bằng pie chart và bar chart sắp giảm dần, đặt cạnh nhau.
+Cùng một bảng doanh thu theo thành phố và theo tháng, biểu đồ phù hợp còn tùy câu hỏi. Muốn biết thành phố nào dẫn đầu, bạn dùng bar chart đã sắp xếp. Muốn biết công ty có tăng trưởng không, bạn dùng line chart với một đường cho tổng. Còn khi cần tra Đà Nẵng tháng 3 là bao nhiêu, một matrix sẽ tiện hơn cả.
 
-## Bài 20. Slicer và tương tác
+## Sắp xếp thông tin trên trang
 
-**Slicer** là bộ lọc người xem tự bấm. Thêm slicer: visual **Slicer**, kéo một cột của dimension vào (`dim_date[Year]`, `dim_product[category]`, `dim_customer[city]`).
+Người đọc thường nhìn từ góc trên bên trái. Vì vậy bạn đặt KPI ở trên cùng để cho biết tình hình hiện tại, xu hướng ở giữa để thấy diễn biến so với cùng kỳ, và phần phân rã theo thành phố hay category ở dưới để giải thích thay đổi đến từ đâu.
 
-Nhiều slicer cùng lúc kết hợp theo **AND**: chọn 2025, Fashion và Da Nang thì mọi visual chỉ tính các đơn thỏa cả ba điều kiện.
+![Bản sửa: KPI, xu hướng, rồi phân rã](/pbi/dashboard.webp)
 
-Bộ lọc có ba cấp trong pane **Filters**:
+Mỗi trang nên có khoảng 6 đến 8 visual, căn theo cùng một lưới và chừa khoảng trắng giữa các khối.
 
-| Cấp | Áp dụng cho |
+## Giúp người đọc thấy điều quan trọng
+
+Khi số thanh ít, bạn hiện data label và bỏ gridline cho đỡ rối. Dùng một màu chủ đạo cho cả trang, và để dành một màu tương phản cho chỗ cần chú ý. Với những con số cần cảnh báo, chẳng hạn YoY âm, conditional formatting sẽ tự đổi màu theo dữ liệu. Nhớ thêm nhãn hoặc ký hiệu bên cạnh màu, vì không phải ai cũng phân biệt màu tốt.
+
+![Đơn Large tập trung ở Electronics](/pbi/size-slicer.webp)
+
+Tiêu đề là chỗ dễ cải thiện nhất. Thay vì mô tả biểu đồ có gì, bạn viết luôn điều người đọc nên nhận ra:
+
+| Trước | Sau |
 |---|---|
-| Filters on this visual | Chỉ visual đang chọn |
-| Filters on this page | Mọi visual trong trang |
-| Filters on all pages | Cả report |
+| Doanh thu theo tháng | Tháng 11 là đỉnh ở cả hai năm, nhưng năm 2025 thấp hơn 4,8% |
+| Số đơn theo kênh | App mang về nhiều đơn nhất |
+| YoY % | Tăng trưởng chậm lại trong hai tháng cuối |
 
-**Tương tác giữa các visual:** bấm vào một cột của biểu đồ sẽ lọc (hoặc tô sáng) các visual khác. Để chỉnh: chọn visual nguồn → **Format → Edit interactions**, rồi chọn biểu tượng *Filter*, *Highlight* hoặc *None* trên từng visual còn lại. Nếu một card "không chịu đổi" khi bấm slicer, gần như chắc chắn tương tác của nó đang là *None*.
+Một cách tự kiểm tra là chỉ đọc các tiêu đề, bỏ qua biểu đồ. Nếu vẫn hiểu được câu chuyện của cả trang thì bạn đã làm tốt.
 
-> **[Ảnh cần chụp]** Chế độ Edit interactions với ba biểu tượng Filter / Highlight / None hiện trên các visual.
+## Slicer và bộ lọc
 
-## Bài 21. Định dạng
+![Hai slicer kết hợp: năm 2025 và Fashion](/pbi/slicers.webp)
 
-Định dạng tốt làm số liệu dễ đọc, không phải để trang trí:
+Khi người đọc chọn nhiều slicer, các điều kiện được áp dụng cùng lúc. Card 353 trong hình chỉ đếm đơn Fashion của năm 2025. Ngoài slicer, pane Filters còn có bộ lọc ở ba cấp là visual, trang và toàn báo cáo. Nếu có bộ lọc mà người đọc không nhìn thấy, ví dụ đã loại đơn test, bạn nên ghi chú ngay trên trang.
 
-- **Data label:** bật cho bar chart để người xem không phải dò trục. Với line chart, chỉ bật ở điểm cuối hoặc điểm quan trọng.
-- **Đơn vị:** dùng Display units (Millions, Billions) cho visual tổng quan; giữ số đầy đủ trong table chi tiết.
-- **Conditional formatting:** trong table / matrix, chọn cột → **Cell elements** → *Background color* hoặc *Data bars*, hoặc *Font color* theo quy tắc (VD: YoY % âm tô đỏ, dương tô xanh).
-- **Tiêu đề visual** nói được câu trả lời, ví dụ "Electronics chiếm hơn 1/3 doanh thu 2025" thay vì "Revenue by category".
-- **Bỏ bớt:** tắt gridline, viền và nền không cần thiết; giới hạn 2-3 màu, một màu nhấn cho điểm quan trọng.
+## Tương tác giữa các visual
 
-## Bài 22. Bố cục một trang dashboard
+Khi bấm vào một cột, các visual khác phản ứng theo hai cách. Với **cross-filter**, chúng chỉ giữ phần liên quan. Với **cross-highlight**, phần còn lại bị làm mờ đi.
 
-Bố cục chuẩn cho trang tổng quan (đọc theo hình chữ Z, từ trái sang phải, trên xuống dưới):
+![Chọn 2025: cột 2024 mờ đi, card lọc theo](/pbi/cross-filter.webp)
 
-```
-┌──────────────────────────────────────────────────────┐
-│ Tiêu đề trang                     Slicer: Year, Channel│
-├──────────┬──────────┬──────────┬─────────────────────┤
-│ Revenue  │ Orders   │ AOV      │ Margin %            │  ← hàng KPI card
-├──────────┴──────────┴──────────┴─────────────────────┤
-│ Line chart: Revenue theo tháng vs năm trước           │  ← xu hướng
-├──────────────────────────┬───────────────────────────┤
-│ Bar: Revenue theo category│ Bar: Revenue theo city    │  ← phân rã
-└──────────────────────────┴───────────────────────────┘
-```
+Bạn vào *Format*, chọn *Edit interactions* để quyết định cho từng cặp visual. Ví dụ card doanh thu toàn công ty nên đặt là *None*, để con số không đổi khi người đọc bấm vào một vùng.
 
-- Thông tin quan trọng nhất ở **góc trên bên trái**.
-- **Căn lưới:** View → bật *Gridlines* và *Snap to grid*; các visual cùng hàng có cùng chiều cao.
-- Tối đa khoảng **6-8 visual** một trang. Nhiều hơn thì tách trang.
-- Dùng **theme** thống nhất (View → Themes) thay vì chỉnh màu từng visual.
+![Edit interactions: Filter, Highlight, None](/pbi/edit-interactions.webp)
 
-Chủ đề 6 sẽ dựng đúng trang này cho UrbanCart năm 2025.
+## Từ mô tả đến phân tích
 
-> **[Ảnh cần chụp]** Một dashboard hoàn chỉnh theo bố cục trên (có thể chụp sau khi làm xong Case study ở chủ đề 6).
+![Doanh thu theo tháng, 2024 và 2025](/pbi/line.webp)
+
+Nhìn biểu đồ trên, câu "tháng 11 cao nhất năm" mới là mô tả. Người làm phân tích sẽ nhận ra tháng 11 là đỉnh ở cả hai năm, tức là có yếu tố mùa vụ, và đỉnh năm 2025 thấp hơn năm 2024 khoảng 4,8%. Từ đó mới bàn được chuyện chuẩn bị cho mùa cao điểm tới. Mỗi nhận xét của bạn nên có đủ hiện tượng, so sánh và ý nghĩa đối với quyết định.
+
+> [!TRY]
+>
+> Một trang báo cáo dành cho giám đốc bán hàng có 14 visual, một biểu đồ tròn 11 thành phố, bảy màu, và tỷ lệ đạt mục tiêu nằm ở góc dưới bên phải. Bạn sẽ thay đổi bốn điều gì?
+
+> [!ANSWER]
+>
+> 1. Đưa tỷ lệ đạt mục tiêu lên góc trên bên trái dưới dạng card.
+> 2. Thay biểu đồ tròn bằng bar chart đã sắp xếp, ví dụ top 5 thành phố và một nhóm "Khác".
+> 3. Dùng một màu chủ đạo, thêm một màu tương phản cho phần chưa đạt mục tiêu.
+> 4. Giữ lại 6 đến 8 visual, phần chi tiết chuyển sang trang thứ hai.
+
+## Tóm lại
+
+Xác định quyết định của người đọc trước, sau đó mới chọn visual. Đặt KPI ở trên, xu hướng ở giữa, phân rã ở dưới. Dùng bar chart đã sắp xếp để so sánh và line chart để xem thời gian. Trước khi giao báo cáo, hãy thử slicer và tương tác kỹ như thử công thức.

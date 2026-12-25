@@ -21,7 +21,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 PERIODS: dict[str, int | None] = {"7d": 7, "30d": 30, "90d": 90, "365d": 365, "all": None}
-COURSES = ("foundations", "excel", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "pbi", "ct", "kpi", "viz", "story")
+COURSES = ("foundations", "excel", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "pbi", "ai", "ct", "kpi", "viz", "story", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
 
 # Every learning action of a learner, with its time.
 ACTIVITY = """

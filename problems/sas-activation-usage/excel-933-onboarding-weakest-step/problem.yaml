@@ -1,0 +1,44 @@
+slug: excel-933-onboarding-weakest-step
+title: The Weakest Step of the Onboarding
+title_vi: Bước yếu nhất của quy trình onboarding
+type: excel
+difficulty: medium
+tags:
+- saas
+- activation
+- funnel
+timeout_s: 10
+tables:
+  weeks:
+    week: TEXT
+    signups: INTEGER
+    created_project: INTEGER
+    invited_team: INTEGER
+    active_day_7: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - share_of_signups
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - average_of_rates
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - always_last

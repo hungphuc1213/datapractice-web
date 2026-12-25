@@ -1,10 +1,12 @@
-# Chọn đúng các cột cần dùng
+# Tạo extract giao nhận
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Team vận hành của UrbanCart xuất toàn bộ đơn hàng ra bảng `orders_raw`. Chuyên viên tài chính chỉ cần năm cột.
+Đối tác giao nhận nhận một file extract mỗi ngày. Thỏa thuận chia sẻ dữ liệu chỉ cho phép năm trường, nên mọi cột khác của `orders_raw` phải ở lại UrbanCart.
+
+![Bảng gốc trong Power Query Editor.](/pbi/pq-editor.webp)
 
 ## Yêu cầu
 

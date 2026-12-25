@@ -9,6 +9,7 @@ import { InlineMarkdown } from "@/components/InlineMarkdown";
 import { ErrorBox, PageLoading } from "@/components/ui/States";
 import { api, ApiError } from "@/lib/api/client";
 import type { OrderAnswer, Quiz, QuizAnswer, QuizAttemptResult } from "@/lib/api/models";
+import { ZoomImage } from "@/components/ZoomImage";
 import { OrderQuestion, initialOrder } from "./OrderQuestion";
 import { useI18n } from "@/lib/i18n";
 
@@ -94,7 +95,7 @@ export function QuizPanel({
       {!quiz && !error && <PageLoading />}
 
       {quiz && (
-        <div className="space-y-5 p-5">
+        <div className="space-y-8 p-5 sm:p-6">
           {result && (
             <div
               className={clsx(
@@ -124,9 +125,10 @@ export function QuizPanel({
               const value = (answers[qi] as OrderAnswer | null) ?? initialOrder(q.options.length);
               return (
                 <div key={qi}>
-                  <p className="mb-2 whitespace-pre-wrap text-sm font-semibold text-stone-900">
+                  <p className="mb-3 whitespace-pre-wrap text-[15px] font-semibold leading-relaxed text-stone-900">
                     {qi + 1}. <InlineMarkdown>{q.prompt}</InlineMarkdown>
                   </p>
+                  {q.image && <div className="mb-3"><ZoomImage src={q.image} alt={q.image_alt ?? ""} /></div>}
                   <OrderQuestion
                     items={q.options}
                     code={!!q.code}
@@ -140,9 +142,10 @@ export function QuizPanel({
             }
             return (
               <div key={qi}>
-                <p className="mb-2 whitespace-pre-wrap text-sm font-semibold text-stone-900">
+                <p className="mb-3 whitespace-pre-wrap text-[15px] font-semibold leading-relaxed text-stone-900">
                   {qi + 1}. <InlineMarkdown>{q.prompt}</InlineMarkdown>
                 </p>
+                {q.image && <div className="mb-3"><ZoomImage src={q.image} alt={q.image_alt ?? ""} /></div>}
                 <div className="grid gap-2">
                   {q.options.map((opt, oi) => {
                     const chosen = answers[qi] === oi;
@@ -151,10 +154,12 @@ export function QuizPanel({
                     return (
                       <button
                         key={oi}
+                        type="button"
+                        aria-pressed={chosen}
                         disabled={!!result}
                         onClick={() => setAnswers((a) => a.map((v, i) => (i === qi ? oi : v)))}
                         className={clsx(
-                          "flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-sm transition",
+                          "flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-6 transition",
                           isAnswer
                             ? "border-emerald-400 bg-emerald-50 text-emerald-900"
                             : wrongPick
@@ -167,11 +172,11 @@ export function QuizPanel({
                       >
                         <span
                           className={clsx(
-                            "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[11px] font-bold",
-                            chosen || isAnswer ? "border-transparent bg-current" : "border-stone-300 text-stone-400",
+                            "grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold",
+                            chosen || isAnswer ? "border-transparent bg-current" : "border-stone-300 text-stone-600",
                           )}
                         >
-                          <span className={chosen || isAnswer ? "text-white" : ""}>{String.fromCharCode(65 + oi)}</span>
+                          <span className={chosen || isAnswer ? "text-white dark:text-[#1b1820]" : ""}>{String.fromCharCode(65 + oi)}</span>
                         </span>
                         <span className="whitespace-pre-wrap">
                           <InlineMarkdown>{opt}</InlineMarkdown>

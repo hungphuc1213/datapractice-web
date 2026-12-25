@@ -19,7 +19,7 @@ async def list_topics(
     session: SessionDep,
     settings: SettingsDep,
     lang: LangDep,
-    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi"] | None = None,
+    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] | None = None,
 ) -> list[TopicListItem]:
     """Guests can browse the catalog (no progress). `course` filters one course; titles follow `lang`."""
     return await catalog.list_topics(session, user.id if user else None, settings.free_topics, lang=lang, course=course)

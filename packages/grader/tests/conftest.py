@@ -17,12 +17,16 @@ PROBLEMS_DIR = REPO_ROOT / "problems"
 KNOWN_PROBLEM_ISSUES: dict[str, str] = {}
 
 
-def problem_params() -> list[object]:
-    """One pytest param per problem dir (problems/<topic>/<slug>/), strict xfail for known broken ones."""
+def problem_params(*types: str) -> list[object]:
+    """One pytest param per problem dir (problems/<topic>/<slug>/), strict xfail for known broken ones.
+
+    `types` keeps only those kinds of problems ("sql", "excel"...): slugs start with their type."""
     from grader.loader import discover_problem_dirs
 
     params: list[object] = []
     for d in discover_problem_dirs(PROBLEMS_DIR):
+        if types and d.name.split("-")[0] not in types:
+            continue
         marks = []
         if d.name in KNOWN_PROBLEM_ISSUES:
             marks.append(pytest.mark.xfail(reason=KNOWN_PROBLEM_ISSUES[d.name], strict=True))

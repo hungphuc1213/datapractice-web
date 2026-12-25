@@ -1,0 +1,26 @@
+slug: python-052-no-show-lead-time
+title: "Booked Long Ago, Forgotten Today"
+title_vi: "Hẹn từ lâu, hôm nay quên mất"
+type: python
+difficulty: easy
+tags: [healthcare, no-show, cut]
+timeout_s: 10
+tables:
+  appointments:
+    appointment_id: INTEGER
+    booked_on: DATE
+    visit_on: DATE
+    reminder: TEXT
+    status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

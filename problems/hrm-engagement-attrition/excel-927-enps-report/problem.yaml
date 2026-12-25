@@ -1,0 +1,49 @@
+slug: excel-927-enps-report
+title: An eNPS Report That Keeps Its Promise
+title_vi: Báo cáo eNPS giữ đúng lời hứa
+type: excel
+difficulty: easy
+tags:
+- hr
+- enps
+- privacy
+timeout_s: 10
+tables:
+  survey:
+    team: TEXT
+    employees: INTEGER
+    promoters: INTEGER
+    passives: INTEGER
+    detractors: INTEGER
+  settings:
+    min_answers: INTEGER
+    min_response: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  - SUM
+  target_cells:
+  - A1:D7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_passives
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - publishes_all
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - response_ignored

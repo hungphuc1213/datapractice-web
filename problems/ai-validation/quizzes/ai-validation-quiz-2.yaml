@@ -1,0 +1,80 @@
+# problems/ai-validation/quizzes/ai-validation-quiz-2.yaml
+slug: ai-validation-quiz-2
+title: Evaluating a classifier
+title_vi: Đánh giá bộ phân loại
+questions:
+- prompt: The model flags 50 tickets as fraud and 40 really are. What is the precision?
+  prompt_vi: Mô hình đánh dấu 50 ticket là gian lận, trong đó 40 ticket đúng. Precision là bao nhiêu?
+  options:
+  - 50%
+  - 20%
+  - 80%
+  - 40%
+  options_vi:
+  - 50%
+  - 20%
+  - 80%
+  - 40%
+  answer: 2
+  explanation: Precision = true positives / everything flagged = 40 / 50.
+  explanation_vi: Precision = true positive / mọi trường hợp bị đánh dấu = 40 / 50.
+- prompt: There are 100 real fraud cases and the model finds 40. What is the recall?
+  prompt_vi: Thực tế có 100 vụ gian lận và mô hình tìm ra 40. Recall là bao nhiêu?
+  options:
+  - 100%
+  - 40%
+  - 80%
+  - 60%
+  options_vi:
+  - 100%
+  - 40%
+  - 80%
+  - 60%
+  answer: 1
+  explanation: Recall = found / all real cases = 40 / 100. High precision can hide poor recall.
+  explanation_vi: Recall = số tìm ra / mọi vụ thật = 40 / 100. Precision cao vẫn có thể che giấu recall thấp.
+- prompt: Only 1% of orders are fraud. A model that always says “not fraud” has 99% accuracy. What does this show?
+  prompt_vi: Chỉ 1% đơn là gian lận. Mô hình luôn trả lời “không gian lận” đạt accuracy 99%. Điều này cho thấy gì?
+  options:
+  - Accuracy misleads on imbalanced classes
+  - The model is excellent and can go live today
+  - Fraud does not exist
+  - The data set is too large
+  options_vi:
+  - Accuracy gây hiểu nhầm khi các lớp mất cân bằng
+  - Mô hình rất tốt và có thể đưa vào dùng ngay hôm nay
+  - Không có gian lận
+  - Bộ dữ liệu quá lớn
+  answer: 0
+  explanation: Its recall for fraud is 0%. Look at each class separately.
+  explanation_vi: Recall với lớp gian lận là 0%. Hãy xem riêng từng lớp.
+- prompt: What is a golden set?
+  prompt_vi: Golden set là gì?
+  options:
+  - The best answers the model has ever given
+  - The most expensive prompts
+  - The data used every day
+  - Cases with answers verified by people
+  options_vi:
+  - Những câu trả lời hay nhất mà mô hình từng đưa ra
+  - Những prompt đắt nhất
+  - Dữ liệu dùng hằng ngày
+  - Các trường hợp có đáp án do con người kiểm chứng
+  answer: 3
+  explanation: It is the fixed reference used to compare prompts, models and versions.
+  explanation_vi: Đây là chuẩn cố định để so sánh các prompt, mô hình và phiên bản.
+- prompt: The provider updates the model. What do you do before using it in the monthly report?
+  prompt_vi: Nhà cung cấp cập nhật mô hình. Cần làm gì trước khi dùng cho báo cáo tháng?
+  options:
+  - Delete the old results
+  - Change every prompt
+  - Run the golden set again and compare
+  - Nothing, newer is always better
+  options_vi:
+  - Xóa kết quả cũ
+  - Sửa toàn bộ prompt
+  - Chạy lại golden set và so sánh
+  - Không cần làm gì, bản mới luôn tốt hơn
+  answer: 2
+  explanation: A regression test shows whether quality changed for your own tasks.
+  explanation_vi: Regression test cho biết chất lượng có thay đổi với chính công việc của bạn hay không.

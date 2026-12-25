@@ -43,17 +43,17 @@ export function WorkspaceBar({ problem, timer, onToggleBookmark }: Props) {
         <span className="hidden h-5 w-px bg-white/25 sm:block" />
         <div className="flex items-center gap-0.5 text-sm font-medium sm:gap-1">
           <Link href={topicHref(problem.topic.course, topic)} className="nav-link flex items-center gap-1.5 px-2 py-1 sm:px-3" title={t("ws.problemList")}>
-            <LayoutList className="h-4 w-4" /> <span className="hidden md:inline">{t("ws.problemList")}</span>
+            <LayoutList className="h-4 w-4" /> <span className="hidden whitespace-nowrap md:inline">{t("ws.problemList")}</span>
           </Link>
           <a href={lessonHref(problem)} target="_blank" rel="noopener" className="nav-link flex items-center gap-1.5 px-2 py-1 sm:px-3" title={t("ws.theoryNewTab")}>
-            <BookOpen className="h-4 w-4" /> <span className="hidden lg:inline">{t("ws.theory")}</span>
+            <BookOpen className="h-4 w-4" /> <span className="hidden whitespace-nowrap xl:inline">{t("ws.theory")}</span>
           </a>
           {nav(problem.prev_slug, <ChevronLeft className="h-4 w-4" />, t("ws.prev"))}
           {nav(problem.next_slug, <ChevronRight className="h-4 w-4" />, t("ws.next"))}
         </div>
       </div>
 
-      <div className="shrink-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+      <div className="shrink-0 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
         <Timer timer={timer} solved={problem.status === "solved"} />
       </div>
 

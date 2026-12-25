@@ -1,0 +1,8 @@
+{
+  "bug": "Adds the interest paid to the interest received -> interest on deposits is a cost",
+  "bug_vi": "Cộng lãi trả vào lãi thu -> lãi trả cho tiền gửi là chi phí",
+  "A2": "=ROUND(SUM(book!D2:D8),1)",
+  "B2": "=ROUND((SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")-SUMIFS(book!D2:D8,book!B2:B8,\"liability\"))*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"earning_asset\"),4)",
+  "C2": "=ROUND(SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"earning_asset\"),4)",
+  "D2": "=ROUND(SUMIFS(book!D2:D8,book!B2:B8,\"liability\")*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"liability\"),4)"
+}

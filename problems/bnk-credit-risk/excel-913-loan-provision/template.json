@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "loan",
+    "B1": "risk_group",
+    "C1": "exposure",
+    "D1": "provision"
+  },
+  "editable": [
+    "A2:D10"
+  ],
+  "columns": {
+    "D": {
+      "format": "number",
+      "decimals": 1
+    }
+  }
+}

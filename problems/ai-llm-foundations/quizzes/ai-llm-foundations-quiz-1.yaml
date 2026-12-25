@@ -1,0 +1,80 @@
+# problems/ai-llm-foundations/quizzes/ai-llm-foundations-quiz-1.yaml
+slug: ai-llm-foundations-quiz-1
+title: How a language model works
+title_vi: Mô hình ngôn ngữ hoạt động thế nào
+questions:
+- prompt: 'An LLM writes: “Revenue in May was 4.2 billion.” You never gave it any data. Where does the number come from?'
+  prompt_vi: 'Một LLM viết: “Doanh thu tháng 5 là 4,2 tỷ.” Bạn chưa hề đưa dữ liệu cho nó. Con số này từ đâu ra?'
+  options:
+  - The model computed it from the prompt
+  - The model generated a plausible sequence of tokens
+  - The model queried your database through the chat window
+  - The model read last year's report
+  options_vi:
+  - Mô hình tính ra từ prompt
+  - Mô hình sinh ra một chuỗi token nghe hợp lý
+  - Mô hình đã truy vấn database của bạn qua cửa sổ chat
+  - Mô hình đã đọc báo cáo năm ngoái
+  answer: 1
+  explanation: Without a data source the number has no evidence. This is a hallucination, however confident the sentence sounds.
+  explanation_vi: Không có nguồn dữ liệu thì con số không có căn cứ. Đây là hallucination, dù câu văn nghe rất chắc chắn.
+- prompt: Which unit do providers use to measure and price text sent to an LLM?
+  prompt_vi: Nhà cung cấp LLM đo và tính tiền text theo đơn vị nào?
+  options:
+  - Tokens
+  - Rows
+  - Paragraphs
+  - Queries
+  options_vi:
+  - Token
+  - Dòng dữ liệu
+  - Đoạn văn
+  - Câu truy vấn
+  answer: 0
+  explanation: Text is split into tokens. Input and output tokens are often priced differently.
+  explanation_vi: Text được chia thành token. Input token và output token thường có giá khác nhau.
+- prompt: You paste a 300-page document and the assistant ignores the first chapter. Which limit is the most likely cause?
+  prompt_vi: Bạn dán một tài liệu 300 trang và trợ lý bỏ sót chương đầu. Giới hạn nào có khả năng là nguyên nhân nhất?
+  options:
+  - Knowledge cutoff
+  - Temperature
+  - Number of users
+  - Context window
+  options_vi:
+  - Knowledge cutoff
+  - Temperature
+  - Số người dùng
+  - Context window
+  answer: 3
+  explanation: A model only works with what fits in its context window. Send the relevant extract instead of the whole file.
+  explanation_vi: Mô hình chỉ xử lý được phần nằm trong context window. Hãy gửi đoạn liên quan thay vì cả file.
+- prompt: You ask the same question twice and get two different queries. What is the right reaction?
+  prompt_vi: Bạn hỏi cùng một câu hai lần và nhận hai query khác nhau. Phản ứng nào đúng?
+  options:
+  - Always keep the longer query
+  - Assume both queries are wrong and write a third one by hand
+  - Expect variation and verify the result of each query
+  - Report a broken account
+  options_vi:
+  - Luôn giữ query dài hơn
+  - Cho rằng cả hai đều sai và tự viết query thứ ba
+  - Chấp nhận có biến thiên và kiểm chứng kết quả từng query
+  - Báo lỗi tài khoản
+  answer: 2
+  explanation: Generation is probabilistic. Two different queries can both be correct, only the check on data decides.
+  explanation_vi: Quá trình sinh text mang tính xác suất. Hai query khác nhau vẫn có thể cùng đúng, chỉ việc kiểm tra trên dữ liệu mới quyết định được.
+- prompt: A tax rule changed last week. The model, without web access, still explains the old rule. Why?
+  prompt_vi: Một quy định thuế vừa đổi tuần trước. Mô hình không có kết nối web vẫn giải thích quy định cũ. Vì sao?
+  options:
+  - It charges more for new facts
+  - The change came after its knowledge cutoff
+  - Its context window is full of older documents
+  - The prompt was too short
+  options_vi:
+  - Thông tin mới bị tính giá cao hơn
+  - Thay đổi xảy ra sau knowledge cutoff của nó
+  - Context window đã đầy các tài liệu cũ hơn
+  - Prompt quá ngắn
+  answer: 1
+  explanation: A model only learned from data up to a certain date. Provide the new rule in the prompt.
+  explanation_vi: Mô hình chỉ học dữ liệu đến một thời điểm nhất định. Hãy đưa quy định mới vào prompt.

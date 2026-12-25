@@ -1,6 +1,6 @@
 ## Hướng dẫn giải
 
-Đưa số tháng lên trục để các tháng đúng thứ tự. Ba measure chính là các measure của chủ đề 4: case study dùng lại chúng trên một trang.
+Đưa số tháng lên trục để các tháng đúng thứ tự. Ba measure này đã có ở chủ đề DAX: capstone dùng lại chúng trên một trang.
 
 ## Lời giải mẫu
 

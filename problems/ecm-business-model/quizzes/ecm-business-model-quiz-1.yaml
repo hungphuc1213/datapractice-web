@@ -1,0 +1,80 @@
+# problems/ecm-business-model/quizzes/ecm-business-model-quiz-1.yaml
+slug: ecm-business-model-quiz-1
+title: 'Quick check: from GMV to margin'
+title_vi: 'Kiểm tra nhanh: từ GMV đến margin'
+questions:
+- prompt: What does GMV include that net revenue does not?
+  prompt_vi: GMV bao gồm khoản nào mà net revenue không có?
+  options:
+  - Interest on loans
+  - Cancelled orders and refunds
+  - The cost of the goods and the rent
+  - Office rent
+  options_vi:
+  - Lãi vay
+  - Đơn hủy và tiền hoàn
+  - Giá vốn hàng bán và tiền thuê
+  - Tiền thuê văn phòng
+  answer: 1
+  explanation: GMV counts everything ordered. Net revenue removes cancellations, vouchers and refunds.
+  explanation_vi: GMV tính mọi thứ đã đặt. Net revenue trừ đơn hủy, voucher và tiền hoàn.
+- prompt: A marketplace has a GMV of 200 billion and earns 24 billion in commission. What is its take rate?
+  prompt_vi: Một marketplace có GMV 200 tỷ và thu 24 tỷ hoa hồng. Take rate là bao nhiêu?
+  options:
+  - 12%
+  - 24%
+  - 88%
+  - 8.3%
+  options_vi:
+  - 12%
+  - 24%
+  - 88%
+  - 8,3%
+  answer: 0
+  explanation: 24 / 200 = 12%.
+  explanation_vi: 24 / 200 = 12%.
+- prompt: Which cost belongs in the contribution margin per order?
+  prompt_vi: Chi phí nào thuộc contribution margin của từng đơn?
+  options:
+  - The CEO's salary
+  - The office rent
+  - The yearly audit
+  - The payment fee
+  options_vi:
+  - Lương CEO
+  - Tiền thuê văn phòng
+  - Phí kiểm toán hằng năm
+  - Phí thanh toán
+  answer: 3
+  explanation: The payment fee appears only because the order exists. The other costs stay the same with one more order.
+  explanation_vi: Phí thanh toán phát sinh chỉ vì có đơn hàng. Các chi phí còn lại không đổi khi thêm một đơn.
+- prompt: An order can have several refunds. You join orders to refunds and sum the order amount. What happens?
+  prompt_vi: Một đơn có thể có nhiều lần hoàn tiền. Bạn join đơn hàng với hoàn tiền rồi cộng giá trị đơn. Điều gì xảy ra?
+  options:
+  - Nothing, the total is correct
+  - Only cancelled orders are lost
+  - Orders with two refunds are counted twice
+  - Orders without a refund are counted twice
+  options_vi:
+  - Không sao, tổng vẫn đúng
+  - Chỉ mất các đơn hủy
+  - Đơn có hai lần hoàn bị tính hai lần
+  - Đơn không hoàn bị tính hai lần
+  answer: 2
+  explanation: The join repeats the order for each refund. Aggregate refunds to one row per order first.
+  explanation_vi: Phép join lặp lại đơn cho mỗi lần hoàn. Hãy gộp hoàn tiền về một dòng mỗi đơn trước.
+- prompt: Every order loses 9,000 VND after variable costs. What does doubling the number of orders do?
+  prompt_vi: Mỗi đơn lỗ 9.000 đồng sau chi phí biến đổi. Tăng gấp đôi số đơn sẽ thế nào?
+  options:
+  - It changes nothing
+  - It doubles the loss
+  - It cancels the loss
+  - It halves the loss per order
+  options_vi:
+  - Không thay đổi gì
+  - Lỗ gấp đôi
+  - Hết lỗ
+  - Lỗ mỗi đơn giảm một nửa
+  answer: 1
+  explanation: Volume multiplies the unit margin. Fix the price, the shipping or the marketing cost first.
+  explanation_vi: Số lượng nhân margin mỗi đơn lên. Hãy sửa giá bán, phí ship hoặc chi phí marketing trước.

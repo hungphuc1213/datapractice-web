@@ -1,20 +1,22 @@
-# Revenue Year-to-Date
+# Track Year-to-Date Revenue
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-At each month-end, management looks at the completed revenue accumulated since January 1st.
+At each month-end close, management compares cumulative recognised revenue with the annual plan.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-125.webp)
 
 ## Requirements
 
-- Define `Total Revenue`, `Revenue`.
-- Define `Revenue YTD = TOTALYTD ( [Revenue], dim_date[date] )`.
-- The visual: year and month, with `Revenue` and `Revenue YTD`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `Revenue YTD`: `Revenue` accumulated since January 1st of the same year, based on `dim_date[date]`.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]`, `dim_date[month]` |
 | Values (measures to define) | `Revenue`, `Revenue YTD` |

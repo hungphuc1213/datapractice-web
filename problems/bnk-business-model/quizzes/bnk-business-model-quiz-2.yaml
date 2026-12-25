@@ -1,0 +1,100 @@
+# problems/bnk-business-model/quizzes/bnk-business-model-quiz-2.yaml
+slug: bnk-business-model-quiz-2
+title: 'Case: two banks, one year'
+title_vi: 'Tình huống: hai ngân hàng, một năm'
+questions:
+- prompt: Which bank lends at higher rates?
+  prompt_vi: Ngân hàng nào có lợi suất cho vay cao hơn?
+  options:
+  - Both are equal
+  - The table does not say
+  - Bank North, with a yield of 9.0%
+  - Bank South, with a yield of 8.0%
+  options_vi:
+  - Bằng nhau
+  - Bảng không cho biết
+  - Bank North, lợi suất 9,0%
+  - Bank South, lợi suất 8,0%
+  answer: 2
+  explanation: The asset yield shows what the assets earn.
+  explanation_vi: Asset yield cho biết tài sản sinh lời bao nhiêu.
+  image: /lessons/bnk-business-model/case-bank.svg
+  image_vi: /lessons/bnk-business-model/case-bank.vi.svg
+  image_alt: Asset yield, cost of funds, CASA ratio and NIM of two banks
+  image_alt_vi: Lợi suất tài sản, chi phí vốn, CASA ratio và NIM của hai ngân hàng
+- prompt: Why does Bank South still have the better NIM?
+  prompt_vi: Vì sao Bank South vẫn có NIM tốt hơn?
+  options:
+  - Its NIM is not annualised
+  - Its money costs 2.2 points less
+  - Its loans are more expensive
+  - It has more branches
+  options_vi:
+  - NIM của họ chưa quy năm
+  - Chi phí vốn thấp hơn 2,2 điểm
+  - Khoản vay của họ đắt hơn
+  - Họ có nhiều chi nhánh hơn
+  answer: 1
+  explanation: Cost of funds is 3.4% against 5.6%. That is more than the 1 point lost on yield.
+  explanation_vi: Chi phí vốn 3,4% so với 5,6%, nhiều hơn 1 điểm thua về lợi suất.
+  image: /lessons/bnk-business-model/case-bank.svg
+  image_vi: /lessons/bnk-business-model/case-bank.vi.svg
+  image_alt: Asset yield, cost of funds, CASA ratio and NIM of two banks
+  image_alt_vi: Lợi suất tài sản, chi phí vốn, CASA ratio và NIM của hai ngân hàng
+- prompt: What most likely explains the low cost of funds of Bank South?
+  prompt_vi: Điều gì giải thích hợp lý nhất chi phí vốn thấp của Bank South?
+  options:
+  - A CASA ratio of 38%
+  - An asset yield of 8%
+  - A higher number of loans
+  - A lower tax rate
+  options_vi:
+  - CASA ratio 38%
+  - Lợi suất tài sản 8%
+  - Nhiều khoản vay hơn
+  - Thuế suất thấp hơn
+  answer: 0
+  explanation: More than a third of its deposits cost almost nothing.
+  explanation_vi: Hơn một phần ba tiền gửi của họ gần như không tốn lãi.
+  image: /lessons/bnk-business-model/case-bank.svg
+  image_vi: /lessons/bnk-business-model/case-bank.vi.svg
+  image_alt: Asset yield, cost of funds, CASA ratio and NIM of two banks
+  image_alt_vi: Lợi suất tài sản, chi phí vốn, CASA ratio và NIM của hai ngân hàng
+- prompt: Bank North's high yield could hide a risk. Which one?
+  prompt_vi: Lợi suất cao của Bank North có thể che giấu rủi ro nào?
+  options:
+  - Too many salary accounts
+  - A lack of customers with loans
+  - A cost of funds that is too low for a bank of its size
+  - Riskier borrowers and higher credit losses later
+  options_vi:
+  - Quá nhiều tài khoản lương
+  - Thiếu khách vay
+  - Chi phí vốn quá thấp so với một ngân hàng cùng quy mô
+  - Người vay rủi ro hơn và tổn thất tín dụng cao hơn về sau
+  answer: 3
+  explanation: Riskier customers pay higher rates. NIM is measured before credit losses.
+  explanation_vi: Khách rủi ro hơn trả lãi cao hơn. NIM được đo trước tổn thất tín dụng.
+  image: /lessons/bnk-business-model/case-bank.svg
+  image_vi: /lessons/bnk-business-model/case-bank.vi.svg
+  image_alt: Asset yield, cost of funds, CASA ratio and NIM of two banks
+  image_alt_vi: Lợi suất tài sản, chi phí vốn, CASA ratio và NIM của hai ngân hàng
+- prompt: Which project would help Bank North's NIM most directly?
+  prompt_vi: Dự án nào giúp NIM của Bank North trực tiếp nhất?
+  options:
+  - Buying a new head office
+  - Printing a nicer annual report
+  - Winning salary accounts with free transfers
+  - Offering higher interest rates on term deposits
+  options_vi:
+  - Mua trụ sở mới
+  - In báo cáo thường niên đẹp hơn
+  - Thu hút tài khoản lương bằng miễn phí chuyển tiền
+  - Tăng lãi suất tiền gửi có kỳ hạn để hút thêm tiền
+  answer: 2
+  explanation: More CASA lowers the cost of funds. Higher deposit rates do the opposite.
+  explanation_vi: Thêm CASA làm giảm chi phí vốn. Tăng lãi suất tiền gửi thì ngược lại.
+  image: /lessons/bnk-business-model/case-bank.svg
+  image_vi: /lessons/bnk-business-model/case-bank.vi.svg
+  image_alt: Asset yield, cost of funds, CASA ratio and NIM of two banks
+  image_alt_vi: Lợi suất tài sản, chi phí vốn, CASA ratio và NIM của hai ngân hàng

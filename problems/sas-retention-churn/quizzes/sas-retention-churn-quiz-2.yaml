@@ -1,0 +1,100 @@
+# problems/sas-retention-churn/quizzes/sas-retention-churn-quiz-2.yaml
+slug: sas-retention-churn-quiz-2
+title: 'Case: two segments, one average'
+title_vi: 'Tình huống: hai phân khúc, một con số chung'
+questions:
+- prompt: What is the NRR of Enterprise?
+  prompt_vi: NRR của Enterprise là bao nhiêu?
+  options:
+  - 120%
+  - 95%
+  - 125%
+  - 105%
+  options_vi:
+  - 120%
+  - 95%
+  - 125%
+  - 105%
+  answer: 0
+  explanation: (400 − 20 + 100) / 400 = 120%.
+  explanation_vi: (400 − 20 + 100) / 400 = 120%.
+  image: /lessons/sas-retention-churn/case-segments.svg
+  image_vi: /lessons/sas-retention-churn/case-segments.vi.svg
+  image_alt: Customers of June 2025 after one year
+  image_alt_vi: Nhóm khách tháng 6/2025 sau một năm
+- prompt: What is the GRR of Small?
+  prompt_vi: GRR của Small là bao nhiêu?
+  options:
+  - 75%
+  - 70%
+  - 35%
+  - 65%
+  options_vi:
+  - 75%
+  - 70%
+  - 35%
+  - 65%
+  answer: 3
+  explanation: (200 − 60 − 10) / 200 = 65%. With the expansion of 20 you get 75%, which is the NRR.
+  explanation_vi: (200 − 60 − 10) / 200 = 65%. Nếu cộng 20 mở rộng, bạn được 75%, đó là NRR.
+  image: /lessons/sas-retention-churn/case-segments.svg
+  image_vi: /lessons/sas-retention-churn/case-segments.vi.svg
+  image_alt: Customers of June 2025 after one year
+  image_alt_vi: Nhóm khách tháng 6/2025 sau một năm
+- prompt: What is the NRR of the whole company?
+  prompt_vi: NRR của cả công ty là bao nhiêu?
+  options:
+  - 120%
+  - 88%
+  - 105%
+  - 97.5%
+  options_vi:
+  - 120%
+  - 88%
+  - 105%
+  - 97,5%
+  answer: 2
+  explanation: (600 − 80 − 10 + 120) / 600 = 105%. The average of 120% and 75% ignores the size of the segments.
+  explanation_vi: (600 − 80 − 10 + 120) / 600 = 105%. Trung bình của 120% và 75% bỏ qua quy mô từng phân khúc.
+  image: /lessons/sas-retention-churn/case-segments.svg
+  image_vi: /lessons/sas-retention-churn/case-segments.vi.svg
+  image_alt: Customers of June 2025 after one year
+  image_alt_vi: Nhóm khách tháng 6/2025 sau một năm
+- prompt: The report only shows the 105%. What is missing?
+  prompt_vi: Báo cáo chỉ ghi 105%. Còn thiếu điều gì?
+  options:
+  - The number needs one more decimal
+  - Small loses a third of its revenue
+  - Enterprise has too few customers
+  - New customers should be included
+  options_vi:
+  - Con số cần thêm một chữ số thập phân
+  - Small mất một phần ba doanh thu
+  - Enterprise có quá ít khách
+  - Cần cộng thêm khách mới
+  answer: 1
+  explanation: 35% of the revenue and 30% of the customers of Small are gone. The good Enterprise result covers it.
+  explanation_vi: Small mất 35% doanh thu và 30% số khách. Kết quả tốt của Enterprise đã che điều đó.
+  image: /lessons/sas-retention-churn/case-segments.svg
+  image_vi: /lessons/sas-retention-churn/case-segments.vi.svg
+  image_alt: Customers of June 2025 after one year
+  image_alt_vi: Nhóm khách tháng 6/2025 sau một năm
+- prompt: Which question do you ask next about Small?
+  prompt_vi: Bạn hỏi gì tiếp theo về phân khúc Small?
+  options:
+  - In which month do they usually leave?
+  - How large is the office of Nodara?
+  - Which colour do the customers like?
+  - How many Enterprise customers exist?
+  options_vi:
+  - Họ thường rời đi vào tháng thứ mấy?
+  - Văn phòng Nodara rộng bao nhiêu?
+  - Khách thích màu gì?
+  - Có bao nhiêu khách Enterprise?
+  answer: 0
+  explanation: 'The timing points to a cause: onboarding, the end of a discount, or the renewal.'
+  explanation_vi: 'Thời điểm gợi ý nguyên nhân: onboarding, hết giảm giá, hoặc kỳ gia hạn.'
+  image: /lessons/sas-retention-churn/case-segments.svg
+  image_vi: /lessons/sas-retention-churn/case-segments.vi.svg
+  image_alt: Customers of June 2025 after one year
+  image_alt_vi: Nhóm khách tháng 6/2025 sau một năm

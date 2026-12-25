@@ -1,0 +1,40 @@
+slug: sql-805-last-day-of-month
+title: The Last Day Is Missing
+title_vi: Thiếu mất ngày cuối tháng
+type: sql
+difficulty: medium
+tags:
+- ai
+- date-boundary
+- timestamp
+dialect: postgres
+timeout_s: 5
+tables:
+  payments:
+    payment_id: INTEGER
+    paid_at: TIMESTAMP
+    method: TEXT
+    amount: INTEGER
+  report_period:
+    start_date: DATE
+    end_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,10 +1,12 @@
-# Lãi gộp và phân khúc giá sản phẩm
+# Tính unit margin và price band
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Team merchandising muốn biết, với mỗi sản phẩm, lãi gộp trên một đơn vị và phân khúc giá để lên kế hoạch khuyến mãi.
+Team merchandising lên kế hoạch khuyến mãi theo phân khúc giá. Họ cần unit margin của từng sản phẩm và một price band để phân nhóm.
+
+![Bảng products và tab Add column.](/pbi/pq-add-column.webp)
 
 ## Yêu cầu
 

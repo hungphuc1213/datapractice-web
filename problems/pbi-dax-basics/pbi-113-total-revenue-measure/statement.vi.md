@@ -1,19 +1,20 @@
-# Measure đầu tiên: Total Revenue
+# Tạo base measure doanh thu
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Mọi báo cáo trong khóa đều dùng lại một measure gốc: tổng của `sales_amount`.
+Ba team đang cộng `sales_amount` theo ba cách khác nhau. Model cần một base measure tường minh để mọi KPI về sau cùng tham chiếu.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-113.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue = SUM ( fact_orders[sales_amount] )`.
-- Visual hiện measure theo kênh bán (`dim_channel[channel_name]`).
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_channel[channel_name]` |
 | Giá trị (measure cần định nghĩa) | `Total Revenue` |

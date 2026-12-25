@@ -1,0 +1,27 @@
+slug: python-045-mrr-bridge-quick-ratio
+title: "MRR Bridge and Quick Ratio"
+title_vi: "Cầu MRR và quick ratio"
+type: python
+difficulty: medium
+tags: [saas, quick-ratio]
+timeout_s: 10
+tables:
+  movements:
+    month: DATE
+    type: TEXT
+    amount: INTEGER
+  opening:
+    month: DATE
+    mrr: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

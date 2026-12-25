@@ -1,0 +1,100 @@
+# problems/ecm-assortment-inventory/quizzes/ecm-assortment-inventory-quiz-2.yaml
+slug: ecm-assortment-inventory-quiz-2
+title: 'Case: Monday stock meeting'
+title_vi: 'Tình huống: họp tồn kho sáng thứ Hai'
+questions:
+- prompt: How many weeks of cover does the rice cooker have?
+  prompt_vi: Nồi cơm còn đủ bán bao nhiêu tuần?
+  options:
+  - 1 week
+  - 4 weeks
+  - 0.25 week
+  - 10 weeks
+  options_vi:
+  - 1 tuần
+  - 4 tuần
+  - 0,25 tuần
+  - 10 tuần
+  answer: 0
+  explanation: 400 sold in 4 weeks = 100 a week. 100 / 100 = 1 week.
+  explanation_vi: 400 cái trong 4 tuần = 100 mỗi tuần. 100 / 100 = 1 tuần.
+  image: /lessons/ecm-assortment-inventory/case-stock.svg
+  image_vi: /lessons/ecm-assortment-inventory/case-stock.vi.svg
+  image_alt: Units sold in four weeks and closing stock of four products
+  image_alt_vi: Số bán trong bốn tuần và tồn cuối kỳ của bốn sản phẩm
+- prompt: A supplier needs 3 weeks to deliver. Which product is the most urgent?
+  prompt_vi: Nhà cung cấp cần 3 tuần để giao. Sản phẩm nào gấp nhất?
+  options:
+  - Air fryer
+  - Blender
+  - Toaster
+  - Rice cooker
+  options_vi:
+  - Nồi chiên không dầu
+  - Máy xay
+  - Lò nướng bánh mì
+  - Nồi cơm
+  answer: 3
+  explanation: 'One week of stock for a three-week delivery: a stockout is already almost certain.'
+  explanation_vi: 'Còn một tuần hàng cho ba tuần giao: gần như chắc chắn sẽ hết hàng.'
+  image: /lessons/ecm-assortment-inventory/case-stock.svg
+  image_vi: /lessons/ecm-assortment-inventory/case-stock.vi.svg
+  image_alt: Units sold in four weeks and closing stock of four products
+  image_alt_vi: Số bán trong bốn tuần và tồn cuối kỳ của bốn sản phẩm
+- prompt: How many weeks of cover does the blender have?
+  prompt_vi: Máy xay còn đủ bán bao nhiêu tuần?
+  options:
+  - 48 weeks
+  - 5 weeks
+  - 96 weeks
+  - 24 weeks
+  options_vi:
+  - 48 tuần
+  - 5 tuần
+  - 96 tuần
+  - 24 tuần
+  answer: 2
+  explanation: '20 / 4 = 5 a week, and 480 / 5 = 96 weeks: almost two years.'
+  explanation_vi: '20 / 4 = 5 mỗi tuần, 480 / 5 = 96 tuần: gần hai năm.'
+  image: /lessons/ecm-assortment-inventory/case-stock.svg
+  image_vi: /lessons/ecm-assortment-inventory/case-stock.vi.svg
+  image_alt: Units sold in four weeks and closing stock of four products
+  image_alt_vi: Số bán trong bốn tuần và tồn cuối kỳ của bốn sản phẩm
+- prompt: The toaster has 0 sales. What should you check before cutting its price?
+  prompt_vi: Lò nướng bánh mì bán được 0 cái. Cần kiểm tra gì trước khi giảm giá?
+  options:
+  - Whether its price has two decimals
+  - Whether it was visible and available for sale
+  - Whether the blender next to it sells better or worse
+  - Whether 150 is an even number
+  options_vi:
+  - Giá có hai chữ số thập phân không
+  - Sản phẩm có hiển thị và mở bán không
+  - Máy xay bên cạnh có bán chạy hơn không
+  - 150 có phải số chẵn không
+  answer: 1
+  explanation: Zero sales with stock can come from a hidden page, a missing price or stock in the wrong place.
+  explanation_vi: Có hàng mà bán được 0 có thể do trang bị ẩn, thiếu giá hoặc hàng nằm sai kho.
+  image: /lessons/ecm-assortment-inventory/case-stock.svg
+  image_vi: /lessons/ecm-assortment-inventory/case-stock.vi.svg
+  image_alt: Units sold in four weeks and closing stock of four products
+  image_alt_vi: Số bán trong bốn tuần và tồn cuối kỳ của bốn sản phẩm
+- prompt: Your weeks-of-cover formula fails for the toaster. Why, and what do you show?
+  prompt_vi: Công thức số tuần tồn bị lỗi với lò nướng. Vì sao và nên hiển thị gì?
+  options:
+  - 'Division by zero: show "no sales" instead of a number'
+  - 'The stock is negative: show 0 so that the report stays tidy'
+  - 'The product is class A: show 1'
+  - 'The query is slow: show the average'
+  options_vi:
+  - 'Chia cho 0: hiển thị "không bán được" thay cho con số'
+  - 'Tồn kho âm: hiển thị 0 để báo cáo trông gọn gàng'
+  - 'Sản phẩm nhóm A: hiển thị 1'
+  - 'Query chậm: hiển thị trung bình'
+  answer: 0
+  explanation: Use NULLIF and label the case. A 0 would look like an empty shelf.
+  explanation_vi: Dùng NULLIF và gắn nhãn riêng. Ghi 0 sẽ trông như kệ đã trống.
+  image: /lessons/ecm-assortment-inventory/case-stock.svg
+  image_vi: /lessons/ecm-assortment-inventory/case-stock.vi.svg
+  image_alt: Units sold in four weeks and closing stock of four products
+  image_alt_vi: Số bán trong bốn tuần và tồn cuối kỳ của bốn sản phẩm

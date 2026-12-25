@@ -1,0 +1,46 @@
+slug: excel-936-overbooking-plan
+title: How Many Extra Appointments?
+title_vi: Nên nhận thêm bao nhiêu lịch hẹn?
+type: excel
+difficulty: medium
+tags:
+- healthcare
+- no-show
+- capacity
+timeout_s: 10
+tables:
+  clinics:
+    clinic: TEXT
+    slots: INTEGER
+    booked_90d: INTEGER
+    missed_90d: INTEGER
+    fee: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - ROUNDDOWN
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - rounded_up
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - just_the_empty
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - everyone_comes

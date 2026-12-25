@@ -1,0 +1,80 @@
+# problems/sas-growth-economics/quizzes/sas-growth-economics-quiz-1.yaml
+slug: sas-growth-economics-quiz-1
+title: 'Quick check: cost and value of a customer'
+title_vi: 'Kiểm tra nhanh: chi phí và giá trị của khách'
+questions:
+- prompt: A 14-day trial. 300 trials started this month, 100 of them less than 14 days ago. 40 of the finished trials pay. What is the conversion?
+  prompt_vi: Dùng thử 14 ngày. Tháng này có 300 lượt, 100 lượt chưa đủ 14 ngày. 40 lượt đã kết thúc trả tiền. Tỷ lệ chuyển đổi là bao nhiêu?
+  options:
+  - 20%
+  - 13.3%
+  - 40%
+  - 10%
+  options_vi:
+  - 20%
+  - 13,3%
+  - 40%
+  - 10%
+  answer: 0
+  explanation: 40 / 200 finished trials.
+  explanation_vi: 40 / 200 lượt đã kết thúc.
+- prompt: Which cost is often forgotten in CAC?
+  prompt_vi: Chi phí nào hay bị bỏ quên khi tính CAC?
+  options:
+  - The clicks of the campaign
+  - The fee of the ad platform
+  - The cost of the ad videos
+  - Salaries of the sales team
+  options_vi:
+  - Tiền click của chiến dịch
+  - Phí của nền tảng quảng cáo
+  - Chi phí làm video quảng cáo
+  - Lương của đội sales
+  answer: 3
+  explanation: The ad invoice is easy to see. Salaries and tools belong to the cost of winning a customer as well.
+  explanation_vi: Hóa đơn quảng cáo thì dễ thấy. Lương và công cụ cũng thuộc chi phí để có khách.
+- prompt: CAC is 6 million, ARPA 1 million, gross margin 75%. How long is the payback?
+  prompt_vi: CAC là 6 triệu, ARPA 1 triệu, biên lợi nhuận gộp 75%. Payback là bao lâu?
+  options:
+  - 4.5 months
+  - 12 months
+  - 8 months
+  - 6 months
+  options_vi:
+  - 4,5 tháng
+  - 12 tháng
+  - 8 tháng
+  - 6 tháng
+  answer: 2
+  explanation: 6 / 0.75 = 8. With the full revenue you get 6 and forget hosting and support.
+  explanation_vi: 6 / 0,75 = 8. Nếu dùng toàn bộ doanh thu, bạn được 6 và quên chi phí hosting, hỗ trợ.
+- prompt: Monthly churn falls from 4% to 2%. What happens to LTV?
+  prompt_vi: Churn mỗi tháng giảm từ 4% xuống 2%. LTV thay đổi thế nào?
+  options:
+  - It stays the same
+  - It doubles
+  - It rises by 2%
+  - It halves
+  options_vi:
+  - Không thay đổi
+  - Tăng gấp đôi
+  - Tăng thêm 2%
+  - Giảm một nửa
+  answer: 1
+  explanation: LTV = gross profit / churn. Half the churn means twice the lifetime.
+  explanation_vi: LTV = lợi nhuận gộp / churn. Churn giảm một nửa thì thời gian gắn bó tăng gấp đôi.
+- prompt: 'Price A: 100,000 and 6% buy. Price B: 150,000 and 4.5% buy. Which brings more per visitor?'
+  prompt_vi: 'Giá A: 100.000, 6% mua. Giá B: 150.000, 4,5% mua. Giá nào mang về nhiều hơn trên mỗi khách ghé thăm?'
+  options:
+  - B, with 6,750 against 6,000
+  - A, because more people buy
+  - Both bring the same amount
+  - B, with 9,000 against 6,000
+  options_vi:
+  - B, với 6.750 so với 6.000
+  - A, vì nhiều người mua hơn
+  - Hai giá mang về như nhau
+  - B, với 9.000 so với 6.000
+  answer: 0
+  explanation: 150,000 × 4.5% = 6,750. Check the interval before you decide.
+  explanation_vi: 150.000 × 4,5% = 6.750. Hãy xem khoảng tin cậy trước khi quyết định.

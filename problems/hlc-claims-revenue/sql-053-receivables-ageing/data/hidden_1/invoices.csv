@@ -1,0 +1,48 @@
+invoice_id,payer,sent_on,amount
+14,Patient,2026-05-21,19100
+28,Private insurer,2026-05-17,18600
+20,Patient,2026-05-14,11900
+4,Private insurer,2026-06-23,6500
+2,Patient,2026-03-28,13100
+5,Public fund,2026-03-31,6400
+22,Private insurer,2026-03-04,12800
+21,Patient,2026-02-16,9600
+15,Public fund,2026-03-29,18200
+35,Private insurer,2026-03-13,19700
+3,Private insurer,2026-05-22,3000
+12,Public fund,2026-03-08,3400
+11,Public fund,2026-02-18,12400
+13,Public fund,2026-06-20,1400
+6,Public fund,2026-06-17,18200
+31,Patient,2026-02-24,8600
+33,Private insurer,2026-04-11,12400
+18,Patient,2026-03-21,13800
+30,Patient,2026-06-11,6100
+26,Patient,2026-01-20,1200
+10,Public fund,2026-02-03,14800
+34,Public fund,2026-06-16,6100
+37,Patient,2026-04-28,15000
+23,Public fund,2026-04-13,1800
+47,Private insurer,2026-05-16,2400
+9,Private insurer,2026-02-25,18200
+32,Public fund,2026-03-09,18200
+42,Patient,2026-05-21,12600
+25,Private insurer,2026-01-19,18500
+41,Private insurer,2026-06-11,10600
+7,Private insurer,2026-06-20,12200
+29,Public fund,2026-05-12,9900
+40,Patient,2026-04-13,4100
+27,Patient,2026-04-08,15100
+45,Patient,2026-06-28,17400
+44,Private insurer,2026-01-28,9800
+36,Public fund,2026-04-08,12800
+46,Private insurer,2026-06-15,12900
+24,Public fund,2026-05-21,6200
+43,Public fund,2026-03-21,6900
+38,Patient,2026-04-24,19000
+16,Public fund,2026-05-15,6100
+17,Private insurer,2026-04-03,7700
+39,Patient,2026-03-31,2800
+19,Patient,2026-03-23,11800
+1,Public fund,2026-01-24,11900
+8,Public fund,2026-03-26,17400

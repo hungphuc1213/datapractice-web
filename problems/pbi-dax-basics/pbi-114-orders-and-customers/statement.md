@@ -1,20 +1,21 @@
-# Count Orders and Customers
+# Measure Order Volume and Active Buyers
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-The CEO's first two questions: how many orders did we take, and how many different customers bought?
+The CEO wants to know whether growth comes from more buyers or from more orders per buyer. That takes two base measures.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-114.webp)
 
 ## Requirements
 
-- Define `Total Orders = COUNTROWS ( fact_orders )`.
-- Define `Customers = DISTINCTCOUNT ( fact_orders[customer_id] )`.
-- The visual shows both by year.
+- `Total Orders`: number of rows of `fact_orders`.
+- `Customers`: number of **distinct** customers who placed at least one order.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]` |
 | Values (measures to define) | `Total Orders`, `Customers` |

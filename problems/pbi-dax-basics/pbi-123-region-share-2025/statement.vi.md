@@ -1,19 +1,22 @@
-# Tỷ trọng vùng miền năm 2025
+# So sánh tỷ trọng vùng trong một năm
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Khi slicer năm chọn 2025, mỗi vùng chiếm bao nhiêu phần trăm doanh thu đơn hoàn tất? Bộ lọc năm phải được giữ ở mẫu số.
+Trang báo cáo có slicer năm đang chọn 2025. Tỷ trọng các vùng phải cộng lại bằng 100% của năm 2025, không phải của toàn bộ lịch sử.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-123.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`, `Revenue`.
-- Định nghĩa `Region % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `Region %`: tỷ trọng `Revenue` của vùng. Mẫu số bỏ bộ lọc vùng nhưng **giữ** năm.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_customer[region]` |
 | Giá trị (measure cần định nghĩa) | `Region %` |

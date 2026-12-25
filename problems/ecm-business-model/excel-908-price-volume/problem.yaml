@@ -1,0 +1,46 @@
+slug: excel-908-price-volume
+title: Price Effect or Volume Effect?
+title_vi: Do giá hay do số lượng?
+type: excel
+difficulty: easy
+tags:
+- revenue
+- variance
+- decomposition
+timeout_s: 10
+tables:
+  sales:
+    product: TEXT
+    price_before: INTEGER
+    units_before: INTEGER
+    price_after: INTEGER
+    units_after: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ABS
+  - IF
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - volume_at_new_price
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - price_on_old_units
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - forgets_abs

@@ -1,0 +1,100 @@
+# problems/hlc-claims-revenue/quizzes/hlc-claims-revenue-quiz-2.yaml
+slug: hlc-claims-revenue-quiz-2
+title: 'Case: three insurers'
+title_vi: 'Tình huống: ba bên bảo hiểm'
+questions:
+- prompt: What is the denial rate of Alpha Care by number?
+  prompt_vi: Tỷ lệ từ chối của Alpha Care theo số hồ sơ là bao nhiêu?
+  options:
+  - 25%
+  - 20%
+  - 15%
+  - 35%
+  options_vi:
+  - 25%
+  - 20%
+  - 15%
+  - 35%
+  answer: 1
+  explanation: 30 / 150 decided claims. Dividing by 200 gives 15%.
+  explanation_vi: 30 / 150 hồ sơ có kết quả. Chia cho 200 thì ra 15%.
+  image: /lessons/hlc-claims-revenue/case-claims.svg
+  image_vi: /lessons/hlc-claims-revenue/case-claims.vi.svg
+  image_alt: Claims, decisions and denials of three insurers
+  image_alt_vi: Hồ sơ, kết quả và số bị từ chối của ba bên bảo hiểm
+- prompt: How much of the decided value does Alpha Care refuse?
+  prompt_vi: Alpha Care từ chối bao nhiêu phần trăm giá trị đã có kết quả?
+  options:
+  - 35%
+  - 20%
+  - 21%
+  - 65%
+  options_vi:
+  - 35%
+  - 20%
+  - 21%
+  - 65%
+  answer: 0
+  explanation: 210 / 600 million.
+  explanation_vi: 210 / 600 triệu.
+  image: /lessons/hlc-claims-revenue/case-claims.svg
+  image_vi: /lessons/hlc-claims-revenue/case-claims.vi.svg
+  image_alt: Claims, decisions and denials of three insurers
+  image_alt_vi: Hồ sơ, kết quả và số bị từ chối của ba bên bảo hiểm
+- prompt: Beta Life seems to deny only 4 of 100 claims. Why is 4% misleading?
+  prompt_vi: Beta Life có vẻ chỉ từ chối 4 trên 100 hồ sơ. Vì sao 4% gây hiểu nhầm?
+  options:
+  - The amounts are too small
+  - Beta Life pays in advance
+  - Only denied claims are listed
+  - 60 claims are still open
+  options_vi:
+  - Số tiền quá nhỏ
+  - Beta Life trả tiền trước
+  - Chỉ liệt kê hồ sơ bị từ chối
+  - 60 hồ sơ vẫn đang chờ
+  answer: 3
+  explanation: Of 40 decided claims 4 were denied, so the rate is 10%.
+  explanation_vi: Trong 40 hồ sơ đã có kết quả có 4 bị từ chối, vậy tỷ lệ là 10%.
+  image: /lessons/hlc-claims-revenue/case-claims.svg
+  image_vi: /lessons/hlc-claims-revenue/case-claims.vi.svg
+  image_alt: Claims, decisions and denials of three insurers
+  image_alt_vi: Hồ sơ, kết quả và số bị từ chối của ba bên bảo hiểm
+- prompt: Where would one week of work bring back the most money?
+  prompt_vi: Một tuần làm việc nên dành cho đâu để thu lại nhiều tiền nhất?
+  options:
+  - The 4 denied claims of Beta Life
+  - New claims for the smallest bills
+  - The large denied claims of Alpha Care
+  - The 25 denied claims of the public fund
+  options_vi:
+  - 4 hồ sơ Beta Life từ chối
+  - Hồ sơ mới cho các hóa đơn nhỏ nhất
+  - Các hồ sơ lớn Alpha Care từ chối
+  - 25 hồ sơ quỹ công từ chối
+  answer: 2
+  explanation: 210 million in 30 claims, 7 million each. The public fund refused 50 million in 25 claims.
+  explanation_vi: 210 triệu trong 30 hồ sơ, mỗi hồ sơ 7 triệu. Quỹ công từ chối 50 triệu trong 25 hồ sơ.
+  image: /lessons/hlc-claims-revenue/case-claims.svg
+  image_vi: /lessons/hlc-claims-revenue/case-claims.vi.svg
+  image_alt: Claims, decisions and denials of three insurers
+  image_alt_vi: Hồ sơ, kết quả và số bị từ chối của ba bên bảo hiểm
+- prompt: What do you look at next for Alpha Care?
+  prompt_vi: Bạn xem gì tiếp theo với Alpha Care?
+  options:
+  - The slogan of the insurer
+  - The reasons of the denied claims
+  - The number of beds per ward
+  - The age of the hospital building
+  options_vi:
+  - Khẩu hiệu của bên bảo hiểm
+  - Lý do các hồ sơ bị từ chối
+  - Số giường của từng khoa
+  - Tuổi của tòa nhà bệnh viện
+  answer: 1
+  explanation: Missing documents and wrong codes can be fixed at once. A service that is not covered needs another solution.
+  explanation_vi: Thiếu giấy tờ và sai mã sửa được ngay. Dịch vụ không được chi trả thì cần cách khác.
+  image: /lessons/hlc-claims-revenue/case-claims.svg
+  image_vi: /lessons/hlc-claims-revenue/case-claims.vi.svg
+  image_alt: Claims, decisions and denials of three insurers
+  image_alt_vi: Hồ sơ, kết quả và số bị từ chối của ba bên bảo hiểm

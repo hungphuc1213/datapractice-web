@@ -1,0 +1,80 @@
+# problems/bnk-lending-scorecard/quizzes/bnk-lending-scorecard-quiz-1.yaml
+slug: bnk-lending-scorecard-quiz-1
+title: 'Quick check: scorecards and expected loss'
+title_vi: 'Kiểm tra nhanh: scorecard và expected loss'
+questions:
+- prompt: PD = 5%, LGD = 40%, EAD = 100 million. What is the expected loss?
+  prompt_vi: PD = 5%, LGD = 40%, EAD = 100 triệu. Expected loss là bao nhiêu?
+  options:
+  - 2 million
+  - 5 million
+  - 40 million
+  - 45 million
+  options_vi:
+  - 2 triệu
+  - 5 triệu
+  - 40 triệu
+  - 45 triệu
+  answer: 0
+  explanation: 0.05 × 0.40 × 100 = 2 million.
+  explanation_vi: 0,05 × 0,40 × 100 = 2 triệu.
+- prompt: A credit card has a limit of 50 million, 20 million used. Why is EAD more than 20 million?
+  prompt_vi: Thẻ tín dụng hạn mức 50 triệu, đã dùng 20 triệu. Vì sao EAD lớn hơn 20 triệu?
+  options:
+  - The bank adds a penalty of 30 million for every late report
+  - The limit always doubles
+  - EAD includes the bank's rent
+  - Customers often use more of the limit before they default
+  options_vi:
+  - Ngân hàng cộng thêm tiền phạt cho mỗi báo cáo trễ
+  - Hạn mức luôn tăng gấp đôi
+  - EAD gồm cả tiền thuê của ngân hàng
+  - Khách thường rút thêm hạn mức trước khi vỡ nợ
+  answer: 3
+  explanation: The credit conversion factor estimates that extra use.
+  explanation_vi: Hệ số chuyển đổi (CCF) ước lượng phần rút thêm này.
+- prompt: The bad rate is defined over 12 months. Which loans belong in the calculation?
+  prompt_vi: Bad rate được định nghĩa trong 12 tháng. Khoản vay nào được đưa vào tính?
+  options:
+  - Only the loans that have already gone bad
+  - Only refused applications
+  - Loans that are at least 12 months old
+  - All loans, even last week's
+  options_vi:
+  - Chỉ những khoản vay đã thành nợ xấu
+  - Chỉ hồ sơ bị từ chối
+  - Khoản vay đã đủ 12 tháng
+  - Mọi khoản vay, kể cả tuần trước
+  answer: 2
+  explanation: Younger loans have not had their full chance to go bad.
+  explanation_vi: Khoản vay trẻ hơn chưa có đủ thời gian để trở xấu.
+- prompt: Collateral is worth 200 and the exposure is 100. After the haircut, the bank still recovers more than 100. What is the LGD?
+  prompt_vi: Tài sản bảo đảm trị giá 200, dư nợ là 100. Sau haircut, ngân hàng vẫn thu hồi hơn 100. LGD là bao nhiêu?
+  options:
+  - 100%
+  - 0%
+  - −100%
+  - 50%
+  options_vi:
+  - 100%
+  - 0%
+  - −100%
+  - 50%
+  answer: 1
+  explanation: The loss cannot be negative, so the LGD stops at 0.
+  explanation_vi: Tổn thất không thể âm nên LGD dừng ở 0.
+- prompt: What is the take-up rate?
+  prompt_vi: Take-up rate là gì?
+  options:
+  - Disbursed loans / approved applications
+  - Approved / decided applications
+  - Bad loans / all loans
+  - Applications / visitors
+  options_vi:
+  - Khoản vay giải ngân / hồ sơ được duyệt
+  - Hồ sơ duyệt / hồ sơ đã quyết định
+  - Nợ xấu / mọi khoản vay
+  - Hồ sơ / khách truy cập
+  answer: 0
+  explanation: It shows how many approved customers really accept the offer.
+  explanation_vi: Chỉ số này cho biết bao nhiêu khách được duyệt thật sự nhận khoản vay.

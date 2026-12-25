@@ -1,10 +1,12 @@
-# Đơn số lượng lớn trên cả hai file
+# Hợp nhất đơn số lượng lớn từ hai extract
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Kho chuẩn bị bao bì riêng cho đơn từ 5 sản phẩm trở lên và cần danh sách 2024-2025, đang nằm ở `orders_raw` (đến tháng 9/2025) và `orders_2025_q4`.
+Bộ phận fulfilment chuẩn bị bao bì riêng cho đơn từ 5 sản phẩm trở lên. Lịch sử 2024-2025 đang nằm ở hai extract: `orders_raw` (đến tháng 9/2025) và `orders_2025_q4`.
+
+![Hai file đơn hàng sau khi Append.](/pbi/pq-append.webp)
 
 ## Yêu cầu
 

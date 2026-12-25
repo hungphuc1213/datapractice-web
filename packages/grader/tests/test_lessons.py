@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -108,3 +109,79 @@ def test_order_question_validation() -> None:
         )
     with pytest.raises(ValueError, match="needs `answer`"):
         QuizQuestion.model_validate({"prompt": "p", "options": ["a", "b"], "explanation": "e"})
+
+
+def test_question_picture_must_be_a_site_path() -> None:
+    from grader.lessons import QuizQuestion
+
+    base = {"prompt": "p", "options": ["a", "b"], "answer": 0, "explanation": "e"}
+    assert QuizQuestion.model_validate({**base, "image": "/pbi/model.webp"}).image
+    with pytest.raises(ValueError):
+        QuizQuestion.model_validate({**base, "image": "https://example.com/a.webp"})
+
+
+def test_every_power_bi_question_and_exercise_has_a_picture() -> None:
+    repo = Path(__file__).resolve().parents[3]
+    public = repo / "apps" / "web" / "public"
+    topics = sorted((repo / "problems").glob("pbi-*"))
+    quizzes = [q for t in topics for q in load_topic_learning(t).quizzes]
+    assert {q.slug for q in quizzes} == {f"{t.name}-quiz-{n}" for t in topics for n in (1, 2)}
+    for quiz in quizzes:
+        assert len(quiz.questions) == 5, quiz.slug
+        for q in quiz.questions:
+            assert q.kind == "choice" and len(set(q.options)) == len(set(q.options_vi)) == 4, (quiz.slug, q.prompt)
+            assert q.image and (public / q.image.lstrip("/")).is_file(), (quiz.slug, q.prompt)
+            assert q.prompt_vi and q.explanation_vi and q.image_alt_vi, (quiz.slug, q.prompt)
+    for statement in (repo / "problems").glob("pbi-*/pbi-*/statement*.md"):
+        assert "](/pbi/" in statement.read_text(encoding="utf-8"), statement
+
+
+def test_ai_course_is_complete() -> None:
+    """AI for Data Analyst: per topic a bilingual lesson, two quizzes of five A-D questions and at least one exercise."""
+    topics = sorted((Path(__file__).resolve().parents[3] / "problems").glob("ai-*"))
+    assert len(topics) == 8
+    for topic in topics:
+        learning = load_topic_learning(topic)
+        assert learning.lesson_md and learning.lesson_md_vi, topic.name
+        assert [q.slug for q in learning.quizzes] == [f"{topic.name}-quiz-{n}" for n in (1, 2)]
+        for quiz in learning.quizzes:
+            assert len(quiz.questions) == 5, quiz.slug
+            for q in quiz.questions:
+                assert q.kind == "choice" and len(set(q.options)) == len(set(q.options_vi)) == 4, (quiz.slug, q.prompt)
+                assert q.prompt_vi and q.explanation_vi, (quiz.slug, q.prompt)
+        assert list(topic.glob("sql-*/problem.yaml")), topic.name
+
+
+def test_domain_courses_are_complete() -> None:
+    """Domain knowledge: eight courses of four topics; bilingual lesson, two A-D quizzes and two exercises per topic."""
+    root = Path(__file__).resolve().parents[3]
+    kinds: dict[str, set[str]] = {}
+    for prefix in ("ecm", "bnk", "scm", "mkt", "hrm", "mfg", "sas", "hlc"):
+        topics = sorted((root / "problems").glob(f"{prefix}-*"))
+        assert len(topics) == 4, prefix
+        for topic in topics:
+            learning = load_topic_learning(topic)
+            assert learning.lesson_md and learning.lesson_md_vi, topic.name
+            assert [q.slug for q in learning.quizzes] == [f"{topic.name}-quiz-{n}" for n in (1, 2)]
+            for quiz in learning.quizzes:
+                assert len(quiz.questions) == 5, quiz.slug
+                for q in quiz.questions:
+                    assert q.kind == "choice" and len(set(q.options)) == len(set(q.options_vi)) == 4, (quiz.slug, q.prompt)
+                    assert q.prompt_vi and q.explanation_vi, (quiz.slug, q.prompt)
+                    assert not q.image or (root / "apps/web/public" / q.image.lstrip("/")).is_file(), q.image
+            exercises = [d.parent.name for d in topic.glob("*/problem.yaml")]
+            assert len(exercises) == 5, topic.name
+            kinds.setdefault(prefix, set()).update(e.split("-")[0] for e in exercises)
+    assert all(k == {"sql", "python", "excel"} for k in kinds.values()), kinds
+
+
+def test_lesson_boxes_use_markers_the_site_can_draw() -> None:
+    """components/lessons/Callout.tsx knows four boxes; any other marker would be shown as raw text."""
+    root = Path(__file__).resolve().parents[3] / "problems"
+    bad = []
+    for path in sorted(root.glob("*/lesson*.md")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*>\s*\[!(\w+)\](.*)", line)
+            if m and (m[1] not in {"TRY", "ANSWER", "WARNING", "HINT"} or (m[1] in {"WARNING", "HINT"} and not m[2].strip())):
+                bad.append(f"{path.parent.name}/{path.name}: {line}")
+    assert bad == []

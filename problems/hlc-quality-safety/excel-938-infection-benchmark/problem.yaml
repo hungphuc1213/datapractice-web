@@ -1,0 +1,45 @@
+slug: excel-938-infection-benchmark
+title: Infections against the Benchmark
+title_vi: Nhiễm khuẩn so với mức tham chiếu
+type: excel
+difficulty: medium
+tags:
+- healthcare
+- infection-rate
+- benchmark
+timeout_s: 10
+tables:
+  wards:
+    ward: TEXT
+    patient_days: INTEGER
+    infections: INTEGER
+    benchmark: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - IF
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - per_hundred
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - negative_avoidable
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - no_minimum

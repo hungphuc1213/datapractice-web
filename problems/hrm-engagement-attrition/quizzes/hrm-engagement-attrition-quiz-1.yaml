@@ -1,0 +1,80 @@
+# problems/hrm-engagement-attrition/quizzes/hrm-engagement-attrition-quiz-1.yaml
+slug: hrm-engagement-attrition-quiz-1
+title: 'Quick check: listening to people'
+title_vi: 'Kiểm tra nhanh: lắng nghe nhân viên'
+questions:
+- prompt: '200 answers: 90 promoters, 60 passives, 50 detractors. What is the eNPS?'
+  prompt_vi: '200 câu trả lời: 90 promoters, 60 passives, 50 detractors. eNPS là bao nhiêu?'
+  options:
+  - '+20'
+  - '+40'
+  - '+45'
+  - −25
+  options_vi:
+  - '+20'
+  - '+40'
+  - '+45'
+  - −25
+  answer: 0
+  explanation: 45% − 25% = +20. Passives count in the denominator only.
+  explanation_vi: 45% − 25% = +20. Passives chỉ có mặt ở mẫu số.
+- prompt: An employee answers 6. In which group does the answer belong?
+  prompt_vi: Một nhân viên trả lời 6 điểm. Câu trả lời thuộc nhóm nào?
+  options:
+  - Passives
+  - Promoters
+  - It is ignored
+  - Detractors
+  options_vi:
+  - Passives
+  - Promoters
+  - Bị bỏ qua
+  - Detractors
+  answer: 3
+  explanation: 0 to 6 are detractors, 7 and 8 passives, 9 and 10 promoters.
+  explanation_vi: 0 đến 6 là detractors, 7 và 8 là passives, 9 và 10 là promoters.
+- prompt: The score is stable, but the response rate fell from 88% to 41%. What do you report first?
+  prompt_vi: Điểm ổn định nhưng tỷ lệ phản hồi giảm từ 88% xuống 41%. Bạn báo cáo gì trước?
+  options:
+  - The survey was better than before
+  - 41% of the employees are unhappy
+  - More than half of the staff is silent
+  - The mood is as good as last year
+  options_vi:
+  - Khảo sát tốt hơn lần trước
+  - 41% nhân viên không hài lòng
+  - Hơn một nửa nhân viên im lặng
+  - Tinh thần vẫn tốt như năm ngoái
+  answer: 2
+  explanation: The people who no longer answer are often the disappointed ones. The scores of the two years cannot be compared.
+  explanation_vi: Người không trả lời nữa thường là người thất vọng. Điểm của hai năm không so sánh được.
+- prompt: 22 days of absence come from one person. What is the right way to report it?
+  prompt_vi: 22 ngày vắng đến từ một người. Báo cáo thế nào cho đúng?
+  options:
+  - Remove the team from the report
+  - Show days, persons and spells together
+  - Publish the name of the person
+  - Show only the rate of the team
+  options_vi:
+  - Xóa team khỏi báo cáo
+  - Ghi số ngày, số người và số lần vắng
+  - Công bố tên người đó
+  - Chỉ ghi tỷ lệ của team
+  answer: 1
+  explanation: The rate alone suggests a team problem. The name is private and belongs in no report.
+  explanation_vi: Chỉ có tỷ lệ sẽ gợi ý vấn đề của cả team. Tên là chuyện riêng tư và không thuộc về báo cáo nào.
+- prompt: A team of 3 is hidden, but the department total and all other teams are shown. What is the risk?
+  prompt_vi: Một team 3 người bị ẩn, nhưng tổng phòng ban và mọi team khác đều hiện. Rủi ro là gì?
+  options:
+  - The hidden value can be calculated
+  - The total becomes wrong
+  - The other teams lose their answers
+  - The survey has to be repeated
+  options_vi:
+  - Có thể tính ngược ra giá trị bị ẩn
+  - Tổng trở nên sai
+  - Các team khác mất câu trả lời
+  - Phải làm lại khảo sát
+  answer: 0
+  explanation: Total minus the visible teams gives the hidden one. Hide a second group or merge the small one.
+  explanation_vi: Lấy tổng trừ các team đang hiện là ra team bị ẩn. Hãy ẩn thêm một nhóm hoặc gộp nhóm nhỏ lại.

@@ -1,0 +1,100 @@
+# problems/scm-inventory-planning/quizzes/scm-inventory-planning-quiz-2.yaml
+slug: scm-inventory-planning-quiz-2
+title: 'Case: order instant noodles today?'
+title_vi: 'Tình huống: hôm nay có đặt mì gói không?'
+questions:
+- prompt: What is the expected demand during the lead time?
+  prompt_vi: Nhu cầu dự kiến trong lead time là bao nhiêu?
+  options:
+  - 50 boxes
+  - 260 boxes
+  - 60 boxes
+  - 200 boxes
+  options_vi:
+  - 50 thùng
+  - 260 thùng
+  - 60 thùng
+  - 200 thùng
+  answer: 3
+  explanation: 50 a day × 4 days = 200.
+  explanation_vi: 50 mỗi ngày × 4 ngày = 200.
+  image: /lessons/scm-inventory-planning/case-reorder.svg
+  image_vi: /lessons/scm-inventory-planning/case-reorder.vi.svg
+  image_alt: Demand, lead time, safety stock and stock of instant noodles
+  image_alt_vi: Nhu cầu, lead time, safety stock và tồn kho của mì gói
+- prompt: What is the reorder point?
+  prompt_vi: Reorder point là bao nhiêu?
+  options:
+  - 210 boxes
+  - 110 boxes
+  - 260 boxes
+  - 200 boxes
+  options_vi:
+  - 210 thùng
+  - 110 thùng
+  - 260 thùng
+  - 200 thùng
+  answer: 2
+  explanation: 200 + 60 of safety stock = 260.
+  explanation_vi: 200 + 60 safety stock = 260.
+  image: /lessons/scm-inventory-planning/case-reorder.svg
+  image_vi: /lessons/scm-inventory-planning/case-reorder.vi.svg
+  image_alt: Demand, lead time, safety stock and stock of instant noodles
+  image_alt_vi: Nhu cầu, lead time, safety stock và tồn kho của mì gói
+- prompt: Should you order today?
+  prompt_vi: Hôm nay có nên đặt hàng không?
+  options:
+  - Yes, because the stock is zero
+  - Yes, 210 is already below 260
+  - No, there are 210 boxes left
+  - No, 210 is more than 200
+  options_vi:
+  - Có, vì tồn kho bằng 0
+  - Có, 210 đã thấp hơn 260
+  - Không, vẫn còn 210 thùng
+  - Không, 210 lớn hơn 200
+  answer: 1
+  explanation: The inventory position is 210 + 0. It crossed the reorder point yesterday.
+  explanation_vi: Inventory position là 210 + 0. Nó đã vượt qua reorder point từ hôm qua.
+  image: /lessons/scm-inventory-planning/case-reorder.svg
+  image_vi: /lessons/scm-inventory-planning/case-reorder.vi.svg
+  image_alt: Demand, lead time, safety stock and stock of instant noodles
+  image_alt_vi: Nhu cầu, lead time, safety stock và tồn kho của mì gói
+- prompt: If you order now and demand is average, how many boxes remain when the delivery arrives?
+  prompt_vi: Nếu đặt ngay và nhu cầu ở mức trung bình, còn bao nhiêu thùng khi hàng về?
+  options:
+  - 10 boxes
+  - 60 boxes
+  - 0 boxes
+  - 160 boxes
+  options_vi:
+  - 10 thùng
+  - 60 thùng
+  - 0 thùng
+  - 160 thùng
+  answer: 0
+  explanation: 210 − 200 = 10. Most of the buffer is already used.
+  explanation_vi: 210 − 200 = 10. Phần lớn hàng đệm đã bị dùng.
+  image: /lessons/scm-inventory-planning/case-reorder.svg
+  image_vi: /lessons/scm-inventory-planning/case-reorder.vi.svg
+  image_alt: Demand, lead time, safety stock and stock of instant noodles
+  image_alt_vi: Nhu cầu, lead time, safety stock và tồn kho của mì gói
+- prompt: The supplier is often 1 or 2 days late. What does it mean for the formula?
+  prompt_vi: Nhà cung cấp thường trễ 1 đến 2 ngày. Điều này ảnh hưởng gì đến công thức?
+  options:
+  - Nothing, late is late
+  - The safety stock can be removed, because the goods arrive anyway
+  - The demand must be halved
+  - The safety stock must also cover the variation of the lead time
+  options_vi:
+  - Không ảnh hưởng, trễ thì trễ
+  - Có thể bỏ safety stock, vì hàng rồi cũng sẽ về
+  - Phải giảm nhu cầu một nửa
+  - Safety stock phải tính thêm biến động của lead time
+  answer: 3
+  explanation: The simple formula supposes a constant lead time. Two extra days need 100 more boxes.
+  explanation_vi: Công thức đơn giản giả định lead time cố định. Trễ hai ngày cần thêm 100 thùng.
+  image: /lessons/scm-inventory-planning/case-reorder.svg
+  image_vi: /lessons/scm-inventory-planning/case-reorder.vi.svg
+  image_alt: Demand, lead time, safety stock and stock of instant noodles
+  image_alt_vi: Nhu cầu, lead time, safety stock và tồn kho của mì gói

@@ -1,0 +1,40 @@
+slug: sql-994-products-per-customer
+title: Products per Customer
+title_vi: Số sản phẩm trên mỗi khách hàng
+type: sql
+difficulty: easy
+tags:
+- banking
+- cross-sell
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  customers:
+    customer_id: INTEGER
+    segment: TEXT
+  accounts:
+    account_id: INTEGER
+    customer_id: INTEGER
+    product: TEXT
+    status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

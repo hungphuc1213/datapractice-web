@@ -1,0 +1,48 @@
+slug: excel-930-material-need
+title: How Much Material Do We Buy?
+title_vi: Cần mua bao nhiêu nguyên liệu?
+type: excel
+difficulty: medium
+tags:
+- manufacturing
+- bom
+- yield
+timeout_s: 10
+tables:
+  parts:
+    part: TEXT
+    per_bike: INTEGER
+    yield_rate: NUMERIC(5,3)
+    stock: INTEGER
+    pack_size: INTEGER
+  settings:
+    bikes: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUNDUP
+  - MAX
+  target_cells:
+  - A1:D7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - adds_loss
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - negative_order
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - rounds_packs

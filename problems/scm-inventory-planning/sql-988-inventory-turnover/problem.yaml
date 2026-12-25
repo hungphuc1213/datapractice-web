@@ -1,0 +1,42 @@
+slug: sql-988-inventory-turnover
+title: Inventory Turnover and Days on Hand
+title_vi: Vòng quay tồn kho và số ngày tồn
+type: sql
+difficulty: medium
+tags:
+- supply-chain
+- inventory
+- turnover
+dialect: postgres
+timeout_s: 5
+tables:
+  stock_snapshots:
+    snapshot_date: DATE
+    category: TEXT
+    stock_value: BIGINT
+  sales:
+    sale_date: DATE
+    category: TEXT
+    units: INTEGER
+    unit_price: INTEGER
+    unit_cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

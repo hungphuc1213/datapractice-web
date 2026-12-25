@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 TESTS = ("visible", "sample_2", "sample_3", "hidden_1")
-PY_TYPE = {"INTEGER": "int", "BIGINT": "int", "NUMERIC": "float", "TEXT": "str", "DATE": "datetime64"}
+PY_TYPE = {"INTEGER": "int", "BIGINT": "int", "NUMERIC": "float", "TEXT": "str", "DATE": "datetime64", "TIMESTAMP": "datetime64"}
 HEADER = "import numpy as np\nimport pandas as pd\n"
 
 STD_NOTES_EN = [
@@ -122,7 +122,7 @@ def run_solution(src: str, data: dict[str, pd.DataFrame], tables: list[Table]) -
 def _typed(df: pd.DataFrame, table: Table) -> pd.DataFrame:
     out = df.copy()
     for c in table.cols:
-        if c.sql_type == "DATE":
+        if c.sql_type in ("DATE", "TIMESTAMP"):
             out[c.name] = pd.to_datetime(out[c.name])
     return out
 
@@ -132,6 +132,8 @@ def _csv(df: pd.DataFrame, table: Table) -> str:
     for c in table.cols:
         if c.sql_type == "DATE":
             out[c.name] = pd.to_datetime(out[c.name]).dt.strftime("%Y-%m-%d")
+        elif c.sql_type == "TIMESTAMP":
+            out[c.name] = pd.to_datetime(out[c.name]).dt.strftime("%Y-%m-%d %H:%M:%S")
     return out.to_csv(index=False, lineterminator="\n")
 
 

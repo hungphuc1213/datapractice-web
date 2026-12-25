@@ -1,19 +1,22 @@
-# Case study 2: xu hướng theo tháng
+# Capstone 2: Xu hướng doanh thu và YoY
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Chia sẻ & Case study** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Triển khai, quản trị & Capstone** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Phần giữa trang Sales Overview là line chart doanh thu theo tháng năm 2025, đường của năm trước và mức tăng trưởng trong tooltip.
+Tầng giữa trả lời câu hỏi tăng trưởng đến từ thời điểm nào: line chart doanh thu từng tháng của 2025 so với 2024, kèm tỷ lệ tăng trưởng trong tooltip.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-130.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Revenue`, `Revenue LY` và `Revenue YoY %` (đơn Completed).
-- Visual: các tháng của 2025.
+- `Revenue`: `sales_amount` của đơn Completed.
+- `Revenue LY`: `Revenue` của cùng tháng năm trước.
+- `Revenue YoY %`: mức thay đổi so với năm trước, dạng số thập phân (0.09 nghĩa là 9%).
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[month]` |
 | Giá trị (measure cần định nghĩa) | `Revenue`, `Revenue LY`, `Revenue YoY %` |

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "ward",
+    "B1": "occupancy",
+    "C1": "beds_needed",
+    "D1": "gap",
+    "E1": "beds_with_target",
+    "F1": "plan"
+  },
+  "editable": [
+    "A2:F7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

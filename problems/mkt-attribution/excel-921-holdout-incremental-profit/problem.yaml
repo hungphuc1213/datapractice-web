@@ -1,0 +1,48 @@
+slug: excel-921-holdout-incremental-profit
+title: What Did the Voucher Really Add?
+title_vi: Voucher thật sự tạo thêm được gì?
+type: excel
+difficulty: medium
+tags:
+- marketing
+- incrementality
+timeout_s: 10
+tables:
+  campaigns:
+    campaign: TEXT
+    reached: INTEGER
+    buyers: INTEGER
+    holdout: INTEGER
+    holdout_buyers: INTEGER
+    cost: INTEGER
+  settings:
+    margin_per_order: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  - ROUND
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - raw_counts
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - all_buyers
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - relative_margin

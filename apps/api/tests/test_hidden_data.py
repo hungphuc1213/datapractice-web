@@ -31,7 +31,9 @@ def test_openapi_has_no_forbidden_fields(anon: Any) -> None:
 )
 def test_responses_contain_no_hidden_data(client: Any, path: str) -> None:
     body = client.get(path).text
-    for value in FORBIDDEN_FIELDS + FORBIDDEN_VALUES:
+    for name in FORBIDDEN_FIELDS:  # as a JSON key: "solution" is forbidden, the flag "solution_revealed" is not
+        assert f'"{name}"' not in body, f"{name!r} leaked by {path}"
+    for value in FORBIDDEN_VALUES:
         assert value not in body, f"{value!r} leaked by {path}"
 
 

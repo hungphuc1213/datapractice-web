@@ -1,0 +1,36 @@
+slug: sql-032-pareto-of-defects
+title: Pareto of Defects
+title_vi: Pareto các loại lỗi
+type: sql
+difficulty: medium
+tags:
+- manufacturing
+- pareto
+- running-total
+dialect: postgres
+timeout_s: 5
+tables:
+  defects:
+    defect_id: INTEGER
+    defect_type: TEXT
+    found_on: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,27 @@
+slug: python-023-lookback-window
+title: "How Much Does the Window Decide?"
+title_vi: "Lookback window quyết định bao nhiêu?"
+type: python
+difficulty: medium
+tags: [attribution, lookback-window]
+timeout_s: 10
+tables:
+  orders:
+    customer_id: INTEGER
+    ordered_at: TIMESTAMP
+  touches:
+    customer_id: INTEGER
+    channel: TEXT
+    touched_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "station",
+    "B1": "effective_cycle_s",
+    "C1": "capacity",
+    "D1": "load",
+    "E1": "role"
+  },
+  "editable": [
+    "A2:E7"
+  ]
+}

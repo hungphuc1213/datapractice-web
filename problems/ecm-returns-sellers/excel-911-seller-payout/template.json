@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "seller",
+    "B1": "commission",
+    "C1": "late_fee",
+    "D1": "payout",
+    "E1": "status"
+  },
+  "editable": [
+    "A2:E8"
+  ]
+}

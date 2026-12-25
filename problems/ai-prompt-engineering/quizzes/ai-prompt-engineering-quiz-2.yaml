@@ -1,0 +1,80 @@
+# problems/ai-prompt-engineering/quizzes/ai-prompt-engineering-quiz-2.yaml
+slug: ai-prompt-engineering-quiz-2
+title: Iterating and testing prompts
+title_vi: Cải tiến và kiểm thử prompt
+questions:
+- prompt: The first answer uses gross revenue, but you need net revenue. What is the best next message?
+  prompt_vi: Câu trả lời đầu dùng gross revenue trong khi bạn cần net revenue. Nên nhắn tiếp thế nào?
+  options:
+  - Start with another tool
+  - Accept it and fix the title
+  - Define net revenue and ask for that change only
+  - Write “wrong, try again” until the figure looks right
+  options_vi:
+  - Chuyển sang công cụ khác
+  - Chấp nhận và sửa lại tiêu đề
+  - Định nghĩa net revenue và yêu cầu chỉ sửa điểm đó
+  - Viết “sai rồi, làm lại” cho đến khi con số trông hợp lý
+  answer: 2
+  explanation: Precise feedback changes one thing and keeps the rest stable, so you can compare versions.
+  explanation_vi: Phản hồi chính xác chỉ thay đổi một điểm và giữ nguyên phần còn lại, nhờ đó so sánh được các phiên bản.
+- prompt: You compare prompt A on five easy questions with prompt B on five hard ones. What is wrong?
+  prompt_vi: Bạn thử prompt A với năm câu dễ và prompt B với năm câu khó. Sai ở đâu?
+  options:
+  - Prompt B should come first, because it is the newer one
+  - The two versions were not tested on the same cases
+  - Five questions are too many
+  - Prompts cannot be compared
+  options_vi:
+  - Phải thử prompt B trước, vì đó là phiên bản mới hơn
+  - Hai phiên bản không được thử trên cùng bộ câu hỏi
+  - Năm câu là quá nhiều
+  - Không thể so sánh prompt
+  answer: 1
+  explanation: As in an A/B test, only the prompt may differ. Use one fixed test set for every version.
+  explanation_vi: Giống A/B test, chỉ được khác nhau ở prompt. Hãy dùng một bộ kiểm thử cố định cho mọi phiên bản.
+- prompt: Version 2 scores 80% and version 1 scores 70%, on ten questions each. What do you conclude?
+  prompt_vi: Phiên bản 2 đạt 80%, phiên bản 1 đạt 70%, mỗi bên mười câu hỏi. Bạn kết luận gì?
+  options:
+  - Promising, but the sample is too small to be sure
+  - Version 2 is proven better, 10 points is a clear gap
+  - Version 1 must be deleted
+  - Both versions are equally good
+  options_vi:
+  - Có triển vọng, nhưng mẫu quá nhỏ để khẳng định
+  - Đã chứng minh phiên bản 2 tốt hơn, vì cách nhau 10 điểm
+  - Phải xóa phiên bản 1
+  - Hai phiên bản tốt như nhau
+  answer: 0
+  explanation: The gap is a single question. Add more cases before you decide.
+  explanation_vi: Khoảng cách chỉ là một câu hỏi. Hãy thêm câu hỏi trước khi quyết định.
+- prompt: Why store prompts in a shared, versioned file?
+  prompt_vi: Vì sao nên lưu prompt trong một file dùng chung có quản lý phiên bản?
+  options:
+  - To hide them from colleagues
+  - To make the model faster
+  - To let everybody get results without checking any SQL
+  - To reuse them and trace which version gave a result
+  options_vi:
+  - Để giấu đồng nghiệp
+  - Để mô hình chạy nhanh hơn
+  - Để ai cũng lấy được kết quả mà không cần kiểm tra SQL
+  - Để dùng lại và truy được phiên bản nào tạo ra kết quả
+  answer: 3
+  explanation: A prompt is part of the method, like a query. It needs a version and an owner.
+  explanation_vi: Prompt là một phần của phương pháp, giống như query. Nó cần có phiên bản và người phụ trách.
+- prompt: A complex analysis fails when requested in one prompt. What usually helps most?
+  prompt_vi: Một phân tích phức tạp bị sai khi yêu cầu trong một prompt. Cách nào thường hiệu quả nhất?
+  options:
+  - Remove the table definitions
+  - Ask for a longer answer
+  - Split it into steps and check each result
+  - Repeat the same prompt in capital letters
+  options_vi:
+  - Bỏ phần định nghĩa bảng
+  - Yêu cầu trả lời dài hơn
+  - Chia thành từng bước và kiểm tra kết quả mỗi bước
+  - Lặp lại y nguyên prompt cũ nhưng viết bằng chữ in hoa
+  answer: 2
+  explanation: Small steps make errors visible early, before they spread to the final figure.
+  explanation_vi: Chia nhỏ giúp lộ lỗi sớm, trước khi sai số lan đến con số cuối cùng.

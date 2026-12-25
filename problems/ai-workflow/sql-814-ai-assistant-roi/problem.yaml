@@ -1,0 +1,43 @@
+slug: sql-814-ai-assistant-roi
+title: 'Capstone: Is the AI Assistant Worth It?'
+title_vi: 'Capstone: trợ lý AI có đáng tiền không?'
+type: sql
+difficulty: hard
+tags:
+- ai
+- roi
+- null-handling
+- capstone
+dialect: postgres
+timeout_s: 5
+tables:
+  ai_tasks:
+    task_id: INTEGER
+    task_type: TEXT
+    manual_min: INTEGER
+    ai_min: INTEGER
+    review_min: INTEGER
+    rework_min: INTEGER
+  cost_settings:
+    hourly_cost: INTEGER
+    licence_cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

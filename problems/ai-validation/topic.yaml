@@ -1,0 +1,8 @@
+# problems/ai-validation/topic.yaml
+slug: ai-validation
+title: Validation & Evaluation
+order: 1306
+course: ai
+description: Reconciliation, golden sets, precision and recall, and a review checklist before publishing.
+title_vi: Validation và evaluation
+description_vi: Đối chiếu số liệu, golden set, precision và recall, checklist review trước khi công bố.

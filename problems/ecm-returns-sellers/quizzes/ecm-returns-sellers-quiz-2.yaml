@@ -1,0 +1,100 @@
+# problems/ecm-returns-sellers/quizzes/ecm-returns-sellers-quiz-2.yaml
+slug: ecm-returns-sellers-quiz-2
+title: 'Case: why do clothes come back?'
+title_vi: 'Tình huống: vì sao quần áo bị trả lại?'
+questions:
+- prompt: Which reason grew the most, in percentage points?
+  prompt_vi: Lý do nào tăng nhiều nhất, tính theo điểm phần trăm?
+  options:
+  - 'Changed my mind: +6 points'
+  - 'Wrong size: +17 points'
+  - 'Damaged: +9 points'
+  - 'Not as described: +2 points'
+  options_vi:
+  - 'Đổi ý: +6 điểm'
+  - 'Sai size: +17 điểm'
+  - 'Hư hỏng: +9 điểm'
+  - 'Không giống mô tả: +2 điểm'
+  answer: 1
+  explanation: 48% − 31% = 17 points. All the other shares fell.
+  explanation_vi: 48% − 31% = 17 điểm. Tỷ trọng các lý do khác đều giảm.
+  image: /lessons/ecm-returns-sellers/case-returns.svg
+  image_vi: /lessons/ecm-returns-sellers/case-returns.vi.svg
+  image_alt: Share of fashion returns by reason, this year and last year
+  image_alt_vi: Tỷ trọng hoàn trả ngành thời trang theo lý do, năm nay và năm trước
+- prompt: Can you conclude that fewer parcels are damaged than last year?
+  prompt_vi: Có thể kết luận số kiện hư hỏng ít hơn năm trước không?
+  options:
+  - No, a share can fall while the number rises
+  - Yes, 18% this year is clearly lower than 27%
+  - Yes, because sizes are the problem
+  - No, because shares must be above 50%
+  options_vi:
+  - Không, tỷ trọng có thể giảm trong khi số lượng tăng
+  - Có, vì 18% năm nay rõ ràng thấp hơn 27% năm ngoái
+  - Có, vì vấn đề nằm ở size
+  - Không, vì tỷ trọng phải trên 50%
+  answer: 0
+  explanation: The shares always add up to 100%. You need the number of damaged parcels per 1,000 deliveries.
+  explanation_vi: Các tỷ trọng luôn cộng thành 100%. Bạn cần số kiện hư trên 1.000 đơn giao.
+  image: /lessons/ecm-returns-sellers/case-returns.svg
+  image_vi: /lessons/ecm-returns-sellers/case-returns.vi.svg
+  image_alt: Share of fashion returns by reason, this year and last year
+  image_alt_vi: Tỷ trọng hoàn trả ngành thời trang theo lý do, năm nay và năm trước
+- prompt: Who should own the first action?
+  prompt_vi: Ai nên phụ trách hành động đầu tiên?
+  options:
+  - 'The carrier: a faster delivery for fashion orders'
+  - The payment team
+  - The warehouse night shift
+  - 'The product page team: size guide and measurements'
+  options_vi:
+  - 'Đơn vị vận chuyển: giao hàng thời trang nhanh hơn'
+  - Team thanh toán
+  - Ca đêm của kho
+  - 'Team trang sản phẩm: bảng size và số đo'
+  answer: 3
+  explanation: Wrong size is almost half of the returns, and it is decided before the order.
+  explanation_vi: Sai size chiếm gần một nửa, và nó được quyết định trước lúc đặt hàng.
+  image: /lessons/ecm-returns-sellers/case-returns.svg
+  image_vi: /lessons/ecm-returns-sellers/case-returns.vi.svg
+  image_alt: Share of fashion returns by reason, this year and last year
+  image_alt_vi: Tỷ trọng hoàn trả ngành thời trang theo lý do, năm nay và năm trước
+- prompt: What is the best way to test a new size guide?
+  prompt_vi: Cách nào tốt nhất để thử bảng size mới?
+  options:
+  - Ask the design team if they like it
+  - Compare it with the electronics category
+  - Show it to a random half of visitors and compare mature return rates
+  - Show it to everybody and compare tomorrow's return rate with today's
+  options_vi:
+  - Hỏi team thiết kế có thích không
+  - So với ngành điện tử
+  - Hiển thị cho một nửa khách ngẫu nhiên rồi so tỷ lệ hoàn trả đã chín
+  - Hiển thị cho mọi người rồi so tỷ lệ hoàn trả ngày mai với hôm nay
+  answer: 2
+  explanation: A random split isolates the effect, and mature cohorts give returns time to happen.
+  explanation_vi: Chia ngẫu nhiên giúp tách riêng hiệu quả, còn cohort đã chín cho đủ thời gian để khách trả hàng.
+  image: /lessons/ecm-returns-sellers/case-returns.svg
+  image_vi: /lessons/ecm-returns-sellers/case-returns.vi.svg
+  image_alt: Share of fashion returns by reason, this year and last year
+  image_alt_vi: Tỷ trọng hoàn trả ngành thời trang theo lý do, năm nay và năm trước
+- prompt: The test lowers returns but also lowers orders by 6%. What decides?
+  prompt_vi: Thử nghiệm làm giảm hoàn trả nhưng cũng giảm 6% số đơn. Điều gì quyết định?
+  options:
+  - The opinion of the loudest manager
+  - Contribution margin after returns
+  - The return rate alone
+  - The number of orders alone
+  options_vi:
+  - Ý kiến của người quản lý nói to nhất
+  - Contribution margin sau hoàn trả
+  - Riêng tỷ lệ hoàn trả
+  - Riêng số đơn
+  answer: 1
+  explanation: Fewer orders and fewer returns pull in opposite directions. Money puts them on one scale.
+  explanation_vi: Ít đơn hơn và ít trả hàng hơn kéo về hai hướng. Quy ra tiền mới so sánh được.
+  image: /lessons/ecm-returns-sellers/case-returns.svg
+  image_vi: /lessons/ecm-returns-sellers/case-returns.vi.svg
+  image_alt: Share of fashion returns by reason, this year and last year
+  image_alt_vi: Tỷ trọng hoàn trả ngành thời trang theo lý do, năm nay và năm trước

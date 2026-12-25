@@ -1,0 +1,80 @@
+# problems/hlc-beds-capacity/quizzes/hlc-beds-capacity-quiz-1.yaml
+slug: hlc-beds-capacity-quiz-1
+title: 'Quick check: counting nights'
+title_vi: 'Kiểm tra nhanh: đếm số đêm'
+questions:
+- prompt: A patient is admitted on 28 June and discharged on 3 July. How many patient days belong to June?
+  prompt_vi: Bệnh nhân nhập viện 28/6 và xuất viện 3/7. Bao nhiêu ngày giường thuộc tháng 6?
+  options:
+  - '2'
+  - '6'
+  - '3'
+  - '5'
+  options_vi:
+  - '2'
+  - '6'
+  - '3'
+  - '5'
+  answer: 2
+  explanation: The nights of 28, 29 and 30 June.
+  explanation_vi: Các đêm 28, 29 và 30/6.
+- prompt: A ward has 10 beds and 240 patient days in a 30-day month. What is the occupancy?
+  prompt_vi: Một khoa có 10 giường và 240 ngày giường trong tháng 30 ngày. Công suất là bao nhiêu?
+  options:
+  - 75%
+  - 80%
+  - 24%
+  - 96%
+  options_vi:
+  - 75%
+  - 80%
+  - 24%
+  - 96%
+  answer: 1
+  explanation: 240 / (10 × 30) = 80%, or 8 patients per night.
+  explanation_vi: 240 / (10 × 30) = 80%, tức 8 bệnh nhân mỗi đêm.
+- prompt: Why do many hospitals not plan with 100% occupancy?
+  prompt_vi: Vì sao nhiều bệnh viện không lập kế hoạch ở mức 100% công suất?
+  options:
+  - Arrivals vary and waits grow quickly
+  - Beds are not allowed to be used daily
+  - Patients pay less in a full ward
+  - Doctors cannot count that high
+  options_vi:
+  - Số ca đến thất thường, thời gian chờ tăng nhanh
+  - Giường không được phép dùng mỗi ngày
+  - Bệnh nhân trả ít tiền hơn khi khoa đầy
+  - Bác sĩ không theo dõi được con số đó
+  answer: 0
+  explanation: Without free beds, each additional emergency has to wait for a discharge.
+  explanation_vi: Không còn giường trống thì mỗi ca cấp cứu thêm phải chờ có người xuất viện.
+- prompt: ALOS rises from 5 to 7 days and the median stays at 4. What is the likely reason?
+  prompt_vi: ALOS tăng từ 5 lên 7 ngày, trung vị vẫn là 4. Lý do dễ xảy ra nhất?
+  options:
+  - All patients stay two days longer
+  - More patients leave on the same day
+  - The ward received more beds
+  - A few very long stays
+  options_vi:
+  - Mọi bệnh nhân nằm thêm hai ngày
+  - Nhiều người về trong ngày hơn
+  - Khoa được thêm giường
+  - Vài ca nằm rất lâu
+  answer: 3
+  explanation: If everyone stayed longer, the median would move too.
+  explanation_vi: Nếu ai cũng nằm lâu hơn thì trung vị cũng phải thay đổi.
+- prompt: 6 admissions per day, a stay of 5 days, target occupancy 80%. How many beds are needed?
+  prompt_vi: 6 ca nhập viện mỗi ngày, nằm 5 ngày, công suất mục tiêu 80%. Cần bao nhiêu giường?
+  options:
+  - '24'
+  - '36'
+  - '38'
+  - '30'
+  options_vi:
+  - '24'
+  - '36'
+  - '38'
+  - '30'
+  answer: 2
+  explanation: 6 × 5 = 30 patients per night, 30 / 0.8 = 37.5, rounded up.
+  explanation_vi: 6 × 5 = 30 bệnh nhân mỗi đêm, 30 / 0,8 = 37,5, làm tròn lên.

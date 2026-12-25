@@ -1,0 +1,27 @@
+slug: python-004-fraud-threshold-cost
+title: "Choosing a Fraud Threshold"
+title_vi: "Chọn ngưỡng cảnh báo gian lận"
+type: python
+difficulty: medium
+tags: [fraud, precision-recall, cost]
+timeout_s: 10
+tables:
+  payments:
+    payment_id: INTEGER
+    risk_score: INTEGER
+    amount: INTEGER
+    is_fraud: INTEGER
+  settings:
+    review_cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

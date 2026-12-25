@@ -1,0 +1,29 @@
+slug: python-042-bottleneck-and-takt
+title: "Takt, Bottleneck and Missing Units"
+title_vi: "Takt, bottleneck và số xe còn thiếu"
+type: python
+difficulty: medium
+tags: [bottleneck, takt-time]
+timeout_s: 10
+tables:
+  stations:
+    line: TEXT
+    station: TEXT
+    cycle_s: INTEGER
+    workplaces: INTEGER
+  demand:
+    line: TEXT
+    available_min: INTEGER
+    units_per_day: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

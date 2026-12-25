@@ -1,0 +1,80 @@
+# problems/ai-data-cleaning/quizzes/ai-data-cleaning-quiz-1.yaml
+slug: ai-data-cleaning-quiz-1
+title: Classifying free text
+title_vi: Phân loại text tự do
+questions:
+- prompt: An AI labels 5,000 reviews and returns 212 different labels. What was missing?
+  prompt_vi: AI gán nhãn 5.000 review và trả về 212 nhãn khác nhau. Prompt đã thiếu gì?
+  options:
+  - A sentiment score
+  - A closed list of allowed labels
+  - A larger model with more memory
+  - More reviews
+  options_vi:
+  - Điểm sentiment
+  - Danh sách nhãn cố định được phép dùng
+  - Một mô hình lớn hơn, nhiều bộ nhớ hơn
+  - Thêm review
+  answer: 1
+  explanation: A controlled vocabulary makes labels countable and comparable.
+  explanation_vi: Danh mục nhãn cố định giúp nhãn đếm được và so sánh được.
+- prompt: Why include a label such as `Needs review`?
+  prompt_vi: Vì sao nên có nhãn như `Needs review`?
+  options:
+  - Unclear texts are not forced into a wrong class
+  - The model reports a higher accuracy on every class
+  - It shortens the prompt
+  - It removes empty rows
+  options_vi:
+  - Để text mơ hồ không bị ép vào nhãn sai
+  - Để mô hình báo accuracy cao hơn ở mọi nhãn
+  - Để prompt ngắn hơn
+  - Để xóa các dòng trống
+  answer: 0
+  explanation: Doubt becomes visible and a person can handle these cases.
+  explanation_vi: Trường hợp chưa chắc chắn được thể hiện rõ và có người xử lý.
+- prompt: '`Refund`, ` refund ` and `REFUND` are counted as three labels. Which step comes first?'
+  prompt_vi: '`Refund`, ` refund ` và `REFUND` bị đếm thành ba nhãn. Cần làm bước nào trước?'
+  options:
+  - Retrain the model on more tickets
+  - Delete two of them
+  - Translate the labels
+  - Trim and convert to one case
+  options_vi:
+  - Huấn luyện lại mô hình với nhiều ticket hơn
+  - Xóa hai nhãn trong số đó
+  - Dịch các nhãn
+  - Trim và đưa về cùng một kiểu chữ
+  answer: 3
+  explanation: This is a consistency issue that a simple rule fixes better than AI.
+  explanation_vi: Đây là lỗi consistency, một quy tắc đơn giản xử lý tốt hơn AI.
+- prompt: How do you estimate the quality of AI labels on 5,000 reviews?
+  prompt_vi: Làm sao ước lượng chất lượng nhãn AI trên 5.000 review?
+  options:
+  - Read the first ten rows and judge the overall tone
+  - Count the labels
+  - Label a random sample by hand and compare
+  - Ask the model if it is sure
+  options_vi:
+  - Đọc mười dòng đầu rồi đánh giá chung
+  - Đếm số nhãn
+  - Tự gán nhãn một mẫu ngẫu nhiên rồi so sánh
+  - Hỏi mô hình có chắc không
+  answer: 2
+  explanation: A random sample represents the whole set. The first rows may all come from one day or one product.
+  explanation_vi: Mẫu ngẫu nhiên đại diện cho toàn bộ dữ liệu. Các dòng đầu có thể cùng một ngày hoặc một sản phẩm.
+- prompt: After joining tickets to a label map with INNER JOIN, the total drops from 900 to 830. What happened?
+  prompt_vi: Sau khi INNER JOIN ticket với bảng map nhãn, tổng giảm từ 900 còn 830. Chuyện gì đã xảy ra?
+  options:
+  - 70 tickets were solved
+  - 70 tickets have a label outside the map
+  - 70 tickets were duplicated
+  - The map has 70 rows
+  options_vi:
+  - 70 ticket đã xử lý xong
+  - 70 ticket có nhãn không nằm trong map
+  - 70 ticket bị trùng
+  - Bảng map có 70 dòng
+  answer: 1
+  explanation: Unmatched rows vanish silently. Use LEFT JOIN and show them as a group.
+  explanation_vi: Dòng không khớp âm thầm biến mất. Hãy dùng LEFT JOIN và thể hiện chúng thành một nhóm.

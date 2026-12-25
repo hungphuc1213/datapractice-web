@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month",
+    "B1": "forecast",
+    "C1": "error"
+  },
+  "editable": [
+    "A2:C12"
+  ],
+  "columns": {
+    "A": {
+      "format": "date"
+    },
+    "B": {
+      "format": "number",
+      "decimals": 1
+    },
+    "C": {
+      "format": "number",
+      "decimals": 1
+    }
+  }
+}

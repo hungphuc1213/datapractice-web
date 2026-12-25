@@ -1,0 +1,88 @@
+claim_id,insurer,amount,status,denial_reason
+2,Public fund,8300,denied,Late submission
+68,Beta Life,8400,paid,
+45,Public fund,14000,paid,
+64,Public fund,6700,paid,
+85,Alpha Care,5200,pending,
+87,Beta Life,14600,paid,
+54,Public fund,7800,pending,
+71,Beta Life,16000,paid,
+32,Public fund,6600,paid,
+76,Alpha Care,13700,paid,
+70,Alpha Care,12500,pending,
+66,Alpha Care,10400,paid,
+63,Alpha Care,13900,pending,
+38,Public fund,4200,paid,
+18,Public fund,9500,paid,
+28,Public fund,13500,denied,Wrong code
+86,Alpha Care,5000,denied,Late submission
+81,Alpha Care,13100,paid,
+22,Alpha Care,13900,paid,
+57,Alpha Care,13300,pending,
+37,Beta Life,9400,denied,Late submission
+26,Beta Life,15000,paid,
+52,Public fund,10700,denied,Late submission
+25,Alpha Care,2600,paid,
+47,Public fund,4700,paid,
+1,Alpha Care,13200,paid,
+78,Public fund,14700,paid,
+60,Public fund,7000,pending,
+65,Public fund,6500,paid,
+20,Alpha Care,3900,pending,
+40,Public fund,3500,paid,
+77,Alpha Care,10900,paid,
+23,Alpha Care,6300,paid,
+80,Public fund,1700,paid,
+10,Public fund,15700,pending,
+14,Beta Life,2300,paid,
+31,Public fund,3400,paid,
+36,Public fund,11100,paid,
+6,Alpha Care,4300,denied,Late submission
+73,Alpha Care,600,paid,
+24,Alpha Care,12800,paid,
+51,Beta Life,9900,denied,Missing document
+69,Public fund,13000,paid,
+16,Beta Life,13600,pending,
+53,Beta Life,1500,denied,Wrong code
+58,Beta Life,4900,denied,Wrong code
+21,Public fund,11600,pending,
+42,Public fund,7200,paid,
+39,Beta Life,14300,paid,
+3,Public fund,3400,paid,
+12,Public fund,700,paid,
+33,Beta Life,4700,denied,Wrong code
+46,Public fund,5900,paid,
+82,Alpha Care,9100,denied,Wrong code
+43,Alpha Care,8700,paid,
+79,Public fund,2300,paid,
+17,Public fund,7900,paid,
+62,Public fund,15800,paid,
+61,Public fund,7300,denied,Late submission
+13,Beta Life,6400,denied,Missing document
+49,Public fund,9300,denied,Late submission
+56,Beta Life,5400,paid,
+4,Public fund,12200,paid,
+84,Public fund,8300,paid,
+35,Public fund,12100,pending,
+27,Alpha Care,5400,denied,Wrong code
+29,Public fund,9700,denied,Late submission
+59,Alpha Care,6100,paid,
+8,Public fund,14500,denied,Late submission
+7,Beta Life,2300,paid,
+11,Alpha Care,11400,paid,
+83,Alpha Care,5900,paid,
+48,Beta Life,7300,pending,
+9,Beta Life,10600,paid,
+34,Alpha Care,7200,paid,
+15,Public fund,11000,paid,
+75,Alpha Care,11800,pending,
+55,Alpha Care,9000,denied,Missing document
+30,Public fund,8500,paid,
+67,Alpha Care,15700,paid,
+44,Public fund,12900,pending,
+72,Public fund,2700,paid,
+19,Public fund,9200,paid,
+5,Public fund,13900,paid,
+74,Public fund,3300,paid,
+41,Public fund,11000,paid,
+50,Public fund,11700,paid,

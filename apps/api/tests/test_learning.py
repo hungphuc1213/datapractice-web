@@ -258,3 +258,32 @@ def test_lesson_comment_replies_stickers_and_reactions(client: Any, admin_client
     assert client.delete(f"/api/lesson-comments/{first['id']}").status_code == 204  # the reply goes with it
     left = client.get("/api/topics/joins-and-unions/lesson").json()["comments"]
     assert not {first["id"], reply["id"]} & {c["id"] for c in left}
+
+
+def test_question_with_a_picture(client: Any, database_url: str) -> None:
+    import json
+
+    import psycopg
+
+    from app.core.config import libpq_url
+
+    questions = [
+        {"prompt": "Pick", "image": "/pbi/model.webp", "image_alt": "Model", "image_alt_vi": "Mô hình",
+         "options": ["a", "b", "c", "d"], "answer": 1, "explanation": "B."},
+    ]  # fmt: skip
+    with psycopg.connect(libpq_url(database_url), autocommit=True) as conn:
+        conn.execute(
+            "INSERT INTO quizzes (slug, topic_id, ord, title, questions) "
+            "SELECT 'picture-demo', id, 9, 'Picture', %s::jsonb FROM topics WHERE slug = 'joins-and-unions'",
+            (json.dumps(questions),),
+        )
+        try:
+            shown = client.get("/api/quizzes/picture-demo", headers={"Accept-Language": "vi"}).json()["questions"][0]
+            assert (shown["kind"], shown["image"], shown["image_alt"]) == ("choice", "/pbi/model.webp", "Mô hình")
+            assert "answer" not in shown and "explanation" not in shown  # the key stays on the server
+            right = shown["options"].index("b")
+            done = client.post("/api/quizzes/picture-demo/attempts", json={"answers": [right]}).json()
+            assert done["score"] == 100 and done["results"][0]["explanation"] == "B."
+        finally:
+            conn.execute("DELETE FROM quiz_attempts WHERE quiz_id IN (SELECT id FROM quizzes WHERE slug = 'picture-demo')")
+            conn.execute("DELETE FROM quizzes WHERE slug = 'picture-demo'")

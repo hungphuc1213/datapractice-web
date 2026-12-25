@@ -1,0 +1,80 @@
+# problems/mkt-attribution/quizzes/mkt-attribution-quiz-1.yaml
+slug: mkt-attribution-quiz-1
+title: 'Quick check: sharing a sale'
+title_vi: 'Kiểm tra nhanh: chia một đơn hàng'
+questions:
+- prompt: Which model usually favours channels just before the purchase?
+  prompt_vi: Mô hình nào thường có lợi cho kênh nằm sát lúc mua?
+  options:
+  - Linear
+  - Holdout test
+  - Last click
+  - First click
+  options_vi:
+  - Linear
+  - Holdout test
+  - Last click
+  - First click
+  answer: 2
+  explanation: The last contact gets everything. Vouchers and e-mail look strong, video looks weak.
+  explanation_vi: Lần tiếp xúc cuối nhận toàn bộ. Voucher và e-mail trông mạnh, video trông yếu.
+- prompt: The teams report 180 attributed orders, but the shop has 100. What is the most likely reason?
+  prompt_vi: Các team báo cáo 180 đơn được ghi công, nhưng shop chỉ có 100. Lý do dễ xảy ra nhất?
+  options:
+  - The window is too short
+  - Several teams claim the same order
+  - 80 customers cancelled their order
+  - The shop forgot to count 80 orders
+  options_vi:
+  - Window quá ngắn
+  - Nhiều team nhận công cùng một đơn
+  - 80 khách đã hủy đơn
+  - Shop quên đếm 80 đơn
+  answer: 1
+  explanation: Each tool counts every order it touched. Shared credit must add up to the real number of orders.
+  explanation_vi: Công cụ nào cũng đếm mọi đơn nó từng chạm tới. Phần công được chia phải cộng lại bằng số đơn thật.
+- prompt: The lookback window is shortened from 30 to 7 days. What usually happens to video?
+  prompt_vi: Lookback window rút từ 30 xuống 7 ngày. Video thường bị ảnh hưởng thế nào?
+  options:
+  - It receives less credit
+  - It receives more credit
+  - Its cost goes down
+  - Nothing changes for it
+  options_vi:
+  - Được ghi công ít hơn
+  - Được ghi công nhiều hơn
+  - Chi phí giảm xuống
+  - Không có gì thay đổi
+  answer: 0
+  explanation: Video often comes early in the journey. Contacts older than 7 days no longer count.
+  explanation_vi: Video thường xuất hiện sớm trong hành trình. Lần tiếp xúc cũ hơn 7 ngày không còn được tính.
+- prompt: 50,000 customers received a voucher and 3.0% bought. In the random holdout 2.6% bought. How many orders did the voucher add?
+  prompt_vi: 50.000 khách nhận voucher, 3,0% mua. Nhóm holdout ngẫu nhiên có 2,6% mua. Voucher tạo thêm bao nhiêu đơn?
+  options:
+  - 1,500
+  - 1,300
+  - 2,800
+  - '200'
+  options_vi:
+  - '1.500'
+  - '1.300'
+  - '2.800'
+  - '200'
+  answer: 3
+  explanation: 50,000 × (3.0% − 2.6%) = 200. The other 1,300 buyers would have come anyway.
+  explanation_vi: 50.000 × (3,0% − 2,6%) = 200. 1.300 người mua còn lại đằng nào cũng mua.
+- prompt: The holdout contains only customers who were inactive for a year. What is the problem?
+  prompt_vi: Nhóm holdout chỉ gồm khách không hoạt động suốt một năm. Vấn đề là gì?
+  options:
+  - They would all return the product
+  - Inactive customers have no e-mail
+  - They buy less for another reason
+  - The group is always too large
+  options_vi:
+  - Họ đều sẽ trả hàng
+  - Khách không hoạt động thì không có e-mail
+  - Họ mua ít hơn vì lý do khác
+  - Nhóm này luôn quá lớn
+  answer: 2
+  explanation: The campaign would look excellent only because the comparison group is weak. Draw the group at random.
+  explanation_vi: Chiến dịch trông xuất sắc chỉ vì nhóm so sánh vốn yếu. Hãy bốc nhóm ngẫu nhiên.

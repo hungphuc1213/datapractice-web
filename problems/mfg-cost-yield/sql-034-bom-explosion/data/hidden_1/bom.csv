@@ -1,0 +1,15 @@
+parent,component,quantity
+Cargo bike,Box,1
+Cargo bike,Wheel,3
+Wheel,Rim,1
+Wheel,Spoke,36
+City bike,Bolt,9
+Box,Panel,5
+Hub,Bolt,3
+City bike,Wheel,2
+City bike,Frame,1
+Frame,Tube,6
+Box,Bolt,15
+Hub,Bearing,2
+Cargo bike,Frame,1
+Wheel,Hub,1

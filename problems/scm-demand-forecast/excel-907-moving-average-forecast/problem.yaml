@@ -1,0 +1,42 @@
+slug: excel-907-moving-average-forecast
+title: A Three-Month Moving Average Forecast
+title_vi: Dự báo bằng trung bình trượt ba tháng
+type: excel
+difficulty: easy
+tags:
+- forecast
+- moving-average
+timeout_s: 10
+tables:
+  demand:
+    month: DATE
+    units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - AVERAGE
+  - ABS
+  target_cells:
+  - A1:D10
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - uses_current_month
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - reversed_error
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - divides_by_forecast

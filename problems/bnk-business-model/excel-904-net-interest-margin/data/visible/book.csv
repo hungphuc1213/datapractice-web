@@ -1,0 +1,8 @@
+item,kind,avg_balance,interest
+Retail loans,earning_asset,7980,216.5
+Business loans,earning_asset,6030,131.4
+Government bonds,earning_asset,1910,17
+Buildings and cash,other_asset,1530,0
+Current accounts,liability,5350,2.8
+Term deposits,liability,8380,112.6
+Bonds issued,liability,1640,28

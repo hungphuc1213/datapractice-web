@@ -1,0 +1,100 @@
+# problems/hrm-engagement-attrition/quizzes/hrm-engagement-attrition-quiz-2.yaml
+slug: hrm-engagement-attrition-quiz-2
+title: 'Case: what do the three teams tell us?'
+title_vi: 'Tình huống: ba team nói gì với ta?'
+questions:
+- prompt: What is the eNPS of Sales?
+  prompt_vi: eNPS của Sales là bao nhiêu?
+  options:
+  - '+25'
+  - '+30'
+  - '+15'
+  - '+50'
+  options_vi:
+  - '+25'
+  - '+30'
+  - '+15'
+  - '+50'
+  answer: 1
+  explanation: (25 − 10) / 50 answers = +30. Divide by the answers, not by the 60 employees.
+  explanation_vi: (25 − 10) / 50 câu trả lời = +30. Chia cho số câu trả lời, không chia cho 60 nhân viên.
+  image: /lessons/hrm-engagement-attrition/case-survey.svg
+  image_vi: /lessons/hrm-engagement-attrition/case-survey.vi.svg
+  image_alt: Survey result of three teams
+  image_alt_vi: Kết quả khảo sát của ba team
+- prompt: What is the eNPS of Tech?
+  prompt_vi: eNPS của Tech là bao nhiêu?
+  options:
+  - −15
+  - −6
+  - '+15'
+  - −40
+  options_vi:
+  - −15
+  - −6
+  - '+15'
+  - −40
+  answer: 0
+  explanation: (10 − 16) / 40 = −15. −6 is only the difference of the counts.
+  explanation_vi: (10 − 16) / 40 = −15. −6 chỉ là hiệu của hai số đếm.
+  image: /lessons/hrm-engagement-attrition/case-survey.svg
+  image_vi: /lessons/hrm-engagement-attrition/case-survey.vi.svg
+  image_alt: Survey result of three teams
+  image_alt_vi: Kết quả khảo sát của ba team
+- prompt: What is the response rate of Tech?
+  prompt_vi: Tỷ lệ phản hồi của Tech là bao nhiêu?
+  options:
+  - 83%
+  - 25%
+  - 40%
+  - 50%
+  options_vi:
+  - 83%
+  - 25%
+  - 40%
+  - 50%
+  answer: 3
+  explanation: 40 of 80 employees answered. The mood of the other half is unknown.
+  explanation_vi: 40 trên 80 nhân viên trả lời. Tâm trạng của nửa còn lại chưa rõ.
+  image: /lessons/hrm-engagement-attrition/case-survey.svg
+  image_vi: /lessons/hrm-engagement-attrition/case-survey.vi.svg
+  image_alt: Survey result of three teams
+  image_alt_vi: Kết quả khảo sát của ba team
+- prompt: What do you publish for Legal?
+  prompt_vi: Với Legal, bạn công bố gì?
+  options:
+  - The four answers as a list
+  - The score of Sales instead
+  - '"Too few answers", without a score'
+  - The eNPS with one decimal place
+  options_vi:
+  - Danh sách bốn câu trả lời
+  - Điểm của Sales thay thế
+  - '"Quá ít câu trả lời", không kèm điểm'
+  - eNPS với một chữ số thập phân
+  answer: 2
+  explanation: With four answers, colleagues can guess who said what.
+  explanation_vi: Chỉ có bốn câu trả lời, đồng nghiệp đoán được ai nói gì.
+  image: /lessons/hrm-engagement-attrition/case-survey.svg
+  image_vi: /lessons/hrm-engagement-attrition/case-survey.vi.svg
+  image_alt: Survey result of three teams
+  image_alt_vi: Kết quả khảo sát của ba team
+- prompt: Which next step for Tech is the most helpful?
+  prompt_vi: Bước tiếp theo nào có ích nhất cho Tech?
+  options:
+  - A higher target for next year's score
+  - Conversations led by a neutral person
+  - A list of those who did not answer
+  - A public ranking of the teams
+  options_vi:
+  - Đặt mục tiêu điểm cao hơn cho năm sau
+  - Trao đổi do một người trung lập dẫn dắt
+  - Danh sách những người không trả lời
+  - Bảng xếp hạng công khai các team
+  answer: 1
+  explanation: The score says that something is wrong, not what. A list of names would destroy trust.
+  explanation_vi: Điểm số cho biết có điều không ổn, chưa cho biết điều gì. Danh sách tên sẽ phá hủy niềm tin.
+  image: /lessons/hrm-engagement-attrition/case-survey.svg
+  image_vi: /lessons/hrm-engagement-attrition/case-survey.vi.svg
+  image_alt: Survey result of three teams
+  image_alt_vi: Kết quả khảo sát của ba team

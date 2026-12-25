@@ -36,6 +36,15 @@ COURSE_TITLES = {
     "story": "Data Storytelling",
     "git": "Git for Data Analysis",
     "pbi": "Power BI Fundamentals",
+    "ai": "AI for Data Analyst",
+    "ecom": "E-commerce & Retail Analytics",
+    "bank": "Banking & Fintech Analytics",
+    "scm": "Supply Chain & Logistics Analytics",
+    "mkt": "Marketing & Growth Analytics",
+    "hr": "HR & People Analytics",
+    "mfg": "Manufacturing & Quality Analytics",
+    "saas": "SaaS & Product Analytics",
+    "health": "Healthcare Analytics",
 }
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I: easy to read aloud and type
 

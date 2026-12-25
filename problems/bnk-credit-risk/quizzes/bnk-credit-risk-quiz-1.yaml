@@ -1,0 +1,80 @@
+# problems/bnk-credit-risk/quizzes/bnk-credit-risk-quiz-1.yaml
+slug: bnk-credit-risk-quiz-1
+title: 'Quick check: DPD, NPL and vintage'
+title_vi: 'Kiểm tra nhanh: DPD, NPL và vintage'
+questions:
+- prompt: Outstanding loans are 1,000 billion, of which 25 billion are over 90 days late. What is the NPL ratio?
+  prompt_vi: Tổng dư nợ 1.000 tỷ, trong đó 25 tỷ quá hạn trên 90 ngày. NPL ratio là bao nhiêu?
+  options:
+  - 0.25%
+  - 97.5%
+  - 2.5%
+  - 25%
+  options_vi:
+  - 0,25%
+  - 97,5%
+  - 2,5%
+  - 25%
+  answer: 2
+  explanation: 25 / 1,000 = 2.5%.
+  explanation_vi: 25 / 1.000 = 2,5%.
+- prompt: The bank doubles its lending in one month. What happens to the NPL ratio at first?
+  prompt_vi: Ngân hàng cho vay gấp đôi trong một tháng. Ban đầu NPL ratio sẽ thế nào?
+  options:
+  - It becomes negative
+  - It falls, because the new loans are too young to be bad
+  - It doubles too, because the ratio follows the loan volume
+  - It cannot change
+  options_vi:
+  - Trở thành số âm
+  - Giảm, vì khoản vay mới còn quá trẻ để trở xấu
+  - Cũng tăng gấp đôi, vì tỷ lệ đi theo dư nợ
+  - Không thể thay đổi
+  answer: 1
+  explanation: The denominator grows at once, the bad loans come months later.
+  explanation_vi: Mẫu số tăng ngay, còn nợ xấu vài tháng sau mới xuất hiện.
+- prompt: What does a roll rate measure?
+  prompt_vi: Roll rate đo điều gì?
+  options:
+  - The share of a bucket that moves to a worse bucket
+  - The interest rate that rolls over to the next month
+  - The share of approved applications
+  - The speed of a transfer
+  options_vi:
+  - Tỷ lệ một nhóm nợ chuyển sang nhóm xấu hơn
+  - Mức lãi suất được chuyển sang tháng kế tiếp
+  - Tỷ lệ hồ sơ được duyệt
+  - Tốc độ chuyển tiền
+  answer: 0
+  explanation: It is an early signal of future bad loans.
+  explanation_vi: Đây là tín hiệu sớm của nợ xấu sắp tới.
+- prompt: A loan was paid out in January. In which month is it at MOB 3?
+  prompt_vi: Khoản vay giải ngân tháng 1. MOB 3 rơi vào tháng nào?
+  options:
+  - March
+  - January
+  - December
+  - April
+  options_vi:
+  - Tháng 3
+  - Tháng 1
+  - Tháng 12
+  - Tháng 4
+  answer: 3
+  explanation: Three months after January.
+  explanation_vi: Ba tháng sau tháng 1.
+- prompt: Why use "ever 30+" rather than the status on one date?
+  prompt_vi: Vì sao dùng "ever 30+" thay cho trạng thái tại một ngày?
+  options:
+  - It removes the young loans
+  - It counts each customer once, even with several loans
+  - It also keeps loans that were late and then recovered
+  - It makes the rate smaller
+  options_vi:
+  - Loại khoản vay trẻ
+  - Đếm mỗi khách một lần dù có nhiều khoản vay
+  - Vẫn giữ khoản vay từng trễ rồi trả lại bình thường
+  - Làm tỷ lệ nhỏ hơn
+  answer: 2
+  explanation: One date misses the loans that were late between two dates.
+  explanation_vi: Chỉ nhìn một ngày sẽ bỏ sót các khoản trễ ở giữa hai mốc.

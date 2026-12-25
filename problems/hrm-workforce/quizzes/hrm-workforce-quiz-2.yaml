@@ -1,0 +1,100 @@
+# problems/hrm-workforce/quizzes/hrm-workforce-quiz-2.yaml
+slug: hrm-workforce-quiz-2
+title: 'Case: which department has a problem?'
+title_vi: 'Tình huống: phòng ban nào có vấn đề?'
+questions:
+- prompt: What is the average headcount of Tech?
+  prompt_vi: Headcount bình quân của Tech là bao nhiêu?
+  options:
+  - '200'
+  - '420'
+  - '210'
+  - '220'
+  options_vi:
+  - '200'
+  - '420'
+  - '210'
+  - '220'
+  answer: 2
+  explanation: (200 + 220) / 2 = 210.
+  explanation_vi: (200 + 220) / 2 = 210.
+  image: /lessons/hrm-workforce/case-departments.svg
+  image_vi: /lessons/hrm-workforce/case-departments.vi.svg
+  image_alt: Headcount and departures of three departments
+  image_alt_vi: Headcount và số người nghỉ của ba phòng ban
+- prompt: Which department has the highest turnover?
+  prompt_vi: Phòng ban nào có turnover cao nhất?
+  options:
+  - 'Tech: 21%'
+  - 'Support: 50%'
+  - 'Sales: 20%'
+  - 'Tech: 10%'
+  options_vi:
+  - 'Tech: 21%'
+  - 'Support: 50%'
+  - 'Sales: 20%'
+  - 'Tech: 10%'
+  answer: 1
+  explanation: 20 departures on an average of 40 people. Sales has 20 as well, but on 100 people.
+  explanation_vi: 20 người nghỉ trên bình quân 40 người. Sales cũng có 20 người, nhưng trên 100 người.
+  image: /lessons/hrm-workforce/case-departments.svg
+  image_vi: /lessons/hrm-workforce/case-departments.vi.svg
+  image_alt: Headcount and departures of three departments
+  image_alt_vi: Headcount và số người nghỉ của ba phòng ban
+- prompt: How many voluntary departures did Support have?
+  prompt_vi: Support có bao nhiêu người nghỉ tự nguyện?
+  options:
+  - '12'
+  - '20'
+  - '8'
+  - '40'
+  options_vi:
+  - '12'
+  - '20'
+  - '8'
+  - '40'
+  answer: 0
+  explanation: 12 resigned. The other 8 were a decision of the company or the end of a contract.
+  explanation_vi: 12 người tự xin nghỉ. 8 người còn lại là quyết định của công ty hoặc hết hợp đồng.
+  image: /lessons/hrm-workforce/case-departments.svg
+  image_vi: /lessons/hrm-workforce/case-departments.vi.svg
+  image_alt: Headcount and departures of three departments
+  image_alt_vi: Headcount và số người nghỉ của ba phòng ban
+- prompt: Tech lost 21 people and Sales 20. Why is Tech not in a worse situation?
+  prompt_vi: Tech mất 21 người, Sales mất 20. Vì sao Tech không tệ hơn?
+  options:
+  - Tech people earn more money
+  - 21 and 20 are both odd numbers
+  - Sales did not report its numbers
+  - Tech is about twice as large
+  options_vi:
+  - Người ở Tech lương cao hơn
+  - 21 và 20 đều là số lẻ
+  - Sales không báo cáo số liệu
+  - Tech lớn hơn khoảng gấp đôi
+  answer: 3
+  explanation: 21 / 210 = 10% against 20 / 100 = 20%. Compare rates, not counts.
+  explanation_vi: 21 / 210 = 10% so với 20 / 100 = 20%. Hãy so tỷ lệ, đừng so số người.
+  image: /lessons/hrm-workforce/case-departments.svg
+  image_vi: /lessons/hrm-workforce/case-departments.vi.svg
+  image_alt: Headcount and departures of three departments
+  image_alt_vi: Headcount và số người nghỉ của ba phòng ban
+- prompt: What do you analyse next for Support?
+  prompt_vi: Với Support, bạn phân tích gì tiếp theo?
+  options:
+  - The turnover of Tech five years ago
+  - The birthday of each employee
+  - Reasons and tenure of those who left
+  - The colour of the office walls
+  options_vi:
+  - Turnover của Tech năm năm trước
+  - Ngày sinh của từng nhân viên
+  - Lý do và thâm niên của người nghỉ
+  - Màu tường văn phòng
+  answer: 2
+  explanation: The rate says that there is a problem. Reason and tenure say which one.
+  explanation_vi: Tỷ lệ cho biết có vấn đề. Lý do và thâm niên cho biết đó là vấn đề gì.
+  image: /lessons/hrm-workforce/case-departments.svg
+  image_vi: /lessons/hrm-workforce/case-departments.vi.svg
+  image_alt: Headcount and departures of three departments
+  image_alt_vi: Headcount và số người nghỉ của ba phòng ban

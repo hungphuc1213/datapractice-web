@@ -1,0 +1,80 @@
+# problems/ai-data-cleaning/quizzes/ai-data-cleaning-quiz-2.yaml
+slug: ai-data-cleaning-quiz-2
+title: Safe cleaning with AI
+title_vi: Làm sạch an toàn cùng AI
+questions:
+- prompt: The assistant offers to fill missing ages with the average. What do you ask first?
+  prompt_vi: Trợ lý đề nghị điền tuổi bị thiếu bằng giá trị trung bình. Bạn cần hỏi gì trước?
+  options:
+  - Which chart to use
+  - Whether the average is an integer
+  - Why the values are missing
+  - How many decimals to keep
+  options_vi:
+  - Dùng biểu đồ nào
+  - Trung bình có phải số nguyên không
+  - Vì sao dữ liệu bị thiếu
+  - Giữ bao nhiêu chữ số thập phân
+  answer: 2
+  explanation: The reason decides the treatment. An average can invent customers who do not exist.
+  explanation_vi: Nguyên nhân quyết định cách xử lý. Điền trung bình có thể tạo ra những khách hàng không có thật.
+- prompt: Which practice keeps the raw data safe?
+  prompt_vi: Cách làm nào giữ an toàn cho dữ liệu gốc?
+  options:
+  - Let the assistant run DELETE
+  - Write cleaned data to a new table
+  - Update the source table directly
+  - Delete rows as soon as they look odd
+  options_vi:
+  - Để trợ lý chạy DELETE
+  - Ghi dữ liệu sạch vào bảng mới
+  - Update trực tiếp bảng nguồn
+  - Xóa dòng ngay khi thấy lạ
+  answer: 1
+  explanation: You can always compare, redo a step or roll back.
+  explanation_vi: Nhờ vậy luôn so sánh lại, làm lại một bước hoặc quay về bản trước được.
+- prompt: Two records share an e-mail but have different cities. Which rule is explicit enough for deduplication?
+  prompt_vi: Hai bản ghi cùng e-mail nhưng khác thành phố. Quy tắc khử trùng lặp nào đủ rõ ràng?
+  options:
+  - Keep the latest update, then the highest ID
+  - Keep the one that looks better or more complete
+  - Keep either of them
+  - Keep the one that comes first
+  options_vi:
+  - Giữ bản cập nhật mới nhất, rồi đến ID lớn nhất
+  - Giữ bản trông tốt hơn hoặc đầy đủ thông tin hơn
+  - Giữ bản nào cũng được
+  - Giữ bản xuất hiện trước
+  answer: 0
+  explanation: A deterministic rule gives the same result at every run.
+  explanation_vi: Quy tắc xác định cho cùng một kết quả ở mọi lần chạy.
+- prompt: You need to clean 2 million rows with a rule you can write down. What is the best role for AI?
+  prompt_vi: Cần làm sạch 2 triệu dòng theo một quy tắc có thể viết ra được. AI nên giữ vai trò gì?
+  options:
+  - Rewrite each row itself and return the full table
+  - Choose which rows to delete
+  - Summarise the table in words
+  - Write the code, which then processes the rows
+  options_vi:
+  - Tự viết lại từng dòng rồi trả về cả bảng
+  - Chọn dòng nào cần xóa
+  - Tóm tắt bảng bằng lời
+  - Viết code, sau đó code xử lý dữ liệu
+  answer: 3
+  explanation: Code is cheaper, repeatable and testable. Use a model only where a rule is impossible.
+  explanation_vi: Code rẻ hơn, lặp lại được và kiểm thử được. Chỉ dùng mô hình khi không thể viết thành quy tắc.
+- prompt: Which log makes a cleaning step auditable?
+  prompt_vi: Ghi chép nào giúp một bước làm sạch kiểm toán được?
+  options:
+  - A screenshot of the chat with the final answer
+  - The number of prompts
+  - The rule, rows before and after, and date
+  - The name of the AI tool only
+  options_vi:
+  - Ảnh chụp đoạn chat có câu trả lời cuối cùng
+  - Số lượng prompt
+  - Quy tắc, số dòng trước và sau, ngày thực hiện
+  - Chỉ tên công cụ AI
+  answer: 2
+  explanation: Someone else can then reproduce and question each decision.
+  explanation_vi: Nhờ đó người khác tái lập được và đặt câu hỏi cho từng quyết định.

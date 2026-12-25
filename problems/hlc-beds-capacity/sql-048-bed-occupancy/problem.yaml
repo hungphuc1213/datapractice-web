@@ -1,0 +1,40 @@
+slug: sql-048-bed-occupancy
+title: Bed Occupancy in June
+title_vi: Công suất giường tháng 6
+type: sql
+difficulty: medium
+tags:
+- healthcare
+- occupancy
+- dates
+dialect: postgres
+timeout_s: 5
+tables:
+  stays:
+    stay_id: INTEGER
+    ward: TEXT
+    admitted_on: DATE
+    discharged_on: DATE
+  wards:
+    ward: TEXT
+    beds: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

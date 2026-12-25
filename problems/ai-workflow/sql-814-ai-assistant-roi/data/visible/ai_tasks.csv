@@ -1,0 +1,26 @@
+task_id,task_type,manual_min,ai_min,review_min,rework_min
+1,Dashboard notes,66,18,12,
+2,Dashboard notes,66,9,8,43
+3,Dashboard notes,73,7,13,29
+4,Dashboard notes,77,17,16,
+5,Dashboard notes,69,20,7,28
+6,Dashboard notes,63,8,19,52
+7,Dashboard notes,60,10,10,30
+8,Data cleaning,91,19,12,
+9,Data cleaning,101,16,18,69
+10,Data cleaning,106,9,20,40
+11,Data cleaning,83,20,5,36
+12,Data cleaning,87,10,15,54
+13,Data cleaning,106,5,7,60
+14,Data cleaning,89,16,17,
+15,Data cleaning,94,14,13,26
+16,Data cleaning,90,10,10,30
+17,SQL drafting,35,5,16,15
+18,SQL drafting,52,18,16,
+19,SQL drafting,46,13,7,
+20,SQL drafting,46,20,16,
+21,SQL drafting,45,19,19,
+22,SQL drafting,44,9,7,44
+23,SQL drafting,48,7,9,61
+24,SQL drafting,42,12,13,
+25,SQL drafting,45,10,10,30

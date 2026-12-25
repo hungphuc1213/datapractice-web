@@ -16,6 +16,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from figs_ai import FIGURES as AI  # noqa: E402
+from figs_domain import FIGURES as DOMAIN  # noqa: E402
+from figs_domain import write_exhibits  # noqa: E402
+from figs_domain2 import EXHIBITS_2  # noqa: E402
+from figs_domain2 import FIGURES as DOMAIN2  # noqa: E402
+from figs_domain3 import EXHIBITS_3  # noqa: E402
+from figs_domain3 import FIGURES as DOMAIN3  # noqa: E402
 from figs_excel import FIGURES as EXCEL  # noqa: E402
 from figs_git import FIGURES as GIT  # noqa: E402
 from figs_pandas import FIGURES as PANDAS  # noqa: E402
@@ -23,10 +30,17 @@ from figs_py import FIGURES as PY  # noqa: E402
 from figs_sql import FIGURES as SQL  # noqa: E402
 from figs_stats import FIGURES as STATS  # noqa: E402
 from figs_theory import FIGURES as THEORY  # noqa: E402
+from labels_vi import VI as LABELS_VI  # noqa: E402
+from svg import LANG, MISSING, VI  # noqa: E402
 
 # Every course with theory lessons (2026-12-03: SQL, Excel, Python Beginner / Intermediate, Git and the theory
 # courses joined Statistics and Python for Data Analysis).
-FIGURES = {**PANDAS, **STATS, **SQL, **EXCEL, **PY, **GIT, **THEORY}
+FIGURES = {**PANDAS, **STATS, **SQL, **EXCEL, **PY, **GIT, **THEORY, **AI, **DOMAIN, **DOMAIN2, **DOMAIN3}
+
+
+# Courses whose figures also exist in Vietnamese (<name>.vi.svg, labels from labels_vi.py).
+BILINGUAL = {**AI, **DOMAIN, **DOMAIN2, **DOMAIN3}
+VI.update(LABELS_VI)
 
 
 def insert(md: str, prefix: str, image: str) -> str:
@@ -51,20 +65,34 @@ def insert(md: str, prefix: str, image: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path("."))
+    ap.add_argument("--missing", action="store_true", help="list the labels without a Vietnamese translation")
+    ap.add_argument("--only", default="", help="topic prefixes, comma separated")
     args = ap.parse_args(argv)
+    only = tuple(x for x in args.only.split(",") if x)
     for topic, figs in FIGURES.items():
+        if only and not topic.startswith(only):
+            continue
         out = args.root / "apps/web/public/lessons" / topic
         out.mkdir(parents=True, exist_ok=True)
         for lang, alt_i in (("lesson.md", 0), ("lesson.vi.md", 1)):
             p = args.root / "problems" / topic / lang
             md = p.read_text(encoding="utf-8")
             for name, fn, prefix, alt_en, alt_vi in figs:
-                (out / f"{name}.svg").write_text(fn(), encoding="utf-8")
+                vi = alt_i == 1 and topic in BILINGUAL
+                LANG["code"] = "vi" if vi else "en"
+                file = f"{name}.vi.svg" if vi else f"{name}.svg"
+                (out / file).write_text(fn(), encoding="utf-8", newline="\n")
+                LANG["code"] = "en"
                 alt = (alt_en, alt_vi)[alt_i]
                 pre = prefix if isinstance(prefix, str) else prefix[alt_i]
-                md = insert(md, pre, f"![{alt}](/lessons/{topic}/{name}.svg)")
-            p.write_text(md, encoding="utf-8")
+                md = insert(md, pre, f"![{alt}](/lessons/{topic}/{file})")
+            p.write_text(md, encoding="utf-8", newline="\n")
         print(f"{topic}: {len(figs)} figures")
+    write_exhibits(args.root)
+    write_exhibits(args.root, EXHIBITS_2)
+    write_exhibits(args.root, EXHIBITS_3)
+    if args.missing:
+        print("\n".join(sorted(MISSING)))
     return 0
 
 

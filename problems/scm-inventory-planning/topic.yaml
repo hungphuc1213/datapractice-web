@@ -1,0 +1,8 @@
+# problems/scm-inventory-planning/topic.yaml
+slug: scm-inventory-planning
+title: Inventory Planning
+order: 1602
+course: scm
+description: Turnover, days on hand, safety stock and reorder point.
+title_vi: Hoạch định tồn kho
+description_vi: Vòng quay, số ngày tồn, safety stock và reorder point.

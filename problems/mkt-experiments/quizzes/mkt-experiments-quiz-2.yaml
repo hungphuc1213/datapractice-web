@@ -1,0 +1,100 @@
+# problems/mkt-experiments/quizzes/mkt-experiments-quiz-2.yaml
+slug: mkt-experiments-quiz-2
+title: 'Case: should version B go live?'
+title_vi: 'Tình huống: có nên triển khai bản B?'
+questions:
+- prompt: What is the difference in conversion?
+  prompt_vi: Chênh lệch conversion là bao nhiêu?
+  options:
+  - +0.6 points
+  - +15 points
+  - +6 points
+  - +0.6 orders
+  options_vi:
+  - +0,6 điểm
+  - +15 điểm
+  - +6 điểm
+  - +0,6 đơn
+  answer: 0
+  explanation: 4.6% − 4.0% = 0.6 percentage points. In relative terms this is +15%.
+  explanation_vi: 4,6% − 4,0% = 0,6 điểm phần trăm. Tính tương đối là +15%.
+  image: /lessons/mkt-experiments/case-abtest.svg
+  image_vi: /lessons/mkt-experiments/case-abtest.vi.svg
+  image_alt: Result of the A/B test with refund rates
+  image_alt_vi: Kết quả A/B test kèm tỷ lệ hoàn tiền
+- prompt: The 95% interval is 0.04 to 1.16 points. Which sentence is correct?
+  prompt_vi: Khoảng tin cậy 95% là 0,04 đến 1,16 điểm. Câu nào đúng?
+  options:
+  - B is better by exactly 0.6 points
+  - There is no difference at all
+  - A and B must be tested on Sundays
+  - B is better, but perhaps only slightly
+  options_vi:
+  - B tốt hơn đúng 0,6 điểm
+  - Hoàn toàn không có khác biệt
+  - A và B phải được thử vào Chủ nhật
+  - B tốt hơn, nhưng có thể chỉ một chút
+  answer: 3
+  explanation: The interval lies above 0, but its lower end is almost 0.
+  explanation_vi: Khoảng nằm trên 0, nhưng đầu dưới gần bằng 0.
+  image: /lessons/mkt-experiments/case-abtest.svg
+  image_vi: /lessons/mkt-experiments/case-abtest.vi.svg
+  image_alt: Result of the A/B test with refund rates
+  image_alt_vi: Kết quả A/B test kèm tỷ lệ hoàn tiền
+- prompt: How many orders remain per 10,000 visitors in B after refunds?
+  prompt_vi: Ở bản B, sau hoàn tiền còn lại bao nhiêu đơn trên 10.000 khách?
+  options:
+  - About 388
+  - About 30
+  - About 430
+  - About 460
+  options_vi:
+  - Khoảng 388
+  - Khoảng 30
+  - Khoảng 430
+  - Khoảng 460
+  answer: 2
+  explanation: 460 × (1 − 6.5%) = 430. For A it is 400 × 97% = 388.
+  explanation_vi: 460 × (1 − 6,5%) = 430. Bản A là 400 × 97% = 388.
+  image: /lessons/mkt-experiments/case-abtest.svg
+  image_vi: /lessons/mkt-experiments/case-abtest.vi.svg
+  image_alt: Result of the A/B test with refund rates
+  image_alt_vi: Kết quả A/B test kèm tỷ lệ hoàn tiền
+- prompt: The refund rate more than doubled. What does this mean for the decision?
+  prompt_vi: Tỷ lệ hoàn tiền tăng hơn gấp đôi. Điều này ảnh hưởng quyết định thế nào?
+  options:
+  - Stop measuring the refund rate
+  - Do not launch before the reason is known
+  - Launch, because orders are higher
+  - Ignore it, refunds are another team's topic
+  options_vi:
+  - Ngừng đo tỷ lệ hoàn tiền
+  - Chưa triển khai khi chưa rõ nguyên nhân
+  - Triển khai, vì số đơn cao hơn
+  - Bỏ qua, hoàn tiền là việc của team khác
+  answer: 1
+  explanation: The guardrail is broken. Perhaps B promises something that the product does not keep.
+  explanation_vi: Guardrail đã bị vi phạm. Có thể bản B hứa hẹn điều mà sản phẩm không đáp ứng.
+  image: /lessons/mkt-experiments/case-abtest.svg
+  image_vi: /lessons/mkt-experiments/case-abtest.vi.svg
+  image_alt: Result of the A/B test with refund rates
+  image_alt_vi: Kết quả A/B test kèm tỷ lệ hoàn tiền
+- prompt: Which next step is the most useful?
+  prompt_vi: Bước tiếp theo nào hữu ích nhất?
+  options:
+  - Read the refund reasons of group B
+  - Repeat the test with another colour
+  - Double the advertising budget now
+  - Remove refunds from the report
+  options_vi:
+  - Đọc lý do hoàn tiền của nhóm B
+  - Làm lại thử nghiệm với màu khác
+  - Tăng gấp đôi ngân sách quảng cáo ngay
+  - Bỏ hoàn tiền ra khỏi báo cáo
+  answer: 0
+  explanation: The reasons show whether the page is misleading. Then correct version B and test it again.
+  explanation_vi: Lý do cho biết trang có gây hiểu lầm hay không. Sau đó sửa bản B và thử lại.
+  image: /lessons/mkt-experiments/case-abtest.svg
+  image_vi: /lessons/mkt-experiments/case-abtest.vi.svg
+  image_alt: Result of the A/B test with refund rates
+  image_alt_vi: Kết quả A/B test kèm tỷ lệ hoàn tiền

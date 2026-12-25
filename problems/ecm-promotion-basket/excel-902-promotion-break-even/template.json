@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "promo",
+    "B1": "incremental_units",
+    "C1": "incremental_profit",
+    "D1": "break_even_units",
+    "E1": "worth_it"
+  },
+  "editable": [
+    "A2:E7"
+  ]
+}

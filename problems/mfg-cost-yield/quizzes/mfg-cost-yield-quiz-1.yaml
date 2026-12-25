@@ -1,0 +1,80 @@
+# problems/mfg-cost-yield/quizzes/mfg-cost-yield-quiz-1.yaml
+slug: mfg-cost-yield-quiz-1
+title: 'Quick check: BOM, yield and variance'
+title_vi: 'Kiểm tra nhanh: BOM, yield và variance'
+questions:
+- prompt: A table has 4 legs, each leg needs 3 screws. How many screws for 50 tables?
+  prompt_vi: Một cái bàn có 4 chân, mỗi chân cần 3 ốc. 50 cái bàn cần bao nhiêu ốc?
+  options:
+  - '350'
+  - '150'
+  - '57'
+  - '600'
+  options_vi:
+  - '350'
+  - '150'
+  - '57'
+  - '600'
+  answer: 3
+  explanation: 50 × 4 × 3 = 600. The levels of a BOM are multiplied.
+  explanation_vi: 50 × 4 × 3 = 600. Các cấp của BOM được nhân với nhau.
+- prompt: You need 900 good units, and the yield is 90%. How many do you start?
+  prompt_vi: Bạn cần 900 sản phẩm đạt, yield là 90%. Phải bắt đầu bao nhiêu?
+  options:
+  - '810'
+  - '900'
+  - 1,000
+  - '990'
+  options_vi:
+  - '810'
+  - '900'
+  - '1.000'
+  - '990'
+  answer: 2
+  explanation: 900 / 0.90 = 1,000. Starting 990 gives only 891 good units.
+  explanation_vi: 900 / 0,90 = 1.000. Bắt đầu 990 chỉ ra 891 sản phẩm đạt.
+- prompt: The purchase price rises above the standard. Which variance shows it?
+  prompt_vi: Giá mua cao hơn giá chuẩn. Variance nào cho thấy điều đó?
+  options:
+  - Volume variance
+  - Price variance
+  - Usage variance
+  - Yield variance
+  options_vi:
+  - Volume variance
+  - Price variance
+  - Usage variance
+  - Yield variance
+  answer: 1
+  explanation: (actual price − standard price) × actual quantity.
+  explanation_vi: (giá thực tế − giá chuẩn) × lượng thực tế.
+- prompt: The plan was 1,000 units, 800 were made. Which standard quantity do you compare with?
+  prompt_vi: Kế hoạch 1.000 sản phẩm, thực tế làm 800. So với lượng chuẩn nào?
+  options:
+  - The material for 800 units
+  - The material for 1,000 units
+  - The material for 900 units
+  - The material bought last year
+  options_vi:
+  - Nguyên liệu cho 800 sản phẩm
+  - Nguyên liệu cho 1.000 sản phẩm
+  - Nguyên liệu cho 900 sản phẩm
+  - Nguyên liệu mua năm ngoái
+  answer: 0
+  explanation: With 1,000 units, the lower production would look like a saving.
+  explanation_vi: Nếu dùng 1.000, sản lượng thấp hơn sẽ trông như tiết kiệm.
+- prompt: Where is a defect the cheapest to find?
+  prompt_vi: Phát hiện lỗi ở đâu là rẻ nhất?
+  options:
+  - At the final inspection
+  - At the customer's home
+  - After the painting
+  - Before an expensive step
+  options_vi:
+  - Ở bước kiểm tra cuối
+  - Tại nhà khách hàng
+  - Sau khi sơn xong
+  - Trước một công đoạn tốn kém
+  answer: 3
+  explanation: Each step adds work and material to a part that will be thrown away.
+  explanation_vi: Mỗi công đoạn cộng thêm công và nguyên liệu vào một chi tiết sẽ bị bỏ đi.

@@ -1,0 +1,100 @@
+# problems/hrm-recruitment/quizzes/hrm-recruitment-quiz-2.yaml
+slug: hrm-recruitment-quiz-2
+title: 'Case: where to find the next ten people?'
+title_vi: 'Tình huống: tìm mười người tiếp theo ở đâu?'
+questions:
+- prompt: What is the cost per hire of the agency?
+  prompt_vi: Chi phí mỗi người tuyển được của headhunt là bao nhiêu?
+  options:
+  - 200 million
+  - 5 million
+  - 8 million
+  - 50 million
+  options_vi:
+  - 200 triệu
+  - 5 triệu
+  - 8 triệu
+  - 50 triệu
+  answer: 3
+  explanation: 200 million / 4 hires.
+  explanation_vi: 200 triệu / 4 người.
+  image: /lessons/hrm-recruitment/case-sources.svg
+  image_vi: /lessons/hrm-recruitment/case-sources.vi.svg
+  image_alt: Applicants, interviews, hires and cost by source
+  image_alt_vi: Ứng viên, phỏng vấn, số tuyển được và chi phí theo nguồn
+- prompt: Which source turns the largest share of applicants into hires?
+  prompt_vi: Nguồn nào biến tỷ lệ ứng viên thành người nhận việc cao nhất?
+  options:
+  - 'Referral alone: 25%'
+  - 'Agency alone: 17%'
+  - 'Referral and agency: 10% each'
+  - 'Job board: 10%'
+  options_vi:
+  - 'Chỉ giới thiệu: 25%'
+  - 'Chỉ headhunt: 17%'
+  - 'Giới thiệu và headhunt: đều 10%'
+  - 'Trang việc làm: 10%'
+  answer: 2
+  explanation: 5 / 50 and 4 / 40 are both 10%. The job board reaches 6 / 600 = 1%.
+  explanation_vi: 5 / 50 và 4 / 40 đều là 10%. Trang việc làm chỉ đạt 6 / 600 = 1%.
+  image: /lessons/hrm-recruitment/case-sources.svg
+  image_vi: /lessons/hrm-recruitment/case-sources.vi.svg
+  image_alt: Applicants, interviews, hires and cost by source
+  image_alt_vi: Ứng viên, phỏng vấn, số tuyển được và chi phí theo nguồn
+- prompt: What does the job board cost per person who stayed 6 months?
+  prompt_vi: Trang việc làm tốn bao nhiêu cho mỗi người còn làm sau 6 tháng?
+  options:
+  - 45 million
+  - 30 million
+  - 15 million
+  - 90 million
+  options_vi:
+  - 45 triệu
+  - 30 triệu
+  - 15 triệu
+  - 90 triệu
+  answer: 1
+  explanation: 90 million / 3 people. Half of the hires had already left.
+  explanation_vi: 90 triệu / 3 người. Một nửa số người tuyển được đã nghỉ.
+  image: /lessons/hrm-recruitment/case-sources.svg
+  image_vi: /lessons/hrm-recruitment/case-sources.vi.svg
+  image_alt: Applicants, interviews, hires and cost by source
+  image_alt_vi: Ứng viên, phỏng vấn, số tuyển được và chi phí theo nguồn
+- prompt: Why should you not decide from this table alone?
+  prompt_vi: Vì sao không nên quyết định chỉ dựa vào bảng này?
+  options:
+  - Each source has only 4 to 6 hires
+  - The costs are given in millions
+  - The table has only five columns
+  - Applicants are always counted twice
+  options_vi:
+  - Mỗi nguồn chỉ có 4 đến 6 người
+  - Chi phí tính bằng triệu
+  - Bảng chỉ có năm cột
+  - Ứng viên luôn bị đếm hai lần
+  answer: 0
+  explanation: One more departure would change the rates completely. Collect data over a longer period.
+  explanation_vi: Chỉ cần thêm một người nghỉ là tỷ lệ thay đổi hoàn toàn. Hãy thu thập dữ liệu dài hơn.
+  image: /lessons/hrm-recruitment/case-sources.svg
+  image_vi: /lessons/hrm-recruitment/case-sources.vi.svg
+  image_alt: Applicants, interviews, hires and cost by source
+  image_alt_vi: Ứng viên, phỏng vấn, số tuyển được và chi phí theo nguồn
+- prompt: Referral looks best. Which risk do you mention?
+  prompt_vi: Kênh giới thiệu trông tốt nhất. Bạn nêu rủi ro nào?
+  options:
+  - Referred people never leave
+  - It brings too many applicants
+  - It is the most expensive source
+  - Teams may become too similar
+  options_vi:
+  - Người được giới thiệu không bao giờ nghỉ
+  - Mang về quá nhiều ứng viên
+  - Đây là nguồn đắt nhất
+  - Các team có thể trở nên quá giống nhau
+  answer: 3
+  explanation: People recommend people like themselves. Keep a second source open for diversity.
+  explanation_vi: Mọi người thường giới thiệu người giống mình. Hãy giữ thêm một nguồn khác để đa dạng.
+  image: /lessons/hrm-recruitment/case-sources.svg
+  image_vi: /lessons/hrm-recruitment/case-sources.vi.svg
+  image_alt: Applicants, interviews, hires and cost by source
+  image_alt_vi: Ứng viên, phỏng vấn, số tuyển được và chi phí theo nguồn

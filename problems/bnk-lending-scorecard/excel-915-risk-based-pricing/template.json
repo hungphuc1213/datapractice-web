@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "customer",
+    "B1": "minimum_rate",
+    "C1": "dti",
+    "D1": "decision"
+  },
+  "editable": [
+    "A2:D9"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

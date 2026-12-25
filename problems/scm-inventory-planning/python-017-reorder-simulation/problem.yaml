@@ -1,0 +1,30 @@
+slug: python-017-reorder-simulation
+title: "Simulating a Reorder Policy"
+title_vi: "Mô phỏng chính sách đặt hàng"
+type: python
+difficulty: hard
+tags: [simulation, reorder-point, loop]
+timeout_s: 10
+tables:
+  demand:
+    sku: TEXT
+    day_no: INTEGER
+    units: INTEGER
+  policy:
+    sku: TEXT
+    opening_stock: INTEGER
+    reorder_point: INTEGER
+    order_quantity: INTEGER
+    lead_time_days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

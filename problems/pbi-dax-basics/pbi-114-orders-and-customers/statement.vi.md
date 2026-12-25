@@ -1,20 +1,21 @@
-# Đếm đơn hàng và khách hàng
+# Đo order volume và active buyers
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Hai câu hỏi đầu tiên của CEO: ta nhận bao nhiêu đơn, và bao nhiêu khách hàng khác nhau đã mua?
+CEO muốn biết tăng trưởng đến từ nhiều người mua hơn hay mỗi người mua nhiều đơn hơn. Để trả lời cần hai base measure.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-114.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Orders = COUNTROWS ( fact_orders )`.
-- Định nghĩa `Customers = DISTINCTCOUNT ( fact_orders[customer_id] )`.
-- Visual hiện cả hai theo năm.
+- `Total Orders`: số dòng của `fact_orders`.
+- `Customers`: số khách hàng **khác nhau** có ít nhất một đơn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]` |
 | Giá trị (measure cần định nghĩa) | `Total Orders`, `Customers` |

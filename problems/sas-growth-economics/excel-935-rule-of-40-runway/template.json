@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "company",
+    "B1": "growth_pct",
+    "C1": "margin_pct",
+    "D1": "rule_of_40",
+    "E1": "runway_months",
+    "F1": "comment"
+  },
+  "editable": [
+    "A2:F7"
+  ]
+}

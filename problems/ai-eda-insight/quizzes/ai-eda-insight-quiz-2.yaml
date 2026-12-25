@@ -1,0 +1,80 @@
+# problems/ai-eda-insight/quizzes/ai-eda-insight-quiz-2.yaml
+slug: ai-eda-insight-quiz-2
+title: From AI text to insight
+title_vi: Từ văn bản AI đến insight
+questions:
+- prompt: 'AI writes: “The campaign caused the 12% growth.” You only have a before/after comparison. How do you rewrite it?'
+  prompt_vi: 'AI viết: “Chiến dịch đã tạo ra mức tăng 12%.” Bạn chỉ có so sánh trước và sau. Nên viết lại thế nào?'
+  options:
+  - The campaign had no effect
+  - Revenue grew 12% thanks to the work of the marketing team
+  - Revenue grew 12% during the campaign, cause not tested
+  - The campaign surely caused 12%
+  options_vi:
+  - Chiến dịch không có tác dụng
+  - Doanh thu tăng 12% là nhờ nỗ lực của team marketing, cần tăng thêm ngân sách
+  - Doanh thu tăng 12% trong thời gian chiến dịch, chưa kiểm chứng nguyên nhân
+  - Chiến dịch chắc chắn tạo ra 12%
+  answer: 2
+  explanation: Season, price or stock may also have changed. A test is needed to claim a cause.
+  explanation_vi: Mùa vụ, giá hoặc tồn kho cũng có thể đã thay đổi. Muốn khẳng định nguyên nhân thì cần thử nghiệm.
+- prompt: Which sentence is an insight, not just a description?
+  prompt_vi: Câu nào là insight chứ không chỉ mô tả?
+  options:
+  - The line goes up in May
+  - New buyers drop after order one, so test a second-order offer
+  - Revenue was 3.1 billion
+  - There are five categories, and skincare has the largest revenue
+  options_vi:
+  - Đường biểu đồ đi lên vào tháng 5
+  - Khách mới rời đi sau đơn đầu, nên thử ưu đãi cho đơn thứ hai
+  - Doanh thu là 3,1 tỷ
+  - Có năm category, trong đó skincare có doanh thu lớn nhất
+  answer: 1
+  explanation: It links a finding to a possible action.
+  explanation_vi: Câu này nối phát hiện với một hành động khả thi.
+- prompt: What should follow every number in an AI-written summary before you send it?
+  prompt_vi: Trước khi gửi, mỗi con số trong bản tóm tắt do AI viết cần đi kèm điều gì?
+  options:
+  - A query or table that proves it
+  - An exclamation mark
+  - A second opinion from the same chat
+  - A nicer synonym
+  options_vi:
+  - Query hoặc bảng số liệu chứng minh
+  - Một dấu chấm than
+  - Ý kiến thứ hai từ chính đoạn chat đó
+  - Một từ đồng nghĩa hay hơn
+  answer: 0
+  explanation: Traceability lets anyone verify the claim.
+  explanation_vi: Truy được nguồn thì ai cũng kiểm chứng được nhận định.
+- prompt: The assistant always agrees with your theory. How do you get a more useful review?
+  prompt_vi: Trợ lý luôn đồng ý với giả thuyết của bạn. Làm sao để nhận phản biện hữu ích hơn?
+  options:
+  - Ask the same question again
+  - Say that you are an expert and want the truth
+  - Ask for a shorter answer
+  - Ask for the strongest arguments against it
+  options_vi:
+  - Hỏi lại y nguyên câu cũ
+  - Nói rằng bạn là chuyên gia và chỉ muốn sự thật
+  - Yêu cầu trả lời ngắn hơn
+  - Yêu cầu các lập luận phản bác mạnh nhất
+  answer: 3
+  explanation: Models tend to follow the framing of the prompt. Request the opposite view explicitly.
+  explanation_vi: Mô hình có xu hướng đi theo cách đặt vấn đề của prompt. Hãy yêu cầu rõ góc nhìn ngược lại.
+- prompt: Which prompt gives the best executive summary?
+  prompt_vi: Prompt nào cho executive summary tốt nhất?
+  options:
+  - Summarise our whole business in the most convincing way
+  - Make the results look good
+  - Use only this verified table, 3 bullets, flag risks
+  - Write something impressive
+  options_vi:
+  - Tóm tắt toàn bộ công ty theo cách thuyết phục nhất có thể
+  - Làm cho kết quả trông đẹp
+  - Chỉ dùng bảng đã kiểm chứng này, 3 gạch đầu dòng, nêu rủi ro
+  - Viết thật ấn tượng
+  answer: 2
+  explanation: Verified input, a clear format and honesty about risk.
+  explanation_vi: Đầu vào đã kiểm chứng, định dạng rõ và trung thực về rủi ro.

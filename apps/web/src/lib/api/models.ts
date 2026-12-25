@@ -77,6 +77,15 @@ export type CourseKey =
   | "kpi"
   | "story"
   | "git" // git commands graded on the repository state (grader/runners/git.py)
+  | "ecom" // domain knowledge: lessons + quizzes + sql / python / excel problems
+  | "bank"
+  | "scm"
+  | "mkt"
+  | "hr"
+  | "mfg"
+  | "saas"
+  | "health"
+  | "ai" // AI for Data Analyst: lessons + quizzes + sql problems (review and repair AI-written queries)
   | "pbi"; // Power BI Fundamentals: DAX measures / Power Query steps on the web (grader/dax.py, grader/powerquery.py)
 
 /** checker.pbi of a Power BI problem (apps/api PbiPublic): DAX (model + visual to build) or Power Query. */
@@ -478,8 +487,11 @@ export interface Lesson {
 }
 
 export interface QuizQuestion {
-  kind?: "choice" | "order"; // order: drag the shuffled `options` into the right sequence
+  /** order: drag the shuffled `options` into the right sequence. */
+  kind?: "choice" | "order";
   prompt: string;
+  image?: string; // site path of the question's picture, "" = none
+  image_alt?: string;
   options: string[]; // choice: shuffled per learner; answers are indexes into this list
   code?: boolean; // order + code: Parsons problem, the learner also sets indentation
 }
@@ -506,7 +518,7 @@ export interface Quiz {
 
 export interface QuizQuestionResult {
   correct: boolean;
-  chosen: number | OrderAnswer | null;
+  chosen: QuizAnswer;
   answer: number | number[] | null; // order: shown positions in the right sequence; null = skipped (kept hidden)
   answer_indents?: number[] | null;
   explanation: string;

@@ -11,6 +11,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { useGate } from "@/components/AccessGate";
 import { Markdown } from "@/components/Markdown";
 import { LessonComments } from "@/components/lessons/LessonComments";
+import { LessonToc, ReadingTime } from "@/components/lessons/LessonToc";
 import { QuizPanel, type QuizNext } from "@/components/lessons/QuizPanel";
 import { ErrorBox, PageLoading } from "@/components/ui/States";
 import { api } from "@/lib/api/client";
@@ -140,10 +141,25 @@ export default function LessonPage() {
               <BookOpen className="h-3.5 w-3.5" /> {t("lesson.eyebrow")}
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight text-stone-900">{lesson.topic_title}</h1>
+            {!locked && lesson.lesson_md && (
+              <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-stone-500">
+                <ReadingTime md={lesson.lesson_md} />
+                {lesson.quizzes.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <ListChecks className="h-3.5 w-3.5" /> {lesson.quizzes.length} {t("lesson.quizzes").toLowerCase()}
+                  </span>
+                )}
+              </p>
+            )}
 
-            <article className="mt-6 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="mt-6 grid gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,1fr)_230px]">
+            <aside className="min-w-0 lg:order-2">
+              {!locked && lesson.lesson_md && <LessonToc md={lesson.lesson_md} quiz={lesson.quizzes.length > 0} />}
+            </aside>
+            <div className="min-w-0">
+            <article className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
               {locked ? null : lesson.lesson_md ? (
-                <Markdown>{withoutLeadingTitle(lesson.lesson_md)}</Markdown>
+                <Markdown lesson>{withoutLeadingTitle(lesson.lesson_md)}</Markdown>
               ) : (
                 <p className="text-sm text-stone-500">{t("lesson.empty")}</p>
               )}
@@ -209,7 +225,7 @@ export default function LessonPage() {
             </article>
 
             {lesson.quizzes.length > 0 && (
-              <section className="mt-10">
+              <section id="lesson-quiz" className="mt-10 scroll-mt-20">
                 <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
                   <ListChecks className="h-5 w-5 text-brand-600" /> {t("lesson.quizzes")}
                 </h2>
@@ -274,6 +290,8 @@ export default function LessonPage() {
               }
             />
             )}
+            </div>
+            </div>
           </>
         )}
       </main>

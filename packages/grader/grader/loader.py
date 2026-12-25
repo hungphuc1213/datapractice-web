@@ -57,9 +57,19 @@ COURSE_PROBLEM_TYPES: dict[str, frozenset[str]] = {
     "sqli": frozenset({"sql"}),
     "kpi": frozenset({"sql"}),
     "story": frozenset({"sql"}),
+    "ai": frozenset({"sql"}),
+    # domain knowledge: the tool follows the business task
+    "ecom": frozenset({"sql", "python", "excel"}),
+    "bank": frozenset({"sql", "python", "excel"}),
+    "scm": frozenset({"sql", "python", "excel"}),
+    "mkt": frozenset({"sql", "python", "excel"}),
+    "hr": frozenset({"sql", "python", "excel"}),
+    "mfg": frozenset({"sql", "python", "excel"}),
+    "saas": frozenset({"sql", "python", "excel"}),
+    "health": frozenset({"sql", "python", "excel"}),
 }
 # Courses mixing lesson-only topics and topics with problems: a topic without problems needs a lesson + quiz.
-MIXED_COURSES = frozenset({"sql", "sqli", "kpi", "story", "git", "pbi"})
+MIXED_COURSES = frozenset({"sql", "sqli", "kpi", "story", "git", "pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"})
 # Courses whose problems must all be graded as plain functions (checker.function).
 FUNCTION_COURSES = frozenset({"pyb", "pyi"})
 

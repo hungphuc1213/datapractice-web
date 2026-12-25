@@ -1,8 +1,8 @@
 # problems/pbi-getting-started/topic.yaml
 slug: pbi-getting-started
-title: Getting Started with Power BI
+title: "BI Workflow & Semantic Model"
 order: 1201
 course: pbi
-description: What BI is, how Power BI's Power Query, model, DAX and visuals fit together, and how you practise all of it in the browser.
-title_vi: Làm quen Power BI
-description_vi: BI là gì, Power Query, model, DAX và visual ghép với nhau ra sao, và cách luyện tập tất cả ngay trên trình duyệt.
+description: "BI solution layers, storage modes and metric definitions"
+title_vi: "Quy trình BI & Semantic Model"
+description_vi: "Bốn lớp giải pháp BI, storage mode, metric definition"

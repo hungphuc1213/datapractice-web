@@ -1,0 +1,31 @@
+slug: python-047-feature-adoption
+title: "Feature Adoption, Measured Fairly"
+title_vi: "Đo feature adoption cho công bằng"
+type: python
+difficulty: medium
+tags: [saas, feature-adoption]
+timeout_s: 10
+tables:
+  accounts:
+    account: TEXT
+    plan: TEXT
+  plan_features:
+    plan: TEXT
+    feature: TEXT
+  usage:
+    account: TEXT
+    feature: TEXT
+    used_on: DATE
+    times: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

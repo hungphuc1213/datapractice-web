@@ -1,0 +1,80 @@
+# problems/ai-workflow/quizzes/ai-workflow-quiz-1.yaml
+slug: ai-workflow-quiz-1
+title: Building a workflow
+title_vi: Xây dựng workflow
+questions:
+- prompt: Two analysts ask the same AI for “active customers” and get different figures. What solves this for good?
+  prompt_vi: Hai người cùng hỏi AI về “khách hàng active” nhưng nhận hai con số khác nhau. Điều gì giải quyết triệt để?
+  options:
+  - A different chart
+  - One governed definition in a semantic layer
+  - A longer chat until both figures are the same
+  - A meeting each month
+  options_vi:
+  - Đổi loại biểu đồ
+  - Một định nghĩa thống nhất trong semantic layer
+  - Đoạn chat dài hơn cho đến khi hai con số giống nhau
+  - Họp mỗi tháng
+  answer: 1
+  explanation: The assistant should read the shared definition instead of guessing one.
+  explanation_vi: Trợ lý cần đọc định nghĩa dùng chung thay vì tự đoán.
+- prompt: What is the idea of RAG (retrieval-augmented generation)?
+  prompt_vi: Ý tưởng của RAG (retrieval-augmented generation) là gì?
+  options:
+  - Retrieve relevant documents, then answer from them
+  - Train a new model every night on all company documents
+  - Generate random answers
+  - Remove all documents
+  options_vi:
+  - Tìm tài liệu liên quan rồi trả lời dựa trên đó
+  - Huấn luyện lại mô hình mỗi đêm trên mọi tài liệu
+  - Tạo câu trả lời ngẫu nhiên
+  - Xóa hết tài liệu
+  answer: 0
+  explanation: Answers rest on your own sources and can cite them. They still need checks.
+  explanation_vi: Câu trả lời dựa trên nguồn của chính bạn và có thể trích dẫn. Tuy vậy vẫn phải kiểm tra.
+- prompt: What distinguishes an AI agent from a simple chat?
+  prompt_vi: AI agent khác một đoạn chat thông thường ở điểm nào?
+  options:
+  - It is trained on your company and never makes mistakes
+  - It works without instructions
+  - It is always free
+  - It can call tools and carry out several steps
+  options_vi:
+  - Được huấn luyện riêng cho công ty nên không bao giờ sai
+  - Hoạt động không cần chỉ dẫn
+  - Luôn miễn phí
+  - Có thể gọi công cụ và thực hiện nhiều bước
+  answer: 3
+  explanation: More autonomy means more need for permissions, logs and stop points.
+  explanation_vi: Càng tự chủ thì càng cần phân quyền, log và điểm dừng.
+- prompt: Where should a mandatory human check be placed?
+  prompt_vi: Nên đặt bước duyệt bắt buộc của con người ở đâu?
+  options:
+  - Only on Mondays
+  - Nowhere, it slows things down
+  - Before an action that is costly or irreversible
+  - After the report is published and somebody complains
+  options_vi:
+  - Chỉ vào thứ Hai
+  - Không cần vì làm chậm công việc
+  - Trước hành động tốn kém hoặc không thể đảo ngược
+  - Sau khi báo cáo đã công bố và có người phàn nàn
+  answer: 2
+  explanation: Put the control where an error would hurt the most.
+  explanation_vi: Đặt bước kiểm soát ở nơi sai sót gây thiệt hại lớn nhất.
+- prompt: Which task should be automated first?
+  prompt_vi: Nên tự động hóa công việc nào trước?
+  options:
+  - The one with the highest legal risk
+  - A frequent, rule-based and verifiable one
+  - The rarest one
+  - The one with unclear requirements, so AI can decide
+  options_vi:
+  - Việc có rủi ro pháp lý cao nhất
+  - Việc lặp lại thường xuyên, có quy tắc, kiểm chứng được
+  - Việc hiếm gặp nhất
+  - Việc có yêu cầu chưa rõ, để AI tự quyết định cách làm
+  answer: 1
+  explanation: Frequent tasks pay back quickly, and clear rules make errors visible.
+  explanation_vi: Việc lặp lại nhiều thì hoàn vốn nhanh, còn quy tắc rõ thì dễ thấy lỗi.

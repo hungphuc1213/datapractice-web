@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "loan",
+    "B1": "ead",
+    "C1": "lgd",
+    "D1": "expected_loss"
+  },
+  "editable": [
+    "A2:D9"
+  ],
+  "columns": {
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "D": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

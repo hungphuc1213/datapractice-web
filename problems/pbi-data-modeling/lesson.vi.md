@@ -1,82 +1,109 @@
-# Data Modeling cơ bản
+# Dimensional modeling
 
-Sau Power Query, dữ liệu đã sạch nhưng vẫn nằm ở nhiều bảng rời. **Data modeling** là bước nối các bảng lại để một bộ lọc ở bảng này (ví dụ vùng của khách hàng) đi được tới số liệu ở bảng kia (doanh số của đơn hàng). Mô hình tốt giúp DAX đơn giản, report chạy nhanh và số liệu đúng. Từ chủ đề này, các bài dùng star schema UrbanCart đã làm sạch (xem ở tab Data của mỗi bài).
+Giám đốc vùng mở báo cáo và thấy Central, North, South đều đạt đúng 3.235.677.000 đồng. Công thức `SUM` không sai. Cột `region` được lấy từ một bảng chưa nối với bảng đơn hàng, nên bộ lọc theo vùng không có đường nào để đi tới các đơn.
 
-## Bài 9. Bảng fact và bảng dimension
+![Mọi vùng cùng một doanh thu: dấu hiệu điển hình của lỗi model](/pbi/same-total.webp)
 
-| | **Fact** | **Dimension** |
+Dimensional modeling là cách tổ chức các bảng để bộ lọc luôn đi đúng đường. Học xong bài này, bạn sẽ tự thiết kế được một star schema, hiểu từng relationship có nhiệm vụ gì, và chẩn đoán được model chỉ từ những gì báo cáo hiển thị.
+
+## Bắt đầu từ grain
+
+**Grain** là ý nghĩa của một dòng trong bảng fact. Với UrbanCart, một dòng của `fact_orders` là một đơn hàng của một sản phẩm.
+
+![fact_orders: mỗi dòng là một đơn](/pbi/table-fact.webp)
+
+Grain quyết định bạn đếm và cộng thế nào cho đúng. Giả sử Mai mua một áo, một mũ và một túi trong cùng một đơn. Tùy cách thiết kế, lần mua này nằm trên một dòng hoặc ba dòng:
+
+| Grain | Số dòng | `COUNTROWS` | Cách đếm đơn đúng |
+|---|---|---|---|
+| Một dòng = một đơn | 1 | 1 | 1 |
+| Một dòng = một sản phẩm trong đơn | 3 | 3 | `DISTINCTCOUNT(order_id)` = 1 |
+
+Cùng công thức `COUNTROWS` mà đúng ở bảng thứ nhất và sai ở bảng thứ hai. Vì vậy trước khi làm gì khác, bạn hãy viết grain thành một câu, và đừng để hai grain lẫn trong cùng một bảng.
+
+## Fact và dimension
+
+| | Fact | Dimension |
 |---|---|---|
-| Chứa | Sự kiện / giao dịch, có số đo để cộng, đếm | Thông tin mô tả: ai, cái gì, ở đâu, khi nào |
-| Số dòng | Nhiều, tăng mỗi ngày | Ít, ít thay đổi |
-| Ví dụ UrbanCart | `fact_orders`: mỗi dòng là một đơn | `dim_customer`, `dim_product`, `dim_channel`, `dim_date` |
-| Cột điển hình | Khóa ngoại (`customer_id`...), số đo (`quantity`, `sales_amount`) | Khóa chính (`customer_id`), thuộc tính (`city`, `region`, `segment`) |
+| Vai trò | Ghi nhận sự kiện nghiệp vụ | Mô tả ngữ cảnh: ai, cái gì, ở đâu, khi nào |
+| Nội dung | Khóa ngoại và số đo | Khóa chính và thuộc tính |
+| Hình dạng | Dài, ít cột, tăng liên tục | Ngắn, nhiều cột, thay đổi chậm |
+| Dùng để | Tính toán | Lọc và nhóm |
+| UrbanCart | `fact_orders` | `dim_customer`, `dim_product`, `dim_channel`, `dim_date` |
 
-**Star schema** đặt bảng fact ở giữa, các bảng dimension xung quanh, mỗi dimension nối với fact bằng một relationship. Đây là mô hình Power BI được tối ưu cho.
+## Star schema
 
-```
-            dim_date
-               |
-dim_customer — fact_orders — dim_product
-               |
-           dim_channel
-```
+![Star schema của UrbanCart](/pbi/model.webp)
 
-Vì sao không gộp tất cả vào một bảng lớn? Một bảng phẳng lặp lại thông tin khách hàng và sản phẩm trên mọi đơn, file nặng hơn, khó cập nhật (đổi tên một category phải sửa hàng nghìn dòng), và các phép đếm khách hàng dễ sai.
+Trong star schema, bảng fact nằm ở giữa và mỗi dimension cách fact đúng một relationship. So với việc dồn tất cả vào một bảng phẳng, cách này nén tốt hơn vì các thuộc tính lặp lại nằm ở bảng nhỏ, kết quả lọc dễ đoán hơn và công thức DAX ngắn hơn. Bạn còn dùng lại được dimension: cùng một `dim_date` phục vụ cả bảng đơn hàng lẫn bảng mục tiêu sau này.
 
-> **[Ảnh cần chụp]** Model view của UrbanCart gồm `fact_orders` và 4 bảng dimension, xếp theo hình ngôi sao.
+Nếu tách tiếp `dim_product` thành bảng category và bảng brand, bạn có **snowflake schema**. Trong Power BI, thường nên gộp lại cho đơn giản.
 
-## Bài 10. Relationship
+## Relationship và hướng lọc
 
-Một relationship nối **một cột của bảng dimension** (mỗi giá trị xuất hiện một lần: phía `1`) với **một cột của bảng fact** (giá trị lặp lại: phía `*`). Power BI thường tự tạo relationship khi hai cột cùng tên; luôn kiểm tra lại trong Model view.
+![Relationship một-nhiều từ dim_customer sang fact_orders](/pbi/relationship.webp)
 
-| Thuộc tính | Giá trị nên dùng | Ý nghĩa |
-|---|---|---|
-| **Cardinality** | One to many (1:\*) | Một khách hàng có nhiều đơn |
-| **Cross filter direction** | Single | Bộ lọc chảy từ dimension sang fact, không ngược lại |
-| **Active** | Có | Relationship được dùng mặc định |
+Hai ký hiệu ở hai đầu đường nối cho biết **cardinality** của relationship. Phía `1` nằm ở dimension, nơi khóa phải duy nhất và không trống. Phía `*` (nhiều) nằm ở fact, nơi khóa được phép lặp. Mũi tên cho biết bộ lọc truyền theo hướng nào.
 
-Tạo relationship: trong Model view, kéo `customer_id` của `dim_customer` thả lên `customer_id` của `fact_orders`; hoặc **Home → Manage relationships → New**.
+Hãy đi theo một lần lọc. Người đọc chọn `South` ở cột `dim_customer[region]`, và trong bảng khách hàng còn lại hai người là C02 và C05. Bộ lọc theo relationship sang `fact_orders`, chỉ giữ các đơn của hai khách này, rồi `SUM ( fact_orders[sales_amount] )` cộng những đơn còn lại. Khi thiếu relationship, bộ lọc dừng ngay ở bảng khách hàng, nên vùng nào cũng hiện tổng của cả công ty như ở đầu bài.
 
-**Bộ lọc đi theo mũi tên.** Khi bạn đặt `dim_customer[region]` vào một table visual cùng tổng `fact_orders[sales_amount]`, mỗi dòng region lọc bảng `dim_customer`, bộ lọc chảy theo relationship sang `fact_orders`, và phép cộng chỉ tính các đơn của vùng đó.
+Bạn nên giữ cross-filter direction ở chế độ *Single*. Chế độ *Both* có thể tạo ra nhiều đường lọc chồng chéo và làm model chậm. Còn khi Power BI đề xuất relationship nhiều-nhiều (many-to-many), nguyên nhân thường là khóa ở dimension bị lặp hoặc model đang thiếu một dimension.
 
-**Dấu hiệu thiếu relationship:** mọi dòng của visual hiện **cùng một con số** (tổng của cả bảng), vì bộ lọc không đi được tới bảng fact.
+## Bảng Date riêng
 
-> **[Ảnh cần chụp]** Hộp thoại Edit relationship giữa `dim_customer` và `fact_orders`: Cardinality = Many to one, Cross filter direction = Single.
+`dim_date` có 731 dòng, mỗi ngày của hai năm 2024-2025 một dòng, kể cả những ngày không có đơn.
 
-## Bài 11. Bảng Date
+![dim_date: mỗi ngày một dòng](/pbi/table-date.webp)
 
-Cột `order_date` chỉ có những ngày có đơn hàng. Để phân tích theo năm, quý, tháng và dùng time intelligence (YTD, so với năm trước), Power BI cần một **bảng Date** đủ mọi ngày liên tục.
+Để các hàm so sánh theo thời gian tính đúng, bảng này phải phủ trọn năm và không thiếu ngày nào. Bạn dùng *Mark as date table* trên cột `date`, rồi tắt *Auto date/time* để Power BI không tạo thêm bảng ngày ẩn cho từng cột ngày.
 
-Tạo bằng DAX (**Modeling → New table**):
+Bảng Date thường có thêm các cột để nhóm như năm, quý, tháng. Bạn tạo chúng bằng calculated column, công thức được tính một lần cho từng dòng:
 
 ```dax
-dim_date = CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2025, 12, 31 ) )
+dim_date[month] = MONTH ( dim_date[date] )
+dim_date[month_name] = FORMAT ( dim_date[date], "mmm" )
+dim_date[month_label] = "Tháng " & MONTH ( dim_date[date] )
 ```
 
-`CALENDAR` trả về một cột `Date` chứa mọi ngày từ ngày đầu tới ngày cuối, **tính cả hai đầu**. Thêm các cột (**Table tools → New column**):
+`YEAR` và `QUARTER` dùng tương tự, và dấu `&` nối hai đoạn text với nhau.
 
-```dax
-Year = YEAR ( dim_date[Date] )
-Quarter = "Q" & QUARTER ( dim_date[Date] )
-Month = MONTH ( dim_date[Date] )
-MonthName = FORMAT ( dim_date[Date], "mmm" )
-```
+Một lỗi hay gặp là tháng bị xếp theo bảng chữ cái, làm biểu đồ mất hẳn xu hướng:
 
-Rồi:
+![Tháng bị xếp theo alphabet](/pbi/months.webp)
 
-1. **Table tools → Mark as date table** → chọn cột `Date`. Power BI kiểm tra cột không trùng, không trống và liên tục.
-2. Trong Model view, nối `dim_date[Date]` (phía `1`) với `fact_orders[order_date]` (phía `*`).
-3. Từ đây, luôn lọc và nhóm thời gian bằng cột của `dim_date`, không dùng `fact_orders[order_date]`.
+Để sửa, bạn chọn cột `month_name`, bấm *Sort by column* và chọn cột `month`.
 
-Trong các bài tập trên web, `dim_date` đã được tạo sẵn và mark as date table (cột `date`). Ở bài pbi-111, bảng chỉ có cột `date` và bạn tự thêm cột `year`, `quarter` bằng calculated column.
+## Giữ lại nhóm Unknown
 
-> **[Ảnh cần chụp]** Bảng `dim_date` trong Table view với các cột Year, Quarter, Month, MonthName.
+Khách không khai báo thành phố được gán vào vùng `Unknown`, với doanh thu 72.271.400 đồng, khoảng 2,2% tổng doanh thu.
 
-## Bài 12. Hoàn thiện mô hình
+![Doanh thu theo vùng, có dòng Unknown](/pbi/visual-110.webp)
 
-- **Sort by column:** cột `MonthName` (Jan, Feb...) mặc định sắp theo bảng chữ cái, nên Apr đứng đầu. Chọn cột `MonthName` → **Column tools → Sort by column → Month**.
-- **Ẩn field:** chuột phải vào các cột khóa ở bảng fact (`customer_id`, `product_id`, `channel_id`) → **Hide in report view**. Người xem report chỉ lọc bằng cột của dimension, tránh nhầm lẫn.
-- **Format số:** chọn cột `sales_amount` → **Column tools → Format** → Whole number, bật dấu phân cách hàng nghìn.
-- **Đặt tên rõ ràng:** bảng `fact_` / `dim_`, measure viết tên dễ đọc (`Total Revenue`), không viết tắt khó hiểu.
+Đừng ẩn dòng này đi. Có nó thì tổng luôn khớp, và đội dữ liệu cũng biết còn bao nhiêu hồ sơ cần bổ sung.
 
-> **[Ảnh cần chụp]** Model view hoàn chỉnh: các cột khóa của `fact_orders` đã ẩn (biểu tượng con mắt gạch chéo).
+## Checklist duyệt model
+
+- Grain của từng bảng fact được viết thành một câu.
+- Khóa ở dimension duy nhất, không trống.
+- Mọi relationship là một-nhiều, lọc một chiều.
+- Không còn bảng nào đứng một mình ngoài ý muốn.
+- Khóa kỹ thuật ở bảng fact đã được ẩn khỏi Report view.
+- Có một bảng Date đã mark.
+
+> [!TRY]
+>
+> Với mỗi hiện tượng sau, bạn kiểm tra gì đầu tiên?
+>
+> 1. Category nào cũng có cùng một doanh thu.
+> 2. Trên trục, tháng Tư (April) đứng trước tháng Một (January).
+> 3. Biểu đồ theo vùng có một dòng tên *(Blank)*.
+
+> [!ANSWER]
+>
+> 1. Relationship giữa `dim_product` và `fact_orders`, có thể đang thiếu hoặc không active.
+> 2. Cột `month_name` đang được xếp như text. Dùng *Sort by column* với cột `month`.
+> 3. Bảng fact có `customer_id` không tồn tại trong `dim_customer`. Bạn bổ sung khách đó hoặc thêm một dòng Unknown.
+
+## Tóm lại
+
+Khi mọi dòng của báo cáo hiện cùng một số, hãy kiểm tra relationship trước khi sửa DAX. Dùng dimension để lọc và nhóm, dùng fact để tính toán. Star schema với relationship một-nhiều, lọc một chiều là lựa chọn nên giữ trong hầu hết dự án.

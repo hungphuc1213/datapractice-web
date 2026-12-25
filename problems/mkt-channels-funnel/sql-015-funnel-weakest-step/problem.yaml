@@ -1,0 +1,37 @@
+slug: sql-015-funnel-weakest-step
+title: Find the Weakest Step of the Funnel
+title_vi: Tìm bước yếu nhất của phễu
+type: sql
+difficulty: medium
+tags:
+- marketing
+- funnel
+- window-functions
+dialect: postgres
+timeout_s: 5
+tables:
+  events:
+    event_id: INTEGER
+    session_id: INTEGER
+    event_type: TEXT
+    event_time: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

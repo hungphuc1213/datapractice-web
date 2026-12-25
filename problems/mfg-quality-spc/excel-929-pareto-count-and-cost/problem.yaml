@@ -1,0 +1,43 @@
+slug: excel-929-pareto-count-and-cost
+title: 'Pareto: by Count and by Cost'
+title_vi: 'Pareto: theo số lần và theo chi phí'
+type: excel
+difficulty: medium
+tags:
+- manufacturing
+- pareto
+timeout_s: 10
+tables:
+  defects:
+    defect: TEXT
+    cases: INTEGER
+    cost_per_case: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SUM
+  - RANK
+  target_cells:
+  - A1:E8
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - single_share
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - cut_too_early
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - rank_by_cases

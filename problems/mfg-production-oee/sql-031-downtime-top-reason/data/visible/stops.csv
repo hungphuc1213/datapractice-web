@@ -1,0 +1,62 @@
+stop_id,line,reason,stop_date,minutes
+1,Line 3,Planned maintenance,2026-06-16,120
+2,Line 2,Sensor stop,2026-06-05,5
+3,Line 2,Sensor stop,2026-06-01,2
+4,Line 2,Sensor stop,2026-06-26,2
+5,Line 1,Changeover,2026-06-15,25
+6,Line 1,Sensor stop,2026-06-07,2
+7,Line 1,Planned maintenance,2026-06-21,165
+8,Line 2,Breakdown,2026-06-07,58
+9,Line 2,No material,2026-06-01,14
+10,Line 1,Planned maintenance,2026-06-04,122
+11,Line 2,Sensor stop,2026-06-02,1
+12,Line 1,Sensor stop,2026-06-19,5
+13,Line 3,Sensor stop,2026-06-03,4
+14,Line 2,No material,2026-06-22,51
+15,Line 3,Sensor stop,2026-06-26,2
+16,Line 2,No material,2026-06-09,19
+17,Line 2,Sensor stop,2026-06-17,3
+18,Line 3,Sensor stop,2026-06-29,2
+19,Line 1,Planned maintenance,2026-06-26,152
+20,Line 1,Sensor stop,2026-06-09,5
+21,Line 2,Changeover,2026-06-10,35
+22,Line 3,Planned maintenance,2026-06-20,142
+23,Line 3,Sensor stop,2026-06-27,1
+24,Line 1,Sensor stop,2026-06-16,2
+25,Line 3,Planned maintenance,2026-06-27,159
+26,Line 1,Sensor stop,2026-06-25,1
+27,Line 3,Sensor stop,2026-06-15,1
+28,Line 3,Changeover,2026-06-11,76
+29,Line 1,Sensor stop,2026-06-25,4
+30,Line 3,Breakdown,2026-06-25,18
+31,Line 2,Sensor stop,2026-06-26,4
+32,Line 1,Planned maintenance,2026-06-30,112
+33,Line 3,Changeover,2026-06-01,40
+34,Line 2,Planned maintenance,2026-06-01,116
+35,Line 1,Sensor stop,2026-06-11,1
+36,Line 2,No material,2026-06-27,57
+37,Line 1,Changeover,2026-06-24,21
+38,Line 1,No material,2026-06-23,27
+39,Line 3,No material,2026-06-12,25
+40,Line 2,Breakdown,2026-06-22,47
+41,Line 2,Sensor stop,2026-06-06,2
+42,Line 1,Sensor stop,2026-06-01,5
+43,Line 2,Sensor stop,2026-06-19,5
+44,Line 3,Breakdown,2026-06-23,15
+45,Line 2,Planned maintenance,2026-06-25,173
+46,Line 1,Breakdown,2026-06-01,40
+47,Line 3,Changeover,2026-06-14,64
+48,Line 3,Planned maintenance,2026-06-10,126
+49,Line 3,Sensor stop,2026-06-13,3
+50,Line 3,Planned maintenance,2026-06-22,155
+51,Line 1,Changeover,2026-06-23,21
+52,Line 3,Planned maintenance,2026-06-02,134
+53,Line 2,Breakdown,2026-06-01,40
+54,Line 2,Sensor stop,2026-06-11,2
+55,Line 2,Planned maintenance,2026-06-18,154
+56,Line 1,No material,2026-06-27,34
+57,Line 1,Sensor stop,2026-06-07,5
+58,Line 2,Changeover,2026-06-26,14
+59,Line 2,Sensor stop,2026-06-05,2
+60,Line 2,Changeover,2026-06-18,44
+61,Line 3,Changeover,2026-06-14,90

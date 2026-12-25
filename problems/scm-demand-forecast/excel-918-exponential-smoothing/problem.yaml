@@ -1,0 +1,43 @@
+slug: excel-918-exponential-smoothing
+title: Exponential Smoothing
+title_vi: San bằng hàm mũ (exponential smoothing)
+type: excel
+difficulty: medium
+tags:
+- forecast
+- smoothing
+timeout_s: 10
+tables:
+  demand:
+    month: DATE
+    units: INTEGER
+  settings:
+    alpha: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  target_cells:
+  - A1:C12
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - weights_swapped
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - sees_the_future
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - relative_alpha

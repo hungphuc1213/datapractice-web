@@ -1,0 +1,100 @@
+# problems/bnk-lending-scorecard/quizzes/bnk-lending-scorecard-quiz-2.yaml
+slug: bnk-lending-scorecard-quiz-2
+title: 'Case: does the scorecard still work?'
+title_vi: 'Tình huống: scorecard còn hoạt động không?'
+questions:
+- prompt: Where does the scorecard fail to rank risk?
+  prompt_vi: Scorecard xếp hạng sai rủi ro ở đâu?
+  options:
+  - Nowhere
+  - Between 600-649 and 550-599
+  - Between 700+ and 650-699
+  - Between 650-699 and 600-649
+  options_vi:
+  - Không ở đâu cả
+  - Giữa 600-649 và 550-599
+  - Giữa 700+ và 650-699
+  - Giữa 650-699 và 600-649
+  answer: 1
+  explanation: The band 600-649 has a higher bad rate (6.8%) than the band below it (6.5%).
+  explanation_vi: Nhóm 600-649 có bad rate (6,8%) cao hơn nhóm bên dưới (6,5%).
+  image: /lessons/bnk-lending-scorecard/case-bands.svg
+  image_vi: /lessons/bnk-lending-scorecard/case-bands.vi.svg
+  image_alt: Approval rate and bad rate of four score bands
+  image_alt_vi: Approval rate và bad rate của bốn nhóm điểm
+- prompt: Only 22% of the lowest band was approved. How does that affect its bad rate?
+  prompt_vi: Nhóm thấp nhất chỉ được duyệt 22%. Điều đó ảnh hưởng thế nào đến bad rate?
+  options:
+  - Only the best of them were accepted, so it looks better than the whole band
+  - It makes the bad rate useless for every band
+  - It has no effect
+  - It proves that low scores are safe, so the bank should approve more of them
+  options_vi:
+  - Chỉ những hồ sơ tốt nhất được nhận nên trông đẹp hơn cả nhóm
+  - Làm bad rate của mọi nhóm vô dụng
+  - Không ảnh hưởng
+  - Chứng minh điểm thấp là an toàn, nên ngân hàng cần duyệt thêm nhóm này
+  answer: 0
+  explanation: 'This is selection: refused applicants are never observed.'
+  explanation_vi: 'Đây là hiệu ứng chọn lọc: hồ sơ bị từ chối không bao giờ được quan sát.'
+  image: /lessons/bnk-lending-scorecard/case-bands.svg
+  image_vi: /lessons/bnk-lending-scorecard/case-bands.vi.svg
+  image_alt: Approval rate and bad rate of four score bands
+  image_alt_vi: Approval rate và bad rate của bốn nhóm điểm
+- prompt: How many times riskier is 600-649 than 650-699?
+  prompt_vi: Nhóm 600-649 rủi ro gấp bao nhiêu lần nhóm 650-699?
+  options:
+  - About 1.5 times
+  - About 6.8 times
+  - About 4.7 times
+  - About 3.2 times
+  options_vi:
+  - Khoảng 1,5 lần
+  - Khoảng 6,8 lần
+  - Khoảng 4,7 lần
+  - Khoảng 3,2 lần
+  answer: 3
+  explanation: 6.8 / 2.1 ≈ 3.2. The difference in points is 4.7.
+  explanation_vi: 6,8 / 2,1 ≈ 3,2. Còn chênh lệch theo điểm là 4,7.
+  image: /lessons/bnk-lending-scorecard/case-bands.svg
+  image_vi: /lessons/bnk-lending-scorecard/case-bands.vi.svg
+  image_alt: Approval rate and bad rate of four score bands
+  image_alt_vi: Approval rate và bad rate của bốn nhóm điểm
+- prompt: The bank can lose at most 5% of loans per band. Which bands does it keep?
+  prompt_vi: Ngân hàng chấp nhận tối đa 5% nợ xấu mỗi nhóm. Giữ lại những nhóm nào?
+  options:
+  - All four
+  - 600-649 and 550-599
+  - 700+ and 650-699
+  - 700+ only
+  options_vi:
+  - Cả bốn nhóm
+  - 600-649 và 550-599
+  - 700+ và 650-699
+  - Chỉ 700+
+  answer: 2
+  explanation: Their bad rates are 1.0% and 2.1%. The other two exceed 5%.
+  explanation_vi: Bad rate của hai nhóm này là 1,0% và 2,1%. Hai nhóm còn lại vượt 5%.
+  image: /lessons/bnk-lending-scorecard/case-bands.svg
+  image_vi: /lessons/bnk-lending-scorecard/case-bands.vi.svg
+  image_alt: Approval rate and bad rate of four score bands
+  image_alt_vi: Approval rate và bad rate của bốn nhóm điểm
+- prompt: The team wants to use the customer's postcode in the next scorecard. What is your advice?
+  prompt_vi: Team muốn dùng mã bưu chính của khách trong scorecard mới. Bạn khuyên gì?
+  options:
+  - Use it and do not tell anyone
+  - Check first whether it stands in for a sensitive characteristic
+  - Use it, more variables always make a scorecard more accurate
+  - Use it only for the lowest band
+  options_vi:
+  - Dùng và không nói với ai
+  - Kiểm tra trước xem nó có ngầm thay cho đặc điểm nhạy cảm không
+  - Cứ dùng, vì càng nhiều biến thì scorecard luôn càng chính xác
+  - Chỉ dùng cho nhóm thấp nhất
+  answer: 1
+  explanation: A postcode can reproduce discrimination without naming it.
+  explanation_vi: Mã bưu chính có thể tái tạo sự phân biệt đối xử mà không gọi tên.
+  image: /lessons/bnk-lending-scorecard/case-bands.svg
+  image_vi: /lessons/bnk-lending-scorecard/case-bands.vi.svg
+  image_alt: Approval rate and bad rate of four score bands
+  image_alt_vi: Approval rate và bad rate của bốn nhóm điểm

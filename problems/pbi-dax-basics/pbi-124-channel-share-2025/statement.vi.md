@@ -1,19 +1,22 @@
-# Tỷ trọng kênh bán năm 2025
+# Đánh giá channel mix năm 2025
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-UrbanCart trả hoa hồng cho doanh số trên Marketplace. Tài chính cần tỷ trọng của từng kênh trong doanh thu hoàn tất 2025.
+Doanh số trên Marketplace phải trả hoa hồng. Để lập ngân sách, Finance cần channel mix năm 2025 tính trên doanh thu ghi nhận.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-124.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`, `Revenue`.
-- Định nghĩa `Channel %` theo cùng mẫu với tỷ trọng vùng, trên `dim_channel`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `Channel %`: tỷ trọng `Revenue` của kênh trên mọi kênh, trong năm đang chọn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_channel[channel_name]` |
 | Giá trị (measure cần định nghĩa) | `Channel %` |

@@ -39,15 +39,17 @@ function DiagnosisCard({ d, problemType, pyfunc = false }: { d: Diagnosis; probl
       </h4>
       {d.mistake && (
         <p className="mb-2 rounded-lg bg-white px-3 py-2 text-sm text-stone-800 ring-1 ring-amber-200">
-          {t("res.identical")} <b>{d.mistake}</b>
+          {t("res.identical")} <b><InlineMd text={d.mistake} /></b>
         </p>
       )}
       {d.hints.length > 0 && (
         <ul className="space-y-1.5 text-sm text-stone-700">
-          {d.hints.map((h) => (
-            <li key={h.code} className="flex gap-2">
+          {d.hints.map((h, i) => (
+            <li key={`${h.code}-${i}`} className="flex gap-2">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-              <span>{renderHint(h, lang, pyfunc ? "pyfunc" : problemType)}</span>
+              <span>
+                <InlineMd text={renderHint(h, lang, pyfunc ? "pyfunc" : problemType)} />
+              </span>
             </li>
           ))}
         </ul>
@@ -358,7 +360,7 @@ function TestCard({
       </div>
       <p className={clsx("mt-2 text-sm", ok ? "text-emerald-800" : "text-rose-800")}>
         <span className="font-semibold">{t("res.whyTitle")}: </span>
-        {why}
+        <InlineMd text={why} />
       </p>
       {!test.hidden && test.output && (
         <div className="mt-2">

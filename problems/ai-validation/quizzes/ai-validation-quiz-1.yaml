@@ -1,0 +1,80 @@
+# problems/ai-validation/quizzes/ai-validation-quiz-1.yaml
+slug: ai-validation-quiz-1
+title: Checking results
+title_vi: Kiểm chứng kết quả
+questions:
+- prompt: What does reconciliation mean?
+  prompt_vi: Reconciliation (đối chiếu) nghĩa là gì?
+  options:
+  - Asking a colleague to agree
+  - Comparing a result with an independent source
+  - Running the same query twice on the same table
+  - Rounding to a common unit
+  options_vi:
+  - Nhờ đồng nghiệp đồng ý
+  - So kết quả với một nguồn độc lập
+  - Chạy cùng một query hai lần trên cùng một bảng
+  - Làm tròn về cùng đơn vị
+  answer: 1
+  explanation: Running the same query twice only repeats the same error.
+  explanation_vi: Chạy lại cùng một query chỉ lặp lại cùng một lỗi.
+- prompt: Which join finds channels missing on either side of a reconciliation?
+  prompt_vi: Phép join nào tìm được kênh bị thiếu ở cả hai phía khi đối chiếu?
+  options:
+  - FULL JOIN
+  - INNER JOIN
+  - LEFT JOIN
+  - CROSS JOIN
+  options_vi:
+  - FULL JOIN
+  - INNER JOIN
+  - LEFT JOIN
+  - CROSS JOIN
+  answer: 0
+  explanation: FULL JOIN keeps the unmatched rows of both tables.
+  explanation_vi: FULL JOIN giữ lại dòng không khớp của cả hai bảng.
+- prompt: The AI report differs from the ledger by 0.3%, tolerance is 1%. What do you record?
+  prompt_vi: Báo cáo AI lệch sổ cái 0,3%, ngưỡng cho phép 1%. Bạn ghi nhận thế nào?
+  options:
+  - Mismatch, start again until the difference is zero
+  - Exact match
+  - No need to record anything
+  - Match within tolerance, with the difference noted
+  options_vi:
+  - Không khớp, làm lại cho đến khi mức lệch bằng 0
+  - Khớp tuyệt đối
+  - Không cần ghi gì
+  - Khớp trong ngưỡng, có ghi lại mức lệch
+  answer: 3
+  explanation: A tolerance agreed beforehand avoids arguments, and the note keeps the check transparent.
+  explanation_vi: Ngưỡng thống nhất từ trước giúp tránh tranh cãi, còn ghi chú giữ cho việc kiểm tra minh bạch.
+- prompt: Which small test is best for a new AI-written query?
+  prompt_vi: Phép thử nhỏ nào tốt nhất cho một query mới do AI viết?
+  options:
+  - Check that it is short
+  - Ask the AI whether it works
+  - Run it on a few rows whose answer you know
+  - Run it on the largest table and time how long it takes
+  options_vi:
+  - Kiểm tra query có ngắn không
+  - Hỏi AI xem query có chạy đúng không
+  - Chạy trên vài dòng đã biết trước đáp án
+  - Chạy trên bảng lớn nhất rồi đo thời gian
+  answer: 2
+  explanation: Include edge cases such as NULLs, duplicates and the last day of the month.
+  explanation_vi: Nhớ thêm các edge case như NULL, dòng trùng và ngày cuối tháng.
+- prompt: A second AI tool approves the query of the first. Is the review finished?
+  prompt_vi: Một công cụ AI thứ hai duyệt query của công cụ đầu. Review đã xong chưa?
+  options:
+  - No, a third tool is required
+  - No, both can share the same blind spot
+  - Yes, two tools that agree are enough proof
+  - Yes, if both are paid
+  options_vi:
+  - Chưa, bắt buộc có công cụ thứ ba
+  - Chưa, cả hai có thể cùng mắc một điểm mù
+  - Rồi, hai công cụ cùng đồng ý là đủ bằng chứng
+  - Rồi, nếu cả hai đều trả phí
+  answer: 1
+  explanation: A second opinion helps, but evidence comes from data you verify.
+  explanation_vi: Ý kiến thứ hai có ích, nhưng bằng chứng phải đến từ dữ liệu bạn kiểm chứng.

@@ -1,19 +1,22 @@
-# Giá trị đơn trung bình (AOV)
+# Tính Average Order Value (AOV)
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-AOV (giá trị đơn trung bình) là doanh thu chia cho số đơn. Marketing theo dõi AOV theo năm.
+Số đơn đang tăng, nhưng marketing nghi ngờ giá trị mỗi đơn lại giảm. Average order value sẽ trả lời câu hỏi này.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-116.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue` và `Total Orders` (xem các bài trước).
-- Định nghĩa `AOV = DIVIDE ( [Total Revenue], [Total Orders] )`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Total Orders`: số dòng của `fact_orders`.
+- `AOV`: doanh thu trên mỗi đơn, xây từ hai measure trên bằng phép chia an toàn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]` |
 | Giá trị (measure cần định nghĩa) | `AOV` |

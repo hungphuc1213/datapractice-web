@@ -1,0 +1,8 @@
+# problems/ai-data-cleaning/topic.yaml
+slug: ai-data-cleaning
+title: Data Cleaning & Text Classification
+order: 1304
+course: ai
+description: Turn free text into a controlled list, deduplicate safely and keep an audit trail.
+title_vi: Làm sạch dữ liệu và phân loại text
+description_vi: Đưa text tự do về danh mục chuẩn, khử trùng lặp an toàn và lưu dấu vết xử lý.

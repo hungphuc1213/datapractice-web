@@ -1,0 +1,41 @@
+slug: sql-038-mrr-on-a-date
+title: MRR on 30 June
+title_vi: MRR tại ngày 30/6
+type: sql
+difficulty: easy
+tags:
+- saas
+- mrr
+- subscription
+dialect: postgres
+timeout_s: 5
+tables:
+  subscriptions:
+    sub_id: INTEGER
+    account: TEXT
+    plan: TEXT
+    billing: TEXT
+    seats: INTEGER
+    price_per_seat: INTEGER
+    start_date: DATE
+    end_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

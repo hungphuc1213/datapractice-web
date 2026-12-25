@@ -1,0 +1,29 @@
+slug: python-019-cod-ageing
+title: "Which COD Money Is Really Overdue?"
+title_vi: "Tiền COD nào thật sự quá hạn?"
+type: python
+difficulty: medium
+tags: [cod, ageing, reconciliation]
+timeout_s: 10
+tables:
+  parcels:
+    parcel_id: INTEGER
+    carrier: TEXT
+    delivered_date: DATE
+    cod_amount: INTEGER
+  transfers:
+    transfer_id: INTEGER
+    parcel_id: INTEGER
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

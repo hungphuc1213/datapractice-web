@@ -1,19 +1,21 @@
-# Sales by Region
+# Validate Filter Propagation by Region
 
-> Course: **Power BI Fundamentals** · Topic: **Data Modeling Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **Dimensional Modeling** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-UrbanCart's model is a star schema: `fact_orders` in the middle, `dim_customer`, `dim_product`, `dim_channel` and `dim_date` around it, linked one-to-many. The South sales director wants total sales by region.
+Before the model goes live, the data team validates that a filter on a dimension reaches the fact. The test case is revenue by region: `region` lives in `dim_customer`, the amounts live in `fact_orders`.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-110.webp)
 
 ## Requirements
 
-- Define `Total Revenue = SUM ( fact_orders[sales_amount] )` (all statuses).
-- The visual groups it by `dim_customer[region]`: the filter reaches `fact_orders` through the relationship.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- No filter argument is needed: the relationship carries the region filter to the fact.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_customer[region]` |
 | Values (measures to define) | `Total Revenue` |

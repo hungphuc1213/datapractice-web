@@ -1,0 +1,25 @@
+slug: python-029-tenure-of-leavers
+title: "When Do People Resign?"
+title_vi: "Nhân viên xin nghỉ vào lúc nào?"
+type: python
+difficulty: easy
+tags: [tenure, binning]
+timeout_s: 10
+tables:
+  leavers:
+    employee_id: INTEGER
+    hire_date: DATE
+    leave_date: DATE
+    reason: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

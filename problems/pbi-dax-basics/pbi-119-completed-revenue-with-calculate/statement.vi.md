@@ -1,19 +1,21 @@
-# Doanh thu đơn hoàn tất với CALCULATE
+# Định nghĩa doanh thu ghi nhận
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Đơn hủy và đơn trả hàng không mang lại tiền. Từ bài này, KPI chính của khóa là doanh thu của các đơn **Completed**.
+Finance chỉ ghi nhận doanh thu từ đơn **Completed**, còn Sales theo dõi mọi đơn. Model cần có cả hai, với hai tên gọi rõ ràng.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-119.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`.
-- Định nghĩa `Revenue = CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )`; visual hiện cả hai theo năm.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]` |
 | Giá trị (measure cần định nghĩa) | `Total Revenue`, `Revenue` |

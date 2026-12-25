@@ -1,0 +1,49 @@
+slug: excel-906-reorder-point
+title: Safety Stock and Reorder Point
+title_vi: Safety stock và reorder point
+type: excel
+difficulty: medium
+tags:
+- supply-chain
+- safety-stock
+- reorder-point
+timeout_s: 10
+tables:
+  stock:
+    sku: TEXT
+    daily_demand: INTEGER
+    demand_sd: INTEGER
+    lead_time_days: INTEGER
+    on_hand: INTEGER
+    on_order: INTEGER
+  settings:
+    z: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SQRT
+  - ROUNDUP
+  target_cells:
+  - A1:D9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_square_root
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - no_buffer
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ignores_on_order

@@ -1,0 +1,26 @@
+employee_id,manager,rating
+18,Manager C,3.5
+3,Manager A,4.7
+17,Manager C,2.8
+8,Manager A,4.5
+16,Manager B,2.9
+24,Manager D,4.0
+12,Manager B,3.1
+25,Manager D,4.0
+23,Manager C,4.0
+4,Manager A,4.4
+14,Manager B,3.7
+2,Manager A,4.4
+22,Manager C,3.0
+11,Manager B,3.5
+7,Manager A,4.5
+19,Manager C,4.4
+21,Manager C,4.0
+20,Manager C,3.6
+10,Manager B,2.8
+5,Manager A,4.8
+13,Manager B,3.1
+9,Manager B,3.7
+1,Manager A,4.4
+6,Manager A,4.7
+15,Manager B,3.6

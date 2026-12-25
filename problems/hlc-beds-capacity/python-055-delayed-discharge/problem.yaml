@@ -1,0 +1,26 @@
+slug: python-055-delayed-discharge
+title: "Ready to Go Home, Still in Bed"
+title_vi: "Đủ điều kiện về nhà mà vẫn nằm viện"
+type: python
+difficulty: easy
+tags: [healthcare, delayed-discharge]
+timeout_s: 10
+tables:
+  discharges:
+    stay_id: INTEGER
+    ward: TEXT
+    ready_on: DATE
+    left_on: DATE
+    reason: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

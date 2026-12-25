@@ -1,0 +1,50 @@
+slug: excel-903-seller-scorecard
+title: Seller Scorecard
+title_vi: Scorecard đánh giá seller
+type: excel
+difficulty: medium
+tags:
+- marketplace
+- scorecard
+- sla
+timeout_s: 10
+tables:
+  sellers:
+    seller: TEXT
+    orders: INTEGER
+    cancelled: INTEGER
+    late: INTEGER
+    rating: NUMERIC(5,3)
+  settings:
+    max_late: NUMERIC(5,3)
+    max_cancel: NUMERIC(5,3)
+    min_rating: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - IF
+  target_cells:
+  - A1:E9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - late_over_all
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - limit_is_breach
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - relative_limits

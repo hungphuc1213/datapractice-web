@@ -16,7 +16,7 @@ ProblemStatus = Literal["todo", "attempted", "solved"]
 Access = Literal["free", "premium"]  # "free": any signed-in learner; "premium": Premium plan
 
 
-Course = Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi"]  # foundations: theory-only (lesson + quiz)
+Course = Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"]  # foundations: theory-only (lesson + quiz)
 
 
 class TopicListItem(BaseModel):

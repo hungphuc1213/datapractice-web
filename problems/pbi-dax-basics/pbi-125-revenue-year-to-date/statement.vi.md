@@ -1,20 +1,22 @@
-# Doanh thu lũy kế từ đầu năm (YTD)
+# Theo dõi doanh thu year-to-date
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Mỗi cuối tháng, ban giám đốc xem doanh thu hoàn tất lũy kế từ ngày 1/1.
+Mỗi kỳ chốt tháng, ban giám đốc so doanh thu ghi nhận lũy kế với kế hoạch năm.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-125.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`, `Revenue`.
-- Định nghĩa `Revenue YTD = TOTALYTD ( [Revenue], dim_date[date] )`.
-- Visual: năm và tháng, với `Revenue` và `Revenue YTD`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `Revenue YTD`: `Revenue` lũy kế từ ngày 1/1 của cùng năm, dựa trên `dim_date[date]`.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]`, `dim_date[month]` |
 | Giá trị (measure cần định nghĩa) | `Revenue`, `Revenue YTD` |

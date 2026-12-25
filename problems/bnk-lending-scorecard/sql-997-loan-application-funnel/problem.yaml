@@ -1,0 +1,39 @@
+slug: sql-997-loan-application-funnel
+title: The Loan Application Funnel
+title_vi: Phễu hồ sơ vay
+type: sql
+difficulty: easy
+tags:
+- lending
+- funnel
+- approval-rate
+dialect: postgres
+timeout_s: 5
+tables:
+  applications:
+    application_id: INTEGER
+    channel: TEXT
+    applied_date: DATE
+    decision: TEXT
+    amount: BIGINT
+    disbursed_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

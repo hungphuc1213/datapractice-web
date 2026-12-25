@@ -1,0 +1,41 @@
+slug: sql-801-ai-pilot-cost
+title: What Does the AI Pilot Cost?
+title_vi: Chi phí thử nghiệm AI là bao nhiêu?
+type: sql
+difficulty: easy
+tags:
+- ai
+- tokens
+- cost
+dialect: postgres
+timeout_s: 5
+tables:
+  ai_requests:
+    request_id: INTEGER
+    team: TEXT
+    input_tokens: INTEGER
+    output_tokens: INTEGER
+    status: TEXT
+  token_prices:
+    input_price: BIGINT
+    output_price: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

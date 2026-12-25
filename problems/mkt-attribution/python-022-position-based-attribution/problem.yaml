@@ -1,0 +1,27 @@
+slug: python-022-position-based-attribution
+title: "Position-Based Attribution (40/20/40)"
+title_vi: "Attribution theo vị trí (40/20/40)"
+type: python
+difficulty: hard
+tags: [attribution, groupby-transform]
+timeout_s: 10
+tables:
+  orders:
+    order_id: INTEGER
+    amount: INTEGER
+  touches:
+    order_id: INTEGER
+    channel: TEXT
+    touched_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

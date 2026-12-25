@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "shift",
+    "B1": "availability",
+    "C1": "performance",
+    "D1": "quality",
+    "E1": "oee",
+    "F1": "weakest"
+  },
+  "editable": [
+    "A2:F7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "D": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "E": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

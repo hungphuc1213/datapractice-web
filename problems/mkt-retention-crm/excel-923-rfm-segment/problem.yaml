@@ -1,0 +1,48 @@
+slug: excel-923-rfm-segment
+title: RFM Segment per Customer
+title_vi: Nhóm RFM của từng khách
+type: excel
+difficulty: medium
+tags:
+- marketing
+- rfm
+- crm
+timeout_s: 10
+tables:
+  customers:
+    customer_id: TEXT
+    last_order: DATE
+    orders: INTEGER
+    spent: INTEGER
+  settings:
+    report_date: DATE
+    active_days: INTEGER
+    loyal_orders: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  target_cells:
+  - A1:D9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - border_90
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - more_than_five
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - no_at_risk

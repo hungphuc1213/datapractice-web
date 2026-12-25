@@ -1,19 +1,20 @@
-# Average Items per Order
+# Benchmark Basket Size by Category
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-Logistics sizes its standard box on the average number of items per order, by product category.
+Logistics is redesigning its standard box and needs the average basket size, in items per order, for each product category.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-115.webp)
 
 ## Requirements
 
-- Define `Avg Quantity = AVERAGE ( fact_orders[quantity] )`.
-- The visual shows it by `dim_product[category]`.
+- `Avg Quantity`: average of `quantity` per order.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_product[category]` |
 | Values (measures to define) | `Avg Quantity` |

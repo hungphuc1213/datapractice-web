@@ -1,0 +1,44 @@
+slug: sql-035-price-usage-variance
+title: Price or Usage? Split the Cost Difference
+title_vi: Do giá hay do lượng? Tách chênh lệch chi phí
+type: sql
+difficulty: medium
+tags:
+- manufacturing
+- variance
+- cost
+dialect: postgres
+timeout_s: 5
+tables:
+  standards:
+    material: TEXT
+    kg_per_unit: NUMERIC(10,2)
+    std_price: INTEGER
+  purchases:
+    purchase_id: INTEGER
+    material: TEXT
+    kg: INTEGER
+    price_per_kg: INTEGER
+  production:
+    week: TEXT
+    units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

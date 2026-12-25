@@ -1,0 +1,28 @@
+slug: python-049-early-churn-signal
+title: "Who Is Quietly Leaving?"
+title_vi: "Ai đang lặng lẽ rời đi?"
+type: python
+difficulty: medium
+tags: [saas, churn, early-warning]
+timeout_s: 10
+tables:
+  accounts:
+    account: TEXT
+    mrr: INTEGER
+    renewal_date: DATE
+  weekly_usage:
+    account: TEXT
+    week_start: DATE
+    actions: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,100 @@
+# problems/hrm-performance-pay/quizzes/hrm-performance-pay-quiz-2.yaml
+slug: hrm-performance-pay-quiz-2
+title: 'Case: is the company fair?'
+title_vi: 'Tình huống: công ty có công bằng không?'
+questions:
+- prompt: What is the pay gap at senior level?
+  prompt_vi: Chênh lệch lương ở cấp senior là bao nhiêu?
+  options:
+  - 10%
+  - 0%
+  - 31%
+  - 4%
+  options_vi:
+  - 10%
+  - 0%
+  - 31%
+  - 4%
+  answer: 0
+  explanation: (40 − 36) / 40 = 10%.
+  explanation_vi: (40 − 36) / 40 = 10%.
+  image: /lessons/hrm-performance-pay/case-pay.svg
+  image_vi: /lessons/hrm-performance-pay/case-pay.vi.svg
+  image_alt: Average salary by level and gender
+  image_alt_vi: Lương trung bình theo cấp bậc và giới tính
+- prompt: What is the average salary of all women?
+  prompt_vi: Lương trung bình của toàn bộ nữ là bao nhiêu?
+  options:
+  - 28 million
+  - 36 million
+  - 20 million
+  - 24 million
+  options_vi:
+  - 28 triệu
+  - 36 triệu
+  - 20 triệu
+  - 24 triệu
+  answer: 3
+  explanation: (60 × 20 + 20 × 36) / 80 = 24. The simple average of 20 and 36 (28) ignores the group sizes.
+  explanation_vi: (60 × 20 + 20 × 36) / 80 = 24. Trung bình đơn giản của 20 và 36 (28) bỏ qua quy mô nhóm.
+  image: /lessons/hrm-performance-pay/case-pay.svg
+  image_vi: /lessons/hrm-performance-pay/case-pay.vi.svg
+  image_alt: Average salary by level and gender
+  image_alt_vi: Lương trung bình theo cấp bậc và giới tính
+- prompt: The overall gap is (35 − 24) / 35 = 31%. Why is it much larger than 10%?
+  prompt_vi: Chênh lệch chung là (35 − 24) / 35 = 31%. Vì sao lớn hơn 10% nhiều?
+  options:
+  - Men are counted twice in the table
+  - The junior gap is 31% as well
+  - Most women are at junior level
+  - The senior salaries are wrong
+  options_vi:
+  - Nam bị đếm hai lần trong bảng
+  - Chênh lệch ở junior cũng là 31%
+  - Phần lớn nữ ở cấp junior
+  - Lương senior bị sai
+  answer: 2
+  explanation: 60 of 80 women are juniors, but only 20 of 80 men. This is a mix effect.
+  explanation_vi: 60 trên 80 nữ là junior, trong khi chỉ 20 trên 80 nam. Đây là mix effect.
+  image: /lessons/hrm-performance-pay/case-pay.svg
+  image_vi: /lessons/hrm-performance-pay/case-pay.vi.svg
+  image_alt: Average salary by level and gender
+  image_alt_vi: Lương trung bình theo cấp bậc và giới tính
+- prompt: Which two topics belong in the report?
+  prompt_vi: Báo cáo cần nêu hai vấn đề nào?
+  options:
+  - Only the 31%, everything else confuses
+  - Senior pay, and access to senior level
+  - Junior pay, and the age of the managers
+  - Working hours, and the number of offices
+  options_vi:
+  - Chỉ con số 31%, phần còn lại gây rối
+  - Lương senior, và cơ hội lên cấp senior
+  - Lương junior, và tuổi của quản lý
+  - Giờ làm việc, và số văn phòng
+  answer: 1
+  explanation: 10% within the level is a question of pay. 20 women among 80 seniors is a question of promotion.
+  explanation_vi: 10% trong cùng cấp bậc là vấn đề lương. 20 nữ trên 80 senior là vấn đề thăng cấp.
+  image: /lessons/hrm-performance-pay/case-pay.svg
+  image_vi: /lessons/hrm-performance-pay/case-pay.vi.svg
+  image_alt: Average salary by level and gender
+  image_alt_vi: Lương trung bình theo cấp bậc và giới tính
+- prompt: What do you check before calling the 10% unfair?
+  prompt_vi: Cần kiểm tra gì trước khi gọi mức 10% là bất công?
+  options:
+  - Job family and experience of the seniors
+  - The favourite project of each senior
+  - The salary of the juniors ten years ago
+  - The number of columns in the table
+  options_vi:
+  - Nhóm công việc và kinh nghiệm của senior
+  - Dự án yêu thích của từng senior
+  - Lương junior mười năm trước
+  - Số cột trong bảng
+  answer: 0
+  explanation: Part of the gap can come from different jobs. What remains after this comparison needs correcting.
+  explanation_vi: Một phần chênh lệch có thể đến từ công việc khác nhau. Phần còn lại sau khi so sánh mới cần điều chỉnh.
+  image: /lessons/hrm-performance-pay/case-pay.svg
+  image_vi: /lessons/hrm-performance-pay/case-pay.vi.svg
+  image_alt: Average salary by level and gender
+  image_alt_vi: Lương trung bình theo cấp bậc và giới tính

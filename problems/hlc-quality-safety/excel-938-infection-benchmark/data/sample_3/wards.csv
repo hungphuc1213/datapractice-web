@@ -1,0 +1,7 @@
+ward,patient_days,infections,benchmark
+ICU,2595,9,4
+Internal,4450,11,1.5
+Maternity,248,0,1
+Surgery,3733,7,2
+Urology,312,1,2
+Neurology,1882,2,1.8

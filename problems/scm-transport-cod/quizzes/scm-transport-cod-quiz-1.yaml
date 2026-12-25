@@ -1,0 +1,80 @@
+# problems/scm-transport-cod/quizzes/scm-transport-cod-quiz-1.yaml
+slug: scm-transport-cod-quiz-1
+title: 'Quick check: last mile and COD'
+title_vi: 'Kiểm tra nhanh: chặng cuối và COD'
+questions:
+- prompt: A route costs 900,000 VND, has 30 stops and 24 deliveries. What is the cost per successful delivery?
+  prompt_vi: Một tuyến tốn 900.000 đồng, có 30 điểm dừng và giao được 24 đơn. Chi phí mỗi đơn thành công là bao nhiêu?
+  options:
+  - 37,500
+  - 30,000
+  - 900,000
+  - 21,600
+  options_vi:
+  - '37.500'
+  - '30.000'
+  - '900.000'
+  - '21.600'
+  answer: 0
+  explanation: 900,000 / 24 = 37,500. Dividing by stops hides the failures.
+  explanation_vi: 900.000 / 24 = 37.500. Chia cho điểm dừng sẽ che các lần thất bại.
+- prompt: You join routes to stops, then sum route_cost. What do you get?
+  prompt_vi: Bạn join tuyến với điểm dừng rồi cộng route_cost. Kết quả là gì?
+  options:
+  - The correct cost
+  - The average cost of the stops on the route
+  - An empty table
+  - The cost multiplied by the number of stops
+  options_vi:
+  - Chi phí đúng
+  - Chi phí trung bình của các điểm dừng
+  - Một bảng trống
+  - Chi phí bị nhân với số điểm dừng
+  answer: 3
+  explanation: The route cost is repeated on every stop. Sum it before the join.
+  explanation_vi: Chi phí tuyến bị lặp ở mỗi điểm dừng. Hãy cộng trước khi join.
+- prompt: A van can carry 10 m³ and leaves with 6 m³. What is its load factor?
+  prompt_vi: Xe chở được 10 m³ và xuất phát với 6 m³. Load factor là bao nhiêu?
+  options:
+  - 167%
+  - 6%
+  - 60%
+  - 40%
+  options_vi:
+  - 167%
+  - 6%
+  - 60%
+  - 40%
+  answer: 2
+  explanation: 6 / 10 = 60%.
+  explanation_vi: 6 / 10 = 60%.
+- prompt: The carrier pays COD 7 days after delivery. A parcel was delivered 3 days ago and is unpaid. What is its status?
+  prompt_vi: Đơn vị vận chuyển trả COD sau 7 ngày. Kiện giao 3 ngày trước chưa được trả. Trạng thái là gì?
+  options:
+  - Paid
+  - Not due yet
+  - Overdue
+  - Lost
+  options_vi:
+  - Đã trả
+  - Chưa đến hạn
+  - Quá hạn
+  - Thất lạc
+  answer: 1
+  explanation: It becomes overdue only after day 7.
+  explanation_vi: Chỉ quá hạn sau ngày thứ 7.
+- prompt: Why does COD reconciliation use a LEFT JOIN from parcels to transfers?
+  prompt_vi: Vì sao đối soát COD dùng LEFT JOIN từ kiện hàng sang chuyển khoản?
+  options:
+  - To keep the parcels that have no transfer at all
+  - To make the query faster
+  - To remove the parcels that were not paid yet
+  - To count each transfer twice
+  options_vi:
+  - Để giữ lại kiện chưa có lần chuyển nào
+  - Để query nhanh hơn
+  - Để loại những kiện khách chưa trả tiền
+  - Để đếm mỗi lần chuyển hai lần
+  answer: 0
+  explanation: Those parcels are exactly what you are looking for.
+  explanation_vi: Những kiện đó chính là thứ bạn đang tìm.

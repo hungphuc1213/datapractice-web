@@ -1,0 +1,48 @@
+attempt_id,parcel_id,hub,attempt_no,outcome,fail_reason
+1,1,Da Nang,1,delivered,
+2,2,Ha Noi,1,delivered,
+3,3,Ho Chi Minh,1,delivered,
+4,4,Ha Noi,1,delivered,
+5,5,Ha Noi,1,delivered,
+6,6,Ha Noi,1,failed,no answer
+7,6,Ha Noi,2,failed,refused
+8,7,Ho Chi Minh,1,delivered,
+9,8,Ha Noi,1,delivered,
+10,9,Da Nang,1,delivered,
+11,10,Da Nang,1,delivered,
+12,11,Ha Noi,1,delivered,
+13,12,Da Nang,1,delivered,
+14,13,Ho Chi Minh,1,delivered,
+15,14,Ho Chi Minh,1,failed,wrong address
+16,14,Ho Chi Minh,2,delivered,
+17,15,Ha Noi,1,failed,no answer
+18,16,Ho Chi Minh,1,failed,no answer
+19,16,Ho Chi Minh,2,delivered,
+20,17,Da Nang,1,delivered,
+21,18,Da Nang,1,delivered,
+22,19,Ha Noi,1,failed,no answer
+23,19,Ha Noi,2,delivered,
+24,20,Ha Noi,1,delivered,
+25,21,Da Nang,1,delivered,
+26,22,Ho Chi Minh,1,delivered,
+27,23,Ho Chi Minh,1,failed,wrong address
+28,24,Ha Noi,1,delivered,
+29,25,Ha Noi,1,delivered,
+30,26,Ha Noi,1,delivered,
+31,27,Ha Noi,1,delivered,
+32,28,Ho Chi Minh,1,failed,no answer
+33,28,Ho Chi Minh,2,delivered,
+34,29,Da Nang,1,failed,wrong address
+35,29,Da Nang,2,failed,no answer
+36,30,Da Nang,1,failed,no answer
+37,30,Da Nang,2,delivered,
+38,31,Ha Noi,1,delivered,
+39,32,Da Nang,1,delivered,
+40,33,Ha Noi,1,delivered,
+41,34,Da Nang,1,delivered,
+42,35,Ha Noi,1,delivered,
+43,36,Ho Chi Minh,1,delivered,
+44,37,Ha Noi,1,delivered,
+45,38,Da Nang,1,failed,wrong address
+46,38,Da Nang,2,delivered,
+47,39,Da Nang,1,delivered,

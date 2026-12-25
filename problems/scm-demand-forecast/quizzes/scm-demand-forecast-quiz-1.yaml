@@ -1,0 +1,80 @@
+# problems/scm-demand-forecast/quizzes/scm-demand-forecast-quiz-1.yaml
+slug: scm-demand-forecast-quiz-1
+title: 'Quick check: forecast error'
+title_vi: 'Kiểm tra nhanh: sai số dự báo'
+questions:
+- prompt: 'Actual: 100 and 100. Forecast: 120 and 80. What are the WAPE and the bias?'
+  prompt_vi: 'Thực tế: 100 và 100. Dự báo: 120 và 80. WAPE và bias là bao nhiêu?'
+  options:
+  - WAPE 0%, bias 20%
+  - WAPE 20%, bias 20%
+  - WAPE 40%, bias 0%
+  - WAPE 20%, bias 0%
+  options_vi:
+  - WAPE 0%, bias 20%
+  - WAPE 20%, bias 20%
+  - WAPE 40%, bias 0%
+  - WAPE 20%, bias 0%
+  answer: 3
+  explanation: Absolute errors 20 + 20 over 200 = 20%. Signed errors +20 − 20 = 0.
+  explanation_vi: Sai số tuyệt đối 20 + 20 trên 200 = 20%. Sai số có dấu +20 − 20 = 0.
+- prompt: Bias is defined as forecast − actual. What does +15% mean for the warehouse?
+  prompt_vi: Bias tính bằng forecast − thực tế. Bias +15% có ý nghĩa gì với kho?
+  options:
+  - Perfect planning
+  - Sales grew by 15%
+  - Too much stock builds up
+  - Constant stockouts and lost sales
+  options_vi:
+  - Kế hoạch hoàn hảo
+  - Doanh số tăng 15%
+  - Hàng tồn tích lại quá nhiều
+  - Hết hàng liên tục và mất doanh số
+  answer: 2
+  explanation: The forecast is regularly too high, so too much is bought.
+  explanation_vi: Dự báo thường xuyên quá cao nên mua vào quá nhiều.
+- prompt: Sales were 90, 120 and 150 in the last three months. What is the 3-month moving average forecast?
+  prompt_vi: Ba tháng gần nhất bán 90, 120 và 150. Dự báo trung bình trượt 3 tháng là bao nhiêu?
+  options:
+  - '90'
+  - '120'
+  - '150'
+  - '180'
+  options_vi:
+  - '90'
+  - '120'
+  - '150'
+  - '180'
+  answer: 1
+  explanation: (90 + 120 + 150) / 3 = 120. With growing demand this is probably too low.
+  explanation_vi: (90 + 120 + 150) / 3 = 120. Khi nhu cầu đang tăng, con số này có lẽ quá thấp.
+- prompt: Why is MAPE a bad choice for products that sell slowly?
+  prompt_vi: Vì sao MAPE không phù hợp với sản phẩm bán chậm?
+  options:
+  - Small or zero months give huge or impossible percentages
+  - It is too slow to compute
+  - It needs at least ten years of data for every product
+  - It hides all errors
+  options_vi:
+  - Tháng bán ít hoặc bằng 0 cho phần trăm khổng lồ hoặc không tính được
+  - Tính quá chậm
+  - Cần ít nhất mười năm dữ liệu cho mỗi sản phẩm mới tính được
+  - Che mọi sai số
+  answer: 0
+  explanation: The percentage is divided by a very small number, or by zero.
+  explanation_vi: Phần trăm bị chia cho một số rất nhỏ hoặc cho 0.
+- prompt: The sales history has no row for a month without sales. What must you do before measuring the error?
+  prompt_vi: Lịch sử bán hàng không có dòng cho tháng không bán được. Phải làm gì trước khi đo sai số?
+  options:
+  - Drop the month from the forecast too
+  - Copy the month before
+  - Use the yearly average
+  - Add the month with 0 sales
+  options_vi:
+  - Bỏ luôn tháng đó khỏi dự báo
+  - Sao chép tháng trước
+  - Dùng trung bình năm
+  - Thêm tháng đó với lượng bán bằng 0
+  answer: 3
+  explanation: Losing these months hides the largest over-forecasts.
+  explanation_vi: Mất những tháng này là che đi những lần dự báo cao quá mức nhất.

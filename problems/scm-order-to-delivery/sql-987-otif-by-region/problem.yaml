@@ -1,0 +1,46 @@
+slug: sql-987-otif-by-region
+title: On Time, In Full
+title_vi: Giao đúng hạn và đủ hàng (OTIF)
+type: sql
+difficulty: hard
+tags:
+- logistics
+- otif
+- grain
+dialect: postgres
+timeout_s: 5
+tables:
+  orders:
+    order_id: INTEGER
+    region: TEXT
+    promised_date: DATE
+  order_lines:
+    order_id: INTEGER
+    line_no: INTEGER
+    qty_ordered: INTEGER
+  shipments:
+    shipment_id: INTEGER
+    order_id: INTEGER
+    line_no: INTEGER
+    delivered_date: DATE
+    qty_delivered: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

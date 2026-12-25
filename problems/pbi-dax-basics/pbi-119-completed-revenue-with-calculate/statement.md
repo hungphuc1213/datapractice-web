@@ -1,19 +1,21 @@
-# Completed Revenue with CALCULATE
+# Define Recognised Revenue
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-Cancelled and returned orders bring no money. From now on, the course's main KPI is the revenue of **Completed** orders.
+Finance recognises revenue on **Completed** orders only, while Sales tracks every order. The model must expose both, under two clear names.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-119.webp)
 
 ## Requirements
 
-- Define `Total Revenue`.
-- Define `Revenue = CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )`; the visual shows both by year.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]` |
 | Values (measures to define) | `Total Revenue`, `Revenue` |

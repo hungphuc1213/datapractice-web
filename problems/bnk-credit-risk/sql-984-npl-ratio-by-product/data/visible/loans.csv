@@ -1,0 +1,46 @@
+loan_id,customer_id,product,outstanding,days_past_due
+1,1,Consumer loan,183000000,91
+2,1,Credit card,66000000,0
+3,2,Credit card,92000000,0
+4,2,Credit card,88000000,0
+5,3,Mortgage,168000000,0
+6,3,Consumer loan,270000000,90
+7,3,Consumer loan,78000000,90
+8,4,Credit card,296000000,0
+9,5,Mortgage,87000000,0
+10,5,Mortgage,272000000,15
+11,5,Consumer loan,198000000,0
+12,6,Credit card,293000000,90
+13,6,Mortgage,211000000,45
+14,6,Consumer loan,137000000,0
+15,7,Consumer loan,91000000,200
+16,8,Consumer loan,100000000,0
+17,8,Consumer loan,10000000,45
+18,9,Mortgage,72000000,0
+19,10,Consumer loan,273000000,0
+20,10,Consumer loan,22000000,0
+21,10,Mortgage,146000000,0
+22,11,Consumer loan,176000000,0
+23,11,Mortgage,139000000,5
+24,11,Credit card,226000000,0
+25,12,Mortgage,7000000,0
+26,13,Credit card,204000000,200
+27,13,Consumer loan,219000000,0
+28,13,Consumer loan,115000000,0
+29,14,Credit card,240000000,5
+30,15,Consumer loan,46000000,200
+31,15,Credit card,269000000,120
+32,15,Credit card,112000000,0
+33,16,Mortgage,50000000,91
+34,17,Mortgage,133000000,0
+35,18,Mortgage,181000000,15
+36,19,Credit card,28000000,91
+37,19,Mortgage,61000000,0
+38,20,Credit card,121000000,0
+39,20,Credit card,258000000,0
+40,20,Consumer loan,100000000,0
+41,21,Mortgage,132000000,0
+42,21,Mortgage,215000000,0
+43,22,Mortgage,174000000,45
+44,22,Consumer loan,273000000,0
+45,22,Credit card,174000000,0

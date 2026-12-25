@@ -1,0 +1,80 @@
+# problems/mkt-channels-funnel/quizzes/mkt-channels-funnel-quiz-1.yaml
+slug: mkt-channels-funnel-quiz-1
+title: 'Quick check: funnel and ad metrics'
+title_vi: 'Kiểm tra nhanh: phễu và chỉ số quảng cáo'
+questions:
+- prompt: Clicks rise from 1% to 2% of impressions, but orders stay the same. Which rate fell?
+  prompt_vi: Click tăng từ 1% lên 2% số impressions nhưng số đơn không đổi. Tỷ lệ nào đã giảm?
+  options:
+  - Return on ad spend
+  - Conversion rate
+  - Click-through rate
+  - Impression share
+  options_vi:
+  - Return on ad spend
+  - Conversion rate
+  - Click-through rate
+  - Impression share
+  answer: 1
+  explanation: 'Twice as many clicks for the same orders: orders / clicks is cut in half. The new visitors are curious, not convinced.'
+  explanation_vi: 'Số click gấp đôi mà số đơn như cũ: đơn / click giảm một nửa. Khách mới tò mò chứ chưa bị thuyết phục.'
+- prompt: CPC is 3,000 VND and the conversion rate is 2%. What is the CPA?
+  prompt_vi: CPC là 3.000 đồng, conversion rate là 2%. CPA là bao nhiêu?
+  options:
+  - 150,000 VND
+  - 60,000 VND
+  - 6,000 VND
+  - 300,000 VND
+  options_vi:
+  - 150.000 đồng
+  - 60.000 đồng
+  - 6.000 đồng
+  - 300.000 đồng
+  answer: 0
+  explanation: CPA = CPC / CVR = 3,000 / 0.02. You need 50 clicks for one order.
+  explanation_vi: CPA = CPC / CVR = 3.000 / 0,02. Cần 50 click để có một đơn.
+- prompt: A product has a margin of 25% before advertising. What ROAS is needed to break even?
+  prompt_vi: Sản phẩm có biên lãi 25% trước quảng cáo. Cần ROAS bao nhiêu để hòa vốn?
+  options:
+  - '2.5'
+  - '1.25'
+  - '0.25'
+  - '4.0'
+  options_vi:
+  - 2,5
+  - 1,25
+  - 0,25
+  - 4,0
+  answer: 3
+  explanation: Break-even ROAS = 1 / margin = 1 / 0.25. Below 4, each order costs more than it brings.
+  explanation_vi: ROAS hòa vốn = 1 / biên lãi = 1 / 0,25. Dưới 4 thì mỗi đơn tốn nhiều hơn phần nó mang về.
+- prompt: Campaign A has a CTR of 10% from 100 impressions, campaign B 1% from 99,900. What is the total CTR?
+  prompt_vi: Chiến dịch A có CTR 10% trên 100 impressions, B có CTR 1% trên 99.900. CTR tổng là bao nhiêu?
+  options:
+  - About 11%
+  - About 9.1%
+  - About 1.0%
+  - About 5.5%
+  options_vi:
+  - Khoảng 11%
+  - Khoảng 9,1%
+  - Khoảng 1,0%
+  - Khoảng 5,5%
+  answer: 2
+  explanation: 10 + 999 = 1,009 clicks from 100,000 impressions. The average of the two rates (5.5%) ignores their size.
+  explanation_vi: 10 + 999 = 1.009 click trên 100.000 impressions. Trung bình hai tỷ lệ (5,5%) bỏ qua quy mô.
+- prompt: A campaign started this morning, spent 2 million VND and has no order yet. What do you show as CPA?
+  prompt_vi: Chiến dịch chạy từ sáng nay, đã chi 2 triệu và chưa có đơn. Bạn hiển thị CPA thế nào?
+  options:
+  - The CPA of last month's campaign
+  - Leave it empty, with a note
+  - 0 VND, because nothing was sold
+  - 2 million VND, the total spend
+  options_vi:
+  - CPA của chiến dịch tháng trước
+  - Để trống kèm ghi chú
+  - 0 đồng, vì chưa bán được gì
+  - 2 triệu, bằng tổng chi phí
+  answer: 1
+  explanation: Dividing by zero orders has no result. A CPA of 0 would look like the best campaign of the shop.
+  explanation_vi: Chia cho 0 đơn thì không có kết quả. CPA bằng 0 sẽ trông như chiến dịch tốt nhất của shop.

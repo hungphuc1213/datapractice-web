@@ -246,8 +246,18 @@ export async function waitForSubmission(
 ): Promise<Submission> {
   void firstDelayMs;
   const started = Date.now();
+  let failures = 0; // a dropped connection while waiting does not lose the result: ask again, up to 3 times in a row
   for (;;) {
-    const sub = await api.submission(id, LONG_POLL_MS);
+    let sub: Submission;
+    try {
+      sub = await api.submission(id, LONG_POLL_MS);
+      failures = 0;
+    } catch (e) {
+      const transient = e instanceof ApiError && (e.status === 0 || e.status >= 500);
+      if (!transient || ++failures > 3) throw e;
+      await new Promise((r) => setTimeout(r, 1000 * failures));
+      continue;
+    }
     onUpdate?.(sub);
     if (sub.status === "done" || sub.status === "failed") return sub;
     if (Date.now() - started > timeoutMs) {

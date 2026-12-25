@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "parcel",
+    "B1": "volumetric_kg",
+    "C1": "chargeable_kg",
+    "D1": "price"
+  },
+  "editable": [
+    "A2:D10"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

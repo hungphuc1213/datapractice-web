@@ -1,0 +1,100 @@
+# problems/scm-demand-forecast/quizzes/scm-demand-forecast-quiz-2.yaml
+slug: scm-demand-forecast-quiz-2
+title: 'Case: is the forecasting tool worth it?'
+title_vi: 'Tình huống: công cụ dự báo có đáng tiền không?'
+questions:
+- prompt: For which product does the tool do worse than the naive forecast?
+  prompt_vi: Với sản phẩm nào công cụ kém hơn naive forecast?
+  options:
+  - Gift box
+  - Rice
+  - Oil
+  - None
+  options_vi:
+  - Hộp quà
+  - Gạo
+  - Dầu ăn
+  - Không có
+  answer: 0
+  explanation: 64% against 41% for the naive method.
+  explanation_vi: 64% so với 41% của cách naive.
+  image: /lessons/scm-demand-forecast/case-forecast.svg
+  image_vi: /lessons/scm-demand-forecast/case-forecast.vi.svg
+  image_alt: WAPE, bias and naive WAPE of three products
+  image_alt_vi: WAPE, bias và naive WAPE của ba sản phẩm
+- prompt: What is special about the errors for oil?
+  prompt_vi: Sai số của dầu ăn có gì đặc biệt?
+  options:
+  - They cancel each other over the six months
+  - They are the smallest
+  - They cannot be computed
+  - Almost all of them are over-forecasts
+  options_vi:
+  - Chúng triệt tiêu lẫn nhau trong sáu tháng
+  - Chúng nhỏ nhất
+  - Không tính được
+  - Gần như toàn bộ là dự báo cao hơn thực tế
+  answer: 3
+  explanation: A bias of +17% with a WAPE of 18% means that the errors go the same way.
+  explanation_vi: Bias +17% với WAPE 18% nghĩa là các sai số cùng một chiều.
+  image: /lessons/scm-demand-forecast/case-forecast.svg
+  image_vi: /lessons/scm-demand-forecast/case-forecast.vi.svg
+  image_alt: WAPE, bias and naive WAPE of three products
+  image_alt_vi: WAPE, bias và naive WAPE của ba sản phẩm
+- prompt: What is the simplest correction for oil?
+  prompt_vi: Cách sửa đơn giản nhất cho dầu ăn là gì?
+  options:
+  - Add more safety stock for oil
+  - Stop selling oil
+  - Lower the level of the forecast
+  - Buy a second tool
+  options_vi:
+  - Tăng thêm safety stock cho dầu ăn
+  - Ngừng bán dầu ăn
+  - Hạ mức dự báo xuống
+  - Mua thêm công cụ
+  answer: 2
+  explanation: A constant bias can be removed. More safety stock would add to the surplus.
+  explanation_vi: Bias ổn định thì có thể khử được. Tăng safety stock chỉ làm dư thêm.
+  image: /lessons/scm-demand-forecast/case-forecast.svg
+  image_vi: /lessons/scm-demand-forecast/case-forecast.vi.svg
+  image_alt: WAPE, bias and naive WAPE of three products
+  image_alt_vi: WAPE, bias và naive WAPE của ba sản phẩm
+- prompt: The gift box has almost no bias but a WAPE of 64%. What does that suggest?
+  prompt_vi: Hộp quà gần như không có bias nhưng WAPE là 64%. Điều đó gợi ý gì?
+  options:
+  - The product sells every day
+  - 'Irregular demand: plan it from orders or events'
+  - 'The level is too high: lower it by 64% every month'
+  - The tool is excellent
+  options_vi:
+  - Sản phẩm bán đều mỗi ngày
+  - 'Nhu cầu thất thường: nên lập kế hoạch theo đơn đặt hoặc sự kiện'
+  - 'Mức dự báo quá cao: hạ xuống 64% cho mọi tháng sắp tới'
+  - Công cụ rất tốt
+  answer: 1
+  explanation: Large errors in both directions show that the past says little about next month.
+  explanation_vi: Sai số lớn theo cả hai chiều cho thấy quá khứ nói rất ít về tháng tới.
+  image: /lessons/scm-demand-forecast/case-forecast.svg
+  image_vi: /lessons/scm-demand-forecast/case-forecast.vi.svg
+  image_alt: WAPE, bias and naive WAPE of three products
+  image_alt_vi: WAPE, bias và naive WAPE của ba sản phẩm
+- prompt: What do you recommend to the manager?
+  prompt_vi: Bạn đề xuất gì với quản lý?
+  options:
+  - Use the tool for rice, correct oil, and plan gift boxes another way
+  - Use the tool for everything
+  - Reject the tool completely, because one product has an error of 64%
+  - Report only the rice result
+  options_vi:
+  - Dùng công cụ cho gạo, hiệu chỉnh dầu ăn, lập kế hoạch hộp quà cách khác
+  - Dùng công cụ cho mọi thứ
+  - Bỏ hẳn công cụ, vì có một sản phẩm sai số tới 64%
+  - Chỉ báo cáo kết quả của gạo
+  answer: 0
+  explanation: The value of the tool differs by product, and so should the decision.
+  explanation_vi: Giá trị của công cụ khác nhau theo sản phẩm, nên quyết định cũng vậy.
+  image: /lessons/scm-demand-forecast/case-forecast.svg
+  image_vi: /lessons/scm-demand-forecast/case-forecast.vi.svg
+  image_alt: WAPE, bias and naive WAPE of three products
+  image_alt_vi: WAPE, bias và naive WAPE của ba sản phẩm

@@ -1,10 +1,12 @@
-# Bulk Orders Across Both Files
+# Consolidate Bulk Orders Across Extracts
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **medium** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **medium** · Type: **Power Query**
 
 ## Context
 
-The warehouse prepares special packaging for orders of 5 items or more and wants the 2024-2025 list, split between `orders_raw` (to September 2025) and `orders_2025_q4`.
+Fulfilment reserves special packaging for orders of 5 items or more. The 2024-2025 history is split across two extracts: `orders_raw` (to September 2025) and `orders_2025_q4`.
+
+![Both order files after an Append.](/pbi/pq-append.webp)
 
 ## Requirements
 

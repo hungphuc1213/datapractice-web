@@ -24,13 +24,33 @@ from typing import Any
 
 import pandas as pd
 
-from grader.compare import _multiset_equal, _numeric_columns, cells_equal
+from grader.compare import _multiset_equal, _numeric_columns, _sort_key, cells_equal
 from grader.normalize import Cell, frame_rows, normalize_column_name, normalize_frame
 from grader.spec import CheckerConfig
 
 
 def _r(code: str, **params: Any) -> dict[str, Any]:
     return {"code": code, "params": params}
+
+
+def align_rows(actual: list[tuple[Cell, ...]], expected: list[tuple[Cell, ...]]) -> list[tuple[Cell, ...]]:
+    """`actual` in the row order of `expected`, for explanations only (never for the verdict).
+
+    One wrong number in the ORDER BY column moves whole rows. Compared by position, every column then looks wrong,
+    although the learner has a single mistake. When a column (or the first columns together) identifies the rows on
+    both sides, rows are paired by it. Returns `actual` unchanged when no such key exists.
+    """
+    if not expected or len(actual) != len(expected):
+        return actual
+    width = len(expected[0])
+    text = [i for i in range(width) if all(isinstance(r[i], str) for r in expected)]
+    candidates = [(i,) for i in text] + [(0,)] + [tuple(range(k)) for k in range(2, width)]
+    for idx in candidates:
+        by_key = {tuple(_sort_key(r[i]) for i in idx): r for r in actual}
+        wanted = [tuple(_sort_key(r[i]) for i in idx) for r in expected]
+        if len(by_key) == len(actual) and set(wanted) == set(by_key):
+            return [by_key[k] for k in wanted]
+    return actual
 
 
 def _column_equal(a: list[Cell], e: list[Cell], numeric: bool, tol: float, ordered: bool) -> bool:
@@ -100,6 +120,8 @@ def explain(actual: pd.DataFrame, expected: pd.DataFrame, cfg: CheckerConfig) ->
     elif multiset_ok:
         return _r("ok")
 
+    if cfg.order_matters:  # a wrong sort value moves whole rows: name the wrong columns, not every column
+        act_rows = align_rows(act_rows, exp_rows)
     names = [str(c) for c in expected.columns]
     bad: list[str] = []
     hints: list[str] = []

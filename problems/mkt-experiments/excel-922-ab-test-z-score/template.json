@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "experiment",
+    "B1": "rate_a",
+    "C1": "rate_b",
+    "D1": "z_score",
+    "E1": "verdict"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

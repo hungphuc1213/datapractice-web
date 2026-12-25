@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "ward",
+    "B1": "rate_per_1000",
+    "C1": "expected",
+    "D1": "ratio",
+    "E1": "avoidable",
+    "F1": "reading"
+  },
+  "editable": [
+    "A2:F7"
+  ]
+}

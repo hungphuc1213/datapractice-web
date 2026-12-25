@@ -1,0 +1,28 @@
+slug: python-059-theatre-margin-per-hour
+title: "Margin per Theatre Hour"
+title_vi: "Lợi nhuận trên mỗi giờ phòng mổ"
+type: python
+difficulty: hard
+tags: [healthcare, margin, bottleneck]
+timeout_s: 10
+tables:
+  procedures:
+    procedure: TEXT
+    payment: INTEGER
+    variable_cost: INTEGER
+    theatre_min: INTEGER
+    waiting_patients: INTEGER
+  theatre:
+    hours_available: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

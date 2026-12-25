@@ -1,0 +1,80 @@
+# problems/ai-assisted-sql/quizzes/ai-assisted-sql-quiz-1.yaml
+slug: ai-assisted-sql-quiz-1
+title: Context and review
+title_vi: Cung cấp ngữ cảnh và review
+questions:
+- prompt: What should you read first in a query written by AI?
+  prompt_vi: Khi nhận một query do AI viết, nên đọc phần nào trước?
+  options:
+  - The final ORDER BY
+  - The joins and the grain they produce
+  - The column aliases and how readable they are
+  - The indentation
+  options_vi:
+  - ORDER BY ở cuối
+  - Các phép join và grain mà chúng tạo ra
+  - Alias của các cột và mức độ dễ đọc của chúng
+  - Cách thụt lề
+  answer: 1
+  explanation: Most silent errors come from joins that multiply or lose rows.
+  explanation_vi: Phần lớn lỗi thầm lặng đến từ phép join làm nhân dòng hoặc mất dòng.
+- prompt: The query runs without an error. What has been proven?
+  prompt_vi: Query chạy không báo lỗi. Điều đó chứng minh được gì?
+  options:
+  - Only that the syntax is valid
+  - That the numbers are right
+  - That the metric matches Finance
+  - That no row was lost
+  options_vi:
+  - Chỉ chứng minh cú pháp hợp lệ
+  - Các con số đều đúng
+  - Metric khớp với Finance
+  - Không mất dòng nào
+  answer: 0
+  explanation: The database checks syntax, not meaning. The logic still needs a review.
+  explanation_vi: Database kiểm tra cú pháp chứ không kiểm tra ý nghĩa. Logic vẫn cần được review.
+- prompt: The assistant uses a column `net_amount` that does not exist in your table. How do you prevent this?
+  prompt_vi: Trợ lý dùng cột `net_amount` không hề có trong bảng của bạn. Làm sao để phòng tránh?
+  options:
+  - Create the column
+  - Ask for a shorter query
+  - Switch to a database that has this column
+  - Provide the schema and forbid other columns
+  options_vi:
+  - Tạo thêm cột đó
+  - Yêu cầu query ngắn hơn
+  - Đổi sang một database có sẵn cột tên như vậy
+  - Cung cấp schema và yêu cầu không dùng cột khác
+  answer: 3
+  explanation: The model guesses likely names when it lacks the schema.
+  explanation_vi: Khi thiếu schema, mô hình sẽ đoán các tên cột thường gặp.
+- prompt: Which request makes the draft easiest to review?
+  prompt_vi: Yêu cầu nào giúp bản nháp dễ review nhất?
+  options:
+  - Avoid all comments
+  - Use nested subqueries instead of any CTE
+  - Use named CTEs and state the grain of each
+  - Put everything in one line
+  options_vi:
+  - Không viết comment
+  - Dùng subquery lồng nhau thay cho mọi CTE
+  - Dùng CTE có tên và ghi grain của từng CTE
+  - Viết tất cả trên một dòng
+  answer: 2
+  explanation: Each CTE can be run and checked alone.
+  explanation_vi: Mỗi CTE có thể chạy và kiểm tra riêng.
+- prompt: You work with PostgreSQL and receive a query with `DATEADD`. What was missing in the prompt?
+  prompt_vi: Bạn dùng PostgreSQL nhưng nhận được query có `DATEADD`. Prompt đã thiếu gì?
+  options:
+  - The deadline
+  - The SQL dialect
+  - The number of rows
+  - The chart type
+  options_vi:
+  - Thời hạn
+  - SQL dialect
+  - Số dòng dữ liệu
+  - Loại biểu đồ
+  answer: 1
+  explanation: Date functions differ between databases. Name the dialect and its version.
+  explanation_vi: Hàm ngày tháng khác nhau giữa các database. Hãy ghi rõ dialect và phiên bản.

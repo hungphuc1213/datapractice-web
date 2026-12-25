@@ -1,20 +1,23 @@
-# Case study 1: KPI card năm 2025
+# Capstone 1: Bộ KPI cho executive summary
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Chia sẻ & Case study** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Triển khai, quản trị & Capstone** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-CEO của UrbanCart yêu cầu một trang **Sales Overview 2025**. Hàng trên cùng gồm bốn KPI card tính trên đơn **Completed**: Revenue, Completed Orders, AOV và Margin %. Page filter là năm = 2025.
+CEO cần một trang **Sales Overview 2025** để chuẩn bị ngân sách năm sau. Tầng trên cùng gồm bốn KPI card, tất cả tính trên đơn **Completed**. Page filter là năm = 2025.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-129.webp)
 
 ## Yêu cầu
 
-- `Revenue` và `Completed Orders` chỉ tính đơn Completed.
-- `AOV (Completed) = DIVIDE ( [Revenue], [Completed Orders] )`.
-- `Margin % (Completed)` = (Revenue − giá vốn của đơn hoàn tất) / Revenue.
+- `Revenue`: `sales_amount` của đơn Completed.
+- `Completed Orders`: số đơn Completed.
+- `AOV (Completed)`: `Revenue` trên mỗi đơn hoàn tất.
+- `Margin % (Completed)`: (`Revenue` − giá vốn của đơn Completed) / `Revenue`, dạng số thập phân (0.28 nghĩa là 28%).
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | không có (một dòng tổng) |
 | Giá trị (measure cần định nghĩa) | `Revenue`, `Completed Orders`, `AOV (Completed)`, `Margin % (Completed)` |

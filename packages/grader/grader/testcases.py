@@ -26,6 +26,7 @@ from typing import Any
 
 _HEADINGS = {"en": "## Requirements", "vi": "## Yêu cầu"}
 _NOTES = {"en": "## Notes", "vi": "## Ghi chú"}
+AI_DRAFT = "ai_draft"  # wrong_solutions stem equal to the starter code
 MIN_RULES = 3  # one per test case when possible: add the Notes bullets when Requirements are fewer
 HIDDEN_RULE = {
     "en": "Hidden check: the same requirements on new, private data. It catches answers hard-coded "
@@ -87,6 +88,8 @@ def plan_test_cases(
 
     focus: per test (same order), (1-based Requirements bullet or None, trap names) declared by the author.
     """
+    # The draft of an "AI for Data Analyst" exercise is what the learner has to repair: naming its bug gives the answer.
+    notes = {name: note for name, note in notes.items() if name != AI_DRAFT}
     n = len(tests)
     focus = list(focus) if focus is not None else [(None, ())] * n
     explicit = [f[0] is not None or bool(f[1]) for f in focus]

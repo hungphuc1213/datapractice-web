@@ -1,0 +1,41 @@
+slug: sql-037-schedule-attainment
+title: Was the Production Plan Really Followed?
+title_vi: Kế hoạch sản xuất có thật sự được thực hiện?
+type: sql
+difficulty: medium
+tags:
+- manufacturing
+- planning
+- least
+dialect: postgres
+timeout_s: 5
+tables:
+  plan:
+    week_no: INTEGER
+    model: TEXT
+    quantity: INTEGER
+  produced:
+    batch_id: INTEGER
+    week_no: INTEGER
+    model: TEXT
+    quantity: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

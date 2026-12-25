@@ -1,0 +1,100 @@
+# problems/sas-activation-usage/quizzes/sas-activation-usage-quiz-2.yaml
+slug: sas-activation-usage-quiz-2
+title: 'Case: more ads or better onboarding?'
+title_vi: 'Tình huống: thêm quảng cáo hay sửa onboarding?'
+questions:
+- prompt: What is the activation rate of Search?
+  prompt_vi: Activation rate của Search là bao nhiêu?
+  options:
+  - 57%
+  - 70%
+  - 20%
+  - 40%
+  options_vi:
+  - 57%
+  - 70%
+  - 20%
+  - 40%
+  answer: 3
+  explanation: 120 / 300. The 57% compares with those who created a project, which is only one step.
+  explanation_vi: 120 / 300. Con số 57% là so với người đã tạo dự án, mới chỉ là một bước.
+  image: /lessons/sas-activation-usage/case-onboarding.svg
+  image_vi: /lessons/sas-activation-usage/case-onboarding.vi.svg
+  image_alt: Onboarding steps by source
+  image_alt_vi: Các bước onboarding theo nguồn
+- prompt: What is the activation rate of all three sources together?
+  prompt_vi: Activation rate chung của cả ba nguồn là bao nhiêu?
+  options:
+  - 15%
+  - 33%
+  - 25%
+  - 38%
+  options_vi:
+  - 15%
+  - 33%
+  - 25%
+  - 38%
+  answer: 2
+  explanation: 300 / 1,200. The average of 15%, 40% and 60% (38%) forgets that Ads is by far the largest.
+  explanation_vi: 300 / 1.200. Trung bình của 15%, 40% và 60% (38%) quên rằng Ads lớn nhất.
+  image: /lessons/sas-activation-usage/case-onboarding.svg
+  image_vi: /lessons/sas-activation-usage/case-onboarding.vi.svg
+  image_alt: Onboarding steps by source
+  image_alt_vi: Các bước onboarding theo nguồn
+- prompt: Where do users from Ads fall furthest behind users from Search?
+  prompt_vi: Người dùng từ Ads thua người dùng từ Search nhiều nhất ở bước nào?
+  options:
+  - The steps are all equal
+  - From project to activation
+  - From sign-up to project
+  - From activation to payment
+  options_vi:
+  - Các bước đều như nhau
+  - Từ tạo dự án đến activation
+  - Từ đăng ký đến tạo dự án
+  - Từ activation đến trả tiền
+  answer: 1
+  explanation: 30% against 57% of project owners activate. For the project it is 50% against 70%, for payment 20% in both.
+  explanation_vi: Trong số người đã tạo dự án, 30% so với 57% đạt activation. Bước tạo dự án là 50% so với 70%, bước trả tiền đều 20%.
+  image: /lessons/sas-activation-usage/case-onboarding.svg
+  image_vi: /lessons/sas-activation-usage/case-onboarding.vi.svg
+  image_alt: Onboarding steps by source
+  image_alt_vi: Các bước onboarding theo nguồn
+- prompt: A sign-up costs 75,000 VND from Ads and 120,000 from Search. What does one activated user cost?
+  prompt_vi: Mỗi lượt đăng ký từ Ads tốn 75.000 đồng, từ Search tốn 120.000. Mỗi người dùng đạt activation tốn bao nhiêu?
+  options:
+  - Ads 500,000, Search 300,000
+  - Ads 75,000, Search 120,000
+  - Ads 150,000, Search 171,000
+  - Ads 300,000, Search 500,000
+  options_vi:
+  - Ads 500.000, Search 300.000
+  - Ads 75.000, Search 120.000
+  - Ads 150.000, Search 171.000
+  - Ads 300.000, Search 500.000
+  answer: 0
+  explanation: 75,000 / 15% and 120,000 / 40%. The cheaper sign-up is the more expensive user.
+  explanation_vi: 75.000 / 15% và 120.000 / 40%. Lượt đăng ký rẻ hơn lại cho ra người dùng đắt hơn.
+  image: /lessons/sas-activation-usage/case-onboarding.svg
+  image_vi: /lessons/sas-activation-usage/case-onboarding.vi.svg
+  image_alt: Onboarding steps by source
+  image_alt_vi: Các bước onboarding theo nguồn
+- prompt: Users who invite a teammate pay more often. How do you test whether the invitation is the cause?
+  prompt_vi: Người mời đồng đội trả tiền nhiều hơn. Làm sao kiểm tra lời mời có phải nguyên nhân không?
+  options:
+  - Compare users of June with users of May
+  - Ask the paying users whether they like it
+  - Add more columns to the same report
+  - Show the invitation screen to a random half
+  options_vi:
+  - So người dùng tháng 6 với tháng 5
+  - Hỏi người trả tiền xem họ có thích không
+  - Thêm vài cột vào cùng báo cáo
+  - Hiện màn hình mời cho một nửa ngẫu nhiên
+  answer: 3
+  explanation: Only a random split makes both groups equal in everything else, such as their motivation.
+  explanation_vi: Chỉ chia ngẫu nhiên mới làm hai nhóm giống nhau ở mọi điểm khác, ví dụ mức độ nghiêm túc.
+  image: /lessons/sas-activation-usage/case-onboarding.svg
+  image_vi: /lessons/sas-activation-usage/case-onboarding.vi.svg
+  image_alt: Onboarding steps by source
+  image_alt_vi: Các bước onboarding theo nguồn

@@ -1,0 +1,37 @@
+slug: sql-983-casa-ratio-month-end
+title: CASA Ratio at Month End
+title_vi: Tỷ lệ CASA cuối tháng
+type: sql
+difficulty: medium
+tags:
+- banking
+- casa
+- snapshot
+dialect: postgres
+timeout_s: 5
+tables:
+  daily_balances:
+    balance_date: DATE
+    account_id: INTEGER
+    product: TEXT
+    balance: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

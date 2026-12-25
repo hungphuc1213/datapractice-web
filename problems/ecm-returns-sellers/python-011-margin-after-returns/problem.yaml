@@ -1,0 +1,30 @@
+slug: python-011-margin-after-returns
+title: "Margin After Returns"
+title_vi: "Lợi nhuận sau hoàn trả"
+type: python
+difficulty: medium
+tags: [returns, margin, np-where]
+timeout_s: 10
+tables:
+  order_items:
+    item_id: INTEGER
+    product: TEXT
+    price: INTEGER
+    unit_cost: INTEGER
+    shipping_cost: INTEGER
+  returns:
+    item_id: INTEGER
+    return_cost: INTEGER
+    resellable: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

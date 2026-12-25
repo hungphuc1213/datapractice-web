@@ -1,0 +1,36 @@
+slug: sql-809-change-drivers
+title: What Drives the Change?
+title_vi: Điều gì tạo ra biến động?
+type: sql
+difficulty: medium
+tags:
+- ai
+- driver-analysis
+- eda
+dialect: postgres
+timeout_s: 5
+tables:
+  category_revenue:
+    quarter: TEXT
+    category: TEXT
+    revenue: BIGINT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,19 +1,21 @@
-# Gross Amount: a Calculated Column
+# Quantify Gross Sales Before Discount
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-Sales wants to see how much the discounts cost: first, the amount of each order before discount.
+Sales wants to know what promotions really cost. The first step is gross sales: the value of each order at its unit price, before any discount.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-112.webp)
 
 ## Requirements
 
-- Add the calculated column `fact_orders[gross_amount] = fact_orders[quantity] * fact_orders[unit_price]`.
-- Define `Gross Amount = SUM ( fact_orders[gross_amount] )`; the visual shows it by year.
+- Calculated column `fact_orders[gross_amount]`: quantity times unit price, for each order.
+- `Gross Amount`: sum of that column.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]` |
 | Values (measures to define) | `Gross Amount` |

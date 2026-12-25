@@ -1,0 +1,80 @@
+# problems/hlc-claims-revenue/quizzes/hlc-claims-revenue-quiz-1.yaml
+slug: hlc-claims-revenue-quiz-1
+title: 'Quick check: from bill to payment'
+title_vi: 'Kiểm tra nhanh: từ hóa đơn đến tiền về'
+questions:
+- prompt: 200 claims were sent, 160 have a decision, 16 were denied. What is the denial rate?
+  prompt_vi: Gửi 200 hồ sơ, 160 hồ sơ có kết quả, 16 bị từ chối. Tỷ lệ từ chối là bao nhiêu?
+  options:
+  - 10%
+  - 8%
+  - 20%
+  - 28%
+  options_vi:
+  - 10%
+  - 8%
+  - 20%
+  - 28%
+  answer: 0
+  explanation: 16 / 160. The 40 open claims can still go either way.
+  explanation_vi: 16 / 160. 40 hồ sơ đang chờ vẫn có thể được trả hoặc bị từ chối.
+- prompt: The denial rate is 5% by number and 20% by value. What does this mean?
+  prompt_vi: Tỷ lệ từ chối là 5% theo số hồ sơ và 20% theo giá trị. Điều này nghĩa là gì?
+  options:
+  - Small claims are denied more often
+  - Most of the claims are still open
+  - One of the numbers must be wrong
+  - Large claims are denied more often
+  options_vi:
+  - Hồ sơ nhỏ bị từ chối nhiều hơn
+  - Phần lớn hồ sơ vẫn đang chờ
+  - Một trong hai số chắc chắn sai
+  - Hồ sơ lớn bị từ chối nhiều hơn
+  answer: 3
+  explanation: Few claims are refused, but expensive ones. Start with these.
+  explanation_vi: Ít hồ sơ bị từ chối nhưng toàn hồ sơ lớn. Hãy bắt đầu từ nhóm này.
+- prompt: Receivables are 6 billion and revenue is 0.15 billion per day. What are the days in A/R?
+  prompt_vi: Khoản phải thu là 6 tỷ, doanh thu mỗi ngày 0,15 tỷ. Days in A/R là bao nhiêu?
+  options:
+  - '25'
+  - '60'
+  - '40'
+  - '90'
+  options_vi:
+  - '25'
+  - '60'
+  - '40'
+  - '90'
+  answer: 2
+  explanation: 6 / 0.15 = 40 days of revenue are still unpaid.
+  explanation_vi: 6 / 0,15 = 40 ngày doanh thu vẫn chưa thu được.
+- prompt: An invoice was paid in two parts. You join invoices and payments directly and add up the invoice amount. What happens?
+  prompt_vi: Một hóa đơn được trả hai lần. Bạn nối thẳng hóa đơn với thanh toán rồi cộng giá trị hóa đơn. Điều gì xảy ra?
+  options:
+  - The result is still correct
+  - The invoice is counted twice
+  - The invoice disappears
+  - The payment is counted twice
+  options_vi:
+  - Kết quả vẫn đúng
+  - Hóa đơn bị tính hai lần
+  - Hóa đơn biến mất
+  - Tiền trả bị tính hai lần
+  answer: 1
+  explanation: The join creates one row per payment. Add up the payments per invoice first.
+  explanation_vi: Phép nối tạo mỗi lần thanh toán một dòng. Hãy cộng các lần thanh toán theo hóa đơn trước.
+- prompt: The charge is 5 million, the insurer accepts 4 million and pays 75% of that. How much does the insurer pay?
+  prompt_vi: Hóa đơn 5 triệu, bên bảo hiểm chấp nhận 4 triệu và trả 75% mức đó. Bên bảo hiểm trả bao nhiêu?
+  options:
+  - 3.0 million
+  - 3.75 million
+  - 4.0 million
+  - 1.0 million
+  options_vi:
+  - 3,0 triệu
+  - 3,75 triệu
+  - 4,0 triệu
+  - 1,0 triệu
+  answer: 0
+  explanation: 4 × 75% = 3. The patient pays 1 million, and 1 million is never received.
+  explanation_vi: 4 × 75% = 3. Bệnh nhân trả 1 triệu, và 1 triệu còn lại không bao giờ thu được.

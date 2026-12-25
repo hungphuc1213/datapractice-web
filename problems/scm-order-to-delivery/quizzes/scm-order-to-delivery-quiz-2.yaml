@@ -1,0 +1,100 @@
+# problems/scm-order-to-delivery/quizzes/scm-order-to-delivery-quiz-2.yaml
+slug: scm-order-to-delivery-quiz-2
+title: 'Case: three regions, one promise'
+title_vi: 'Tình huống: ba khu vực, một lời hứa'
+questions:
+- prompt: Which region has the most predictable service?
+  prompt_vi: Khu vực nào có dịch vụ ổn định nhất?
+  options:
+  - 'Central: the highest P90'
+  - None can be compared
+  - 'North and South: P90 is one day above P50'
+  - 'Central: it has the lowest P50 of the three'
+  options_vi:
+  - 'Central: P90 cao nhất'
+  - Không so sánh được
+  - 'North và South: P90 chỉ hơn P50 một ngày'
+  - 'Central: có P50 thấp nhất trong ba khu vực'
+  answer: 2
+  explanation: The gap P90 − P50 is 1 day in North and South, 6 days in Central.
+  explanation_vi: Khoảng cách P90 − P50 là 1 ngày ở North và South, 6 ngày ở Central.
+  image: /lessons/scm-order-to-delivery/case-regions.svg
+  image_vi: /lessons/scm-order-to-delivery/case-regions.vi.svg
+  image_alt: Average, P50 and P90 delivery time of three regions
+  image_alt_vi: Thời gian giao trung bình, P50 và P90 của ba khu vực
+- prompt: North and Central have almost the same average. What does the average hide?
+  prompt_vi: North và Central có trung bình gần bằng nhau. Số trung bình che giấu điều gì?
+  options:
+  - The data has no errors
+  - One Central order in ten takes 8 days or more
+  - Every order in Central is a little slower
+  - North has more orders
+  options_vi:
+  - Dữ liệu không có lỗi
+  - Cứ mười đơn Central có một đơn mất từ 8 ngày
+  - Đơn nào ở Central cũng chậm hơn một chút
+  - North có nhiều đơn hơn
+  answer: 1
+  explanation: Many fast orders and a few very late ones give a normal average.
+  explanation_vi: Nhiều đơn nhanh cộng vài đơn quá trễ tạo ra trung bình trông bình thường.
+  image: /lessons/scm-order-to-delivery/case-regions.svg
+  image_vi: /lessons/scm-order-to-delivery/case-regions.vi.svg
+  image_alt: Average, P50 and P90 delivery time of three regions
+  image_alt_vi: Thời gian giao trung bình, P50 và P90 của ba khu vực
+- prompt: The site promises "4 days" everywhere. Where will most complaints come from?
+  prompt_vi: Website hứa "4 ngày" ở mọi nơi. Khiếu nại sẽ đến nhiều nhất từ đâu?
+  options:
+  - Central
+  - North
+  - South
+  - All equally
+  options_vi:
+  - Central
+  - North
+  - South
+  - Như nhau
+  answer: 0
+  explanation: P90 is 4 or less in North and South, but 8 in Central.
+  explanation_vi: P90 không quá 4 ở North và South, nhưng là 8 ở Central.
+  image: /lessons/scm-order-to-delivery/case-regions.svg
+  image_vi: /lessons/scm-order-to-delivery/case-regions.vi.svg
+  image_alt: Average, P50 and P90 delivery time of three regions
+  image_alt_vi: Thời gian giao trung bình, P50 và P90 của ba khu vực
+- prompt: Which promise suits Central if 9 orders in 10 must be on time?
+  prompt_vi: Nếu 9 trên 10 đơn phải đúng hẹn, nên hứa bao lâu cho Central?
+  options:
+  - 2 days
+  - 3 days
+  - 4 days
+  - 8 days
+  options_vi:
+  - 2 ngày
+  - 3 ngày
+  - 4 ngày
+  - 8 ngày
+  answer: 3
+  explanation: That is exactly what P90 tells you. Then work on shortening it.
+  explanation_vi: Đó chính là điều P90 cho biết. Sau đó hãy tìm cách rút ngắn.
+  image: /lessons/scm-order-to-delivery/case-regions.svg
+  image_vi: /lessons/scm-order-to-delivery/case-regions.vi.svg
+  image_alt: Average, P50 and P90 delivery time of three regions
+  image_alt_vi: Thời gian giao trung bình, P50 và P90 của ba khu vực
+- prompt: What is the best next analysis for Central?
+  prompt_vi: Phân tích tiếp theo tốt nhất cho Central là gì?
+  options:
+  - Compute the average again with one more month
+  - Compare with last year's revenue
+  - Split the slowest 10% by leg and by route
+  - Remove the slow orders from the report
+  options_vi:
+  - Tính lại trung bình với thêm một tháng dữ liệu
+  - So với doanh thu năm trước
+  - Tách 10% đơn chậm nhất theo chặng và theo tuyến
+  - Loại các đơn chậm khỏi báo cáo
+  answer: 2
+  explanation: The problem is in the tail, so study the tail.
+  explanation_vi: Vấn đề nằm ở nhóm chậm nhất, nên hãy phân tích nhóm đó.
+  image: /lessons/scm-order-to-delivery/case-regions.svg
+  image_vi: /lessons/scm-order-to-delivery/case-regions.vi.svg
+  image_alt: Average, P50 and P90 delivery time of three regions
+  image_alt_vi: Thời gian giao trung bình, P50 và P90 của ba khu vực

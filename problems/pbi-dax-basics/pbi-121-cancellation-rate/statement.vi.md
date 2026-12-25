@@ -1,19 +1,22 @@
-# Tỷ lệ hủy đơn
+# Theo dõi cancellation rate
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Vận hành theo dõi tỷ lệ đơn bị hủy, theo kênh bán.
+Vận hành theo dõi chất lượng đơn hàng theo kênh. Cancellation rate cao là dấu hiệu của vấn đề tồn kho hoặc thanh toán.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-121.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Orders` và `Cancelled Orders = CALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )`.
-- Định nghĩa `Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )`.
+- `Total Orders`: số dòng của `fact_orders`.
+- `Cancelled Orders`: số đơn có status là `Cancelled`.
+- `Cancellation Rate`: đơn hủy trên **tất cả** đơn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_channel[channel_name]` |
 | Giá trị (measure cần định nghĩa) | `Cancellation Rate` |

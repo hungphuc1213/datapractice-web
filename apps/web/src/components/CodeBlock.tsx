@@ -5,6 +5,7 @@ import { isValidElement, useRef, useState, type ComponentPropsWithoutRef, type R
 import { Check, Copy } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { highlight } from "@/lib/highlight";
+import { PromptBlock, isPromptKind } from "./lessons/PromptBlock";
 import { TableJoinDiagram } from "./lessons/TableJoinDiagram";
 
 /**
@@ -14,11 +15,12 @@ import { TableJoinDiagram } from "./lessons/TableJoinDiagram";
 export function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre"> & { node?: unknown }) {
   const { t } = useI18n();
   const ref = useRef<HTMLPreElement>(null);
+  const plain = useRef(""); // text of a prompt block (it has no <pre>)
   const [copied, setCopied] = useState(false);
   const { node: _node, ...preProps } = rest;
 
   async function copy() {
-    const text = ref.current?.innerText.replace(/\n$/, "") ?? "";
+    const text = ref.current?.innerText.replace(/\n$/, "") ?? plain.current;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -44,6 +46,16 @@ export function CodeBlock({ children, ...rest }: ComponentPropsWithoutRef<"pre">
 
   const lang = /language-([\w-]+)/.exec(code?.className ?? "")?.[1] ?? "";
   const source = typeof code?.children === "string" ? code.children : Array.isArray(code?.children) && code.children.every((c) => typeof c === "string") ? code.children.join("") : null;
+  if (source !== null && isPromptKind(lang)) {
+    plain.current = source.replace(/\n$/, "");
+    const button = (
+      <button type="button" onClick={copy} className="flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-stone-600 ring-1 ring-stone-300 transition hover:bg-stone-100" aria-label={t("code.copy")}>
+        {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
+        {copied ? t("code.copied") : t("code.copy")}
+      </button>
+    );
+    return <PromptBlock kind={lang} text={plain.current} copy={button} />;
+  }
   const tokens = source !== null && lang ? highlight(source.replace(/\n$/, ""), lang) : null;
   const body = tokens ? (
     <code className={code?.className}>

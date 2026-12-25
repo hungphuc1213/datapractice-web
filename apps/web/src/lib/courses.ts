@@ -23,8 +23,19 @@ export const COURSES: Course[] = [
   { key: "kpi", slug: "kpi-metrics", available: true }, // lessons + quizzes + sql problems
   { key: "story", slug: "data-storytelling", available: true }, // lessons + quizzes + sql problems
   { key: "git", slug: "git-for-data-analysts", available: true }, // lessons + quizzes + git problems
-  // DAX / Power Query on the web; shown in development only until it is released (owner decision 2026-12-17)
-  { key: "pbi", slug: "power-bi-fundamentals", available: process.env.NODE_ENV !== "production" },
+  // DAX / Power Query on the web; free, released 2026-12-25
+  { key: "pbi", slug: "power-bi-fundamentals", available: true },
+  // lessons + quizzes + sql problems; free, released 2026-12-25
+  { key: "ai", slug: "ai-for-data-analyst", available: true },
+  // domain knowledge: sql + python + excel problems; Premium, released 2026-12-25
+  { key: "ecom", slug: "ecommerce-retail-analytics", available: true },
+  { key: "bank", slug: "banking-fintech-analytics", available: true },
+  { key: "scm", slug: "supply-chain-logistics-analytics", available: true },
+  { key: "mkt", slug: "marketing-growth-analytics", available: true },
+  { key: "hr", slug: "hr-people-analytics", available: true },
+  { key: "mfg", slug: "manufacturing-quality-analytics", available: true },
+  { key: "saas", slug: "saas-product-analytics", available: true },
+  { key: "health", slug: "healthcare-analytics", available: true },
 ];
 
 export const COURSE: Record<CourseKey, Course> = Object.fromEntries(COURSES.map((c) => [c.key, c])) as Record<
@@ -46,6 +57,9 @@ export const STATS_COURSE = COURSE.stats;
 export const THEORY_ONLY: ReadonlySet<CourseKey> = new Set<CourseKey>(["foundations", "viz", "ct"]);
 export const AVAILABLE_COURSES = COURSES.filter((c) => c.available);
 export const COMING_SOON = COURSES.filter((c) => !c.available);
+
+/** Courses without the AI tutor (they must stay free to run); the API refuses it too (api/v1/tutor.py). */
+export const NO_TUTOR: ReadonlySet<CourseKey> = new Set<CourseKey>(["pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"]);
 
 /** Localized texts of a course (lib/i18n-extra.ts "course.<key>.*"). */
 export function courseText(t: (k: Key) => string, course: Course) {
@@ -71,7 +85,7 @@ export function topicHref(courseKey: CourseKey | undefined, topic: string): stri
 // ---------------------------------------------------------------- catalog page: types, tracks, icons
 /** Course subjects. Each course sits in exactly ONE catalog filter (`category`, owner rule 2026-12-17: KPI Metrics
  *  is not an SQL course even though it uses SQL); `types` adds the tools it uses, shown on the course page. */
-export type CourseType = "basics" | "sql" | "python" | "excel" | "git" | "bi" | "stats" | "viz" | "biz";
+export type CourseType = "basics" | "sql" | "python" | "excel" | "git" | "bi" | "ai" | "stats" | "viz" | "biz" | "domain";
 
 /** Filter order and dot colour of each type (colours also differ in lightness, not hue alone). */
 export const COURSE_TYPES: { key: CourseType; color: string }[] = [
@@ -80,10 +94,12 @@ export const COURSE_TYPES: { key: CourseType; color: string }[] = [
   { key: "python", color: "#d99a1e" },
   { key: "excel", color: "#2e9d63" },
   { key: "bi", color: "#13857a" }, // Power BI: teal, apart from the amber of Python
+  { key: "ai", color: "#4b55c4" }, // AI for Data Analyst: indigo
   { key: "stats", color: "#8054b3" },
   { key: "git", color: "#d4572e" },
   { key: "viz", color: "#d15b8c" }, // Data Visualization, Data Storytelling
   { key: "biz", color: "#af445a" }, // Critical Thinking, KPI Metrics
+  { key: "domain", color: "#3f7f95" }, // industry knowledge: e-commerce, banking, supply chain
 ];
 export const TYPE_COLOR: Record<CourseType, string> = Object.fromEntries(COURSE_TYPES.map((t) => [t.key, t.color])) as Record<
   CourseType,
@@ -107,14 +123,24 @@ export const COURSE_META: Record<CourseKey, { icon: string; category: CourseType
   story: { icon: "St", category: "viz", types: ["viz", "sql"] },
   git: { icon: "Git", category: "git", types: ["git"] },
   pbi: { icon: "BI", category: "bi", types: ["bi"] },
+  ai: { icon: "AI", category: "ai", types: ["ai", "sql"] },
+  ecom: { icon: "EC", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  bank: { icon: "BF", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  scm: { icon: "SC", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  mkt: { icon: "MK", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  hr: { icon: "HR", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  mfg: { icon: "MF", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  saas: { icon: "SP", category: "domain", types: ["domain", "sql", "python", "excel"] },
+  health: { icon: "HC", category: "domain", types: ["domain", "sql", "python", "excel"] },
 };
 
 /** Learning path shown on /courses (left to right, top to bottom); also the order recommendations follow. */
-const ALL_TRACKS: { key: "foundations" | "tools" | "thinking"; courses: CourseKey[] }[] = [
+const ALL_TRACKS: { key: "foundations" | "tools" | "thinking" | "domain"; courses: CourseKey[] }[] = [
   { key: "foundations", courses: ["foundations"] },
-  { key: "tools", courses: ["excel", "pbi", "sql", "sqli", "pyb", "pyi", "python", "stats", "git"] }, // prerequisites first (2026-12-02); Power BI after Excel (2026-12-16)
+  { key: "tools", courses: ["excel", "pbi", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "ai"] }, // prerequisites first (2026-12-02); Power BI after Excel (2026-12-16)
   { key: "thinking", courses: ["ct", "kpi", "viz", "story"] },
+  { key: "domain", courses: ["ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] },
 ];
 /** Tracks with only the released courses (an unreleased course has no card on the catalog). */
-export const TRACKS = ALL_TRACKS.map((t) => ({ ...t, courses: t.courses.filter((k) => COURSE[k].available) }));
+export const TRACKS = ALL_TRACKS.map((t) => ({ ...t, courses: t.courses.filter((k) => COURSE[k].available) })).filter((t) => t.courses.length > 0);
 export const PATH_ORDER: CourseKey[] = TRACKS.flatMap((t) => t.courses);

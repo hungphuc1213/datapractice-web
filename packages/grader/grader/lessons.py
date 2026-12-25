@@ -40,7 +40,7 @@ class QuizQuestion(BaseModel):
     """One question. kind "choice" (default): pick one option. kind "order": put `items` in order
     (drag and drop on the web). `items` are written in the CORRECT order; the API shuffles them.
     With `code: true` the items are code lines (Parsons problem): their leading spaces (4 per level)
-    are stripped on the web and the learner also sets the indentation."""
+    are stripped on the web and the learner also sets the indentation. `image`: optional picture above the question."""
 
     kind: Literal["choice", "order"] = "choice"
     prompt: str = Field(min_length=1)
@@ -53,6 +53,10 @@ class QuizQuestion(BaseModel):
     code: bool = False
     explanation: str = Field(min_length=1)
     explanation_vi: str = ""
+    image: str = Field(default="", pattern=r"^(/[a-z0-9/_.-]+\.(webp|png|svg))?$")  # picture above the question
+    image_alt: str = ""
+    image_alt_vi: str = ""
+    image_vi: str = Field(default="", pattern=r"^(/[a-z0-9/_.-]+\.(webp|png|svg))?$")  # the same picture with Vietnamese labels
 
     @model_validator(mode="after")
     def _check(self) -> QuizQuestion:
@@ -183,6 +187,6 @@ def grade_quiz(quiz: QuizSpec | dict, answers: list[Any]) -> tuple[int, list[boo
                 q, order_permutation(slug, i, len(q.items)), list(given.get("order") or []), given.get("indents")
             )
         else:
-            ok = given == q.answer
+            ok = given is not None and given == q.answer
         correct.append(ok)
     return 100 * sum(correct) // len(questions), correct

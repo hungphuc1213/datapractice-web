@@ -1,0 +1,49 @@
+slug: excel-937-bed-planning
+title: Add Beds or Shorten the Stay?
+title_vi: Thêm giường hay rút ngắn ngày nằm viện?
+type: excel
+difficulty: hard
+tags:
+- healthcare
+- beds
+- capacity
+timeout_s: 10
+tables:
+  wards:
+    ward: TEXT
+    admissions: INTEGER
+    alos_days: NUMERIC(8,4)
+    beds: INTEGER
+    alos_target: NUMERIC(8,4)
+  settings:
+    days: INTEGER
+    target_occupancy: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUNDUP
+  - IF
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - full_beds
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - rounded_normally
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - always_build

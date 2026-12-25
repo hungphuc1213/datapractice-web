@@ -1,0 +1,39 @@
+slug: sql-028-enps-protect-small-teams
+title: eNPS That Protects Small Teams
+title_vi: eNPS có bảo vệ nhóm nhỏ
+type: sql
+difficulty: easy
+tags:
+- hr
+- enps
+- privacy
+dialect: postgres
+timeout_s: 5
+tables:
+  teams:
+    team: TEXT
+    employees: INTEGER
+  answers:
+    answer_id: INTEGER
+    team: TEXT
+    score: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

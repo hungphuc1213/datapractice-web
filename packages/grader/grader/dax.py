@@ -74,6 +74,9 @@ def tokenize(text: str) -> list[Tok]:
         m = _TOKEN_RE.match(text, pos)
         if not m:
             line = text.count("\n", 0, pos) + 1
+            if re.match(r"\.\s*\[", text[pos:]):  # dim_date[date].[Year]
+                raise DaxError(f"Line {line}: `.[Year]`, `.[Month]`... belong to the auto date/time hierarchy, which a "
+                               "marked date table does not have. Use YEAR(...), MONTH(...), QUARTER(...) instead.")
             raise DaxError(f"Unexpected character {text[pos]!r} on line {line}.")
         kind = m.lastgroup or ""
         if kind not in ("ws", "comment"):
@@ -545,19 +548,19 @@ class Engine:
             if name in ("ALL", "REMOVEFILTERS", "ALLSELECTED"):
                 if not n.args:
                     raise DaxError(f"{name}() without arguments cannot be used as a table here.")
+                seen = self.selected if name == "ALLSELECTED" else frozenset()
                 if n.args[0].kind == "table":
                     t = self.m.table(str(n.args[0].value))
-                    return RowSet(t, None, list(self.m.tables[t].index))
+                    return RowSet(t, None, list(self.visible(t, seen).index if seen else self.m.tables[t].index))
                 cols = [self.col_ref(a) for a in n.args]
-                return self.distinct_rows(cols, frozenset())
+                return self.distinct_rows(cols, seen)
             if name in ("VALUES", "DISTINCT"):
                 _arity(n, 1, 1)
                 if n.args[0].kind == "table":
                     t = self.m.table(str(n.args[0].value))
                     return RowSet(t, None, list(self.visible(t, f).index))
                 return self.distinct_rows([self.col_ref(n.args[0])], f)
-            if name in ("DATESYTD", "DATESQTD", "DATESMTD", "SAMEPERIODLASTYEAR", "DATEADD", "PARALLELPERIOD",
-                        "DATESINPERIOD", "DATESBETWEEN"):
+            if name in _TIME_FUNCS:
                 return self.time_table(n, f, row, env, depth)
             if name == "CALCULATETABLE":
                 if not n.args:
@@ -619,6 +622,13 @@ class Engine:
 
     def remove(self, a: Node, d: dict[tuple[str, str], frozenset]) -> None:
         name = a.value
+        if name == "ALLSELECTED":  # drops the filters of the visual's rows, keeps the slicers and page filters
+            before = set(d)
+            self.remove(Node("call", "ALL", a.args), d)
+            for key, vals in self.selected:
+                if not a.args or key in before - set(d):
+                    d[key] = vals
+            return
         if not a.args:
             d.clear()
             return
@@ -682,10 +692,13 @@ class Engine:
         vis = sorted({_py(v) for v in self.visible(t, f)[c]} - {None})
         out: list[dt.date] = []
         if name in ("DATESYTD", "DATESQTD", "DATESMTD"):
+            _arity(n, 1, 2 if name == "DATESYTD" else 1)
             if vis:
                 last = vis[-1]
                 if name == "DATESYTD":
-                    start = dt.date(last.year, 1, 1)
+                    em, ed = _year_end(n.args[1]) if len(n.args) == 2 else (12, 31)
+                    closed = _month_day(last.year, em, ed)  # last day of the (fiscal) year that ends this year
+                    start = (closed if last > closed else _month_day(last.year - 1, em, ed)) + dt.timedelta(days=1)
                 elif name == "DATESQTD":
                     start = dt.date(last.year, 3 * ((last.month - 1) // 3) + 1, 1)
                 else:
@@ -694,6 +707,15 @@ class Engine:
         elif name == "SAMEPERIODLASTYEAR":
             _arity(n, 1, 1)
             out = _shift(vis, -12, "MONTH", allset)
+        elif name.startswith(("PREVIOUS", "NEXT")):  # the whole day / month / quarter / year next to the current dates
+            _arity(n, 1, 1)
+            back = name.startswith("PREVIOUS")
+            unit = name.removeprefix("PREVIOUS").removeprefix("NEXT")
+            if vis:
+                lo = _period_start(vis[0] if back else vis[-1], unit)
+                lo = _add(lo, -1 if back else 1, unit)
+                hi = _add(lo, 1, unit) - dt.timedelta(days=1)
+                out = [d for d in alld if lo <= d <= hi]
         elif name in ("DATEADD", "PARALLELPERIOD"):
             _arity(n, 3, 3)
             k = _num(self.eval(n.args[1], f, None, env, depth + 1))
@@ -743,20 +765,24 @@ class Engine:
             f2 = self.apply_filters(args[1:], f, row, env, depth)
             return self.eval(args[0], f2, None, env, depth + 1)
         if name in ("TOTALYTD", "TOTALQTD", "TOTALMTD"):
-            _arity(n, 2, 3)
+            _arity(n, 2, 4 if name == "TOTALYTD" else 3)
             fn = {"TOTALYTD": "DATESYTD", "TOTALQTD": "DATESQTD", "TOTALMTD": "DATESMTD"}[name]
-            extra = [Node("call", fn, [args[1]])] + list(args[2:3])
+            rest, dates = list(args[2:]), [args[1]]
+            if name == "TOTALYTD" and rest and rest[-1].kind == "str":  # year_end_date, e.g. "6-30"
+                dates.append(rest.pop())
+            extra = [Node("call", fn, dates), *rest]
             f2 = self.apply_filters(extra, f, row, env, depth)
             return self.eval(args[0], f2, None, env, depth + 1)
-        if name in ("SUM", "AVERAGE", "COUNT", "COUNTA", "COUNTBLANK", "DISTINCTCOUNT") or (name in ("MIN", "MAX") and len(args) == 1):
+        if name in ("SUM", "AVERAGE", "COUNT", "COUNTA", "COUNTBLANK", "DISTINCTCOUNT", "DISTINCTCOUNTNOBLANK") or (name in ("MIN", "MAX") and len(args) == 1):
             _arity(n, 1, 1)
             t, c = self.col_ref(args[0])
             s = self.visible(t, f)[c]  # aggregations ignore the row context (no context transition outside CALCULATE)
             vals = [v for v in (_py(x) for x in s) if v is not None]
             if name == "COUNTBLANK":
                 return (len(s) - len(vals)) or None
-            if name == "DISTINCTCOUNT":
-                return len(set(vals)) or None
+            if name in ("DISTINCTCOUNT", "DISTINCTCOUNTNOBLANK"):  # DISTINCTCOUNT counts BLANK as one value
+                blank = name == "DISTINCTCOUNT" and len(vals) < len(s)
+                return len(set(vals)) + blank or None
             if name in ("COUNT", "COUNTA"):
                 return len(vals) or None
             if not vals:
@@ -1025,7 +1051,7 @@ class Engine:
             if any(x is None for x in sub):
                 return None
             rows = list(zip(*[list(x) for x in sub])) if sub else [()] * len(idx)
-            if name in ("CALCULATE", "SUM", "COUNTROWS", "AVERAGE", "MIN", "MAX", "DISTINCTCOUNT", "SELECTEDVALUE") or name in _TABLE_FUNCS:
+            if name in ("CALCULATE", "SUM", "COUNTROWS", "AVERAGE", "MIN", "MAX", "DISTINCTCOUNT", "DISTINCTCOUNTNOBLANK", "SELECTEDVALUE") or name in _TABLE_FUNCS:
                 return None
             out = []
             for vals in rows:
@@ -1050,12 +1076,14 @@ class Engine:
 
 
 _MISSING = object()
-_TABLE_FUNCS = {"FILTER", "ALL", "REMOVEFILTERS", "ALLSELECTED", "ALLEXCEPT", "VALUES", "DISTINCT", "DATESYTD", "DATESQTD",
-                "DATESMTD", "SAMEPERIODLASTYEAR", "DATEADD", "PARALLELPERIOD", "DATESINPERIOD", "DATESBETWEEN",
-                "CALCULATETABLE", "KEEPFILTERS"}
+_TIME_FUNCS = {"DATESYTD", "DATESQTD", "DATESMTD", "SAMEPERIODLASTYEAR", "DATEADD", "PARALLELPERIOD", "DATESINPERIOD",
+               "DATESBETWEEN", "PREVIOUSDAY", "PREVIOUSMONTH", "PREVIOUSQUARTER", "PREVIOUSYEAR", "NEXTDAY", "NEXTMONTH",
+               "NEXTQUARTER", "NEXTYEAR"}
+_TABLE_FUNCS = _TIME_FUNCS | {"FILTER", "ALL", "REMOVEFILTERS", "ALLSELECTED", "ALLEXCEPT", "VALUES", "DISTINCT",
+                              "CALCULATETABLE", "KEEPFILTERS"}
 _KNOWN_UNSUPPORTED = {"RANKX", "TOPN", "SUMMARIZE", "ADDCOLUMNS", "SUMMARIZECOLUMNS", "USERELATIONSHIP", "CROSSFILTER",
                       "TREATAS", "LOOKUPVALUE", "EARLIER", "RELATEDTABLE", "GENERATE", "CROSSJOIN", "UNION",
-                      "PREVIOUSMONTH", "PREVIOUSYEAR", "NEXTMONTH", "ENDOFMONTH", "STARTOFMONTH", "ISFILTERED",
+                      "ENDOFMONTH", "STARTOFMONTH", "ISFILTERED",
                       "ISINSCOPE", "USERPRINCIPALNAME", "SEARCH", "FIND", "SUBSTITUTE", "VALUE", "CALENDAR",
                       "CALENDARAUTO"}
 
@@ -1115,6 +1143,28 @@ def _add(d: dt.date, k: int, unit: str) -> dt.date:
     y += d.year
     m = m0 + 1
     return dt.date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
+
+
+def _month_day(y: int, m: int, d: int) -> dt.date:
+    return dt.date(y, m, min(d, calendar.monthrange(y, m)[1]))
+
+
+def _period_start(d: dt.date, unit: str) -> dt.date:
+    if unit == "DAY":
+        return d
+    month = 1 if unit == "YEAR" else 3 * ((d.month - 1) // 3) + 1 if unit == "QUARTER" else d.month
+    return dt.date(d.year, month, 1)
+
+
+def _year_end(n: Node) -> tuple[int, int]:
+    """The year_end_date argument of DATESYTD / TOTALYTD: "12-31", "6/30", "31/12", "2025-06-30"."""
+    nums = [int(x) for x in re.findall(r"\d+", str(n.value))] if n.kind == "str" else []
+    nums = [x for x in nums if x <= 31][:2]
+    if len(nums) == 2:
+        m, d = nums if nums[0] <= 12 else nums[::-1]
+        if 1 <= m <= 12 and d >= 1:
+            return m, d
+    raise DaxError('The year end must be a text such as "12-31" or "6-30".')
 
 
 def _shift(dates: list[dt.date], k: int, unit: str, allset: set[dt.date]) -> list[dt.date]:
@@ -1236,23 +1286,39 @@ def binary(op: str, a: Any, b: Any) -> Any:
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
+_DATE_TOKEN_RE = re.compile(r'\\(.)|"([^"]*)"|(d{1,4}|m{1,4}|y+|q+)|([^A-Za-z])', re.IGNORECASE)
+
+
+def _format_date(v: dt.date, fmt: str) -> str:
+    """Custom date formats of FORMAT: d dd ddd dddd, m mm mmm mmmm, yy yyyy, q, plus \\x and "text" literals."""
+    out, pos = [], 0
+    while pos < len(fmt):
+        m = _DATE_TOKEN_RE.match(fmt, pos)
+        if not m:
+            raise DaxError(f'FORMAT pattern {fmt!r} is not supported here (use "mmm", "mmmm", "yyyy", "yyyy-mm", "q"...).')
+        pos = m.end()
+        if m.group(3) is None:
+            out.append(next(g for g in m.groups() if g is not None))
+            continue
+        tok = m.group(3).lower()
+        k = len(tok)
+        if tok[0] == "d":
+            out.append(str(v.day) if k == 1 else f"{v.day:02d}" if k == 2 else calendar.day_name[v.weekday()][:3 if k == 3 else None])
+        elif tok[0] == "m":
+            out.append(str(v.month) if k == 1 else f"{v.month:02d}" if k == 2 else calendar.month_name[v.month][:3 if k == 3 else None])
+        elif tok[0] == "y":
+            out.append(f"{v.year % 100:02d}" if k <= 2 else str(v.year))
+        else:
+            out.append(str((v.month - 1) // 3 + 1))
+    return "".join(out)
+
+
 def _format(v: Any, fmt: str) -> str:
     if v is None:
         return ""
     f = fmt.strip()
     if isinstance(v, dt.date):
-        low = f.lower()
-        if low == "mmmm":
-            return calendar.month_name[v.month]
-        if low == "mmm":
-            return _MONTHS[v.month - 1]
-        if low in ("yyyy",):
-            return str(v.year)
-        if low in ("mm",):
-            return f"{v.month:02d}"
-        if low in ("yyyy-mm", "yyyy-mm-dd", "dd/mm/yyyy"):
-            return v.strftime({"yyyy-mm": "%Y-%m", "yyyy-mm-dd": "%Y-%m-%d", "dd/mm/yyyy": "%d/%m/%Y"}[low])
-        raise DaxError(f"FORMAT pattern {fmt!r} is not supported here (use \"mmm\", \"mmmm\", \"yyyy\", \"yyyy-mm\").")
+        return _format_date(v, f)
     x = _num(v)
     if f in ("0", "#,0", "#,##0"):
         return f"{round(x):,}" if "," in f else str(round(x))
@@ -1297,6 +1363,7 @@ def evaluate_visual(model: Model, code: str, visual: Visual, step_limit: int = 3
         t, c = _parse_col(model, ref)
         base[(t, c)] = frozenset(_py(v) if not isinstance(v, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)
                                  else dt.date.fromisoformat(v) for v in vals)
+    eng.selected = frozenset(base.items())
     group = [_parse_col(model, r) for r in visual.rows]
     combos: list[dict[tuple[str, str], Any]] = [{}]
     by_table: dict[str, list[str]] = {}

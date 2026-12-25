@@ -1,0 +1,51 @@
+slug: excel-919-shipping-price
+title: Volumetric Weight and Shipping Price
+title_vi: Khối lượng quy đổi và giá cước
+type: excel
+difficulty: easy
+tags:
+- logistics
+- pricing
+- roundup
+timeout_s: 10
+tables:
+  parcels:
+    parcel: TEXT
+    weight_kg: NUMERIC(8,2)
+    length_cm: INTEGER
+    width_cm: INTEGER
+    height_cm: INTEGER
+  settings:
+    divisor: INTEGER
+    base_kg: INTEGER
+    base_price: INTEGER
+    extra_per_kg: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - MAX
+  - ROUNDUP
+  target_cells:
+  - A1:D10
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - scale_only
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - rounds_nearest
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - extra_from_zero

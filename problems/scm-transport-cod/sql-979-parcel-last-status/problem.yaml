@@ -1,0 +1,39 @@
+slug: sql-979-parcel-last-status
+title: Retry or Return?
+title_vi: Giao lại hay trả về?
+type: sql
+difficulty: medium
+tags:
+- logistics
+- last-mile
+- distinct-on
+dialect: postgres
+timeout_s: 5
+tables:
+  attempts:
+    attempt_id: INTEGER
+    parcel_id: INTEGER
+    hub: TEXT
+    attempt_no: INTEGER
+    outcome: TEXT
+    fail_reason: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

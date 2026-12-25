@@ -1,0 +1,80 @@
+# problems/ecm-assortment-inventory/quizzes/ecm-assortment-inventory-quiz-1.yaml
+slug: ecm-assortment-inventory-quiz-1
+title: 'Quick check: ABC and stock metrics'
+title_vi: 'Kiểm tra nhanh: ABC và chỉ số tồn kho'
+questions:
+- prompt: In an ABC analysis, what is class A?
+  prompt_vi: Trong phân tích ABC, nhóm A là gì?
+  options:
+  - The newest products
+  - The products with the most stock in the warehouse
+  - The cheapest products
+  - The few products that bring most of the revenue
+  options_vi:
+  - Sản phẩm mới nhất
+  - Những sản phẩm đang tồn nhiều nhất trong kho
+  - Sản phẩm rẻ nhất
+  - Số ít sản phẩm mang lại phần lớn doanh thu
+  answer: 3
+  explanation: Class A covers about 80% of revenue with a small share of the products.
+  explanation_vi: Nhóm A chiếm khoảng 80% doanh thu với một phần nhỏ số sản phẩm.
+- prompt: Opening stock 100, received 300, sold 240. What is the sell-through?
+  prompt_vi: Tồn đầu 100, nhập 300, bán 240. Sell-through là bao nhiêu?
+  options:
+  - 240%
+  - 40%
+  - 60%
+  - 80%
+  options_vi:
+  - 240%
+  - 40%
+  - 60%
+  - 80%
+  answer: 2
+  explanation: 240 / (100 + 300) = 60%.
+  explanation_vi: 240 / (100 + 300) = 60%.
+- prompt: A product was out of stock for 10 of the last 30 days. How do you estimate its daily demand?
+  prompt_vi: Một sản phẩm hết hàng 10 trong 30 ngày qua. Ước lượng nhu cầu ngày thế nào?
+  options:
+  - Zero, because it was missing
+  - Sales / 20 days in stock
+  - Sales / 30 days
+  - Sales / 10 days
+  options_vi:
+  - Bằng 0 vì đã hết hàng
+  - Số bán / 20 ngày có hàng
+  - Số bán / 30 ngày
+  - Số bán / 10 ngày
+  answer: 1
+  explanation: On days without stock, sales are 0 but demand is not.
+  explanation_vi: Ngày hết hàng thì doanh số bằng 0, nhưng nhu cầu thì không.
+- prompt: You want to list products with no sale at all. Where does the query start?
+  prompt_vi: Bạn muốn liệt kê sản phẩm không bán được cái nào. Query bắt đầu từ đâu?
+  options:
+  - From inventory, with a LEFT JOIN to sales
+  - From sales, with an INNER JOIN to inventory
+  - From sales, grouped by product
+  - From the refunds table
+  options_vi:
+  - Từ bảng tồn kho, LEFT JOIN sang bán hàng
+  - Từ bảng bán hàng, INNER JOIN sang tồn kho
+  - Từ bảng bán hàng, nhóm theo sản phẩm
+  - Từ bảng hoàn tiền
+  answer: 0
+  explanation: A product without sales has no row in the sales table.
+  explanation_vi: Sản phẩm không bán được thì không có dòng nào trong bảng bán hàng.
+- prompt: Which situation calls for a markdown?
+  prompt_vi: Tình huống nào cần giảm giá xả hàng?
+  options:
+  - High sell-through and very few weeks of cover
+  - High sell-through and good cover
+  - A product that is out of stock
+  - Low sell-through and many weeks of cover
+  options_vi:
+  - Sell-through cao và chỉ còn tồn đủ bán vài ngày
+  - Sell-through cao và tồn hợp lý
+  - Sản phẩm đã hết hàng
+  - Sell-through thấp và tồn đủ bán rất nhiều tuần
+  answer: 3
+  explanation: It sells slowly and there is far too much of it.
+  explanation_vi: Bán chậm mà tồn lại quá nhiều.

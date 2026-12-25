@@ -1,0 +1,80 @@
+# problems/hlc-patient-access/quizzes/hlc-patient-access-quiz-1.yaml
+slug: hlc-patient-access-quiz-1
+title: 'Quick check: appointments and waiting'
+title_vi: 'Kiểm tra nhanh: lịch hẹn và chờ đợi'
+questions:
+- prompt: 50 appointments, 10 cancelled in time, 32 patients came. What is the no-show rate?
+  prompt_vi: 50 lịch hẹn, 10 lịch hủy đúng hạn, 32 bệnh nhân đến. No-show rate là bao nhiêu?
+  options:
+  - 25%
+  - 20%
+  - 16%
+  - 36%
+  options_vi:
+  - 25%
+  - 20%
+  - 16%
+  - 36%
+  answer: 1
+  explanation: 40 were expected and 8 did not come. Dividing by 50 gives 16% and hides part of the problem.
+  explanation_vi: 40 người được chờ đón, 8 người không đến. Chia cho 50 ra 16% và che bớt vấn đề.
+- prompt: A cancel link in the reminder raises the number of cancellations. Why can that be good?
+  prompt_vi: Liên kết hủy trong tin nhắc làm số lịch hủy tăng. Vì sao điều đó có thể là tốt?
+  options:
+  - The slot can be given to someone else
+  - Fewer patients need a doctor at all
+  - The waiting room can be made smaller
+  - The hospital saves on messages
+  options_vi:
+  - Khung giờ có thể dành cho người khác
+  - Ít bệnh nhân cần bác sĩ hơn
+  - Phòng chờ có thể thu nhỏ lại
+  - Bệnh viện tiết kiệm tiền nhắn tin
+  answer: 0
+  explanation: A cancelled slot can be filled. A missed one is lost.
+  explanation_vi: Khung giờ được hủy có thể xếp lại. Khung giờ bị vắng thì mất luôn.
+- prompt: A clinic has 30 slots and a no-show rate of 25%. How many bookings fit on average?
+  prompt_vi: Phòng khám có 30 khung giờ, no-show rate 25%. Trung bình nên nhận bao nhiêu lịch?
+  options:
+  - '37'
+  - '38'
+  - '30'
+  - '40'
+  options_vi:
+  - '37'
+  - '38'
+  - '30'
+  - '40'
+  answer: 3
+  explanation: 30 / 0.75 = 40. Adding 25% gives 37.5, and only 28 of them would come.
+  explanation_vi: 30 / 0,75 = 40. Cộng thêm 25% ra 37,5, và chỉ khoảng 28 người trong số đó sẽ đến.
+- prompt: The median wait is 15 minutes and the 90th percentile is 90. What does the 90 mean?
+  prompt_vi: Trung vị thời gian chờ là 15 phút, phân vị 90 là 90 phút. Con số 90 nghĩa là gì?
+  options:
+  - The longest wait of the day is 90
+  - The average wait is 90 minutes
+  - One patient in ten waits longer than 90
+  - Most of the patients wait 90 minutes
+  options_vi:
+  - Lần chờ lâu nhất trong ngày là 90 phút
+  - Trung bình chờ 90 phút
+  - Cứ mười người có một người chờ hơn 90 phút
+  - Phần lớn bệnh nhân chờ 90 phút
+  answer: 2
+  explanation: 90% of the patients wait 90 minutes or less, the other 10% wait longer.
+  explanation_vi: 90% bệnh nhân chờ từ 90 phút trở xuống, 10% còn lại chờ lâu hơn.
+- prompt: Patients who leave before seeing a doctor have no waiting time. What happens to the average?
+  prompt_vi: Bệnh nhân bỏ về trước khi gặp bác sĩ không có thời gian chờ. Trung bình bị ảnh hưởng thế nào?
+  options:
+  - It is not affected by this
+  - It looks better than reality
+  - It becomes much too high
+  - It cannot be calculated at all
+  options_vi:
+  - Không bị ảnh hưởng gì
+  - Trông đẹp hơn thực tế
+  - Trở nên quá cao
+  - Không thể tính được
+  answer: 1
+  explanation: Those who waited too long drop out of the calculation. Report their number separately.
+  explanation_vi: Những người chờ quá lâu bị loại khỏi phép tính. Hãy báo cáo riêng số người này.

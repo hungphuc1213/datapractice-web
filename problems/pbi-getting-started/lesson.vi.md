@@ -1,90 +1,99 @@
-# Làm quen Power BI
+# Quy trình BI & semantic model
 
-Power BI là công cụ BI (Business Intelligence) phổ biến nhất ở các doanh nghiệp hiện nay. Với Power BI, một Data Analyst đi được trọn quy trình: lấy dữ liệu từ nhiều nguồn, làm sạch, nối các bảng thành một mô hình, viết công thức tính KPI rồi trình bày thành dashboard mà người khác tự lọc, tự xem được. Chủ đề này giúp bạn cài đặt công cụ, làm quen giao diện và nắm quy trình 5 bước mà cả khóa sẽ đi theo.
+Cuộc họp doanh thu tháng 12 của UrbanCart bế tắc chỉ vì một con số. Với cùng hai năm 2024-2025, Sales báo 3,24 tỷ đồng còn Finance báo 2,93 tỷ. Không bên nào tính sai. Sales cộng mọi đơn, Finance chỉ cộng đơn đã hoàn tất, và khoảng lệch 306 triệu đến từ chỗ hai phòng ban hiểu chữ "doanh thu" khác nhau.
 
-Trong khóa, bạn làm việc với **UrbanCart**, một sàn thương mại điện tử hư cấu bán đồ điện tử, gia dụng, thời trang, làm đẹp và thể thao trong hai năm 2024-2025. Mọi số liệu đều được tạo ra cho khóa học.
+![Cùng một dữ liệu, hai định nghĩa: mọi đơn và đơn hoàn tất](/pbi/visual-119.webp)
 
-## Bài 0. Học Power BI ngay trên trình duyệt
+Khóa học này đi trọn một dự án BI để giải quyết đúng vấn đề đó. Ở bài đầu tiên, bạn sẽ làm quen với các lớp của một giải pháp BI, hiểu semantic model dùng để làm gì, và học cách chốt định nghĩa metric trước khi vẽ bất kỳ biểu đồ nào.
 
-Khóa học này **không cần cài Power BI Desktop**: mọi bài thực hành làm ngay trên web, dùng Windows, MacBook hay máy tính bảng đều được.
+## Bốn lớp của một giải pháp BI
 
-| Phần | Trong Power BI Desktop | Trên web của khóa |
+| Lớp | Câu hỏi cần trả lời | Trong Power BI | Sản phẩm bàn giao |
+|---|---|---|---|
+| Ingestion & preparation | Dữ liệu lấy từ đâu, có tin được không? | Power Query | Query đã chuẩn hóa |
+| Semantic model | Các thực thể liên hệ ra sao, metric định nghĩa thế nào? | Model view, DAX | Star schema và bộ measure |
+| Presentation | Người đọc cần ra quyết định gì? | Report view | Trang báo cáo |
+| Distribution | Ai được xem, dữ liệu mới đến mức nào? | Power BI Service | App, phân quyền, lịch refresh |
+
+Khi gặp một con số sai, bạn lần ngược qua các lớp này. Sửa đúng ở lớp phát sinh lỗi thì mọi báo cáo phía sau đều đúng theo. Sửa trên biểu đồ thì chỉ đúng được một chỗ.
+
+Ví dụ báo cáo hiện hai cột cho cùng một thành phố, một cột tên "Ha Noi", một cột tên "ha noi". Biểu đồ chỉ vẽ những gì nó nhận được, còn measure thì cộng đúng, nên lỗi không nằm ở hai lớp đó. Lần tới lớp chuẩn bị dữ liệu, bạn thấy cột thành phố chưa được chuẩn hóa. Thêm một bước trong Power Query là mọi báo cáo đều đúng. Còn nếu bạn chỉ ẩn bớt một cột trên biểu đồ, hình nhìn gọn hơn nhưng doanh thu lại bị thiếu.
+
+## Semantic model là gì?
+
+**Semantic model** là lớp trung gian chứa các bảng, relationship và measure. Bản thân report không giữ dữ liệu, nó chỉ gửi truy vấn tới model.
+
+![Semantic model của UrbanCart: fact_orders ở giữa, bốn dimension xung quanh](/pbi/model.webp)
+
+Cách tổ chức này có lợi rõ nhất khi số báo cáo tăng lên. Một measure `Revenue` dùng được cho nhiều trang và nhiều báo cáo. Khi Finance đổi định nghĩa, bạn sửa một công thức thay vì dò từng biểu đồ. Đồng nghiệp tự làm báo cáo mới cũng ra cùng con số với bạn.
+
+## Làm quen với Power BI Desktop
+
+![Power BI Desktop với năm khu vực được đánh số](/pbi/report-numbered.webp)
+
+| Số | Khu vực | Dùng khi |
 |---|---|---|
-| Power Query (chủ đề 2) | Ribbon Home / Transform / Add Column, danh sách Applied Steps | **Trình xây query**: thêm từng bước (Source, Trim, Replace Values, Merge...), giống hệt tên trong Power BI |
-| DAX (chủ đề 3-6) | Thanh công thức New measure / New column | **Editor DAX**: viết `Tên measure = công thức`, hệ thống dựng visual và chấm |
-| Dữ liệu | File Excel / CSV | Tab **Data** của mỗi bài: xem trước các bảng UrbanCart |
+| 1 | Thanh chuyển view | Chuyển giữa Report, Table, Model và DAX query view |
+| 2 | Các pane bên phải | Mở pane Data, Build, Format |
+| 3 | Pane Build | Chọn loại visual, gán trường vào trục và giá trị |
+| 4 | Pane Filters | Lọc theo visual, theo trang hoặc toàn báo cáo |
+| 5 | Nhóm Insert | Thêm visual, text box |
 
-Mỗi bài có hai nút:
+Trên tab Home có bốn lệnh bạn sẽ dùng trong mọi dự án. **Get data** thêm một nguồn mới. **Transform data** mở Power Query Editor để chuẩn hóa dữ liệu. **Refresh** đọc lại nguồn, chạy lại toàn bộ các bước trong Power Query rồi cập nhật model. **Publish** đưa semantic model và báo cáo lên Power BI Service.
 
-- **Chạy thử**: chạy bài của bạn trên dữ liệu của Test 1 và hiện bảng kết quả (bảng sau các bước Power Query, hoặc visual tính từ measure DAX của bạn).
-- **Nộp bài**: chấm trên Test 1 và trên một bộ dữ liệu UrbanCart **ẩn** (khác số liệu, cùng cấu trúc). Vì vậy công thức phải đúng thật, gõ sẵn con số sẽ không qua.
+![Menu Get data với các connector thường dùng](/pbi/get-data.webp)
 
-Kỹ năng học ở đây dùng nguyên vẹn khi bạn mở Power BI Desktop ở công ty: tên các bước Power Query và cú pháp DAX giống hệt.
+Khi bấm Get data, bạn chọn connector theo định dạng của nguồn. File `.csv` dùng *Text/CSV*, file `.xlsx` dùng *Excel workbook*, còn dữ liệu nằm trong database thì dùng connector của chính database đó, ví dụ *SQL Server*.
 
-> **[Ảnh cần chụp]** Một bài DAX trên web: đề bài bên trái, editor DAX và kết quả Chạy thử bên phải.
+## Chọn storage mode
 
-## Bài 1. Power BI là gì
+**Storage mode** quyết định dữ liệu được nạp vào model hay vẫn nằm ở nguồn. Với file CSV và Excel, Power BI luôn nạp dữ liệu vào model. Với database như SQL Server, bạn được chọn khi kết nối. Có ba mode thường gặp:
 
-**BI (Business Intelligence)** là quá trình biến dữ liệu thô thành thông tin giúp ra quyết định. Excel cũng làm được báo cáo, nhưng Power BI khác ở bốn điểm:
+| Mode | Cách hoạt động | Phù hợp | Đánh đổi |
+|---|---|---|---|
+| Import | Nén dữ liệu vào bộ nhớ (engine VertiPaq) | Đa số báo cáo quản trị | Dữ liệu mới bằng lần refresh gần nhất |
+| DirectQuery | Gửi truy vấn về nguồn mỗi lần tương tác | Dữ liệu rất lớn hoặc cần gần thời gian thực | Tốc độ phụ thuộc nguồn, một số tính năng bị giới hạn |
+| Composite | Kết hợp hai mode trên | Fact lớn đi cùng dimension nhỏ | Model phức tạp hơn |
 
-| | Excel | Power BI |
+UrbanCart có vài nghìn đơn mỗi năm và chỉ xem báo cáo vào buổi sáng, nên Import là lựa chọn hợp lý. Bạn nên bắt đầu với Import trong đa số dự án và chỉ đổi khi có lý do rõ ràng.
+
+## Chốt định nghĩa metric trước khi vẽ biểu đồ
+
+Trước khi mở Power BI, bạn nên ngồi với các bên liên quan để thống nhất định nghĩa. Với UrbanCart, phần cốt lõi gồm bốn metric:
+
+| Metric | Định nghĩa | Phạm vi |
 |---|---|---|
-| Dung lượng | Khoảng 1 triệu dòng mỗi sheet, chậm dần khi file lớn | Hàng chục triệu dòng nhờ engine nén dữ liệu (VertiPaq) |
-| Nhiều bảng | VLOOKUP / XLOOKUP từng cột sang | Nối bảng bằng **relationship**, không cần chép cột |
-| Cập nhật | Dán dữ liệu mới, sửa lại công thức | Bấm **Refresh**: Power Query chạy lại mọi bước làm sạch |
-| Chia sẻ | Gửi file qua lại | Publish một bản, người xem tự lọc trên web hoặc điện thoại |
+| Total Revenue | Tổng `sales_amount` | Mọi trạng thái đơn |
+| Revenue | Tổng `sales_amount` | Chỉ đơn Completed |
+| AOV | Revenue / số đơn | Tử số và mẫu số cùng tập đơn |
+| Cancellation Rate | Đơn Cancelled / mọi đơn | Theo ngày đặt hàng |
 
-Hệ sinh thái Power BI gồm ba phần:
+Cột "Phạm vi" nhìn đơn giản nhưng ngăn được rất nhiều tranh cãi. Giả sử trong 100 đơn có 80 đơn hoàn tất, 12 đơn hủy và 8 đơn trả lại. Lấy đơn hủy chia cho đơn hoàn tất, tỷ lệ là 12 / 80 = 15%. Lấy đơn hủy chia cho mọi đơn, tỷ lệ là 12 / 100 = 12%. Cả hai đều được gọi là "tỷ lệ hủy", nên phải ghi rõ đang dùng cách nào.
 
-- **Power BI Desktop**: ứng dụng miễn phí trên Windows để xây report (làm sạch, mô hình, DAX, visual). Các bài trong khóa mô phỏng phần này ngay trên web.
-- **Power BI Service** (app.powerbi.com): nơi publish, chia sẻ và lên lịch refresh report. Cần **email công ty hoặc trường học**: Gmail, Outlook.com không đăng ký được.
-- **Power BI Mobile**: app xem report trên điện thoại.
+## Cách làm bài trong khóa này
 
-DA dùng Power BI để làm dashboard theo dõi KPI (doanh thu, đơn hàng, tỷ lệ chuyển đổi), báo cáo định kỳ tự cập nhật, và để trả lời nhanh các câu hỏi ad-hoc bằng cách lọc, drill down trên dashboard.
+Sau mỗi bài đọc có hai quiz. Mỗi câu đi kèm một hình chụp Power BI, bạn quan sát hình rồi chọn một đáp án trong A, B, C, D và xem giải thích ngay sau khi nộp.
 
-## Bài 2. Giao diện
+Phần thực hành có hai dạng. Với bài Power Query, bạn chọn từng bước biến đổi trong danh sách và điền thiết lập, tên các bước giống trong *Applied steps*. Với bài DAX, bạn viết measure trong trình soạn thảo và hệ thống tính visual được mô tả trong đề. Bấm **Chạy thử** để so kết quả với hình trong đề, khi khớp thì bấm **Nộp bài**. Bạn không cần cài Power BI Desktop.
 
-Thanh bên trái có ba view chính:
+Hệ thống chấm theo kết quả nên bạn được tự do chọn cách viết. Bài nộp còn được chạy trên một bộ dữ liệu khác mà bạn không thấy, vì vậy nếu gõ cứng một con số thì sẽ không qua.
 
-| View | Dùng để |
-|---|---|
-| **Report view** | Kéo thả visual, thiết kế trang báo cáo |
-| **Table view** (trước đây là Data view) | Xem dữ liệu từng bảng, đọc số dòng, tạo calculated column |
-| **Model view** | Xem các bảng và relationship giữa chúng |
+> [!TRY]
+>
+> Mỗi tình huống sau nên sửa ở lớp nào?
+>
+> 1. Doanh thu tính cả đơn hủy dù Finance đã loại ra.
+> 2. Buổi trưa báo cáo vẫn hiện dữ liệu hôm qua.
+> 3. CEO không tìm thấy KPI chính.
+> 4. Có 30 đơn xuất hiện hai lần.
 
-Bên phải Report view có ba pane:
+> [!ANSWER]
+>
+> 1. Semantic model, vì cần sửa định nghĩa trong measure.
+> 2. Distribution, cụ thể là lịch refresh.
+> 3. Presentation, tức là bố cục trang.
+> 4. Preparation, bằng cách khử trùng lặp trong Power Query.
 
-- **Data** (trước đây là Fields): danh sách bảng, cột và measure. Biểu tượng Σ là cột số, biểu tượng máy tính bỏ túi là measure.
-- **Visualizations**: chọn loại biểu đồ, kéo cột vào các ô (X-axis, Y-axis, Legend, Values...) và định dạng visual (biểu tượng cọ vẽ).
-- **Filters**: bộ lọc cho một visual, một trang hoặc cả report.
+## Tóm lại
 
-Ngoài ra, **Power Query Editor** là một cửa sổ riêng (Home → **Transform data**), nơi làm sạch dữ liệu trước khi nạp vào mô hình.
-
-> **[Ảnh cần chụp]** Giao diện Report view, đánh số 1-5: ba view bên trái, pane Data, pane Visualizations, pane Filters, ribbon.
-
-## Bài 3. Quy trình 5 bước
-
-Mọi report Power BI đều đi qua 5 bước, và cả khóa học cũng đi theo thứ tự này:
-
-1. **Get data**: kết nối nguồn dữ liệu (Excel, CSV, database...). → Chủ đề 2.
-2. **Transform**: làm sạch và định hình dữ liệu trong Power Query. → Chủ đề 2.
-3. **Model**: nối bảng bằng relationship, tạo bảng Date. → Chủ đề 3.
-4. **Calculate & Visualize**: viết measure DAX, dựng visual. → Chủ đề 4, 5.
-5. **Share**: lưu, xuất và chia sẻ report. → Chủ đề 6.
-
-### Ví dụ: 5 bước trên dữ liệu UrbanCart
-
-1. **Get data**: bảng `orders_raw` được xuất từ hệ thống bán hàng.
-2. **Transform**: xóa đơn trùng, chuẩn hóa cột `status` (`completed`, ` Completed ` → `Completed`).
-3. **Model**: nối `fact_orders` với `dim_customer`, `dim_product`, `dim_channel`, `dim_date`.
-4. **Calculate & Visualize**: measure `Revenue` = tổng doanh số đơn Completed, hiện theo tháng và theo category.
-5. **Share**: trang Sales Overview gửi cho CEO, CEO tự bấm slicer để lọc.
-
-Khi bạn bấm vào cột năm 2025 trên một biểu đồ, các visual khác cùng trang tự lọc theo năm đó. Đây là **cross-filter**, sức mạnh lớn nhất của dashboard tương tác.
-
-## Cách làm bài tập trong khóa
-
-- **Bài Power Query** (chủ đề 2): xây query bằng các bước, kết quả là một bảng. Hệ thống so bảng của bạn với bảng mong đợi (không quan tâm thứ tự dòng).
-- **Bài DAX** (chủ đề 3-6): viết measure / calculated column. Đề bài mô tả một visual (hàng, slicer, giá trị); hệ thống dựng visual đó bằng measure của bạn và so với đáp án.
-
-Nếu chưa đúng, kết quả cho biết sai ở đâu: thiếu cột, thừa / thiếu dòng hay sai giá trị ở cột nào, kèm gợi ý về lỗi hay gặp.
+Số liệu lệch nhau thường bắt nguồn từ định nghĩa, nên hãy thống nhất định nghĩa trước. Khi có lỗi, lần ngược qua từng lớp để sửa đúng chỗ. Logic dùng chung nằm ở semantic model, còn report chỉ làm nhiệm vụ trình bày.

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "department",
+    "B1": "end_headcount",
+    "C1": "annual_turnover",
+    "D1": "annual_voluntary",
+    "E1": "status"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "D": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

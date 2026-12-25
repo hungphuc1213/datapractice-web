@@ -33,6 +33,12 @@ export function QuestionTab({
   const tables = Object.keys(problem.tables_schema ?? {});
   return (
     <div className="space-y-8 pb-10">
+      {problem.topic.course === "ai" && (
+        <section className="rounded-xl border border-brand-200 bg-brand-50/60 p-4 text-sm text-stone-700">
+          <Markdown>{t("q.aiHow")}</Markdown>
+        </section>
+      )}
+
       <Markdown>{stripHeader(problem.statement_md)}</Markdown>
 
       <TheoryLink problem={problem} />

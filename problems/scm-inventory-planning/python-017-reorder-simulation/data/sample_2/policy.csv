@@ -1,0 +1,5 @@
+sku,opening_stock,reorder_point,order_quantity,lead_time_days
+Coffee,84,14,84,2
+Rice,54,27,54,2
+Soap,40,9,72,2
+Tea,30,18,54,3

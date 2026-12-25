@@ -1,0 +1,47 @@
+slug: excel-939-who-pays-the-bill
+title: Who Pays the Hospital Bill?
+title_vi: Ai trả hóa đơn viện phí?
+type: excel
+difficulty: medium
+tags:
+- healthcare
+- claims
+- lookup
+timeout_s: 10
+tables:
+  bills:
+    bill: TEXT
+    insurer: TEXT
+    charge: INTEGER
+    tariff: INTEGER
+    cost: INTEGER
+  insurers:
+    insurer: TEXT
+    coverage: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - tariff_for_all
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - charge_paid
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - margin_on_charge

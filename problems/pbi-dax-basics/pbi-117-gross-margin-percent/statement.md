@@ -1,19 +1,22 @@
-# Gross Margin %
+# Analyse Gross Margin by Category
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-`cost_amount` holds the purchase cost of each order. Finance wants the gross margin as a share of revenue, by category.
+Finance compares the profitability of product categories. `cost_amount` holds the purchase cost of each order.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-117.webp)
 
 ## Requirements
 
-- Define `Total Revenue` and `Total Cost = SUM ( fact_orders[cost_amount] )`.
-- Define `Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )` (a fraction: 0.28 = 28%).
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Total Cost`: sum of `cost_amount`.
+- `Margin %`: gross margin as a share of **revenue**, as a fraction (0.28 means 28%).
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_product[category]` |
 | Values (measures to define) | `Margin %` |

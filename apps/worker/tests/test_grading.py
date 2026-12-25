@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import uuid
+from collections import Counter
 from typing import Any
 
 import pytest
@@ -114,7 +115,8 @@ def test_claim_is_idempotent(deps: Any, connect: Any, submit: Any, sandbox: Any)
 def test_system_error_is_retried_once(deps: Any, connect: Any, submit: Any, sandbox: Any) -> None:
     sid = submit("SE_ONCE")
     assert grade_submission(deps, sid) == "AC"
-    assert sandbox.calls == ["visible", "visible", "hidden_1", "hidden_1", "hidden_2", "hidden_2"]
+    # The tests of one submission run side by side, so only the number of runs is fixed, not their order.
+    assert Counter(sandbox.calls) == {"visible": 2, "hidden_1": 2, "hidden_2": 2}
 
 
 def test_persistent_system_error_is_not_an_attempt(deps: Any, connect: Any, submit: Any, user_id: uuid.UUID) -> None:
@@ -139,6 +141,17 @@ def test_sandbox_statuses_map_to_verdicts(deps: Any, connect: Any, submit: Any, 
     sid = submit(code)
     assert grade_submission(deps, sid) == verdict
     assert {r["verdict"] for r in results(connect, sid).values()} == {verdict}
+
+
+def test_slow_container_start_is_retried_not_blamed_on_the_learner(deps: Any, submit: Any, sandbox: Any) -> None:
+    assert grade_submission(deps, submit("SLOW_ONCE")) == "AC"
+    assert set(Counter(sandbox.calls).values()) == {2}
+    assert {x.overhead_s for x in sandbox.limits} == {sandbox.limits[0].overhead_s, sandbox.limits[0].overhead_s * 4}
+    sandbox.calls.clear()
+    assert grade_submission(deps, submit("SLOW")) == "SE"  # "please try again", not "your query is too slow"
+    sandbox.calls.clear()
+    assert grade_submission(deps, submit("TLE")) == "TLE"  # the query's own time limit: no second try
+    assert set(Counter(sandbox.calls).values()) == {1}
 
 
 def test_visible_output_is_truncated(deps: Any, connect: Any, submit: Any) -> None:

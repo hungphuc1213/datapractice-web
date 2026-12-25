@@ -1,19 +1,22 @@
-# Average Order Value
+# Compute Average Order Value (AOV)
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-AOV (average order value) is revenue divided by the number of orders. Marketing follows it by year.
+Order volume is rising, but marketing suspects each order is worth less. Average order value settles the question.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-116.webp)
 
 ## Requirements
 
-- Define `Total Revenue` and `Total Orders` (see the previous problems).
-- Define `AOV = DIVIDE ( [Total Revenue], [Total Orders] )`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Total Orders`: number of rows of `fact_orders`.
+- `AOV`: revenue per order, built from the two measures above with a safe division.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]` |
 | Values (measures to define) | `AOV` |

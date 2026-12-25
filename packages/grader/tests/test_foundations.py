@@ -60,9 +60,9 @@ def test_theory_only_topic_rejects_problems(tmp_path: Path) -> None:
 
 
 def test_problem_topic_still_needs_problems(tmp_path: Path) -> None:
-    topic = tmp_path / "sql-demo"
+    topic = tmp_path / "xl-demo"
     topic.mkdir()
-    (topic / "topic.yaml").write_text("slug: sql-demo\ntitle: Demo\norder: 1\n", encoding="utf-8")
+    (topic / "topic.yaml").write_text("slug: xl-demo\ntitle: Demo\norder: 1\ncourse: excel\n", encoding="utf-8")
     assert any("has no problems yet" in e for e in layout_errors(tmp_path))
 
 

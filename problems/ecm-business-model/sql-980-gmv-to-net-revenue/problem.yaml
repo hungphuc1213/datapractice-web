@@ -1,0 +1,42 @@
+slug: sql-980-gmv-to-net-revenue
+title: From GMV to Net Revenue
+title_vi: Từ GMV đến net revenue
+type: sql
+difficulty: medium
+tags:
+- ecommerce
+- gmv
+- net-revenue
+dialect: postgres
+timeout_s: 5
+tables:
+  orders:
+    order_id: INTEGER
+    channel: TEXT
+    status: TEXT
+    gross_amount: INTEGER
+    voucher: INTEGER
+  refunds:
+    refund_id: INTEGER
+    order_id: INTEGER
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

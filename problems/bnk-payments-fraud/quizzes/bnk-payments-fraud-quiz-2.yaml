@@ -1,0 +1,100 @@
+# problems/bnk-payments-fraud/quizzes/bnk-payments-fraud-quiz-2.yaml
+slug: bnk-payments-fraud-quiz-2
+title: 'Case: success rate falls to 83%'
+title_vi: 'Tình huống: success rate giảm còn 83%'
+questions:
+- prompt: How many points did the success rate lose between week 2 and week 3?
+  prompt_vi: Success rate mất bao nhiêu điểm từ tuần 2 sang tuần 3?
+  options:
+  - 8 points
+  - 9 points
+  - 1 point
+  - 17 points
+  options_vi:
+  - 8 điểm
+  - 9 điểm
+  - 1 điểm
+  - 17 điểm
+  answer: 0
+  explanation: 91% − 83% = 8 points.
+  explanation_vi: 91% − 83% = 8 điểm.
+  image: /lessons/bnk-payments-fraud/case-declines.svg
+  image_vi: /lessons/bnk-payments-fraud/case-declines.vi.svg
+  image_alt: Payment attempts, success rate and bank timeouts for three weeks
+  image_alt_vi: Số lần thanh toán, success rate và timeout ngân hàng trong ba tuần
+- prompt: How much of this fall do the bank timeouts explain?
+  prompt_vi: Timeout ngân hàng giải thích bao nhiêu phần của mức giảm này?
+  options:
+  - None of it
+  - 'About one tenth: timeouts are now 10%'
+  - Exactly half
+  - 'All of it: timeouts rose by 8 points'
+  options_vi:
+  - Không phần nào
+  - 'Khoảng một phần mười: timeout giờ là 10%'
+  - Đúng một nửa
+  - 'Toàn bộ: timeout tăng 8 điểm'
+  answer: 3
+  explanation: 'Timeouts went from 2% to 10% of the attempts: the same 8 points.'
+  explanation_vi: 'Timeout tăng từ 2% lên 10% số lần thử: đúng bằng 8 điểm.'
+  image: /lessons/bnk-payments-fraud/case-declines.svg
+  image_vi: /lessons/bnk-payments-fraud/case-declines.vi.svg
+  image_alt: Payment attempts, success rate and bank timeouts for three weeks
+  image_alt_vi: Số lần thanh toán, success rate và timeout ngân hàng trong ba tuần
+- prompt: What is the next useful cut of the data?
+  prompt_vi: Nên tách dữ liệu theo chiều nào tiếp theo?
+  options:
+  - Payments by colour of the button
+  - Attempts by year since the launch
+  - Timeouts by partner bank and by hour
+  - Customers by first name
+  options_vi:
+  - Giao dịch theo màu nút bấm
+  - Lượt thử theo năm kể từ khi ra mắt
+  - Timeout theo ngân hàng đối tác và theo giờ
+  - Khách theo tên
+  answer: 2
+  explanation: Technical failures are usually concentrated on one partner or one moment.
+  explanation_vi: Lỗi kỹ thuật thường tập trung ở một đối tác hoặc một thời điểm.
+  image: /lessons/bnk-payments-fraud/case-declines.svg
+  image_vi: /lessons/bnk-payments-fraud/case-declines.vi.svg
+  image_alt: Payment attempts, success rate and bank timeouts for three weeks
+  image_alt_vi: Số lần thanh toán, success rate và timeout ngân hàng trong ba tuần
+- prompt: About how many successful payments did week 3 have?
+  prompt_vi: Tuần 3 có khoảng bao nhiêu giao dịch thành công?
+  options:
+  - 17,000
+  - 84,000
+  - 101,000
+  - 92,000
+  options_vi:
+  - '17.000'
+  - '84.000'
+  - '101.000'
+  - '92.000'
+  answer: 1
+  explanation: 101,000 × 83% ≈ 83,830.
+  explanation_vi: 101.000 × 83% ≈ 83.830.
+  image: /lessons/bnk-payments-fraud/case-declines.svg
+  image_vi: /lessons/bnk-payments-fraud/case-declines.vi.svg
+  image_alt: Payment attempts, success rate and bank timeouts for three weeks
+  image_alt_vi: Số lần thanh toán, success rate và timeout ngân hàng trong ba tuần
+- prompt: One bank causes all the timeouts. What is the best short-term action?
+  prompt_vi: Một ngân hàng gây ra toàn bộ timeout. Hành động ngắn hạn tốt nhất là gì?
+  options:
+  - Route its payments through a backup and warn customers
+  - Block all payments
+  - Lower the fraud threshold so that more payments pass
+  - Wait for the monthly report
+  options_vi:
+  - Chuyển giao dịch sang đường dự phòng và báo cho khách
+  - Chặn mọi giao dịch
+  - Hạ ngưỡng gian lận để nhiều giao dịch được qua hơn
+  - Chờ báo cáo tháng
+  answer: 0
+  explanation: The problem is technical and local, so the remedy should be too.
+  explanation_vi: Vấn đề mang tính kỹ thuật và cục bộ nên cách xử lý cũng vậy.
+  image: /lessons/bnk-payments-fraud/case-declines.svg
+  image_vi: /lessons/bnk-payments-fraud/case-declines.vi.svg
+  image_alt: Payment attempts, success rate and bank timeouts for three weeks
+  image_alt_vi: Số lần thanh toán, success rate và timeout ngân hàng trong ba tuần

@@ -1,0 +1,41 @@
+slug: sql-813-human-in-the-loop
+title: Route Decisions to the Right Reviewer
+title_vi: 'Phân luồng: khi nào cần người duyệt?'
+type: sql
+difficulty: medium
+tags:
+- ai
+- human-in-the-loop
+- case-when
+dialect: postgres
+timeout_s: 5
+tables:
+  ai_decisions:
+    case_id: INTEGER
+    confidence: NUMERIC
+    amount: INTEGER
+    is_correct: BOOLEAN
+  routing_rules:
+    auto_min: NUMERIC
+    review_min: NUMERIC
+    review_amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

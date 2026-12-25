@@ -1,0 +1,7 @@
+part,per_bike,yield_rate,stock,pack_size
+Frame,1,0.95,12,10
+Wheel,2,0.97,76,20
+Spoke,64,0.98,2880,500
+Bolt,14,0.99,798,200
+Brake pad,4,0.96,12,50
+Saddle,1,0.99,2000,12

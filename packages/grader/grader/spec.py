@@ -330,7 +330,8 @@ class TopicSpec(_StrictModel):
     # "stats" (Statistics) holds python problems (python-9TN, T = topic position) + lessons and quizzes.
     # "git" (Git for Data Analysts, decision 2026-12-01) holds git problems + lessons and quizzes.
     # "pbi" (Power BI Fundamentals, decision 2026-12-16) holds pbi problems + lessons and quizzes.
-    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi"] = "sql"
+    # "ai" (AI for Data Analyst, decision 2026-12-24) holds sql problems + lessons and quizzes.
+    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] = "sql"
     # Vietnamese UI (optional; the English text is shown when missing).
     title_vi: str | None = None
     description_vi: str | None = None

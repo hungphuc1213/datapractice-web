@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "net_interest_income",
+    "B1": "nim",
+    "C1": "asset_yield",
+    "D1": "cost_of_funds"
+  },
+  "editable": [
+    "A2:D2"
+  ],
+  "columns": {
+    "A": {
+      "format": "number",
+      "decimals": 1
+    },
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "D": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

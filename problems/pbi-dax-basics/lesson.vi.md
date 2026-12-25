@@ -1,155 +1,174 @@
-# DAX cơ bản
+# DAX & evaluation context
 
-**DAX** (Data Analysis Expressions) là ngôn ngữ công thức của Power BI. Nhìn qua thì giống công thức Excel (`SUM`, `IF`, `DIVIDE`), nhưng DAX làm việc trên **cột và bảng**, không phải trên ô. Chủ đề này đi từ measure đầu tiên tới `CALCULATE`, `ALL` và time intelligence, đủ để dựng mọi KPI của một dashboard bán hàng. Các bài dùng star schema UrbanCart với bảng `dim_date` (cột `date`, `year`, `quarter`, `month`, `month_name`), xem ở tab Data.
+Năm 2025, số đơn của UrbanCart tăng 27% nhưng giá trị đơn trung bình (AOV) giảm 13%. CEO hỏi AOV của cả hai năm là bao nhiêu. Một analyst lấy trung bình của hai năm và trả lời 1.100.967, trong khi báo cáo ghi 1.091.659. Báo cáo mới là con số đúng, và lý do nằm ở **evaluation context**, khái niệm quan trọng nhất của DAX.
 
-## Bài 13. Calculated column và measure
+![AOV theo năm và dòng tổng](/pbi/visual-116.webp)
 
-| | **Calculated column** | **Measure** |
+Khi nắm được khái niệm này, bạn sẽ giải thích được vì sao mỗi ô trong bảng ra con số như vậy, biết lúc nào dùng measure, lúc nào dùng cột, và biết cách thay đổi phạm vi tính toán bằng `CALCULATE`.
+
+## Measure và calculated column
+
+| | Calculated column | Measure |
 |---|---|---|
-| Tính khi nào | Một lần cho **từng dòng**, lúc refresh | Mỗi lần visual cần, cho **từng ô** của visual |
-| Lưu ở đâu | Lưu trong bảng, tốn dung lượng | Không lưu, chỉ là công thức |
-| Ngữ cảnh | **Row context**: thấy giá trị của dòng hiện tại | **Filter context**: thấy các bộ lọc của ô (năm, vùng, slicer...) |
-| Dùng để | Tạo thuộc tính để lọc / nhóm (phân loại đơn, nhóm tuổi) | Tính số liệu tổng hợp (doanh thu, tỷ lệ, tăng trưởng) |
+| Thời điểm tính | Khi refresh, lưu vào model | Khi visual truy vấn |
+| Ngữ cảnh | Row context | Filter context |
+| Chi phí | Tốn bộ nhớ | Tốn CPU lúc truy vấn |
+| Dùng cho | Slicer, trục, phân nhóm | Mọi con số tổng hợp |
 
-Calculated column (**Table tools → New column**):
+![Calculated column order_size: mỗi dòng có một giá trị](/pbi/dax-column.webp)
+
+Muốn chọn nhanh, bạn tự hỏi mình cần giá trị này để làm gì. Nếu để lọc hoặc nhóm thì tạo cột. Nếu cần một con số thay đổi theo bộ lọc của người xem thì viết measure.
 
 ```dax
-gross_amount = fact_orders[quantity] * fact_orders[unit_price]
+-- Calculated column
+fact_orders[discount_amount] =
+fact_orders[quantity] * fact_orders[unit_price] - fact_orders[sales_amount]
+
+-- Measure
+Units Sold = SUM ( fact_orders[quantity] )
 ```
 
-Measure (**Home → New measure**):
+Khi cột cần phân nhóm theo nhiều ngưỡng, bạn dùng `SWITCH ( TRUE (), … )`. Hàm xét từng điều kiện từ trên xuống và dừng ở điều kiện đúng đầu tiên, giống conditional column trong Power Query:
 
 ```dax
-Total Revenue = SUM ( fact_orders[sales_amount] )
-```
-
-Quy tắc chung: **cần lọc / nhóm theo nó → column; cần tính con số → measure.** Phần lớn công thức trong report là measure.
-
-Tham chiếu cột luôn viết đủ tên bảng `fact_orders[quantity]`; tham chiếu measure chỉ viết tên trong ngoặc vuông `[Total Revenue]`. Nên tạo một bảng trống tên `_Measures` (Home → Enter data) để chứa mọi measure cho gọn.
-
-> **[Ảnh cần chụp]** Thanh công thức khi tạo measure `Total Revenue`, và pane Data với biểu tượng measure.
-
-## Bài 14. Các hàm tổng hợp
-
-| Hàm | Ý nghĩa | Ví dụ UrbanCart |
-|---|---|---|
-| `SUM ( cột )` | Tổng | `Total Revenue = SUM ( fact_orders[sales_amount] )` |
-| `COUNTROWS ( bảng )` | Đếm số dòng | `Total Orders = COUNTROWS ( fact_orders )` |
-| `DISTINCTCOUNT ( cột )` | Đếm giá trị khác nhau | `Customers = DISTINCTCOUNT ( fact_orders[customer_id] )` |
-| `AVERAGE ( cột )` | Trung bình | `Avg Quantity = AVERAGE ( fact_orders[quantity] )` |
-| `MIN` / `MAX` | Nhỏ nhất / lớn nhất | `Last Order Date = MAX ( fact_orders[order_date] )` |
-
-Một measure cho kết quả khác nhau ở mỗi ô vì mỗi ô có filter context riêng: ở dòng `2025` của một table visual, `[Total Revenue]` chỉ cộng các đơn năm 2025.
-
-**Trong Power BI Desktop**, card mặc định hiển thị gọn (12,35bn, 5,85K); muốn đọc đủ con số thì chọn card → Format → Callout value → **Display units = None**.
-
-## Bài 15. DIVIDE, IF và SWITCH
-
-Luôn dùng `DIVIDE` thay vì dấu `/`: khi mẫu số bằng 0 (một tháng không có đơn), `DIVIDE` trả về BLANK thay vì lỗi.
-
-```dax
-AOV = DIVIDE ( [Total Revenue], [Total Orders] )
-Total Cost = SUM ( fact_orders[cost_amount] )
-Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )
-```
-
-Chú ý: **tỷ lệ của các tổng**, không phải trung bình các tỷ lệ. `Margin %` lấy tổng lãi chia tổng doanh thu, nên đơn lớn có trọng số lớn hơn đơn nhỏ.
-
-`IF` cho hai nhánh, `SWITCH ( TRUE (), ... )` cho nhiều nhánh và dễ đọc hơn `IF` lồng nhau:
-
-```dax
-order_size =
+fact_orders[basket_type] =
 SWITCH (
     TRUE (),
-    fact_orders[sales_amount] >= 5000000, "Large",
-    fact_orders[sales_amount] >= 1000000, "Medium",
-    "Small"
+    fact_orders[quantity] >= 5, "Số lượng lớn",
+    fact_orders[quantity] >= 2, "Nhiều sản phẩm",
+    "Một sản phẩm"
 )
 ```
 
-`SWITCH ( TRUE (), ... )` trả về kết quả của **điều kiện đúng đầu tiên**, nên xét ngưỡng cao trước. Cột `order_size` là calculated column (cần dùng để nhóm), không phải measure.
+Nếu đặt điều kiện `>= 2` lên đầu, đơn có 6 sản phẩm sẽ dừng ngay ở đó và nhóm "Số lượng lớn" không có đơn nào.
 
-Định dạng phần trăm: chọn measure → **Measure tools → Format → Percentage**, 2 chữ số thập phân.
+## Các hàm tổng hợp thường dùng
 
-## Bài 16. CALCULATE cơ bản
+| Hàm | Trả về | Ví dụ |
+|---|---|---|
+| `SUM` | Tổng của một cột số | Doanh thu |
+| `AVERAGE` | Trung bình, bỏ qua ô trống | Số sản phẩm mỗi đơn |
+| `COUNTROWS` | Số dòng của bảng | Số đơn, vì mỗi dòng là một đơn |
+| `DISTINCTCOUNT` | Số giá trị khác nhau của cột | Số khách đã mua |
+| `DIVIDE` | Phép chia, để trống khi mẫu số bằng 0 | AOV, tỷ lệ hủy |
 
-`CALCULATE` là hàm quan trọng nhất của DAX: nó **tính một biểu thức trong filter context đã được sửa**.
+`COUNT` cũng đếm nhưng đếm số ô có giá trị. Một khách mua ba đơn sẽ được `COUNT ( fact_orders[customer_id] )` tính ba lần, còn `DISTINCTCOUNT` chỉ tính một lần.
 
-```dax
-Revenue =
-CALCULATE ( [Total Revenue], fact_orders[status] = "Completed" )
-```
+## Mỗi ô nhìn thấy những dòng nào?
 
-Đọc là: "tính `[Total Revenue]`, nhưng thêm bộ lọc `status = Completed`". Bộ lọc này cộng dồn với các bộ lọc đang có của ô (năm, vùng, slicer). Từ bài này, **`[Revenue]` (đơn Completed) là KPI doanh thu chính của khóa**, vì đơn hủy và đơn trả hàng không mang lại tiền.
+DAX có hai loại ngữ cảnh. **Row context** cho biết công thức đang đứng ở dòng nào, có trong calculated column và các hàm duyệt từng dòng như `SUMX`. **Filter context** cho biết công thức đang nhìn thấy những dòng nào, được tạo bởi hàng và cột của visual, slicer và `CALCULATE`.
 
-Có thể đặt nhiều bộ lọc, kể cả trên cột của bảng dimension:
+![Một công thức, mỗi ô một filter context](/pbi/visual-113.webp)
 
-```dax
-App Revenue =
-CALCULATE ( [Revenue], dim_channel[channel_name] = "App" )
+Cùng một measure, ô `App` chỉ thấy đơn của kênh App, còn dòng Total thấy mọi đơn. Dòng Total được tính lại từ đầu trên toàn bộ dữ liệu, nó không cộng các dòng phía trên. Bạn xem ví dụ với số tròn cho dễ:
 
-Cancelled Orders =
-CALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )
+| Năm | Doanh thu | Số đơn | AOV |
+|---|---|---|---|
+| 2024 | 12.000 | 10 | 1.200 |
+| 2025 | 20.000 | 20 | 1.000 |
+| Total | 32.000 | 30 | 1.067 |
 
-Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )
-```
+Trung bình của 1.200 và 1.000 là 1.100. Nhưng dòng Total lấy 32.000 chia 30 đơn và ra 1.067, vì năm 2025 có số đơn gấp đôi nên ảnh hưởng nhiều hơn. Đây chính là chỗ analyst ở đầu bài tính nhầm.
 
-Ở `Cancellation Rate`, mẫu số `[Total Orders]` không có bộ lọc status, nên là **mọi** đơn: đúng định nghĩa tỷ lệ hủy.
+## Con số nào cộng được, con số nào không?
 
-> **[Ảnh cần chụp]** Table visual theo `dim_channel[channel_name]` với ba cột `Total Revenue`, `Revenue`, `Cancellation Rate`.
+| Loại | Ví dụ | Cộng các dòng được không? |
+|---|---|---|
+| Additive | Doanh thu, số đơn | Được |
+| Non-additive | AOV, Margin %, Cancellation Rate | Không, phải tính lại từ tử số và mẫu số |
+| Distinct count | Số khách hàng | Không, một khách có thể mua ở cả hai năm |
 
-## Bài 17. % of total với ALL
+![415 + 460 khách, nhưng tổng chỉ là 511](/pbi/visual-114.webp)
 
-`ALL` **gỡ bộ lọc** khỏi một bảng hoặc một cột. Dùng trong `CALCULATE` để tính mẫu số "tổng của tất cả":
+Trong hình, năm 2024 có 415 khách và năm 2025 có 460 khách, nhưng tổng chỉ là 511 vì nhiều người mua ở cả hai năm. Với các tỷ lệ cũng vậy, bạn phải lấy tổng tử số chia tổng mẫu số, đừng lấy trung bình các tỷ lệ.
 
-```dax
-Revenue % of Total =
-DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )
-```
+## Xây measure theo tầng
 
-Ở dòng Electronics, tử số bị lọc theo Electronics, mẫu số đã gỡ mọi bộ lọc về sản phẩm nên là doanh thu của mọi category. Các bộ lọc khác (năm của slicer, status bên trong `[Revenue]`) **vẫn giữ nguyên**.
-
-`ALL` trên một **cột** chỉ gỡ bộ lọc của cột đó:
-
-```dax
-Region % =
-DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )
-```
-
-Khi lọc năm 2025, mẫu số vẫn là doanh thu 2025. Nếu viết `ALL ( fact_orders )`, bạn gỡ luôn bộ lọc năm (vì bộ lọc năm đi tới `fact_orders` qua relationship), mẫu số thành doanh thu cả hai năm.
-
-**Kiểm tra nhanh:** các dòng của một measure tỷ trọng cộng lại phải bằng 100%. Nếu mọi dòng đều 100%, bạn quên `ALL`.
-
-## Bài 18. Time intelligence nhập môn
-
-Time intelligence cần bảng Date đã **mark as date table** và nối với bảng fact (bài 11). Luôn truyền cột `dim_date[Date]`, không dùng `fact_orders[order_date]`.
+Bạn viết các measure gốc trước, sau đó dùng chúng để tạo KPI:
 
 ```dax
-Revenue YTD = TOTALYTD ( [Revenue], dim_date[Date] )
-
-Revenue LY =
-CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
-
-Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+Units Sold = SUM ( fact_orders[quantity] )
+Total Orders = COUNTROWS ( fact_orders )
+Units per Order = DIVIDE ( [Units Sold], [Total Orders] )
 ```
 
-| Measure | Ở dòng tháng 6/2025 |
+Khi định nghĩa của measure gốc thay đổi, các KPI phía trên tự cập nhật theo. Hàm `DIVIDE` trả về ô trống khi mẫu số bằng 0, nên visual không báo lỗi.
+
+## Thay đổi bộ lọc bằng CALCULATE
+
+`CALCULATE` tính một biểu thức sau khi điều chỉnh lại bộ lọc.
+
+![Measure Cancelled Orders trên thanh công thức](/pbi/dax-measure.webp)
+
+```dax
+Returned Revenue =
+CALCULATE ( SUM ( fact_orders[sales_amount] ), fact_orders[status] = "Returned" )
+```
+
+Nếu bộ lọc bạn thêm nằm ở cột khác với cột của visual, hai bộ lọc cùng có hiệu lực. Nếu nằm trên cùng một cột, bộ lọc trong `CALCULATE` thay thế bộ lọc của ô đó. Bảng dưới xét measure `Returned Revenue` trong một visual có mỗi kênh một dòng:
+
+| Ô | Bộ lọc từ visual | Bộ lọc từ `CALCULATE` | Dòng được tính |
+|---|---|---|---|
+| App | channel = App | status = Returned | Đơn trả lại của App |
+| Total | không có | status = Returned | Mọi đơn trả lại |
+
+Bây giờ bạn đưa `status` lên dòng thay cho `channel`. Các dòng *Completed*, *Cancelled* và *Returned* đều hiện cùng một con số, là doanh thu của đơn trả lại. Lần đầu gặp, nhiều người tưởng Power BI bị lỗi, nhưng đó chính là quy tắc thay thế vừa nói. Khi muốn giữ cả hai bộ lọc, bạn dùng thêm `KEEPFILTERS`.
+
+## Tính tỷ trọng với ALL
+
+Để tính tỷ trọng, mẫu số phải bỏ bộ lọc của dòng nhưng vẫn giữ bộ lọc của trang, ví dụ năm đang chọn.
+
+![Revenue All Regions giữ năm 2025, bỏ bộ lọc region](/pbi/all-regions.webp)
+
+| Biểu thức | Bỏ bộ lọc nào |
 |---|---|
-| `[Revenue]` | Doanh thu tháng 6/2025 |
-| `[Revenue YTD]` | Cộng dồn 1/1/2025 → 30/6/2025 |
-| `[Revenue LY]` | Doanh thu tháng 6/2024 |
-| `[Revenue YoY %]` | (tháng 6/2025 − tháng 6/2024) / tháng 6/2024 |
+| `ALL ( dim_customer[region] )` | Chỉ cột `region` |
+| `ALL ( dim_customer )` | Mọi cột của `dim_customer` |
+| `ALL ( fact_orders )` | Toàn bộ bộ lọc đi tới fact, kể cả năm |
 
-Ở cấp năm, `SAMEPERIODLASTYEAR` lùi cả năm 2025 về 2024, nên `[Revenue YoY %]` ở dòng 2025 là tăng trưởng cả năm. Các dòng năm 2024 để trống vì bảng Date bắt đầu từ 2024.
+Bạn nên chọn phạm vi hẹp nhất vừa đủ dùng. Để kiểm tra, cộng các dòng lại xem có đúng 100% không.
 
-> **[Ảnh cần chụp]** Matrix theo Year → Month với bốn measure ở bảng trên.
+## So sánh theo thời gian
 
-## Làm bài DAX trên web
+| Hàm | Ý nghĩa | Ví dụ ở dòng 03/2025 |
+|---|---|---|
+| `TOTALYTD` | Lũy kế từ đầu năm | 01/01 đến 31/03/2025 |
+| `SAMEPERIODLASTYEAR` | Cùng kỳ năm trước | 03/2024 |
+| `DATEADD ( …, -1, MONTH )` | Dịch theo khoảng tùy chọn | 02/2025 |
 
-1. Đọc mục **Visual được chấm** của đề: hàng (Rows), slicer và các measure cần định nghĩa (Values).
-2. Viết mỗi định nghĩa thành một khối bắt đầu ở đầu dòng: `Tên measure = công thức`, hoặc `bảng[cột] = công thức` cho calculated column. Công thức dài có thể xuống dòng, thụt lề các dòng sau.
-3. Đặt **đúng tên** các measure ở mục Values; bạn có thể thêm measure phụ (ví dụ `Total Revenue` để `Revenue` dùng lại).
-4. **Chạy thử** hiện visual của bạn trên Test 1. **Nộp bài** chấm thêm trên bộ dữ liệu ẩn.
-5. Measure trả về số thô: tỷ lệ là phân số (`0.28` cho 28%), không cần định dạng.
+```dax
+Orders YTD = TOTALYTD ( [Total Orders], dim_date[date] )
+Orders LY = CALCULATE ( [Total Orders], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+```
 
-Comment viết sau `--` hoặc `//`. Tên bảng và tên cột không phân biệt hoa / thường (`dim_date[Date]` = `dim_date[date]`).
+Các hàm này cần cột ngày của bảng Date đã mark, đừng truyền cột ngày trong bảng fact.
+
+![Dòng Total ghi 109,0% vì so hai năm với một năm](/pbi/ly-blank.webp)
+
+Khi đọc kết quả, bạn để ý dòng Total. Dữ liệu bắt đầu từ 2024 nên năm này không có cùng kỳ để so. Dòng Total vì thế lấy doanh thu của hai năm so với riêng năm 2024 và ra 109,0%, một con số không có ý nghĩa. Mức tăng trưởng thật nằm ở dòng 2025, là 9,0%.
+
+Công thức tăng trưởng nên viết là `DIVIDE ( [Total Orders] - [Orders LY], [Orders LY] )`. Cách viết `DIVIDE ( [Total Orders], [Orders LY] ) - 1` cho cùng kết quả khi có số năm trước. Khi không có, `DIVIDE` trả về ô trống, trừ 1 thành -1, và năm đầu tiên hiện mức tăng trưởng -100% dù doanh nghiệp không hề mất đơn nào.
+
+## Viết DAX cho dễ đọc
+
+Khi nhắc tới cột, bạn ghi đủ tên bảng như `fact_orders[status]`. Với measure thì chỉ ghi `[Revenue]`, người đọc nhờ vậy phân biệt được hai loại. Đặt tên measure theo ngôn ngữ của người dùng, xuống dòng theo từng đối số, và luôn thử với một con số đã biết trước khi đưa lên báo cáo.
+
+> [!TRY]
+>
+> Team muốn biết đơn hoàn tất chiếm bao nhiêu phần trong tổng số đơn. Bạn viết một measure sao cho đúng với từng kênh và đúng cả ở dòng tổng.
+
+> [!ANSWER]
+>
+> ```dax
+> Completed Share =
+> DIVIDE (
+>     CALCULATE ( [Total Orders], fact_orders[status] = "Completed" ),
+>     [Total Orders]
+> )
+> ```
+>
+> Cả tử số lẫn mẫu số đều giữ bộ lọc của kênh, riêng tử số có thêm điều kiện về status. Ở dòng tổng, cả hai được tính lại trên mọi kênh. Bạn định dạng kết quả thành phần trăm, không cần nhân 100.
+
+## Tóm lại
+
+Mỗi ô của visual có bộ lọc riêng, kể cả dòng tổng. `CALCULATE` thêm hoặc thay bộ lọc, `ALL` gỡ bộ lọc đi. Tỷ lệ luôn được tính bằng tổng chia tổng, và các phép so sánh theo thời gian cần một bảng Date đầy đủ.

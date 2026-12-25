@@ -1,0 +1,37 @@
+slug: sql-017-holdout-incremental-buyers
+title: How Many Buyers Did the Campaign Really Add?
+title_vi: Chiến dịch thật sự tạo thêm bao nhiêu người mua?
+type: sql
+difficulty: easy
+tags:
+- marketing
+- incrementality
+- holdout
+dialect: postgres
+timeout_s: 5
+tables:
+  campaign_customers:
+    customer_id: INTEGER
+    campaign: TEXT
+    grp: TEXT
+    bought: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,23 @@
+slug: python-037-hidden-short-stops
+title: "Find the Short Stops Nobody Writes Down"
+title_vi: "Tìm những lần dừng ngắn không ai ghi lại"
+type: python
+difficulty: hard
+tags: [sensor-log, diff]
+timeout_s: 10
+tables:
+  unit_log:
+    machine: TEXT
+    finished_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

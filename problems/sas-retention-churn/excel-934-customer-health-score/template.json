@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "account",
+    "B1": "score",
+    "C1": "level",
+    "D1": "lowest_area",
+    "E1": "mrr_at_risk"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "E": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

@@ -1,10 +1,12 @@
-# Product Margin and Price Band
+# Derive Unit Margin and Price Band
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **easy** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **easy** · Type: **Power Query**
 
 ## Context
 
-Merchandising wants, for every product, the margin per unit and a price band to plan promotions.
+Merchandising is planning promotions by price segment. It needs the unit margin of each product and a price band to group them.
+
+![The products table and the Add column tab.](/pbi/pq-add-column.webp)
 
 ## Requirements
 

@@ -1,0 +1,40 @@
+slug: sql-049-length-of-stay
+title: Length of Stay against the Benchmark
+title_vi: Số ngày nằm viện so với mức chuẩn
+type: sql
+difficulty: easy
+tags:
+- healthcare
+- length-of-stay
+- median
+dialect: postgres
+timeout_s: 5
+tables:
+  stays:
+    stay_id: INTEGER
+    procedure: TEXT
+    admitted_on: DATE
+    discharged_on: DATE
+  benchmarks:
+    procedure: TEXT
+    expected_days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

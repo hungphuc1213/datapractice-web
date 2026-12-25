@@ -199,8 +199,10 @@ def _yaml(p: S) -> str:
 def _md_cell(v: Any) -> str:
     import math
 
-    if v is None or (isinstance(v, float) and math.isnan(v)):
+    if v is None or (isinstance(v, float) and math.isnan(v)) or type(v).__name__ in ("NAType", "NaTType"):
         return "NULL"
+    if isinstance(v, bool) or type(v).__name__ in ("bool_", "bool"):
+        return str(v).lower()  # as PostgreSQL and the result table write it
     if isinstance(v, float) and v.is_integer():
         return str(int(v))
     return str(v).replace("|", "\\|")

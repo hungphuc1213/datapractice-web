@@ -1,0 +1,80 @@
+# problems/sas-retention-churn/quizzes/sas-retention-churn-quiz-1.yaml
+slug: sas-retention-churn-quiz-1
+title: 'Quick check: keeping customers'
+title_vi: 'Kiểm tra nhanh: giữ chân khách hàng'
+questions:
+- prompt: Monthly churn is 5%. About how many of 100 customers are left after 12 months?
+  prompt_vi: Churn mỗi tháng là 5%. Sau 12 tháng, trong 100 khách còn lại khoảng bao nhiêu?
+  options:
+  - '40'
+  - '95'
+  - '60'
+  - '54'
+  options_vi:
+  - '40'
+  - '95'
+  - '60'
+  - '54'
+  answer: 3
+  explanation: 0.95 to the power of 12 is 0.54. Subtracting 12 × 5% gives 40, but each month loses 5% of a smaller group.
+  explanation_vi: 0,95 mũ 12 bằng 0,54. Lấy 100% trừ 12 × 5% ra 40, nhưng mỗi tháng mất 5% của một nhóm đã nhỏ hơn.
+- prompt: NRR is 110% and GRR is 80%. What does this tell you?
+  prompt_vi: NRR là 110% và GRR là 80%. Điều này cho biết gì?
+  options:
+  - New customers caused the growth
+  - One of the two must be wrong
+  - Expansion hides a loss of 20%
+  - No customer has left at all
+  options_vi:
+  - Khách mới tạo ra tăng trưởng
+  - Một trong hai số chắc chắn sai
+  - Phần mở rộng che đi mức mất 20%
+  - Không có khách nào rời đi
+  answer: 2
+  explanation: The customers of last year lost 20% of their revenue, and others in the group bought 30 points more.
+  explanation_vi: Nhóm khách năm trước mất 20% doanh thu, còn những khách khác trong nhóm mua thêm 30 điểm phần trăm.
+- prompt: Can GRR be higher than 100%?
+  prompt_vi: GRR có thể vượt 100% không?
+  options:
+  - Only for yearly contracts
+  - No, each customer is capped
+  - Yes, when customers expand
+  - Yes, when many new ones join
+  options_vi:
+  - Chỉ với hợp đồng theo năm
+  - Không, mỗi khách đều có mức trần
+  - Có, khi khách mua thêm
+  - Có, khi có nhiều khách mới
+  answer: 1
+  explanation: In GRR a customer counts at most what they paid one year ago.
+  explanation_vi: Trong GRR, mỗi khách chỉ được tính tối đa bằng mức họ trả một năm trước.
+- prompt: In June you look at the cohort that started in May. What do you write for month 3?
+  prompt_vi: Tháng 6, bạn xem cohort bắt đầu từ tháng 5. Ô tháng thứ 3 ghi gì?
+  options:
+  - Nothing, the cell stays empty
+  - 0%, because nobody has paid
+  - The value of the April cohort
+  - The average of all the cohorts
+  options_vi:
+  - Không ghi gì, để ô trống
+  - 0%, vì chưa ai trả tiền
+  - Giá trị của cohort tháng 4
+  - Trung bình của mọi cohort
+  answer: 0
+  explanation: Month 3 has not happened yet. A 0% would mean that every customer has left.
+  explanation_vi: Tháng thứ 3 chưa diễn ra. Ghi 0% nghĩa là mọi khách đều đã rời đi.
+- prompt: A third of the churned customers left because their card had expired. What helps most?
+  prompt_vi: Một phần ba số khách mất đi là do thẻ hết hạn. Cách nào hiệu quả nhất?
+  options:
+  - Offer a discount to every customer
+  - Build two more features this quarter
+  - Raise the price of the smallest plan
+  - Remind them and try the payment again
+  options_vi:
+  - Giảm giá cho tất cả khách hàng
+  - Làm thêm hai tính năng trong quý
+  - Tăng giá gói nhỏ nhất
+  - Nhắc cập nhật thẻ và thử thu tiền lại
+  answer: 3
+  explanation: This is involuntary churn. These customers did not decide to leave.
+  explanation_vi: Đây là involuntary churn. Những khách này không hề quyết định rời đi.

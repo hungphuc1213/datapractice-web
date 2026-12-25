@@ -11,6 +11,7 @@ import { useI18n } from "@/lib/i18n";
 import { VerdictBadge } from "../Badges";
 import { SubmissionResult } from "../SubmissionResult";
 import { ErrorBox, PageLoading } from "../ui/States";
+import { PbiCode } from "./PbiSolution";
 
 export function SubmissionsTab({
   slug,
@@ -68,9 +69,13 @@ export function SubmissionsTab({
         ) : (
           <p className="text-sm text-stone-500">{t("wssub.grading")}</p>
         )}
-        <pre className="overflow-x-auto rounded-lg border border-stone-200 bg-stone-50 p-3 font-mono text-[12.5px] leading-relaxed">
-          {selected.code}
-        </pre>
+        {problemType === "pbi" ? (
+          <PbiCode code={selected.code} />
+        ) : (
+          <pre className="overflow-x-auto rounded-lg border border-stone-200 bg-stone-50 p-3 font-mono text-[12.5px] leading-relaxed">
+            {selected.code}
+          </pre>
+        )}
       </div>
     );
   }

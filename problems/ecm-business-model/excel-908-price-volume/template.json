@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product",
+    "B1": "revenue_change",
+    "C1": "volume_effect",
+    "D1": "price_effect",
+    "E1": "main_driver"
+  },
+  "editable": [
+    "A2:E7"
+  ]
+}

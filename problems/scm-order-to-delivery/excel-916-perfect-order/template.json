@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "hub",
+    "B1": "perfect_rate",
+    "C1": "perfect_orders",
+    "D1": "weakest_step"
+  },
+  "editable": [
+    "A2:D7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

@@ -1,19 +1,23 @@
-# Tăng trưởng so với cùng kỳ (YoY)
+# Báo cáo tăng trưởng year-over-year
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Báo cáo năm mở đầu bằng một con số: doanh thu đơn hoàn tất tăng bao nhiêu so với năm trước?
+Báo cáo thường niên mở đầu bằng một con số: doanh thu ghi nhận tăng trưởng bao nhiêu?
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-127.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`, `Revenue`, `Revenue LY`.
-- Định nghĩa `Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )`; visual hiện measure theo năm.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `Revenue LY`: `Revenue` của cùng kỳ năm trước.
+- `Revenue YoY %`: mức thay đổi so với năm trước, tính trên **năm trước**, dạng số thập phân (0.09 nghĩa là 9%).
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]` |
 | Giá trị (measure cần định nghĩa) | `Revenue YoY %` |

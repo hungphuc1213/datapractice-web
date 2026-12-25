@@ -1,0 +1,53 @@
+slug: excel-915-risk-based-pricing
+title: Risk-Based Pricing and Affordability
+title_vi: Định giá theo rủi ro và khả năng trả nợ
+type: excel
+difficulty: medium
+tags:
+- lending
+- pricing
+- dti
+timeout_s: 10
+tables:
+  applicants:
+    customer: TEXT
+    income: INTEGER
+    existing_debt: NUMERIC(8,2)
+    new_payment: NUMERIC(8,2)
+    pd: NUMERIC(8,4)
+    lgd: NUMERIC(8,4)
+  settings:
+    cost_of_funds: NUMERIC(8,4)
+    operating_cost: NUMERIC(8,4)
+    profit_margin: NUMERIC(8,4)
+    max_dti: NUMERIC(8,4)
+    rate_cap: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - OR
+  target_cells:
+  - A1:D9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - full_pd
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - new_loan_only
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - ignores_cap

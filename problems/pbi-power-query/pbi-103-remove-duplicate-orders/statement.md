@@ -1,10 +1,12 @@
-# Remove Duplicate Orders
+# Deduplicate the Order Export
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **easy** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **easy** · Type: **Power Query**
 
 ## Context
 
-The export job ran twice on some days, so `orders_raw` repeats a few orders: identical rows on every column.
+Row counts do not reconcile: the export job ran twice on some days, so `orders_raw` contains rows that are identical on every column. Left untreated, they inflate revenue.
+
+![Orders exported twice: the same row appears again.](/pbi/pq-duplicates.webp)
 
 ## Requirements
 

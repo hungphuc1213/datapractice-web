@@ -1,0 +1,25 @@
+slug: python-032-adjusted-pay-gap
+title: "From the Raw to the Adjusted Pay Gap"
+title_vi: "Từ chênh lệch lương thô đến chênh lệch điều chỉnh"
+type: python
+difficulty: hard
+tags: [pay-gap, weighted-average]
+timeout_s: 10
+tables:
+  employees:
+    employee_id: INTEGER
+    level: TEXT
+    gender: TEXT
+    salary: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

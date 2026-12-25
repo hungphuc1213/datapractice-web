@@ -1,20 +1,22 @@
-# Tạo các cột cho bảng Date
+# Mở rộng date dimension
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Data Modeling cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Dimensional Modeling** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Ở bài này `dim_date` chỉ có cột `date` (mỗi ngày của 2024-2025 một dòng, đã mark as date table). Tài chính báo cáo theo năm và quý, nên bảng Date cần thêm các cột đó.
+Finance chốt sổ theo năm và quý, nhưng phiên bản `dim_date` này chỉ có cột `date` (mỗi ngày của 2024-2025 một dòng, đã mark as date table).
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-111.webp)
 
 ## Yêu cầu
 
-- Thêm calculated column `dim_date[year] = YEAR ( dim_date[date] )`.
-- Thêm `dim_date[quarter]` chứa `Q1` ... `Q4` (`"Q" & QUARTER ( dim_date[date] )`).
-- Định nghĩa `Total Revenue` (mọi status): visual hiện measure theo năm và quý.
+- Calculated column `dim_date[year]`: năm của `date`, dạng số.
+- Calculated column `dim_date[quarter]`: text từ `Q1` đến `Q4`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]`, `dim_date[quarter]` |
 | Giá trị (measure cần định nghĩa) | `Total Revenue` |

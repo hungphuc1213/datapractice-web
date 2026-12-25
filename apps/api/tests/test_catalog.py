@@ -55,7 +55,12 @@ def test_problem_detail(client: Any) -> None:
     assert p["topic"] == {"slug": "joins-and-unions", "title": "Joins & Unions", "course": "sql"}
     assert p["prev_slug"] == "sql-001-revenue"
     assert p["next_slug"] == "sql-004-self-join"  # skips the unpublished sql-003
-    assert p["checker_public"] == {"order_matters": False, "check_column_names": True}
+    assert p["checker_public"] == {
+        "order_matters": False,
+        "check_column_names": True,
+        "function": None,  # python function problems only
+        "pbi": None,  # Power BI problems only
+    }
     assert p["tables_schema"] == {"t": {"id": "INTEGER", "name": "TEXT"}}
     assert p["status"] == "attempted"
     assert p["starter"] == "SELECT"
@@ -68,8 +73,9 @@ def test_problem_detail(client: Any) -> None:
     assert vi["test_cases"][1]["checks"] == [{"kind": "trap", "text": "Dùng INNER JOIN"}]
     first = client.get("/api/problems/sql-001-revenue").json()
     assert first["prev_slug"] is None
-    last = client.get("/api/problems/sql-008-subquery").json()
-    assert last["prev_slug"] is None and last["next_slug"] is None  # neighbours stay inside the topic
+    last = client.get("/api/problems/sql-004-self-join").json()
+    assert last["prev_slug"] == "sql-002-anti-join"
+    assert last["next_slug"] is None  # neighbours stay inside the topic (sql-008 is in the next one)
 
 
 def test_unpublished_problem_is_hidden(client: Any) -> None:

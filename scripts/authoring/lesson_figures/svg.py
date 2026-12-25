@@ -26,6 +26,24 @@ SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 
+# Vietnamese versions: build.py sets LANG["code"] = "vi" and every label goes through tr(). Labels without an entry
+# (numbers, table and metric names) stay as they are; MISSING collects them so that build.py --missing can list them.
+LANG = {"code": "en"}
+VI: dict[str, str] = {}
+MISSING: set[str] = set()
+
+
+def tr(s: object) -> str:
+    s = str(s)
+    if LANG["code"] != "vi":
+        return s
+    if s in VI:
+        return VI[s]
+    if any(c.isalpha() for c in s):
+        MISSING.add(s)
+    return s
+
+
 def esc(s: object) -> str:
     return escape(str(s), quote=True)
 
@@ -35,7 +53,7 @@ def text(x, y, s, size=13, fill=INK, anchor="start", weight=400, mono=False, ita
     st = ' font-style="italic"' if italic else ""
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{fam}" font-size="{size}" fill="{fill}" '
-        f'text-anchor="{anchor}" font-weight="{weight}"{st}>{esc(s)}</text>'
+        f'text-anchor="{anchor}" font-weight="{weight}"{st}>{esc(tr(s))}</text>'
     )
 
 
@@ -67,7 +85,8 @@ def arrow(x1, y1, x2, y2, stroke=MUTED, sw=1.6) -> str:
 
 
 def pill(x, y, s, fill=BRAND_SOFT, color=BRAND_DARK, size=12, pad=8, anchor="middle", mono=False) -> str:
-    w = len(str(s)) * size * (0.62 if mono else 0.56) + 2 * pad
+    s = tr(s)
+    w = len(s) * size * (0.62 if mono else 0.56) + 2 * pad
     x0 = x - w / 2 if anchor == "middle" else x
     return rect(x0, y - size - 3, w, size + 10, fill=fill, stroke="none", rx=(size + 10) / 2) + text(
         x0 + w / 2, y + 1, s, size=size, fill=color, anchor="middle", weight=600, mono=mono
@@ -107,6 +126,7 @@ def table(x, y, header, rows, colw, rowh=24, head_fill=BRAND_50, fills=None, mon
 
 
 def svg(w: int, h: int, body: list[str] | str, title: str) -> str:
+    title = tr(title)
     body = "".join(body) if isinstance(body, list) else body
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{esc(title)}">'

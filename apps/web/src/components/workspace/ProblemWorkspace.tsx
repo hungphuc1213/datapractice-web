@@ -40,7 +40,7 @@ import { useGate } from "../AccessGate";
 import { useUser } from "@/lib/useUser";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { DiscussionTab, InsightTab, NotesTab, SolutionTab } from "./OtherTabs";
-import { topicHref } from "@/lib/courses";
+import { NO_TUTOR, topicHref } from "@/lib/courses";
 import { OutputPanel, OutputTabs, type OutputView, type RunState } from "./OutputPanel";
 import { PqBuilder } from "./PqBuilder";
 import { QuestionTab } from "./QuestionTab";
@@ -288,17 +288,19 @@ export function ProblemWorkspace({ initial }: { initial: ProblemDetail }) {
                   </span>
                   <span className="font-semibold text-stone-200">{fileName}</span>
                   <span className="rounded-md bg-white/5 px-2 py-0.5 text-xs text-brand-200">{DIALECT_LABEL[problem.type]}</span>
-                  <button
-                    onClick={() => (user ? setTutorOpen((o) => !o) : openGate("login", window.location.pathname))}
-                    aria-expanded={tutorOpen}
-                    className={clsx(
-                      "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition",
-                      tutorOpen ? "bg-brand-gradient text-white" : "bg-brand-500/20 text-brand-100 ring-1 ring-brand-400/50 hover:bg-brand-500/35 hover:text-white",
-                    )}
-                    title={t("tutor.open")}
-                  >
-                    <Bot className="h-3.5 w-3.5" /> {t("ws.tab.tutor")}
-                  </button>
+                  {!NO_TUTOR.has(problem.topic.course ?? "sql") && (
+                    <button
+                      onClick={() => (user ? setTutorOpen((o) => !o) : openGate("login", window.location.pathname))}
+                      aria-expanded={tutorOpen}
+                      className={clsx(
+                        "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition",
+                        tutorOpen ? "bg-brand-gradient text-white" : "bg-brand-500/20 text-brand-100 ring-1 ring-brand-400/50 hover:bg-brand-500/35 hover:text-white",
+                      )}
+                      title={t("tutor.open")}
+                    >
+                      <Bot className="h-3.5 w-3.5" /> {t("ws.tab.tutor")}
+                    </button>
+                  )}
                   <button
                     onClick={resetCode}
                     className="ml-auto flex items-center gap-1 rounded-md px-2 py-1 text-xs text-stone-400 hover:bg-white/5 hover:text-white"

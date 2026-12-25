@@ -1,10 +1,12 @@
-# Xóa đơn hàng bị trùng
+# Khử trùng lặp dữ liệu đơn hàng
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Job xuất dữ liệu chạy hai lần vào vài ngày, nên `orders_raw` bị lặp một số đơn: các dòng giống hệt nhau ở mọi cột.
+Số dòng không khớp khi đối chiếu: job xuất dữ liệu chạy hai lần vào vài ngày, nên `orders_raw` có các dòng giống hệt nhau ở mọi cột. Nếu không xử lý, doanh thu sẽ bị thổi phồng.
+
+![Đơn bị xuất hai lần: cùng một dòng xuất hiện lại.](/pbi/pq-duplicates.webp)
 
 ## Yêu cầu
 

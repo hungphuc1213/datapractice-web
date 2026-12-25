@@ -1,0 +1,80 @@
+# problems/ai-prompt-engineering/quizzes/ai-prompt-engineering-quiz-1.yaml
+slug: ai-prompt-engineering-quiz-1
+title: Anatomy of a good prompt
+title_vi: Cấu trúc của một prompt tốt
+questions:
+- prompt: “Analyse our sales and tell me what is interesting.” What is the main problem with this prompt?
+  prompt_vi: “Phân tích doanh số và cho biết điều gì thú vị.” Vấn đề chính của prompt này là gì?
+  options:
+  - It uses too many tokens for one request
+  - No goal, data or definition is given
+  - It is too polite
+  - It is not in English
+  options_vi:
+  - Tốn quá nhiều token cho một yêu cầu đơn giản
+  - Không có mục tiêu, dữ liệu hay định nghĩa
+  - Quá lịch sự
+  - Không viết bằng tiếng Anh
+  answer: 1
+  explanation: The model must guess everything, so the answer will be generic. State the decision, the tables and the metric definitions.
+  explanation_vi: Mô hình phải tự đoán mọi thứ nên câu trả lời sẽ chung chung. Hãy nêu quyết định cần hỗ trợ, các bảng và định nghĩa metric.
+- prompt: Which piece of context prevents the most errors in a text-to-SQL prompt?
+  prompt_vi: Thông tin ngữ cảnh nào giúp tránh nhiều lỗi nhất trong prompt text-to-SQL?
+  options:
+  - The grain and keys of each table
+  - The name of your manager
+  - The size of the company
+  - The colour of the dashboard
+  options_vi:
+  - Grain và khóa của từng bảng
+  - Tên quản lý của bạn
+  - Quy mô công ty
+  - Màu của dashboard
+  answer: 0
+  explanation: Grain and keys decide how tables can be joined without multiplying rows.
+  explanation_vi: Grain và khóa quyết định cách join các bảng mà không bị nhân dòng.
+- prompt: You need the answer as a table with fixed column names. What do you add to the prompt?
+  prompt_vi: Bạn cần câu trả lời ở dạng bảng với tên cột cố định. Nên thêm gì vào prompt?
+  options:
+  - The word “please”
+  - A longer introduction about your company
+  - A request to be creative
+  - An output format with the exact columns
+  options_vi:
+  - Từ “làm ơn”
+  - Phần mở đầu dài hơn về công ty của bạn
+  - Yêu cầu hãy sáng tạo
+  - Output format ghi đúng tên các cột
+  answer: 3
+  explanation: An explicit format makes the output easy to check and to reuse.
+  explanation_vi: Quy định rõ định dạng giúp đầu ra dễ kiểm tra và dễ dùng lại.
+- prompt: What does few-shot prompting mean?
+  prompt_vi: Few-shot prompting nghĩa là gì?
+  options:
+  - Keeping the prompt under ten words
+  - Using a few models at once
+  - Adding a few solved examples to the prompt
+  - Sending the prompt a few times and voting on it
+  options_vi:
+  - Giữ prompt dưới mười từ
+  - Dùng vài mô hình cùng lúc
+  - Đưa vài ví dụ đã giải vào prompt
+  - Gửi prompt vài lần rồi chọn câu trả lời lặp lại
+  answer: 2
+  explanation: Examples show the expected pattern better than a long description, especially for labels and formats.
+  explanation_vi: Ví dụ thể hiện khuôn mẫu mong muốn tốt hơn mô tả dài, nhất là khi cần gán nhãn hay theo định dạng.
+- prompt: Which instruction reduces invented answers?
+  prompt_vi: Chỉ dẫn nào giúp giảm câu trả lời bịa đặt?
+  options:
+  - Never mention assumptions
+  - If information is missing, say so and ask
+  - Always give an answer, even when you are unsure
+  - Be as confident as possible
+  options_vi:
+  - Đừng nhắc đến giả định
+  - Nếu thiếu thông tin, hãy nói rõ và hỏi lại
+  - Luôn phải đưa ra câu trả lời, kể cả khi chưa chắc
+  - Hãy trả lời thật tự tin
+  answer: 1
+  explanation: Give the model a permitted way out. Otherwise it fills the gap with something plausible.
+  explanation_vi: Hãy cho mô hình một lối ra hợp lệ. Nếu không, nó sẽ lấp chỗ trống bằng điều nghe có lý.

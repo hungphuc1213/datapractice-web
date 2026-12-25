@@ -1,20 +1,22 @@
-# Same Period Last Year
+# Build a Like-for-Like Baseline
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-To judge each month of 2025, the team compares it with the same month of 2024.
+Sales at UrbanCart are seasonal, so comparing May with April says little. Each month of 2025 needs the same month of 2024 as its baseline.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-126.webp)
 
 ## Requirements
 
-- Define `Total Revenue`, `Revenue`.
-- Define `Revenue LY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )`.
-- The visual: months of 2025 with `Revenue` and `Revenue LY`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `Revenue LY`: `Revenue` of the same period one year earlier.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[month]` |
 | Values (measures to define) | `Revenue`, `Revenue LY` |

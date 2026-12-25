@@ -1,0 +1,39 @@
+slug: sql-802-prompt-version-test
+title: Which Prompt Version Wins?
+title_vi: Phiên bản prompt nào tốt nhất?
+type: sql
+difficulty: medium
+tags:
+- ai
+- prompt-engineering
+- window-function
+dialect: postgres
+timeout_s: 5
+tables:
+  prompt_runs:
+    run_id: INTEGER
+    case_id: INTEGER
+    prompt_version: TEXT
+    run_no: INTEGER
+    is_correct: BOOLEAN
+    total_tokens: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,19 +1,21 @@
-# Gross amount: calculated column
+# Đo gross sales trước chiết khấu
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Team bán hàng muốn biết khuyến mãi tốn bao nhiêu: trước hết cần số tiền của mỗi đơn trước khi giảm giá.
+Sales muốn biết khuyến mãi thực sự tốn bao nhiêu. Bước đầu tiên là gross sales: giá trị từng đơn theo đơn giá, trước mọi chiết khấu.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-112.webp)
 
 ## Yêu cầu
 
-- Thêm calculated column `fact_orders[gross_amount] = fact_orders[quantity] * fact_orders[unit_price]`.
-- Định nghĩa `Gross Amount = SUM ( fact_orders[gross_amount] )`; visual hiện measure theo năm.
+- Calculated column `fact_orders[gross_amount]`: số lượng nhân đơn giá của từng đơn.
+- `Gross Amount`: tổng của cột vừa tạo.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]` |
 | Giá trị (measure cần định nghĩa) | `Gross Amount` |

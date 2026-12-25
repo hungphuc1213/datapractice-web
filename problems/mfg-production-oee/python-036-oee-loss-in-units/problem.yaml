@@ -1,0 +1,28 @@
+slug: python-036-oee-loss-in-units
+title: "OEE Losses in Units"
+title_vi: "Tổn thất OEE đổi ra số sản phẩm"
+type: python
+difficulty: medium
+tags: [oee, loss-analysis]
+timeout_s: 10
+tables:
+  shifts:
+    shift_date: DATE
+    line: TEXT
+    planned_min: INTEGER
+    run_min: INTEGER
+    ideal_cycle_min: NUMERIC(10,4)
+    total_units: INTEGER
+    good_units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

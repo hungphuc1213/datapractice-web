@@ -1,0 +1,5 @@
+experiment,base_rate_pct,min_effect_points,visitors_per_day
+Checkout text,2.9,0.5,2300
+Free gift,3.6,1.0,4500
+Homepage banner,2.0,0.2,2800
+Product video,4.9,1.5,400

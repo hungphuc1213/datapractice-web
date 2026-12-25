@@ -21,6 +21,15 @@ const BG: Record<CourseKey, [string, string]> = {
   story: ["#974c86", "#3f1838"],
   git: ["#d4572e", "#6b2412"], // burnt orange: branches and commits
   pbi: ["#c98d12", "#3d2a05"], // deep gold: a report page
+  ai: ["#5a63d8", "#1e2154"], // indigo: a prompt, a draft query and a check
+  ecom: ["#e0785a", "#6e2430"], // coral: a cart and its margin
+  bank: ["#2d8a78", "#10363a"], // deep green: balances and overdue buckets
+  scm: ["#4a7fa5", "#1a2f45"], // steel blue: a route from warehouse to door
+  mkt: ["#d9577b", "#4c1a45"], // pink: a funnel and a growth curve
+  hr: ["#b98046", "#47290f"], // copper: a team and an empty seat
+  mfg: ["#5b6f84", "#1c2733"], // graphite: a control chart and a gear
+  saas: ["#7a5bd0", "#241a52"], // violet: stacked recurring revenue and a renewal loop
+  health: ["#2f9fb0", "#0f3b47"], // cyan: a heartbeat and a row of beds
 } as Record<CourseKey, [string, string]>;
 
 function Frame({ id, children }: { id: string; children: React.ReactNode }) {
@@ -385,6 +394,183 @@ function Pbi() {
   );
 }
 
+function Ai() {
+  // A prompt bubble, the drafted query below it, and the reviewer's check mark.
+  return (
+    <>
+      <rect x="44" y="20" width="150" height="38" {...card} />
+      <path d="M60 56 l0 12 l14 -12 z" fill="#ffffff" />
+      <rect x="56" y="31" width="96" height="5" rx="2.5" fill="#8a91e6" />
+      <rect x="56" y="42" width="66" height="5" rx="2.5" fill="#cfd2f5" />
+      <path d="M178 27 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 z" fill="#5a63d8" />
+      <rect x="92" y="70" width="178" height="54" {...dark} />
+      <g fontFamily={MONO} fontSize="9.5" fontWeight="600">
+        <text x="104" y="87" fill="#a9b0ff">SELECT</text>
+        <text x="144" y="87" fill="#ffffff">channel, SUM(net)</text>
+        <text x="104" y="101" fill="#a9b0ff">FROM</text>
+        <text x="133" y="101" fill="#ffffff">orders</text>
+        <text x="104" y="115" fill="#a9b0ff">GROUP BY</text>
+        <text x="156" y="115" fill="#ffffff">channel</text>
+      </g>
+      <circle cx="262" cy="70" r="15" fill="#2fb573" />
+      <polyline points="255,70 260,75.5 270,64.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
+function Ecom() {
+  // Shopping basket on the left, the GMV-to-margin steps on the right.
+  return (
+    <>
+      <rect x="36" y="26" width="104" height="90" {...card} />
+      <path d="M52 48 h10 l9 34 h42 l8 -25 h-52" fill="none" stroke="#e0785a" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="77" cy="96" r="5.5" fill="#6e2430" />
+      <circle cx="107" cy="96" r="5.5" fill="#6e2430" />
+      <rect x="156" y="26" width="132" height="90" {...card} />
+      {[
+        [168, 66, "#6e2430"],
+        [197, 50, "#e0785a"],
+        [226, 36, "#f0a68f"],
+        [255, 20, "#2fb573"],
+      ].map(([x, h, c]) => (
+        <rect key={x as number} x={x as number} y={106 - (h as number)} width="20" height={h as number} rx="3" fill={c as string} />
+      ))}
+    </>
+  );
+}
+
+function Bank() {
+  // Bank front, and a stack of overdue buckets turning red.
+  return (
+    <>
+      <rect x="36" y="24" width="112" height="92" {...card} />
+      <path d="M50 56 L92 35 L134 56 Z" fill="#2d8a78" />
+      {[58, 78, 98, 118].map((x) => (
+        <rect key={x} x={x} y="62" width="8" height="30" rx="2" fill="#7fc1b3" />
+      ))}
+      <rect x="50" y="97" width="84" height="8" rx="3" fill="#10363a" />
+      <rect x="164" y="24" width="124" height="92" {...card} />
+      {[
+        ["0", 72, "#2fb573"],
+        ["1-30", 46, "#e2b33c"],
+        ["31-90", 30, "#e0785a"],
+        ["90+", 18, "#c8402f"],
+      ].map(([l, w, c], i) => (
+        <g key={l as string}>
+          <text x="172" y={45 + i * 20} fontSize="9" fontWeight="700" fill="#6b7280" fontFamily={MONO}>
+            {l}
+          </text>
+          <rect x="204" y={37 + i * 20} width={w as number} height="11" rx="3" fill={c as string} />
+        </g>
+      ))}
+    </>
+  );
+}
+
+function Scm() {
+  // Warehouse, dashed route, truck and destination pin.
+  return (
+    <>
+      <rect x="32" y="24" width="256" height="92" {...card} />
+      <path d="M48 62 L72 46 L96 62 V96 H48 Z" fill="#4a7fa5" />
+      <rect x="60" y="74" width="24" height="22" rx="2" fill="#dbe8f1" />
+      <path d="M106 96 C150 96 150 52 198 52 S238 84 250 84" fill="none" stroke="#9db9cd" strokeWidth="3" strokeDasharray="6 6" strokeLinecap="round" />
+      <rect x="146" y="58" width="34" height="22" rx="3" fill="#1a2f45" />
+      <path d="M180 64 h10 l7 8 v8 h-17 z" fill="#e2b33c" />
+      <circle cx="157" cy="82" r="5" fill="#fff" stroke="#1a2f45" strokeWidth="3" />
+      <circle cx="187" cy="82" r="5" fill="#fff" stroke="#1a2f45" strokeWidth="3" />
+      <path d="M262 92 c-10 -13 -14 -18 -14 -26 a14 14 0 0 1 28 0 c0 8 -4 13 -14 26 z" fill="#2fb573" />
+      <circle cx="262" cy="66" r="5" fill="#fff" />
+    </>
+  );
+}
+
+function Mkt() {
+  // Funnel from impressions to customers, with a growth curve.
+  return (
+    <>
+      <rect x="32" y="24" width="256" height="92" {...card} />
+      <path d="M48 40 H132 L122 56 H58 Z" fill="#d9577b" />
+      <path d="M60 60 H120 L112 76 H68 Z" fill="#e98aa5" />
+      <path d="M70 80 H110 L104 98 H76 Z" fill="#6b2350" />
+      <polyline points="156,96 184,86 212,88 240,64 270,42" fill="none" stroke="#2fb573" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="270" cy="42" r="6" fill="#2fb573" />
+      <line x1="150" x2="276" y1="102" y2="102" stroke="#e5dfe4" strokeWidth="2" />
+    </>
+  );
+}
+
+function Hr() {
+  // Team chart: one lead, three people, one empty seat.
+  return (
+    <>
+      <rect x="32" y="20" width="256" height="100" {...card} />
+      <path d="M160 58 V72 M84 86 V72 H236 V86 M160 72 V86" fill="none" stroke="#cdd6d3" strokeWidth="2.5" />
+      <circle cx="160" cy="36" r="8" fill="#b06a2c" />
+      <path d="M144 58 a16 13 0 0 1 32 0 z" fill="#b06a2c" />
+      <circle cx="84" cy="92" r="7" fill="#e2b33c" />
+      <path d="M70 112 a14 11 0 0 1 28 0 z" fill="#e2b33c" />
+      <circle cx="160" cy="92" r="7" fill="#2fb573" />
+      <path d="M146 112 a14 11 0 0 1 28 0 z" fill="#2fb573" />
+      <circle cx="236" cy="92" r="7" fill="none" stroke="#b9b2ae" strokeWidth="2" strokeDasharray="3 3" />
+      <path d="M222 112 a14 11 0 0 1 28 0 z" fill="none" stroke="#b9b2ae" strokeWidth="2" strokeDasharray="3 3" />
+    </>
+  );
+}
+
+function Mfg() {
+  // Control chart: centre line, limits, one point out of control, and a gear.
+  return (
+    <>
+      <rect x="32" y="22" width="256" height="96" {...card} />
+      <line x1="104" x2="276" y1="40" y2="40" stroke="#d5564a" strokeWidth="1.5" strokeDasharray="5 4" />
+      <line x1="104" x2="276" y1="70" y2="70" stroke="#b9c2c9" strokeWidth="1.5" />
+      <line x1="104" x2="276" y1="100" y2="100" stroke="#d5564a" strokeWidth="1.5" strokeDasharray="5 4" />
+      <polyline points="112,74 134,62 156,78 178,66 200,58 222,34 244,72 268,68" fill="none" stroke="#4c5f73" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="222" cy="34" r="6" fill="#d5564a" />
+      <circle cx="68" cy="70" r="17" fill="none" stroke="#e08a2e" strokeWidth="8" strokeDasharray="8.9 4.45" />
+      <circle cx="68" cy="70" r="12" fill="#e08a2e" />
+      <circle cx="68" cy="70" r="5" fill="#fff" />
+    </>
+  );
+}
+
+function Saas() {
+  // Recurring revenue: stacked months that grow, and a renewal loop.
+  const base = [26, 34, 42, 52, 62];
+  return (
+    <>
+      <rect x="32" y="22" width="256" height="96" {...card} />
+      {base.map((h, i) => (
+        <g key={i}>
+          <rect x={52 + i * 30} y={106 - h} width="20" height={h} rx="3" fill="#7a5bd0" />
+          <rect x={52 + i * 30} y={106 - h - 9} width="20" height="8" rx="3" fill="#3fb58a" />
+        </g>
+      ))}
+      <path d="M 262 70 A 22 22 0 1 1 252 51" fill="none" stroke="#7a5bd0" strokeWidth="6" strokeLinecap="round" />
+      <path d="M 247 41 L 262 53 L 244 60 Z" fill="#7a5bd0" />
+      <circle cx="240" cy="70" r="6" fill="#e08a2e" />
+    </>
+  );
+}
+
+function Health() {
+  // A heartbeat line above a row of beds: occupied, occupied, free, occupied.
+  return (
+    <>
+      <rect x="32" y="22" width="256" height="96" {...card} />
+      <polyline points="48,56 104,56 116,36 130,74 142,48 150,56 272,56" fill="none" stroke="#d5564a" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(${50 + i * 57} 84)`}>
+          <rect width="46" height="12" rx="4" fill={i === 2 ? "#d5dee2" : "#2f9fb0"} />
+          <rect y="-6" width="5" height="26" rx="2" fill="#5d7480" />
+          <rect x="41" y="4" width="5" height="16" rx="2" fill="#5d7480" />
+        </g>
+      ))}
+    </>
+  );
+}
+
 const ART: Partial<Record<CourseKey, () => JSX.Element>> = {
   foundations: Foundations,
   stats: Stats,
@@ -400,6 +586,15 @@ const ART: Partial<Record<CourseKey, () => JSX.Element>> = {
   story: Story,
   git: Git,
   pbi: Pbi,
+  ai: Ai,
+  ecom: Ecom,
+  bank: Bank,
+  scm: Scm,
+  mkt: Mkt,
+  hr: Hr,
+  mfg: Mfg,
+  saas: Saas,
+  health: Health,
 };
 
 export function CourseArt({ courseKey, className = "" }: { courseKey: CourseKey; className?: string }) {

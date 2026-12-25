@@ -1,19 +1,20 @@
-# Số sản phẩm trung bình mỗi đơn
+# So sánh basket size theo category
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Bộ phận logistics chọn kích thước hộp tiêu chuẩn dựa trên số sản phẩm trung bình mỗi đơn, theo category.
+Bộ phận logistics thiết kế lại hộp tiêu chuẩn và cần basket size trung bình, tính bằng số sản phẩm mỗi đơn, cho từng category.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-115.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Avg Quantity = AVERAGE ( fact_orders[quantity] )`.
-- Visual hiện measure theo `dim_product[category]`.
+- `Avg Quantity`: trung bình của `quantity` trên mỗi đơn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_product[category]` |
 | Giá trị (measure cần định nghĩa) | `Avg Quantity` |

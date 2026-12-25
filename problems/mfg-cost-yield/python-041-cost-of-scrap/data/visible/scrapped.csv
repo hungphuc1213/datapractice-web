@@ -1,0 +1,96 @@
+frame_id,station,reason
+1,Paint,dent
+2,Cut,dent
+3,Cut,wrong size
+4,Cut,bad weld
+5,Weld,dent
+6,Paint,scratch
+7,Weld,scratch
+8,Weld,bad weld
+9,Cut,bad weld
+10,Assembly,dent
+11,Cut,wrong size
+12,Cut,dent
+13,Cut,bad weld
+14,Weld,bad weld
+15,Weld,dent
+16,Paint,scratch
+17,Weld,bad weld
+18,Cut,scratch
+19,Cut,scratch
+20,Cut,dent
+21,Paint,bad weld
+22,Weld,dent
+23,Paint,dent
+24,Weld,wrong size
+25,Paint,scratch
+26,Paint,wrong size
+27,Paint,bad weld
+28,Paint,bad weld
+29,Cut,scratch
+30,Cut,bad weld
+31,Cut,bad weld
+32,Cut,bad weld
+33,Cut,scratch
+34,Cut,dent
+35,Weld,scratch
+36,Cut,wrong size
+37,Cut,dent
+38,Cut,wrong size
+39,Cut,dent
+40,Cut,wrong size
+41,Weld,wrong size
+42,Weld,scratch
+43,Weld,wrong size
+44,Cut,scratch
+45,Cut,wrong size
+46,Assembly,wrong size
+47,Cut,scratch
+48,Weld,scratch
+49,Cut,wrong size
+50,Assembly,bad weld
+51,Paint,bad weld
+52,Cut,dent
+53,Weld,dent
+54,Cut,scratch
+55,Cut,wrong size
+56,Cut,wrong size
+57,Weld,dent
+58,Paint,bad weld
+59,Cut,wrong size
+60,Paint,dent
+61,Assembly,bad weld
+62,Weld,scratch
+63,Assembly,scratch
+64,Cut,bad weld
+65,Cut,dent
+66,Weld,dent
+67,Assembly,scratch
+68,Weld,dent
+69,Paint,bad weld
+70,Cut,bad weld
+71,Weld,wrong size
+72,Cut,scratch
+73,Cut,dent
+74,Paint,bad weld
+75,Cut,scratch
+76,Weld,bad weld
+77,Cut,dent
+78,Cut,scratch
+79,Cut,wrong size
+80,Weld,wrong size
+81,Weld,dent
+82,Paint,bad weld
+83,Cut,bad weld
+84,Cut,scratch
+85,Cut,wrong size
+86,Paint,wrong size
+87,Paint,dent
+88,Paint,dent
+89,Cut,wrong size
+90,Weld,dent
+91,Cut,scratch
+92,Cut,scratch
+93,Weld,dent
+94,Cut,scratch
+95,Paint,wrong size

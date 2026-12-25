@@ -1,0 +1,41 @@
+slug: sql-051-infections-per-1000-line-days
+title: Infections per 1,000 Line Days
+title_vi: Nhiễm khuẩn trên 1.000 ngày đặt catheter
+type: sql
+difficulty: medium
+tags:
+- healthcare
+- infection-rate
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  line_days:
+    month: DATE
+    ward: TEXT
+    line_days: INTEGER
+  infections:
+    case_id: INTEGER
+    ward: TEXT
+    detected_on: DATE
+    status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

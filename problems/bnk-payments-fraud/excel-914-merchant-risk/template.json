@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "merchant",
+    "B1": "chargeback_rate",
+    "C1": "fraud_bp",
+    "D1": "status"
+  },
+  "editable": [
+    "A2:D8"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 1
+    }
+  }
+}

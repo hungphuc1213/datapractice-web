@@ -74,6 +74,9 @@ class Settings(BaseSettings):
         "git-basics", "git-undo-changes", "git-branching", "git-merging-conflicts", "git-remote", "git-history-tools",
         # Power BI Fundamentals: whole course (decision 2026-12-16)
         "pbi-getting-started", "pbi-power-query", "pbi-data-modeling", "pbi-dax-basics", "pbi-visualization", "pbi-case-study",
+        # AI for Data Analyst: whole course (owner decision 2026-12-25)
+        "ai-llm-foundations", "ai-prompt-engineering", "ai-assisted-sql", "ai-data-cleaning",
+        "ai-eda-insight", "ai-validation", "ai-privacy-governance", "ai-workflow",
         # Critical Thinking & Problem Solving: whole course
         "ct-critical-thinking", "ct-arguments-bias", "ct-define-problem", "ct-root-cause",
         "ct-mece-hypothesis", "ct-issue-tree", "ct-prioritization", "ct-guesstimate",

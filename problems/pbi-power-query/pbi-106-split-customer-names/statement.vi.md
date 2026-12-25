@@ -1,10 +1,12 @@
-# Tách họ và tên khách hàng
+# Tách họ tên để cá nhân hóa email
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Công cụ gửi email chào khách bằng tên, nên cần tách họ ra khỏi phần còn lại của họ tên.
+Nền tảng email cá nhân hóa lời chào từ hai trường riêng. `customers_raw` chỉ có một cột `full_name`, và cột này cần được làm sạch trước.
+
+![Menu Split column trong Power Query Editor.](/pbi/pq-split-menu.webp)
 
 ## Yêu cầu
 

@@ -1,0 +1,13 @@
+line,station,cycle_s,workplaces
+City,Assemble,152,2
+Mountain,Inspect,95,1
+Mountain,Paint,73,1
+Mountain,Assemble,110,2
+Kids,Assemble,132,2
+Kids,Weld,56,1
+City,Inspect,68,1
+Kids,Inspect,59,1
+Mountain,Weld,58,1
+City,Paint,120,1
+City,Weld,56,1
+Kids,Paint,100,1

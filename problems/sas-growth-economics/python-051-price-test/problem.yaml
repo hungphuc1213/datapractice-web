@@ -1,0 +1,26 @@
+slug: python-051-price-test
+title: "Testing a Higher Price"
+title_vi: "Thử nghiệm giá cao hơn"
+type: python
+difficulty: hard
+tags: [saas, pricing, ab-test]
+timeout_s: 10
+tables:
+  price_tests:
+    product: TEXT
+    variant: TEXT
+    price: INTEGER
+    visitors: INTEGER
+    buyers: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

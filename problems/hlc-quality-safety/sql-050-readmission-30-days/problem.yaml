@@ -1,0 +1,40 @@
+slug: sql-050-readmission-30-days
+title: Back within 30 Days
+title_vi: Tái nhập viện trong vòng 30 ngày
+type: sql
+difficulty: hard
+tags:
+- healthcare
+- readmission
+- exists
+dialect: postgres
+timeout_s: 5
+tables:
+  stays:
+    stay_id: INTEGER
+    patient_id: TEXT
+    department: TEXT
+    admitted_on: DATE
+    discharged_on: DATE
+    planned: TEXT
+    died: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

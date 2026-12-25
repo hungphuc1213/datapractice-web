@@ -1,0 +1,8 @@
+# problems/scm-demand-forecast/topic.yaml
+slug: scm-demand-forecast
+title: Demand Forecasting
+order: 1603
+course: scm
+description: Naive forecast, moving average, WAPE and bias.
+title_vi: Dự báo nhu cầu
+description_vi: Naive forecast, trung bình trượt, WAPE và bias.

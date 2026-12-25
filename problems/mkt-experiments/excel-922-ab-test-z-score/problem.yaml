@@ -1,0 +1,46 @@
+slug: excel-922-ab-test-z-score
+title: 'A/B Test: Effect or Luck?'
+title_vi: 'A/B test: tác động thật hay may mắn?'
+type: excel
+difficulty: hard
+tags:
+- marketing
+- ab-test
+- z-test
+timeout_s: 10
+tables:
+  tests:
+    experiment: TEXT
+    visitors_a: INTEGER
+    buyers_a: INTEGER
+    visitors_b: INTEGER
+    buyers_b: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - SQRT
+  - IF
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - no_root
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - average_rate
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - sign_only

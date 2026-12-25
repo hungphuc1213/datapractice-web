@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "part",
+    "B1": "gross_need",
+    "C1": "to_buy",
+    "D1": "packs"
+  },
+  "editable": [
+    "A2:D7"
+  ]
+}

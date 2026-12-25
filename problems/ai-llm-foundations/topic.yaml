@@ -1,0 +1,8 @@
+# problems/ai-llm-foundations/topic.yaml
+slug: ai-llm-foundations
+title: LLM Fundamentals for Analysts
+order: 1301
+course: ai
+description: Tokens, context window, hallucination, and which analysis tasks suit an AI assistant.
+title_vi: Nền tảng LLM cho người làm phân tích
+description_vi: Token, context window, hallucination và những việc phân tích phù hợp với trợ lý AI.

@@ -1,0 +1,39 @@
+slug: sql-034-bom-explosion
+title: BOM Explosion with a Recursive Query
+title_vi: Bung BOM bằng truy vấn đệ quy
+type: sql
+difficulty: hard
+tags:
+- manufacturing
+- bom
+- recursive-cte
+dialect: postgres
+timeout_s: 5
+tables:
+  bom:
+    parent: TEXT
+    component: TEXT
+    quantity: INTEGER
+  orders:
+    product: TEXT
+    quantity: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,27 @@
+slug: python-034-enps-trend
+title: "eNPS Trend with Honest Notes"
+title_vi: "Xu hướng eNPS kèm ghi chú trung thực"
+type: python
+difficulty: easy
+tags: [enps, unstack]
+timeout_s: 10
+tables:
+  answers:
+    year: INTEGER
+    team: TEXT
+    score: INTEGER
+  teams:
+    team: TEXT
+    employees: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

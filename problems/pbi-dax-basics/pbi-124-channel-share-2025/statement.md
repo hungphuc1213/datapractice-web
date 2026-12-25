@@ -1,19 +1,22 @@
-# Channel Share in 2025
+# Assess Channel Mix in 2025
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-UrbanCart pays a commission on Marketplace sales. Finance wants each channel's share of the 2025 completed revenue.
+Marketplace sales carry a commission. To budget it, Finance needs the 2025 channel mix on recognised revenue.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-124.webp)
 
 ## Requirements
 
-- Define `Total Revenue`, `Revenue`.
-- Define `Channel %` with the same pattern as the region share, on `dim_channel`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `Channel %`: the channel's share of `Revenue`, across all channels, within the selected year.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_channel[channel_name]` |
 | Values (measures to define) | `Channel %` |

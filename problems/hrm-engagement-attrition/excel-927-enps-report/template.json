@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "team",
+    "B1": "response_rate",
+    "C1": "enps",
+    "D1": "comment"
+  },
+  "editable": [
+    "A2:D7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    }
+  }
+}

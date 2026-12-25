@@ -1,0 +1,8 @@
+# problems/hlc-patient-access/topic.yaml
+slug: hlc-patient-access
+title: Appointments & Waiting Time
+order: 2101
+course: health
+description: No-show rate, waiting time percentiles, queues and overbooking.
+title_vi: Lịch hẹn và thời gian chờ
+description_vi: Tỷ lệ vắng hẹn, phân vị thời gian chờ, hàng đợi và nhận hẹn dư.

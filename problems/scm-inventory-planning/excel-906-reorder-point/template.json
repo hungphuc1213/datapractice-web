@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "sku",
+    "B1": "safety_stock",
+    "C1": "reorder_point",
+    "D1": "decision"
+  },
+  "editable": [
+    "A2:D9"
+  ]
+}

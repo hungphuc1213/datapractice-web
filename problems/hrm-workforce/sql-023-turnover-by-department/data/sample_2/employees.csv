@@ -1,0 +1,69 @@
+employee_id,department,hire_date,leave_date,reason
+2,Support,2025-12-31,,
+55,Finance,2023-12-09,,
+57,Sales,2025-02-02,,
+46,Support,2025-07-28,2026-10-06,dismissed
+44,Engineering,2022-11-10,2024-06-22,resigned
+51,Finance,2025-12-01,,
+35,Finance,2022-12-07,2024-01-19,contract ended
+50,Support,2023-12-08,2026-02-04,dismissed
+15,Finance,2025-04-08,2026-04-12,resigned
+22,Support,2024-07-15,2025-08-01,resigned
+60,Engineering,2023-05-25,2025-03-08,resigned
+63,Finance,2024-12-31,,
+28,Engineering,2022-07-08,2024-12-14,resigned
+65,Sales,2022-05-18,,
+58,Support,2025-05-12,2026-11-21,dismissed
+3,Finance,2023-05-02,2026-02-01,dismissed
+29,Sales,2025-08-05,2025-11-27,resigned
+61,Sales,2024-07-11,,
+36,Engineering,2023-05-30,2023-08-24,contract ended
+53,Sales,2025-03-10,2027-07-26,dismissed
+48,Engineering,2025-12-02,,
+68,Engineering,2023-08-23,2024-09-26,dismissed
+52,Engineering,2023-10-14,2025-08-19,resigned
+11,Finance,2024-11-02,,
+45,Sales,2022-04-25,2023-07-29,dismissed
+39,Finance,2023-04-10,,
+42,Support,2024-11-27,2026-05-08,resigned
+40,Engineering,2022-07-23,,
+26,Support,2023-04-05,,
+59,Finance,2022-09-11,2024-07-14,resigned
+37,Sales,2022-09-10,2025-01-13,contract ended
+49,Sales,2023-09-07,,
+41,Sales,2022-03-16,,
+7,Finance,2023-03-17,2025-03-15,resigned
+56,Engineering,2025-06-21,,
+16,Engineering,2022-11-15,2024-11-01,resigned
+14,Support,2022-04-01,2023-12-07,dismissed
+9,Sales,2025-12-22,2026-03-13,resigned
+54,Support,2024-10-25,2025-03-04,dismissed
+27,Finance,2023-01-08,,
+32,Engineering,2022-05-25,2023-06-16,resigned
+64,Engineering,2023-11-06,,
+47,Finance,2023-12-03,,
+67,Finance,2024-01-08,,
+18,Support,2025-05-12,2027-02-09,resigned
+6,Support,2025-03-01,2027-06-12,resigned
+43,Finance,2023-09-23,2025-12-25,contract ended
+30,Support,2025-02-03,2026-02-15,resigned
+23,Finance,2024-04-19,2025-10-22,contract ended
+38,Support,2023-04-10,2023-09-06,contract ended
+31,Finance,2024-04-08,2024-11-11,contract ended
+4,Engineering,2026-01-15,,
+17,Sales,2023-06-25,,
+12,Engineering,2025-04-14,2026-05-04,contract ended
+24,Engineering,2023-03-09,,
+62,Support,2023-01-05,2024-03-25,resigned
+1,Sales,2024-03-01,2025-12-31,resigned
+10,Support,2025-10-03,2026-09-27,dismissed
+8,Engineering,2022-07-09,,
+13,Sales,2022-09-07,,
+5,Sales,2024-07-31,,
+21,Sales,2023-05-26,,
+19,Finance,2022-09-24,,
+20,Engineering,2022-10-07,,
+25,Sales,2022-06-19,,
+33,Sales,2024-05-07,,
+34,Support,2024-05-19,2024-12-05,resigned
+66,Support,2026-01-21,,

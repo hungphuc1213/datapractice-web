@@ -1,0 +1,4 @@
+level,target_min
+1 Emergency,10
+2 Urgent,30
+3 Standard,90

@@ -1,0 +1,100 @@
+# problems/mkt-retention-crm/quizzes/mkt-retention-crm-quiz-2.yaml
+slug: mkt-retention-crm-quiz-2
+title: 'Case: what happened to the March cohort?'
+title_vi: 'Tình huống: cohort tháng 3 bị sao?'
+questions:
+- prompt: Which comparison is fair?
+  prompt_vi: Phép so sánh nào công bằng?
+  options:
+  - M1 of March with the size of January
+  - M1 of March with M1 of February
+  - M1 of March with M3 of January
+  - M3 of January with M2 of February
+  options_vi:
+  - M1 tháng 3 với quy mô tháng 1
+  - M1 tháng 3 với M1 tháng 2
+  - M1 tháng 3 với M3 tháng 1
+  - M3 tháng 1 với M2 tháng 2
+  answer: 1
+  explanation: Cohorts are compared at the same age, that is down one column.
+  explanation_vi: Các cohort phải được so ở cùng độ tuổi, tức là đọc theo một cột.
+  image: /lessons/mkt-retention-crm/case-cohorts.svg
+  image_vi: /lessons/mkt-retention-crm/case-cohorts.vi.svg
+  image_alt: Retention of three cohorts
+  image_alt_vi: Retention của ba cohort
+- prompt: How many customers of the March cohort came back in M1?
+  prompt_vi: Có bao nhiêu khách của cohort tháng 3 quay lại ở M1?
+  options:
+  - '450'
+  - '18'
+  - 2,500
+  - '775'
+  options_vi:
+  - '450'
+  - '18'
+  - '2.500'
+  - '775'
+  answer: 0
+  explanation: 2,500 × 18% = 450, still more than the 372 of February in absolute numbers.
+  explanation_vi: 2.500 × 18% = 450, vẫn nhiều hơn 372 của tháng 2 nếu tính số tuyệt đối.
+  image: /lessons/mkt-retention-crm/case-cohorts.svg
+  image_vi: /lessons/mkt-retention-crm/case-cohorts.vi.svg
+  image_alt: Retention of three cohorts
+  image_alt_vi: Retention của ba cohort
+- prompt: Why is M3 of February empty?
+  prompt_vi: Vì sao M3 của tháng 2 để trống?
+  options:
+  - Nobody from February came back
+  - The database deleted the values
+  - February has only 28 days
+  - That month is not over yet
+  options_vi:
+  - Không ai của tháng 2 quay lại
+  - Database đã xóa giá trị
+  - Tháng 2 chỉ có 28 ngày
+  - Tháng đó chưa kết thúc
+  answer: 3
+  explanation: An empty cell means not measured yet. A 0 would mean that everybody left.
+  explanation_vi: Ô trống nghĩa là chưa đo được. Số 0 lại có nghĩa là mọi người đã rời đi.
+  image: /lessons/mkt-retention-crm/case-cohorts.svg
+  image_vi: /lessons/mkt-retention-crm/case-cohorts.vi.svg
+  image_alt: Retention of three cohorts
+  image_alt_vi: Retention của ba cohort
+- prompt: In March a 70% voucher was offered. Which explanation fits best?
+  prompt_vi: Tháng 3 có voucher giảm 70%. Cách giải thích nào hợp lý nhất?
+  options:
+  - The March customers are the most loyal
+  - The number of cohorts is too small
+  - It attracted people looking for one bargain
+  - The product quality fell in January
+  options_vi:
+  - Khách tháng 3 trung thành nhất
+  - Số lượng cohort quá ít
+  - Nó thu hút người chỉ săn một món hời
+  - Chất lượng sản phẩm giảm từ tháng 1
+  answer: 2
+  explanation: Twice as many customers, but a much lower M1. Check it by comparing buyers with and without the voucher.
+  explanation_vi: Số khách gấp đôi nhưng M1 thấp hơn nhiều. Hãy kiểm tra bằng cách so người mua có và không có voucher.
+  image: /lessons/mkt-retention-crm/case-cohorts.svg
+  image_vi: /lessons/mkt-retention-crm/case-cohorts.vi.svg
+  image_alt: Retention of three cohorts
+  image_alt_vi: Retention của ba cohort
+- prompt: What do you need to decide whether March was worth it?
+  prompt_vi: Cần thêm gì để biết tháng 3 có đáng không?
+  options:
+  - The retention rate of another company
+  - The cost and later contribution per customer
+  - The number of likes in March
+  - The average age of the marketing team
+  options_vi:
+  - Retention của một công ty khác
+  - Chi phí và lãi đóng góp về sau của mỗi khách
+  - Số lượt thích trong tháng 3
+  - Tuổi trung bình của team marketing
+  answer: 1
+  explanation: A lower retention can still be profitable if the customers were cheap. Compare LTV with CAC per cohort.
+  explanation_vi: Retention thấp vẫn có thể có lãi nếu chi phí mỗi khách rẻ. Hãy so LTV với CAC theo từng cohort.
+  image: /lessons/mkt-retention-crm/case-cohorts.svg
+  image_vi: /lessons/mkt-retention-crm/case-cohorts.vi.svg
+  image_alt: Retention of three cohorts
+  image_alt_vi: Retention của ba cohort

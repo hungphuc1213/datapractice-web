@@ -34,7 +34,13 @@ from app.services import timer
 # Courses open to every learner (no Premium): Data Foundations is the free entry course.
 FREE_COURSES = frozenset({"foundations"})
 # Courses whose topics may have no problem (lesson + quizzes only): listed when they have a lesson.
-LESSON_COURSES = ("foundations", "viz", "ct", "kpi", "story", "git", "pbi", "sql", "sqli")
+LESSON_COURSES = ("foundations", "viz", "ct", "kpi", "story", "git", "pbi", "ai", "sql", "sqli", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
+# Domain knowledge courses mix sql, python and excel (the slug order would group the tools): easy exercises come first.
+RANK = (
+    "CASE WHEN {t}.course IN ('ecom', 'bank', 'scm', 'mkt', 'hr', 'mfg', 'saas', 'health')"
+    " THEN array_position(ARRAY['easy', 'medium', 'hard'], {p}.difficulty) ELSE 0 END"
+)
+
 _LESSON_COURSES_SQL = ", ".join(f"'{c}'" for c in LESSON_COURSES)
 
 
@@ -137,7 +143,7 @@ LIST_PROBLEMS_SQL = text(
            OR p.title ILIKE '%' || CAST(:q AS text) || '%'
            OR p.title_vi ILIKE '%' || CAST(:q AS text) || '%'
            OR p.slug ILIKE '%' || CAST(:q AS text) || '%')
-    ORDER BY t.ord, t.slug, p.slug
+    ORDER BY t.ord, t.slug, {RANK.format(t='t', p='p')}, p.slug
     """
 )
 
@@ -168,13 +174,14 @@ GET_PROBLEM_SQL = text(
     """
 )
 
-NEIGHBORS_SQL = text(
-    """
-    SELECT
-      (SELECT slug FROM problems
-        WHERE topic_id = :topic_id AND is_published AND slug < :slug ORDER BY slug DESC LIMIT 1) AS prev_slug,
-      (SELECT slug FROM problems
-        WHERE topic_id = :topic_id AND is_published AND slug > :slug ORDER BY slug ASC LIMIT 1) AS next_slug
+NEIGHBORS_SQL = text(  # same order as LIST_PROBLEMS_SQL
+    f"""
+    SELECT prev_slug, next_slug FROM (
+      SELECT p.slug, LAG(p.slug) OVER w AS prev_slug, LEAD(p.slug) OVER w AS next_slug
+      FROM problems p JOIN topics t ON t.id = p.topic_id
+      WHERE p.topic_id = :topic_id AND p.is_published
+      WINDOW w AS (ORDER BY {RANK.format(t="t", p="p")}, p.slug)
+    ) n WHERE slug = :slug
     """
 )
 

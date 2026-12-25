@@ -1,0 +1,8 @@
+# problems/ai-assisted-sql/topic.yaml
+slug: ai-assisted-sql
+title: AI-assisted SQL
+order: 1303
+course: ai
+description: 'Give the schema and grain, then review the draft: fan-out, lost rows and date boundaries.'
+title_vi: Viết SQL cùng AI
+description_vi: 'Cung cấp schema và grain, rồi review bản nháp: fan-out, mất dòng và biên ngày tháng.'

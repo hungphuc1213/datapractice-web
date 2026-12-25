@@ -1,0 +1,40 @@
+slug: sql-045-seat-utilisation
+title: Paid Seats Nobody Uses
+title_vi: Seat trả tiền mà không ai dùng
+type: sql
+difficulty: medium
+tags:
+- saas
+- seats
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  accounts:
+    account: TEXT
+    seats: INTEGER
+    price_per_seat: INTEGER
+  logins:
+    account: TEXT
+    user_id: INTEGER
+    login_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

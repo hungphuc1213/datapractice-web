@@ -4,7 +4,8 @@
 Needs a PostgreSQL server where the configured user may CREATE DATABASE: the compose `postgres`
 service (user `practice`) is fine. The suite creates and drops its own database `practice_test`.
 
-  TEST_DATABASE_URL  full URL of the test DB (default: DATABASE_URL with the db name -> practice_test)
+  TEST_DATABASE_URL  full URL of the test DB (default: DATABASE_URL with the db name -> practice_test).
+                     Give each run its own name to run parts of the suite side by side.
 
 Everything is skipped with a clear reason when the server is unreachable.
 """
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from collections.abc import Iterator
 from pathlib import Path
@@ -38,6 +40,14 @@ def _test_database_url() -> str:
     base = os.environ.get("DATABASE_URL") or Settings().database_url
     parts = urlsplit(base)
     return urlunsplit(parts._replace(path=f"/{TEST_DB_NAME}"))
+
+
+def _db_name(url: str) -> str:
+    """Database of the URL. It is dropped and created again, so only names of test databases pass."""
+    name = urlsplit(url).path.lstrip("/")
+    if not re.fullmatch(r"[a-z0-9_]*test[a-z0-9_]*", name):
+        raise pytest.UsageError(f"TEST_DATABASE_URL must name a test database (with 'test' in it), got {name!r}")
+    return name
 
 
 def _admin_url(test_url: str) -> str:
@@ -164,10 +174,11 @@ def database_url() -> Iterator[str]:
     psycopg = pytest.importorskip("psycopg")
     pytest.importorskip("alembic")
     url = _test_database_url()
+    name = _db_name(url)
     try:
         with psycopg.connect(_admin_url(url), autocommit=True, connect_timeout=3) as admin:
-            admin.execute(f"DROP DATABASE IF EXISTS {TEST_DB_NAME} WITH (FORCE)")
-            admin.execute(f"CREATE DATABASE {TEST_DB_NAME}")
+            admin.execute(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
+            admin.execute(f"CREATE DATABASE {name}")
     except psycopg.OperationalError as exc:
         pytest.skip(
             f"PostgreSQL not reachable for API tests ({str(exc).strip().splitlines()[0]}); "
@@ -176,7 +187,7 @@ def database_url() -> Iterator[str]:
     run_alembic(url, "upgrade", "head")
     yield url
     with psycopg.connect(_admin_url(url), autocommit=True) as admin:
-        admin.execute(f"DROP DATABASE IF EXISTS {TEST_DB_NAME} WITH (FORCE)")
+        admin.execute(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
 
 
 def run_alembic(url: str, command_name: str, revision: str) -> None:

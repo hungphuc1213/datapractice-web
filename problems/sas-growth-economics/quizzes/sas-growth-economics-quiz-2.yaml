@@ -1,0 +1,100 @@
+# problems/sas-growth-economics/quizzes/sas-growth-economics-quiz-2.yaml
+slug: sas-growth-economics-quiz-2
+title: 'Case: where does the next budget go?'
+title_vi: 'Tình huống: ngân sách tiếp theo dành cho kênh nào?'
+questions:
+- prompt: Which channel has the lowest CAC?
+  prompt_vi: Kênh nào có CAC thấp nhất?
+  options:
+  - 'Partner: 4 million'
+  - 'Search: 4 million'
+  - 'Partner: 6 million'
+  - 'Events: 12 million'
+  options_vi:
+  - 'Partner: 4 triệu'
+  - 'Search: 4 triệu'
+  - 'Partner: 6 triệu'
+  - 'Events: 12 triệu'
+  answer: 1
+  explanation: 200 / 50 = 4 million. Partner costs 6 and Events 12.
+  explanation_vi: 200 / 50 = 4 triệu. Partner là 6 và Events là 12.
+  image: /lessons/sas-growth-economics/case-growth-channels.svg
+  image_vi: /lessons/sas-growth-economics/case-growth-channels.vi.svg
+  image_alt: Cost, customers, ARPA and churn of three channels
+  image_alt_vi: Chi phí, số khách, ARPA và churn của ba kênh
+- prompt: How long is the payback of Partner?
+  prompt_vi: Payback của Partner là bao lâu?
+  options:
+  - 7.5 months
+  - 6 months
+  - 10 months
+  - 4.8 months
+  options_vi:
+  - 7,5 tháng
+  - 6 tháng
+  - 10 tháng
+  - 4,8 tháng
+  answer: 0
+  explanation: 6 / (1.0 × 80%) = 7.5 months.
+  explanation_vi: 6 / (1,0 × 80%) = 7,5 tháng.
+  image: /lessons/sas-growth-economics/case-growth-channels.svg
+  image_vi: /lessons/sas-growth-economics/case-growth-channels.vi.svg
+  image_alt: Cost, customers, ARPA and churn of three channels
+  image_alt_vi: Chi phí, số khách, ARPA và churn của ba kênh
+- prompt: Which channel has the best LTV / CAC?
+  prompt_vi: Kênh nào có LTV / CAC tốt nhất?
+  options:
+  - Search, about 2.5
+  - Events, about 2.7
+  - Search, about 6.7
+  - Partner, about 6.7
+  options_vi:
+  - Search, khoảng 2,5
+  - Events, khoảng 2,7
+  - Search, khoảng 6,7
+  - Partner, khoảng 6,7
+  answer: 3
+  explanation: 'Partner: 0.8 / 2% = 40 million against a CAC of 6. Search: 10 against 4. Events: 32 against 12.'
+  explanation_vi: 'Partner: 0,8 / 2% = 40 triệu so với CAC 6. Search: 10 so với 4. Events: 32 so với 12.'
+  image: /lessons/sas-growth-economics/case-growth-channels.svg
+  image_vi: /lessons/sas-growth-economics/case-growth-channels.vi.svg
+  image_alt: Cost, customers, ARPA and churn of three channels
+  image_alt_vi: Chi phí, số khách, ARPA và churn của ba kênh
+- prompt: Events and Partner have the same payback. Why is Events still riskier?
+  prompt_vi: Events và Partner có payback bằng nhau. Vì sao Events vẫn rủi ro hơn?
+  options:
+  - Its gross margin is much lower
+  - It brought more new customers
+  - More cash per customer, higher churn
+  - It has a lower ARPA than Partner
+  options_vi:
+  - Biên lợi nhuận gộp thấp hơn nhiều
+  - Mang về nhiều khách mới hơn
+  - Mỗi khách tốn nhiều tiền hơn, churn cao hơn
+  - ARPA thấp hơn Partner
+  answer: 2
+  explanation: Each customer ties up 12 million and 5% leave per month. After 7.5 months about a third are gone.
+  explanation_vi: Mỗi khách chôn 12 triệu và mỗi tháng có 5% rời đi. Sau 7,5 tháng đã mất khoảng một phần ba.
+  image: /lessons/sas-growth-economics/case-growth-channels.svg
+  image_vi: /lessons/sas-growth-economics/case-growth-channels.vi.svg
+  image_alt: Cost, customers, ARPA and churn of three channels
+  image_alt_vi: Chi phí, số khách, ARPA và churn của ba kênh
+- prompt: You move the budget to Partner. What do you watch?
+  prompt_vi: Bạn chuyển ngân sách sang Partner. Cần theo dõi điều gì?
+  options:
+  - Whether ARPA is a round number
+  - Whether CAC rises as spending grows
+  - Whether the logo of the partner changes
+  - Whether Search has more visitors
+  options_vi:
+  - ARPA có phải số tròn không
+  - CAC có tăng khi chi nhiều hơn không
+  - Logo của đối tác có thay đổi không
+  - Search có thêm khách ghé thăm không
+  answer: 1
+  explanation: The first 40 customers were the easiest to win. The next ones usually cost more.
+  explanation_vi: 40 khách đầu tiên là những khách dễ có nhất. Những khách sau thường tốn hơn.
+  image: /lessons/sas-growth-economics/case-growth-channels.svg
+  image_vi: /lessons/sas-growth-economics/case-growth-channels.vi.svg
+  image_alt: Cost, customers, ARPA and churn of three channels
+  image_alt_vi: Chi phí, số khách, ARPA và churn của ba kênh

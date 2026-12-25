@@ -1,0 +1,40 @@
+slug: sql-992-lost-sales-stockout
+title: The Price of an Empty Shelf
+title_vi: Cái giá của kệ hàng trống
+type: sql
+difficulty: hard
+tags:
+- retail
+- stockout
+- lost-sales
+dialect: postgres
+timeout_s: 5
+tables:
+  products:
+    sku: TEXT
+    price: INTEGER
+  daily_stock:
+    sku: TEXT
+    day: DATE
+    units_sold: INTEGER
+    in_stock: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

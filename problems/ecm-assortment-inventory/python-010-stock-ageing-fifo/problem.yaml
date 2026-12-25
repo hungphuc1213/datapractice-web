@@ -1,0 +1,27 @@
+slug: python-010-stock-ageing-fifo
+title: "How Old Is the Stock? (FIFO)"
+title_vi: "Hàng tồn đã bao nhiêu tuổi? (FIFO)"
+type: python
+difficulty: hard
+tags: [fifo, ageing, cumsum]
+timeout_s: 10
+tables:
+  receipts:
+    sku: TEXT
+    received_date: DATE
+    units: INTEGER
+  sales:
+    sku: TEXT
+    units_sold: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

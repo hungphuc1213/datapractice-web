@@ -1,0 +1,100 @@
+# problems/mkt-attribution/quizzes/mkt-attribution-quiz-2.yaml
+slug: mkt-attribution-quiz-2
+title: 'Case: who sold the serum?'
+title_vi: 'Tình huống: ai bán được lọ serum?'
+questions:
+- prompt: How much revenue does E-mail receive with last click?
+  prompt_vi: Với last click, E-mail được ghi bao nhiêu doanh thu?
+  options:
+  - 400 thousand
+  - 600 thousand
+  - 1,200 thousand
+  - 1,000 thousand
+  options_vi:
+  - 400 nghìn
+  - 600 nghìn
+  - 1.200 nghìn
+  - 1.000 nghìn
+  answer: 3
+  explanation: E-mail is the last contact of orders A (600) and C (400).
+  explanation_vi: E-mail là lần tiếp xúc cuối của đơn A (600) và C (400).
+  image: /lessons/mkt-attribution/case-journeys.svg
+  image_vi: /lessons/mkt-attribution/case-journeys.vi.svg
+  image_alt: Three orders with their touchpoints and values
+  image_alt_vi: Ba đơn hàng cùng các touchpoint và giá trị
+- prompt: How much does Video receive with last click?
+  prompt_vi: Với last click, Video được ghi bao nhiêu?
+  options:
+  - 400 thousand
+  - 1,000 thousand
+  - '0'
+  - 200 thousand
+  options_vi:
+  - 400 nghìn
+  - 1.000 nghìn
+  - '0'
+  - 200 nghìn
+  answer: 2
+  explanation: Video is never the last contact, although it started two of the three journeys.
+  explanation_vi: Video chưa bao giờ là lần tiếp xúc cuối, dù nó mở đầu hai trong ba hành trình.
+  image: /lessons/mkt-attribution/case-journeys.svg
+  image_vi: /lessons/mkt-attribution/case-journeys.vi.svg
+  image_alt: Three orders with their touchpoints and values
+  image_alt_vi: Ba đơn hàng cùng các touchpoint và giá trị
+- prompt: How much does Video receive with the linear model?
+  prompt_vi: Với mô hình linear, Video được ghi bao nhiêu?
+  options:
+  - 600 thousand
+  - 400 thousand
+  - 1,000 thousand
+  - 200 thousand
+  options_vi:
+  - 600 nghìn
+  - 400 nghìn
+  - 1.000 nghìn
+  - 200 nghìn
+  answer: 1
+  explanation: A third of order A (200) plus half of order C (200).
+  explanation_vi: Một phần ba đơn A (200) cộng một nửa đơn C (200).
+  image: /lessons/mkt-attribution/case-journeys.svg
+  image_vi: /lessons/mkt-attribution/case-journeys.vi.svg
+  image_alt: Three orders with their touchpoints and values
+  image_alt_vi: Ba đơn hàng cùng các touchpoint và giá trị
+- prompt: Which check proves that the linear table is complete?
+  prompt_vi: Phép kiểm tra nào chứng minh bảng linear đầy đủ?
+  options:
+  - The channels add up to 1,200
+  - Each channel has the same amount
+  - E-mail has more than Search
+  - No channel has less than 100
+  options_vi:
+  - Các kênh cộng lại bằng 1.200
+  - Kênh nào cũng bằng nhau
+  - E-mail nhiều hơn Search
+  - Không kênh nào dưới 100
+  answer: 0
+  explanation: 600 + 200 + 400 = 1,200 thousand. Each model shares the same revenue. (Here the three channels happen to be equal, which proves nothing.)
+  explanation_vi: 600 + 200 + 400 = 1.200 nghìn. Mô hình nào cũng chia cùng một khoản doanh thu. (Ở đây ba kênh tình cờ bằng nhau, điều đó không chứng minh gì.)
+  image: /lessons/mkt-attribution/case-journeys.svg
+  image_vi: /lessons/mkt-attribution/case-journeys.vi.svg
+  image_alt: Three orders with their touchpoints and values
+  image_alt_vi: Ba đơn hàng cùng các touchpoint và giá trị
+- prompt: The director wants to cut Video because of the last-click report. What do you propose?
+  prompt_vi: Giám đốc muốn cắt Video dựa vào báo cáo last click. Bạn đề xuất gì?
+  options:
+  - Cut it, because last click shows 0
+  - Double it, because first click is high
+  - Rename it to Search in the report
+  - Pause it in one region and compare
+  options_vi:
+  - Cắt luôn, vì last click bằng 0
+  - Tăng gấp đôi, vì first click cao
+  - Đổi tên thành Search trong báo cáo
+  - Tạm dừng ở một khu vực rồi so sánh
+  answer: 3
+  explanation: No attribution rule shows what would happen without Video. A regional test does.
+  explanation_vi: Không quy tắc attribution nào cho biết chuyện gì xảy ra nếu không có Video. Thử nghiệm theo khu vực thì có.
+  image: /lessons/mkt-attribution/case-journeys.svg
+  image_vi: /lessons/mkt-attribution/case-journeys.vi.svg
+  image_alt: Three orders with their touchpoints and values
+  image_alt_vi: Ba đơn hàng cùng các touchpoint và giá trị

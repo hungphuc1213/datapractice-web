@@ -1,0 +1,80 @@
+# problems/scm-order-to-delivery/quizzes/scm-order-to-delivery-quiz-1.yaml
+slug: scm-order-to-delivery-quiz-1
+title: 'Quick check: OTIF and percentiles'
+title_vi: 'Kiểm tra nhanh: OTIF và phân vị'
+questions:
+- prompt: Of 200 orders, 180 are on time, 190 are complete, and 174 are both. What is the OTIF?
+  prompt_vi: Trong 200 đơn có 180 đơn đúng hẹn, 190 đơn đủ hàng và 174 đơn đạt cả hai. OTIF là bao nhiêu?
+  options:
+  - 92.5%
+  - 87%
+  - 90%
+  - 95%
+  options_vi:
+  - 92,5%
+  - 87%
+  - 90%
+  - 95%
+  answer: 1
+  explanation: 174 / 200 = 87%. Both conditions must be true for the same order.
+  explanation_vi: 174 / 200 = 87%. Cả hai điều kiện phải đúng trên cùng một đơn.
+- prompt: An order has five lines, and one arrives short. What is its OTIF result?
+  prompt_vi: Một đơn có năm dòng hàng, một dòng bị thiếu. Kết quả OTIF của đơn là gì?
+  options:
+  - Failed
+  - 80%
+  - Passed
+  - Not measurable
+  options_vi:
+  - Không đạt
+  - 80%
+  - Đạt
+  - Không đo được
+  answer: 0
+  explanation: The customer sees one order. One missing line means that it is not in full.
+  explanation_vi: Khách chỉ thấy một đơn. Thiếu một dòng là không đủ hàng.
+- prompt: What does P90 = 6 days mean?
+  prompt_vi: P90 = 6 ngày nghĩa là gì?
+  options:
+  - 90 orders take 6 days
+  - The average is 6 days
+  - 10% of the orders take 6 days or less
+  - About 90% of the orders take 6 days or less
+  options_vi:
+  - 90 đơn mất 6 ngày
+  - Trung bình là 6 ngày
+  - 10% đơn mất 6 ngày trở xuống
+  - Khoảng 90% đơn mất 6 ngày trở xuống
+  answer: 3
+  explanation: One order in ten takes longer than that.
+  explanation_vi: Cứ mười đơn có một đơn lâu hơn mức đó.
+- prompt: An order was promised for yesterday and is still on the road. How does it count in OTIF today?
+  prompt_vi: Đơn hẹn giao hôm qua nhưng vẫn đang trên đường. Hôm nay tính OTIF thế nào?
+  options:
+  - As a success
+  - As half a success
+  - As a failure
+  - It is ignored until delivery
+  options_vi:
+  - Đạt
+  - Đạt một nửa
+  - Không đạt
+  - Bỏ qua đến khi giao xong
+  answer: 2
+  explanation: The promise is already broken. Ignoring it makes the worst orders invisible.
+  explanation_vi: Lời hứa đã bị phá vỡ. Bỏ qua sẽ làm những đơn tệ nhất trở nên vô hình.
+- prompt: Total lead time is 1,000 days, of which 450 in the warehouse. What do you study first?
+  prompt_vi: Tổng lead time là 1.000 ngày, trong đó 450 ngày ở kho. Bạn xem xét gì trước?
+  options:
+  - The website design
+  - The waiting time in the warehouse
+  - The speed of the trucks on the road
+  - The colour of the boxes
+  options_vi:
+  - Thiết kế website
+  - Thời gian chờ trong kho
+  - Tốc độ của xe tải trên đường
+  - Màu thùng hàng
+  answer: 1
+  explanation: '45% of the time is spent there: it is the longest leg.'
+  explanation_vi: '45% thời gian nằm ở đó: đây là chặng dài nhất.'

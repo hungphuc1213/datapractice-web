@@ -2,7 +2,8 @@
 """GET|POST /api/problems/{slug}/tutor: ask the AI tutor about one problem (hints only).
 
 Signed-in learners with access to the problem. Quota per Vietnam calendar day: Free tutor_daily_free,
-Premium / admin tutor_daily_premium questions. Disabled (enabled=false, POST 503) without the provider key (GEMINI_API_KEY by default).
+Premium / admin tutor_daily_premium questions. Disabled (enabled=false, POST 503) without the provider key (GEMINI_API_KEY by default)
+and always for the Power BI and AI for Data Analyst courses, which must run without any paid AI service (owner decision 2026-12-23).
 """
 
 from __future__ import annotations
@@ -21,6 +22,10 @@ log = logging.getLogger(__name__)
 router = APIRouter(prefix="/problems", tags=["tutor"])
 
 
+def _enabled(topic_slug: str, settings: SettingsDep) -> bool:
+    return not topic_slug.startswith(("pbi-", "ai-", "ecm-", "bnk-", "scm-", "mkt-", "hrm-", "mfg-", "sas-", "hlc-")) and tutor.enabled(settings)
+
+
 def _msg(row: object) -> TutorMessage:
     return TutorMessage(role=row.role, body=row.body, created_at=row.created_at)  # type: ignore[attr-defined]
 
@@ -34,7 +39,7 @@ async def get_tutor(slug: str, user: CurrentUser, session: SessionDep, settings:
     limit = tutor.daily_limit(settings, has_premium(user))
     used = await tutor.asked_today(session, user.id)
     return TutorOut(
-        enabled=tutor.enabled(settings),
+        enabled=_enabled(prob.topic_slug, settings),
         limit=limit,
         remaining=max(limit - used, 0),
         messages=[_msg(r) for r in await tutor.history(session, user.id, prob.id)],
@@ -49,7 +54,7 @@ async def ask_tutor(
     if prob is None:
         raise not_found("Problem")
     require_access(user, prob.topic_slug, settings)
-    if not tutor.enabled(settings):
+    if not _enabled(prob.topic_slug, settings):
         raise ApiError(503, "tutor_disabled", "The AI tutor is not available yet")
     question = body.message.strip()
     if not question:

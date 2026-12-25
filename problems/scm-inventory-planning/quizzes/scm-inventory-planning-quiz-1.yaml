@@ -1,0 +1,80 @@
+# problems/scm-inventory-planning/quizzes/scm-inventory-planning-quiz-1.yaml
+slug: scm-inventory-planning-quiz-1
+title: 'Quick check: turnover and buffers'
+title_vi: 'Kiểm tra nhanh: vòng quay và hàng đệm'
+questions:
+- prompt: Cost of goods sold is 600 and average inventory is 100 for a 90-day quarter. What are the days on hand?
+  prompt_vi: Giá vốn hàng bán 600, tồn kho bình quân 100 trong quý 90 ngày. Số ngày tồn là bao nhiêu?
+  options:
+  - 54 days
+  - 90 days
+  - 15 days
+  - 6 days
+  options_vi:
+  - 54 ngày
+  - 90 ngày
+  - 15 ngày
+  - 6 ngày
+  answer: 2
+  explanation: Turnover = 6, and 90 / 6 = 15 days.
+  explanation_vi: Vòng quay = 6, và 90 / 6 = 15 ngày.
+- prompt: Why must turnover use cost of goods sold instead of revenue?
+  prompt_vi: Vì sao vòng quay phải dùng giá vốn thay cho doanh thu?
+  options:
+  - Cost has fewer decimals
+  - Inventory is valued at cost too
+  - Revenue is always lower than the cost
+  - Revenue is secret
+  options_vi:
+  - Giá vốn có ít số lẻ hơn
+  - Vì tồn kho cũng được ghi theo giá vốn
+  - Doanh thu luôn luôn thấp hơn giá vốn
+  - Doanh thu là bí mật
+  answer: 1
+  explanation: Both sides must be measured the same way.
+  explanation_vi: Hai vế phải được đo theo cùng một cách.
+- prompt: The lead time goes from 4 to 16 days. By how much does the safety stock grow?
+  prompt_vi: Lead time tăng từ 4 lên 16 ngày. Safety stock tăng bao nhiêu?
+  options:
+  - 2 times
+  - 4 times
+  - 12 times
+  - It stays the same
+  options_vi:
+  - 2 lần
+  - 4 lần
+  - 12 lần
+  - Giữ nguyên
+  answer: 0
+  explanation: 'It follows the square root: √16 / √4 = 4 / 2 = 2.'
+  explanation_vi: 'Nó tăng theo căn bậc hai: √16 / √4 = 4 / 2 = 2.'
+- prompt: What is the inventory position used for a reorder decision?
+  prompt_vi: Inventory position dùng để quyết định đặt hàng là gì?
+  options:
+  - On hand only
+  - On order only
+  - Sales of last week
+  - On hand + on order
+  options_vi:
+  - Chỉ hàng trong kho
+  - Chỉ hàng đang về
+  - Lượng bán tuần trước
+  - Trong kho + đang về
+  answer: 3
+  explanation: Units already on their way will cover part of the need.
+  explanation_vi: Hàng đang về sẽ đáp ứng một phần nhu cầu.
+- prompt: Turnover rises, but the availability falls to 82%. How do you read it?
+  prompt_vi: Vòng quay tăng nhưng availability giảm còn 82%. Đọc kết quả thế nào?
+  options:
+  - The warehouse is too full
+  - The cost data is missing
+  - Stock is too low and sales are being lost
+  - A complete success, capital is used very well
+  options_vi:
+  - Kho quá đầy
+  - Thiếu dữ liệu giá vốn
+  - Tồn quá thấp và đang mất doanh số
+  - Thành công trọn vẹn, vốn được dùng rất hiệu quả
+  answer: 2
+  explanation: Turnover also improves when shelves are empty.
+  explanation_vi: Vòng quay cũng đẹp lên khi kệ trống.

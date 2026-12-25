@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "account",
+    "B1": "change",
+    "C1": "movement",
+    "D1": "arr_june",
+    "E1": "retained"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "D": {
+      "format": "number",
+      "decimals": 2
+    },
+    "E": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

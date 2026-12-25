@@ -1,0 +1,100 @@
+# problems/bnk-credit-risk/quizzes/bnk-credit-risk-quiz-2.yaml
+slug: bnk-credit-risk-quiz-2
+title: 'Case: is lending getting worse?'
+title_vi: 'Tình huống: chất lượng cho vay có xấu đi không?'
+questions:
+- prompt: Compare the three vintages at the same age. What do you see?
+  prompt_vi: So ba vintage ở cùng độ tuổi. Bạn thấy gì?
+  options:
+  - Q1 is the worst because it has 3.1%
+  - Q3 is the best because two cells are empty
+  - All vintages are equal
+  - Q3 is more than twice as bad at MOB 3
+  options_vi:
+  - Q1 tệ nhất vì có 3,1%
+  - Q3 tốt nhất vì có hai ô trống
+  - Mọi vintage như nhau
+  - Q3 xấu hơn gấp đôi ở MOB 3
+  answer: 3
+  explanation: 2.9% against 1.2% and 1.3% at the same age.
+  explanation_vi: 2,9% so với 1,2% và 1,3% ở cùng độ tuổi.
+  image: /lessons/bnk-credit-risk/case-vintage.svg
+  image_vi: /lessons/bnk-credit-risk/case-vintage.vi.svg
+  image_alt: Share of loans ever 30 or more days past due, by vintage and months on book
+  image_alt_vi: Tỷ lệ từng quá hạn từ 30 ngày theo vintage và MOB
+- prompt: Why are some cells empty?
+  prompt_vi: Vì sao một số ô bị trống?
+  options:
+  - The data was deleted
+  - The loans were fully repaid before that month
+  - Those loans have not reached that age yet
+  - Nobody was late
+  options_vi:
+  - Dữ liệu đã bị xóa
+  - Khoản vay đã trả hết trước tháng đó
+  - Khoản vay chưa đạt độ tuổi đó
+  - Không ai trễ hạn
+  answer: 2
+  explanation: An empty cell means "not known yet". Writing 0 would be false.
+  explanation_vi: Ô trống nghĩa là "chưa biết". Ghi 0 là sai.
+  image: /lessons/bnk-credit-risk/case-vintage.svg
+  image_vi: /lessons/bnk-credit-risk/case-vintage.vi.svg
+  image_alt: Share of loans ever 30 or more days past due, by vintage and months on book
+  image_alt_vi: Tỷ lệ từng quá hạn từ 30 ngày theo vintage và MOB
+- prompt: If Q3 follows the path of Q1, what would its MOB 6 rate be, roughly?
+  prompt_vi: Nếu Q3 đi theo đường của Q1, tỷ lệ MOB 6 sẽ vào khoảng bao nhiêu?
+  options:
+  - About 12%
+  - About 5.8%
+  - About 2.4%
+  - About 2.9%
+  options_vi:
+  - Khoảng 12%
+  - Khoảng 5,8%
+  - Khoảng 2,4%
+  - Khoảng 2,9%
+  answer: 1
+  explanation: Q1 doubled between MOB 3 and MOB 6 (1.2% → 2.4%). 2.9% × 2 = 5.8%.
+  explanation_vi: Q1 tăng gấp đôi từ MOB 3 đến MOB 6 (1,2% → 2,4%). 2,9% × 2 = 5,8%.
+  image: /lessons/bnk-credit-risk/case-vintage.svg
+  image_vi: /lessons/bnk-credit-risk/case-vintage.vi.svg
+  image_alt: Share of loans ever 30 or more days past due, by vintage and months on book
+  image_alt_vi: Tỷ lệ từng quá hạn từ 30 ngày theo vintage và MOB
+- prompt: Which question do you ask first about Q3?
+  prompt_vi: Câu hỏi đầu tiên về Q3 là gì?
+  options:
+  - Did the approval rules or the sales channel change?
+  - Did the logo change?
+  - How many working days are in Q3 compared with Q2?
+  - Can we hide the row?
+  options_vi:
+  - Điều kiện duyệt hoặc kênh bán có thay đổi không?
+  - Logo có thay đổi không?
+  - Q3 có bao nhiêu ngày làm việc so với Q2?
+  - Có thể ẩn dòng này không?
+  answer: 0
+  explanation: A bad start in the first months usually comes from who was accepted.
+  explanation_vi: Xấu ngay từ những tháng đầu thường do đã duyệt cho ai.
+  image: /lessons/bnk-credit-risk/case-vintage.svg
+  image_vi: /lessons/bnk-credit-risk/case-vintage.vi.svg
+  image_alt: Share of loans ever 30 or more days past due, by vintage and months on book
+  image_alt_vi: Tỷ lệ từng quá hạn từ 30 ngày theo vintage và MOB
+- prompt: The overall NPL ratio is still falling. What do you tell the management?
+  prompt_vi: NPL ratio chung vẫn đang giảm. Bạn nói gì với ban lãnh đạo?
+  options:
+  - Everything is fine
+  - The vintage table must be wrong, because both cannot be true at once
+  - Stop measuring vintages
+  - Growth is hiding the problem, and the Q3 loans will show it later
+  options_vi:
+  - Mọi thứ đều ổn
+  - Bảng vintage chắc bị sai, vì hai điều này không thể cùng đúng
+  - Ngừng đo vintage
+  - Tăng trưởng đang che vấn đề, các khoản vay Q3 sẽ lộ ra sau
+  answer: 3
+  explanation: The NPL ratio looks backwards. The vintage shows the same loans months earlier.
+  explanation_vi: NPL ratio nhìn về quá khứ. Vintage cho thấy cùng những khoản vay đó sớm hơn nhiều tháng.
+  image: /lessons/bnk-credit-risk/case-vintage.svg
+  image_vi: /lessons/bnk-credit-risk/case-vintage.vi.svg
+  image_alt: Share of loans ever 30 or more days past due, by vintage and months on book
+  image_alt_vi: Tỷ lệ từng quá hạn từ 30 ngày theo vintage và MOB

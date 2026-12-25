@@ -1,19 +1,22 @@
-# App Revenue
+# Isolate App Channel Revenue
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-The mobile team's bonus depends on the completed revenue of the App channel, by year.
+The mobile team's yearly target is based on recognised revenue from the App channel. The figure must stay fixed on App, whatever the visual shows.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-120.webp)
 
 ## Requirements
 
-- Define `Total Revenue` and `Revenue` (Completed).
-- Define `App Revenue = CALCULATE ( [Revenue], dim_channel[channel_name] = "App" )`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `App Revenue`: `Revenue` restricted to the channel named `App`.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]` |
 | Values (measures to define) | `App Revenue` |

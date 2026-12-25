@@ -1,0 +1,80 @@
+# problems/hlc-quality-safety/quizzes/hlc-quality-safety-quiz-1.yaml
+slug: hlc-quality-safety-quiz-1
+title: 'Quick check: fair quality figures'
+title_vi: 'Kiểm tra nhanh: số liệu chất lượng công bằng'
+questions:
+- prompt: Which admission counts as a 30-day readmission?
+  prompt_vi: Lần nhập viện nào được tính là tái nhập viện 30 ngày?
+  options:
+  - Planned chemotherapy after 14 days
+  - Unplanned, 45 days after discharge
+  - The first stay of a new patient
+  - Unplanned, 12 days after discharge
+  options_vi:
+  - Hóa trị đã hẹn trước, sau 14 ngày
+  - Ngoài kế hoạch, 45 ngày sau xuất viện
+  - Lần nằm viện đầu của bệnh nhân mới
+  - Ngoài kế hoạch, 12 ngày sau xuất viện
+  answer: 3
+  explanation: It has to be unplanned and within 30 days.
+  explanation_vi: Phải là ngoài kế hoạch và trong vòng 30 ngày.
+- prompt: The data ends on 30 June. Up to which day do you include discharges for the 30-day rate?
+  prompt_vi: Dữ liệu dừng ở 30/6. Bạn lấy các ca xuất viện đến ngày nào để tính tỷ lệ 30 ngày?
+  options:
+  - 15 June
+  - 30 April
+  - 31 May
+  - 30 June
+  options_vi:
+  - 15/6
+  - 30/4
+  - 31/5
+  - 30/6
+  answer: 2
+  explanation: Only then has every patient been observed for 30 days.
+  explanation_vi: Chỉ khi đó mọi bệnh nhân mới được theo dõi đủ 30 ngày.
+- prompt: A ward has 6 infections in 3,000 patient days. What is the rate per 1,000 patient days?
+  prompt_vi: Một khoa có 6 ca nhiễm khuẩn trong 3.000 ngày điều trị. Tỷ lệ trên 1.000 ngày là bao nhiêu?
+  options:
+  - '18.0'
+  - '2.0'
+  - '6.0'
+  - '0.5'
+  options_vi:
+  - 18,0
+  - 2,0
+  - 6,0
+  - 0,5
+  answer: 1
+  explanation: 6 / 3,000 × 1,000 = 2.
+  explanation_vi: 6 / 3.000 × 1.000 = 2.
+- prompt: O/E is 0.8 with 50 expected deaths. How do you read it?
+  prompt_vi: O/E là 0,8 với 50 ca tử vong dự kiến. Bạn đọc thế nào?
+  options:
+  - Fewer deaths than expected
+  - 80% of the patients died
+  - More deaths than expected
+  - Too few cases to say anything
+  options_vi:
+  - Ít ca tử vong hơn dự kiến
+  - 80% bệnh nhân đã tử vong
+  - Nhiều ca tử vong hơn dự kiến
+  - Quá ít ca để kết luận
+  answer: 0
+  explanation: 40 deaths were observed where 50 were expected for this mix of patients.
+  explanation_vi: Thực tế có 40 ca trong khi dự kiến 50 ca với cơ cấu bệnh nhân này.
+- prompt: A table hides one cell as '<5' and still shows the total. What is the problem?
+  prompt_vi: Một bảng ẩn một ô thành '<5' nhưng vẫn hiện tổng. Vấn đề là gì?
+  options:
+  - The total is no longer correct
+  - The table has too many rows
+  - Readers cannot see the large cells
+  - The hidden value can be calculated
+  options_vi:
+  - Tổng không còn đúng
+  - Bảng có quá nhiều dòng
+  - Người đọc không thấy các ô lớn
+  - Có thể tính ngược ra giá trị bị ẩn
+  answer: 3
+  explanation: Total minus the visible cells reveals it. Hide a second cell or combine groups.
+  explanation_vi: Lấy tổng trừ các ô còn hiện là ra. Hãy ẩn thêm một ô hoặc gộp nhóm.

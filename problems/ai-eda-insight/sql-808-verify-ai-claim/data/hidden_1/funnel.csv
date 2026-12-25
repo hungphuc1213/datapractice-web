@@ -1,0 +1,5 @@
+period,device,sessions,orders
+before,Desktop,8017,550
+before,Mobile,3378,62
+after,Desktop,3858,287
+after,Mobile,8281,166

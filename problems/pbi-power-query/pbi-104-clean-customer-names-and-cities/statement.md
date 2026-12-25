@@ -1,10 +1,10 @@
-# Clean Customer Names and Cities
+# Standardise Customer Master Data
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **medium** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **medium** · Type: **Power Query**
 
 ## Context
 
-The CRM team will import the customer list, but names are typed in every case with stray spaces and cities use several spellings.
+The CRM migration needs clean customer master data. Names mix upper and lower case with stray spaces, and one city appears under several spellings.
 
 | Spelling | Replace with |
 |---|---|
@@ -14,6 +14,8 @@ The CRM team will import the customer list, but names are typed in every case wi
 | `Hanoi` | `Ha Noi` |
 | `HN` | `Ha Noi` |
 | `Danang` | `Da Nang` |
+
+![The raw customers: random upper case, spaces, empty cities.](/pbi/pq-quality.webp)
 
 ## Requirements
 

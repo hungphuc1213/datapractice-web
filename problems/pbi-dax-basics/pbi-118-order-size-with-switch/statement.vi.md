@@ -1,19 +1,22 @@
-# Phân loại đơn hàng bằng SWITCH
+# Phân khúc đơn hàng theo value tier
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Team bán hàng phân loại đơn theo giá trị: `Large` từ 5.000.000 VND, `Medium` từ 1.000.000 VND, dưới mức đó là `Small`.
+Sales operations sẽ chuyển đơn giá trị cao cho một đội riêng. Các tier gồm `Large` từ 5.000.000 VND, `Medium` từ 1.000.000 VND, thấp hơn là `Small`.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-118.webp)
 
 ## Yêu cầu
 
-- Thêm calculated column `fact_orders[order_size]` bằng `SWITCH ( TRUE (), ... )` trên `sales_amount`.
-- Định nghĩa `Total Orders` và `Total Revenue`: visual hiện hai measure theo `fact_orders[order_size]`.
+- Calculated column `fact_orders[order_size]`: tier của từng đơn, dựa trên `sales_amount`. Người đọc sẽ dùng cột này trong slicer.
+- `Total Orders`: số dòng của `fact_orders`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `fact_orders[order_size]` |
 | Giá trị (measure cần định nghĩa) | `Total Orders`, `Total Revenue` |

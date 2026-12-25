@@ -1,19 +1,22 @@
-# Doanh thu kênh App
+# Tách doanh thu kênh App
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Thưởng của team mobile tính theo doanh thu đơn hoàn tất của kênh App, theo năm.
+Chỉ tiêu năm của team mobile dựa trên doanh thu ghi nhận của kênh App. Con số phải luôn cố định theo App, bất kể visual đang hiển thị gì.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-120.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue` và `Revenue` (Completed).
-- Định nghĩa `App Revenue = CALCULATE ( [Revenue], dim_channel[channel_name] = "App" )`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `App Revenue`: `Revenue` giới hạn ở kênh có tên `App`.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[year]` |
 | Giá trị (measure cần định nghĩa) | `App Revenue` |

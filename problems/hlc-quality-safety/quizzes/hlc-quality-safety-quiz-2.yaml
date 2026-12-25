@@ -1,0 +1,100 @@
+# problems/hlc-quality-safety/quizzes/hlc-quality-safety-quiz-2.yaml
+slug: hlc-quality-safety-quiz-2
+title: 'Case: the ranking in the newspaper'
+title_vi: 'Tình huống: bảng xếp hạng trên báo'
+questions:
+- prompt: Which hospital has the highest crude mortality?
+  prompt_vi: Bệnh viện nào có tỷ lệ tử vong thô cao nhất?
+  options:
+  - Central, 6.6%
+  - North, 3.5%
+  - Island, 3.0%
+  - Central, 9.4%
+  options_vi:
+  - Trung tâm, 6,6%
+  - Bắc, 3,5%
+  - Đảo, 3,0%
+  - Trung tâm, 9,4%
+  answer: 0
+  explanation: 66 / 1,000. It also has by far the most high-risk patients.
+  explanation_vi: 66 / 1.000. Đây cũng là nơi có nhiều bệnh nhân nguy cơ cao nhất.
+  image: /lessons/hlc-quality-safety/case-hospitals.svg
+  image_vi: /lessons/hlc-quality-safety/case-hospitals.vi.svg
+  image_alt: Patients by risk and deaths in three hospitals
+  image_alt_vi: Số bệnh nhân theo nguy cơ và số ca tử vong của ba bệnh viện
+- prompt: How many deaths are expected in Central?
+  prompt_vi: Bệnh viện Trung tâm dự kiến có bao nhiêu ca tử vong?
+  options:
+  - '66'
+  - '110'
+  - '55'
+  - '73'
+  options_vi:
+  - '66'
+  - '110'
+  - '55'
+  - '73'
+  answer: 3
+  explanation: 300 × 1% + 700 × 10% = 3 + 70.
+  explanation_vi: 300 × 1% + 700 × 10% = 3 + 70.
+  image: /lessons/hlc-quality-safety/case-hospitals.svg
+  image_vi: /lessons/hlc-quality-safety/case-hospitals.vi.svg
+  image_alt: Patients by risk and deaths in three hospitals
+  image_alt_vi: Số bệnh nhân theo nguy cơ và số ca tử vong của ba bệnh viện
+- prompt: What is the O/E of North?
+  prompt_vi: O/E của bệnh viện Bắc là bao nhiêu?
+  options:
+  - '3.50'
+  - '0.90'
+  - '1.25'
+  - '0.80'
+  options_vi:
+  - 3,50
+  - 0,90
+  - 1,25
+  - 0,80
+  answer: 2
+  explanation: Expected 8 + 20 = 28, observed 35.
+  explanation_vi: Dự kiến 8 + 20 = 28, thực tế 35.
+  image: /lessons/hlc-quality-safety/case-hospitals.svg
+  image_vi: /lessons/hlc-quality-safety/case-hospitals.vi.svg
+  image_alt: Patients by risk and deaths in three hospitals
+  image_alt_vi: Số bệnh nhân theo nguy cơ và số ca tử vong của ba bệnh viện
+- prompt: Island has an O/E of about 1.6. What do you write in the report?
+  prompt_vi: Bệnh viện Đảo có O/E khoảng 1,6. Bạn ghi gì trong báo cáo?
+  options:
+  - Better than expected
+  - Too few cases to judge
+  - Worst hospital of the three
+  - The staff made mistakes
+  options_vi:
+  - Tốt hơn dự kiến
+  - Quá ít ca để đánh giá
+  - Bệnh viện kém nhất trong ba nơi
+  - Nhân viên đã mắc lỗi
+  answer: 1
+  explanation: Only 1.9 deaths were expected. One case more or less changes everything.
+  explanation_vi: Chỉ dự kiến 1,9 ca. Thêm hay bớt một ca là kết quả đổi hẳn.
+  image: /lessons/hlc-quality-safety/case-hospitals.svg
+  image_vi: /lessons/hlc-quality-safety/case-hospitals.vi.svg
+  image_alt: Patients by risk and deaths in three hospitals
+  image_alt_vi: Số bệnh nhân theo nguy cơ và số ca tử vong của ba bệnh viện
+- prompt: The journalist asks which hospital is best. What is the most honest answer?
+  prompt_vi: Nhà báo hỏi bệnh viện nào tốt nhất. Câu trả lời trung thực nhất là gì?
+  options:
+  - Central did better than expected, North worse
+  - North is best, its crude rate is lower
+  - Island is best, it had only three deaths
+  - Rankings of hospitals are always wrong
+  options_vi:
+  - Trung tâm tốt hơn dự kiến, Bắc kém hơn
+  - Bắc tốt nhất vì tỷ lệ thô thấp hơn
+  - Đảo tốt nhất vì chỉ có ba ca tử vong
+  - Xếp hạng bệnh viện lúc nào cũng sai
+  answer: 0
+  explanation: After the adjustment Central has an O/E of 0.90 and North 1.25. That is a reason to look closer at North.
+  explanation_vi: Sau hiệu chỉnh, Trung tâm có O/E 0,90 còn Bắc 1,25. Đó là lý do để tìm hiểu kỹ hơn ở bệnh viện Bắc.
+  image: /lessons/hlc-quality-safety/case-hospitals.svg
+  image_vi: /lessons/hlc-quality-safety/case-hospitals.vi.svg
+  image_alt: Patients by risk and deaths in three hospitals
+  image_alt_vi: Số bệnh nhân theo nguy cơ và số ca tử vong của ba bệnh viện

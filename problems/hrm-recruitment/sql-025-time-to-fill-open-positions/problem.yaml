@@ -1,0 +1,37 @@
+slug: sql-025-time-to-fill-open-positions
+title: Time to Fill Without Hiding Open Positions
+title_vi: Time to fill không giấu vị trí còn trống
+type: sql
+difficulty: medium
+tags:
+- hr
+- time-to-fill
+- median
+dialect: postgres
+timeout_s: 5
+tables:
+  positions:
+    position_id: INTEGER
+    department: TEXT
+    opened_on: DATE
+    accepted_on: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

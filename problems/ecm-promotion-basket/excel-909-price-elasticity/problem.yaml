@@ -1,0 +1,45 @@
+slug: excel-909-price-elasticity
+title: Price Elasticity
+title_vi: Độ co giãn của cầu theo giá
+type: excel
+difficulty: medium
+tags:
+- pricing
+- elasticity
+timeout_s: 10
+tables:
+  tests:
+    product: TEXT
+    old_price: INTEGER
+    new_price: INTEGER
+    old_units: INTEGER
+    new_units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - ABS
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - old_value_base
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - upside_down
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - forgets_minus

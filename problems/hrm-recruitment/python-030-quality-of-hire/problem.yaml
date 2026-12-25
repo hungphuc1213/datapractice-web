@@ -1,0 +1,28 @@
+slug: python-030-quality-of-hire
+title: "Quality of Hire, Judged Fairly"
+title_vi: "Chất lượng tuyển dụng, đánh giá công bằng"
+type: python
+difficulty: medium
+tags: [quality-of-hire, dates]
+timeout_s: 10
+tables:
+  hires:
+    employee_id: INTEGER
+    source: TEXT
+    start_date: DATE
+    leave_date: DATE
+  source_cost:
+    source: TEXT
+    cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

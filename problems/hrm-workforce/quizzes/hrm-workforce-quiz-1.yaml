@@ -1,0 +1,80 @@
+# problems/hrm-workforce/quizzes/hrm-workforce-quiz-1.yaml
+slug: hrm-workforce-quiz-1
+title: 'Quick check: counting people'
+title_vi: 'Kiểm tra nhanh: đếm nhân sự'
+questions:
+- prompt: You need the headcount of 31 December last year. What is wrong with leave_date IS NULL?
+  prompt_vi: Bạn cần headcount ngày 31/12 năm ngoái. Dùng leave_date IS NULL sai ở đâu?
+  options:
+  - It includes people who retired
+  - It drops people who left since then
+  - It counts every person twice
+  - It only returns the managers
+  options_vi:
+  - Tính cả người đã về hưu
+  - Bỏ sót người đã nghỉ từ đó đến nay
+  - Đếm mỗi người hai lần
+  - Chỉ trả về các quản lý
+  answer: 1
+  explanation: Somebody who left in March was still present on 31 December.
+  explanation_vi: Người nghỉ vào tháng 3 vẫn đang làm việc vào ngày 31/12.
+- prompt: Two people work 100%, two work 50%. What are headcount and FTE?
+  prompt_vi: Hai người làm 100%, hai người làm 50%. Headcount và FTE là bao nhiêu?
+  options:
+  - 4 and 3.0
+  - 3 and 4.0
+  - 4 and 4.0
+  - 2 and 3.0
+  options_vi:
+  - 4 và 3,0
+  - 3 và 4,0
+  - 4 và 4,0
+  - 2 và 3,0
+  answer: 0
+  explanation: Four people, and 1 + 1 + 0.5 + 0.5 = 3.0 full-time equivalents.
+  explanation_vi: Bốn người, và 1 + 1 + 0,5 + 0,5 = 3,0 FTE.
+- prompt: 180 employees in January, 220 in December, 30 left. What is the turnover?
+  prompt_vi: Tháng 1 có 180 nhân viên, tháng 12 có 220, 30 người nghỉ. Turnover là bao nhiêu?
+  options:
+  - 16.7%
+  - 13.6%
+  - 30.0%
+  - 15.0%
+  options_vi:
+  - 16,7%
+  - 13,6%
+  - 30,0%
+  - 15,0%
+  answer: 3
+  explanation: The average headcount is 200, so 30 / 200.
+  explanation_vi: Headcount bình quân là 200, nên 30 / 200.
+- prompt: The turnover of one quarter is 3%. What is the approximate yearly rate?
+  prompt_vi: Turnover một quý là 3%. Tỷ lệ cả năm khoảng bao nhiêu?
+  options:
+  - 9%
+  - 36%
+  - 12%
+  - 3%
+  options_vi:
+  - 9%
+  - 36%
+  - 12%
+  - 3%
+  answer: 2
+  explanation: Four quarters. Always say whether a rate is quarterly or annualised.
+  explanation_vi: Bốn quý. Luôn ghi rõ tỷ lệ là theo quý hay đã quy năm.
+- prompt: Most departures happen in the first three months. Where do you look first?
+  prompt_vi: Phần lớn người nghỉ rời đi trong ba tháng đầu. Bạn xem xét ở đâu trước?
+  options:
+  - The retirement age
+  - Recruitment and onboarding
+  - The pension plan
+  - The ten-year anniversary
+  options_vi:
+  - Tuổi nghỉ hưu
+  - Tuyển dụng và hội nhập
+  - Chế độ hưu trí
+  - Lễ kỷ niệm mười năm
+  answer: 1
+  explanation: Early departures often mean that the job differs from what was promised.
+  explanation_vi: Nghỉ sớm thường có nghĩa là công việc khác với những gì được hứa.

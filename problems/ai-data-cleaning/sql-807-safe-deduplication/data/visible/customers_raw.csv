@@ -1,0 +1,23 @@
+record_id,email,city,updated_at
+1,An@example.com,Hue,2026-06-14
+2,AN@EXAMPLE.COM,Ha Noi,2026-02-10
+3," binh@example.com",Da Nang,2026-02-08
+4,BINH@EXAMPLE.COM,Da Nang,2026-02-22
+5,chi@example.com,Hue,2026-01-01
+6,Chi@example.com,Can Tho,2026-06-11
+7," chi@example.com",Ha Noi,2026-06-09
+8," dung@example.com",Can Tho,2026-01-31
+9,giang@example.com,Da Nang,2026-03-28
+10,giang@example.com,Can Tho,2026-05-06
+11,Giang@example.com,Hue,2026-03-17
+12,HOA@EXAMPLE.COM,Can Tho,2026-06-12
+13,hoa@example.com,Hue,2026-05-21
+14,Hoa@example.com,Da Nang,2026-03-12
+15,Khanh@example.com,Da Nang,2026-07-18
+16," linh@example.com",Da Nang,2026-01-26
+17,Linh@example.com,Ha Noi,2026-05-22
+18,minh@example.com,Ha Noi,2026-03-10
+19,,Hue,2026-03-02
+20,,Ha Noi,2026-04-11
+21,tie@example.com,Hue,2026-05-05
+22,TIE@example.com,Da Nang,2026-05-05

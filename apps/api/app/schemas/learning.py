@@ -46,6 +46,8 @@ class LearnedOut(BaseModel):
 class QuizQuestionOut(BaseModel):
     kind: Literal["choice", "order"] = "choice"
     prompt: str
+    image: str = ""  # picture of the question (site path)
+    image_alt: str = ""
     # choice: the options, shuffled per learner (audit A3); order: the items, shuffled (code: without indentation).
     # Answers are sent back as indexes into this shown list.
     options: list[str]
@@ -70,14 +72,17 @@ class OrderAnswer(BaseModel):
     indents: list[int] | None = Field(default=None, max_length=12)  # code questions: level per line
 
 
+Answer = int | OrderAnswer
+
+
 class QuizAttemptIn(BaseModel):
     # choice: option index; order: OrderAnswer; None = skipped
-    answers: list[int | OrderAnswer | None] = Field(max_length=20)
+    answers: list[Answer | None] = Field(max_length=20)
 
 
 class QuizQuestionResult(BaseModel):
     correct: bool
-    chosen: int | OrderAnswer | None
+    chosen: Answer | None
     # choice: shown option index; order: shown positions in the right sequence.
     # None = the learner skipped this question: its answer and explanation stay hidden (audit A3).
     answer: int | list[int] | None

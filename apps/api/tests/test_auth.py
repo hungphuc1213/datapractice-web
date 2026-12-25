@@ -22,7 +22,7 @@ def test_login_sets_httponly_cookie_and_me(app: Any, settings: Any) -> None:
         assert r.json()["role"] == "student"
         set_cookie = r.headers["set-cookie"].lower()
         assert settings.cookie_name in set_cookie and "httponly" in set_cookie and "samesite=lax" in set_cookie
-        assert "password" not in r.text
+        assert PASSWORD not in r.text and "password_hash" not in r.text  # has_password (a flag) is fine
         me = c.get("/api/auth/me")
         assert me.status_code == 200 and me.json()["email"] == "student@example.com"
         assert c.post("/api/auth/logout").status_code == 204
@@ -53,8 +53,9 @@ def test_login_validation_error_format(anon: Any) -> None:
     "path",
     [
         "/api/auth/me",
-        "/api/problems/sql-001-revenue",
-        "/api/problems/sql-001-revenue/visible-data",
+        "/api/certificates",
+        "/api/notes/sql-001-revenue",
+        "/api/problems/sql-001-revenue/editorial",
     ],
 )
 def test_endpoints_require_login(anon: Any, path: str) -> None:

@@ -1,0 +1,80 @@
+# problems/bnk-business-model/quizzes/bnk-business-model-quiz-1.yaml
+slug: bnk-business-model-quiz-1
+title: 'Quick check: NIM, CASA and balances'
+title_vi: 'Kiểm tra nhanh: NIM, CASA và số dư'
+questions:
+- prompt: A bank receives 900 billion of interest and pays 500 billion. What is its net interest income?
+  prompt_vi: Ngân hàng thu 900 tỷ tiền lãi và trả 500 tỷ. Net interest income là bao nhiêu?
+  options:
+  - 500 billion
+  - 400 billion
+  - 1,400 billion
+  - 900 billion
+  options_vi:
+  - 500 tỷ
+  - 400 tỷ
+  - 1.400 tỷ
+  - 900 tỷ
+  answer: 1
+  explanation: 'Interest received minus interest paid: 900 − 500.'
+  explanation_vi: 'Lãi thu trừ lãi trả: 900 − 500.'
+- prompt: Net interest income for one quarter is 0.9% of the average earning assets. What is the annualised NIM?
+  prompt_vi: Thu nhập lãi thuần một quý bằng 0,9% tài sản sinh lãi bình quân. NIM quy năm là bao nhiêu?
+  options:
+  - 3.6%
+  - 0.9%
+  - 10.8%
+  - 0.3%
+  options_vi:
+  - 3,6%
+  - 0,9%
+  - 10,8%
+  - 0,3%
+  answer: 0
+  explanation: 'A year has four quarters: 0.9% × 4 = 3.6%.'
+  explanation_vi: 'Một năm có bốn quý: 0,9% × 4 = 3,6%.'
+- prompt: Which deposit belongs to CASA?
+  prompt_vi: Khoản tiền gửi nào thuộc CASA?
+  options:
+  - A 12-month term deposit
+  - A bond issued by the bank
+  - A 6-month certificate of deposit
+  - A salary account
+  options_vi:
+  - Tiền gửi kỳ hạn 12 tháng
+  - Trái phiếu do ngân hàng phát hành
+  - Chứng chỉ tiền gửi 6 tháng
+  - Tài khoản nhận lương
+  answer: 3
+  explanation: CASA is money that the customer can withdraw at any time.
+  explanation_vi: CASA là tiền khách có thể rút bất cứ lúc nào.
+- prompt: An analyst sums the daily balances of April to report deposits. What is wrong?
+  prompt_vi: Một analyst cộng số dư từng ngày của tháng 4 để báo cáo tiền gửi. Sai ở đâu?
+  options:
+  - Deposits must be counted in accounts and never in money
+  - Nothing, this is the normal method
+  - A balance is a snapshot and cannot be summed over time
+  - April has only 30 days
+  options_vi:
+  - Tiền gửi phải đếm theo số tài khoản, không theo số tiền
+  - Không sai, đây là cách thông thường
+  - Số dư là ảnh chụp, không thể cộng theo thời gian
+  - Tháng 4 chỉ có 30 ngày
+  answer: 2
+  explanation: The same money is counted every day. Use the month-end or the average balance.
+  explanation_vi: Cùng một số tiền bị tính mỗi ngày. Hãy dùng số dư cuối tháng hoặc bình quân.
+- prompt: Which item is a flow?
+  prompt_vi: Khoản mục nào là flow?
+  options:
+  - Number of active cards on 31 May
+  - Loans disbursed in May
+  - Loans outstanding on 31 May
+  - Deposit balance on 31 May
+  options_vi:
+  - Số thẻ đang hoạt động ngày 31/5
+  - Số tiền giải ngân trong tháng 5
+  - Dư nợ ngày 31/5
+  - Số dư tiền gửi ngày 31/5
+  answer: 1
+  explanation: A flow happens during a period and can be added.
+  explanation_vi: Flow phát sinh trong một khoảng thời gian và có thể cộng.

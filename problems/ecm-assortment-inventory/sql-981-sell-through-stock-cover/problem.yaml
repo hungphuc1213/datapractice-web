@@ -1,0 +1,41 @@
+slug: sql-981-sell-through-stock-cover
+title: Sell-through and Weeks of Cover
+title_vi: Sell-through và số tuần tồn kho
+type: sql
+difficulty: medium
+tags:
+- retail
+- inventory
+- sell-through
+dialect: postgres
+timeout_s: 5
+tables:
+  inventory:
+    sku: TEXT
+    category: TEXT
+    opening_stock: INTEGER
+    received: INTEGER
+  sales:
+    sale_date: DATE
+    sku: TEXT
+    units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

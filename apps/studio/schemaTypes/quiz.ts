@@ -4,6 +4,18 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 
 const LETTERS = "ABCDEF";
 
+const imageFields = [
+  defineField({
+    name: "image",
+    title: "Hình của câu hỏi (đường dẫn trên web)",
+    type: "string",
+    description: "Ví dụ /pbi/model.webp. File nằm trong apps/web/public.",
+    validation: (r) => r.regex(/^\/[a-z0-9/_.-]+\.(webp|png|svg)$/, { name: "đường dẫn hình" }),
+  }),
+  defineField({ name: "imageAltVi", title: "Mô tả hình (tiếng Việt)", type: "string" }),
+  defineField({ name: "imageAlt", title: "Mô tả hình (English)", type: "string" }),
+];
+
 export const quizOption = defineType({
   name: "quizOption",
   title: "Lựa chọn",
@@ -34,6 +46,7 @@ export const choiceQuestion = defineType({
   fields: [
     defineField({ name: "promptVi", title: "Câu hỏi (tiếng Việt)", type: "text", rows: 3 }),
     defineField({ name: "prompt", title: "Câu hỏi (English)", type: "text", rows: 3, validation: (r) => r.required() }),
+    ...imageFields,
     defineField({
       name: "options",
       title: "Các lựa chọn",
@@ -79,6 +92,7 @@ export const orderQuestion = defineType({
   fields: [
     defineField({ name: "promptVi", title: "Câu hỏi (tiếng Việt)", type: "text", rows: 3 }),
     defineField({ name: "prompt", title: "Câu hỏi (English)", type: "text", rows: 3, validation: (r) => r.required() }),
+    ...imageFields,
     defineField({
       name: "items",
       title: "Các bước, theo THỨ TỰ ĐÚNG (English)",

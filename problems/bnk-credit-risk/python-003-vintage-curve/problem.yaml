@@ -1,0 +1,28 @@
+slug: python-003-vintage-curve
+title: "Vintage Analysis of New Loans"
+title_vi: "Phân tích vintage các khoản vay mới"
+type: python
+difficulty: hard
+tags: [vintage, mob, cohort]
+timeout_s: 10
+tables:
+  loans:
+    loan_id: INTEGER
+    disbursed_month: DATE
+    amount: INTEGER
+  monthly_dpd:
+    loan_id: INTEGER
+    report_month: DATE
+    dpd: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

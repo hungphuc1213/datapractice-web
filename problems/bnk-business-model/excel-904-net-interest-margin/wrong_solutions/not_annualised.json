@@ -1,0 +1,8 @@
+{
+  "bug": "Forgets to annualise -> a 3 or 6 month margin looks tiny next to a yearly rate",
+  "bug_vi": "Quên quy năm -> margin của 3 hoặc 6 tháng trông rất nhỏ khi so với lãi suất năm",
+  "A2": "=ROUND((SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")-SUMIFS(book!D2:D8,book!B2:B8,\"liability\")),1)",
+  "B2": "=ROUND((SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")-SUMIFS(book!D2:D8,book!B2:B8,\"liability\"))/SUMIFS(book!C2:C8,book!B2:B8,\"earning_asset\"),4)",
+  "C2": "=ROUND(SUMIFS(book!D2:D8,book!B2:B8,\"earning_asset\")*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"earning_asset\"),4)",
+  "D2": "=ROUND(SUMIFS(book!D2:D8,book!B2:B8,\"liability\")*12/settings!A2/SUMIFS(book!C2:C8,book!B2:B8,\"liability\"),4)"
+}

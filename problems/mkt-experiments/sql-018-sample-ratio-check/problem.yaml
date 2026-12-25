@@ -1,0 +1,36 @@
+slug: sql-018-sample-ratio-check
+title: Did the 50/50 Split Work?
+title_vi: Việc chia 50/50 có đúng không?
+type: sql
+difficulty: easy
+tags:
+- marketing
+- ab-test
+- srm
+dialect: postgres
+timeout_s: 5
+tables:
+  experiment_groups:
+    experiment: TEXT
+    variant: TEXT
+    visitors: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

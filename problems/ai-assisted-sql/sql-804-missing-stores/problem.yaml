@@ -1,0 +1,41 @@
+slug: sql-804-missing-stores
+title: Three Stores Disappeared
+title_vi: Ba cửa hàng biến mất khỏi báo cáo
+type: sql
+difficulty: easy
+tags:
+- ai
+- left-join
+- completeness
+dialect: postgres
+timeout_s: 5
+tables:
+  stores:
+    store_id: INTEGER
+    store_name: TEXT
+    region: TEXT
+  orders:
+    order_id: INTEGER
+    store_id: INTEGER
+    amount: INTEGER
+    status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

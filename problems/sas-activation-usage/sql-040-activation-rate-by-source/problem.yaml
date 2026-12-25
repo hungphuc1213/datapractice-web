@@ -1,0 +1,40 @@
+slug: sql-040-activation-rate-by-source
+title: Activation Rate by Source
+title_vi: Activation rate theo nguồn đăng ký
+type: sql
+difficulty: medium
+tags:
+- saas
+- activation
+- left-join
+dialect: postgres
+timeout_s: 5
+tables:
+  users:
+    user_id: INTEGER
+    signed_up_at: TIMESTAMP
+    source: TEXT
+  events:
+    user_id: INTEGER
+    event: TEXT
+    event_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

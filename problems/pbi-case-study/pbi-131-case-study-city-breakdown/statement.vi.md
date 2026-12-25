@@ -1,19 +1,21 @@
-# Case study 3: doanh thu theo thành phố
+# Capstone 3: Đóng góp doanh thu theo thành phố
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Chia sẻ & Case study** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Triển khai, quản trị & Capstone** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Phần dưới của trang phân rã Revenue năm 2025 theo thành phố, kèm tỷ trọng của từng thành phố.
+Tầng dưới cho thấy doanh thu tập trung ở đâu, để CEO quyết định thị trường nào được ưu tiên ngân sách.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-131.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Revenue` (Completed).
-- Định nghĩa `City % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[city] ) ) )`.
+- `Revenue`: `sales_amount` của đơn Completed.
+- `City %`: tỷ trọng `Revenue` của thành phố trên mọi thành phố, trong năm 2025.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_customer[city]` |
 | Giá trị (measure cần định nghĩa) | `Revenue`, `City %` |

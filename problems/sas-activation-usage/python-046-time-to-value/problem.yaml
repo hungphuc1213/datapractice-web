@@ -1,0 +1,28 @@
+slug: python-046-time-to-value
+title: "Time to Value"
+title_vi: "Time to value: bao lâu thì thấy giá trị?"
+type: python
+difficulty: easy
+tags: [saas, time-to-value]
+timeout_s: 10
+tables:
+  signups:
+    user_id: INTEGER
+    company_size: TEXT
+    signed_up_at: TIMESTAMP
+  events:
+    user_id: INTEGER
+    event: TEXT
+    event_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

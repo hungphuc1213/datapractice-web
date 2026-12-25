@@ -1,0 +1,6 @@
+min_dpd,group,rate
+0,Current,0.01
+10,Watch,0.05
+91,Substandard,0.2
+181,Doubtful,0.5
+361,Loss,1

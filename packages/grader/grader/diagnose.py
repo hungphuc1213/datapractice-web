@@ -25,6 +25,7 @@ from pathlib import Path
 import pandas as pd
 
 from grader.compare import compare_frames
+from grader.explain import align_rows
 from grader.normalize import Cell, frame_rows, normalize_column_name, normalize_frame
 from grader.spec import CheckerConfig
 from grader.verdict import Verdict
@@ -160,6 +161,10 @@ _MESSAGES: dict[str, dict[Lang, str]] = {
         "sql": "Column `{col}` has values of a different type than expected. Check casts (::date, ::numeric, ::text).",
         "python": "Column `{col}` has values of a different type than expected. Check astype(...), "
         "pd.to_datetime and dt.strftime.",
+    },
+    "draft_same": {
+        "sql": "Your result is still identical to the AI draft, so its main mistake is not fixed yet. Compare each "
+        "column with the example output: the column that differs shows which line of the query to read again.",
     },
     "values": {
         "sql": "Some values differ from the expected output. Compare your output with the example row by row.",
@@ -362,6 +367,17 @@ def _is_num(v: Cell) -> bool:
     return isinstance(v, int | float) and not isinstance(v, bool)
 
 
+def _is_rounding(a: float, e: float) -> bool:
+    """A decimal lost, kept or cut (33 for 33.33, 33.3333 for 33.33), or a tiny drift from rounding too early.
+    A gap such as 4.07 for 5.03 is another calculation, not rounding."""
+    if math.isinf(a) or math.isinf(e) or math.isnan(a) or math.isnan(e):
+        return False
+    if a in (math.trunc(e), round(e)) and a != 0:
+        return True
+    gap = abs(a - e)
+    return gap <= 0.0101 or (gap <= 0.05 and gap <= 0.02 * abs(e))
+
+
 def _column_issue(a_vals: list[Cell], e_vals: list[Cell], tol: float) -> str | None:
     """Classify how one column differs (rows already aligned)."""
     kinds: Counter[str] = Counter()
@@ -374,7 +390,7 @@ def _column_issue(a_vals: list[Cell], e_vals: list[Cell], tol: float) -> str | N
             kinds["null"] += 1
         elif _is_num(a) and _is_num(e):
             fa, fe = float(a), float(e)  # type: ignore[arg-type]
-            if fa == math.trunc(fe) or fa == round(fe) or abs(fa - fe) < 1:
+            if _is_rounding(fa, fe):
                 kinds["rounding"] += 1
             elif fe != 0 and math.isclose(fa, -fe):
                 kinds["sign"] += 1
@@ -445,8 +461,9 @@ def visible_hints(
     if Counter(act_rows) == Counter(exp_rows) and cfg.order_matters:
         return [h("order")]
 
-    a_sorted = act_rows if cfg.order_matters else sorted(act_rows, key=_sort_key)
-    e_sorted = exp_rows if cfg.order_matters else sorted(exp_rows, key=_sort_key)
+    a_sorted, e_sorted = align_rows(act_rows, exp_rows), exp_rows
+    if a_sorted is act_rows and not cfg.order_matters:  # no key: compare the sorted rows
+        a_sorted, e_sorted = sorted(act_rows, key=_sort_key), sorted(exp_rows, key=_sort_key)
     for c, name in enumerate([str(x) for x in expected.columns]):
         issue = _column_issue([r[c] for r in a_sorted], [r[c] for r in e_sorted], cfg.float_tolerance)
         if issue:

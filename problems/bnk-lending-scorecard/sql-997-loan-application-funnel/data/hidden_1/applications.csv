@@ -1,0 +1,73 @@
+application_id,channel,applied_date,decision,amount,disbursed_date
+1,Partner,2026-05-03,rejected,104000000,
+2,Partner,2026-05-02,approved,104000000,2026-05-10
+3,Mobile app,2026-05-21,pending,53000000,
+4,Branch,2026-05-14,rejected,125000000,
+5,Mobile app,2026-05-08,approved,86000000,2026-05-13
+6,Mobile app,2026-05-06,approved,182000000,2026-05-07
+7,Branch,2026-05-14,approved,100000000,2026-05-19
+8,Branch,2026-05-20,rejected,117000000,
+9,Partner,2026-05-14,approved,150000000,
+10,Partner,2026-05-02,rejected,57000000,
+11,Partner,2026-05-23,pending,148000000,
+12,Branch,2026-05-03,approved,137000000,2026-05-04
+13,Mobile app,2026-05-18,rejected,34000000,
+14,Branch,2026-05-15,approved,42000000,2026-05-23
+15,Branch,2026-05-06,approved,51000000,
+16,Mobile app,2026-05-15,approved,139000000,2026-05-16
+17,Mobile app,2026-05-08,approved,34000000,
+18,Mobile app,2026-05-14,rejected,77000000,
+19,Mobile app,2026-05-08,approved,168000000,2026-05-14
+20,Partner,2026-05-14,rejected,120000000,
+21,Mobile app,2026-05-08,pending,192000000,
+22,Branch,2026-05-19,rejected,149000000,
+23,Branch,2026-05-12,rejected,148000000,
+24,Mobile app,2026-05-11,approved,32000000,2026-05-16
+25,Branch,2026-05-19,pending,96000000,
+26,Branch,2026-05-03,approved,171000000,
+27,Branch,2026-05-06,approved,191000000,2026-05-14
+28,Partner,2026-05-25,rejected,129000000,
+29,Branch,2026-05-21,approved,151000000,2026-05-26
+30,Partner,2026-05-21,pending,169000000,
+31,Branch,2026-05-24,approved,84000000,
+32,Mobile app,2026-05-08,approved,109000000,2026-05-13
+33,Branch,2026-05-26,approved,164000000,
+34,Branch,2026-05-11,rejected,155000000,
+35,Branch,2026-05-26,rejected,163000000,
+36,Mobile app,2026-05-02,pending,130000000,
+37,Branch,2026-05-16,approved,103000000,2026-05-17
+38,Branch,2026-05-09,approved,29000000,
+39,Branch,2026-05-26,rejected,78000000,
+40,Mobile app,2026-05-15,rejected,102000000,
+41,Mobile app,2026-05-13,approved,179000000,
+42,Mobile app,2026-05-18,rejected,191000000,
+43,Mobile app,2026-05-11,approved,178000000,2026-05-20
+44,Mobile app,2026-05-03,rejected,164000000,
+45,Branch,2026-05-20,approved,30000000,2026-05-29
+46,Partner,2026-05-14,approved,54000000,2026-05-20
+47,Mobile app,2026-05-26,pending,43000000,
+48,Mobile app,2026-05-09,rejected,56000000,
+49,Mobile app,2026-05-20,pending,180000000,
+50,Mobile app,2026-05-01,approved,155000000,2026-05-09
+51,Mobile app,2026-05-03,approved,180000000,2026-05-09
+52,Partner,2026-05-02,approved,54000000,2026-05-04
+53,Mobile app,2026-05-18,rejected,106000000,
+54,Branch,2026-05-07,rejected,50000000,
+55,Branch,2026-05-02,approved,105000000,2026-05-08
+56,Branch,2026-05-19,approved,107000000,2026-05-21
+57,Mobile app,2026-05-21,rejected,196000000,
+58,Mobile app,2026-05-10,rejected,17000000,
+59,Mobile app,2026-05-03,approved,71000000,2026-05-12
+60,Mobile app,2026-05-03,approved,89000000,
+61,Branch,2026-05-18,rejected,60000000,
+62,Partner,2026-05-16,approved,126000000,2026-05-19
+63,Mobile app,2026-05-06,approved,52000000,2026-05-07
+64,Mobile app,2026-05-10,approved,23000000,
+65,Partner,2026-05-07,approved,140000000,
+66,Branch,2026-05-12,approved,87000000,2026-05-19
+67,Partner,2026-05-25,approved,64000000,
+68,Branch,2026-05-02,approved,10000000,
+69,Branch,2026-05-21,approved,30000000,
+70,Partner,2026-05-19,rejected,183000000,
+71,Mobile app,2026-05-16,pending,128000000,
+72,Partner,2026-05-12,approved,199000000,

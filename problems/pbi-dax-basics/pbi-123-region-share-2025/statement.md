@@ -1,19 +1,22 @@
-# Region Share in 2025
+# Compare Regional Share Within a Year
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-With the year slicer on 2025, what share of the completed revenue comes from each region? The year must stay in the denominator.
+The page has a year slicer set to 2025. Regional shares must add up to 100% of 2025, not of the whole history.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-123.webp)
 
 ## Requirements
 
-- Define `Total Revenue`, `Revenue`.
-- Define `Region % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `Region %`: the region's share of `Revenue`. The denominator drops the region filter and **keeps** the year.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_customer[region]` |
 | Values (measures to define) | `Region %` |

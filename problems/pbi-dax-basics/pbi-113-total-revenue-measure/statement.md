@@ -1,19 +1,20 @@
-# Your First Measure: Total Revenue
+# Establish the Base Revenue Measure
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **easy** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **easy** · Type: **DAX**
 
 ## Context
 
-Every report of the course reuses one base measure: the sum of `sales_amount`.
+Three teams currently sum `sales_amount` in three different ways. The model needs one explicit base measure that every later KPI will reference.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-113.webp)
 
 ## Requirements
 
-- Define `Total Revenue = SUM ( fact_orders[sales_amount] )`.
-- The visual shows it by sales channel (`dim_channel[channel_name]`).
+- `Total Revenue`: sum of `sales_amount`, every order status.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_channel[channel_name]` |
 | Values (measures to define) | `Total Revenue` |

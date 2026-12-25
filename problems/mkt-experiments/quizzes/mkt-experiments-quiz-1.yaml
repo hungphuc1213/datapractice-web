@@ -1,0 +1,80 @@
+# problems/mkt-experiments/quizzes/mkt-experiments-quiz-1.yaml
+slug: mkt-experiments-quiz-1
+title: 'Quick check: planning a test'
+title_vi: 'Kiểm tra nhanh: lập kế hoạch thử nghiệm'
+questions:
+- prompt: You want to detect an effect half as large as before. How many visitors do you need?
+  prompt_vi: Bạn muốn phát hiện tác động nhỏ bằng một nửa trước đây. Cần bao nhiêu khách?
+  options:
+  - Twice as many
+  - Half as many
+  - The same number
+  - Four times as many
+  options_vi:
+  - Gấp đôi
+  - Một nửa
+  - Như cũ
+  - Gấp bốn lần
+  answer: 3
+  explanation: 'The effect is squared in the formula: 1 / 0.5² = 4.'
+  explanation_vi: 'Mức tác động được bình phương trong công thức: 1 / 0,5² = 4.'
+- prompt: The plan was 50/50. You receive 8,000 visitors in A and 9,000 in B. What do you do first?
+  prompt_vi: Kế hoạch chia 50/50. Bạn nhận 8.000 khách ở A và 9.000 ở B. Làm gì trước tiên?
+  options:
+  - Delete 1,000 visitors from group B
+  - Compare the revenue of both groups
+  - Look for an error in the split
+  - Announce the version with more visitors
+  options_vi:
+  - Xóa 1.000 khách ở nhóm B
+  - So doanh thu của hai nhóm
+  - Tìm lỗi trong việc chia nhóm
+  - Công bố phiên bản nhiều khách hơn
+  answer: 2
+  explanation: z = 500 / √(17,000 × 0.25) = 7.7. Chance does not explain this, so the result cannot be trusted.
+  explanation_vi: z = 500 / √(17.000 × 0,25) = 7,7. Ngẫu nhiên không giải thích được, nên kết quả chưa đáng tin.
+- prompt: The confidence interval of the difference is −0.2 to +0.9 points. What can you say?
+  prompt_vi: Khoảng tin cậy của chênh lệch là −0,2 đến +0,9 điểm. Bạn kết luận được gì?
+  options:
+  - Version B wins by 0.9 points
+  - An effect is not proven
+  - Version B is worse
+  - There is certainly no effect
+  options_vi:
+  - Phiên bản B thắng 0,9 điểm
+  - Chưa chứng minh được tác động
+  - Phiên bản B tệ hơn
+  - Chắc chắn không có tác động
+  answer: 1
+  explanation: The interval contains 0. A small loss and a clear gain are both still possible.
+  explanation_vi: Khoảng này chứa số 0. Giảm nhẹ hay tăng rõ rệt đều còn có thể xảy ra.
+- prompt: Why is it dangerous to look every day and stop at the first significant result?
+  prompt_vi: Vì sao xem kết quả mỗi ngày và dừng ở lần có ý nghĩa đầu tiên là nguy hiểm?
+  options:
+  - Chance produces false winners
+  - The server becomes too slow
+  - The visitors notice the test
+  - The conversion rate is halved
+  options_vi:
+  - Ngẫu nhiên tạo ra người thắng giả
+  - Server trở nên quá chậm
+  - Khách nhận ra đang bị thử nghiệm
+  - Conversion rate giảm một nửa
+  answer: 0
+  explanation: With many looks, one of them crosses the limit by luck, even if A and B are identical.
+  explanation_vi: Nhìn càng nhiều lần, càng dễ có một lần vượt ngưỡng nhờ may mắn, kể cả khi A và B giống hệt nhau.
+- prompt: What is the role of a guardrail metric?
+  prompt_vi: Guardrail metric có vai trò gì?
+  options:
+  - It replaces the primary metric
+  - It makes the test shorter
+  - It chooses the visitors of group B
+  - It stops a win that does damage
+  options_vi:
+  - Thay thế chỉ số chính
+  - Giúp thử nghiệm ngắn hơn
+  - Chọn khách cho nhóm B
+  - Chặn một chiến thắng gây thiệt hại
+  answer: 3
+  explanation: More orders are no success if refunds or complaints rise with them.
+  explanation_vi: Nhiều đơn hơn không phải thành công nếu hoàn tiền hoặc khiếu nại cũng tăng theo.

@@ -1,0 +1,5 @@
+station,step_no,material_cost,work_cost
+Paint,3,42000,94000
+Assembly,4,464000,74000
+Cut,1,270000,30000
+Weld,2,14000,101000

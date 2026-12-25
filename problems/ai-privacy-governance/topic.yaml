@@ -1,0 +1,8 @@
+# problems/ai-privacy-governance/topic.yaml
+slug: ai-privacy-governance
+title: Data Privacy & Governance
+order: 1307
+course: ai
+description: Classify data, minimise and mask it, prevent prompt injection and record AI usage.
+title_vi: Bảo mật dữ liệu và governance
+description_vi: Phân loại dữ liệu, tối thiểu hóa và che dữ liệu, phòng prompt injection, ghi nhận việc dùng AI.

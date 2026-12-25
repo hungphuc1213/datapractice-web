@@ -1,0 +1,13 @@
+hospital,risk_group,patients,deaths
+North,Medium,102,7
+Island,Low,14,0
+Central,Medium,108,4
+Island,Medium,11,0
+Central,High,180,21
+South,Medium,157,6
+South,High,78,11
+Island,High,3,0
+South,Low,157,2
+North,High,20,6
+Central,Low,72,1
+North,Low,287,5

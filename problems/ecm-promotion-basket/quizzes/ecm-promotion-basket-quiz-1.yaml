@@ -1,0 +1,80 @@
+# problems/ecm-promotion-basket/quizzes/ecm-promotion-basket-quiz-1.yaml
+slug: ecm-promotion-basket-quiz-1
+title: 'Quick check: baseline, confidence and lift'
+title_vi: 'Kiểm tra nhanh: baseline, confidence và lift'
+questions:
+- prompt: What is the baseline of a promotion?
+  prompt_vi: Baseline của một chương trình khuyến mãi là gì?
+  options:
+  - The sales target set by the manager
+  - The sales on the first day
+  - The sales expected without the promotion
+  - The highest sales of the year so far
+  options_vi:
+  - Mục tiêu do quản lý đặt
+  - Lượng bán ngày đầu tiên
+  - Lượng bán dự kiến nếu không khuyến mãi
+  - Lượng bán cao nhất tính từ đầu năm đến nay
+  answer: 2
+  explanation: The effect of a promotion is the difference from what would have happened anyway.
+  explanation_vi: Hiệu quả khuyến mãi là phần chênh lệch so với điều đằng nào cũng xảy ra.
+- prompt: Price 100, unit cost 60. With a 20% discount, how much more volume keeps the same margin?
+  prompt_vi: Giá 100, giá vốn 60. Giảm 20% thì phải bán gấp bao nhiêu để giữ nguyên lãi?
+  options:
+  - 4 times
+  - 2 times
+  - 1.2 times
+  - 1.5 times
+  options_vi:
+  - 4 lần
+  - 2 lần
+  - 1,2 lần
+  - 1,5 lần
+  answer: 1
+  explanation: The margin falls from 40 to 20, so the volume must double.
+  explanation_vi: Lãi giảm từ 40 xuống 20 nên số lượng phải gấp đôi.
+- prompt: Of 1,000 orders, 100 contain bread, 600 contain milk, and 60 contain both. What is the lift?
+  prompt_vi: Trong 1.000 đơn có 100 đơn bánh mì, 600 đơn sữa và 60 đơn có cả hai. Lift bằng bao nhiêu?
+  options:
+  - '1.0'
+  - '0.6'
+  - '6.0'
+  - '0.1'
+  options_vi:
+  - 1,0
+  - 0,6
+  - 6,0
+  - 0,1
+  answer: 0
+  explanation: 'Confidence = 60 / 100 = 60%. Share of milk = 60%. Lift = 1: no relationship.'
+  explanation_vi: 'Confidence = 60 / 100 = 60%. Tỷ trọng sữa = 60%. Lift = 1: không có mối liên hệ.'
+- prompt: Sales fall sharply in the week after the promotion. What is the most likely reason?
+  prompt_vi: Doanh số giảm mạnh ở tuần sau khuyến mãi. Lý do hợp lý nhất là gì?
+  options:
+  - The data is always wrong after a promotion
+  - The lift is above 1
+  - The baseline was zero
+  - Customers bought earlier what they needed later
+  options_vi:
+  - Dữ liệu sau khuyến mãi luôn sai
+  - Lift lớn hơn 1
+  - Baseline bằng 0
+  - Khách đã mua sớm thứ họ sẽ cần sau đó
+  answer: 3
+  explanation: This is pull-forward. Include the following weeks when you measure the gain.
+  explanation_vi: Đây là pull-forward. Hãy tính cả các tuần sau khi đo mức tăng.
+- prompt: A pair has a lift of 8, but only 2 orders contain it. What do you do?
+  prompt_vi: Một cặp có lift bằng 8 nhưng chỉ có 2 đơn. Bạn làm gì?
+  options:
+  - Remove both products
+  - Report it as the best pair of the month
+  - Ignore it until there are more orders
+  - Create a bundle at once
+  options_vi:
+  - Bỏ cả hai sản phẩm
+  - Báo cáo đây là cặp tốt nhất trong tháng
+  - Bỏ qua cho đến khi có thêm đơn
+  - Tạo combo ngay
+  answer: 2
+  explanation: With 2 orders, one more or one less changes everything. Set a minimum count.
+  explanation_vi: Với 2 đơn, thêm hay bớt một đơn là kết quả đổi hẳn. Hãy đặt số đơn tối thiểu.

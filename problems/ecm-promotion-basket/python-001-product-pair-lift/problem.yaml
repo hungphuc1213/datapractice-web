@@ -1,0 +1,23 @@
+slug: python-001-product-pair-lift
+title: "Which Products Sell Together?"
+title_vi: "Sản phẩm nào hay được mua cùng nhau?"
+type: python
+difficulty: hard
+tags: [market-basket, lift, merge]
+timeout_s: 10
+tables:
+  order_items:
+    order_id: INTEGER
+    product: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

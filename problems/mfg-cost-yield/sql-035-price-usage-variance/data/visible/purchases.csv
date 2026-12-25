@@ -1,0 +1,11 @@
+purchase_id,material,kg,price_per_kg
+1,Steel tube,557,25000
+2,Rubber,452,28000
+3,Paint,167,42000
+4,Steel tube,556,25000
+5,Paint,167,40000
+6,Steel tube,556,28000
+7,Aluminium,720,89000
+8,Rubber,451,32000
+9,Aluminium,720,90000
+10,Aluminium,720,83000

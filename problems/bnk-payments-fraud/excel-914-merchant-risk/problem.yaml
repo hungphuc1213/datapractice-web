@@ -1,0 +1,49 @@
+slug: excel-914-merchant-risk
+title: 'Merchant Risk: Chargebacks and Basis Points'
+title_vi: 'Rủi ro điểm bán: chargeback và basis point'
+type: excel
+difficulty: easy
+tags:
+- payments
+- chargeback
+- basis-point
+timeout_s: 10
+tables:
+  merchants:
+    merchant: TEXT
+    transactions: INTEGER
+    volume: INTEGER
+    chargebacks: INTEGER
+    fraud_amount: NUMERIC(10,2)
+  settings:
+    max_chargeback: NUMERIC(8,4)
+    max_bp: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - OR
+  target_cells:
+  - A1:D8
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - count_over_value
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - percent_not_bp
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - both_needed

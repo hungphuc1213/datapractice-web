@@ -1,0 +1,48 @@
+slug: excel-901-unit-economics
+title: Unit Economics by Channel
+title_vi: Unit economics theo kênh bán
+type: excel
+difficulty: medium
+tags:
+- ecommerce
+- contribution-margin
+timeout_s: 10
+tables:
+  channels:
+    channel: TEXT
+    orders: INTEGER
+    net_revenue: INTEGER
+    cogs: INTEGER
+    shipping_cost: INTEGER
+    payment_fee: INTEGER
+    marketing_cost: INTEGER
+  settings:
+    target_margin: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  target_cells:
+  - A1:D7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - forgets_marketing
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - margin_on_cost
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - relative_target

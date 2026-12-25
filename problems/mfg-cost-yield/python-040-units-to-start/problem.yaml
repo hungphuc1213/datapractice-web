@@ -1,0 +1,29 @@
+slug: python-040-units-to-start
+title: "How Many Units Do We Have to Start?"
+title_vi: "Phải bắt đầu bao nhiêu sản phẩm?"
+type: python
+difficulty: easy
+tags: [yield, prod]
+timeout_s: 10
+tables:
+  steps:
+    product: TEXT
+    step_no: INTEGER
+    step: TEXT
+    started: INTEGER
+    good: INTEGER
+  orders:
+    product: TEXT
+    units_needed: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

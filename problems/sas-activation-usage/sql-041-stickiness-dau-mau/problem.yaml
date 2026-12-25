@@ -1,0 +1,37 @@
+slug: sql-041-stickiness-dau-mau
+title: How Often Do They Come Back? DAU / MAU
+title_vi: Người dùng quay lại thường xuyên không? DAU / MAU
+type: sql
+difficulty: medium
+tags:
+- saas
+- dau-mau
+- distinct
+dialect: postgres
+timeout_s: 5
+tables:
+  activity:
+    user_id: INTEGER
+    plan: TEXT
+    activity_date: DATE
+    area: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

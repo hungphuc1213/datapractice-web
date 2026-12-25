@@ -1,0 +1,27 @@
+slug: python-039-process-capability
+title: "Centre It or Replace It?"
+title_vi: "Chỉnh tâm hay thay máy?"
+type: python
+difficulty: medium
+tags: [cpk, capability]
+timeout_s: 10
+tables:
+  measurements:
+    machine: TEXT
+    diameter_mm: NUMERIC(10,4)
+  spec:
+    part: TEXT
+    lower_spec: NUMERIC(10,4)
+    upper_spec: NUMERIC(10,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

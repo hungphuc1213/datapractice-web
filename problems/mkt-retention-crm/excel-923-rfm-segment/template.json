@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "customer_id",
+    "B1": "recency_days",
+    "C1": "avg_order",
+    "D1": "segment"
+  },
+  "editable": [
+    "A2:D9"
+  ]
+}

@@ -1,0 +1,80 @@
+# problems/mkt-retention-crm/quizzes/mkt-retention-crm-quiz-1.yaml
+slug: mkt-retention-crm-quiz-1
+title: 'Quick check: RFM, churn and LTV'
+title_vi: 'Kiểm tra nhanh: RFM, churn và LTV'
+questions:
+- prompt: Which customer needs a message today?
+  prompt_vi: Khách nào cần được nhắn tin hôm nay?
+  options:
+  - 9 orders, silent for 100 days
+  - 1 order, placed yesterday
+  - 9 orders, the last one yesterday
+  - 1 order, placed 3 years ago
+  options_vi:
+  - 9 đơn, im lặng 100 ngày
+  - 1 đơn, đặt hôm qua
+  - 9 đơn, lần cuối hôm qua
+  - 1 đơn, đặt cách đây 3 năm
+  answer: 0
+  explanation: A formerly loyal customer who becomes silent has the most to lose, and can still be won back.
+  explanation_vi: Khách từng thân thiết mà im lặng là tổn thất lớn nhất, và vẫn còn có thể kéo lại.
+- prompt: In an RFM score from 1 to 5, who receives a 5 for recency?
+  prompt_vi: Trong thang điểm RFM từ 1 đến 5, ai được 5 điểm recency?
+  options:
+  - The customers with the most days
+  - The customers with the most orders
+  - The customers with the highest spend
+  - The customers with the fewest days
+  options_vi:
+  - Khách có số ngày nhiều nhất
+  - Khách có nhiều đơn nhất
+  - Khách chi nhiều tiền nhất
+  - Khách có số ngày ít nhất
+  answer: 3
+  explanation: Few days since the last order is good, so the scale is reversed.
+  explanation_vi: Ít ngày kể từ lần mua cuối là tốt, nên thang điểm phải đảo ngược.
+- prompt: 90% of repeat orders come within 60 days. Which churn rule is reasonable?
+  prompt_vi: 90% đơn mua lại diễn ra trong vòng 60 ngày. Quy tắc churn nào hợp lý?
+  options:
+  - No order for 3 years
+  - No visit since yesterday
+  - No order for 75 days
+  - No order for 7 days
+  options_vi:
+  - 3 năm không có đơn
+  - Không ghé từ hôm qua
+  - 75 ngày không có đơn
+  - 7 ngày không có đơn
+  answer: 2
+  explanation: The limit lies a little above the normal gap between two orders.
+  explanation_vi: Ngưỡng nên nhỉnh hơn khoảng cách bình thường giữa hai lần mua.
+- prompt: Contribution per order 80,000 VND, 5 orders a year, yearly churn 50%. What is the LTV?
+  prompt_vi: Lãi đóng góp mỗi đơn 80.000 đồng, 5 đơn mỗi năm, churn 50% mỗi năm. LTV là bao nhiêu?
+  options:
+  - 1,600,000 VND
+  - 800,000 VND
+  - 400,000 VND
+  - 200,000 VND
+  options_vi:
+  - 1.600.000 đồng
+  - 800.000 đồng
+  - 400.000 đồng
+  - 200.000 đồng
+  answer: 1
+  explanation: 80,000 × 5 × (1 / 0.5) = 800,000. A churn of 50% means two years on average.
+  explanation_vi: 80.000 × 5 × (1 / 0,5) = 800.000. Churn 50% tương đương trung bình hai năm.
+- prompt: Why must LTV not be calculated from revenue?
+  prompt_vi: Vì sao không được tính LTV từ doanh thu?
+  options:
+  - The cost of goods is not deducted
+  - Revenue is never known in time
+  - Revenue contains no returning customers
+  - LTV has to be a percentage
+  options_vi:
+  - Chưa trừ giá vốn hàng bán
+  - Doanh thu không bao giờ có kịp
+  - Doanh thu không có khách quay lại
+  - LTV phải là tỷ lệ phần trăm
+  answer: 0
+  explanation: Only the contribution can pay for acquisition. With revenue, every campaign looks cheap.
+  explanation_vi: Chỉ lãi đóng góp mới trả được chi phí thu hút khách. Dùng doanh thu thì chiến dịch nào cũng trông rẻ.

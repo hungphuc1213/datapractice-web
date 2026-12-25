@@ -95,7 +95,7 @@ def test_guard_error_is_compile_error() -> None:
     assert "exactly one statement" in info.value.message
 
 
-@pytest.mark.parametrize("problem_dir", problem_params())
+@pytest.mark.parametrize("problem_dir", problem_params("sql"))
 def test_repo_solutions_and_wrong_solutions_pass_guard(problem_dir: Path) -> None:
     prob = load_problem_dir(problem_dir)
     check_sql(prob.read_solution())

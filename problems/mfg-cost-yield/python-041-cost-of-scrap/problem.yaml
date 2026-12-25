@@ -1,0 +1,29 @@
+slug: python-041-cost-of-scrap
+title: "The Later the Scrap, the Higher the Cost"
+title_vi: "Phế phẩm càng muộn càng đắt"
+type: python
+difficulty: medium
+tags: [scrap, cumsum]
+timeout_s: 10
+tables:
+  stations:
+    station: TEXT
+    step_no: INTEGER
+    material_cost: INTEGER
+    work_cost: INTEGER
+  scrapped:
+    frame_id: INTEGER
+    station: TEXT
+    reason: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

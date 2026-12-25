@@ -1,0 +1,39 @@
+slug: sql-812-small-group-suppression
+title: Share Data without Exposing People
+title_vi: Chia sẻ dữ liệu mà không lộ danh tính
+type: sql
+difficulty: medium
+tags:
+- ai
+- privacy
+- aggregation
+dialect: postgres
+timeout_s: 5
+tables:
+  purchases:
+    purchase_id: INTEGER
+    customer_id: INTEGER
+    city: TEXT
+    amount: INTEGER
+  privacy_rules:
+    min_customers: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

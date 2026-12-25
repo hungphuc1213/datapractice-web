@@ -1,0 +1,42 @@
+slug: sql-053-receivables-ageing
+title: How Old Is the Unpaid Money?
+title_vi: Khoản phải thu đã bao nhiêu ngày?
+type: sql
+difficulty: medium
+tags:
+- healthcare
+- receivables
+- ageing
+dialect: postgres
+timeout_s: 5
+tables:
+  invoices:
+    invoice_id: INTEGER
+    payer: TEXT
+    sent_on: DATE
+    amount: INTEGER
+  payments:
+    payment_id: INTEGER
+    invoice_id: INTEGER
+    paid_on: DATE
+    amount: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

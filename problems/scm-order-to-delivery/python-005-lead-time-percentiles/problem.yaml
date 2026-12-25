@@ -1,0 +1,26 @@
+slug: python-005-lead-time-percentiles
+title: "Lead Time: P50 and P90"
+title_vi: "Lead time: P50 và P90"
+type: python
+difficulty: medium
+tags: [lead-time, percentile, sla]
+timeout_s: 10
+tables:
+  shipments:
+    order_id: INTEGER
+    region: TEXT
+    order_date: DATE
+    handover_date: DATE
+    delivered_date: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

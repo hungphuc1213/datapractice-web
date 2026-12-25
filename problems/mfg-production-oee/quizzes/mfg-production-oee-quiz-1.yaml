@@ -1,0 +1,80 @@
+# problems/mfg-production-oee/quizzes/mfg-production-oee-quiz-1.yaml
+slug: mfg-production-oee-quiz-1
+title: 'Quick check: the three factors'
+title_vi: 'Kiểm tra nhanh: ba thành phần'
+questions:
+- prompt: Availability 90%, performance 80%, quality 95%. What is the OEE?
+  prompt_vi: Availability 90%, performance 80%, quality 95%. OEE là bao nhiêu?
+  options:
+  - 95.0%
+  - 68.4%
+  - 88.3%
+  - 80.0%
+  options_vi:
+  - 95,0%
+  - 68,4%
+  - 88,3%
+  - 80,0%
+  answer: 1
+  explanation: 0.90 × 0.80 × 0.95. The factors are multiplied, never averaged.
+  explanation_vi: 0,90 × 0,80 × 0,95. Các thành phần được nhân với nhau, không lấy trung bình.
+- prompt: A sensor blocks the machine for 30 seconds, fifty times a shift. Where does this loss appear?
+  prompt_vi: Cảm biến làm máy kẹt 30 giây, năm mươi lần mỗi ca. Tổn thất này nằm ở đâu?
+  options:
+  - Performance
+  - Quality
+  - Planned breaks
+  - It is not a loss
+  options_vi:
+  - Performance
+  - Quality
+  - Nghỉ theo kế hoạch
+  - Không phải tổn thất
+  answer: 0
+  explanation: Short stops are usually not recorded as downtime. They only show up as fewer units.
+  explanation_vi: Dừng ngắn thường không được ghi là dừng máy. Chúng chỉ lộ ra qua số sản phẩm ít hơn.
+- prompt: Performance is 112%. What is the most likely explanation?
+  prompt_vi: Performance là 112%. Cách giải thích hợp lý nhất?
+  options:
+  - The team worked during the break
+  - The quality rate was too low
+  - The machine is larger than others
+  - The ideal cycle time is set too long
+  options_vi:
+  - Team làm việc trong giờ nghỉ
+  - Tỷ lệ chất lượng quá thấp
+  - Máy lớn hơn các máy khác
+  - Cycle time lý tưởng được đặt quá dài
+  answer: 3
+  explanation: A machine cannot be faster than ideal. The master data needs correcting, or units were counted twice.
+  explanation_vi: Máy không thể nhanh hơn mức lý tưởng. Cần sửa dữ liệu gốc, hoặc sản phẩm bị đếm hai lần.
+- prompt: 'Shift 1: 300 of 400 possible units. Shift 2: 50 of 100. What is the OEE of the day?'
+  prompt_vi: 'Ca 1: 300 trên 400 sản phẩm có thể làm. Ca 2: 50 trên 100. OEE cả ngày là bao nhiêu?'
+  options:
+  - 75.0%
+  - 50.0%
+  - 70.0%
+  - 62.5%
+  options_vi:
+  - 75,0%
+  - 50,0%
+  - 70,0%
+  - 62,5%
+  answer: 2
+  explanation: 350 / 500 = 70%. The average of 75% and 50% gives the short shift too much weight.
+  explanation_vi: 350 / 500 = 70%. Trung bình của 75% và 50% cho ca ngắn quá nhiều trọng lượng.
+- prompt: A manager removes changeovers from the planned time. What is the effect?
+  prompt_vi: Quản đốc bỏ thời gian đổi mã hàng ra khỏi thời gian kế hoạch. Kết quả là gì?
+  options:
+  - Nothing changes in the report
+  - OEE rises, production does not
+  - OEE falls, production rises
+  - Both rise by the same amount
+  options_vi:
+  - Báo cáo không thay đổi
+  - OEE tăng, sản lượng thì không
+  - OEE giảm, sản lượng tăng
+  - Cả hai cùng tăng như nhau
+  answer: 1
+  explanation: The smaller denominator only makes the figure prettier and hides the chance to improve changeovers.
+  explanation_vi: Mẫu số nhỏ hơn chỉ làm con số đẹp lên và che mất cơ hội cải tiến việc đổi mã.

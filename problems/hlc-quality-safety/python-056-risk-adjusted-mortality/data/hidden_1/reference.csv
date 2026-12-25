@@ -1,0 +1,4 @@
+risk_group,expected_rate
+Low,0.01
+Medium,0.04
+High,0.15

@@ -45,3 +45,12 @@ def test_signature():
     assert not sc.verify_signature(_header("other", body, ts), body, "s3cret")
     assert not sc.verify_signature(_header("s3cret", body, ts - 3_600_000), body, "s3cret")
     assert not sc.verify_signature(None, body, "s3cret") and not sc.verify_signature("garbage", body, "s3cret")
+
+
+def test_choice_question_keeps_picture():
+    doc = {
+        "_type": "choiceQuestion", "prompt": "Pick", "image": "/pbi/model.webp", "imageAlt": "Model", "imageAltVi": "Mô hình",
+        "options": [{"text": "a", "isCorrect": True}, {"text": "b"}],
+    }  # fmt: skip
+    q = sc.quiz_from_doc({"slug": "a-quiz-1", "title": "T", "questions": [doc]})["questions"][0]
+    assert (q["image"], q["image_alt"], q["image_alt_vi"]) == ("/pbi/model.webp", "Model", "Mô hình")

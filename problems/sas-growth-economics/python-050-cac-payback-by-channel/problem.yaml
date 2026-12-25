@@ -1,0 +1,27 @@
+slug: python-050-cac-payback-by-channel
+title: "Which Channel Pays Itself Back?"
+title_vi: "Kênh nào tự hoàn vốn?"
+type: python
+difficulty: easy
+tags: [saas, cac, ltv]
+timeout_s: 10
+tables:
+  channels:
+    channel: TEXT
+    spend: INTEGER
+    new_customers: INTEGER
+    arpa: NUMERIC(10,4)
+    gross_margin_pct: INTEGER
+    monthly_churn_pct: NUMERIC(10,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

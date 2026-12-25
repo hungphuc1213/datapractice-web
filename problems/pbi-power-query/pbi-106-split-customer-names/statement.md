@@ -1,10 +1,12 @@
-# Split Family and Given Names
+# Parse Names for Email Personalisation
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **medium** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **medium** · Type: **Power Query**
 
 ## Context
 
-The email tool greets customers by their given names, so it needs the family name apart from the rest.
+The email platform personalises greetings from two separate fields. `customers_raw` stores a single `full_name`, which also needs cleaning first.
+
+![The Split column menu of the Power Query Editor.](/pbi/pq-split-menu.webp)
 
 ## Requirements
 

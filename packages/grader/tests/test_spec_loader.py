@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from grader.loader import (
+    MIXED_COURSES,
     THEORY_ONLY_COURSES,
     ProblemLoadError,
     course_problem_types,
@@ -134,7 +135,9 @@ def test_discover_topics_order_and_problem_topic(tmp_path: Path, make_python_pro
     assert discover_problem_dirs(tmp_path / "problems") == [first.resolve() / src.name]
     prob = load_problem_dir(first / src.name)
     assert prob.topic is not None and prob.topic.title == "Introduction to pandas"
-    assert layout_errors(tmp_path / "problems") == ["advanced/: topic has no problems yet"]
+    assert layout_errors(tmp_path / "problems") == [
+        "advanced/: a sql topic without problems needs lesson.md and a quiz"
+    ]
     assert second.is_dir()
 
 
@@ -275,8 +278,13 @@ def test_repo_has_problems() -> None:
 
 def test_repo_layout_is_valid() -> None:
     assert layout_errors(PROBLEMS_DIR) == []
-    # every problem topic has problems; theory-only topics (Data Foundations) have none by design
-    assert all(t.problem_dirs for t in discover_topics(PROBLEMS_DIR) if t.spec.course not in THEORY_ONLY_COURSES)
+    # Every topic teaches something: problems, or a lesson with quizzes (theory-only courses and lesson-only topics).
+    for t in discover_topics(PROBLEMS_DIR):
+        folder = PROBLEMS_DIR / t.slug
+        lesson = (folder / "lesson.md").is_file() and any((folder / "quizzes").glob("*.yaml"))
+        assert t.problem_dirs or lesson, f"{t.slug} has neither problems nor a lesson with a quiz"
+        if t.spec.course not in THEORY_ONLY_COURSES | MIXED_COURSES:
+            assert t.problem_dirs, f"{t.slug} has no problems"
 
 
 @pytest.mark.parametrize("problem_dir", problem_params())

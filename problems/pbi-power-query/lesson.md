@@ -1,126 +1,127 @@
-# Get Data & Power Query
+# Data preparation with Power Query
 
-Real data is rarely clean: numbers stored as text, names in random case, one city spelled five ways, orders exported twice. **Power Query** is where you fix all of it *once*: every action is recorded as a step (Applied Steps) and replayed each time you click Refresh on new data. This topic uses the raw UrbanCart tables: `orders_raw`, `orders_2025_q4`, `customers_raw`, `products`.
+UrbanCart's sales system exports a table called `orders_raw` with 2,461 rows. A careful count finds only 2,431 orders, because the export job ran twice on some days. If you load it straight into the model, revenue is overstated and no visual reports an error.
 
-## Lesson 4. Connect Excel and CSV files
+In this lesson you learn to spot problems like this before changing anything, choose the right treatment for each kind of error, put the steps in the right order, and use row counts to prove that nothing was added or lost.
 
-*On the course website the **Source** step replaces Get data: the tables are already loaded, you pick the starting one.*
+## How does Power Query work?
 
-| Source | How to connect |
-|---|---|
-| CSV / TXT file | **Home → Get data → Text/CSV** |
-| Excel file | **Home → Get data → Excel workbook**, then tick the sheets or tables in the **Navigator** |
+Power Query does what is usually called **ETL**: it extracts data from a source, transforms it and loads it into the model. Each action is recorded as an *applied step*, and the whole chain runs again at every refresh.
 
-After choosing a file, Power BI shows a preview with two buttons:
+![Power Query Editor: query list, data preview and Applied steps](/pbi/pq-editor.webp)
 
-- **Load**: straight into the model. Only for data that is already clean.
-- **Transform Data**: opens the Power Query Editor to clean first. The analyst's default.
+The source data is never changed; you are only describing how to transform it. Anyone who opens the file can read the list of steps, so give them meaningful names that explain what happened to the data.
 
-In the Power Query Editor:
+With sources such as SQL Server, Power Query can also push filtering and column selection back to the database, which is called **query folding**. Putting those steps first greatly reduces the amount of data to load.
 
-- **Queries** (left): one query per table.
-- **Applied Steps** (right): the list of steps. Click a step to see the data at that point; click ✕ to delete it.
-- For a CSV file, Power Query adds three steps by itself: *Source*, *Promoted Headers* (first row → column names) and *Changed Type* (guessed data types).
+## Look at the data before changing it
 
-> **[Screenshot to add]** The Power Query Editor with `orders_raw.csv`: Queries, Applied Steps and the status bar `10 COLUMNS, 999+ ROWS` highlighted.
+In the View tab, turn on *Column quality*, *Column distribution* and *Column profile*. They help you judge the data on five criteria:
 
-**Row counts:** Power Query previews 1,000 rows only, so the status bar says `999+ ROWS`. For the total: duplicate the query → **Transform → Count Rows**, or **Close & Apply** and look at the bottom of the Table view.
-
-## Lesson 5. Data types and profiling
-
-The icon left of a column name is its data type: `ABC` (Text), `123` (Whole Number), `1.2` (Decimal), a calendar (Date), `ABC/123` (Any: not decided). Wrong types are the number one source of errors: a numeric column stored as Text cannot be summed, a date stored as Text cannot be filtered by year.
-
-Change a type with the icon in the column header. For dates written the Vietnamese way (`31/12/2025`), use **Using Locale...** and pick *Vietnamese (Vietnam)*.
-
-**Profiling** shows the quality of each column (**View** tab):
-
-| Option | Shows |
-|---|---|
-| **Column quality** | Share of *Valid*, *Error* and *Empty* values |
-| **Column distribution** | *Distinct* values (different ones) and *unique* values (seen once) |
-| **Column profile** | Detailed statistics of the selected column: min, max, empty count... |
-
-**Important:** profiling looks at the **first 1,000 rows** by default. Click *Column profiling based on top 1000 rows* at the bottom left and choose **based on entire data set** to get the right numbers.
-
-> **[Screenshot to add]** The `status` column of `orders_raw.csv` with Column quality and Column distribution on, and the *entire data set* menu.
-
-Power Query compares text **character by character**: `Completed`, `completed` and ` Completed ` are three different values. Profiling reveals this before it breaks a report.
-
-## Lesson 6. Clean the data
-
-The most used actions (**Home** and **Transform** tabs):
-
-| Action | Where | Use it to |
+| Dimension | Question | Signal at UrbanCart |
 |---|---|---|
-| **Choose / Remove Columns** | Home | Drop unused columns |
-| **Rename** | Double-click the header | Give clear names |
-| **Filter rows** | Arrow in the header | Keep / drop rows by a condition |
-| **Replace Values** | Transform | Replace one value with another (`null` included) |
-| **Trim** | Transform → Format | Remove spaces at the **start and end** of text |
-| **Clean** | Transform → Format | Remove non-printable characters (line breaks, tabs) |
-| **Capitalize Each Word** | Transform → Format | Upper-case each word's first letter: `NGUYEN minh anh` → `Nguyen Minh Anh` |
-| **Remove Duplicates** | Home → Remove Rows | Remove duplicate rows |
+| Completeness | Are values missing? | `city` is empty for 16 customers |
+| Uniqueness | Do keys repeat? | 30 repeated order rows |
+| Validity | Right type and range? | Dates imported as text |
+| Consistency | One spelling per entity? | 12 variants of `status` for 3 states |
+| Accuracy | Does it match the source system? | Reconcile row counts and totals |
 
-Three classic mistakes:
+![Column quality on customers_raw: city is 3% Empty](/pbi/pq-quality.webp)
 
-1. **Remove Duplicates looks at the selected columns.** Select every column (Ctrl+A on the headers) to remove fully identical rows. With only `customer_id` selected, Power Query keeps one order per customer.
-2. **Replace Values and *Match entire cell contents*.** When replacing `HCM` with `Ho Chi Minh City`, tick *Match entire cell contents* (under *Advanced options*), otherwise the `HCM` inside `TP HCM` is replaced too.
-3. **Clean first, filter after.** Filtering `status = Cancelled` before Trim and Capitalize keeps only one of the spellings.
+One detail is easy to miss: by default Power Query only looks at the first 1,000 rows. Click the text in the bottom left corner and choose *based on entire data set* before drawing conclusions.
 
-Step order matters: Power Query runs Applied Steps top-down. You can drag a step up or down, but check the result afterwards.
+## An empty cell is not always an error
 
-## Lesson 7. Add columns
+Before you replace or delete an empty cell, find out why it is empty. The three columns below all contain nulls, yet each needs a different treatment:
 
-**Split Column** (Home → Split Column → By Delimiter) splits a text column into several:
-
-| Option | `Nguyen Minh Anh` split on space |
-|---|---|
-| Left-most delimiter | `Nguyen` · `Minh Anh` |
-| Right-most delimiter | `Nguyen Minh` · `Anh` |
-| Each occurrence of the delimiter | `Nguyen` · `Minh` · `Anh` |
-
-**Custom Column** (Add Column → Custom Column): an M formula using other columns, written in square brackets:
-
-```m
-= [list_price] - [unit_cost]
-```
-
-Then set the new column's type (custom columns start as *Any*).
-
-**Conditional Column** (Add Column → Conditional Column): a column from conditions, like nested IFs built with a dialog. Conditions are read **top-down** and the first true one wins, so put the strictest condition first.
-
-> **[Screenshot to add]** The Conditional Column dialog with the `Budget` / `Mid-range` / `Premium` branches.
-
-## Lesson 8. Merge & Append
-
-Two ways to combine tables:
-
-| | **Merge Queries** | **Append Queries** |
+| Column | Why it is empty | Treatment |
 |---|---|---|
-| Same as | SQL JOIN / XLOOKUP | UNION ALL / pasting below |
-| Result | Adds **columns** from another table on a key | Adds the other table's **rows** below |
-| UrbanCart example | Orders + category from `products.csv` | `orders_raw.csv` + `orders_2025_q4.csv` |
+| `discount_pct` | The order had no promotion | Replace with `0` |
+| `ship_date` | The order was cancelled, never shipped | Keep the null |
+| `city` | The customer did not declare it | Set `Unknown` so it stays visible in reports |
 
-**Merge** (Home → Merge Queries): pick the second table, click the key column in both, choose the *Join Kind*:
+![Orders with an empty discount_pct](/pbi/pq-missing.webp)
 
-- **Left Outer** (default): keeps every row of the first table. The most used.
-- **Inner**: only rows that match in both tables.
-- **Left Anti**: rows of the first table with **no** match in the second (find orphans).
+The most dangerous option is deleting a whole row because one column is empty. You would lose the real revenue of that order.
 
-After a merge, the new column holds a whole table: click the expand icon (two arrows) to pick the columns you need, and untick *Use original column name as prefix* for short names.
+## Declare the right data types
 
-**Append** (Home → Append Queries → *as New*) stacks rows by **column name**. Both tables should use the same names; a column only one table has is `null` in the other table's rows.
+A CSV file only contains text, so check two things after connecting. First, has the header row become the column names? If not, use *Use First Row as Headers*. Second, does each column have the right type: numbers to add, dates to filter by time, and customer codes as text so that leading zeros survive.
 
-> **[Screenshot to add]** The Merge Queries dialog between the Q4 orders and products, Left Outer selected, with the match count at the bottom.
+![The data type menu, including Using locale](/pbi/pq-types.webp)
 
-## Power Query on the website
+Date columns need the most care. In Vietnam `03/04/2025` means 3 April, while a computer with US settings reads 4 March. No error appears, because both are valid dates. For such a column choose *Using locale…* and declare the original format of the file. The result is then the same on every machine.
 
-The course's query builder uses the step names of the Power Query Editor:
+## Remove duplicates
 
-1. The **Source** step picks the starting table (like Get data + Navigator).
-2. **Add a step…** to pick an action: Choose Columns, Trim, Replace Values, Filter Rows, Split Column, Custom Column, Conditional Column, Merge Queries, Append Queries, Group By...
-3. Each step has the fields of the Power BI dialog (column, condition, value, *Match entire cell contents*...). Use the arrows to reorder steps, the bin to delete one.
-4. **Run** shows the table after the last step on Test 1's data. The source tables are in the **Data** tab.
-5. **Submit** once the table has the columns the statement asks for.
+*Remove duplicates* only considers the columns you have selected, so the wrong selection deletes the wrong data.
 
-A Custom Column formula uses column names in square brackets: `[list_price] - [unit_cost]`, `[first_name] & " " & [last_name]`.
+![Deduplicated on customer_id alone: one order left per customer](/pbi/pq-one-per-customer.webp)
+
+Take these three rows:
+
+| order_id | customer_id | sales_amount |
+|---|---|---|
+| 501 | C07 | 250,000 |
+| 501 | C07 | 250,000 |
+| 502 | C07 | 400,000 |
+
+If you select every column, Power Query removes one copy of order 501 and the total is 650,000, which is correct. If you select only `customer_id`, a single row of 250,000 remains and order 502 disappears. For `orders_raw`, select every column so that only identical rows are removed. Deduplicate on `order_id` alone only when you know which record to keep.
+
+## Standardise text
+
+Power Query distinguishes case and spaces, so `completed`, ` Completed` and `COMPLETED` are three different groups.
+
+![One status split into many groups](/pbi/pq-status.webp)
+
+A safe order is *Trim* to remove spaces at both ends, then *Capitalize Each Word* to unify the case, then *Replace Values* to reach the standard name, and filtering last.
+
+When you replace `HCM` with `Ho Chi Minh City`, remember to turn on *Match entire cell contents*. Otherwise `TP HCM` becomes `TP Ho Chi Minh City`.
+
+## Split a column and add new ones
+
+*Split Column* breaks one column into several at a delimiter, and you choose where. For the name `Tran Thi Lan`, *Left-most delimiter* splits at the first space and gives `Tran` and `Thi Lan`. *Each occurrence* splits at every space and gives three columns. *Trim* before you split, because an extra leading space creates an empty family name.
+
+*Custom Column* calculates a new value from existing columns, for example `[quantity] * [unit_price]`. *Conditional Column* assigns groups based on conditions.
+
+![Conditional column for price_band with its two conditions in the wrong order](/pbi/pq-conditional.webp)
+
+The conditions of a conditional column are checked from top to bottom and stop at the first one that is true. In the picture, a product priced at 300,000 already satisfies `< 2,000,000`, so it lands in Mid-range and the Budget group never appears. To fix it, put the smallest threshold first.
+
+## Combine tables with Append and Merge
+
+| Operation | SQL equivalent | Effect | Example |
+|---|---|---|---|
+| Append | `UNION ALL` | Adds rows | Add `orders_2025_q4` to `orders_raw` |
+| Merge | `JOIN` | Adds columns | Bring `category` from `products` |
+
+![The Merge dialog and its six join kinds](/pbi/pq-join-kinds.webp)
+
+You will use two of the six join kinds most of the time. Left outer keeps every row of the first table, which suits adding information to orders. Left anti returns the rows without a match, which is handy for finding orders that point to a product that does not exist.
+
+The biggest risk in a merge is a repeated key in the second table. Say order 501, worth 250,000, contains product P3, and `products` lists P3 twice. After the merge, order 501 sits on two rows and the total becomes 500,000. This is called **fan-out**. To avoid this, check the key's *Column distribution* in the second table before merging: distinct must equal unique.
+
+## Reconcile row counts before loading
+
+| Step | Rows |
+|---|---|
+| `orders_raw` | 2,461 |
+| After deduplication | 2,431 |
+| Append `orders_2025_q4` (533) | 2,964 |
+| `fact_orders` in the model | 2,964 |
+
+Keep this table in your handover document. When someone doubts the figures, it is the easiest evidence to understand.
+
+> [!TRY]
+>
+> The `status` column has three spellings: `" completed"`, `"COMPLETED"` and `"Completed"`. You only need completed orders and have three steps: Filter, Capitalize Each Word, Trim. Which order should they go in, and what happens if you filter `Completed` first?
+
+> [!ANSWER]
+>
+> The right order is Trim, then Capitalize Each Word, and Filter last.
+>
+> If you filter first, Power Query keeps only the rows spelled exactly `Completed` and drops the other two spellings. There is no error message, revenue is simply lower than it should be. You can detect it by comparing the row counts before and after the filter.
+
+## In short
+
+Look at the whole dataset before changing it, and learn why a cell is empty before you replace or delete it. Standardise text first, then filter and combine. Append makes a table longer, Merge makes it wider, and after every merge you should check the row count again.

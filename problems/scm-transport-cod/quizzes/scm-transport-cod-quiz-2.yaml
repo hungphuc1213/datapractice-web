@@ -1,0 +1,100 @@
+# problems/scm-transport-cod/quizzes/scm-transport-cod-quiz-2.yaml
+slug: scm-transport-cod-quiz-2
+title: 'Case: which hub is really cheaper?'
+title_vi: 'Tình huống: hub nào thật sự rẻ hơn?'
+questions:
+- prompt: What is the cost per stop of hub B?
+  prompt_vi: Chi phí mỗi điểm dừng của hub B là bao nhiêu?
+  options:
+  - 36,000
+  - 27,000
+  - 45,000
+  - 30,000
+  options_vi:
+  - '36.000'
+  - '27.000'
+  - '45.000'
+  - '30.000'
+  answer: 1
+  explanation: '54 million / 2,000 = 27,000: the lowest of the three.'
+  explanation_vi: '54 triệu / 2.000 = 27.000: thấp nhất trong ba hub.'
+  image: /lessons/scm-transport-cod/case-hubs.svg
+  image_vi: /lessons/scm-transport-cod/case-hubs.vi.svg
+  image_alt: Route cost, stops and deliveries of three hubs
+  image_alt_vi: Chi phí tuyến, điểm dừng và số đơn giao được của ba hub
+- prompt: Which hub has the lowest cost per successful delivery?
+  prompt_vi: Hub nào có chi phí mỗi đơn giao thành công thấp nhất?
+  options:
+  - A and C, both 40,000
+  - B, with 27,000
+  - B, with 45,000
+  - C only, with 36,000
+  options_vi:
+  - A và C, đều 40.000
+  - B, với 27.000
+  - B, với 45.000
+  - Chỉ C, với 36.000
+  answer: 0
+  explanation: 'A: 60 / 1,500 = 40,000. B: 54 / 1,200 = 45,000. C: 45 / 1,125 = 40,000.'
+  explanation_vi: 'A: 60 / 1.500 = 40.000. B: 54 / 1.200 = 45.000. C: 45 / 1.125 = 40.000.'
+  image: /lessons/scm-transport-cod/case-hubs.svg
+  image_vi: /lessons/scm-transport-cod/case-hubs.vi.svg
+  image_alt: Route cost, stops and deliveries of three hubs
+  image_alt_vi: Chi phí tuyến, điểm dừng và số đơn giao được của ba hub
+- prompt: Hub B looks cheapest per stop but is the most expensive per delivery. Why?
+  prompt_vi: Hub B rẻ nhất theo điểm dừng nhưng đắt nhất theo đơn giao được. Vì sao?
+  options:
+  - Its routes cost the most
+  - It has the fewest stops
+  - Its drivers are paid more
+  - 40% of its stops fail
+  options_vi:
+  - Chi phí tuyến cao nhất
+  - Ít điểm dừng nhất
+  - Lương tài xế cao hơn
+  - 40% điểm dừng thất bại
+  answer: 3
+  explanation: 1,200 / 2,000 = 60% success. Failed stops are paid but deliver nothing.
+  explanation_vi: 1.200 / 2.000 = 60% thành công. Điểm dừng thất bại vẫn tốn tiền mà không giao được gì.
+  image: /lessons/scm-transport-cod/case-hubs.svg
+  image_vi: /lessons/scm-transport-cod/case-hubs.vi.svg
+  image_alt: Route cost, stops and deliveries of three hubs
+  image_alt_vi: Chi phí tuyến, điểm dừng và số đơn giao được của ba hub
+- prompt: Hub B raises its success to 75% at the same cost. What is the new cost per delivery?
+  prompt_vi: Hub B nâng tỷ lệ thành công lên 75% với chi phí như cũ. Chi phí mỗi đơn mới là bao nhiêu?
+  options:
+  - 40,500
+  - 27,000
+  - 36,000
+  - 45,000
+  options_vi:
+  - '40.500'
+  - '27.000'
+  - '36.000'
+  - '45.000'
+  answer: 2
+  explanation: 2,000 × 75% = 1,500 deliveries. 54 million / 1,500 = 36,000.
+  explanation_vi: 2.000 × 75% = 1.500 đơn. 54 triệu / 1.500 = 36.000.
+  image: /lessons/scm-transport-cod/case-hubs.svg
+  image_vi: /lessons/scm-transport-cod/case-hubs.vi.svg
+  image_alt: Route cost, stops and deliveries of three hubs
+  image_alt_vi: Chi phí tuyến, điểm dừng và số đơn giao được của ba hub
+- prompt: Hub C serves a rural area. What do you add before ranking the managers?
+  prompt_vi: Hub C phục vụ vùng nông thôn. Cần bổ sung gì trước khi xếp hạng quản lý hub?
+  options:
+  - Nothing, delivered parcels already make the hubs comparable
+  - Distance or stops per hour, to compare like with like
+  - The colour of the vans
+  - The names of the drivers
+  options_vi:
+  - Không cần, số đơn giao được đã đủ để so sánh các hub
+  - Quãng đường hoặc số điểm dừng mỗi giờ để so sánh công bằng
+  - Màu xe
+  - Tên tài xế
+  answer: 1
+  explanation: Low density makes each stop more expensive, whatever the manager does.
+  explanation_vi: Mật độ thấp làm mỗi điểm dừng đắt hơn, dù quản lý làm tốt đến đâu.
+  image: /lessons/scm-transport-cod/case-hubs.svg
+  image_vi: /lessons/scm-transport-cod/case-hubs.vi.svg
+  image_alt: Route cost, stops and deliveries of three hubs
+  image_alt_vi: Chi phí tuyến, điểm dừng và số đơn giao được của ba hub

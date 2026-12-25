@@ -1,0 +1,23 @@
+slug: python-002-abc-classes
+title: "ABC Analysis of the Assortment"
+title_vi: "Phân tích ABC danh mục hàng"
+type: python
+difficulty: medium
+tags: [abc, pareto, cumsum]
+timeout_s: 10
+tables:
+  sales:
+    sku: TEXT
+    revenue: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

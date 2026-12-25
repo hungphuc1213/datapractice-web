@@ -1,0 +1,36 @@
+slug: sql-978-seasonal-naive-forecast
+title: Same Month Last Year
+title_vi: Bằng cùng tháng năm trước
+type: sql
+difficulty: medium
+tags:
+- forecast
+- seasonality
+- self-join
+dialect: postgres
+timeout_s: 5
+tables:
+  monthly_sales:
+    sku: TEXT
+    month: DATE
+    units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,47 @@
+slug: excel-925-time-to-fill
+title: Time to Fill, Open Positions Included
+title_vi: Time to fill, tính cả vị trí còn trống
+type: excel
+difficulty: medium
+tags:
+- hr
+- recruitment
+- dates
+timeout_s: 10
+tables:
+  positions:
+    position: TEXT
+    opened: DATE
+    hire_applied: DATE
+    offer_accepted: DATE
+  settings:
+    report_date: DATE
+    target_days: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  target_cells:
+  - A1:E9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - empty_date_is_zero
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - hire_from_opening
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - open_not_late

@@ -39,13 +39,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e packages/grader
-          python -m pip install "psycopg[binary]" pytest
+          python -m pip install "psycopg[binary]" pytest pytest-xdist
 
       - name: Validate problems
         run: python scripts/validate_problems.py problems/
 
+      # After "Validate problems", which skips the Excel answers without the engine: the tests below check them.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the Excel engine
+        working-directory: sandboxes/excel
+        run: npm install --omit=dev --no-audit --no-fund
+
       - name: Run grader tests
-        run: python -m pytest packages/grader/tests -q
+        run: python -m pytest packages/grader/tests -q -n auto
 
   api:
     name: API + database

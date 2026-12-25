@@ -1,19 +1,22 @@
-# Order Size with SWITCH
+# Segment Orders by Value Tier
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-Sales classifies orders by amount: `Large` from 5,000,000 VND, `Medium` from 1,000,000 VND, `Small` below.
+Sales operations will route high-value orders to a dedicated team. The tiers are `Large` from 5,000,000 VND, `Medium` from 1,000,000 VND and `Small` below.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-118.webp)
 
 ## Requirements
 
-- Add the calculated column `fact_orders[order_size]` with `SWITCH ( TRUE (), ... )` on `sales_amount`.
-- Define `Total Orders` and `Total Revenue`: the visual shows them by `fact_orders[order_size]`.
+- Calculated column `fact_orders[order_size]`: the tier of each order, from `sales_amount`. Readers will use it in slicers.
+- `Total Orders`: number of rows of `fact_orders`.
+- `Total Revenue`: sum of `sales_amount`, every order status.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `fact_orders[order_size]` |
 | Values (measures to define) | `Total Orders`, `Total Revenue` |

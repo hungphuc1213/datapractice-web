@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "campaign",
+    "B1": "lift_points",
+    "C1": "incremental_orders",
+    "D1": "cost_per_incremental",
+    "E1": "result"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "E": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

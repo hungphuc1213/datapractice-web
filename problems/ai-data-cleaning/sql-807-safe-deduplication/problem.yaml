@@ -1,0 +1,37 @@
+slug: sql-807-safe-deduplication
+title: Deduplicate without Losing Customers
+title_vi: Khử trùng lặp mà không mất khách
+type: sql
+difficulty: hard
+tags:
+- ai
+- data-cleaning
+- deduplication
+dialect: postgres
+timeout_s: 5
+tables:
+  customers_raw:
+    record_id: INTEGER
+    email: TEXT
+    city: TEXT
+    updated_at: DATE
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

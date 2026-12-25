@@ -1,0 +1,100 @@
+# problems/sas-subscription-revenue/quizzes/sas-subscription-revenue-quiz-2.yaml
+slug: sas-subscription-revenue-quiz-2
+title: 'Case: two months of growth'
+title_vi: 'Tình huống: hai tháng tăng trưởng'
+questions:
+- prompt: What is the closing MRR of June?
+  prompt_vi: MRR cuối tháng 6 là bao nhiêu?
+  options:
+  - 610 million
+  - 440 million
+  - 470 million
+  - 540 million
+  options_vi:
+  - 610 triệu
+  - 440 triệu
+  - 470 triệu
+  - 540 triệu
+  answer: 2
+  explanation: 440 + 90 + 10 − 10 − 60 = 470.
+  explanation_vi: 440 + 90 + 10 − 10 − 60 = 470.
+  image: /lessons/sas-subscription-revenue/case-movements.svg
+  image_vi: /lessons/sas-subscription-revenue/case-movements.vi.svg
+  image_alt: MRR movements of May and June
+  image_alt_vi: Biến động MRR của tháng 5 và tháng 6
+- prompt: By how much did MRR grow in May?
+  prompt_vi: MRR tháng 5 tăng bao nhiêu phần trăm?
+  options:
+  - 5%
+  - 10%
+  - 15%
+  - 9.1%
+  options_vi:
+  - 5%
+  - 10%
+  - 15%
+  - 9,1%
+  answer: 1
+  explanation: Net +40 on an opening MRR of 400. The base is the opening value, not the closing one.
+  explanation_vi: Tăng ròng 40 trên MRR đầu tháng là 400. Mẫu số là giá trị đầu tháng, không phải cuối tháng.
+  image: /lessons/sas-subscription-revenue/case-movements.svg
+  image_vi: /lessons/sas-subscription-revenue/case-movements.vi.svg
+  image_alt: MRR movements of May and June
+  image_alt_vi: Biến động MRR của tháng 5 và tháng 6
+- prompt: What is the quick ratio of June?
+  prompt_vi: Quick ratio của tháng 6 là bao nhiêu?
+  options:
+  - '1.4'
+  - '3.0'
+  - '0.7'
+  - '1.7'
+  options_vi:
+  - 1,4
+  - 3,0
+  - 0,7
+  - 1,7
+  answer: 0
+  explanation: (90 + 10) / (10 + 60) = 1.4. May reached 60 / 20 = 3.0. (With churn alone you get 1.7.)
+  explanation_vi: (90 + 10) / (10 + 60) = 1,4. Tháng 5 đạt 60 / 20 = 3,0. (Nếu chỉ lấy churn, bạn được 1,7.)
+  image: /lessons/sas-subscription-revenue/case-movements.svg
+  image_vi: /lessons/sas-subscription-revenue/case-movements.vi.svg
+  image_alt: MRR movements of May and June
+  image_alt_vi: Biến động MRR của tháng 5 và tháng 6
+- prompt: June won 100 million and May only 60. Which month was healthier?
+  prompt_vi: Tháng 6 thu thêm 100 triệu, tháng 5 chỉ 60. Tháng nào khỏe hơn?
+  options:
+  - June, because it won far more
+  - Both, as MRR grew each time
+  - Neither can be compared
+  - May, because it lost far less
+  options_vi:
+  - Tháng 6, vì thu thêm nhiều hơn
+  - Như nhau, vì MRR đều tăng
+  - Không thể so sánh được
+  - Tháng 5, vì mất ít hơn hẳn
+  answer: 3
+  explanation: June replaced 70 of the 100 million it won. May kept two thirds of its gain.
+  explanation_vi: Tháng 6 phải bù 70 trong 100 triệu thu thêm. Tháng 5 giữ được hai phần ba.
+  image: /lessons/sas-subscription-revenue/case-movements.svg
+  image_vi: /lessons/sas-subscription-revenue/case-movements.vi.svg
+  image_alt: MRR movements of May and June
+  image_alt_vi: Biến động MRR của tháng 5 và tháng 6
+- prompt: The July report opens with 480 instead of 470. What do you check first?
+  prompt_vi: Báo cáo tháng 7 mở đầu bằng 480 thay vì 470. Bạn kiểm tra gì trước?
+  options:
+  - The number of visitors in July
+  - The exchange rate of the dollar
+  - A movement that is missing in June
+  - The price list of the next year
+  options_vi:
+  - Số khách ghé thăm trong tháng 7
+  - Tỷ giá đồng đô la
+  - Một biến động bị thiếu trong tháng 6
+  - Bảng giá của năm sau
+  answer: 2
+  explanation: Closing of June and opening of July must be equal. For example, a returning customer with 10 million was left out.
+  explanation_vi: Cuối tháng 6 và đầu tháng 7 phải bằng nhau. Ví dụ có một khách quay lại trị giá 10 triệu bị bỏ sót.
+  image: /lessons/sas-subscription-revenue/case-movements.svg
+  image_vi: /lessons/sas-subscription-revenue/case-movements.vi.svg
+  image_alt: MRR movements of May and June
+  image_alt_vi: Biến động MRR của tháng 5 và tháng 6

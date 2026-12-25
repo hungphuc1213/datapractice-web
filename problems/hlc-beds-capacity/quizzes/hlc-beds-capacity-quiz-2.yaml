@@ -1,0 +1,100 @@
+# problems/hlc-beds-capacity/quizzes/hlc-beds-capacity-quiz-2.yaml
+slug: hlc-beds-capacity-quiz-2
+title: 'Case: the full ward'
+title_vi: 'Tình huống: khoa bị đầy'
+questions:
+- prompt: What is the occupancy of internal medicine?
+  prompt_vi: Công suất giường của khoa Nội là bao nhiêu?
+  options:
+  - 80%
+  - 85%
+  - 55%
+  - 95%
+  options_vi:
+  - 80%
+  - 85%
+  - 55%
+  - 95%
+  answer: 3
+  explanation: 855 / (30 × 30) = 95%.
+  explanation_vi: 855 / (30 × 30) = 95%.
+  image: /lessons/hlc-beds-capacity/case-wards.svg
+  image_vi: /lessons/hlc-beds-capacity/case-wards.vi.svg
+  image_alt: Beds, patient days and discharges of three wards
+  image_alt_vi: Số giường, ngày giường và số ca xuất viện của ba khoa
+- prompt: What is the average length of stay in surgery?
+  prompt_vi: Số ngày nằm viện trung bình của khoa Ngoại là bao nhiêu?
+  options:
+  - 24 days
+  - 3.0 days
+  - 5.0 days
+  - 5.7 days
+  options_vi:
+  - 24 ngày
+  - 3,0 ngày
+  - 5,0 ngày
+  - 5,7 ngày
+  answer: 2
+  explanation: 600 patient days / 120 discharges.
+  explanation_vi: 600 ngày giường / 120 ca xuất viện.
+  image: /lessons/hlc-beds-capacity/case-wards.svg
+  image_vi: /lessons/hlc-beds-capacity/case-wards.vi.svg
+  image_alt: Beds, patient days and discharges of three wards
+  image_alt_vi: Số giường, ngày giường và số ca xuất viện của ba khoa
+- prompt: How many beds does internal medicine need at a target of 85%?
+  prompt_vi: Khoa Nội cần bao nhiêu giường ở mức mục tiêu 85%?
+  options:
+  - '36'
+  - '34'
+  - '30'
+  - '29'
+  options_vi:
+  - '36'
+  - '34'
+  - '30'
+  - '29'
+  answer: 1
+  explanation: 855 / 30 = 28.5 patients per night, 28.5 / 0.85 = 33.5, rounded up.
+  explanation_vi: 855 / 30 = 28,5 bệnh nhân mỗi đêm, 28,5 / 0,85 = 33,5, làm tròn lên.
+  image: /lessons/hlc-beds-capacity/case-wards.svg
+  image_vi: /lessons/hlc-beds-capacity/case-wards.vi.svg
+  image_alt: Beds, patient days and discharges of three wards
+  image_alt_vi: Số giường, ngày giường và số ca xuất viện của ba khoa
+- prompt: 90 patient days in internal medicine were spent waiting for papers. What if they disappear?
+  prompt_vi: Khoa Nội có 90 ngày giường chỉ để chờ giấy tờ. Nếu bỏ được phần này thì sao?
+  options:
+  - The occupancy falls to 85%
+  - The ward still needs 34 beds
+  - The occupancy rises to 98%
+  - Nothing changes for the ward
+  options_vi:
+  - Công suất giảm còn 85%
+  - Khoa vẫn cần 34 giường
+  - Công suất tăng lên 98%
+  - Khoa không có gì thay đổi
+  answer: 0
+  explanation: 765 / 900 = 85%. The 30 beds are enough without buying any.
+  explanation_vi: 765 / 900 = 85%. 30 giường là đủ mà không cần mua thêm.
+  image: /lessons/hlc-beds-capacity/case-wards.svg
+  image_vi: /lessons/hlc-beds-capacity/case-wards.vi.svg
+  image_alt: Beds, patient days and discharges of three wards
+  image_alt_vi: Số giường, ngày giường và số ca xuất viện của ba khoa
+- prompt: Maternity is at 55%. Why not move patients from internal medicine there?
+  prompt_vi: Khoa Sản ở mức 55%. Vì sao không chuyển bệnh nhân khoa Nội sang đó?
+  options:
+  - Beds in maternity are always smaller
+  - The occupancy of 55% must be wrong
+  - Patients would have to pay twice
+  - Infection risk, staff and equipment differ
+  options_vi:
+  - Giường khoa Sản luôn nhỏ hơn
+  - Công suất 55% chắc chắn sai
+  - Bệnh nhân sẽ phải trả tiền hai lần
+  - Nguy cơ lây nhiễm, nhân sự và thiết bị khác nhau
+  answer: 3
+  explanation: A free bed only helps if the right staff and equipment are there. Discuss it with the wards first.
+  explanation_vi: Giường trống chỉ có ích khi có đúng nhân sự và thiết bị. Hãy trao đổi với các khoa trước.
+  image: /lessons/hlc-beds-capacity/case-wards.svg
+  image_vi: /lessons/hlc-beds-capacity/case-wards.vi.svg
+  image_alt: Beds, patient days and discharges of three wards
+  image_alt_vi: Số giường, ngày giường và số ca xuất viện của ba khoa

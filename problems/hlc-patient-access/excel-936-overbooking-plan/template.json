@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "clinic",
+    "B1": "no_show_rate",
+    "C1": "empty_slots",
+    "D1": "extra_bookings",
+    "E1": "expected_patients",
+    "F1": "fees_recovered"
+  },
+  "editable": [
+    "A2:F7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "F": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

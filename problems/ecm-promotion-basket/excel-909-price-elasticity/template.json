@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "product",
+    "B1": "price_change",
+    "C1": "units_change",
+    "D1": "elasticity",
+    "E1": "verdict"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "D": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

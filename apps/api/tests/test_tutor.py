@@ -128,3 +128,19 @@ def test_busy_provider_returns_429(client: Any, db: Any, settings: Any, monkeypa
     r = client.post("/api/problems/sql-001-revenue/tutor", json={"message": "hint?"})
     assert r.status_code == 429 and r.json()["code"] == "tutor_busy"
     assert client.get("/api/problems/sql-001-revenue/tutor").json()["messages"] == []  # nothing saved
+
+
+def test_power_bi_course_never_calls_the_model(client: Any, db: Any, ai: list[Any], monkeypatch: pytest.MonkeyPatch) -> None:
+    from types import SimpleNamespace
+
+    real = tutor.problem
+
+    async def as_power_bi(session: Any, slug: str) -> Any:
+        row = await real(session, slug)
+        return SimpleNamespace(**{**row._mapping, "topic_slug": "pbi-dax-basics"})
+
+    monkeypatch.setattr(tutor, "problem", as_power_bi)
+    monkeypatch.setattr("app.api.v1.tutor.require_access", lambda *_: None)
+    assert client.get("/api/problems/sql-001-revenue/tutor").json()["enabled"] is False
+    r = client.post("/api/problems/sql-001-revenue/tutor", json={"message": "Help?"})
+    assert r.status_code == 503 and r.json()["code"] == "tutor_disabled" and ai == []

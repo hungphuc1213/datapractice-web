@@ -1,19 +1,22 @@
-# Cancellation Rate
+# Monitor the Cancellation Rate
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-Operations tracks the share of orders that end up cancelled, by channel.
+Operations monitors order quality by channel. A high cancellation rate points to stock or payment problems.
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-121.webp)
 
 ## Requirements
 
-- Define `Total Orders` and `Cancelled Orders = CALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )`.
-- Define `Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )`.
+- `Total Orders`: number of rows of `fact_orders`.
+- `Cancelled Orders`: orders whose status is `Cancelled`.
+- `Cancellation Rate`: cancelled orders over **all** orders.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_channel[channel_name]` |
 | Values (measures to define) | `Cancellation Rate` |

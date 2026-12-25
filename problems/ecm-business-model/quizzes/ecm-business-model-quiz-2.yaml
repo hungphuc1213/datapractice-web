@@ -1,0 +1,100 @@
+# problems/ecm-business-model/quizzes/ecm-business-model-quiz-2.yaml
+slug: ecm-business-model-quiz-2
+title: 'Case: which channel deserves more budget?'
+title_vi: 'Tình huống: kênh nào đáng được thêm ngân sách?'
+questions:
+- prompt: Which channel keeps the largest share of its GMV as net revenue?
+  prompt_vi: Kênh nào giữ được tỷ lệ GMV thành net revenue cao nhất?
+  options:
+  - 'Social: 45%'
+  - All three are equal
+  - 'Website: 80%'
+  - 'App: 72%'
+  options_vi:
+  - 'Social: 45%'
+  - Cả ba bằng nhau
+  - 'Website: 80%'
+  - 'App: 72%'
+  answer: 2
+  explanation: 24 / 30 = 80% for the website, 36 / 50 = 72% for the app, 18 / 40 = 45% for social.
+  explanation_vi: Website 24 / 30 = 80%, App 36 / 50 = 72%, Social 18 / 40 = 45%.
+  image: /lessons/ecm-business-model/case-channels.svg
+  image_vi: /lessons/ecm-business-model/case-channels.vi.svg
+  image_alt: Channel report with GMV, net revenue and contribution
+  image_alt_vi: Báo cáo kênh gồm GMV, net revenue và contribution
+- prompt: Which channel has the best contribution margin on net revenue?
+  prompt_vi: Kênh nào có contribution margin trên net revenue tốt nhất?
+  options:
+  - 'App: 8%'
+  - 'Website: 15%'
+  - 'App: 11.1%'
+  - 'Social: 5%'
+  options_vi:
+  - 'App: 8%'
+  - 'Website: 15%'
+  - 'App: 11,1%'
+  - 'Social: 5%'
+  answer: 1
+  explanation: 3.6 / 24 = 15%. The app earns more in total, but 4 / 36 is only 11.1%.
+  explanation_vi: 3,6 / 24 = 15%. App kiếm nhiều hơn về tổng số, nhưng 4 / 36 chỉ là 11,1%.
+  image: /lessons/ecm-business-model/case-channels.svg
+  image_vi: /lessons/ecm-business-model/case-channels.vi.svg
+  image_alt: Channel report with GMV, net revenue and contribution
+  image_alt_vi: Báo cáo kênh gồm GMV, net revenue và contribution
+- prompt: Social loses more than half of its GMV before net revenue. What do you check first?
+  prompt_vi: Social mất hơn một nửa GMV trước khi thành net revenue. Bạn kiểm tra gì trước?
+  options:
+  - Cancellations, vouchers and refunds on that channel
+  - The supplier prices of the products on that channel
+  - The office costs
+  - The number of followers
+  options_vi:
+  - Đơn hủy, voucher và hoàn tiền của kênh đó
+  - Giá nhập từ nhà cung cấp của hàng trên kênh đó
+  - Chi phí văn phòng
+  - Số người theo dõi
+  answer: 0
+  explanation: Only cancellations, vouchers and refunds stand between GMV and net revenue.
+  explanation_vi: Giữa GMV và net revenue chỉ có đơn hủy, voucher và hoàn tiền.
+  image: /lessons/ecm-business-model/case-channels.svg
+  image_vi: /lessons/ecm-business-model/case-channels.vi.svg
+  image_alt: Channel report with GMV, net revenue and contribution
+  image_alt_vi: Báo cáo kênh gồm GMV, net revenue và contribution
+- prompt: 'A manager says: "Social is our second channel, give it more budget." What is the best answer?'
+  prompt_vi: 'Một quản lý nói: "Social là kênh lớn thứ hai, hãy thêm ngân sách." Câu trả lời nào tốt nhất?'
+  options:
+  - Yes, GMV is what matters
+  - Yes, because a channel with 40 billion of GMV must be profitable
+  - No, social channels never work
+  - It is second in GMV, but each extra order currently loses money
+  options_vi:
+  - Đúng, GMV mới quan trọng
+  - Đúng, vì kênh có 40 tỷ GMV thì chắc chắn phải có lãi
+  - Không, kênh social không bao giờ hiệu quả
+  - Đứng thứ hai về GMV, nhưng hiện mỗi đơn thêm đang lỗ
+  answer: 3
+  explanation: The contribution is −0.9 billion. Growth would make the loss bigger until the unit economics are repaired.
+  explanation_vi: Contribution là −0,9 tỷ. Khi unit economics chưa được sửa, tăng trưởng chỉ làm lỗ lớn thêm.
+  image: /lessons/ecm-business-model/case-channels.svg
+  image_vi: /lessons/ecm-business-model/case-channels.vi.svg
+  image_alt: Channel report with GMV, net revenue and contribution
+  image_alt_vi: Báo cáo kênh gồm GMV, net revenue và contribution
+- prompt: Which extra information could still justify keeping the social channel?
+  prompt_vi: Thông tin nào có thể vẫn biện minh cho việc giữ kênh social?
+  options:
+  - Its GMV is a round number
+  - Competitors use the same channel and spend even more on it
+  - Its new customers buy again later on the app with a profit
+  - It has many likes
+  options_vi:
+  - GMV là số tròn
+  - Đối thủ cũng dùng kênh này và còn chi nhiều tiền hơn
+  - Khách mới từ đó sau này mua lại trên app và có lãi
+  - Kênh có nhiều lượt thích
+  answer: 2
+  explanation: A first order may lose money if the customer's later orders repay it. That must be measured by cohort.
+  explanation_vi: Đơn đầu có thể lỗ nếu các đơn sau của khách bù lại. Điều này phải được đo theo cohort.
+  image: /lessons/ecm-business-model/case-channels.svg
+  image_vi: /lessons/ecm-business-model/case-channels.vi.svg
+  image_alt: Channel report with GMV, net revenue and contribution
+  image_alt_vi: Báo cáo kênh gồm GMV, net revenue và contribution

@@ -144,6 +144,8 @@ def quiz_doc(quiz: dict[str, Any], topic: dict[str, Any], order: int) -> dict[st
             "explanation": q["explanation"],
             "explanationVi": q.get("explanation_vi") or "",
         }
+        if q.get("image"):
+            common |= {"image": q["image"], "imageAlt": q.get("image_alt") or "", "imageAltVi": q.get("image_alt_vi") or ""}
         if q.get("kind", "choice") == "order":
             questions.append(
                 {**common, "_type": "orderQuestion", "items": list(q["items"]), "itemsVi": list(q.get("items_vi") or []), "code": bool(q.get("code"))}
@@ -182,6 +184,9 @@ def quiz_from_doc(doc: dict[str, Any]) -> dict[str, Any]:
             "prompt_vi": (q.get("promptVi") or "").strip(),
             "explanation": (q.get("explanation") or "").strip(),
             "explanation_vi": (q.get("explanationVi") or "").strip(),
+            "image": (q.get("image") or "").strip(),
+            "image_alt": (q.get("imageAlt") or "").strip(),
+            "image_alt_vi": (q.get("imageAltVi") or "").strip(),
         }
         if q.get("_type") == "orderQuestion":
             # Không strip từng dòng: khoảng trắng đầu dòng = thụt lề của câu code.

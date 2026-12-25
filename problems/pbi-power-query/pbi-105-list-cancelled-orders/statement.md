@@ -1,10 +1,12 @@
-# List the Cancelled Orders
+# Extract Cancelled Orders for Win-back
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **medium** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **medium** · Type: **Power Query**
 
 ## Context
 
-Customer service calls back every customer whose order was cancelled. `orders_raw` repeats some orders, and `status` is typed in many ways (`cancelled`, ` Cancelled`, `CANCELLED`...).
+Customer Success launches a win-back campaign for customers with a cancelled order. The list must be complete: `orders_raw` has duplicated rows, and `status` is typed in many ways (`cancelled`, ` Cancelled`, `CANCELLED`...).
+
+![The status column before cleaning: one status, many spellings.](/pbi/pq-status.webp)
 
 ## Requirements
 

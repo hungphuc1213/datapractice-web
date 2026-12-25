@@ -1,60 +1,87 @@
-# Share & Case Study
+# Deployment, governance & capstone
 
-The last topic puts everything together: save and share a report, then build UrbanCart's **Sales Overview 2025** page yourself, from the measures to the layout, as the "CEO" asks.
+The report is finished on your computer. The next morning a colleague opens the file, clicks Refresh and gets an error, because the source path only exists on your machine. A report is only useful once others can work with it without you sitting next to them.
 
-## Lesson 23. Save and share
+![Refresh fails because of a local path](/pbi/pq-error.webp)
 
-| Way | How | The receiver needs |
+This last lesson covers the time between a report leaving your computer and it supporting a decision. You learn to publish it, keep the data fresh, control who sees what, test it before delivery, and write a summary for management.
+
+## From Desktop to Service
+
+When you click *Publish*, both the semantic model and the report go to a workspace in the Power BI Service.
+
+| Component | Role |
+|---|---|
+| Workspace | Where the team collaborates, with Admin, Member, Contributor and Viewer roles |
+| App | The packaged version for end readers |
+| Gateway | The bridge that lets the Service refresh data inside a private network |
+
+Teams with strict processes usually separate Dev, Test and Prod environments, so that untested changes never reach the CEO. Some features depend on your organisation's licence.
+
+## Keep refresh reliable
+
+Most refresh errors come from paths. Say your file has seven queries, each containing `C:\Users\an\Desktop\orders.xlsx`. That folder does not exist on the server, so all seven fail. Create a **parameter** called `SourceFolder` and use it in all seven. When the source moves to SharePoint you change one value, and test and production can share the same file.
+
+Also keep sources in a shared place instead of a personal computer, schedule the refresh before people read the report, and turn on failure notifications. As the fact table grows, incremental refresh loads only the new data. Show the time of the last update on the page, so readers know how fresh the numbers are.
+
+## Who may see which data?
+
+**Row-level security** (RLS) limits rows by role. A role for the South, for example, has the filter `dim_customer[region] = "South"`, and it spreads to the orders table through the relationship.
+
+Keep two things in mind. RLS only applies to people with Viewer rights; anyone who can edit the workspace still sees every row. And hiding a visual or a page does not protect the data, because users may reach it in other ways.
+
+It also helps to keep a metric dictionary with names, formulas, scope and owners, so that anyone can look things up later.
+
+## Test before publishing
+
+The four cards below look perfectly normal, but one of them is wrong.
+
+![Average Order Value of 919,804 on a page about completed orders](/pbi/aov.webp)
+
+The AOV card says 919,804, which is 1,527,793,850 divided by 1,661. The numerator is the revenue of completed orders, while the denominator counts every order. Divided by the 1,450 completed orders, the result is 1,053,651. Power BI shows no error here; only testing reveals it.
+
+| Item | How to test |
+|---|---|
+| Reconciliation | Compare totals with the source system |
+| Consistency | Numerator and denominator share one scope |
+| Subtotals | Parts add up to the total |
+| Filters | Try slicer combinations, including empty results |
+| Permissions | Use *View as* for each role |
+
+This testing does not take long. Take one number from the source system, such as 1,450 completed orders, and compare it with the card when no slicer is selected. Next, add up the bars of the city chart and see whether they also make 1,450. Then pick 2025 and one city, and compare with the same filter at the source. Finally choose a combination without data: the card should be blank or show 0, not an error. All of this takes about ten minutes.
+
+## Capstone: Sales Overview 2025
+
+The CEO needs a page to prepare the 2026 budget. You will build its calculations in the three exercises of this topic.
+
+![The finished Sales Overview page](/pbi/dashboard.webp)
+
+| Tier | Question | Exercise |
 |---|---|---|
-| **.pbix file** | File → Save | Power BI Desktop to open it |
-| **PDF** | File → **Export → Export to PDF** | A PDF reader (no filtering) |
-| **PowerPoint** | Needs Power BI Service (Export → PowerPoint) | A Power BI account |
-| **Publish** | Home → **Publish** to a Power BI Service workspace | A Power BI account in the same organization (or a shared link) |
+| KPI | How did 2025 go? | KPI set for the executive summary |
+| Trend | Which months drove growth? | Revenue trend and YoY |
+| Breakdown | Which markets contribute most? | Revenue contribution by city |
 
-Good to know:
+## Write the executive summary
 
-- A `.pbix` file holds the loaded data: never send a file with sensitive data to people who must not see it.
-- The paths of the source files (CSV, Excel) are stored as they are. Someone opening your `.pbix` must fix them: **Transform data → Data source settings → Change Source**.
-- **Publishing is optional in this course:** Power BI Service needs a work or school email and refuses Gmail / Outlook.com addresses. If your company has Power BI, publish the case-study report to **My workspace** and open it on your phone with the Power BI Mobile app.
+![Monthly revenue and growth](/pbi/visual-130.webp)
 
-> **[Screenshot to add]** The File → Export menu with Export to PDF.
+Start the summary with the conclusion, continue with the evidence, and end with an action. For example:
 
-## Lesson 24. Case study: Sales Overview 2025
+> Revenue in 2025 grew by 9.0% to 1.53 billion VND, but the peak season slowed down. May (up 51.4%) and October (up 41.7%) drove the growth, while November fell by 4.8% and December by 8.7%. Ha Noi and Ho Chi Minh City contributed 54.4% of revenue. We recommend reviewing the Q4 promotion plan before raising the 2026 budget.
 
-**The CEO's brief:** "I need one page for the year-end review: how much we sold in 2025, the monthly trend versus last year, which categories and cities lead, and which channels customers buy through. Completed orders only."
+As you write, separate what the data shows from what you suspect. This data tells you that November fell, not why. The cause should be written as a hypothesis that still needs testing.
 
-### Step 1. The measures
+> [!TRY]
+>
+> Improve this summary: "In 2025 there were 1,661 orders. May was good. Some cities sold more. We should do more marketing."
 
-Reuse the topic 4 measures and add these for completed orders:
+> [!ANSWER]
+>
+> The text does not open with a conclusion, has no comparison, and its recommendation does not follow from the data. You could write instead:
+>
+> "Revenue in 2025 grew by 9.0%, but the peak season slowed down: November fell by 4.8% and December by 8.7%. Ha Noi and Ho Chi Minh City contributed 54.4% of revenue. We recommend reviewing the Q4 promotion plan in these two cities before approving the 2026 budget. The cause of the slowdown still needs to be verified."
 
-```dax
-Completed Orders = CALCULATE ( [Total Orders], fact_orders[status] = "Completed" )
-Completed Cost = CALCULATE ( [Total Cost], fact_orders[status] = "Completed" )
-AOV (Completed) = DIVIDE ( [Revenue], [Completed Orders] )
-Margin % (Completed) = DIVIDE ( [Revenue] - [Completed Cost], [Revenue] )
-Channel % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_channel ) ) )
-```
+## In short
 
-Rule: numerator and denominator count **the same orders**. Completed revenue divided by every order understates the AOV.
-
-### Step 2. Build the page with the topic 5 layout
-
-1. **Page filter:** `dim_date[Year]` = 2025 (Filters on this page).
-2. **KPI row:** four cards `Revenue`, `Completed Orders`, `AOV (Completed)`, `Margin % (Completed)`. → Case study 1.
-3. **Trend:** a line chart with `dim_date[Month]` on the X-axis, `[Revenue]` and `[Revenue LY]` as values; add `[Revenue YoY %]` to the tooltips. → Case study 2.
-4. **Breakdowns:** bar charts of `[Revenue]` by `dim_product[category]` and by `dim_customer[city]`, sorted descending; a donut or 100% bar of `[Channel %]` by `dim_channel[channel_name]`. → Case study 3.
-5. **Finish:** page title, a Channel slicer, visual titles that state the conclusion, everything aligned.
-
-> **[Screenshot to add]** The finished Sales Overview 2025 page.
-
-### Step 3. Check before you submit
-
-- [ ] Every visual is filtered on 2025 and counts Completed orders only.
-- [ ] The months of the line chart run 1 → 12.
-- [ ] The channel shares add up to 100%.
-- [ ] Bar charts are sorted descending, and you read values instead of judging close bars by eye.
-- [ ] Each visual has a title that states a conclusion.
-
-### Read it like an analyst
-
-The numbers are half the job. Before the meeting, write three sentences for the CEO: how much 2025 grew and which month contributed most; which category carries the largest share; which channel is growing. That is the step from "making a report" to "telling a story with data", the subject of the Data Storytelling course.
+Shared sources, parameters and a refresh schedule keep a report working after handover. Protect data with RLS rather than by hiding visuals. Spend ten minutes testing for consistency before you publish, and finish the report with a recommendation backed by evidence.

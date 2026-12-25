@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.community import Author, CommentOut, ReactionsOut
 from app.schemas.learning import (
+    Answer,
     LessonOut,
     OrderAnswer,
     QuizAttemptOut,
@@ -273,13 +274,15 @@ async def get_quiz(session: AsyncSession, slug: str, user_id: uuid.UUID, lang: s
     questions = []
     for i, q in enumerate(_json(r.questions)):
         prompt, options, _ = _localized(q, lang)
+        alt = (q.get("image_alt_vi") if lang == "vi" else None) or q.get("image_alt") or ""
+        picture = {"image": (q.get("image_vi") if lang == "vi" else None) or q.get("image") or "", "image_alt": alt}
         if q.get("kind") == "order":  # shuffled; code lines lose their indentation (the learner sets it)
             perm = order_permutation(r.slug, i, len(options))
             shown = [options[j].strip() if q.get("code") else options[j] for j in perm]
-            questions.append(QuizQuestionOut(kind="order", prompt=prompt, options=shown, code=bool(q.get("code"))))
+            questions.append(QuizQuestionOut(kind="order", prompt=prompt, options=shown, code=bool(q.get("code")), **picture))
             continue
         perm = choice_permutation(r.slug, i, len(options), user_id)
-        questions.append(QuizQuestionOut(prompt=prompt, options=[options[j] for j in perm]))  # answer key stays here
+        questions.append(QuizQuestionOut(prompt=prompt, options=[options[j] for j in perm], **picture))  # answer key stays here
     quiz = QuizOut(
         slug=r.slug,
         title=r.title,
@@ -293,48 +296,47 @@ async def get_quiz(session: AsyncSession, slug: str, user_id: uuid.UUID, lang: s
     return quiz, r.topic_slug
 
 
+def _grade_question(
+    slug: str, i: int, q: dict[str, Any], chosen: Answer | None, user_id: uuid.UUID, lang: str
+) -> QuizQuestionResult:
+    """One graded question. Skipped (or wrong kind of answer): the answer and explanation stay hidden (audit A3)."""
+    _, _, explanation = _localized(q, lang)
+    skipped = QuizQuestionResult(correct=False, chosen=None, answer=None, explanation="")
+    if q.get("kind") == "order":
+        if not isinstance(chosen, OrderAnswer):
+            return skipped
+        perm = order_permutation(slug, i, len(q["items"]))
+        return QuizQuestionResult(
+            correct=_grade_order(q, perm, chosen),
+            chosen=chosen,
+            answer=[perm.index(j) for j in range(len(perm))],
+            answer_indents=[_indent(x) for x in q["items"]] if q.get("code") else None,
+            explanation=explanation,
+        )
+    n = len(q.get("options") or [])
+    if not isinstance(chosen, int) or not 0 <= chosen < n:
+        return skipped
+    perm = choice_permutation(slug, i, n, user_id)
+    return QuizQuestionResult(
+        correct=perm[chosen] == q["answer"], chosen=chosen, answer=perm.index(q["answer"]), explanation=explanation
+    )
+
+
 async def grade_attempt(
     session: AsyncSession,
     slug: str,
     user_id: uuid.UUID,
-    answers: list[int | OrderAnswer | None],
+    answers: list[Answer | None],
     lang: str = "en",
 ) -> QuizAttemptOut | None:
     r = (await session.execute(QUIZ_SQL, {"slug": slug, "user_id": user_id, "lang": lang})).first()
     if r is None:
         return None
     questions = _json(r.questions)
-    results: list[QuizQuestionResult] = []
-    for i, q in enumerate(questions):
-        chosen = answers[i] if i < len(answers) else None
-        _, _, explanation = _localized(q, lang)
-        if q.get("kind") == "order":
-            perm = order_permutation(r.slug, i, len(q["items"]))
-            order = chosen if isinstance(chosen, OrderAnswer) else None
-            if order is None:  # skipped: keep the answer and explanation hidden (audit A3)
-                results.append(QuizQuestionResult(correct=False, chosen=None, answer=None, explanation=""))
-                continue
-            results.append(
-                QuizQuestionResult(
-                    correct=_grade_order(q, perm, order),
-                    chosen=order,
-                    answer=[perm.index(j) for j in range(len(perm))],
-                    answer_indents=[_indent(x) for x in q["items"]] if q.get("code") else None,
-                    explanation=explanation,
-                )
-            )
-            continue
-        n = len(q.get("options") or [])
-        perm = choice_permutation(r.slug, i, n, user_id)
-        pick = chosen if isinstance(chosen, int) and 0 <= chosen < n else None
-        if pick is None:
-            results.append(QuizQuestionResult(correct=False, chosen=None, answer=None, explanation=""))
-            continue
-        results.append(
-            QuizQuestionResult(
-                correct=perm[pick] == q["answer"], chosen=pick, answer=perm.index(q["answer"]), explanation=explanation
-            )
-        )
+    results = [
+        _grade_question(r.slug, i, q, answers[i] if i < len(answers) else None, user_id, lang)
+        for i, q in enumerate(questions)
+    ]
     correct = sum(x.correct for x in results)
     score = 100 * correct // len(questions)
     saved = (await session.execute(SAVE_ATTEMPT_SQL, {"user_id": user_id, "quiz_id": r.id, "score": score})).one()

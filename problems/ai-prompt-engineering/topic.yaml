@@ -1,0 +1,8 @@
+# problems/ai-prompt-engineering/topic.yaml
+slug: ai-prompt-engineering
+title: Prompt Engineering for Analysis
+order: 1302
+course: ai
+description: Goal, context, rules, output format, examples, and how to test a prompt like an experiment.
+title_vi: Prompt engineering cho phân tích dữ liệu
+description_vi: Goal, context, rules, output format, ví dụ mẫu và cách kiểm thử prompt như một thí nghiệm.

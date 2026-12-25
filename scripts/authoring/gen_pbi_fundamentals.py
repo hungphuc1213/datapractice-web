@@ -30,11 +30,11 @@ VISIBLE = (uc.SEED, 0.25)
 HIDDEN = (7177, 0.15)
 COURSE = "Power BI Fundamentals"
 TOPICS = {
-    "pbi-power-query": ("Get Data & Power Query", "Get Data & Power Query"),
-    "pbi-data-modeling": ("Data Modeling Basics", "Data Modeling cơ bản"),
-    "pbi-dax-basics": ("DAX Basics", "DAX cơ bản"),
-    "pbi-visualization": ("Visualization", "Trực quan hóa dữ liệu"),
-    "pbi-case-study": ("Share & Case Study", "Chia sẻ & Case study"),
+    "pbi-power-query": ("Data Preparation with Power Query", "Chuẩn hóa dữ liệu với Power Query"),
+    "pbi-data-modeling": ("Dimensional Modeling", "Dimensional Modeling"),
+    "pbi-dax-basics": ("DAX & Evaluation Context", "DAX & Evaluation Context"),
+    "pbi-visualization": ("Report Design & Interactivity", "Thiết kế báo cáo & tương tác"),
+    "pbi-case-study": ("Deployment, Governance & Capstone", "Triển khai, quản trị & Capstone"),
 }
 DIFF_VI = {"easy": "dễ", "medium": "trung bình", "hard": "khó"}
 
@@ -141,10 +141,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
 
     # ===================================================================== topic 2: Power Query (mode pq)
     P.append(Problem(
-        101, "pick-the-columns", "pbi-power-query", "Pick the Columns You Need", "Chọn đúng các cột cần dùng", "easy",
+        101, "pick-the-columns", "pbi-power-query", 'Build the Shipping Extract', 'Tạo extract giao nhận', "easy",
         ["source", "choose-columns"], "pq", raw,
-        "UrbanCart's operations team exports every order to `orders_raw`. The finance analyst only needs five columns.",
-        "Team vận hành của UrbanCart xuất toàn bộ đơn hàng ra bảng `orders_raw`. Chuyên viên tài chính chỉ cần năm cột.",
+        ('The logistics partner receives a daily extract. The data-sharing agreement limits it to five fields, so '
+         'every other column of `orders_raw` must stay inside UrbanCart.'),
+        ('Đối tác giao nhận nhận một file extract mỗi ngày. Thỏa thuận chia sẻ dữ liệu chỉ cho phép năm trường, nên '
+         'mọi cột khác của `orders_raw` phải ở lại UrbanCart.'),
         ["Start the query from `orders_raw` (**Source**).",
          "Keep only `order_id`, `order_date`, `customer_id`, `quantity`, `status` (**Choose Columns**)."],
         ["Bắt đầu query từ `orders_raw` (**Source**).",
@@ -159,10 +161,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
         output=["order_id", "order_date", "customer_id", "quantity", "status"],
     ))
     P.append(Problem(
-        102, "fill-missing-discounts", "pbi-power-query", "Fill the Missing Discounts", "Điền giá trị discount bị trống",
+        102, "fill-missing-discounts", "pbi-power-query", 'Impute Missing Discounts', 'Xử lý giá trị thiếu của discount',
         "easy", ["replace-values", "null"], "pq", raw,
-        "In `orders_raw`, some orders have an empty `discount_pct`: the checkout did not record a discount, so it is 0%.",
-        "Trong `orders_raw`, một số đơn có `discount_pct` để trống: hệ thống không ghi nhận giảm giá, tức là 0%.",
+        ('Data profiling flags empty `discount_pct` values in `orders_raw`. The promotion team confirms the business '
+         'rule: no value recorded means no promotion, that is 0%.'),
+        ('Data profiling phát hiện một số đơn trong `orders_raw` bị trống `discount_pct`. Team khuyến mãi xác nhận '
+         'quy tắc nghiệp vụ: không ghi nhận giá trị nghĩa là không có khuyến mãi, tức 0%.'),
         ["Start from `orders_raw`.",
          "Replace the empty (`null`) values of `discount_pct` with `0` (**Replace Values**, value to find: `null`).",
          "Keep `order_id`, `discount_pct`."],
@@ -181,10 +185,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
         output=["order_id", "discount_pct"],
     ))
     P.append(Problem(
-        103, "remove-duplicate-orders", "pbi-power-query", "Remove Duplicate Orders", "Xóa đơn hàng bị trùng", "easy",
+        103, "remove-duplicate-orders", "pbi-power-query", 'Deduplicate the Order Export', 'Khử trùng lặp dữ liệu đơn hàng', "easy",
         ["remove-duplicates"], "pq", raw,
-        "The export job ran twice on some days, so `orders_raw` repeats a few orders: identical rows on every column.",
-        "Job xuất dữ liệu chạy hai lần vào vài ngày, nên `orders_raw` bị lặp một số đơn: các dòng giống hệt nhau ở mọi cột.",
+        ('Row counts do not reconcile: the export job ran twice on some days, so `orders_raw` contains rows that are '
+         'identical on every column. Left untreated, they inflate revenue.'),
+        ('Số dòng không khớp khi đối chiếu: job xuất dữ liệu chạy hai lần vào vài ngày, nên `orders_raw` có các dòng '
+         'giống hệt nhau ở mọi cột. Nếu không xử lý, doanh thu sẽ bị thổi phồng.'),
         ["Start from `orders_raw`.",
          "**Remove Duplicates** on **every column** (rows identical on all columns).",
          "Keep `order_id`, `status`."],
@@ -202,13 +208,19 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
     ))
     variants = "\n".join(f"| `{k}` | `{v}` |" for k, v in uc.CITY_VARIANTS.items())
     P.append(Problem(
-        104, "clean-customer-names-and-cities", "pbi-power-query", "Clean Customer Names and Cities",
-        "Làm sạch tên và thành phố khách hàng", "medium", ["trim", "capitalize-each-word", "replace-values"], "pq",
+        104, "clean-customer-names-and-cities", "pbi-power-query", 'Standardise Customer Master Data',
+        'Chuẩn hóa master data khách hàng', "medium", ["trim", "capitalize-each-word", "replace-values"], "pq",
         ["customers_raw"],
-        "The CRM team will import the customer list, but names are typed in every case with stray spaces and cities use "
-        "several spellings.\n\n| Spelling | Replace with |\n|---|---|\n" + variants,
-        "Team CRM sẽ import danh sách khách hàng, nhưng tên bị gõ lẫn hoa / thường, dư khoảng trắng, còn thành phố có "
-        "nhiều cách viết.\n\n| Cách viết | Thay bằng |\n|---|---|\n" + variants,
+        (('The CRM migration needs clean customer master data. Names mix upper and lower case with stray spaces, and '
+         'one city appears under several spellings.\n'
+         '\n'
+         '| Spelling | Replace with |\n'
+         '|---|---|\n') + variants),
+        (('Dự án chuyển đổi CRM cần master data khách hàng đã chuẩn hóa. Tên đang lẫn chữ hoa, chữ thường và thừa '
+         'khoảng trắng, còn một thành phố lại có nhiều cách viết.\n'
+         '\n'
+         '| Cách viết | Thay bằng |\n'
+         '|---|---|\n') + variants),
         ["Start from `customers_raw`.",
          "`full_name`: **Trim**, then **Capitalize Each Word** (\"  NGUYEN minh anh \" → \"Nguyen Minh Anh\").",
          "`city`: replace each spelling above with its standard name (**Match entire cell contents** on), and empty "
@@ -239,12 +251,13 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
     ))
     STATUS = [{"op": "trim", "columns": ["status"]}, {"op": "capitalize_each_word", "columns": ["status"]}]
     P.append(Problem(
-        105, "list-cancelled-orders", "pbi-power-query", "List the Cancelled Orders", "Danh sách đơn bị hủy", "medium",
+        105, "list-cancelled-orders", "pbi-power-query", 'Extract Cancelled Orders for Win-back', 'Lọc đơn hủy cho chiến dịch win-back', "medium",
         ["remove-duplicates", "trim", "filter-rows"], "pq", raw,
-        "Customer service calls back every customer whose order was cancelled. `orders_raw` repeats some orders, and "
-        "`status` is typed in many ways (`cancelled`, ` Cancelled`, `CANCELLED`...).",
-        "Bộ phận chăm sóc khách hàng gọi lại cho mọi khách có đơn bị hủy. `orders_raw` có đơn bị lặp, và `status` được gõ "
-        "nhiều kiểu (`cancelled`, ` Cancelled`, `CANCELLED`...).",
+        ('Customer Success launches a win-back campaign for customers with a cancelled order. The list must be '
+         'complete: `orders_raw` has duplicated rows, and `status` is typed in many ways (`cancelled`, ` Cancelled`, '
+         '`CANCELLED`...).'),
+        ('Customer Success chạy chiến dịch win-back cho khách có đơn bị hủy. Danh sách phải đầy đủ: `orders_raw` có '
+         'dòng trùng, và `status` được gõ nhiều kiểu (`cancelled`, ` Cancelled`, `CANCELLED`...).'),
         ["Remove the duplicate rows (every column).",
          "Clean `status` with **Trim** then **Capitalize Each Word**.",
          "Keep the rows whose `status` equals `Cancelled`.",
@@ -270,10 +283,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
         output=["order_id", "customer_id", "status"],
     ))
     P.append(Problem(
-        106, "split-customer-names", "pbi-power-query", "Split Family and Given Names", "Tách họ và tên khách hàng", "medium",
+        106, "split-customer-names", "pbi-power-query", 'Parse Names for Email Personalisation', 'Tách họ tên để cá nhân hóa email', "medium",
         ["split-column", "rename-column"], "pq", ["customers_raw"],
-        "The email tool greets customers by their given names, so it needs the family name apart from the rest.",
-        "Công cụ gửi email chào khách bằng tên, nên cần tách họ ra khỏi phần còn lại của họ tên.",
+        ('The email platform personalises greetings from two separate fields. `customers_raw` stores a single '
+         '`full_name`, which also needs cleaning first.'),
+        ('Nền tảng email cá nhân hóa lời chào từ hai trường riêng. `customers_raw` chỉ có một cột `full_name`, và '
+         'cột này cần được làm sạch trước.'),
         ["Clean `full_name` (**Trim**, **Capitalize Each Word**).",
          "**Split Column** `full_name` by the space delimiter **at the left-most delimiter** (\"Nguyen Minh Anh\" → "
          "\"Nguyen\" + \"Minh Anh\").",
@@ -300,10 +315,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
         output=["customer_id", "family_name", "other_names"],
     ))
     P.append(Problem(
-        107, "product-margin-and-price-band", "pbi-power-query", "Product Margin and Price Band",
-        "Lãi gộp và phân khúc giá sản phẩm", "easy", ["custom-column", "conditional-column"], "pq", ["products"],
-        "Merchandising wants, for every product, the margin per unit and a price band to plan promotions.",
-        "Team merchandising muốn biết, với mỗi sản phẩm, lãi gộp trên một đơn vị và phân khúc giá để lên kế hoạch khuyến mãi.",
+        107, "product-margin-and-price-band", "pbi-power-query", 'Derive Unit Margin and Price Band',
+        'Tính unit margin và price band', "easy", ["custom-column", "conditional-column"], "pq", ["products"],
+        ('Merchandising is planning promotions by price segment. It needs the unit margin of each product and a '
+         'price band to group them.'),
+        ('Team merchandising lên kế hoạch khuyến mãi theo phân khúc giá. Họ cần unit margin của từng sản phẩm và một '
+         'price band để phân nhóm.'),
         ["Start from `products`.",
          "**Custom Column** `margin` = `[list_price] - [unit_cost]`.",
          "**Conditional Column** `price_band`: `Budget` if `list_price` < 500000, else `Mid-range` if `list_price` < "
@@ -334,12 +351,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
         output=["product_id", "margin", "price_band"],
     ))
     P.append(Problem(
-        108, "category-of-q4-orders", "pbi-power-query", "Add the Category to Q4 Orders", "Thêm category cho đơn hàng quý 4",
+        108, "category-of-q4-orders", "pbi-power-query", 'Enrich Q4 Orders with Category', 'Bổ sung category cho đơn hàng Q4',
         "medium", ["merge-queries", "left-outer-join", "expand"], "pq", ["orders_2025_q4", "products"],
-        "`orders_2025_q4` (October to December 2025) only has a `product_id`. The category manager needs the category of "
-        "each order.",
-        "Bảng `orders_2025_q4` (tháng 10 đến tháng 12/2025) chỉ có `product_id`. Quản lý ngành hàng cần biết category của "
-        "từng đơn.",
+        ('`orders_2025_q4` (October to December 2025) carries only the `product_id` key. The category manager wants '
+         'to read the peak season by product category, without losing a single order.'),
+        ('`orders_2025_q4` (tháng 10 đến tháng 12/2025) chỉ có khóa `product_id`. Category manager muốn đọc mùa cao '
+         'điểm theo ngành hàng mà không được mất đơn nào.'),
         ["Start from `orders_2025_q4`.",
          "**Merge Queries** with `products` on `product_id` (**Left Outer**) and expand only `category` (no prefix).",
          "Keep `order_id`, `category`."],
@@ -361,12 +378,12 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
         output=["order_id", "category"],
     ))
     P.append(Problem(
-        109, "bulk-orders-across-files", "pbi-power-query", "Bulk Orders Across Both Files", "Đơn số lượng lớn trên cả hai file",
+        109, "bulk-orders-across-files", "pbi-power-query", 'Consolidate Bulk Orders Across Extracts', 'Hợp nhất đơn số lượng lớn từ hai extract',
         "medium", ["append-queries", "remove-duplicates", "filter-rows"], "pq", ["orders_raw", "orders_2025_q4"],
-        "The warehouse prepares special packaging for orders of 5 items or more and wants the 2024-2025 list, split between "
-        "`orders_raw` (to September 2025) and `orders_2025_q4`.",
-        "Kho chuẩn bị bao bì riêng cho đơn từ 5 sản phẩm trở lên và cần danh sách 2024-2025, đang nằm ở `orders_raw` (đến "
-        "tháng 9/2025) và `orders_2025_q4`.",
+        ('Fulfilment reserves special packaging for orders of 5 items or more. The 2024-2025 history is split across '
+         'two extracts: `orders_raw` (to September 2025) and `orders_2025_q4`.'),
+        ('Bộ phận fulfilment chuẩn bị bao bì riêng cho đơn từ 5 sản phẩm trở lên. Lịch sử 2024-2025 đang nằm ở hai '
+         'extract: `orders_raw` (đến tháng 9/2025) và `orders_2025_q4`.'),
         ["Start from `orders_raw` and **Append** `orders_2025_q4`.",
          "Remove the duplicate rows.",
          "Keep the orders with `quantity` ≥ 5.",
@@ -400,16 +417,16 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
                          solution, walk, walk_vi, list(wrong), rows=rows, values=values, filters=filters or {},
                          date_only=date_only))
 
-    D(110, "sales-by-region", "pbi-data-modeling", "Sales by Region", "Doanh số theo vùng", "easy",
+    D(110, "sales-by-region", "pbi-data-modeling", 'Validate Filter Propagation by Region', 'Kiểm chứng filter propagation theo vùng', "easy",
       ["relationships", "star-schema", "sum"],
-      "UrbanCart's model is a star schema: `fact_orders` in the middle, `dim_customer`, `dim_product`, `dim_channel` and "
-      "`dim_date` around it, linked one-to-many. The South sales director wants total sales by region.",
-      "Mô hình của UrbanCart là star schema: `fact_orders` ở giữa, xung quanh là `dim_customer`, `dim_product`, "
-      "`dim_channel` và `dim_date`, nối theo quan hệ một-nhiều. Giám đốc kinh doanh miền Nam muốn xem tổng doanh số theo vùng.",
-      ["Define `Total Revenue = SUM ( fact_orders[sales_amount] )` (all statuses).",
-       "The visual groups it by `dim_customer[region]`: the filter reaches `fact_orders` through the relationship."],
-      ["Định nghĩa `Total Revenue = SUM ( fact_orders[sales_amount] )` (mọi status).",
-       "Visual nhóm measure theo `dim_customer[region]`: bộ lọc đi tới `fact_orders` qua relationship."],
+      ('Before the model goes live, the data team validates that a filter on a dimension reaches the fact. The '
+         'test case is revenue by region: `region` lives in `dim_customer`, the amounts live in `fact_orders`.'),
+      ('Trước khi đưa model vào sử dụng, đội dữ liệu cần kiểm chứng bộ lọc từ dimension có đi tới fact hay không. '
+         'Ca kiểm thử là doanh thu theo vùng: `region` nằm ở `dim_customer`, số tiền nằm ở `fact_orders`.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         'No filter argument is needed: the relationship carries the region filter to the fact.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         'Không cần thêm bộ lọc trong công thức: relationship sẽ đưa bộ lọc vùng sang bảng fact.'],
       dax(BASE),
       "In each row of the visual, `dim_customer[region]` filters `dim_customer`; the relationship "
       "`dim_customer[customer_id]` (1) → `fact_orders[customer_id]` (*) carries the filter to the orders, and `SUM` adds "
@@ -419,18 +436,18 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_customer[region]"], ["Total Revenue"],
       wrong=[wrong_dax("averages the sales instead of summing them", "Lấy trung bình thay vì tổng",
                        "Total Revenue = AVERAGE ( fact_orders[sales_amount] )")])
-    D(111, "build-the-date-columns", "pbi-data-modeling", "Build the Date Columns", "Tạo các cột cho bảng Date", "medium",
+    D(111, "build-the-date-columns", "pbi-data-modeling", 'Extend the Date Dimension', 'Mở rộng date dimension', "medium",
       ["date-table", "calculated-column", "year", "quarter"],
-      "In this problem `dim_date` only has its `date` column (one row per day of 2024-2025, marked as date table). Finance "
-      "reports by year and quarter, so the date table needs those columns.",
-      "Ở bài này `dim_date` chỉ có cột `date` (mỗi ngày của 2024-2025 một dòng, đã mark as date table). Tài chính báo cáo "
-      "theo năm và quý, nên bảng Date cần thêm các cột đó.",
-      ["Add the calculated column `dim_date[year] = YEAR ( dim_date[date] )`.",
-       "Add `dim_date[quarter]` holding `Q1` ... `Q4` (`\"Q\" & QUARTER ( dim_date[date] )`).",
-       "Define `Total Revenue` (all statuses): the visual shows it by year and quarter."],
-      ["Thêm calculated column `dim_date[year] = YEAR ( dim_date[date] )`.",
-       "Thêm `dim_date[quarter]` chứa `Q1` ... `Q4` (`\"Q\" & QUARTER ( dim_date[date] )`).",
-       "Định nghĩa `Total Revenue` (mọi status): visual hiện measure theo năm và quý."],
+      ('Finance closes its books by year and quarter, but this version of `dim_date` only has the `date` column '
+         '(one row per day of 2024-2025, marked as date table).'),
+      ('Finance chốt sổ theo năm và quý, nhưng phiên bản `dim_date` này chỉ có cột `date` (mỗi ngày của 2024-2025 '
+         'một dòng, đã mark as date table).'),
+      ['Calculated column `dim_date[year]`: the year of `date`, as a number.',
+         'Calculated column `dim_date[quarter]`: the text `Q1` to `Q4`.',
+         '`Total Revenue`: sum of `sales_amount`, every order status.'],
+      ['Calculated column `dim_date[year]`: năm của `date`, dạng số.',
+         'Calculated column `dim_date[quarter]`: text từ `Q1` đến `Q4`.',
+         '`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.'],
       dax("dim_date[year] = YEAR ( dim_date[date] )", 'dim_date[quarter] = "Q" & QUARTER ( dim_date[date] )', BASE),
       "A calculated column is written `table[column] = formula` and computed once per row of its table (row context). "
       "`&` joins text: `\"Q\" & 2` gives `Q2`. The visual can then group by the new columns.",
@@ -439,14 +456,16 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_date[year]", "dim_date[quarter]"], ["Total Revenue"], date_only=True,
       wrong=[wrong_dax("quarter without the Q prefix", "Cột quarter thiếu chữ Q",
                        "dim_date[year] = YEAR ( dim_date[date] )\n\ndim_date[quarter] = QUARTER ( dim_date[date] )\n\n" + BASE)])
-    D(112, "gross-amount-column", "pbi-dax-basics", "Gross Amount: a Calculated Column", "Gross amount: calculated column",
+    D(112, "gross-amount-column", "pbi-dax-basics", 'Quantify Gross Sales Before Discount', 'Đo gross sales trước chiết khấu',
       "easy", ["calculated-column", "row-context", "sum"],
-      "Sales wants to see how much the discounts cost: first, the amount of each order before discount.",
-      "Team bán hàng muốn biết khuyến mãi tốn bao nhiêu: trước hết cần số tiền của mỗi đơn trước khi giảm giá.",
-      ["Add the calculated column `fact_orders[gross_amount] = fact_orders[quantity] * fact_orders[unit_price]`.",
-       "Define `Gross Amount = SUM ( fact_orders[gross_amount] )`; the visual shows it by year."],
-      ["Thêm calculated column `fact_orders[gross_amount] = fact_orders[quantity] * fact_orders[unit_price]`.",
-       "Định nghĩa `Gross Amount = SUM ( fact_orders[gross_amount] )`; visual hiện measure theo năm."],
+      ('Sales wants to know what promotions really cost. The first step is gross sales: the value of each order at '
+         'its unit price, before any discount.'),
+      ('Sales muốn biết khuyến mãi thực sự tốn bao nhiêu. Bước đầu tiên là gross sales: giá trị từng đơn theo đơn '
+         'giá, trước mọi chiết khấu.'),
+      ['Calculated column `fact_orders[gross_amount]`: quantity times unit price, for each order.',
+         '`Gross Amount`: sum of that column.'],
+      ['Calculated column `fact_orders[gross_amount]`: số lượng nhân đơn giá của từng đơn.',
+         '`Gross Amount`: tổng của cột vừa tạo.'],
       dax("fact_orders[gross_amount] = fact_orders[quantity] * fact_orders[unit_price]",
           "Gross Amount = SUM ( fact_orders[gross_amount] )"),
       "The column multiplies each row's own quantity and price (row context); the measure then sums the column in each "
@@ -456,14 +475,14 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_date[year]"], ["Gross Amount"],
       wrong=[wrong_dax("sums sales_amount (already discounted)", "Cộng nhầm sales_amount (đã giảm giá)",
                        "fact_orders[gross_amount] = fact_orders[sales_amount]\n\nGross Amount = SUM ( fact_orders[gross_amount] )")])
-    D(113, "total-revenue-measure", "pbi-dax-basics", "Your First Measure: Total Revenue", "Measure đầu tiên: Total Revenue",
+    D(113, "total-revenue-measure", "pbi-dax-basics", 'Establish the Base Revenue Measure', 'Tạo base measure doanh thu',
       "easy", ["measure", "sum"],
-      "Every report of the course reuses one base measure: the sum of `sales_amount`.",
-      "Mọi báo cáo trong khóa đều dùng lại một measure gốc: tổng của `sales_amount`.",
-      ["Define `Total Revenue = SUM ( fact_orders[sales_amount] )`.",
-       "The visual shows it by sales channel (`dim_channel[channel_name]`)."],
-      ["Định nghĩa `Total Revenue = SUM ( fact_orders[sales_amount] )`.",
-       "Visual hiện measure theo kênh bán (`dim_channel[channel_name]`)."],
+      ('Three teams currently sum `sales_amount` in three different ways. The model needs one explicit base '
+         'measure that every later KPI will reference.'),
+      ('Ba team đang cộng `sales_amount` theo ba cách khác nhau. Model cần một base measure tường minh để mọi KPI '
+         'về sau cùng tham chiếu.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.'],
       dax(BASE),
       "A measure is not stored: it is evaluated in each cell of the visual with that cell's filters. In the `App` row it "
       "only sums the orders of the App channel.",
@@ -472,16 +491,15 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_channel[channel_name]"], ["Total Revenue"],
       wrong=[wrong_dax("counts orders instead of summing sales", "Đếm đơn thay vì cộng doanh số",
                        "Total Revenue = COUNTROWS ( fact_orders )")])
-    D(114, "orders-and-customers", "pbi-dax-basics", "Count Orders and Customers", "Đếm đơn hàng và khách hàng", "easy",
+    D(114, "orders-and-customers", "pbi-dax-basics", 'Measure Order Volume and Active Buyers', 'Đo order volume và active buyers', "easy",
       ["countrows", "distinctcount"],
-      "The CEO's first two questions: how many orders did we take, and how many different customers bought?",
-      "Hai câu hỏi đầu tiên của CEO: ta nhận bao nhiêu đơn, và bao nhiêu khách hàng khác nhau đã mua?",
-      ["Define `Total Orders = COUNTROWS ( fact_orders )`.",
-       "Define `Customers = DISTINCTCOUNT ( fact_orders[customer_id] )`.",
-       "The visual shows both by year."],
-      ["Định nghĩa `Total Orders = COUNTROWS ( fact_orders )`.",
-       "Định nghĩa `Customers = DISTINCTCOUNT ( fact_orders[customer_id] )`.",
-       "Visual hiện cả hai theo năm."],
+      ('The CEO wants to know whether growth comes from more buyers or from more orders per buyer. That takes two '
+         'base measures.'),
+      ('CEO muốn biết tăng trưởng đến từ nhiều người mua hơn hay mỗi người mua nhiều đơn hơn. Để trả lời cần hai '
+         'base measure.'),
+      ['`Total Orders`: number of rows of `fact_orders`.',
+         '`Customers`: number of **distinct** customers who placed at least one order.'],
+      ['`Total Orders`: số dòng của `fact_orders`.', '`Customers`: số khách hàng **khác nhau** có ít nhất một đơn.'],
       dax(ORDERS, "Customers = DISTINCTCOUNT ( fact_orders[customer_id] )"),
       "Each row of `fact_orders` is one order, so counting rows counts orders. `COUNT ( fact_orders[customer_id] )` would "
       "count order rows again; `DISTINCTCOUNT` counts each customer once.",
@@ -490,25 +508,31 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_date[year]"], ["Total Orders", "Customers"],
       wrong=[wrong_dax("COUNT instead of DISTINCTCOUNT", "Dùng COUNT thay vì DISTINCTCOUNT",
                        ORDERS + "\n\nCustomers = COUNT ( fact_orders[customer_id] )")])
-    D(115, "average-items-per-order", "pbi-dax-basics", "Average Items per Order", "Số sản phẩm trung bình mỗi đơn", "easy",
+    D(115, "average-items-per-order", "pbi-dax-basics", 'Benchmark Basket Size by Category', 'So sánh basket size theo category', "easy",
       ["average"],
-      "Logistics sizes its standard box on the average number of items per order, by product category.",
-      "Bộ phận logistics chọn kích thước hộp tiêu chuẩn dựa trên số sản phẩm trung bình mỗi đơn, theo category.",
-      ["Define `Avg Quantity = AVERAGE ( fact_orders[quantity] )`.", "The visual shows it by `dim_product[category]`."],
-      ["Định nghĩa `Avg Quantity = AVERAGE ( fact_orders[quantity] )`.", "Visual hiện measure theo `dim_product[category]`."],
+      ('Logistics is redesigning its standard box and needs the average basket size, in items per order, for each '
+         'product category.'),
+      ('Bộ phận logistics thiết kế lại hộp tiêu chuẩn và cần basket size trung bình, tính bằng số sản phẩm mỗi '
+         'đơn, cho từng category.'),
+      ['`Avg Quantity`: average of `quantity` per order.'],
+      ['`Avg Quantity`: trung bình của `quantity` trên mỗi đơn.'],
       dax("Avg Quantity = AVERAGE ( fact_orders[quantity] )"),
       "`AVERAGE` divides the sum of the column by the number of non-blank values in the cell's rows.",
       "`AVERAGE` chia tổng của cột cho số giá trị không trống trong các dòng của ô.",
       ["dim_product[category]"], ["Avg Quantity"],
       wrong=[wrong_dax("maximum instead of average", "Lấy MAX thay vì trung bình", "Avg Quantity = MAX ( fact_orders[quantity] )")])
-    D(116, "average-order-value", "pbi-dax-basics", "Average Order Value", "Giá trị đơn trung bình (AOV)", "easy",
+    D(116, "average-order-value", "pbi-dax-basics", 'Compute Average Order Value (AOV)', 'Tính Average Order Value (AOV)', "easy",
       ["divide", "measure-reuse"],
-      "AOV (average order value) is revenue divided by the number of orders. Marketing follows it by year.",
-      "AOV (giá trị đơn trung bình) là doanh thu chia cho số đơn. Marketing theo dõi AOV theo năm.",
-      ["Define `Total Revenue` and `Total Orders` (see the previous problems).",
-       "Define `AOV = DIVIDE ( [Total Revenue], [Total Orders] )`."],
-      ["Định nghĩa `Total Revenue` và `Total Orders` (xem các bài trước).",
-       "Định nghĩa `AOV = DIVIDE ( [Total Revenue], [Total Orders] )`."],
+      ('Order volume is rising, but marketing suspects each order is worth less. Average order value settles the '
+         'question.'),
+      ('Số đơn đang tăng, nhưng marketing nghi ngờ giá trị mỗi đơn lại giảm. Average order value sẽ trả lời câu '
+         'hỏi này.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Total Orders`: number of rows of `fact_orders`.',
+         '`AOV`: revenue per order, built from the two measures above with a safe division.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Total Orders`: số dòng của `fact_orders`.',
+         '`AOV`: doanh thu trên mỗi đơn, xây từ hai measure trên bằng phép chia an toàn.'],
       dax(BASE, ORDERS, "AOV = DIVIDE ( [Total Revenue], [Total Orders] )"),
       "A measure can reuse other measures: `[Total Revenue]` and `[Total Orders]` are evaluated in the same cell, then "
       "divided. `DIVIDE` returns BLANK instead of an error when the denominator is 0.",
@@ -517,15 +541,17 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_date[year]"], ["AOV"],
       wrong=[wrong_dax("divides by the number of customers", "Chia cho số khách hàng",
                        BASE + "\n\nAOV = DIVIDE ( [Total Revenue], DISTINCTCOUNT ( fact_orders[customer_id] ) )")])
-    D(117, "gross-margin-percent", "pbi-dax-basics", "Gross Margin %", "Gross Margin %", "medium",
+    D(117, "gross-margin-percent", "pbi-dax-basics", 'Analyse Gross Margin by Category', 'Phân tích gross margin theo category', "medium",
       ["divide", "percentage", "var"],
-      "`cost_amount` holds the purchase cost of each order. Finance wants the gross margin as a share of revenue, by "
-      "category.",
-      "`cost_amount` là giá vốn của từng đơn. Tài chính muốn biết biên lợi nhuận gộp theo % doanh thu, theo category.",
-      ["Define `Total Revenue` and `Total Cost = SUM ( fact_orders[cost_amount] )`.",
-       "Define `Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )` (a fraction: 0.28 = 28%)."],
-      ["Định nghĩa `Total Revenue` và `Total Cost = SUM ( fact_orders[cost_amount] )`.",
-       "Định nghĩa `Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )` (dạng phân số: 0.28 = 28%)."],
+      ('Finance compares the profitability of product categories. `cost_amount` holds the purchase cost of each '
+         'order.'),
+      'Finance so sánh khả năng sinh lời giữa các category. `cost_amount` là giá vốn của từng đơn.',
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Total Cost`: sum of `cost_amount`.',
+         '`Margin %`: gross margin as a share of **revenue**, as a fraction (0.28 means 28%).'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Total Cost`: tổng `cost_amount`.',
+         '`Margin %`: lãi gộp tính trên **doanh thu**, dạng số thập phân (0.28 nghĩa là 28%).'],
       dax(BASE, "Total Cost = SUM ( fact_orders[cost_amount] )",
           "Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )"),
       "A ratio of sums weights each order by its size. Never average a per-row margin. Formatting as % is display only: "
@@ -535,14 +561,20 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_product[category]"], ["Margin %"],
       wrong=[wrong_dax("divides by the cost (markup, not margin)", "Chia cho giá vốn (markup, không phải margin)",
                        BASE + "\n\nTotal Cost = SUM ( fact_orders[cost_amount] )\n\nMargin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Cost] )")])
-    D(118, "order-size-with-switch", "pbi-dax-basics", "Order Size with SWITCH", "Phân loại đơn hàng bằng SWITCH", "medium",
+    D(118, "order-size-with-switch", "pbi-dax-basics", 'Segment Orders by Value Tier', 'Phân khúc đơn hàng theo value tier', "medium",
       ["switch", "calculated-column"],
-      "Sales classifies orders by amount: `Large` from 5,000,000 VND, `Medium` from 1,000,000 VND, `Small` below.",
-      "Team bán hàng phân loại đơn theo giá trị: `Large` từ 5.000.000 VND, `Medium` từ 1.000.000 VND, dưới mức đó là `Small`.",
-      ["Add the calculated column `fact_orders[order_size]` with `SWITCH ( TRUE (), ... )` on `sales_amount`.",
-       "Define `Total Orders` and `Total Revenue`: the visual shows them by `fact_orders[order_size]`."],
-      ["Thêm calculated column `fact_orders[order_size]` bằng `SWITCH ( TRUE (), ... )` trên `sales_amount`.",
-       "Định nghĩa `Total Orders` và `Total Revenue`: visual hiện hai measure theo `fact_orders[order_size]`."],
+      ('Sales operations will route high-value orders to a dedicated team. The tiers are `Large` from 5,000,000 '
+         'VND, `Medium` from 1,000,000 VND and `Small` below.'),
+      ('Sales operations sẽ chuyển đơn giá trị cao cho một đội riêng. Các tier gồm `Large` từ 5.000.000 VND, '
+         '`Medium` từ 1.000.000 VND, thấp hơn là `Small`.'),
+      ['Calculated column `fact_orders[order_size]`: the tier of each order, from `sales_amount`. Readers will use '
+         'it in slicers.',
+         '`Total Orders`: number of rows of `fact_orders`.',
+         '`Total Revenue`: sum of `sales_amount`, every order status.'],
+      ['Calculated column `fact_orders[order_size]`: tier của từng đơn, dựa trên `sales_amount`. Người đọc sẽ dùng '
+         'cột này trong slicer.',
+         '`Total Orders`: số dòng của `fact_orders`.',
+         '`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.'],
       dax('fact_orders[order_size] =\nSWITCH (\n    TRUE (),\n    fact_orders[sales_amount] >= 5000000, "Large",\n'
           '    fact_orders[sales_amount] >= 1000000, "Medium",\n    "Small"\n)', ORDERS, BASE),
       "`SWITCH ( TRUE (), ... )` returns the result of the first true condition, so test the highest threshold first. "
@@ -553,15 +585,16 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       wrong=[wrong_dax("Medium tested first", "Xét Medium trước",
                        'fact_orders[order_size] =\nSWITCH ( TRUE (), fact_orders[sales_amount] >= 1000000, "Medium", '
                        'fact_orders[sales_amount] >= 5000000, "Large", "Small" )\n\n' + ORDERS + "\n\n" + BASE)])
-    D(119, "completed-revenue-with-calculate", "pbi-dax-basics", "Completed Revenue with CALCULATE",
-      "Doanh thu đơn hoàn tất với CALCULATE", "easy", ["calculate", "filter-context"],
-      "Cancelled and returned orders bring no money. From now on, the course's main KPI is the revenue of **Completed** "
-      "orders.",
-      "Đơn hủy và đơn trả hàng không mang lại tiền. Từ bài này, KPI chính của khóa là doanh thu của các đơn **Completed**.",
-      ["Define `Total Revenue`.",
-       "Define `Revenue = CALCULATE ( [Total Revenue], fact_orders[status] = \"Completed\" )`; the visual shows both by year."],
-      ["Định nghĩa `Total Revenue`.",
-       "Định nghĩa `Revenue = CALCULATE ( [Total Revenue], fact_orders[status] = \"Completed\" )`; visual hiện cả hai theo năm."],
+    D(119, "completed-revenue-with-calculate", "pbi-dax-basics", 'Define Recognised Revenue',
+      'Định nghĩa doanh thu ghi nhận', "easy", ["calculate", "filter-context"],
+      ('Finance recognises revenue on **Completed** orders only, while Sales tracks every order. The model must '
+         'expose both, under two clear names.'),
+      ('Finance chỉ ghi nhận doanh thu từ đơn **Completed**, còn Sales theo dõi mọi đơn. Model cần có cả hai, với '
+         'hai tên gọi rõ ràng.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.'],
       dax(BASE, REVENUE),
       "`CALCULATE` evaluates `[Total Revenue]` with one more filter, `status = \"Completed\"`, added to the filters of "
       "the cell (here the year).",
@@ -569,13 +602,17 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       "là năm).",
       ["dim_date[year]"], ["Total Revenue", "Revenue"],
       wrong=[wrong_dax("no status filter", "Thiếu bộ lọc status", BASE + "\n\nRevenue = [Total Revenue]")])
-    D(120, "app-revenue", "pbi-dax-basics", "App Revenue", "Doanh thu kênh App", "medium", ["calculate", "multiple-filters"],
-      "The mobile team's bonus depends on the completed revenue of the App channel, by year.",
-      "Thưởng của team mobile tính theo doanh thu đơn hoàn tất của kênh App, theo năm.",
-      ["Define `Total Revenue` and `Revenue` (Completed).",
-       "Define `App Revenue = CALCULATE ( [Revenue], dim_channel[channel_name] = \"App\" )`."],
-      ["Định nghĩa `Total Revenue` và `Revenue` (Completed).",
-       "Định nghĩa `App Revenue = CALCULATE ( [Revenue], dim_channel[channel_name] = \"App\" )`."],
+    D(120, "app-revenue", "pbi-dax-basics", 'Isolate App Channel Revenue', 'Tách doanh thu kênh App', "medium", ["calculate", "multiple-filters"],
+      ("The mobile team's yearly target is based on recognised revenue from the App channel. The figure must stay "
+         'fixed on App, whatever the visual shows.'),
+      ('Chỉ tiêu năm của team mobile dựa trên doanh thu ghi nhận của kênh App. Con số phải luôn cố định theo App, '
+         'bất kể visual đang hiển thị gì.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         '`App Revenue`: `Revenue` restricted to the channel named `App`.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`App Revenue`: `Revenue` giới hạn ở kênh có tên `App`.'],
       dax(BASE, REVENUE, 'App Revenue =\nCALCULATE ( [Revenue], dim_channel[channel_name] = "App" )'),
       "Filters stack: the status filter inside `[Revenue]`, the channel filter of `App Revenue` and the year of the "
       "visual. A filter on a dimension column reaches the orders through the relationship.",
@@ -584,14 +621,17 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_date[year]"], ["App Revenue"],
       wrong=[wrong_dax("starts from Total Revenue (all statuses)", "Dùng Total Revenue làm gốc (mọi status)",
                        BASE + '\n\nApp Revenue = CALCULATE ( [Total Revenue], dim_channel[channel_name] = "App" )')])
-    D(121, "cancellation-rate", "pbi-dax-basics", "Cancellation Rate", "Tỷ lệ hủy đơn", "medium",
+    D(121, "cancellation-rate", "pbi-dax-basics", 'Monitor the Cancellation Rate', 'Theo dõi cancellation rate', "medium",
       ["calculate", "divide", "percentage"],
-      "Operations tracks the share of orders that end up cancelled, by channel.",
-      "Vận hành theo dõi tỷ lệ đơn bị hủy, theo kênh bán.",
-      ["Define `Total Orders` and `Cancelled Orders = CALCULATE ( [Total Orders], fact_orders[status] = \"Cancelled\" )`.",
-       "Define `Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )`."],
-      ["Định nghĩa `Total Orders` và `Cancelled Orders = CALCULATE ( [Total Orders], fact_orders[status] = \"Cancelled\" )`.",
-       "Định nghĩa `Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )`."],
+      'Operations monitors order quality by channel. A high cancellation rate points to stock or payment problems.',
+      ('Vận hành theo dõi chất lượng đơn hàng theo kênh. Cancellation rate cao là dấu hiệu của vấn đề tồn kho hoặc '
+         'thanh toán.'),
+      ['`Total Orders`: number of rows of `fact_orders`.',
+         '`Cancelled Orders`: orders whose status is `Cancelled`.',
+         '`Cancellation Rate`: cancelled orders over **all** orders.'],
+      ['`Total Orders`: số dòng của `fact_orders`.',
+         '`Cancelled Orders`: số đơn có status là `Cancelled`.',
+         '`Cancellation Rate`: đơn hủy trên **tất cả** đơn.'],
       dax(ORDERS, 'Cancelled Orders =\nCALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )',
           "Cancellation Rate = DIVIDE ( [Cancelled Orders], [Total Orders] )"),
       "The denominator `[Total Orders]` has no status filter: it counts every order of the channel.",
@@ -600,14 +640,18 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       wrong=[wrong_dax("divides by completed orders", "Chia cho số đơn Completed",
                        ORDERS + '\n\nCancelled Orders = CALCULATE ( [Total Orders], fact_orders[status] = "Cancelled" )\n\n'
                        'Cancellation Rate = DIVIDE ( [Cancelled Orders], CALCULATE ( [Total Orders], fact_orders[status] = "Completed" ) )')])
-    D(122, "category-share-of-revenue", "pbi-dax-basics", "Category Share of Revenue", "Tỷ trọng doanh thu theo category",
+    D(122, "category-share-of-revenue", "pbi-dax-basics", 'Calculate Category Contribution', 'Tính contribution theo category',
       "medium", ["all", "percent-of-total"],
-      "The board asks which share of the completed revenue each product category brings.",
-      "Hội đồng quản trị hỏi mỗi category chiếm bao nhiêu phần trăm doanh thu đơn hoàn tất.",
-      ["Define `Total Revenue`, `Revenue` (Completed).",
-       "Define `Revenue % of Total = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )`."],
-      ["Định nghĩa `Total Revenue`, `Revenue` (Completed).",
-       "Định nghĩa `Revenue % of Total = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )`."],
+      ('The board is reviewing the product portfolio and asks how much each category contributes to recognised '
+         'revenue.'),
+      ('Hội đồng quản trị rà soát danh mục sản phẩm và muốn biết mỗi category đóng góp bao nhiêu vào doanh thu ghi '
+         'nhận.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         '`Revenue % of Total`: `Revenue` of the row over `Revenue` of **all products**.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`Revenue % of Total`: `Revenue` của dòng chia cho `Revenue` của **mọi sản phẩm**.'],
       dax(BASE, REVENUE, "Revenue % of Total =\nDIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_product ) ) )"),
       "In the Electronics row the numerator is filtered on Electronics; `ALL ( dim_product )` removes the product filters, "
       "so the denominator is the revenue of every category. The rows add up to 100%.",
@@ -616,15 +660,19 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_product[category]"], ["Revenue % of Total"],
       wrong=[wrong_dax("no ALL: every row is 100%", "Thiếu ALL: dòng nào cũng 100%",
                        BASE + "\n\n" + REVENUE + "\n\nRevenue % of Total = DIVIDE ( [Revenue], [Revenue] )")])
-    D(123, "region-share-2025", "pbi-dax-basics", "Region Share in 2025", "Tỷ trọng vùng miền năm 2025", "medium",
+    D(123, "region-share-2025", "pbi-dax-basics", 'Compare Regional Share Within a Year', 'So sánh tỷ trọng vùng trong một năm', "medium",
       ["all", "percent-of-total", "slicer"],
-      "With the year slicer on 2025, what share of the completed revenue comes from each region? The year must stay in the "
-      "denominator.",
-      "Khi slicer năm chọn 2025, mỗi vùng chiếm bao nhiêu phần trăm doanh thu đơn hoàn tất? Bộ lọc năm phải được giữ ở mẫu số.",
-      ["Define `Total Revenue`, `Revenue`.",
-       "Define `Region % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )`."],
-      ["Định nghĩa `Total Revenue`, `Revenue`.",
-       "Định nghĩa `Region % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )`."],
+      ('The page has a year slicer set to 2025. Regional shares must add up to 100% of 2025, not of the whole '
+         'history.'),
+      ('Trang báo cáo có slicer năm đang chọn 2025. Tỷ trọng các vùng phải cộng lại bằng 100% của năm 2025, không '
+         'phải của toàn bộ lịch sử.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         "`Region %`: the region's share of `Revenue`. The denominator drops the region filter and **keeps** the "
+         'year.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`Region %`: tỷ trọng `Revenue` của vùng. Mẫu số bỏ bộ lọc vùng nhưng **giữ** năm.'],
       dax(BASE, REVENUE, "Region % =\nDIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[region] ) ) )"),
       "`ALL` on one column removes only that column's filter, so the 2025 slicer still applies to the denominator. "
       "`ALL ( fact_orders )` would remove every filter reaching the orders, the year included.",
@@ -633,26 +681,34 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_customer[region]"], ["Region %"], {"dim_date[year]": [2025]},
       wrong=[wrong_dax("ALL(fact_orders) also removes the year", "ALL(fact_orders) gỡ luôn bộ lọc năm",
                        BASE + "\n\n" + REVENUE + "\n\nRegion % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( fact_orders ) ) )")])
-    D(124, "channel-share-2025", "pbi-dax-basics", "Channel Share in 2025", "Tỷ trọng kênh bán năm 2025", "medium",
+    D(124, "channel-share-2025", "pbi-dax-basics", 'Assess Channel Mix in 2025', 'Đánh giá channel mix năm 2025', "medium",
       ["all", "percent-of-total"],
-      "UrbanCart pays a commission on Marketplace sales. Finance wants each channel's share of the 2025 completed revenue.",
-      "UrbanCart trả hoa hồng cho doanh số trên Marketplace. Tài chính cần tỷ trọng của từng kênh trong doanh thu hoàn tất 2025.",
-      ["Define `Total Revenue`, `Revenue`.", "Define `Channel %` with the same pattern as the region share, on `dim_channel`."],
-      ["Định nghĩa `Total Revenue`, `Revenue`.", "Định nghĩa `Channel %` theo cùng mẫu với tỷ trọng vùng, trên `dim_channel`."],
+      ('Marketplace sales carry a commission. To budget it, Finance needs the 2025 channel mix on recognised '
+         'revenue.'),
+      ('Doanh số trên Marketplace phải trả hoa hồng. Để lập ngân sách, Finance cần channel mix năm 2025 tính trên '
+         'doanh thu ghi nhận.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         "`Channel %`: the channel's share of `Revenue`, across all channels, within the selected year."],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`Channel %`: tỷ trọng `Revenue` của kênh trên mọi kênh, trong năm đang chọn.'],
       dax(BASE, REVENUE, "Channel % =\nDIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_channel ) ) )"),
       "The four channels add up to 100%: a quick check that the denominator is right.",
       "Bốn kênh cộng lại bằng 100%: cách kiểm tra nhanh mẫu số đã đúng chưa.",
       ["dim_channel[channel_name]"], ["Channel %"], {"dim_date[year]": [2025]},
       wrong=[wrong_dax("share of the all-status revenue", "Tỷ trọng trên doanh thu mọi status",
                        BASE + "\n\n" + REVENUE + "\n\nChannel % = DIVIDE ( [Revenue], CALCULATE ( [Total Revenue], ALL ( dim_channel ) ) )")])
-    D(125, "revenue-year-to-date", "pbi-dax-basics", "Revenue Year-to-Date", "Doanh thu lũy kế từ đầu năm (YTD)", "medium",
+    D(125, "revenue-year-to-date", "pbi-dax-basics", 'Track Year-to-Date Revenue', 'Theo dõi doanh thu year-to-date', "medium",
       ["time-intelligence", "totalytd"],
-      "At each month-end, management looks at the completed revenue accumulated since January 1st.",
-      "Mỗi cuối tháng, ban giám đốc xem doanh thu hoàn tất lũy kế từ ngày 1/1.",
-      ["Define `Total Revenue`, `Revenue`.", "Define `Revenue YTD = TOTALYTD ( [Revenue], dim_date[date] )`.",
-       "The visual: year and month, with `Revenue` and `Revenue YTD`."],
-      ["Định nghĩa `Total Revenue`, `Revenue`.", "Định nghĩa `Revenue YTD = TOTALYTD ( [Revenue], dim_date[date] )`.",
-       "Visual: năm và tháng, với `Revenue` và `Revenue YTD`."],
+      'At each month-end close, management compares cumulative recognised revenue with the annual plan.',
+      'Mỗi kỳ chốt tháng, ban giám đốc so doanh thu ghi nhận lũy kế với kế hoạch năm.',
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         '`Revenue YTD`: `Revenue` accumulated since January 1st of the same year, based on `dim_date[date]`.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`Revenue YTD`: `Revenue` lũy kế từ ngày 1/1 của cùng năm, dựa trên `dim_date[date]`.'],
       dax(BASE, REVENUE, "Revenue YTD = TOTALYTD ( [Revenue], dim_date[date] )"),
       "In the June 2025 row, `TOTALYTD` replaces June with January 1st → June 30th 2025. Time intelligence uses the date "
       "column of the marked date table, `dim_date[date]`, never `fact_orders[order_date]`.",
@@ -661,30 +717,36 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       ["dim_date[year]", "dim_date[month]"], ["Revenue", "Revenue YTD"],
       wrong=[wrong_dax("YTD over all statuses", "YTD tính mọi status",
                        BASE + "\n\n" + REVENUE + "\n\nRevenue YTD = TOTALYTD ( [Total Revenue], dim_date[date] )")])
-    D(126, "same-month-last-year", "pbi-dax-basics", "Same Period Last Year", "Cùng kỳ năm trước", "medium",
+    D(126, "same-month-last-year", "pbi-dax-basics", 'Build a Like-for-Like Baseline', 'Tạo baseline cùng kỳ năm trước', "medium",
       ["time-intelligence", "sameperiodlastyear"],
-      "To judge each month of 2025, the team compares it with the same month of 2024.",
-      "Để đánh giá từng tháng của 2025, team so sánh với cùng tháng năm 2024.",
-      ["Define `Total Revenue`, `Revenue`.",
-       "Define `Revenue LY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )`.",
-       "The visual: months of 2025 with `Revenue` and `Revenue LY`."],
-      ["Định nghĩa `Total Revenue`, `Revenue`.",
-       "Định nghĩa `Revenue LY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )`.",
-       "Visual: các tháng của 2025 với `Revenue` và `Revenue LY`."],
+      ('Sales at UrbanCart are seasonal, so comparing May with April says little. Each month of 2025 needs the '
+         'same month of 2024 as its baseline.'),
+      ('Doanh số của UrbanCart có tính mùa vụ nên so tháng 5 với tháng 4 không nói lên nhiều. Mỗi tháng của 2025 '
+         'cần lấy cùng tháng năm 2024 làm baseline.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         '`Revenue LY`: `Revenue` of the same period one year earlier.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`Revenue LY`: `Revenue` của cùng kỳ năm trước.'],
       dax(BASE, REVENUE, REV_LY),
       "`SAMEPERIODLASTYEAR` shifts the dates of the cell back one year: the June 2025 row shows June 2024.",
       "`SAMEPERIODLASTYEAR` lùi các ngày của ô về một năm: dòng tháng 6/2025 hiện doanh thu tháng 6/2024.",
       ["dim_date[month]"], ["Revenue", "Revenue LY"], {"dim_date[year]": [2025]},
       wrong=[wrong_dax("shifts one month instead of one year", "Lùi một tháng thay vì một năm",
                        BASE + "\n\n" + REVENUE + "\n\nRevenue LY = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )")])
-    D(127, "year-over-year-growth", "pbi-dax-basics", "Year-over-Year Growth", "Tăng trưởng so với cùng kỳ (YoY)", "medium",
+    D(127, "year-over-year-growth", "pbi-dax-basics", 'Report Year-over-Year Growth', 'Báo cáo tăng trưởng year-over-year', "medium",
       ["time-intelligence", "yoy", "divide"],
-      "The annual report opens with one number: how much did the completed revenue grow compared with last year?",
-      "Báo cáo năm mở đầu bằng một con số: doanh thu đơn hoàn tất tăng bao nhiêu so với năm trước?",
-      ["Define `Total Revenue`, `Revenue`, `Revenue LY`.",
-       "Define `Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )`; the visual shows it by year."],
-      ["Định nghĩa `Total Revenue`, `Revenue`, `Revenue LY`.",
-       "Định nghĩa `Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )`; visual hiện measure theo năm."],
+      'The annual report opens with one headline: how fast did recognised revenue grow?',
+      'Báo cáo thường niên mở đầu bằng một con số: doanh thu ghi nhận tăng trưởng bao nhiêu?',
+      ['`Total Revenue`: sum of `sales_amount`, every order status.',
+         '`Revenue`: the same amount for **Completed** orders only.',
+         '`Revenue LY`: `Revenue` of the same period one year earlier.',
+         '`Revenue YoY %`: the change against last year, relative to **last year**, as a fraction.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.',
+         '`Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.',
+         '`Revenue LY`: `Revenue` của cùng kỳ năm trước.',
+         '`Revenue YoY %`: mức thay đổi so với năm trước, tính trên **năm trước**, dạng số thập phân (0.09 nghĩa là 9%).'],
       dax(BASE, REVENUE, REV_LY, "Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )"),
       "At year level `SAMEPERIODLASTYEAR` shifts the whole year. 2024 has no previous year in the date table, so its row "
       "is blank and the visual hides it.",
@@ -694,20 +756,19 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
       wrong=[wrong_dax("divides by this year's revenue", "Chia cho doanh thu năm nay",
                        BASE + "\n\n" + REVENUE + "\n\n" + REV_LY + "\n\nRevenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue] )")])
 
-    D(128, "slicers-and-share", "pbi-visualization", "Slicers: Keep One Filter, Drop Another",
-      "Slicer: giữ một bộ lọc, bỏ một bộ lọc", "medium", ["slicer", "all", "filter-context"],
-      "The Da Nang store manager uses a page with two slicers: year = 2025 and category = Fashion. She wants Fashion's "
-      "revenue by month and Fashion's share of all categories in each month.",
-      "Quản lý cửa hàng Đà Nẵng dùng một trang có hai slicer: năm = 2025 và category = Fashion. Chị muốn xem doanh thu "
-      "Fashion theo tháng và tỷ trọng của Fashion trong mọi category ở từng tháng.",
-      ["Define `Total Revenue` (all statuses): it follows both slicers.",
-       "Define `All Categories = CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )`: it ignores the category "
-       "slicer but keeps the year.",
-       "Define `Category Share = DIVIDE ( [Total Revenue], [All Categories] )`."],
-      ["Định nghĩa `Total Revenue` (mọi status): measure đi theo cả hai slicer.",
-       "Định nghĩa `All Categories = CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )`: bỏ qua slicer category "
-       "nhưng giữ năm.",
-       "Định nghĩa `Category Share = DIVIDE ( [Total Revenue], [All Categories] )`."],
+    D(128, "slicers-and-share", "pbi-visualization", 'Control Slicer Scope with ALL',
+      'Kiểm soát phạm vi slicer bằng ALL', "medium", ["slicer", "all", "filter-context"],
+      ("The Fashion category manager's page has two slicers: year = 2025 and category = Fashion. The page must also "
+         'show how much Fashion weighs among all categories each month, so one measure has to ignore the category '
+         'slicer.'),
+      ('Trang báo cáo của category manager ngành Fashion có hai slicer: năm = 2025 và category = Fashion. Trang còn phải cho '
+         'biết Fashion chiếm bao nhiêu trong mọi category ở từng tháng, nên cần một measure bỏ qua slicer category.'),
+      ['`Total Revenue`: sum of `sales_amount`, every order status. It follows both slicers.',
+         '`All Categories`: `Total Revenue` ignoring the category slicer and keeping year and month.',
+         '`Category Share`: `Total Revenue` over `All Categories`.'],
+      ['`Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn. Measure này theo cả hai slicer.',
+         '`All Categories`: `Total Revenue` bỏ qua slicer category, vẫn giữ năm và tháng.',
+         '`Category Share`: `Total Revenue` chia cho `All Categories`.'],
       dax(BASE, "All Categories =\nCALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )",
           "Category Share = DIVIDE ( [Total Revenue], [All Categories] )"),
       "Slicers are filters on the page: every measure sees them. `ALL` inside a measure removes one of them for that "
@@ -720,18 +781,20 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
                        BASE + "\n\nAll Categories = CALCULATE ( [Total Revenue], ALL ( dim_product ), ALL ( dim_date ) )\n\n"
                        "Category Share = DIVIDE ( [Total Revenue], [All Categories] )")])
 
-    D(129, "case-study-kpi-cards", "pbi-case-study", "Case Study 1: KPI Cards for 2025", "Case study 1: KPI card năm 2025",
+    D(129, "case-study-kpi-cards", "pbi-case-study", 'Capstone 1: Executive KPI Set', 'Capstone 1: Bộ KPI cho executive summary',
       "medium", ["case-study", "kpi-cards"],
-      "UrbanCart's CEO asks for a one-page **Sales Overview 2025**. The top row shows four KPI cards on **Completed** orders: "
-      "Revenue, Completed Orders, AOV and Margin %. The page filter is year = 2025.",
-      "CEO của UrbanCart yêu cầu một trang **Sales Overview 2025**. Hàng trên cùng gồm bốn KPI card tính trên đơn "
-      "**Completed**: Revenue, Completed Orders, AOV và Margin %. Page filter là năm = 2025.",
-      ["`Revenue` and `Completed Orders` count Completed orders only.",
-       "`AOV (Completed) = DIVIDE ( [Revenue], [Completed Orders] )`.",
-       "`Margin % (Completed)` = (Revenue − cost of the completed orders) / Revenue."],
-      ["`Revenue` và `Completed Orders` chỉ tính đơn Completed.",
-       "`AOV (Completed) = DIVIDE ( [Revenue], [Completed Orders] )`.",
-       "`Margin % (Completed)` = (Revenue − giá vốn của đơn hoàn tất) / Revenue."],
+      ("The CEO needs a one-page **Sales Overview 2025** to prepare next year's budget. The top tier holds four "
+         'KPI cards, all computed on **Completed** orders. The page filter is year = 2025.'),
+      ('CEO cần một trang **Sales Overview 2025** để chuẩn bị ngân sách năm sau. Tầng trên cùng gồm bốn KPI card, '
+         'tất cả tính trên đơn **Completed**. Page filter là năm = 2025.'),
+      ['`Revenue`: `sales_amount` of Completed orders.',
+         '`Completed Orders`: number of Completed orders.',
+         '`AOV (Completed)`: `Revenue` per completed order.',
+         '`Margin % (Completed)`: (`Revenue` − cost of Completed orders) / `Revenue`, as a fraction.'],
+      ['`Revenue`: `sales_amount` của đơn Completed.',
+         '`Completed Orders`: số đơn Completed.',
+         '`AOV (Completed)`: `Revenue` trên mỗi đơn hoàn tất.',
+         '`Margin % (Completed)`: (`Revenue` − giá vốn của đơn Completed) / `Revenue`, dạng số thập phân (0.28 nghĩa là 28%).'],
       dax(BASE, REVENUE, ORDERS, 'Completed Orders =\nCALCULATE ( [Total Orders], fact_orders[status] = "Completed" )',
           'Completed Cost =\nCALCULATE ( SUM ( fact_orders[cost_amount] ), fact_orders[status] = "Completed" )',
           "AOV (Completed) = DIVIDE ( [Revenue], [Completed Orders] )",
@@ -743,31 +806,36 @@ def problems() -> list[Problem]:  # noqa: PLR0915 - every problem in one place o
                        BASE + "\n\n" + REVENUE + "\n\n" + ORDERS + '\n\nCompleted Orders = CALCULATE ( [Total Orders], fact_orders[status] = "Completed" )\n\n'
                        'Completed Cost = CALCULATE ( SUM ( fact_orders[cost_amount] ), fact_orders[status] = "Completed" )\n\n'
                        "AOV (Completed) = DIVIDE ( [Revenue], [Total Orders] )\n\nMargin % (Completed) = DIVIDE ( [Revenue] - [Completed Cost], [Revenue] )")])
-    D(130, "case-study-monthly-trend", "pbi-case-study", "Case Study 2: Monthly Trend", "Case study 2: xu hướng theo tháng",
+    D(130, "case-study-monthly-trend", "pbi-case-study", 'Capstone 2: Revenue Trend and YoY', 'Capstone 2: Xu hướng doanh thu và YoY',
       "medium", ["case-study", "line-chart", "time-intelligence"],
-      "The middle of the Sales Overview page is a line chart of the 2025 monthly Revenue, last year's line and the growth "
-      "in the tooltip.",
-      "Phần giữa trang Sales Overview là line chart doanh thu theo tháng năm 2025, đường của năm trước và mức tăng trưởng "
-      "trong tooltip.",
-      ["Define `Revenue`, `Revenue LY` and `Revenue YoY %` (Completed orders).", "The visual: months of 2025."],
-      ["Định nghĩa `Revenue`, `Revenue LY` và `Revenue YoY %` (đơn Completed).", "Visual: các tháng của 2025."],
+      ('The middle tier explains when growth happened: a line chart of monthly revenue in 2025 against 2024, with '
+         'the growth rate in the tooltip.'),
+      ('Tầng giữa trả lời câu hỏi tăng trưởng đến từ thời điểm nào: line chart doanh thu từng tháng của 2025 so '
+         'với 2024, kèm tỷ lệ tăng trưởng trong tooltip.'),
+      ['`Revenue`: `sales_amount` of Completed orders.',
+         '`Revenue LY`: `Revenue` of the same month last year.',
+         '`Revenue YoY %`: change relative to last year, as a fraction.'],
+      ['`Revenue`: `sales_amount` của đơn Completed.',
+         '`Revenue LY`: `Revenue` của cùng tháng năm trước.',
+         '`Revenue YoY %`: mức thay đổi so với năm trước, dạng số thập phân (0.09 nghĩa là 9%).'],
       dax(BASE, REVENUE, REV_LY, "Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )"),
-      "Put the month number on the axis so the months are in calendar order. The three measures are the ones of topic 4: "
-      "a case study reuses them on one page.",
-      "Đưa số tháng lên trục để các tháng đúng thứ tự. Ba measure chính là các measure của chủ đề 4: case study dùng lại "
+      "Put the month number on the axis so the months are in calendar order. The three measures come from the "
+      "DAX topic: the capstone reuses them on one page.",
+      "Đưa số tháng lên trục để các tháng đúng thứ tự. Ba measure này đã có ở chủ đề DAX: capstone dùng lại "
       "chúng trên một trang.",
       ["dim_date[month]"], ["Revenue", "Revenue LY", "Revenue YoY %"], {"dim_date[year]": [2025]},
       wrong=[wrong_dax("growth over all statuses", "Tăng trưởng tính mọi status",
                        BASE + "\n\nRevenue = [Total Revenue]\n\nRevenue LY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )\n\n"
                        "Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )")])
-    D(131, "case-study-city-breakdown", "pbi-case-study", "Case Study 3: Revenue by City", "Case study 3: doanh thu theo thành phố",
+    D(131, "case-study-city-breakdown", "pbi-case-study", 'Capstone 3: Revenue Contribution by City', 'Capstone 3: Đóng góp doanh thu theo thành phố',
       "medium", ["case-study", "bar-chart", "percent-of-total"],
-      "The bottom of the page breaks the 2025 Revenue down by city, with each city's share.",
-      "Phần dưới của trang phân rã Revenue năm 2025 theo thành phố, kèm tỷ trọng của từng thành phố.",
-      ["Define `Revenue` (Completed).",
-       "Define `City % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[city] ) ) )`."],
-      ["Định nghĩa `Revenue` (Completed).",
-       "Định nghĩa `City % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[city] ) ) )`."],
+      ('The bottom tier shows where revenue is concentrated, so that the CEO can decide which markets receive '
+         'budget first.'),
+      'Tầng dưới cho thấy doanh thu tập trung ở đâu, để CEO quyết định thị trường nào được ưu tiên ngân sách.',
+      ['`Revenue`: `sales_amount` of Completed orders.',
+         "`City %`: the city's share of `Revenue` across all cities, within 2025."],
+      ['`Revenue`: `sales_amount` của đơn Completed.',
+         '`City %`: tỷ trọng `Revenue` của thành phố trên mọi thành phố, trong năm 2025.'],
       dax(BASE, REVENUE, "City % =\nDIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( dim_customer[city] ) ) )"),
       "The bar chart sorted by `[Revenue]` shows which city leads; the share makes the gap readable. Ha Noi and Ho Chi Minh "
       "City are close: read the values, not the bar lengths.",
@@ -791,13 +859,35 @@ def _md_list(items: list[str]) -> list[str]:
     return [f"- {r}" for r in items]
 
 
+# Real Power BI Desktop / Power Query screenshot of each problem (apps/web/public/pbi, see crop_pbi_shots.py).
+# DAX problems show the finished visual: the same numbers as Test 1.
+PQ_PICTURES = {
+    101: ("pq-editor", "The raw table in the Power Query Editor.", "Bảng gốc trong Power Query Editor."),
+    102: ("pq-missing", "The orders whose discount_pct is empty.", "Các đơn đang bị trống discount_pct."),
+    103: ("pq-duplicates", "Orders exported twice: the same row appears again.", "Đơn bị xuất hai lần: cùng một dòng xuất hiện lại."),
+    104: ("pq-quality", "The raw customers: random upper case, spaces, empty cities.", "Dữ liệu khách hàng gốc: viết hoa lộn xộn, thừa khoảng trắng, thiếu thành phố."),
+    105: ("pq-status", "The status column before cleaning: one status, many spellings.", "Cột status khi chưa làm sạch: một trạng thái có nhiều cách viết."),
+    106: ("pq-split-menu", "The Split column menu of the Power Query Editor.", "Menu Split column trong Power Query Editor."),
+    107: ("pq-add-column", "The products table and the Add column tab.", "Bảng products và tab Add column."),
+    108: ("pq-merge", "The Merge dialog between the Q4 orders and products.", "Hộp thoại Merge giữa đơn quý 4 và products."),
+    109: ("pq-append", "Both order files after an Append.", "Hai file đơn hàng sau khi Append."),
+}
+
+
+def picture(p: Problem, vi: bool) -> str:
+    name, en, vn = PQ_PICTURES.get(p.num) or (
+        f"visual-{p.num}", "The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.",
+        "Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.")
+    return f"![{vn if vi else en}](/pbi/{name}.webp)"
+
+
 def statement(p: Problem, vi: bool) -> str:
     topic = TOPICS[p.topic][1 if vi else 0]
     title = p.title_vi if vi else p.title
     kind = ("Power Query" if p.mode == "pq" else "DAX")
     head = (f"> Khóa: **{COURSE}** · Chủ đề: **{topic}** · Độ khó: **{DIFF_VI[p.difficulty]}** · Dạng bài: **{kind}**"
             if vi else f"> Course: **{COURSE}** · Topic: **{topic}** · Difficulty: **{p.difficulty}** · Type: **{kind}**")
-    L = [f"# {title}", "", head, "", "## Bối cảnh" if vi else "## Context", "", p.context_vi if vi else p.context, "",
+    L = [f"# {title}", "", head, "", "## Bối cảnh" if vi else "## Context", "", p.context_vi if vi else p.context, "", picture(p, vi), "",
          "## Yêu cầu" if vi else "## Requirements", "", *_md_list(p.requirements_vi if vi else p.requirements), ""]
     if p.mode == "pq":
         cols = ", ".join(f"`{c}`" for c in p.output)
@@ -813,7 +903,7 @@ def statement(p: Problem, vi: bool) -> str:
         flt = ", ".join(f"`{k}` = {', '.join(map(str, v))}" for k, v in p.filters.items()) or ("không" if vi else "none")
         rels = "\n".join(f"- `{r.replace(' -> ', '` → `')}`" for r in RELATIONSHIPS)
         L += ["## Visual được chấm" if vi else "## The graded visual", "",
-              "| | |", "|---|---|",
+              "| Thành phần | Thiết lập |" if vi else "| Element | Setting |", "|---|---|",
               f"| {'Hàng (Rows)' if vi else 'Rows'} | {rows} |",
               f"| {'Giá trị (measure cần định nghĩa)' if vi else 'Values (measures to define)'} | {vals} |",
               f"| {'Slicer / bộ lọc' if vi else 'Slicers / filters'} | {flt} |", "",

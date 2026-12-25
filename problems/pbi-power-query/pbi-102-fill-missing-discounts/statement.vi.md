@@ -1,10 +1,12 @@
-# Điền giá trị discount bị trống
+# Xử lý giá trị thiếu của discount
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **dễ** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Trong `orders_raw`, một số đơn có `discount_pct` để trống: hệ thống không ghi nhận giảm giá, tức là 0%.
+Data profiling phát hiện một số đơn trong `orders_raw` bị trống `discount_pct`. Team khuyến mãi xác nhận quy tắc nghiệp vụ: không ghi nhận giá trị nghĩa là không có khuyến mãi, tức 0%.
+
+![Các đơn đang bị trống discount_pct.](/pbi/pq-missing.webp)
 
 ## Yêu cầu
 

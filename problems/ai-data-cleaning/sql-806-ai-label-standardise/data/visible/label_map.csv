@@ -1,0 +1,6 @@
+raw_label,clean_label
+delivery,Delivery
+late delivery,Delivery
+refund,Refund
+money back,Refund
+product quality,Product quality

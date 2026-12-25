@@ -1,0 +1,8 @@
+# problems/hrm-workforce/topic.yaml
+slug: hrm-workforce
+title: Workforce & Turnover
+order: 1801
+course: hr
+description: Headcount on a date, FTE, turnover rate and types of departure.
+title_vi: Nhân sự và tỷ lệ nghỉ việc
+description_vi: Headcount tại một ngày, FTE, turnover và các loại nghỉ việc.

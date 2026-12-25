@@ -1,20 +1,22 @@
-# Slicer: giữ một bộ lọc, bỏ một bộ lọc
+# Kiểm soát phạm vi slicer bằng ALL
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Trực quan hóa dữ liệu** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Thiết kế báo cáo & tương tác** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Quản lý cửa hàng Đà Nẵng dùng một trang có hai slicer: năm = 2025 và category = Fashion. Chị muốn xem doanh thu Fashion theo tháng và tỷ trọng của Fashion trong mọi category ở từng tháng.
+Trang báo cáo của category manager ngành Fashion có hai slicer: năm = 2025 và category = Fashion. Trang còn phải cho biết Fashion chiếm bao nhiêu trong mọi category ở từng tháng, nên cần một measure bỏ qua slicer category.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-128.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue` (mọi status): measure đi theo cả hai slicer.
-- Định nghĩa `All Categories = CALCULATE ( [Total Revenue], ALL ( dim_product[category] ) )`: bỏ qua slicer category nhưng giữ năm.
-- Định nghĩa `Category Share = DIVIDE ( [Total Revenue], [All Categories] )`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn. Measure này theo cả hai slicer.
+- `All Categories`: `Total Revenue` bỏ qua slicer category, vẫn giữ năm và tháng.
+- `Category Share`: `Total Revenue` chia cho `All Categories`.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[month]` |
 | Giá trị (measure cần định nghĩa) | `Total Revenue`, `All Categories`, `Category Share` |

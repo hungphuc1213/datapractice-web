@@ -1,0 +1,23 @@
+slug: python-038-control-chart-signals
+title: "Control Chart: Signal or Noise?"
+title_vi: "Control chart: tín hiệu hay nhiễu?"
+type: python
+difficulty: hard
+tags: [spc, control-chart]
+timeout_s: 10
+tables:
+  samples:
+    sample_no: INTEGER
+    length_mm: NUMERIC(10,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -52,6 +52,9 @@ class QuizQuestion(BaseModel):
     code: bool = False
     explanation: str = Field(min_length=1)
     explanation_vi: str = ""
+    image: str = Field(default="", pattern=r"^(/[a-z0-9/_.-]+\.(webp|png|svg))?$")  # picture above the question
+    image_alt: str = ""
+    image_alt_vi: str = ""
 
     @model_validator(mode="after")
     def _check(self) -> QuizQuestion:
@@ -112,6 +115,9 @@ def quiz_from_doc(doc: dict[str, Any]) -> dict[str, Any]:
             "prompt_vi": _s(q.get("promptVi")),
             "explanation": _s(q.get("explanation")),
             "explanation_vi": _s(q.get("explanationVi")),
+            "image": _s(q.get("image")),
+            "image_alt": _s(q.get("imageAlt")),
+            "image_alt_vi": _s(q.get("imageAltVi")),
         }
         if q.get("_type") == "orderQuestion":
             # Leading spaces = indentation of a code line: only trailing spaces are removed.

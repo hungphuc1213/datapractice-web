@@ -1,0 +1,8 @@
+# problems/bnk-payments-fraud/topic.yaml
+slug: bnk-payments-fraud
+title: Payments & Fraud
+order: 1503
+course: bank
+description: Payment success rate, decline reasons, velocity rules and the cost of a threshold.
+title_vi: Thanh toán và gian lận
+description_vi: Tỷ lệ thanh toán thành công, lý do từ chối, luật velocity và chi phí của một ngưỡng.

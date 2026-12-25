@@ -1,0 +1,39 @@
+employee_id,source,start_date,leave_date
+20,Job site,2025-08-08,2025-09-08
+16,Job site,2025-11-10,2026-05-08
+8,Job site,2026-06-06,
+32,Referral,2025-11-15,
+14,Job site,2025-09-17,2026-05-05
+22,Job site,2025-09-27,
+15,Job site,2025-07-01,
+4,Agency,2025-08-04,
+28,Referral,2026-03-26,
+23,Job site,2025-10-05,
+24,Job site,2025-08-21,
+2,Agency,2025-08-08,
+9,Job site,2026-05-18,
+33,Referral,2026-05-10,
+19,Job site,2025-12-31,2026-05-02
+6,Agency,2025-07-29,
+25,Referral,2025-08-31,
+37,University,2026-02-02,
+31,Referral,2025-12-10,
+18,Job site,2025-12-07,2026-02-04
+34,Referral,2025-11-09,
+7,Job site,2025-12-15,2026-06-28
+10,Job site,2025-08-24,2025-09-17
+38,University,2026-02-14,
+1,Agency,2025-10-05,
+30,Referral,2025-12-12,
+36,University,2026-04-12,
+27,Referral,2025-07-13,
+11,Job site,2026-02-13,2026-06-09
+21,Job site,2026-02-17,2026-05-14
+12,Job site,2026-02-01,
+17,Job site,2025-09-29,
+3,Agency,2025-08-07,
+29,Referral,2026-01-02,
+35,University,2026-02-15,
+13,Job site,2025-09-27,
+5,Agency,2026-05-09,
+26,Referral,2026-05-02,

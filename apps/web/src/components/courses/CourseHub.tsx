@@ -10,6 +10,7 @@ import { BookOpen, Bookmark, CheckCircle2, ChevronDown, ChevronRight, Crown, Fla
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
+import { CourseGuide } from "@/components/courses/CourseGuide";
 import { CourseHero, type HeroCta } from "@/components/courses/CourseHero";
 import { EnrollToast } from "@/components/courses/EnrollToast";
 import { DifficultyBadge, StatusIcon } from "@/components/Badges";
@@ -33,8 +34,16 @@ function matches(p: ProblemListItem, f: Filters, ignoreDifficulty = false): bool
   );
 }
 
+/** Reads ?topic=. Alone in its Suspense boundary (useSearchParams needs one): when the whole hub was inside, it hydrated
+ *  after the sign-in data had arrived and did not match the server HTML (hydration errors, fixed 2026-12-24). */
+function TopicParam({ onChange }: { onChange: (topic: string | null) => void }) {
+  const topic = useSearchParams().get("topic");
+  useEffect(() => onChange(topic), [topic, onChange]);
+  return null;
+}
+
 function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
-  const params = useSearchParams();
+  const [wanted, setWanted] = useState<string | null>(null); // ?topic= of the URL (TopicParam)
   const { t: tr } = useI18n();
   const { user } = useAuth();
   const openGate = useGate();
@@ -57,13 +66,16 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
       .then(([t, p]) => {
         setTopics(t);
         setProblems(p);
-        // Open the topic from ?topic=, else the first topic that still has unsolved problems.
-        const wanted = params.get("topic");
-        const first = t.find((x) => x.slug === wanted) ?? t.find((x) => !topicDone(x)) ?? t[0];
-        if (first) setOpen(new Set([first.slug]));
       })
       .catch((e: Error) => setError(e.message));
-  }, [params, courseKey]);
+  }, [courseKey]);
+
+  // Open the topic from ?topic=, else the first topic that still has unsolved problems.
+  useEffect(() => {
+    if (!topics) return;
+    const first = topics.find((x) => x.slug === wanted) ?? topics.find((x) => !topicDone(x)) ?? topics[0];
+    if (first) setOpen(new Set([first.slug]));
+  }, [topics, wanted]);
 
   const visible = useMemo(() => (problems ?? []).filter((p) => matches(p, filters)), [problems, filters]);
   const counts = useMemo(() => {
@@ -102,7 +114,9 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
 
   return (
     <>
-      <AppHeader />
+      <Suspense>
+        <TopicParam onChange={setWanted} />
+      </Suspense>
       <main className="page-container py-6 sm:py-8">
         <CourseHero courseKey={courseKey} topics={topics} theory={false} cta={cta} />
         <EnrollToast courseKey={courseKey} />
@@ -113,6 +127,7 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
         <section className="min-w-0">
           {error && <ErrorBox message={error} />}
           {!topics && !error && <PageLoading />}
+          {topics && <CourseGuide courseKey={courseKey} started={started} />}
 
           <div className="space-y-3">
             {topics?.map((t, i) => {
@@ -256,9 +271,10 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
 
 export function CourseHub({ course }: { course: CourseKey }) {
   return (
-    <Suspense>
+    <>
+      <AppHeader />
       <ProblemsHub courseKey={course} />
-    </Suspense>
+    </>
   );
 }
 

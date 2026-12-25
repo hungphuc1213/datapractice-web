@@ -1,0 +1,80 @@
+# problems/hrm-recruitment/quizzes/hrm-recruitment-quiz-1.yaml
+slug: hrm-recruitment-quiz-1
+title: 'Quick check: hiring metrics'
+title_vi: 'Kiểm tra nhanh: chỉ số tuyển dụng'
+questions:
+- prompt: A position opened on 1 May. The hire applied on 15 May and accepted on 5 June. What is the time to hire?
+  prompt_vi: Vị trí mở ngày 1/5. Người được tuyển nộp hồ sơ ngày 15/5 và nhận offer ngày 5/6. Time to hire là bao nhiêu?
+  options:
+  - 14 days
+  - 51 days
+  - 21 days
+  - 35 days
+  options_vi:
+  - 14 ngày
+  - 51 ngày
+  - 21 ngày
+  - 35 ngày
+  answer: 2
+  explanation: From the application to the acceptance. Time to fill would be 35 days.
+  explanation_vi: Tính từ lúc nộp hồ sơ đến lúc nhận offer. Time to fill sẽ là 35 ngày.
+- prompt: The offer acceptance rate falls from 85% to 55%. What do you check first?
+  prompt_vi: Offer acceptance rate giảm từ 85% xuống 55%. Bạn kiểm tra gì trước?
+  options:
+  - The size of the interview room
+  - The salary and the speed of the offer
+  - The number of job advertisements
+  - The design of the application form
+  options_vi:
+  - Kích thước phòng phỏng vấn
+  - Mức lương và tốc độ gửi offer
+  - Số lượng tin tuyển dụng
+  - Thiết kế của mẫu đơn ứng tuyển
+  answer: 1
+  explanation: This step is decided by the candidate. More applicants would not repair it.
+  explanation_vi: Bước này do ứng viên quyết định. Thêm hồ sơ không sửa được vấn đề.
+- prompt: Why does the average time to fill often look too good?
+  prompt_vi: Vì sao time to fill trung bình thường trông đẹp hơn thực tế?
+  options:
+  - Positions still open are not included
+  - Weekends are counted twice
+  - Candidates forget their start date
+  - Medians are always larger than means
+  options_vi:
+  - Vị trí còn trống không được tính
+  - Cuối tuần bị tính hai lần
+  - Ứng viên quên ngày bắt đầu
+  - Trung vị luôn lớn hơn trung bình
+  answer: 0
+  explanation: The hardest positions have no end date yet. Report them with their age.
+  explanation_vi: Những vị trí khó nhất chưa có ngày kết thúc. Hãy báo cáo kèm thời gian chúng đã trống.
+- prompt: One of ten positions took 300 days, the others about 30. Which number describes a typical position?
+  prompt_vi: Một trong mười vị trí mất 300 ngày, các vị trí khác khoảng 30. Con số nào mô tả vị trí điển hình?
+  options:
+  - The mean
+  - The maximum
+  - The sum
+  - The median
+  options_vi:
+  - Trung bình
+  - Lớn nhất
+  - Tổng
+  - Trung vị
+  answer: 3
+  explanation: The median stays near 30. The mean rises to 57 because of one position.
+  explanation_vi: Trung vị vẫn gần 30. Trung bình tăng lên 57 chỉ vì một vị trí.
+- prompt: You measure who is still here after 6 months. Whom do you leave out?
+  prompt_vi: Bạn đo ai còn làm việc sau 6 tháng. Cần loại ai ra?
+  options:
+  - People who left after 5 months
+  - People with a part-time contract
+  - People hired less than 6 months ago
+  - People hired by referral
+  options_vi:
+  - Người nghỉ sau 5 tháng
+  - Người làm bán thời gian
+  - Người vào làm chưa đủ 6 tháng
+  - Người được giới thiệu
+  answer: 2
+  explanation: They have not had the time to pass or fail. Those who left after 5 months are a clear failure and stay in.
+  explanation_vi: Họ chưa đủ thời gian để đạt hay không đạt. Người nghỉ sau 5 tháng là không đạt và phải được tính.

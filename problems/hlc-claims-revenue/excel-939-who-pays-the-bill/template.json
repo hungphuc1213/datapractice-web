@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "bill",
+    "B1": "approved",
+    "C1": "insurer_pays",
+    "D1": "patient_pays",
+    "E1": "written_off",
+    "F1": "margin"
+  },
+  "editable": [
+    "A2:F7"
+  ],
+  "columns": {
+    "B": {
+      "format": "number",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2
+    },
+    "D": {
+      "format": "number",
+      "decimals": 2
+    },
+    "E": {
+      "format": "number",
+      "decimals": 2
+    },
+    "F": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

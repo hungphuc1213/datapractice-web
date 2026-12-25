@@ -1,0 +1,100 @@
+# problems/mfg-quality-spc/quizzes/mfg-quality-spc-quiz-2.yaml
+slug: mfg-quality-spc-quiz-2
+title: 'Case: what do we repair first?'
+title_vi: 'Tình huống: sửa lỗi nào trước?'
+questions:
+- prompt: What share of the cases are scratches?
+  prompt_vi: Trầy sơn chiếm bao nhiêu phần trăm số lỗi?
+  options:
+  - 12%
+  - 20%
+  - 30%
+  - 60%
+  options_vi:
+  - 12%
+  - 20%
+  - 30%
+  - 60%
+  answer: 3
+  explanation: 120 of 200 cases.
+  explanation_vi: 120 trên 200 lần.
+  image: /lessons/mfg-quality-spc/case-defects.svg
+  image_vi: /lessons/mfg-quality-spc/case-defects.vi.svg
+  image_alt: Defects by type with cost per case
+  image_alt_vi: Lỗi theo loại kèm chi phí mỗi lần
+- prompt: Which defect costs the most in total?
+  prompt_vi: Loại lỗi nào tốn tổng chi phí nhiều nhất?
+  options:
+  - 'Loose bolt: 0.5 million'
+  - 'Wrong label: 0.4 million'
+  - 'Weld crack: 9.0 million'
+  - 'Scratches: 2.4 million'
+  options_vi:
+  - 'Lỏng bu lông: 0,5 triệu'
+  - 'Sai nhãn: 0,4 triệu'
+  - 'Nứt mối hàn: 9,0 triệu'
+  - 'Trầy sơn: 2,4 triệu'
+  answer: 2
+  explanation: 30 × 300,000 VND. It is only 15% of the cases, but about 73% of the cost.
+  explanation_vi: 30 × 300.000 đồng. Chỉ chiếm 15% số lần nhưng khoảng 73% chi phí.
+  image: /lessons/mfg-quality-spc/case-defects.svg
+  image_vi: /lessons/mfg-quality-spc/case-defects.vi.svg
+  image_alt: Defects by type with cost per case
+  image_alt_vi: Lỗi theo loại kèm chi phí mỗi lần
+- prompt: 1,000 bicycles with 4 checkpoints each were inspected. What is the DPMO?
+  prompt_vi: Đã kiểm tra 1.000 xe, mỗi xe 4 điểm. DPMO là bao nhiêu?
+  options:
+  - 800,000
+  - 50,000
+  - 200,000
+  - 5,000
+  options_vi:
+  - '800.000'
+  - '50.000'
+  - '200.000'
+  - '5.000'
+  answer: 1
+  explanation: 200 / 4,000 × 1,000,000 = 50,000.
+  explanation_vi: 200 / 4.000 × 1.000.000 = 50.000.
+  image: /lessons/mfg-quality-spc/case-defects.svg
+  image_vi: /lessons/mfg-quality-spc/case-defects.vi.svg
+  image_alt: Defects by type with cost per case
+  image_alt_vi: Lỗi theo loại kèm chi phí mỗi lần
+- prompt: Only 10 bolts were loose. Why does this defect still get immediate attention?
+  prompt_vi: Chỉ có 10 lần lỏng bu lông. Vì sao vẫn phải xử lý ngay?
+  options:
+  - It can injure the rider
+  - It is the most frequent defect
+  - It costs more than all others
+  - It is the easiest one to photograph
+  options_vi:
+  - Nó có thể làm người đi xe bị thương
+  - Đây là lỗi thường gặp nhất
+  - Nó tốn hơn mọi lỗi khác
+  - Đây là lỗi dễ chụp ảnh nhất
+  answer: 0
+  explanation: Safety comes before frequency and cost. A Pareto chart does not decide here.
+  explanation_vi: An toàn đi trước số lần và chi phí. Biểu đồ Pareto không quyết định ở đây.
+  image: /lessons/mfg-quality-spc/case-defects.svg
+  image_vi: /lessons/mfg-quality-spc/case-defects.vi.svg
+  image_alt: Defects by type with cost per case
+  image_alt_vi: Lỗi theo loại kèm chi phí mỗi lần
+- prompt: How do you present the priorities to the manager?
+  prompt_vi: Bạn trình bày thứ tự ưu tiên thế nào?
+  options:
+  - By count only, from large to small
+  - In alphabetical order of the defects
+  - All four defects at the same time
+  - Safety first, then the order by cost
+  options_vi:
+  - Chỉ theo số lần, từ lớn đến nhỏ
+  - Theo thứ tự bảng chữ cái
+  - Cả bốn lỗi cùng một lúc
+  - An toàn trước, sau đó xếp theo chi phí
+  answer: 3
+  explanation: Loose bolts, then weld cracks, then scratches. Each place in the order has a reason.
+  explanation_vi: Lỏng bu lông, rồi nứt mối hàn, rồi trầy sơn. Vị trí nào cũng có lý do.
+  image: /lessons/mfg-quality-spc/case-defects.svg
+  image_vi: /lessons/mfg-quality-spc/case-defects.vi.svg
+  image_alt: Defects by type with cost per case
+  image_alt_vi: Lỗi theo loại kèm chi phí mỗi lần

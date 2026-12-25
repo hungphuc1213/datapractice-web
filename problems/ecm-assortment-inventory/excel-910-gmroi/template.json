@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "category",
+    "B1": "margin_pct",
+    "C1": "gmroi",
+    "D1": "verdict"
+  },
+  "editable": [
+    "A2:D8"
+  ],
+  "columns": {
+    "B": {
+      "format": "percent",
+      "decimals": 2
+    },
+    "C": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

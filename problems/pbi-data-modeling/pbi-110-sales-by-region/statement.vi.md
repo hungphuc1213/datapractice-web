@@ -1,19 +1,21 @@
-# Doanh số theo vùng
+# Kiểm chứng filter propagation theo vùng
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Data Modeling cơ bản** · Độ khó: **dễ** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Dimensional Modeling** · Độ khó: **dễ** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Mô hình của UrbanCart là star schema: `fact_orders` ở giữa, xung quanh là `dim_customer`, `dim_product`, `dim_channel` và `dim_date`, nối theo quan hệ một-nhiều. Giám đốc kinh doanh miền Nam muốn xem tổng doanh số theo vùng.
+Trước khi đưa model vào sử dụng, đội dữ liệu cần kiểm chứng bộ lọc từ dimension có đi tới fact hay không. Ca kiểm thử là doanh thu theo vùng: `region` nằm ở `dim_customer`, số tiền nằm ở `fact_orders`.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-110.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue = SUM ( fact_orders[sales_amount] )` (mọi status).
-- Visual nhóm measure theo `dim_customer[region]`: bộ lọc đi tới `fact_orders` qua relationship.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- Không cần thêm bộ lọc trong công thức: relationship sẽ đưa bộ lọc vùng sang bảng fact.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_customer[region]` |
 | Giá trị (measure cần định nghĩa) | `Total Revenue` |

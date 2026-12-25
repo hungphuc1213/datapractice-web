@@ -117,37 +117,34 @@ def test_libpq_url_accepts_api_url() -> None:
 def test_migration_downgrade_and_upgrade(database_url: str, seeded: Any) -> None:
     """Upgrade -> downgrade -> upgrade on a separate database (independent of the seeded one)."""
     import psycopg
+    from app.models import Base
 
-    from .conftest import _admin_url
+    from .conftest import _admin_url, _db_name
 
-    other = database_url.rsplit("/", 1)[0] + "/practice_test_migrations"
+    other = f"{database_url}_migrations"
+    name = _db_name(other)
     with psycopg.connect(_admin_url(database_url), autocommit=True) as admin:
-        admin.execute("DROP DATABASE IF EXISTS practice_test_migrations WITH (FORCE)")
-        admin.execute("CREATE DATABASE practice_test_migrations")
+        admin.execute(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
+        admin.execute(f"CREATE DATABASE {name}")
     try:
+        def tables() -> set[str]:
+            with psycopg.connect(libpq_url(other)) as c:
+                return {
+                    r[0]
+                    for r in c.execute(
+                        "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> 'alembic_version'"
+                    ).fetchall()
+                }
+
         run_alembic(other, "upgrade", "head")
+        first = tables()
         run_alembic(other, "downgrade", "base")
+        assert tables() == set()  # every migration removes what it created
         run_alembic(other, "upgrade", "head")
-        with psycopg.connect(libpq_url(other)) as c:
-            tables = {
-                r[0]
-                for r in c.execute(
-                    "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> 'alembic_version'"
-                ).fetchall()
-            }
-        assert tables == {
-            "users",
-            "topics",
-            "problems",
-            "problem_tests",
-            "submissions",
-            "submission_test_results",
-            "user_problem_progress",
-            "bookmarks",
-        }
+        assert tables() == first == set(Base.metadata.tables)  # migrations and models agree
     finally:
         with psycopg.connect(_admin_url(database_url), autocommit=True) as admin:
-            admin.execute("DROP DATABASE IF EXISTS practice_test_migrations WITH (FORCE)")
+            admin.execute(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
 
 
 def test_table_column_order_is_preserved(conn: Any) -> None:

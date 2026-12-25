@@ -1,0 +1,80 @@
+# problems/sas-activation-usage/quizzes/sas-activation-usage-quiz-1.yaml
+slug: sas-activation-usage-quiz-1
+title: 'Quick check: first value and habits'
+title_vi: 'Kiểm tra nhanh: giá trị đầu tiên và thói quen'
+questions:
+- prompt: Which action is the best candidate for an activation event?
+  prompt_vi: Hành động nào phù hợp nhất để định nghĩa activation?
+  options:
+  - One that is easy to log in the database
+  - One that happens after three months
+  - One that people who stay do far more often
+  - One that nearly every new user does
+  options_vi:
+  - Hành động dễ ghi lại trong database
+  - Hành động xảy ra sau ba tháng
+  - Hành động mà người ở lại làm nhiều hơn hẳn
+  - Hành động mà hầu như ai mới cũng làm
+  answer: 2
+  explanation: The event should separate people who stay from people who leave, and happen early enough to act on it.
+  explanation_vi: Sự kiện cần phân biệt được người ở lại với người rời đi, và phải xảy ra đủ sớm để còn kịp hành động.
+- prompt: Why are users who signed up yesterday left out of the 7-day activation rate?
+  prompt_vi: Vì sao không tính người đăng ký hôm qua vào activation rate 7 ngày?
+  options:
+  - They are never real customers
+  - They have not had their 7 days yet
+  - They come from a different source
+  - Their data is always incorrect
+  options_vi:
+  - Họ không bao giờ là khách thật
+  - Họ chưa có đủ 7 ngày
+  - Họ đến từ nguồn khác
+  - Dữ liệu của họ luôn sai
+  answer: 1
+  explanation: In the denominator they count as failures although they still have time. The latest week always looks bad.
+  explanation_vi: Nếu nằm trong mẫu số, họ bị coi là không đạt dù vẫn còn thời gian. Tuần mới nhất lúc nào cũng trông tệ.
+- prompt: MAU is 2,000 and the average DAU is 400. On how many days does a typical user come in a 30-day month?
+  prompt_vi: MAU là 2.000, DAU trung bình là 400. Trong tháng 30 ngày, một người dùng điển hình vào mấy ngày?
+  options:
+  - About 6
+  - About 20
+  - About 12
+  - About 2
+  options_vi:
+  - Khoảng 6
+  - Khoảng 20
+  - Khoảng 12
+  - Khoảng 2
+  answer: 0
+  explanation: Stickiness is 400 / 2,000 = 20%, and 20% of 30 days is 6.
+  explanation_vi: Stickiness là 400 / 2.000 = 20%, và 20% của 30 ngày là 6.
+- prompt: Somebody adds up the DAU of 30 days and calls it MAU. What goes wrong?
+  prompt_vi: Có người cộng DAU của 30 ngày rồi gọi là MAU. Sai ở đâu?
+  options:
+  - Weekend users are never counted
+  - New users are counted too late
+  - The number becomes too small
+  - Frequent users are counted many times
+  options_vi:
+  - Người dùng cuối tuần không được đếm
+  - Người dùng mới bị đếm quá trễ
+  - Con số trở nên quá nhỏ
+  - Người dùng thường xuyên bị đếm nhiều lần
+  answer: 3
+  explanation: MAU counts different people in the month. A daily user appears once, not 30 times.
+  explanation_vi: MAU đếm số người khác nhau trong tháng. Người dùng hằng ngày chỉ xuất hiện một lần, không phải 30 lần.
+- prompt: A feature is included in one plan with 50 accounts. 30 of them use it. The company has 1,000 accounts. What is the adoption rate?
+  prompt_vi: Một tính năng chỉ có trong gói gồm 50 tài khoản. 30 tài khoản dùng nó. Công ty có 1.000 tài khoản. Adoption rate là bao nhiêu?
+  options:
+  - 5%
+  - 30%
+  - 60%
+  - 3%
+  options_vi:
+  - 5%
+  - 30%
+  - 60%
+  - 3%
+  answer: 2
+  explanation: 30 / 50. The other 950 accounts are not allowed to use the feature.
+  explanation_vi: 30 / 50. 950 tài khoản còn lại không được phép dùng tính năng này.

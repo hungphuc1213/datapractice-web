@@ -1,0 +1,42 @@
+slug: sql-016-attribution-three-models
+title: Three Attribution Models Side by Side
+title_vi: Ba mô hình attribution cạnh nhau
+type: sql
+difficulty: hard
+tags:
+- marketing
+- attribution
+- window-functions
+dialect: postgres
+timeout_s: 5
+tables:
+  orders:
+    order_id: INTEGER
+    customer_id: INTEGER
+    ordered_at: TIMESTAMP
+    amount: INTEGER
+  touchpoints:
+    touch_id: INTEGER
+    customer_id: INTEGER
+    channel: TEXT
+    touched_at: TIMESTAMP
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

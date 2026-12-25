@@ -1,0 +1,47 @@
+slug: excel-928-oee-calculator
+title: OEE Calculator for Six Shifts
+title_vi: Bảng tính OEE cho sáu ca
+type: excel
+difficulty: easy
+tags:
+- manufacturing
+- oee
+timeout_s: 10
+tables:
+  shifts:
+    shift: TEXT
+    shift_min: INTEGER
+    break_min: INTEGER
+    downtime_min: INTEGER
+    ideal_cycle_min: NUMERIC(8,2)
+    total_units: INTEGER
+    scrap_units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - MIN
+  target_cells:
+  - A1:F7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - breaks_as_loss
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - forgets_cycle
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - average_oee

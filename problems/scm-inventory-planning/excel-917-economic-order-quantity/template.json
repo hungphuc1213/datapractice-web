@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "sku",
+    "B1": "eoq",
+    "C1": "order_quantity",
+    "D1": "annual_cost"
+  },
+  "editable": [
+    "A2:D8"
+  ]
+}

@@ -1,0 +1,50 @@
+return_id,reason,refund_amount
+1,,540000
+2,Wrong size,470000
+3,,280000
+4,Wrong size,520000
+5,Not as described,780000
+6,Damaged,430000
+7,,710000
+8,Wrong size,140000
+9,Damaged,490000
+10,Not as described,510000
+11,Wrong size,300000
+12,Damaged,890000
+13,Damaged,390000
+14,Damaged,290000
+15,Wrong size,250000
+16,Wrong size,110000
+17,,100000
+18,Wrong size,480000
+19,Damaged,90000
+20,Not as described,450000
+21,Wrong size,590000
+22,Late,530000
+23,Changed mind,270000
+24,Damaged,730000
+25,Changed mind,680000
+26,,600000
+27,Wrong size,260000
+28,,760000
+29,Changed mind,670000
+30,Wrong size,370000
+31,Wrong size,710000
+32,Not as described,80000
+33,Not as described,410000
+34,Not as described,620000
+35,Wrong size,50000
+36,Damaged,540000
+37,Late,90000
+38,Wrong size,190000
+39,Wrong size,420000
+40,Wrong size,860000
+41,Changed mind,230000
+42,Damaged,160000
+43,Damaged,820000
+44,Wrong size,80000
+45,Not as described,600000
+46,Wrong size,280000
+47,Wrong size,310000
+48,,430000
+49,Not as described,490000

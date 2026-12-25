@@ -1,0 +1,48 @@
+slug: excel-924-annualised-turnover
+title: Annualised Turnover by Department
+title_vi: Turnover quy năm theo phòng ban
+type: excel
+difficulty: easy
+tags:
+- hr
+- turnover
+timeout_s: 10
+tables:
+  departments:
+    department: TEXT
+    start_headcount: INTEGER
+    joined: INTEGER
+    voluntary: INTEGER
+    other_leavers: INTEGER
+  settings:
+    months: INTEGER
+    alarm: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - IF
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - start_only
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - not_annualised
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - alarm_on_total

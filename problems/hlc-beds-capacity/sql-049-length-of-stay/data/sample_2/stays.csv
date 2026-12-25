@@ -1,0 +1,46 @@
+stay_id,procedure,admitted_on,discharged_on
+1,Hip replacement,2026-05-19,2026-05-24
+2,Appendectomy,2026-05-29,2026-06-01
+3,Childbirth,2026-05-28,2026-06-03
+4,Pneumonia,2026-06-04,2026-06-10
+5,Childbirth,2026-05-06,2026-05-09
+6,Pneumonia,2026-06-20,
+7,Hip replacement,2026-06-14,2026-06-22
+8,Pneumonia,2026-05-31,2026-06-08
+9,Hip replacement,2026-05-18,2026-05-27
+10,Childbirth,2026-05-18,
+11,Pneumonia,2026-06-19,2026-06-25
+12,Hip replacement,2026-05-26,2026-06-01
+13,Hip replacement,2026-05-26,2026-06-01
+14,Pneumonia,2026-06-13,2026-06-20
+15,Appendectomy,2026-05-28,2026-05-29
+16,Childbirth,2026-05-07,2026-05-15
+17,Appendectomy,2026-06-13,2026-06-16
+18,Pneumonia,2026-06-16,2026-06-23
+19,Pneumonia,2026-06-14,2026-06-20
+20,Appendectomy,2026-05-07,2026-05-11
+21,Appendectomy,2026-06-07,2026-06-10
+22,Appendectomy,2026-06-02,
+23,Childbirth,2026-05-05,2026-05-06
+24,Pneumonia,2026-06-14,2026-07-08
+25,Appendectomy,2026-05-21,2026-05-22
+26,Hip replacement,2026-05-29,
+27,Childbirth,2026-05-11,2026-05-15
+28,Pneumonia,2026-05-27,
+29,Appendectomy,2026-05-09,2026-05-09
+30,Pneumonia,2026-05-07,2026-05-14
+31,Appendectomy,2026-05-12,2026-05-12
+32,Hip replacement,2026-05-18,2026-05-23
+33,Appendectomy,2026-06-04,2026-06-09
+34,Childbirth,2026-05-04,
+35,Childbirth,2026-06-03,2026-06-05
+36,Appendectomy,2026-06-05,2026-06-05
+37,Pneumonia,2026-06-02,2026-06-10
+38,Childbirth,2026-05-02,2026-05-09
+39,Childbirth,2026-06-05,2026-06-07
+40,Hip replacement,2026-05-27,
+41,Pneumonia,2026-06-07,2026-06-15
+42,Appendectomy,2026-05-10,
+43,Pneumonia,2026-05-08,2026-05-28
+44,Hip replacement,2026-05-27,2026-06-02
+45,Pneumonia,2026-05-30,2026-06-04

@@ -1,0 +1,28 @@
+slug: python-043-maintenance-due
+title: "Which Machine Needs Service First?"
+title_vi: "Máy nào cần bảo trì trước?"
+type: python
+difficulty: easy
+tags: [preventive-maintenance, dates]
+timeout_s: 10
+tables:
+  machines:
+    machine: TEXT
+    interval_hours: INTEGER
+    hours_per_day: INTEGER
+  jobs:
+    machine: TEXT
+    job_date: DATE
+    kind: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

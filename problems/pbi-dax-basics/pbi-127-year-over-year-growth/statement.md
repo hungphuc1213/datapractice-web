@@ -1,19 +1,23 @@
-# Year-over-Year Growth
+# Report Year-over-Year Growth
 
-> Course: **Power BI Fundamentals** · Topic: **DAX Basics** · Difficulty: **medium** · Type: **DAX**
+> Course: **Power BI Fundamentals** · Topic: **DAX & Evaluation Context** · Difficulty: **medium** · Type: **DAX**
 
 ## Context
 
-The annual report opens with one number: how much did the completed revenue grow compared with last year?
+The annual report opens with one headline: how fast did recognised revenue grow?
+
+![The finished visual in Power BI Desktop. Run your code: Test 1 gives the same numbers.](/pbi/visual-127.webp)
 
 ## Requirements
 
-- Define `Total Revenue`, `Revenue`, `Revenue LY`.
-- Define `Revenue YoY % = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )`; the visual shows it by year.
+- `Total Revenue`: sum of `sales_amount`, every order status.
+- `Revenue`: the same amount for **Completed** orders only.
+- `Revenue LY`: `Revenue` of the same period one year earlier.
+- `Revenue YoY %`: the change against last year, relative to **last year**, as a fraction.
 
 ## The graded visual
 
-| | |
+| Element | Setting |
 |---|---|
 | Rows | `dim_date[year]` |
 | Values (measures to define) | `Revenue YoY %` |

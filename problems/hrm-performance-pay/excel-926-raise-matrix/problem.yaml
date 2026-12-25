@@ -1,0 +1,51 @@
+slug: excel-926-raise-matrix
+title: A Fair Raise from Rating and Range
+title_vi: Tăng lương công bằng theo đánh giá và khung lương
+type: excel
+difficulty: hard
+tags:
+- hr
+- compensation
+- lookup
+timeout_s: 10
+tables:
+  employees:
+    employee_id: TEXT
+    level: TEXT
+    salary: NUMERIC(8,2)
+    rating: TEXT
+  ranges:
+    level: TEXT
+    minimum: INTEGER
+    midpoint: NUMERIC(8,2)
+    maximum: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - IF
+  - INDEX
+  - MATCH
+  target_cells:
+  - A1:D10
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - against_maximum
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - rating_only
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - adds_percent

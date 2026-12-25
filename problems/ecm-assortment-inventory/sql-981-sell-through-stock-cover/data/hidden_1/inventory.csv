@@ -1,0 +1,11 @@
+sku,category,opening_stock,received
+SKU-01,Kitchen,206,40
+SKU-02,Beauty,59,40
+SKU-03,Kitchen,52,120
+SKU-04,Kitchen,130,40
+SKU-05,Beauty,173,120
+SKU-06,Toys,84,120
+SKU-07,Beauty,40,0
+SKU-08,Kitchen,138,120
+SKU-09,Kitchen,163,80
+SKU-10,Toys,146,80

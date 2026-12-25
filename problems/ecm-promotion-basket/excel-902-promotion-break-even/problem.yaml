@@ -1,0 +1,47 @@
+slug: excel-902-promotion-break-even
+title: Did the Promotion Make Money?
+title_vi: Chương trình khuyến mãi có lãi không?
+type: excel
+difficulty: medium
+tags:
+- promotion
+- incrementality
+- break-even
+timeout_s: 10
+tables:
+  promos:
+    promo: TEXT
+    baseline_units: INTEGER
+    promo_units: INTEGER
+    normal_price: INTEGER
+    promo_price: INTEGER
+    unit_cost: INTEGER
+    fixed_cost: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUNDUP
+  target_cells:
+  - A1:E7
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - total_as_incremental
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - ignores_discounted_baseline
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - rounds_nearest

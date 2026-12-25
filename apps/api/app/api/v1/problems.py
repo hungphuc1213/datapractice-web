@@ -23,7 +23,7 @@ async def list_problems(
     settings: SettingsDep,
     lang: LangDep,
     topic: str | None = None,
-    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi"] | None = None,
+    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] | None = None,
     type: Literal["sql", "python", "excel", "git", "pbi"] | None = None,
     difficulty: Literal["easy", "medium", "hard"] | None = None,
     tag: str | None = None,

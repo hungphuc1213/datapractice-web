@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "campaign",
+    "B1": "cpa",
+    "C1": "roas",
+    "D1": "profit",
+    "E1": "decision"
+  },
+  "editable": [
+    "A2:E7"
+  ],
+  "columns": {
+    "D": {
+      "format": "number",
+      "decimals": 2
+    }
+  }
+}

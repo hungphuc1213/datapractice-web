@@ -1,19 +1,22 @@
-# Gross Margin %
+# Phân tích gross margin theo category
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-`cost_amount` là giá vốn của từng đơn. Tài chính muốn biết biên lợi nhuận gộp theo % doanh thu, theo category.
+Finance so sánh khả năng sinh lời giữa các category. `cost_amount` là giá vốn của từng đơn.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-117.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue` và `Total Cost = SUM ( fact_orders[cost_amount] )`.
-- Định nghĩa `Margin % = DIVIDE ( [Total Revenue] - [Total Cost], [Total Revenue] )` (dạng phân số: 0.28 = 28%).
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Total Cost`: tổng `cost_amount`.
+- `Margin %`: lãi gộp tính trên **doanh thu**, dạng số thập phân (0.28 nghĩa là 28%).
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_product[category]` |
 | Giá trị (measure cần định nghĩa) | `Margin %` |

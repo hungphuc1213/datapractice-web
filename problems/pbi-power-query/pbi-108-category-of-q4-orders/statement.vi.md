@@ -1,10 +1,12 @@
-# Thêm category cho đơn hàng quý 4
+# Bổ sung category cho đơn hàng Q4
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **Get Data & Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **Chuẩn hóa dữ liệu với Power Query** · Độ khó: **trung bình** · Dạng bài: **Power Query**
 
 ## Bối cảnh
 
-Bảng `orders_2025_q4` (tháng 10 đến tháng 12/2025) chỉ có `product_id`. Quản lý ngành hàng cần biết category của từng đơn.
+`orders_2025_q4` (tháng 10 đến tháng 12/2025) chỉ có khóa `product_id`. Category manager muốn đọc mùa cao điểm theo ngành hàng mà không được mất đơn nào.
+
+![Hộp thoại Merge giữa đơn quý 4 và products.](/pbi/pq-merge.webp)
 
 ## Yêu cầu
 

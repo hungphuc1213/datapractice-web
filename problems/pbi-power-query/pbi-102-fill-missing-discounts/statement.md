@@ -1,10 +1,12 @@
-# Fill the Missing Discounts
+# Impute Missing Discounts
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **easy** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **easy** · Type: **Power Query**
 
 ## Context
 
-In `orders_raw`, some orders have an empty `discount_pct`: the checkout did not record a discount, so it is 0%.
+Data profiling flags empty `discount_pct` values in `orders_raw`. The promotion team confirms the business rule: no value recorded means no promotion, that is 0%.
+
+![The orders whose discount_pct is empty.](/pbi/pq-missing.webp)
 
 ## Requirements
 

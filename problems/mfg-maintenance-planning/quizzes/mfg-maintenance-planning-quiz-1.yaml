@@ -1,0 +1,80 @@
+# problems/mfg-maintenance-planning/quizzes/mfg-maintenance-planning-quiz-1.yaml
+slug: mfg-maintenance-planning-quiz-1
+title: 'Quick check: rhythm and reliability'
+title_vi: 'Kiểm tra nhanh: nhịp và độ tin cậy'
+questions:
+- prompt: 480 minutes of working time, demand 240 units. What is the takt time?
+  prompt_vi: 480 phút làm việc, nhu cầu 240 sản phẩm. Takt time là bao nhiêu?
+  options:
+  - 2 minutes
+  - 0.5 minutes
+  - 4 minutes
+  - 240 minutes
+  options_vi:
+  - 2 phút
+  - 0,5 phút
+  - 4 phút
+  - 240 phút
+  answer: 0
+  explanation: 480 / 240. Every two minutes one unit must be finished.
+  explanation_vi: 480 / 240. Cứ hai phút phải xong một sản phẩm.
+- prompt: Stations need 50, 80, 65 and 40 seconds. What limits the line?
+  prompt_vi: Các trạm cần 50, 80, 65 và 40 giây. Điều gì giới hạn chuyền?
+  options:
+  - The station with 40 seconds
+  - The average of 59 seconds
+  - The sum of 235 seconds
+  - The station with 80 seconds
+  options_vi:
+  - Trạm 40 giây
+  - Mức trung bình 59 giây
+  - Tổng 235 giây
+  - Trạm 80 giây
+  answer: 3
+  explanation: The slowest station decides how often a finished unit appears.
+  explanation_vi: Trạm chậm nhất quyết định bao lâu mới có một sản phẩm hoàn chỉnh.
+- prompt: You speed up a station that is not the bottleneck. What happens to the output?
+  prompt_vi: Bạn tăng tốc một trạm không phải bottleneck. Sản lượng thay đổi thế nào?
+  options:
+  - It doubles at once
+  - It falls by the same share
+  - It stays the same
+  - It rises in proportion
+  options_vi:
+  - Tăng gấp đôi ngay
+  - Giảm cùng tỷ lệ
+  - Vẫn như cũ
+  - Tăng theo tỷ lệ
+  answer: 2
+  explanation: The faster station only waits longer.
+  explanation_vi: Trạm nhanh hơn chỉ phải ngồi chờ lâu hơn.
+- prompt: 'Plan: 50 red and 50 blue. Actual: 80 red and 20 blue. What is the schedule attainment?'
+  prompt_vi: 'Kế hoạch: 50 đỏ và 50 xanh. Thực tế: 80 đỏ và 20 xanh. Schedule attainment là bao nhiêu?'
+  options:
+  - 40%
+  - 70%
+  - 100%
+  - 60%
+  options_vi:
+  - 40%
+  - 70%
+  - 100%
+  - 60%
+  answer: 1
+  explanation: (min(80, 50) + min(20, 50)) / 100 = 70 / 100.
+  explanation_vi: (min(80, 50) + min(20, 50)) / 100 = 70 / 100.
+- prompt: A machine runs 300 hours and fails 6 times. What is the MTBF?
+  prompt_vi: Một máy chạy 300 giờ và hỏng 6 lần. MTBF là bao nhiêu?
+  options:
+  - 50 hours
+  - 6 hours
+  - 1,800 hours
+  - 300 hours
+  options_vi:
+  - 50 giờ
+  - 6 giờ
+  - 1.800 giờ
+  - 300 giờ
+  answer: 0
+  explanation: Run time divided by the number of failures.
+  explanation_vi: Thời gian chạy chia cho số lần hỏng.

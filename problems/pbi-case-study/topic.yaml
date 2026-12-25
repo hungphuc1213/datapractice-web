@@ -1,8 +1,8 @@
 # problems/pbi-case-study/topic.yaml
 slug: pbi-case-study
-title: Share & Case Study
+title: "Deployment, Governance & Capstone"
 order: 1206
 course: pbi
-description: Save, export and share a report, then build the Sales Overview 2025 dashboard of UrbanCart.
-title_vi: Chia sẻ & Case study
-description_vi: Lưu, xuất và chia sẻ report, sau đó dựng dashboard Sales Overview 2025 của UrbanCart.
+description: "Publishing, RLS, UAT and an executive report"
+title_vi: "Triển khai, quản trị & Capstone"
+description_vi: "Publish, RLS, UAT và executive report 2025"

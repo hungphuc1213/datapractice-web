@@ -1,0 +1,29 @@
+job_id,machine,kind,minutes
+1,Paint robot,failure,81
+2,Paint robot,planned,40
+3,Press,failure,33
+4,Welder,planned,52
+5,Press,failure,53
+6,Conveyor,planned,63
+7,Press,failure,57
+8,Press,failure,62
+9,Paint robot,failure,149
+10,Press,failure,80
+11,Conveyor,planned,107
+12,Conveyor,planned,89
+13,Press,planned,53
+14,Conveyor,planned,86
+15,Paint robot,planned,69
+16,Press,failure,78
+17,Welder,failure,676
+18,Welder,planned,103
+19,Press,failure,34
+20,Paint robot,failure,198
+21,Press,planned,55
+22,Press,failure,34
+23,Press,failure,41
+24,Welder,planned,111
+25,Press,failure,55
+26,Paint robot,planned,55
+27,Welder,planned,92
+28,Welder,failure,400

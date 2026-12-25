@@ -14,6 +14,7 @@ import { POINTS, POINTS_AFTER_REVEAL, REVEAL_PENALTY_PCT } from "@/lib/points";
 import { useI18n, type Key } from "@/lib/i18n";
 import { parseAnswer } from "@/lib/sheet/workbook";
 import { ExcelSolution, FormulaTable } from "./ExcelSolution";
+import { PbiCode, PbiSolution } from "./PbiSolution";
 
 type CodeLang = "sql" | "python" | "excel" | "git" | "pbi";
 
@@ -90,6 +91,8 @@ export function SolutionTab({
           </div>
           {language === "excel" ? (
             <FormulaTable answer={parseAnswer(acceptedCode)} />
+          ) : language === "pbi" ? (
+            <PbiCode code={acceptedCode} />
           ) : (
             <pre className="overflow-x-auto rounded-xl border border-stone-200 bg-ink-800 p-4 font-mono text-[13px] leading-relaxed text-stone-100">
               {acceptedCode}
@@ -105,8 +108,8 @@ export function SolutionTab({
         {!revealed ? (
           <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 text-center">
             <Lightbulb className="mx-auto mb-2 h-7 w-7 text-amber-500" />
-            <h4 className="font-semibold text-stone-900">{t("sol.stuckTitle")}</h4>
-            <p className="mx-auto mt-1 max-w-md text-sm text-stone-600">{t("sol.stuckBody")}</p>
+            <h4 className="font-semibold text-stone-900">{t(solved ? "sol.solvedTitle" : "sol.stuckTitle")}</h4>
+            <p className="mx-auto mt-1 max-w-md text-sm text-stone-600">{t(solved ? "sol.solvedBody" : "sol.stuckBody")}</p>
             {error && (
               <div className="mx-auto mt-3 max-w-md text-left">
                 <ErrorBox message={error} />
@@ -144,6 +147,10 @@ export function SolutionTab({
           (language === "excel" ? (
             <div className="rounded-2xl border border-stone-200 bg-white p-5">
               <ExcelSolution markdown={editorial.editorial_md} onLoad={onLoad} />
+            </div>
+          ) : language === "pbi" ? (
+            <div className="rounded-2xl border border-stone-200 bg-white p-5">
+              <PbiSolution markdown={editorial.editorial_md} onLoad={onLoad} />
             </div>
           ) : (
             <div className="rounded-2xl border border-stone-200 bg-white p-5">

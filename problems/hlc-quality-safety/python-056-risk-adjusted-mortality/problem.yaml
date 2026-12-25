@@ -1,0 +1,28 @@
+slug: python-056-risk-adjusted-mortality
+title: "The Hospital with the Highest Mortality"
+title_vi: "Bệnh viện có tỷ lệ tử vong cao nhất"
+type: python
+difficulty: hard
+tags: [healthcare, risk-adjustment]
+timeout_s: 10
+tables:
+  results:
+    hospital: TEXT
+    risk_group: TEXT
+    patients: INTEGER
+    deaths: INTEGER
+  reference:
+    risk_group: TEXT
+    expected_rate: NUMERIC(10,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

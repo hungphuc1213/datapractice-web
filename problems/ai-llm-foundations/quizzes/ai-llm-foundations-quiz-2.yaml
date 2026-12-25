@@ -1,0 +1,80 @@
+# problems/ai-llm-foundations/quizzes/ai-llm-foundations-quiz-2.yaml
+slug: ai-llm-foundations-quiz-2
+title: Choosing the right task
+title_vi: Chọn đúng việc để giao cho AI
+questions:
+- prompt: Which task is the best first use of an AI assistant?
+  prompt_vi: Việc nào phù hợp nhất để bắt đầu giao cho trợ lý AI?
+  options:
+  - Reporting final figures from memory
+  - Deciding who gets a refund
+  - Drafting a query that you will test
+  - Approving the budget
+  options_vi:
+  - Tự nhớ và báo cáo số liệu cuối cùng
+  - Quyết định ai được hoàn tiền
+  - Viết nháp một query mà bạn sẽ kiểm tra
+  - Phê duyệt ngân sách
+  answer: 2
+  explanation: The draft saves time and its result can be verified. The other tasks need accountability or real data.
+  explanation_vi: Bản nháp giúp tiết kiệm thời gian và kiểm chứng được. Các việc còn lại cần người chịu trách nhiệm hoặc dữ liệu thật.
+- prompt: Two questions decide whether a task suits AI. Which pair is the most useful?
+  prompt_vi: Có hai câu hỏi giúp quyết định một việc có hợp với AI không. Cặp nào hữu ích nhất?
+  options:
+  - Who asked for it? When is the deadline?
+  - Can I verify it? What does an error cost?
+  - Is it long? Is it in English?
+  - Is it new? Is it free?
+  options_vi:
+  - Ai là người yêu cầu? Khi nào thì đến hạn phải nộp?
+  - Tôi kiểm chứng được không? Sai thì thiệt hại gì?
+  - Có dài không? Có bằng tiếng Anh không?
+  - Có mới không? Có miễn phí không?
+  answer: 1
+  explanation: 'Easy to verify and cheap to get wrong: delegate. Hard to verify and expensive: keep it human.'
+  explanation_vi: Dễ kiểm chứng, sai ít tốn kém thì giao được. Khó kiểm chứng, sai đắt giá thì con người phải làm.
+- prompt: Your manager wants the exact sum of 40,000 rows. What is the most reliable use of AI?
+  prompt_vi: Sếp cần tổng chính xác của 40.000 dòng. Dùng AI thế nào là đáng tin nhất?
+  options:
+  - Ask for a query and let the database add up
+  - Paste the rows and ask for the sum
+  - Ask for an estimate and round it
+  - Ask three times and take the average
+  options_vi:
+  - Nhờ viết query rồi để database cộng
+  - Dán các dòng vào và hỏi tổng
+  - Hỏi con số ước lượng rồi làm tròn
+  - Hỏi ba lần rồi lấy trung bình
+  answer: 0
+  explanation: Databases calculate, language models write. Keep arithmetic in the tool made for it.
+  explanation_vi: Database để tính toán, mô hình ngôn ngữ để viết. Hãy để phép tính cho đúng công cụ.
+- prompt: The assistant answers in a very confident tone. What does that say about accuracy?
+  prompt_vi: Trợ lý trả lời bằng giọng rất chắc chắn. Điều đó nói gì về độ chính xác?
+  options:
+  - It is at least 90% accurate
+  - It checked its sources
+  - It has seen your data and is certain
+  - Nothing, tone is not evidence
+  options_vi:
+  - Chính xác ít nhất 90%
+  - Nó đã kiểm tra nguồn
+  - Nó đã xem dữ liệu của bạn nên mới chắc chắn như vậy
+  - Không nói lên gì, giọng văn không phải bằng chứng
+  answer: 3
+  explanation: Fluency and truth are independent. Ask for the query, the source and the assumptions.
+  explanation_vi: Văn trôi chảy và nội dung đúng là hai chuyện khác nhau. Hãy yêu cầu query, nguồn và các giả định.
+- prompt: A wrong figure from an AI draft reaches the board. Who is accountable?
+  prompt_vi: Một con số sai từ bản nháp AI lọt vào báo cáo hội đồng quản trị. Ai chịu trách nhiệm?
+  options:
+  - The board members
+  - Nobody, it was generated
+  - The analyst who published it
+  - The model provider
+  options_vi:
+  - Thành viên hội đồng quản trị
+  - Không ai, vì do AI tạo ra
+  - Người phân tích đã công bố con số
+  - Nhà cung cấp mô hình
+  answer: 2
+  explanation: AI can draft, but the person who signs the report owns the number.
+  explanation_vi: AI có thể soạn nháp, nhưng người ký tên vào báo cáo mới là người chịu trách nhiệm về con số.

@@ -1,0 +1,80 @@
+# problems/bnk-payments-fraud/quizzes/bnk-payments-fraud-quiz-1.yaml
+slug: bnk-payments-fraud-quiz-1
+title: 'Quick check: success rate and fraud rules'
+title_vi: 'Kiểm tra nhanh: success rate và luật chống gian lận'
+questions:
+- prompt: A customer tries to pay 4 times and succeeds on the last try. What is the success rate per attempt?
+  prompt_vi: Khách thử thanh toán 4 lần và thành công ở lần cuối. Success rate theo lần thử là bao nhiêu?
+  options:
+  - 100%
+  - 75%
+  - 50%
+  - 25%
+  options_vi:
+  - 100%
+  - 75%
+  - 50%
+  - 25%
+  answer: 3
+  explanation: 1 success / 4 attempts = 25%. Per order it is 100%.
+  explanation_vi: 1 lần thành công / 4 lần thử = 25%. Tính theo đơn là 100%.
+- prompt: What does recall mean for a fraud model?
+  prompt_vi: Recall của mô hình gian lận nghĩa là gì?
+  options:
+  - The share of payments blocked
+  - The number of alerts per hour
+  - The share of all fraud that is caught
+  - The share of alerts that are fraud
+  options_vi:
+  - Tỷ lệ giao dịch bị chặn
+  - Số cảnh báo mỗi giờ
+  - Tỷ lệ gian lận bắt được trên mọi gian lận
+  - Tỷ lệ gian lận trong các cảnh báo
+  answer: 2
+  explanation: Recall looks at the real fraud. Precision looks at the alerts.
+  explanation_vi: Recall xét trên gian lận thật. Precision xét trên cảnh báo.
+- prompt: You lower the alert threshold from 90 to 50. What normally happens?
+  prompt_vi: Bạn hạ ngưỡng cảnh báo từ 90 xuống 50. Thông thường điều gì xảy ra?
+  options:
+  - There are fewer alerts
+  - Recall rises and there are more alerts to review
+  - Recall falls, precision rises and work gets easier
+  - Both stay the same
+  options_vi:
+  - Ít cảnh báo hơn
+  - Recall tăng và phải kiểm tra nhiều cảnh báo hơn
+  - Recall giảm, precision tăng và đội kiểm tra nhẹ việc hơn
+  - Cả hai giữ nguyên
+  answer: 1
+  explanation: 'More payments pass the threshold: more fraud caught, and more false alerts.'
+  explanation_vi: 'Nhiều giao dịch vượt ngưỡng hơn: bắt được nhiều gian lận hơn, kèm nhiều cảnh báo sai hơn.'
+- prompt: Why is a sliding 10-minute window better than fixed blocks?
+  prompt_vi: Vì sao cửa sổ trượt 10 phút tốt hơn khung cố định?
+  options:
+  - An attack across two blocks is not split
+  - It needs less data
+  - It ignores payments that were declined
+  - It works only at night
+  options_vi:
+  - Đợt tấn công nằm giữa hai khung không bị cắt đôi
+  - Cần ít dữ liệu hơn
+  - Bỏ qua mọi giao dịch đã bị ngân hàng từ chối
+  - Chỉ hoạt động ban đêm
+  answer: 0
+  explanation: An attack from 10:08 to 10:12 would be cut in two by fixed blocks.
+  explanation_vi: Đợt tấn công từ 10:08 đến 10:12 sẽ bị khung cố định cắt làm hai.
+- prompt: Fraud is 3 million on 10 billion of payments. How many basis points is that?
+  prompt_vi: Gian lận 3 triệu trên 10 tỷ giao dịch. Đó là bao nhiêu basis point?
+  options:
+  - 30 bp
+  - 0.3 bp
+  - 300 bp
+  - 3 bp
+  options_vi:
+  - 30 bp
+  - 0,3 bp
+  - 300 bp
+  - 3 bp
+  answer: 3
+  explanation: 3 million / 10 billion = 0.03% = 3 bp.
+  explanation_vi: 3 triệu / 10 tỷ = 0,03% = 3 bp.

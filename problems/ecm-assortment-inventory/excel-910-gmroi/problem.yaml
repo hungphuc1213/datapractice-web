@@ -1,0 +1,47 @@
+slug: excel-910-gmroi
+title: 'GMROI: What Does the Stock Earn?'
+title_vi: 'GMROI: tồn kho sinh lời bao nhiêu?'
+type: excel
+difficulty: easy
+tags:
+- retail
+- gmroi
+- inventory
+timeout_s: 10
+tables:
+  categories:
+    category: TEXT
+    net_sales: INTEGER
+    cogs: INTEGER
+    avg_inventory: INTEGER
+  settings:
+    target_gmroi: NUMERIC(8,4)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - ROUND
+  - IF
+  target_cells:
+  - A1:D8
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - markup
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - sales_over_stock
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - relative_target

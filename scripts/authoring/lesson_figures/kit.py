@@ -8,7 +8,7 @@ rough width estimate (sans 0.55 em, mono 0.62 em per character), good enough for
 from __future__ import annotations
 
 from svg import (ACCENT, ACCENT_SOFT, BRAND, BRAND_50, BRAND_DARK, BRAND_SOFT, GREEN, GREEN_SOFT, GRID, INK, LINE,
-                 MUTED, RED, RED_SOFT, arrow, circle, line, path, pill, rect, svg, text)
+                 MUTED, RED, RED_SOFT, arrow, circle, line, path, pill, rect, svg, text, tr)
 
 W = 640
 TONES = {
@@ -25,7 +25,7 @@ def wrap(s: str, width_px: float, size: float = 12, mono: bool = False) -> list[
     per = size * (0.62 if mono else 0.51)
     maxc = max(4, int(width_px / per))
     out: list[str] = []
-    for para in str(s).split("\n"):
+    for para in tr(s).split("\n"):
         cur = ""
         for w in para.split(" "):
             if cur and len(cur) + 1 + len(w) > maxc:
@@ -302,10 +302,10 @@ def funnel(x, y, w, stages: list[tuple[str, float]], h=34, gap=6, tone="brand") 
         yy = y + i * (h + gap)
         out.append(rect(x + (w - bw) / 2, yy, bw, h, fill=stroke if i == 0 else fill, stroke="none", rx=6, opacity=None))
         col = "#fff" if i == 0 else ink
-        out.append(text(x + w / 2, yy + h / 2 + 4.5, f"{lb} · {v:g}", 12.5, col, "middle", 700))
+        out.append(text(x + w / 2, yy + h / 2 + 4.5, f"{tr(lb)} · {v:g}", 12.5, col, "middle", 700))
         if i:
             pct = 100 * v / stages[i - 1][1]
-            out.append(text(x + w + 10, yy + h / 2 + 4, f"{pct:.0f}% of previous", 11, MUTED))
+            out.append(text(x + w + 10, yy + h / 2 + 4, f"{pct:.0f}% " + tr("of previous"), 11, MUTED))
     return "".join(out)
 
 
@@ -313,5 +313,5 @@ __all__ = [
     "ACCENT", "ACCENT_SOFT", "BRAND", "BRAND_50", "BRAND_DARK", "BRAND_SOFT", "GREEN", "GREEN_SOFT", "GRID", "INK", "LINE",
     "MUTED", "RED", "RED_SOFT", "W", "arrow", "bars", "box", "circle", "code", "commit", "compare", "cycle", "flow", "footnote",
     "funnel", "label_arrow", "line", "linechart", "matrix", "mtext", "path", "pill", "pyramid", "rect", "ref", "stack", "svg",
-    "text", "title", "tree", "wrap",
+    "text", "title", "tr", "tree", "wrap",
 ]

@@ -1,20 +1,22 @@
-# Cùng kỳ năm trước
+# Tạo baseline cùng kỳ năm trước
 
-> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX cơ bản** · Độ khó: **trung bình** · Dạng bài: **DAX**
+> Khóa: **Power BI Fundamentals** · Chủ đề: **DAX & Evaluation Context** · Độ khó: **trung bình** · Dạng bài: **DAX**
 
 ## Bối cảnh
 
-Để đánh giá từng tháng của 2025, team so sánh với cùng tháng năm 2024.
+Doanh số của UrbanCart có tính mùa vụ nên so tháng 5 với tháng 4 không nói lên nhiều. Mỗi tháng của 2025 cần lấy cùng tháng năm 2024 làm baseline.
+
+![Visual hoàn chỉnh trong Power BI Desktop. Bấm Chạy thử: Test 1 ra đúng các con số này.](/pbi/visual-126.webp)
 
 ## Yêu cầu
 
-- Định nghĩa `Total Revenue`, `Revenue`.
-- Định nghĩa `Revenue LY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )`.
-- Visual: các tháng của 2025 với `Revenue` và `Revenue LY`.
+- `Total Revenue`: tổng `sales_amount`, mọi trạng thái đơn.
+- `Revenue`: cùng số tiền đó nhưng chỉ tính đơn **Completed**.
+- `Revenue LY`: `Revenue` của cùng kỳ năm trước.
 
 ## Visual được chấm
 
-| | |
+| Thành phần | Thiết lập |
 |---|---|
 | Hàng (Rows) | `dim_date[month]` |
 | Giá trị (measure cần định nghĩa) | `Revenue`, `Revenue LY` |

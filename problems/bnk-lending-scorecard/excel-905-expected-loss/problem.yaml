@@ -1,0 +1,49 @@
+slug: excel-905-expected-loss
+title: Expected Loss = PD × LGD × EAD
+title_vi: Expected loss = PD × LGD × EAD
+type: excel
+difficulty: medium
+tags:
+- banking
+- credit-risk
+- expected-loss
+timeout_s: 10
+tables:
+  loans:
+    loan: TEXT
+    credit_limit: INTEGER
+    drawn: INTEGER
+    pd: NUMERIC(5,3)
+    collateral: INTEGER
+  settings:
+    ccf: NUMERIC(5,3)
+    haircut: NUMERIC(5,3)
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions:
+  - MAX
+  - ROUND
+  target_cells:
+  - A1:D9
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+  focus: 1
+  traps:
+  - ead_is_drawn
+- id: sample_2
+  hidden: false
+  weight: 1
+  focus: 2
+  traps:
+  - negative_lgd
+- id: sample_3
+  hidden: false
+  weight: 1
+  focus: 3
+  traps:
+  - no_haircut

@@ -1,0 +1,36 @@
+slug: sql-043-when-do-customers-leave
+title: In Which Month Do Customers Leave?
+title_vi: Khách rời đi vào tháng thứ mấy?
+type: sql
+difficulty: hard
+tags:
+- saas
+- churn
+- survival
+dialect: postgres
+timeout_s: 5
+tables:
+  accounts:
+    account: TEXT
+    months_paid: INTEGER
+    status: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,10 +1,12 @@
-# Pick the Columns You Need
+# Build the Shipping Extract
 
-> Course: **Power BI Fundamentals** · Topic: **Get Data & Power Query** · Difficulty: **easy** · Type: **Power Query**
+> Course: **Power BI Fundamentals** · Topic: **Data Preparation with Power Query** · Difficulty: **easy** · Type: **Power Query**
 
 ## Context
 
-UrbanCart's operations team exports every order to `orders_raw`. The finance analyst only needs five columns.
+The logistics partner receives a daily extract. The data-sharing agreement limits it to five fields, so every other column of `orders_raw` must stay inside UrbanCart.
+
+![The raw table in the Power Query Editor.](/pbi/pq-editor.webp)
 
 ## Requirements
 

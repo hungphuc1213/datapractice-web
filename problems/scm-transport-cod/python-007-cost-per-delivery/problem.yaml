@@ -1,0 +1,29 @@
+slug: python-007-cost-per-delivery
+title: "The Real Cost of a Successful Delivery"
+title_vi: "Chi phí thật của một đơn giao thành công"
+type: python
+difficulty: medium
+tags: [last-mile, unit-cost, merge]
+timeout_s: 10
+tables:
+  routes:
+    route_id: INTEGER
+    hub: TEXT
+    route_cost: INTEGER
+  stops:
+    route_id: INTEGER
+    order_id: INTEGER
+    attempt_no: INTEGER
+    outcome: TEXT
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -3,7 +3,7 @@
 
 DB tests need a PostgreSQL server where the user may CREATE DATABASE (the compose `postgres`
 service is fine). The suite creates and drops its own database `practice_worker_test`, applies
-the API's initial migration SQL to it and syncs a one-problem catalog with scripts/sync_db.py.
+every migration of the API to it and syncs a one-problem catalog with scripts/sync_db.py.
 
   WORKER_TEST_DATABASE_URL  full URL of the test DB (default: DATABASE_URL, db -> practice_worker_test)
 
@@ -131,8 +131,8 @@ def database_url() -> Iterator[str]:
 
     with psycopg.connect(url, autocommit=True) as conn:
         for migration in _load_migrations():
-            for statement in migration._statements(migration.UPGRADE_SQL):
-                conn.execute(statement)
+            migration.op = types.SimpleNamespace(execute=conn.execute)  # migrations are plain SQL: op.execute only
+            migration.upgrade()
     with psycopg.connect(url) as conn:
         sync_db.apply_manifest(conn, make_manifest())
     yield url
@@ -168,6 +168,7 @@ class FakeSandbox:
     HIDDEN_WRONG   visible correct, hidden tests wrong
     WRONG          every test wrong
     RE / CE / TLE / MLE   that status on every test
+    SLOW_ONCE      container killed by the wall clock on the first try of each test (cold machine), then correct;  SLOW: on every try
     SE             always a system error;  SE_ONCE: system error on the first try of each test
     MANY_ROWS      visible output with 5 rows (truncation)
     """
@@ -197,10 +198,13 @@ class FakeSandbox:
         if code in status_map:
             status, error = status_map[code]
             return SandboxResult(status, error, 50, None)  # type: ignore[arg-type]
+        if code == "SLOW" or (code == "SLOW_ONCE" and test_id not in self._seen):
+            self._seen.add(test_id)
+            return SandboxResult("tle", "Time limit exceeded.", int((lim.timeout_s + lim.overhead_s) * 1000) + 5, None)
         if code == "SE" or (code == "SE_ONCE" and test_id not in self._seen):
             self._seen.add(test_id)
             return SandboxResult("se", None, 5, None)
-        if code in ("CORRECT", "SE_ONCE") or (code == "HIDDEN_WRONG" and test_id == "visible"):
+        if code in ("CORRECT", "SE_ONCE", "SLOW_ONCE") or (code == "HIDDEN_WRONG" and test_id == "visible"):
             df = EXPECTED[test_id]
         elif code == "MANY_ROWS":
             df = pd.DataFrame({"category": list("abcde"), "total": [1, 2, 3, 4, 5]})

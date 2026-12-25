@@ -12,6 +12,7 @@ import { ErrorBox, PageLoading, Spinner } from "@/components/ui/States";
 import { api, waitForSubmission } from "@/lib/api/client";
 import type { ProblemDetail, Submission } from "@/lib/api/models";
 import { useI18n } from "@/lib/i18n";
+import { PbiCode } from "@/components/workspace/PbiSolution";
 
 export default function SubmissionPage() {
   const { id } = useParams<{ id: string }>();
@@ -76,9 +77,13 @@ export default function SubmissionPage() {
             </section>
             <section>
               <h2 className="mb-2 text-sm font-semibold text-stone-700">{t("sub.code")}</h2>
-              <pre className="overflow-x-auto rounded-xl border border-stone-200 bg-stone-50 p-4 font-mono text-[13px] leading-relaxed">
-                {sub.code}
-              </pre>
+              {problem?.type === "pbi" ? (
+                <PbiCode code={sub.code} />
+              ) : (
+                <pre className="overflow-x-auto rounded-xl border border-stone-200 bg-stone-50 p-4 font-mono text-[13px] leading-relaxed">
+                  {sub.code}
+                </pre>
+              )}
             </section>
           </div>
         )}

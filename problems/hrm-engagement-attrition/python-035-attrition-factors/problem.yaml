@@ -1,0 +1,26 @@
+slug: python-035-attrition-factors
+title: "Which Groups Leave More Often?"
+title_vi: "Nhóm nào nghỉ việc nhiều hơn?"
+type: python
+difficulty: medium
+tags: [attrition, relative-risk]
+timeout_s: 10
+tables:
+  employees:
+    employee_id: INTEGER
+    compa_ratio: NUMERIC(10,4)
+    years_since_promotion: INTEGER
+    manager_changes: INTEGER
+    left_within_12m: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "answer_sheet": "Answer",
+  "cells": {
+    "A1": "month_no",
+    "B1": "payment",
+    "C1": "interest",
+    "D1": "principal_paid",
+    "E1": "closing_balance"
+  },
+  "editable": [
+    "A2:E13"
+  ]
+}

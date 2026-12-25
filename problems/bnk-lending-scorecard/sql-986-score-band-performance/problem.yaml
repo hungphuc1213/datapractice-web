@@ -1,0 +1,40 @@
+slug: sql-986-score-band-performance
+title: Does the Credit Score Work?
+title_vi: Điểm tín dụng có hiệu quả không?
+type: sql
+difficulty: medium
+tags:
+- banking
+- scorecard
+- bad-rate
+dialect: postgres
+timeout_s: 5
+tables:
+  applications:
+    app_id: INTEGER
+    score: INTEGER
+    decision: TEXT
+  loan_performance:
+    app_id: INTEGER
+    months_on_book: INTEGER
+    max_dpd: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1.0e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+- id: visible
+  hidden: false
+  weight: 1
+- id: sample_2
+  hidden: false
+  weight: 1
+- id: sample_3
+  hidden: false
+  weight: 1
+- id: hidden_1
+  hidden: true
+  weight: 1

@@ -1,0 +1,28 @@
+slug: python-018-seasonal-index
+title: "Splitting an Annual Plan by Season"
+title_vi: "Chia kế hoạch năm theo mùa vụ"
+type: python
+difficulty: medium
+tags: [seasonality, index, transform]
+timeout_s: 10
+tables:
+  sales:
+    product: TEXT
+    year: INTEGER
+    quarter: INTEGER
+    units: INTEGER
+  plan_2026:
+    product: TEXT
+    annual_units: INTEGER
+checker:
+  order_matters: true
+  check_column_names: true
+  float_tolerance: 1e-06
+  null_equals_zero: false
+  required_functions: []
+  target_cells: []
+tests:
+  - {id: visible, hidden: false, weight: 1}
+  - {id: sample_2, hidden: false, weight: 1}
+  - {id: sample_3, hidden: false, weight: 1}
+  - {id: hidden_1, hidden: true, weight: 1}

@@ -1,0 +1,100 @@
+# problems/mfg-production-oee/quizzes/mfg-production-oee-quiz-2.yaml
+slug: mfg-production-oee-quiz-2
+title: 'Case: three lines, three losses'
+title_vi: 'Tình huống: ba chuyền, ba loại tổn thất'
+questions:
+- prompt: What is the availability of line B?
+  prompt_vi: Availability của chuyền B là bao nhiêu?
+  options:
+  - 95%
+  - 98%
+  - 75%
+  - 90%
+  options_vi:
+  - 95%
+  - 98%
+  - 75%
+  - 90%
+  answer: 2
+  explanation: 360 / 480 = 75%. The line stood still for 120 minutes.
+  explanation_vi: 360 / 480 = 75%. Chuyền đã dừng 120 phút.
+  image: /lessons/mfg-production-oee/case-lines.svg
+  image_vi: /lessons/mfg-production-oee/case-lines.vi.svg
+  image_alt: Shift record of three lines, ideal cycle 1 minute
+  image_alt_vi: Nhật ký ca của ba chuyền, cycle time lý tưởng 1 phút
+- prompt: Which line has the highest OEE?
+  prompt_vi: Chuyền nào có OEE cao nhất?
+  options:
+  - 'Line C: 99%'
+  - 'Line A: 79%'
+  - 'Line B: 71%'
+  - 'Line C: 62%'
+  options_vi:
+  - 'Chuyền C: 99%'
+  - 'Chuyền A: 79%'
+  - 'Chuyền B: 71%'
+  - 'Chuyền C: 62%'
+  answer: 1
+  explanation: 'Good units × 1 minute / 480: A 380, B 343, C 297.'
+  explanation_vi: 'Sản phẩm đạt × 1 phút / 480: A 380, B 343, C 297.'
+  image: /lessons/mfg-production-oee/case-lines.svg
+  image_vi: /lessons/mfg-production-oee/case-lines.vi.svg
+  image_alt: Shift record of three lines, ideal cycle 1 minute
+  image_alt_vi: Nhật ký ca của ba chuyền, cycle time lý tưởng 1 phút
+- prompt: What is the main loss of line C?
+  prompt_vi: Tổn thất chính của chuyền C là gì?
+  options:
+  - 'Speed: it made 300 of 456'
+  - 'Downtime: it ran only half the day'
+  - 'Quality: a third was defective'
+  - 'Planning: it had no orders'
+  options_vi:
+  - 'Tốc độ: làm được 300 trên 456'
+  - 'Dừng máy: chỉ chạy nửa ngày'
+  - 'Chất lượng: một phần ba bị lỗi'
+  - 'Kế hoạch: không có đơn hàng'
+  answer: 0
+  explanation: Availability 95% and quality 99% are excellent. Performance is only 300 / 456 = 66%.
+  explanation_vi: Availability 95% và quality 99% rất tốt. Performance chỉ đạt 300 / 456 = 66%.
+  image: /lessons/mfg-production-oee/case-lines.svg
+  image_vi: /lessons/mfg-production-oee/case-lines.vi.svg
+  image_alt: Shift record of three lines, ideal cycle 1 minute
+  image_alt_vi: Nhật ký ca của ba chuyền, cycle time lý tưởng 1 phút
+- prompt: Line C proudly reports 99% quality. What do you answer?
+  prompt_vi: Chuyền C tự hào báo cáo chất lượng 99%. Bạn trả lời thế nào?
+  options:
+  - Perfect, nothing has to be improved
+  - 99% means that the machine is broken
+  - Quality is not a part of OEE
+  - Good, but speed costs you 156 units
+  options_vi:
+  - Hoàn hảo, không cần cải tiến gì
+  - 99% nghĩa là máy đang hỏng
+  - Chất lượng không thuộc OEE
+  - Tốt, nhưng tốc độ làm mất 156 sản phẩm
+  answer: 3
+  explanation: Only 3 units were defective, but 156 were never made. Look for short stops and slow settings.
+  explanation_vi: Chỉ có 3 sản phẩm lỗi, nhưng 156 sản phẩm chưa bao giờ được làm ra. Hãy tìm các lần dừng ngắn và cài đặt chậm.
+  image: /lessons/mfg-production-oee/case-lines.svg
+  image_vi: /lessons/mfg-production-oee/case-lines.vi.svg
+  image_alt: Shift record of three lines, ideal cycle 1 minute
+  image_alt_vi: Nhật ký ca của ba chuyền, cycle time lý tưởng 1 phút
+- prompt: The budget pays for one project. Which one brings the most units?
+  prompt_vi: Ngân sách chỉ đủ một dự án. Dự án nào mang về nhiều sản phẩm nhất?
+  options:
+  - Shorten the downtime of line A
+  - Remove the defects of line A
+  - Repair the slow running of line C
+  - Remove the defects of line C
+  options_vi:
+  - Rút ngắn thời gian dừng ở chuyền A
+  - Loại bỏ hàng lỗi ở chuyền A
+  - Khắc phục việc chạy chậm ở chuyền C
+  - Loại bỏ hàng lỗi ở chuyền C
+  answer: 2
+  explanation: Up to 156 units. The downtime of A costs 48, its defects 20, and those of C only 3.
+  explanation_vi: Tối đa 156 sản phẩm. Dừng máy ở A mất 48, hàng lỗi ở A mất 20, ở C chỉ 3.
+  image: /lessons/mfg-production-oee/case-lines.svg
+  image_vi: /lessons/mfg-production-oee/case-lines.vi.svg
+  image_alt: Shift record of three lines, ideal cycle 1 minute
+  image_alt_vi: Nhật ký ca của ba chuyền, cycle time lý tưởng 1 phút

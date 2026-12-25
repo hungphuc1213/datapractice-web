@@ -1,0 +1,8 @@
+# problems/mkt-experiments/topic.yaml
+slug: mkt-experiments
+title: Marketing Experiments
+order: 1703
+course: mkt
+description: A/B test design, sample size, split check, confidence interval and guardrails.
+title_vi: Thử nghiệm marketing
+description_vi: Thiết kế A/B test, cỡ mẫu, kiểm tra chia nhóm, khoảng tin cậy và guardrail.
