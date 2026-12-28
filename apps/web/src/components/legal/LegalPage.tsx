@@ -9,9 +9,9 @@ import { BRAND } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
 
 /** Contact address shown on the legal pages: set NEXT_PUBLIC_CONTACT_EMAIL on Vercel / in apps/web/.env.local. */
-// The center's admin Gmail (owner request 2026-12-15) unless NEXT_PUBLIC_CONTACT_EMAIL overrides it. Without it
+// The center's support address (owner request 2026-12-28) unless NEXT_PUBLIC_CONTACT_EMAIL overrides it. Without it
 // the pricing FAQ said "email the center" but showed no address.
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "lizlearning1@gmail.com";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@datawithly.com";
 
 export type Section = { h: string; p: string[]; ul?: string[] };
 
@@ -57,8 +57,9 @@ export function LegalPage({ title, updated, intro, sections, children }: {
         <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-stone-900">{title}</h1>
         <p className="mt-1 text-xs text-stone-400">{updated}</p>
         <p className="mt-5 leading-relaxed text-stone-600">{intro}</p>
-        {sections.map((s) => (
-          <section key={s.h} className="mt-8">
+        {sections.map((s, i) => (
+          // #section-2 = what we collect (linked from the consent screen).
+          <section key={s.h} id={`section-${i + 1}`} className="mt-8 scroll-mt-24">
             <h2 className="text-lg font-bold text-stone-900">{s.h}</h2>
             {s.p.map((x) => (
               <p key={x} className="mt-2 leading-relaxed text-stone-600">

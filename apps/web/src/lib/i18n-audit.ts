@@ -4,6 +4,15 @@
 
 export const EN_AUDIT = {
   // First sign-in name prompt + settings (audit A2)
+  // Consent to personal data processing, asked once after signing in (components/ConsentGate.tsx)
+  "consent.title": "One more step",
+  "consent.lead": "We need your consent before we use your data for your account.",
+  "consent.text": "I agree that LYDATA uses my email and sign-in details to create and manage my account, and my learning activity to grade my work, save my progress and issue certificates. I have read the {notice} and the {policy}.",
+  "consent.notice": "data collection notice",
+  "consent.policy": "privacy policy",
+  "consent.agree": "Agree and continue",
+  "consent.decline": "I do not agree, sign me out",
+  "consent.error": "Your choice could not be saved. Check your connection and try again.",
   "name.title": "How should we call you?",
   "name.body": "Check your name: Google / GitHub sometimes swap the order of Vietnamese names. Other learners only see your public name, never your full name or email.",
   "name.full": "Full name",
@@ -226,6 +235,14 @@ export const EN_AUDIT = {
 };
 
 export const VI_AUDIT: Record<keyof typeof EN_AUDIT, string> = {
+  "consent.title": "Còn một bước nữa",
+  "consent.lead": "Chúng tôi cần sự đồng ý của bạn trước khi sử dụng dữ liệu cho tài khoản.",
+  "consent.text": "Tôi đồng ý để LYDATA dùng email và thông tin đăng nhập của tôi để tạo và quản lý tài khoản, dùng hoạt động học tập của tôi để chấm bài, lưu tiến độ và cấp chứng chỉ. Tôi đã đọc {notice} và {policy}.",
+  "consent.notice": "Thông báo thu thập dữ liệu",
+  "consent.policy": "Chính sách quyền riêng tư",
+  "consent.agree": "Đồng ý và tiếp tục",
+  "consent.decline": "Tôi không đồng ý, đăng xuất",
+  "consent.error": "Chưa lưu được lựa chọn của bạn. Hãy kiểm tra kết nối rồi thử lại.",
   "name.title": "Bạn muốn được gọi là gì?",
   "name.body": "Kiểm tra lại tên của bạn: Google / GitHub đôi khi đảo thứ tự tên tiếng Việt. Học viên khác chỉ thấy tên công khai, không bao giờ thấy họ tên đầy đủ hay email của bạn.",
   "name.full": "Họ và tên",

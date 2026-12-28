@@ -17,6 +17,7 @@ from app.models import User
 from app.schemas.account import PasswordChange, ProfileUpdate
 from app.schemas.auth import (
     AvatarIn,
+    ConsentIn,
     CoverIn,
     CoverTemplateIn,
     ForgotPasswordIn,
@@ -34,6 +35,10 @@ from app.services.mailer import Mailer, get_mailer, password_reset_email
 
 log = logging.getLogger(__name__)
 
+# Version of the privacy notice (= its date on /privacy). Change it when the purposes or the kinds of data change:
+# every learner is then asked again at the next visit.
+PRIVACY_VERSION = "2026-12-28"
+
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 MailerDep = Annotated[Mailer, Depends(get_mailer)]
@@ -47,6 +52,7 @@ def _user_out(user: User) -> UserOut:
         display_name=user.display_name,
         public_name=public_name(user.full_name, user.display_name, user.id),
         name_confirmed=user.name_confirmed_at is not None,
+        consent_required=user.privacy_consent_version != PRIVACY_VERSION,
         role=user.role,  # type: ignore[arg-type]
         plan=user.plan,  # type: ignore[arg-type]
         premium_until=user.premium_until,
@@ -108,6 +114,17 @@ async def update_me(body: ProfileUpdate, user: CurrentUser, session: SessionDep)
     user.name_confirmed_at = dt.datetime.now(dt.UTC)  # first sign-in prompt answered
     await session.commit()
     await session.refresh(user)
+    return _user_out(user)
+
+
+@router.post("/me/consent", response_model=UserOut)
+async def give_consent(_body: ConsentIn, user: CurrentUser, session: SessionDep) -> UserOut:
+    """Keep when the learner agreed, and to which version (proof of consent). Agreeing again changes nothing."""
+    if user.privacy_consent_version != PRIVACY_VERSION:
+        user.privacy_consent_at = dt.datetime.now(dt.UTC)
+        user.privacy_consent_version = PRIVACY_VERSION
+        await session.commit()
+        await session.refresh(user)
     return _user_out(user)
 
 

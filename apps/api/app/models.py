@@ -63,6 +63,9 @@ class User(Base):
     # Public name shown to other learners (migration 0022); "" = derived from full_name (services/names.py).
     display_name: Mapped[str] = mapped_column(Text, nullable=False, server_default="")
     name_confirmed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))  # NULL = ask at sign-in
+    # Consent to personal data processing (migration 0035): when, and which version of the notice was accepted.
+    privacy_consent_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+    privacy_consent_version: Mapped[str | None] = mapped_column(Text)
     role: Mapped[str] = mapped_column(Text, nullable=False, server_default="student")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     created_at: Mapped[dt.datetime] = _now()

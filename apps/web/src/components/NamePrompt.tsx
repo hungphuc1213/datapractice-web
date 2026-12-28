@@ -24,7 +24,7 @@ export function NamePrompt() {
   const [display, setDisplay] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  if (!user || user.name_confirmed || hidden) return null;
+  if (!user || user.consent_required || user.name_confirmed || hidden) return null;
 
   const fullValue = full ?? user.full_name;
   const displayValue = display ?? user.display_name;

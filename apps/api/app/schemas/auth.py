@@ -24,6 +24,7 @@ class UserOut(BaseModel):
     display_name: str = ""  # chosen public name ("" = derived)
     public_name: str = ""  # what other learners see (rankings, Discuss): display_name or "Thảo N."
     name_confirmed: bool = True  # False until the learner checked their names once (first sign-in prompt)
+    consent_required: bool = False  # True until the current privacy notice is accepted (web: ConsentGate)
     role: Literal["student", "admin"]
     plan: Literal["free", "premium"] = "free"
     premium_until: dt.datetime | None = None
@@ -35,6 +36,12 @@ class UserOut(BaseModel):
     # Profile cover: drawn template name, and the uploaded image version (GET /api/auth/me/cover?v=...); None = template.
     cover_template: CoverTemplate = "mountains"
     cover_version: int | None = None
+
+
+class ConsentIn(BaseModel):
+    """Consent is a clear action: only an explicit `true` is accepted."""
+
+    agreed: Literal[True]
 
 
 class CoverIn(BaseModel):

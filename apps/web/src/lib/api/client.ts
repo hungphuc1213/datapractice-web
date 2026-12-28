@@ -112,6 +112,7 @@ export const api = {
   login: (email: string, password: string) => request<User>("POST", "/auth/login", { email, password }),
   logout: () => request<void>("POST", "/auth/logout"),
   me: () => request<User>("GET", "/auth/me"),
+  giveConsent: () => request<User>("POST", "/auth/me/consent", { agreed: true }),
   providers: () => request<AuthProviders>("GET", "/auth/providers"),
   myCertificates: () => request<Certificate[]>("GET", "/certificates"),
   /** Course certificates only (topic certificates withdrawn 2026-12-03). */

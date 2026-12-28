@@ -22,7 +22,7 @@ const VI: Section[] = [
     h: "2. Dữ liệu chúng tôi thu thập",
     p: [],
     ul: [
-      "Tài khoản: email, họ tên bạn nhập, tên hiển thị công khai, mật khẩu đã băm (không ai đọc được, kể cả chúng tôi), ngôn ngữ, gói Free / Premium và ngày hết hạn.",
+      "Tài khoản: email, họ tên bạn nhập, tên hiển thị công khai, mật khẩu đã băm (không ai đọc được, kể cả chúng tôi), ngôn ngữ, gói Free / Premium và ngày hết hạn, thời điểm bạn đồng ý với thông báo này.",
       "Đăng nhập Google / GitHub: chỉ email và tên công khai. Chúng tôi không nhận mật khẩu, danh bạ hay bài đăng của bạn.",
       "Dữ liệu học tập: code bạn chạy / nộp, kết quả chấm, thời gian giải bài, tiến độ bài học, điểm quiz, ghi chú, bookmark, chứng chỉ.",
       "Nội dung bạn đăng: bài viết, bình luận trên Thảo luận và dưới bài học; câu hỏi gửi trợ lý AI; phần insight bạn viết.",
@@ -46,7 +46,7 @@ const VI: Section[] = [
   {
     h: "4. Căn cứ xử lý và sự đồng ý",
     p: [
-      "Khi tạo tài khoản, bạn đồng ý cho chúng tôi xử lý dữ liệu theo từng mục đích nêu tại mục 3. Sự im lặng hoặc không phản hồi không được coi là đồng ý.",
+      "Sau khi đăng nhập lần đầu, bạn được hỏi có đồng ý cho chúng tôi xử lý dữ liệu theo các mục đích nêu tại mục 3 hay không. Chúng tôi lưu thời điểm bạn đồng ý và phiên bản của thông báo này. Nếu không đồng ý, bạn được đăng xuất và có thể yêu cầu xóa tài khoản. Sự im lặng hoặc không phản hồi không được coi là đồng ý.",
       "Dữ liệu thanh toán được xử lý để thực hiện hợp đồng mua gói Premium và nghĩa vụ kế toán, thuế theo pháp luật.",
       "Bạn có thể rút lại sự đồng ý bất cứ lúc nào (xem mục 7). Việc rút lại không ảnh hưởng tới các hoạt động xử lý đã diễn ra trước đó.",
     ],
@@ -139,7 +139,7 @@ const EN: Section[] = [
     h: "2. Data we collect",
     p: [],
     ul: [
-      "Account: email, the name you enter, a public display name, a hashed password (unreadable, even to us), language, plan (Free / Premium) and its end date.",
+      "Account: email, the name you enter, a public display name, a hashed password (unreadable, even to us), language, plan (Free / Premium) and its end date, the time you accepted this notice.",
       "Google / GitHub sign-in: only your email and public name. We never receive your password, contacts or posts.",
       "Learning data: code you run / submit, grading results, solve time, lesson progress, quiz scores, notes, bookmarks, certificates.",
       "Content you post: Discuss posts and lesson comments, questions to the AI tutor, insights you write.",
@@ -163,7 +163,7 @@ const EN: Section[] = [
   {
     h: "4. Legal basis and consent",
     p: [
-      "When you create an account you consent to the processing for each purpose in section 3. Silence or no response is never treated as consent.",
+      "After your first sign-in we ask whether you consent to the processing for the purposes in section 3. We keep the time of your consent and the version of this notice. If you do not agree, you are signed out and can ask us to delete the account. Silence or no response is never treated as consent.",
       "Payment data is processed to perform the Premium purchase and to meet accounting and tax obligations.",
       "You can withdraw consent at any time (section 7). Withdrawal does not affect processing that happened before it.",
     ],
@@ -250,7 +250,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title={vi ? "Chính sách bảo vệ dữ liệu cá nhân" : "Privacy policy"}
-      updated={vi ? "Cập nhật: 03/12/2026" : "Updated: 3 December 2026"}
+      updated={vi ? "Cập nhật: 28/12/2026" : "Updated: 28 December 2026"}
       intro={
         vi
           ? "Trang này cho bạn biết chúng tôi thu thập dữ liệu cá nhân nào, dùng vào việc gì, chia sẻ với ai, lưu bao lâu, và cách bạn thực hiện các quyền của mình."

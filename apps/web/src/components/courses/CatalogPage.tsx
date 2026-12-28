@@ -173,7 +173,7 @@ export default function CoursesPage() {
   // Nothing started yet: the course picked in the onboarding wins over the path order.
   const recommended = topics ? (!started && onboarding?.course ? onboarding.course : recommend(progress)) : null;
   // First sign-in (name already confirmed, so the two dialogs never stack) and no progress: ask goal + level.
-  const showOnboarding = Boolean(user?.name_confirmed) && topics !== null && !started && onboarding === null;
+  const showOnboarding = Boolean(user?.name_confirmed) && !user?.consent_required && topics !== null && !started && onboarding === null;
 
   // "Continue learning": the started course with the most progress, at its first unfinished topic.
   const current = useMemo(() => {

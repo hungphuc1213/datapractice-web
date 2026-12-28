@@ -19,6 +19,7 @@ export interface User {
   display_name: string; // chosen public name ("" = derived)
   public_name: string; // what other learners see: display_name or "Thảo N."
   name_confirmed: boolean; // false until the first sign-in name prompt is answered
+  consent_required: boolean; // true until the current privacy notice is accepted (ConsentGate)
   role: "student" | "admin";
   plan: "free" | "premium";
   premium_until: string | null;
