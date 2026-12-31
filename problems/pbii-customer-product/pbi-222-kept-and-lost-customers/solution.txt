@@ -1,0 +1,15 @@
+Kept Customers =
+COUNTROWS (
+    INTERSECT (
+        CALCULATETABLE ( VALUES ( fact_orders[customer_id] ), fact_orders[status] = "Completed" ),
+        CALCULATETABLE ( VALUES ( fact_orders[customer_id] ), fact_orders[status] = "Completed", SAMEPERIODLASTYEAR ( dim_date[date] ) )
+    )
+)
+
+Lost Customers =
+COUNTROWS (
+    EXCEPT (
+        CALCULATETABLE ( VALUES ( fact_orders[customer_id] ), fact_orders[status] = "Completed", SAMEPERIODLASTYEAR ( dim_date[date] ) ),
+        CALCULATETABLE ( VALUES ( fact_orders[customer_id] ), fact_orders[status] = "Completed" )
+    )
+)

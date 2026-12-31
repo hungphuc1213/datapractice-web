@@ -34,7 +34,7 @@ from app.services import timer
 # Courses open to every learner (no Premium): Data Foundations is the free entry course.
 FREE_COURSES = frozenset({"foundations"})
 # Courses whose topics may have no problem (lesson + quizzes only): listed when they have a lesson.
-LESSON_COURSES = ("foundations", "viz", "ct", "kpi", "story", "git", "pbi", "ai", "sql", "sqli", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
+LESSON_COURSES = ("foundations", "viz", "ct", "kpi", "story", "git", "pbi", "pbii", "ai", "sql", "sqli", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
 # Domain knowledge courses mix sql, python and excel (the slug order would group the tools): easy exercises come first.
 RANK = (
     "CASE WHEN {t}.course IN ('ecom', 'bank', 'scm', 'mkt', 'hr', 'mfg', 'saas', 'health')"

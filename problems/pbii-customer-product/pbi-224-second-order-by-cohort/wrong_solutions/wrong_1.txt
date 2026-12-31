@@ -1,0 +1,33 @@
+-- Bug: no 90-day limit: anyone who ever came back counts
+-- Bug (vi): Không giới hạn 90 ngày: quay lại lúc nào cũng được tính
+dim_customer[first_order] =
+CALCULATE ( MIN ( fact_orders[order_date] ), fact_orders[status] = "Completed" )
+
+dim_customer[cohort] =
+IF (
+    ISBLANK ( dim_customer[first_order] ),
+    "No order",
+    YEAR ( dim_customer[first_order] ) & "-Q" & QUARTER ( dim_customer[first_order] )
+)
+
+dim_customer[second_order] =
+VAR FirstOrder = dim_customer[first_order]
+RETURN
+    CALCULATE (
+        MIN ( fact_orders[order_date] ),
+        fact_orders[status] = "Completed",
+        fact_orders[order_date] > FirstOrder
+    )
+
+Cohort Size = COUNTROWS ( dim_customer )
+
+Back in 90 Days % =
+DIVIDE (
+    COUNTROWS (
+        FILTER (
+            dim_customer,
+            NOT ISBLANK ( dim_customer[second_order] )
+        )
+    ),
+    [Cohort Size]
+)

@@ -1,0 +1,27 @@
+-- Bug: the window ends on 31 December 2026: only six months of sales, divided by 12
+-- Bug (vi): Cửa sổ kết thúc ngày 31/12/2026: chỉ có sáu tháng bán hàng mà vẫn chia 12
+Closing Stock =
+CALCULATE (
+    SUM ( fact_stock[stock_units] ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( SUM ( fact_stock[stock_units] ) ) ),
+    TREATAS ( VALUES ( dim_product[category] ), fact_stock[category] )
+)
+
+Avg Monthly Units =
+VAR LastOrder = MAX ( dim_date[date] )
+RETURN
+    CALCULATE (
+        SUM ( fact_orders[quantity] ),
+        fact_orders[status] = "Completed",
+        DATESINPERIOD ( dim_date[date], LastOrder, -12, MONTH )
+    ) / 12
+
+Months of Cover = DIVIDE ( [Closing Stock], [Avg Monthly Units] )
+
+Purchasing =
+SWITCH (
+    TRUE (),
+    [Months of Cover] > 24, "Stop buying",
+    [Months of Cover] > 12, "Buy less",
+    "Keep buying"
+)

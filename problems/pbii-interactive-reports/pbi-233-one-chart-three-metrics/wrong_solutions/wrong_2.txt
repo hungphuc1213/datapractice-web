@@ -1,0 +1,19 @@
+-- Bug: orders of every status
+-- Bug (vi): Đếm đơn ở mọi trạng thái
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Orders = COUNTROWS ( fact_orders )
+
+Average Order Value = DIVIDE ( [Revenue], [Orders] )
+
+Selected Metric =
+SWITCH (
+    SELECTEDVALUE ( metric_list[metric_name], "Revenue" ),
+    "Revenue", [Revenue],
+    "Orders", [Orders],
+    "Average Order Value", [Average Order Value]
+)

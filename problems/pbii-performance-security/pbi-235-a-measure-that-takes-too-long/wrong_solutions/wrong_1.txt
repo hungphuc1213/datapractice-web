@@ -1,0 +1,18 @@
+-- Bug: without CALCULATE the column holds the average of the whole company
+-- Bug (vi): Thiếu CALCULATE: cột chứa mức trung bình của cả công ty
+dim_customer[average_order] = AVERAGE ( fact_orders[sales_amount] )
+
+fact_orders[order_size] =
+IF (
+    fact_orders[sales_amount] > 2 * RELATED ( dim_customer[average_order] ),
+    "Large",
+    "Normal"
+)
+
+Orders = CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[status] = "Completed" )
+
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)

@@ -1,0 +1,12 @@
+Simple Avg Discount % = AVERAGE ( fact_orders[discount_pct] ) / 100
+
+Weighted Discount % =
+VAR Gross =
+    SUMX ( fact_orders, fact_orders[quantity] * fact_orders[unit_price] )
+VAR Discount =
+    SUMX (
+        fact_orders,
+        fact_orders[quantity] * fact_orders[unit_price] * fact_orders[discount_pct] / 100
+    )
+RETURN
+    DIVIDE ( Discount, Gross )

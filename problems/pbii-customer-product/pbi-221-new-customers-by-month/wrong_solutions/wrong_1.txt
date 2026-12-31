@@ -1,0 +1,20 @@
+-- Bug: only the previous month is checked: regulars who skipped a month look new
+-- Bug (vi): Chỉ xét tháng liền trước: khách quen nghỉ một tháng bị tính là khách mới
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Buyers = CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_id] ), fact_orders[status] = "Completed" )
+
+New Customers =
+COUNTROWS (
+        FILTER (
+            VALUES ( fact_orders[customer_id] ),
+            NOT ISBLANK ( [Revenue] )
+                && ISBLANK (
+                    CALCULATE ( [Revenue], PREVIOUSMONTH ( dim_date[date] ) )
+                )
+        )
+    )

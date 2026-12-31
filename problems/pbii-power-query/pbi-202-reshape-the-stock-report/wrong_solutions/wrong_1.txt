@@ -1,0 +1,42 @@
+{
+  "bug": "Total rows kept",
+  "bug_vi": "Còn giữ dòng Total",
+  "steps": [
+    {
+      "op": "source",
+      "table": "stock_report"
+    },
+    {
+      "op": "fill_down",
+      "columns": [
+        "warehouse"
+      ]
+    },
+    {
+      "op": "unpivot_other_columns",
+      "columns": [
+        "warehouse",
+        "category"
+      ]
+    },
+    {
+      "op": "rename_column",
+      "column": "Attribute",
+      "new_name": "month"
+    },
+    {
+      "op": "rename_column",
+      "column": "Value",
+      "new_name": "stock_units"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "warehouse",
+        "category",
+        "month",
+        "stock_units"
+      ]
+    }
+  ]
+}

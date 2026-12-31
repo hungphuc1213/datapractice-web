@@ -1,0 +1,11 @@
+-- Bug: six months against the full year 2025
+-- Bug (vi): So sáu tháng với cả năm 2025
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue LY to Date = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+YoY % = DIVIDE ( [Revenue] - [Revenue LY to Date], [Revenue LY to Date] )

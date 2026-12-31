@@ -1,0 +1,11 @@
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Share of Selection % =
+DIVIDE (
+    [Revenue],
+    CALCULATE ( [Revenue], ALLSELECTED ( dim_product[category] ) )
+)

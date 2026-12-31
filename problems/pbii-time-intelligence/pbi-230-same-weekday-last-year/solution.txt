@@ -1,0 +1,8 @@
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue 52W Ago =
+CALCULATE ( [Revenue], DATEADD ( dim_date[date], -364, DAY ) )

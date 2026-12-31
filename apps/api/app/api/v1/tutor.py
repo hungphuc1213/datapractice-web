@@ -23,7 +23,7 @@ router = APIRouter(prefix="/problems", tags=["tutor"])
 
 
 def _enabled(topic_slug: str, settings: SettingsDep) -> bool:
-    return not topic_slug.startswith(("pbi-", "ai-", "ecm-", "bnk-", "scm-", "mkt-", "hrm-", "mfg-", "sas-", "hlc-")) and tutor.enabled(settings)
+    return not topic_slug.startswith(("pbi-", "pbii-", "ai-", "ecm-", "bnk-", "scm-", "mkt-", "hrm-", "mfg-", "sas-", "hlc-")) and tutor.enabled(settings)
 
 
 def _msg(row: object) -> TutorMessage:

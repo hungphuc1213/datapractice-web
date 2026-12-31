@@ -11,7 +11,7 @@ import { COURSE, COURSE_META, courseHref } from "@/lib/courses";
 
 export function CourseGuide({ courseKey, started }: { courseKey: CourseKey; started: boolean }) {
   const { t } = useI18n();
-  const kind = courseKey === "ai" ? "ai" : courseKey === "pbi" ? "pbi" : COURSE_META[courseKey]?.category === "domain" ? "domain" : null;
+  const kind = courseKey === "ai" ? "ai" : courseKey === "pbi" || courseKey === "pbii" ? courseKey : COURSE_META[courseKey]?.category === "domain" ? "domain" : null;
   if (!kind) return null;
   const k = (s: string) => t(`guide.${kind}.${s}` as Parameters<typeof t>[0]);
   return (

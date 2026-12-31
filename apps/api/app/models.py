@@ -111,7 +111,7 @@ class Topic(Base):
         UniqueConstraint("slug", name="uq_topics_slug"),
         Index("ix_topics_ord", "ord"),
         Index("ix_topics_course_ord", "course", "ord"),
-        CheckConstraint("course IN ('sql', 'sqli', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git', 'pbi', 'ai', 'ecom', 'bank', 'scm', 'mkt', 'hr', 'mfg', 'saas', 'health')", name="ck_topics_course"),
+        CheckConstraint("course IN ('sql', 'sqli', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git', 'pbi', 'pbii', 'ai', 'ecom', 'bank', 'scm', 'mkt', 'hr', 'mfg', 'saas', 'health')", name="ck_topics_course"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
@@ -311,7 +311,7 @@ class CourseEnrollment(Base):
     __tablename__ = "course_enrollments"
     __table_args__ = (
         CheckConstraint(
-            "course IN ('sql', 'sqli', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git', 'pbi', 'ai', 'ecom', 'bank', 'scm', 'mkt', 'hr', 'mfg', 'saas', 'health')",
+            "course IN ('sql', 'sqli', 'python', 'excel', 'foundations', 'stats', 'viz', 'ct', 'pyb', 'pyi', 'kpi', 'story', 'git', 'pbi', 'pbii', 'ai', 'ecom', 'bank', 'scm', 'mkt', 'hr', 'mfg', 'saas', 'health')",
             name="ck_course_enrollments_course",
         ),
         Index("ix_course_enrollments_recent", "course", "enrolled_at"),

@@ -159,7 +159,8 @@ BRANDS = ["Voltix", "Nordly", "Kaze", "Mira", "Orbis", "Lumo"]
 # Monthly demand index (Tet dip in February, mid-year sale in June, 11.11 / 12.12 peaks).
 MONTH_INDEX = {1: 1.0, 2: 0.78, 3: 0.95, 4: 0.95, 5: 1.0, 6: 1.18, 7: 0.98, 8: 1.0, 9: 1.03, 10: 1.08, 11: 1.62, 12: 1.48}
 ORDERS_PER_YEAR = {2024: 5200, 2025: 6650}
-CHANNEL_W = {2024: [0.35, 0.30, 0.25, 0.10], 2025: [0.28, 0.36, 0.26, 0.10]}
+CHANNEL_W = {2024: [0.35, 0.30, 0.25, 0.10], 2025: [0.28, 0.36, 0.26, 0.10],
+             2026: [0.24, 0.41, 0.26, 0.09]}  # 2026: Intermediate Power BI only (urbancart2.py)
 QTY = ([1, 2, 3, 4, 5, 6, 7, 8], [0.60, 0.22, 0.09, 0.04, 0.025, 0.012, 0.008, 0.005])
 DISCOUNT = ([0, 5, 10, 15, 20], [0.45, 0.20, 0.18, 0.10, 0.07])
 STATUS = (["Completed", "Cancelled", "Returned"], [0.88, 0.08, 0.04])
@@ -277,7 +278,8 @@ def _customers_raw(rng: np.random.Generator, customers: pd.DataFrame) -> pd.Data
     return raw
 
 
-def _orders(rng: np.random.Generator, products: pd.DataFrame, customers: pd.DataFrame, scale: float = 1.0) -> pd.DataFrame:
+def _orders(rng: np.random.Generator, products: pd.DataFrame, customers: pd.DataFrame, scale: float = 1.0,
+            years: dict[int, int] | None = None) -> pd.DataFrame:
     cat_w = {c: w for c, _r, w, _s in CATALOG}
     pw = products["category"].map(cat_w).to_numpy(dtype=float)
     # cheaper products sell more often inside a category
@@ -286,7 +288,7 @@ def _orders(rng: np.random.Generator, products: pd.DataFrame, customers: pd.Data
     cust_w = rng.gamma(1.2, 1.0, size=len(customers))
     cust_w = cust_w / cust_w.sum()
     rows = []
-    for year, total in ORDERS_PER_YEAR.items():
+    for year, total in (years or ORDERS_PER_YEAR).items():
         idx = np.array([MONTH_INDEX[m] for m in range(1, 13)])
         per_month = np.round(total * scale * idx / idx.sum()).astype(int)
         for month in range(1, 13):

@@ -1,0 +1,8 @@
+# problems/pbii-power-query/topic.yaml
+slug: pbii-power-query
+title: "Advanced Power Query"
+order: 1211
+course: pbii
+description: "Unpivot, pivot, Group By and merge without double counting"
+title_vi: "Power Query nâng cao"
+description_vi: "Unpivot, pivot, Group By và merge mà không cộng trùng"

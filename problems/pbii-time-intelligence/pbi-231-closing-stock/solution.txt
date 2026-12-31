@@ -1,0 +1,5 @@
+Closing Stock =
+CALCULATE (
+    SUM ( fact_stock[stock_units] ),
+    LASTNONBLANK ( dim_date[date], CALCULATE ( SUM ( fact_stock[stock_units] ) ) )
+)

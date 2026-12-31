@@ -1,0 +1,14 @@
+-- Bug: SELECTEDVALUE: people with two or more regions see nothing
+-- Bug (vi): SELECTEDVALUE: người có từ hai vùng trở lên không thấy gì
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Visible Revenue =
+VAR MyRegion = SELECTEDVALUE ( user_access[region] )
+RETURN
+    CALCULATE ( [Revenue], dim_customer[region] = MyRegion )
+
+Visible Share % = DIVIDE ( [Visible Revenue], [Revenue] )

@@ -1,0 +1,8 @@
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue FYTD =
+CALCULATE ( [Revenue], DATESYTD ( dim_date[date], "06-30" ) )

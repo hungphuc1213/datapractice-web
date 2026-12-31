@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "targets_2026"
+    },
+    {
+      "op": "unpivot_other_columns",
+      "columns": [
+        "region"
+      ]
+    },
+    {
+      "op": "rename_column",
+      "column": "Attribute",
+      "new_name": "month"
+    },
+    {
+      "op": "rename_column",
+      "column": "Value",
+      "new_name": "target_amount"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "region",
+        "month",
+        "target_amount"
+      ]
+    }
+  ]
+}

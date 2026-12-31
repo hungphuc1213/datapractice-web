@@ -35,6 +35,9 @@ const RIBBON: Record<string, string> = {
   merge_queries: "Home > Merge Queries",
   append_queries: "Home > Append Queries",
   group_by: "Transform > Group By",
+  unpivot_columns: "Transform > Unpivot Columns",
+  unpivot_other_columns: "Transform > Unpivot Columns > Unpivot Other Columns",
+  pivot_column: "Transform > Pivot Column",
 };
 
 const list = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : v === null || v === undefined || v === "" ? [] : [String(v)]);
@@ -108,7 +111,7 @@ function StepDetails({ items }: { items: Step[] }) {
   let table: ReactNode = null;
 
   if (Array.isArray(s.columns) && s.op !== "group_by") {
-    if (s.columns.length) rows.push([L("columns"), <Chips key="c" items={list(s.columns)} />]);
+    if (s.columns.length) rows.push([L(s.op === "unpivot_columns" ? "unpivot" : s.op === "unpivot_other_columns" ? "unpivotKeep" : "columns"), <Chips key="c" items={list(s.columns)} />]);
     else if (s.op === "remove_duplicates") rows.push([L("columns"), t("pbisol.allColumns")]);
   }
   switch (s.op) {
@@ -167,6 +170,13 @@ function StepDetails({ items }: { items: Step[] }) {
       break;
     case "append_queries":
       rows.push([L("tablesToAppend"), <Chips key="t" items={list(s.tables)} />]);
+      break;
+    case "pivot_column":
+      rows.push(
+        [L("pivotNames"), <Chip key="c">{shown(s.column)}</Chip>],
+        [L("pivotValues"), <Chip key="v">{shown(s.values_column)}</Chip>],
+        [L("operation"), t(`pq.agg.${s.aggregation ?? "sum"}` as Key)],
+      );
       break;
     case "group_by":
       rows.push([L("groupBy"), <Chips key="g" items={list(s.columns)} />]);

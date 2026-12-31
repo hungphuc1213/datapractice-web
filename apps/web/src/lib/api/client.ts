@@ -30,6 +30,7 @@ import type {
   User,
   CoverTemplate,
   VisibleData,
+  DaxReference,
   Lesson,
   Quiz,
   QuizAnswer,
@@ -206,6 +207,7 @@ export const api = {
   deleteDiscussPost: (id: number) => request<void>("DELETE", `/discuss/posts/${id}`),
   deleteDiscussComment: (id: number) => request<void>("DELETE", `/discuss/comments/${id}`),
 
+  daxReference: () => request<DaxReference>("GET", "/reference/dax"),
   lesson: (topicSlug: string) => request<Lesson>("GET", `/topics/${encodeURIComponent(topicSlug)}/lesson`),
   setLearned: (topicSlug: string, on: boolean) =>
     request<{ learned: boolean }>(on ? "PUT" : "DELETE", `/topics/${encodeURIComponent(topicSlug)}/lesson/learned`),

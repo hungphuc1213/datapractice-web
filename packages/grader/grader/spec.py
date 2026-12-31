@@ -228,11 +228,13 @@ _PBI_REL_RE = re.compile(r"^([a-z_][a-z0-9_]*)\.([a-z_][a-z0-9_]*)\s*->\s*([a-z_
 
 class PbiVisual(_StrictModel):
     """The table visual a DAX problem is graded on: `rows` (group-by columns, `table[column]`), slicer `filters`
-    ({`table[column]`: [values]}) and `values` (names of the measures the learner must define)."""
+    ({`table[column]`: [values]}) and `values` (names of the measures the learner must define). `total` adds the
+    Total row of the visual."""
 
     rows: list[str] = Field(default_factory=list, max_length=4)
     values: Annotated[list[str], Field(min_length=1, max_length=6)]
     filters: dict[str, list[Any]] = Field(default_factory=dict)
+    total: bool = False
 
     @model_validator(mode="after")
     def _check(self) -> PbiVisual:
@@ -249,19 +251,21 @@ class PbiSpec(_StrictModel):
 
     mode "dax": the code defines measures / calculated columns (grader/dax.py); the result is the `visual`
     evaluated on the star schema made of the problem tables, `relationships` ("fact.col -> dim.col", one-to-many,
-    single direction) and the marked `date_table` ("dim_date.date").
+    single direction), the `inactive_relationships` (used through USERELATIONSHIP) and the marked `date_table`
+    ("dim_date.date").
     mode "pq": the code is a list of Power Query steps (JSON, grader/powerquery.py) applied to the problem tables;
     the result is the table the last step returns.
     """
 
     mode: Literal["dax", "pq"]
     relationships: list[str] = Field(default_factory=list)
+    inactive_relationships: list[str] = Field(default_factory=list)
     date_table: str | None = None
     visual: PbiVisual | None = None
 
     @model_validator(mode="after")
     def _check(self) -> PbiSpec:
-        bad = [r for r in self.relationships if not _PBI_REL_RE.match(r)]
+        bad = [r for r in [*self.relationships, *self.inactive_relationships] if not _PBI_REL_RE.match(r)]
         if bad:
             raise ValueError(f"checker.pbi.relationships must look like 'fact.col -> dim.col': {bad}")
         if self.date_table is not None and not re.fullmatch(r"[a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*", self.date_table):
@@ -272,9 +276,9 @@ class PbiSpec(_StrictModel):
             raise ValueError("pq mode uses no visual / relationships / date_table")
         return self
 
-    def relationship_tuples(self) -> list[tuple[str, str, str, str]]:
+    def relationship_tuples(self, *, inactive: bool = False) -> list[tuple[str, str, str, str]]:
         out = []
-        for r in self.relationships:
+        for r in self.inactive_relationships if inactive else self.relationships:
             m = _PBI_REL_RE.match(r)
             assert m
             out.append((m.group(1), m.group(2), m.group(3), m.group(4)))
@@ -330,8 +334,9 @@ class TopicSpec(_StrictModel):
     # "stats" (Statistics) holds python problems (python-9TN, T = topic position) + lessons and quizzes.
     # "git" (Git for Data Analysts, decision 2026-12-01) holds git problems + lessons and quizzes.
     # "pbi" (Power BI Fundamentals, decision 2026-12-16) holds pbi problems + lessons and quizzes.
+    # "pbii" (Intermediate Power BI, decision 2026-12-28) holds pbi problems + lessons and quizzes.
     # "ai" (AI for Data Analyst, decision 2026-12-24) holds sql problems + lessons and quizzes.
-    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] = "sql"
+    course: Literal["sql", "sqli", "python", "excel", "foundations", "stats", "viz", "ct", "pyb", "pyi", "kpi", "story", "git", "pbi", "pbii", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] = "sql"
     # Vietnamese UI (optional; the English text is shown when missing).
     title_vi: str | None = None
     description_vi: str | None = None
@@ -397,7 +402,7 @@ class ProblemSpec(_StrictModel):
             if c.function is not None or c.git is not None or c.required_functions or c.target_cells:
                 raise ValueError("pbi problems only use checker.pbi (no function / git / excel options)")
             names = {t.casefold() for t in self.tables}
-            for many, many_col, one, one_col in p.relationship_tuples():
+            for many, many_col, one, one_col in [*p.relationship_tuples(), *p.relationship_tuples(inactive=True)]:
                 for t, col in ((many, many_col), (one, one_col)):
                     if t not in names or col not in self.tables.get(t, {}):
                         raise ValueError(f"checker.pbi.relationships: {t}.{col} is not a declared column")

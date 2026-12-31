@@ -1,0 +1,55 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "refunds"
+    },
+    {
+      "op": "group_by",
+      "columns": [
+        "order_id"
+      ],
+      "aggregations": [
+        {
+          "name": "payments",
+          "operation": "count_rows"
+        },
+        {
+          "name": "refunded",
+          "operation": "sum",
+          "column": "refund_amount"
+        }
+      ]
+    },
+    {
+      "op": "merge_queries",
+      "table": "fact_orders",
+      "left_on": [
+        "order_id"
+      ],
+      "right_on": [
+        "order_id"
+      ],
+      "join_kind": "left_outer",
+      "expand": [
+        "sales_amount"
+      ],
+      "prefix": false
+    },
+    {
+      "op": "add_custom_column",
+      "name": "refund_rate",
+      "formula": "[refunded] / [sales_amount]"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "order_id",
+        "payments",
+        "sales_amount",
+        "refunded",
+        "refund_rate"
+      ]
+    }
+  ]
+}

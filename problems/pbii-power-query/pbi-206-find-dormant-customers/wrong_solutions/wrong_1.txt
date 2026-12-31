@@ -1,0 +1,37 @@
+{
+  "bug": "Inner join: customers who did order",
+  "bug_vi": "Dùng Inner: ra đúng những khách đã mua",
+  "steps": [
+    {
+      "op": "source",
+      "table": "dim_customer"
+    },
+    {
+      "op": "filter_rows",
+      "column": "segment",
+      "condition": "equals",
+      "value": "Consumer"
+    },
+    {
+      "op": "merge_queries",
+      "table": "orders_2026_raw",
+      "left_on": [
+        "customer_id"
+      ],
+      "right_on": [
+        "customer_id"
+      ],
+      "join_kind": "inner",
+      "expand": [],
+      "prefix": false
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "customer_id",
+        "full_name",
+        "city"
+      ]
+    }
+  ]
+}

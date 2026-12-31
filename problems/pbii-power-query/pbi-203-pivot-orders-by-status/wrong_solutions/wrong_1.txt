@@ -1,0 +1,38 @@
+{
+  "bug": "status not cleaned: only one spelling is counted",
+  "bug_vi": "Chưa làm sạch status: chỉ đếm được một cách viết",
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_2026_raw"
+    },
+    {
+      "op": "group_by",
+      "columns": [
+        "channel",
+        "status"
+      ],
+      "aggregations": [
+        {
+          "name": "orders",
+          "operation": "count_rows"
+        }
+      ]
+    },
+    {
+      "op": "pivot_column",
+      "column": "status",
+      "values_column": "orders",
+      "aggregation": "sum"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "channel",
+        "Completed",
+        "Cancelled",
+        "Returned"
+      ]
+    }
+  ]
+}

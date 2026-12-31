@@ -1,0 +1,8 @@
+# problems/pbii-data-modeling/topic.yaml
+slug: pbii-data-modeling
+title: "Advanced Data Modeling"
+order: 1212
+course: pbii
+description: "Two fact tables, inactive relationships, bridge tables and price history"
+title_vi: "Data modeling nâng cao"
+description_vi: "Hai bảng fact, quan hệ inactive, bảng bridge và lịch sử giá"

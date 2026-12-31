@@ -1,0 +1,31 @@
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue LY to Date =
+VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), ALL ( fact_orders ) )
+RETURN
+    CALCULATE (
+        [Revenue],
+        SAMEPERIODLASTYEAR (
+            FILTER ( VALUES ( dim_date[date] ), dim_date[date] <= LastOrder )
+        )
+    )
+
+Change = [Revenue] - [Revenue LY to Date]
+
+Lost =
+-SUMX (
+    FILTER ( VALUES ( dim_customer[customer_id] ), ISBLANK ( [Revenue] ) ),
+    [Revenue LY to Date]
+)
+
+Gained =
+SUMX (
+    FILTER ( VALUES ( dim_customer[customer_id] ), ISBLANK ( [Revenue LY to Date] ) ),
+    [Revenue]
+)
+
+Kept = [Change] - [Lost] - [Gained]

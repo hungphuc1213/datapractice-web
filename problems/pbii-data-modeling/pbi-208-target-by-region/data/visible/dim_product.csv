@@ -1,0 +1,61 @@
+product_id,product_name,category,subcategory,brand,unit_cost,list_price
+P001,Wireless Earbuds,Electronics,Audio,Nordly,883000,1290000
+P002,Bluetooth Speaker,Electronics,Audio,Voltix,1267000,1590000
+P003,Over-Ear Headphones,Electronics,Audio,Nordly,1723000,2490000
+P004,Smartwatch,Electronics,Wearables,Nordly,3547000,4990000
+P005,Fitness Band,Electronics,Wearables,Voltix,585000,890000
+P006,Smart Ring,Electronics,Wearables,Lumo,3765000,6490000
+P007,Power Bank 20000mAh,Electronics,Accessories,Voltix,367000,590000
+P008,USB-C Hub,Electronics,Accessories,Lumo,385000,690000
+P009,Fast Charger 65W,Electronics,Accessories,Nordly,252000,450000
+P010,Mechanical Keyboard,Electronics,Computing,Nordly,1060000,1890000
+P011,Wireless Mouse,Electronics,Computing,Mira,295000,390000
+P012,27-inch Monitor,Electronics,Computing,Mira,4746000,5990000
+P013,Non-stick Frying Pan,Home & Kitchen,Cookware,Lumo,256000,420000
+P014,Stainless Steel Pot Set,Home & Kitchen,Cookware,Mira,1076000,1350000
+P015,Chef Knife,Home & Kitchen,Cookware,Orbis,322000,560000
+P016,Air Fryer,Home & Kitchen,Appliances,Voltix,1665000,2190000
+P017,Electric Kettle,Home & Kitchen,Appliances,Voltix,326000,490000
+P018,Rice Cooker,Home & Kitchen,Appliances,Kaze,1347000,1690000
+P019,Glass Food Containers,Home & Kitchen,Storage,Mira,194000,320000
+P020,Bamboo Shelf,Home & Kitchen,Storage,Mira,435000,780000
+P021,Vacuum Storage Bags,Home & Kitchen,Storage,Lumo,122000,180000
+P022,LED Desk Lamp,Home & Kitchen,Decor,Kaze,322000,450000
+P023,Scented Candle Set,Home & Kitchen,Decor,Kaze,186000,260000
+P024,Linen Cushion Cover,Home & Kitchen,Decor,Lumo,103000,150000
+P025,Cotton T-Shirt,Fashion,Tops,Voltix,150000,199000
+P026,Linen Shirt,Fashion,Tops,Orbis,312000,459000
+P027,Hoodie,Fashion,Tops,Nordly,381000,549000
+P028,Slim Jeans,Fashion,Bottoms,Voltix,360000,629000
+P029,Chino Pants,Fashion,Bottoms,Nordly,298000,499000
+P030,Pleated Skirt,Fashion,Bottoms,Nordly,275000,389000
+P031,Running Sneakers,Fashion,Footwear,Nordly,1023000,1590000
+P032,Leather Loafers,Fashion,Footwear,Kaze,941000,1290000
+P033,Sandals,Fashion,Footwear,Lumo,206000,349000
+P034,Canvas Tote Bag,Fashion,Bags,Kaze,132000,229000
+P035,Laptop Backpack,Fashion,Bags,Kaze,479000,790000
+P036,Crossbody Bag,Fashion,Bags,Orbis,427000,690000
+P037,Vitamin C Serum,Beauty,Skincare,Kaze,310000,420000
+P038,Sunscreen SPF50,Beauty,Skincare,Kaze,172000,290000
+P039,Hydrating Toner,Beauty,Skincare,Nordly,196000,250000
+P040,Matte Lipstick,Beauty,Makeup,Lumo,144000,220000
+P041,Cushion Foundation,Beauty,Makeup,Nordly,346000,480000
+P042,Brow Pencil,Beauty,Makeup,Lumo,95000,120000
+P043,Argan Hair Oil,Beauty,Haircare,Mira,231000,310000
+P044,Repair Shampoo,Beauty,Haircare,Kaze,140000,190000
+P045,Hair Dryer,Beauty,Haircare,Nordly,649000,890000
+P046,Eau de Parfum 50ml,Beauty,Fragrance,Voltix,1050000,1450000
+P047,Body Mist,Beauty,Fragrance,Kaze,152000,260000
+P048,Travel Perfume Set,Beauty,Fragrance,Voltix,463000,690000
+P049,Yoga Mat,Sports,Fitness,Voltix,284000,390000
+P050,Adjustable Dumbbells,Sports,Fitness,Kaze,1626000,2450000
+P051,Resistance Bands,Sports,Fitness,Lumo,111000,180000
+P052,Camping Tent 2P,Sports,Outdoor,Mira,1057000,1750000
+P053,Trekking Poles,Sports,Outdoor,Mira,515000,650000
+P054,Insulated Bottle,Sports,Outdoor,Lumo,201000,290000
+P055,Bike Helmet,Sports,Cycling,Nordly,553000,890000
+P056,Cycling Gloves,Sports,Cycling,Voltix,189000,250000
+P057,Bike Light Set,Sports,Cycling,Lumo,232000,350000
+P058,Football,Sports,Team Sports,Kaze,297000,420000
+P059,Badminton Racket,Sports,Team Sports,Nordly,714000,1150000
+P060,Basketball,Sports,Team Sports,Mira,403000,560000

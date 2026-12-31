@@ -1,0 +1,16 @@
+-- Bug: year to date instead of twelve months
+-- Bug (vi): Tính lũy kế từ đầu năm thay vì 12 tháng
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue 12M = IF ( NOT ISBLANK ( [Revenue] ), TOTALYTD ( [Revenue], dim_date[date] ) )
+
+Revenue 12M Growth % =
+VAR Now = [Revenue 12M]
+VAR YearBefore =
+    CALCULATE ( [Revenue 12M], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+RETURN
+    IF ( NOT ISBLANK ( Now ), DIVIDE ( Now - YearBefore, YearBefore ) )

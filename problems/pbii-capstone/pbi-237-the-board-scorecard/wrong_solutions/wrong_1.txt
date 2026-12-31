@@ -1,0 +1,30 @@
+-- Bug: the Total includes revenue of a region without a target
+-- Bug (vi): Dòng Total tính cả doanh thu của vùng không có chỉ tiêu
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Target to Date =
+VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), ALL ( fact_orders ) )
+RETURN
+    CALCULATE (
+        SUM ( fact_target[target_amount] ),
+        TREATAS ( VALUES ( dim_customer[region] ), fact_target[region] ),
+        FILTER ( VALUES ( dim_date[date] ), dim_date[date] <= LastOrder )
+    )
+
+Revenue LY to Date =
+VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), ALL ( fact_orders ) )
+RETURN
+    CALCULATE (
+        [Revenue],
+        SAMEPERIODLASTYEAR (
+            FILTER ( VALUES ( dim_date[date] ), dim_date[date] <= LastOrder )
+        )
+    )
+
+Achievement % = IF ( NOT ISBLANK ( [Target to Date] ), DIVIDE ( [Revenue], [Target to Date] ) )
+
+Growth % = DIVIDE ( [Revenue] - [Revenue LY to Date], [Revenue LY to Date] )

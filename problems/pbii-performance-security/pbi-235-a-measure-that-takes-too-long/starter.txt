@@ -1,0 +1,14 @@
+Large Orders =
+COUNTROWS (
+    FILTER (
+        fact_orders,
+        fact_orders[status] = "Completed"
+            && fact_orders[sales_amount]
+                > 2
+                    * CALCULATE (
+                        AVERAGE ( fact_orders[sales_amount] ),
+                        ALLEXCEPT ( fact_orders, fact_orders[customer_id] ),
+                        fact_orders[status] = "Completed"
+                    )
+    )
+)

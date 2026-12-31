@@ -136,6 +136,31 @@ def test_every_power_bi_question_and_exercise_has_a_picture() -> None:
         assert "](/pbi/" in statement.read_text(encoding="utf-8"), statement
 
 
+def test_intermediate_power_bi_topics_are_complete() -> None:
+    """Per topic a bilingual lesson, two quizzes of five A-D questions with their pictures, and exercises."""
+    root = Path(__file__).resolve().parents[3]
+    topics = sorted((root / "problems").glob("pbii-*"))
+    assert len(topics) >= 3
+    for topic in topics:
+        learning = load_topic_learning(topic)
+        assert learning.lesson_md and learning.lesson_md_vi, topic.name
+        assert learning.lesson_md.count("```dax") == learning.lesson_md_vi.count("```dax"), topic.name
+        assert [q.slug for q in learning.quizzes] == [f"{topic.name}-quiz-{n}" for n in (1, 2)]
+        for quiz in learning.quizzes:
+            assert len(quiz.questions) == 5, quiz.slug
+            for q in quiz.questions:
+                assert q.kind == "choice" and len(set(q.options)) == len(set(q.options_vi)) == 4, (quiz.slug, q.prompt)
+                assert q.prompt_vi and q.explanation_vi, (quiz.slug, q.prompt)
+                for image in filter(None, (q.image, q.image_vi)):
+                    assert (root / "apps/web/public" / image.lstrip("/")).is_file(), image
+                    # The other lesson figures print the explanation, so they would give the answer away.
+                    assert not image.startswith("/lessons/") or "/unpivot." in image, (quiz.slug, image)
+        for md in (learning.lesson_md, learning.lesson_md_vi):
+            for image in re.findall(r"\]\((/[^)]+\.(?:svg|webp))\)", md):
+                assert (root / "apps/web/public" / image.lstrip("/")).is_file(), image
+        assert list(topic.glob("pbi-*/problem.yaml")), topic.name
+
+
 def test_ai_course_is_complete() -> None:
     """AI for Data Analyst: per topic a bilingual lesson, two quizzes of five A-D questions and at least one exercise."""
     topics = sorted((Path(__file__).resolve().parents[3] / "problems").glob("ai-*"))

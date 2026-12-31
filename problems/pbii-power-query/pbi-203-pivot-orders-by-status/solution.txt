@@ -1,0 +1,48 @@
+{
+  "steps": [
+    {
+      "op": "source",
+      "table": "orders_2026_raw"
+    },
+    {
+      "op": "trim",
+      "columns": [
+        "status"
+      ]
+    },
+    {
+      "op": "capitalize_each_word",
+      "columns": [
+        "status"
+      ]
+    },
+    {
+      "op": "group_by",
+      "columns": [
+        "channel",
+        "status"
+      ],
+      "aggregations": [
+        {
+          "name": "orders",
+          "operation": "count_rows"
+        }
+      ]
+    },
+    {
+      "op": "pivot_column",
+      "column": "status",
+      "values_column": "orders",
+      "aggregation": "sum"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "channel",
+        "Completed",
+        "Cancelled",
+        "Returned"
+      ]
+    }
+  ]
+}

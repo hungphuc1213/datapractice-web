@@ -1,0 +1,9 @@
+-- Bug: ascending order: the weakest product is number 1
+-- Bug (vi): Xếp tăng dần: sản phẩm bán kém nhất lại đứng hạng 1
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Product Rank = RANKX ( ALL ( dim_product[product_name] ), [Revenue],, ASC )

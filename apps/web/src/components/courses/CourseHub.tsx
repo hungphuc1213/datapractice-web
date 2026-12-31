@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { BookOpen, Bookmark, CheckCircle2, ChevronDown, ChevronRight, Crown, Flame, Lock } from "lucide-react";
+import { BookOpen, Bookmark, CheckCircle2, ChevronDown, ChevronRight, Crown, Flame, Lock, Sigma } from "lucide-react";
 import clsx from "clsx";
 import { AppHeader } from "@/components/AppHeader";
 import { AppFooter } from "@/components/AppFooter";
@@ -22,6 +22,7 @@ import type { CourseKey, Difficulty, ProblemListItem, TopicListItem } from "@/li
 import { useGate } from "@/components/AccessGate";
 import { useI18n } from "@/lib/i18n";
 import { courseAccess } from "@/lib/access";
+import { DAX_FORMULAS_HREF } from "@/lib/courses";
 import { POINTS } from "@/lib/points";
 import { useAuth } from "@/lib/useUser";
 
@@ -128,6 +129,20 @@ function ProblemsHub({ courseKey }: { courseKey: CourseKey }) {
           {error && <ErrorBox message={error} />}
           {!topics && !error && <PageLoading />}
           {topics && <CourseGuide courseKey={courseKey} started={started} />}
+          {topics && courseKey === "pbii" && (
+            <Link
+              href={DAX_FORMULAS_HREF}
+              className="group mb-3 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-5 py-3.5 shadow-sm transition hover:border-brand-300"
+            >
+              <Sigma className="h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-stone-900 group-hover:text-brand-700">{tr("dax.cta")}</span>
+                <span className="block text-[13px] text-stone-500">{tr("dax.ctaText")}</span>
+              </span>
+              {!user?.has_premium && <Lock className="h-3.5 w-3.5 text-amber-500" />}
+              <ChevronRight className="h-4 w-4 text-brand-400" />
+            </Link>
+          )}
 
           <div className="space-y-3">
             {topics?.map((t, i) => {

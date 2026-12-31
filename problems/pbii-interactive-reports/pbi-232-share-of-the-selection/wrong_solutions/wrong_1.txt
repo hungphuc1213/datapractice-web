@@ -1,0 +1,13 @@
+-- Bug: ALL ignores the slicer: the shares refer to all five categories
+-- Bug (vi): ALL bỏ qua slicer: tỷ trọng tính trên cả năm ngành
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Share of Selection % =
+DIVIDE (
+    [Revenue],
+    CALCULATE ( [Revenue], ALL ( dim_product[category] ) )
+)

@@ -1,0 +1,11 @@
+-- Bug: the ratio is upside down
+-- Bug (vi): Đảo ngược tử số và mẫu số
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Target = SUM ( fact_target[target_amount] )
+
+Achievement % = DIVIDE ( [Target], [Revenue] )

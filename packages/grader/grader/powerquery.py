@@ -21,6 +21,8 @@ Steps (op: parameters):
   merge_queries       table, left_on, right_on, join_kind (left_outer|inner|left_anti|right_outer|full_outer),
                       expand [columns], prefix (bool)
   append_queries      tables [names]
+  unpivot_columns | unpivot_other_columns   columns (to unpivot | to keep)  -> Attribute, Value (empty cells dropped)
+  pivot_column        column (its values become columns), values_column, aggregation (sum|count|average|min|max|none)
   group_by            columns, aggregations [{name, operation (sum|average|min|max|count_rows|count_distinct), column}]
 """
 
@@ -536,6 +538,70 @@ def _group(df: pd.DataFrame, step: dict[str, Any], *_: Any) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=names, dtype="object")
 
 
+def _unpivot(others: bool) -> Callable[..., pd.DataFrame]:
+    def run(df: pd.DataFrame, step: dict[str, Any], *_: Any) -> pd.DataFrame:
+        chosen = _cols(df, step.get("columns"))
+        keep = [c for c in df.columns if (c in chosen) == others]
+        turn = [c for c in df.columns if c not in keep]
+        if not turn:
+            raise PqError("no column is left to unpivot")
+        clash = [c for c in ("Attribute", "Value") if c in keep]
+        if clash:
+            raise PqError(f"a column named {clash[0]!r} already exists: rename it first")
+        rows = []
+        for rec in df[keep + turn].itertuples(index=False, name=None):
+            head = [_py(v) for v in rec[: len(keep)]]
+            for c, v in zip(turn, rec[len(keep):]):
+                if _py(v) is not None:  # like Power Query, an empty cell gives no row
+                    rows.append([*head, c, _py(v)])
+        return pd.DataFrame(rows, columns=[*keep, "Attribute", "Value"], dtype="object")
+
+    return run
+
+
+def _pivot(df: pd.DataFrame, step: dict[str, Any], *_: Any) -> pd.DataFrame:
+    c = _col(df, step)
+    v = _col(df, step, "values_column")
+    if c == v:
+        raise PqError("the values column must be another column")
+    how = str(step.get("aggregation") or "sum")
+    fns: dict[str, Callable[[list[Any]], Any]] = {
+        "sum": sum, "count": len, "min": min, "max": max, "average": lambda x: sum(x) / len(x)}
+    if how != "none" and how not in fns:
+        raise PqError(f"unknown aggregation {how!r}")
+    by = [x for x in df.columns if x not in (c, v)]
+    names: list[str] = []
+    cells: dict[tuple[Any, ...], dict[str, list[Any]]] = {}
+    for rec in df[[*by, c, v]].itertuples(index=False, name=None):
+        name = _py(rec[-2])
+        if name is None:
+            raise PqError(f"{c!r} has empty cells: replace them first, a column needs a name")
+        name = str(name)
+        if name not in names:
+            names.append(name)
+        cells.setdefault(tuple(_py(x) for x in rec[:-2]), {}).setdefault(name, []).append(_py(rec[-1]))
+    clash = [n for n in names if n in by]
+    if clash:
+        raise PqError(f"the new column {clash[0]!r} already exists")
+    rows = []
+    for key, got in cells.items():
+        row = list(key)
+        for n in names:
+            vals = [x for x in got.get(n, []) if x is not None]
+            if how == "none":
+                if len(got.get(n, [])) > 1:
+                    raise PqError("Don't Aggregate: a cell would hold several values. Choose an aggregation or group first")
+                row.append(vals[0] if vals else None)
+            elif how == "count":
+                row.append(len(vals))
+            else:
+                if how in ("sum", "average") and any(isinstance(x, str) for x in vals):
+                    raise PqError(f"{v!r} is text: choose Count, or change its type first")
+                row.append(fns[how](vals) if vals else None)
+        rows.append(row)
+    return pd.DataFrame(rows, columns=[*by, *names], dtype="object")
+
+
 _OPS: dict[str, Callable[..., pd.DataFrame]] = {
     "choose_columns": _choose,
     "remove_columns": _remove,
@@ -555,5 +621,8 @@ _OPS: dict[str, Callable[..., pd.DataFrame]] = {
     "add_conditional_column": _conditional,
     "merge_queries": _merge,
     "append_queries": _append,
+    "unpivot_columns": _unpivot(False),
+    "unpivot_other_columns": _unpivot(True),
+    "pivot_column": _pivot,
     "group_by": _group,
 }

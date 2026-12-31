@@ -1,0 +1,3 @@
+-- Bug: LASTDATE takes the last calendar day, which may have no count
+-- Bug (vi): LASTDATE lấy ngày cuối trên lịch, ngày đó có thể không có số đếm
+Closing Stock = CALCULATE ( SUM ( fact_stock[stock_units] ), LASTDATE ( dim_date[date] ) )

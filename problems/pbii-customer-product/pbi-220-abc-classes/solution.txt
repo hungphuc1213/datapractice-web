@@ -1,0 +1,23 @@
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Cumulative % =
+VAR ThisRevenue = [Revenue]
+VAR Products =
+    ADDCOLUMNS ( ALL ( dim_product[product_name] ), "@Revenue", [Revenue] )
+RETURN
+    DIVIDE (
+        SUMX ( FILTER ( Products, [@Revenue] >= ThisRevenue ), [@Revenue] ),
+        SUMX ( Products, [@Revenue] )
+    )
+
+Class =
+SWITCH (
+    TRUE (),
+    [Cumulative %] <= 0.8, "A",
+    [Cumulative %] <= 0.95, "B",
+    "C"
+)

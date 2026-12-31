@@ -1,0 +1,34 @@
+-- Bug: six months of revenue against the target of the whole year
+-- Bug (vi): Lấy sáu tháng doanh thu so với chỉ tiêu cả năm
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Target to Date =
+CALCULATE (
+    SUM ( fact_target[target_amount] ),
+    TREATAS ( VALUES ( dim_customer[region] ), fact_target[region] )
+)
+
+Revenue LY to Date =
+VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), ALL ( fact_orders ) )
+RETURN
+    CALCULATE (
+        [Revenue],
+        SAMEPERIODLASTYEAR (
+            FILTER ( VALUES ( dim_date[date] ), dim_date[date] <= LastOrder )
+        )
+    )
+
+Achievement % =
+VAR RevenueWithTarget =
+    SUMX (
+        VALUES ( dim_customer[region] ),
+        IF ( NOT ISBLANK ( [Target to Date] ), [Revenue] )
+    )
+RETURN
+    DIVIDE ( RevenueWithTarget, [Target to Date] )
+
+Growth % = DIVIDE ( [Revenue] - [Revenue LY to Date], [Revenue LY to Date] )

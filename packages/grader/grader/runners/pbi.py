@@ -60,8 +60,9 @@ def run_pbi(
 
         date_table = tuple(spec.date_table.split(".")) if spec.date_table else None
         try:
-            model = Model(data, spec.relationship_tuples(), date_table)  # type: ignore[arg-type]
-            visual = Visual(list(spec.visual.rows), list(spec.visual.values), dict(spec.visual.filters))
+            model = Model(data, spec.relationship_tuples(), date_table,  # type: ignore[arg-type]
+                          spec.relationship_tuples(inactive=True))
+            visual = Visual(list(spec.visual.rows), list(spec.visual.values), dict(spec.visual.filters), spec.visual.total)
             result = evaluate_visual(model, code, visual, step_limit=budget)
         except DaxTimeout as exc:
             raise UserTimeoutError(str(exc)) from exc

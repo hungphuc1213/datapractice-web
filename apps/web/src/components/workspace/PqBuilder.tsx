@@ -4,7 +4,7 @@
 // packages/grader/grader/powerquery.py (Run shows the resulting table, Submit grades it).
 "use client";
 
-import { useMemo } from "react";
+import { useId, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import clsx from "clsx";
 import { useI18n, type Key } from "@/lib/i18n";
@@ -32,6 +32,9 @@ export const PQ_OPS = [
   "merge_queries",
   "append_queries",
   "group_by",
+  "unpivot_columns",
+  "unpivot_other_columns",
+  "pivot_column",
 ] as const;
 
 const CONDITIONS = [
@@ -50,6 +53,7 @@ const CONDITIONS = [
 ];
 const TYPES = ["text", "whole_number", "decimal", "date"];
 const JOINS = ["left_outer", "inner", "left_anti", "right_outer", "full_outer"];
+const PIVOT_AGGS = ["sum", "count", "average", "min", "max", "none"];
 const AGGS = ["sum", "average", "min", "max", "count_rows", "count_distinct"];
 const MULTI_COLUMN_OPS = new Set([
   "choose_columns",
@@ -61,6 +65,8 @@ const MULTI_COLUMN_OPS = new Set([
   "capitalize_each_word",
   "remove_duplicates",
   "fill_down",
+  "unpivot_columns",
+  "unpivot_other_columns",
 ]);
 
 export function parseSteps(code: string): Step[] {
@@ -79,19 +85,23 @@ function serialize(steps: Step[]): string {
 
 const arr = (v: unknown): string[] => (Array.isArray(v) ? v.map(String) : typeof v === "string" && v ? [v] : []);
 
-/** Columns available after each step (best effort, mirrors the grader): index i = columns before step i. */
-function columnsAfter(steps: Step[], schema: Schema): string[][] {
-  const out: string[][] = [];
+/** Columns available after each step (best effort, mirrors the grader): index i = columns before step i.
+ *  open: a pivot ran before, so there are also columns named after values of the data (the learner types their names). */
+type Columns = { names: string[]; open: boolean };
+export function columnsAfter(steps: Step[], schema: Schema): Columns[] {
+  const out: Columns[] = [];
   let cols: string[] = [];
+  let open = false;
   for (const s of steps) {
-    out.push(cols);
+    out.push({ names: cols, open });
     const c = String(s.column ?? "");
     switch (s.op) {
       case "source":
         cols = Object.keys(schema[String(s.table)] ?? {});
         break;
       case "choose_columns":
-        cols = arr(s.columns).filter((x) => cols.includes(x));
+        cols = arr(s.columns).filter((x) => open || cols.includes(x));
+        open = false;
         break;
       case "remove_columns":
         cols = cols.filter((x) => !arr(s.columns).includes(x));
@@ -118,10 +128,22 @@ function columnsAfter(steps: Step[], schema: Schema): string[][] {
         break;
       case "group_by":
         cols = [...arr(s.columns), ...((s.aggregations as { name?: string }[] | undefined) ?? []).map((a) => String(a.name ?? ""))];
+        open = false;
+        break;
+      case "unpivot_columns":
+        if (arr(s.columns).length) cols = [...cols.filter((x) => !arr(s.columns).includes(x)), "Attribute", "Value"];
+        break;
+      case "unpivot_other_columns":
+        cols = [...cols.filter((x) => arr(s.columns).includes(x)), "Attribute", "Value"];
+        open = false;
+        break;
+      case "pivot_column":
+        cols = cols.filter((x) => x !== c && x !== String(s.values_column ?? ""));
+        open = true;
         break;
     }
   }
-  out.push(cols);
+  out.push({ names: cols, open });
   return out;
 }
 
@@ -173,6 +195,56 @@ function Checks({ value, options, onChange }: { value: string[]; options: string
   );
 }
 
+/** After a pivot the column names come from the data: known columns as buttons, others typed. */
+function ColumnChecks({ value, columns, onChange }: { value: string[]; columns: Columns; onChange: (v: string[]) => void }) {
+  const { t } = useI18n();
+  const [name, setName] = useState("");
+  const add = () => {
+    const n = name.trim();
+    if (n && !value.includes(n)) onChange([...value, n]);
+    setName("");
+  };
+  return (
+    <>
+      <Checks value={value} options={[...columns.names, ...value.filter((x) => !columns.names.includes(x))]} onChange={onChange} />
+      {columns.open && (
+        <span className="mt-2 block">
+          <input
+            className={clsx(inputCls, "max-w-xs")}
+            value={name}
+            placeholder={t("pq.f.typed")}
+            aria-label={t("pq.f.typed")}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter") return;
+              e.preventDefault();
+              add();
+            }}
+            onBlur={add}
+          />
+          <span className="mt-1 block text-[12px] text-stone-500">{t("pq.f.typedHint")}</span>
+        </span>
+      )}
+    </>
+  );
+}
+
+/** One column: a list, or a text box with suggestions after a pivot. */
+function ColumnSelect({ value, columns, onChange }: { value: string; columns: Columns; onChange: (v: string) => void }) {
+  const id = useId();
+  if (!columns.open) return <Select value={value} options={columns.names} onChange={onChange} />;
+  return (
+    <>
+      <input className={inputCls} list={id} value={value} onChange={(e) => onChange(e.target.value)} />
+      <datalist id={id}>
+        {columns.names.map((c) => (
+          <option key={c} value={c} />
+        ))}
+      </datalist>
+    </>
+  );
+}
+
 function StepForm({
   step,
   cols,
@@ -180,7 +252,7 @@ function StepForm({
   set,
 }: {
   step: Step;
-  cols: string[];
+  cols: Columns;
   schema: Schema;
   set: (patch: Record<string, unknown>) => void;
 }) {
@@ -198,16 +270,32 @@ function StepForm({
     );
   if (MULTI_COLUMN_OPS.has(s.op))
     return (
-      <Field label={s.op === "remove_duplicates" ? L("dedupeColumns") : L("columns")}>
-        <Checks value={arr(s.columns)} options={cols} onChange={(v) => set({ columns: v })} />
-      </Field>
+      <div role="group" aria-label={L(columnsLabel(s.op))}>
+        <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-stone-500">{L(columnsLabel(s.op))}</span>
+        <ColumnChecks value={arr(s.columns)} columns={cols} onChange={(v) => set({ columns: v })} />
+        {s.op.startsWith("unpivot") && <p className="mt-2 text-[12px] text-stone-500">{L("unpivotHint")}</p>}
+      </div>
     );
   switch (s.op) {
+    case "pivot_column":
+      return (
+        <div className="flex flex-wrap gap-2">
+          <Field label={L("pivotNames")}>
+            <ColumnSelect value={str("column")} columns={cols} onChange={(v) => set({ column: v })} />
+          </Field>
+          <Field label={L("pivotValues")}>
+            <ColumnSelect value={str("values_column")} columns={cols} onChange={(v) => set({ values_column: v })} />
+          </Field>
+          <Field label={L("operation")}>
+            <Select value={str("aggregation")} options={PIVOT_AGGS} onChange={(v) => set({ aggregation: v })} labels={(v) => t(`pq.agg.${v}` as Key)} />
+          </Field>
+        </div>
+      );
     case "rename_column":
       return (
         <div className="flex gap-2">
           <Field label={L("column")}>
-            <Select value={str("column")} options={cols} onChange={(v) => set({ column: v })} />
+            <ColumnSelect value={str("column")} columns={cols} onChange={(v) => set({ column: v })} />
           </Field>
           <Field label={L("newName")}>
             <input className={inputCls} value={str("new_name")} onChange={(e) => set({ new_name: e.target.value })} />
@@ -218,7 +306,7 @@ function StepForm({
       return (
         <div className="flex gap-2">
           <Field label={L("column")}>
-            <Select value={str("column")} options={cols} onChange={(v) => set({ column: v })} />
+            <ColumnSelect value={str("column")} columns={cols} onChange={(v) => set({ column: v })} />
           </Field>
           <Field label={L("type")}>
             <Select value={str("type")} options={TYPES} onChange={(v) => set({ type: v })} labels={(v) => t(`pq.type.${v}` as Key)} />
@@ -229,7 +317,7 @@ function StepForm({
       return (
         <div className="flex flex-wrap gap-2">
           <Field label={L("column")}>
-            <Select value={str("column")} options={cols} onChange={(v) => set({ column: v })} />
+            <ColumnSelect value={str("column")} columns={cols} onChange={(v) => set({ column: v })} />
           </Field>
           <Field label={L("condition")}>
             <Select value={str("condition")} options={CONDITIONS} onChange={(v) => set({ condition: v })} labels={cond} />
@@ -247,7 +335,7 @@ function StepForm({
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
             <Field label={L("column")}>
-              <Select value={str("column")} options={cols} onChange={(v) => set({ column: v })} />
+              <ColumnSelect value={str("column")} columns={cols} onChange={(v) => set({ column: v })} />
             </Field>
             <Field label={L("find")}>
               <input className={inputCls} disabled={findNull} value={findNull ? "null" : str("find")} onChange={(e) => set({ find: e.target.value })} />
@@ -271,7 +359,7 @@ function StepForm({
       return (
         <div className="flex flex-wrap gap-2">
           <Field label={L("column")}>
-            <Select value={str("column")} options={cols} onChange={(v) => set({ column: v })} />
+            <ColumnSelect value={str("column")} columns={cols} onChange={(v) => set({ column: v })} />
           </Field>
           <Field label={L("delimiter")}>
             <Select value={str("delimiter")} options={[" ", ",", ";", "-", "/", "|"]} onChange={(v) => set({ delimiter: v })} labels={(v) => (v === " " ? t("pq.space") : v)} />
@@ -304,7 +392,7 @@ function StepForm({
             <div key={i} className="flex flex-wrap items-end gap-2 rounded-md bg-stone-50 p-2">
               <span className="pb-1 text-[12px] font-bold text-stone-500">{i === 0 ? "If" : "Else if"}</span>
               <Field label={L("column")}>
-                <Select value={String(r.column ?? "")} options={cols} onChange={(v) => setRule(i, { column: v })} />
+                <ColumnSelect value={String(r.column ?? "")} columns={cols} onChange={(v) => setRule(i, { column: v })} />
               </Field>
               <Field label={L("condition")}>
                 <Select value={String(r.condition ?? "")} options={CONDITIONS} onChange={(v) => setRule(i, { condition: v })} labels={cond} />
@@ -345,7 +433,7 @@ function StepForm({
           </div>
           <div className="flex flex-wrap gap-2">
             <Field label={L("leftKey")}>
-              <Select value={arr(s.left_on)[0] ?? ""} options={cols} onChange={(v) => set({ left_on: [v] })} />
+              <ColumnSelect value={arr(s.left_on)[0] ?? ""} columns={cols} onChange={(v) => set({ left_on: [v] })} />
             </Field>
             <Field label={L("rightKey")}>
               <Select value={arr(s.right_on)[0] ?? ""} options={right} onChange={(v) => set({ right_on: [v] })} />
@@ -372,7 +460,7 @@ function StepForm({
       return (
         <div className="space-y-2">
           <Field label={L("groupBy")}>
-            <Checks value={arr(s.columns)} options={cols} onChange={(v) => set({ columns: v })} />
+            <Checks value={arr(s.columns)} options={cols.names} onChange={(v) => set({ columns: v })} />
           </Field>
           {aggs.map((a, i) => (
             <div key={i} className="flex flex-wrap items-end gap-2 rounded-md bg-stone-50 p-2">
@@ -384,7 +472,7 @@ function StepForm({
               </Field>
               {a.operation !== "count_rows" && (
                 <Field label={L("column")}>
-                  <Select value={String(a.column ?? "")} options={cols} onChange={(v) => setAgg(i, { column: v })} />
+                  <ColumnSelect value={String(a.column ?? "")} columns={cols} onChange={(v) => setAgg(i, { column: v })} />
                 </Field>
               )}
               <button type="button" onClick={() => set({ aggregations: aggs.filter((_, j) => j !== i) })} className="pb-1 text-stone-400 hover:text-rose-600" aria-label={t("pq.remove")}>
@@ -402,8 +490,13 @@ function StepForm({
   return null;
 }
 
+const columnsLabel = (op: string) =>
+  op === "remove_duplicates" ? "dedupeColumns" : op === "unpivot_columns" ? "unpivot" : op === "unpivot_other_columns" ? "unpivotKeep" : "columns";
+
 function defaults(op: string): Step {
   switch (op) {
+    case "pivot_column":
+      return { op, column: "", values_column: "", aggregation: "sum" };
     case "filter_rows":
       return { op, column: "", condition: "equals", value: "" };
     case "replace_values":
@@ -454,7 +547,7 @@ export function PqBuilder({ code, onChange, schema }: { code: string; onChange: 
                   </span>
                 )}
               </div>
-              <StepForm step={s} cols={cols[i] ?? []} schema={schema} set={(patch) => update(list.map((x, j) => (j === i ? { ...x, ...patch } : x)))} />
+              <StepForm step={s} cols={cols[i] ?? { names: [], open: false }} schema={schema} set={(patch) => update(list.map((x, j) => (j === i ? { ...x, ...patch } : x)))} />
             </li>
           ))}
         </ol>
@@ -473,7 +566,7 @@ export function PqBuilder({ code, onChange, schema }: { code: string; onChange: 
               </option>
             ))}
           </select>
-          <span className="ml-auto font-mono text-[11px] text-stone-400">{(cols[list.length] ?? []).length} {t("pq.columns")}</span>
+          <span className="ml-auto font-mono text-[11px] text-stone-400">{cols[list.length]?.names.length ?? 0}{cols[list.length]?.open ? "+" : ""} {t("pq.columns")}</span>
         </div>
       </div>
     </div>

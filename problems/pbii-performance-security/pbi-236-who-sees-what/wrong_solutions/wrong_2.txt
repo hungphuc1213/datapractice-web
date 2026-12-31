@@ -1,0 +1,11 @@
+-- Bug: the list filters nothing: everyone sees the whole company
+-- Bug (vi): Danh sách không lọc gì: ai cũng thấy cả công ty
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Visible Revenue = [Revenue]
+
+Visible Share % = DIVIDE ( [Visible Revenue], [Revenue] )

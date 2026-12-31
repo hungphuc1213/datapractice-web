@@ -21,6 +21,7 @@ const BG: Record<CourseKey, [string, string]> = {
   story: ["#974c86", "#3f1838"],
   git: ["#d4572e", "#6b2412"], // burnt orange: branches and commits
   pbi: ["#c98d12", "#3d2a05"], // deep gold: a report page
+  pbii: ["#9a6a12", "#241703"], // darker gold: a model and a measure
   ai: ["#5a63d8", "#1e2154"], // indigo: a prompt, a draft query and a check
   ecom: ["#e0785a", "#6e2430"], // coral: a cart and its margin
   bank: ["#2d8a78", "#10363a"], // deep green: balances and overdue buckets
@@ -394,6 +395,39 @@ function Pbi() {
   );
 }
 
+function Pbii() {
+  // A small star schema (one dashed, inactive relationship) and a DAX formula.
+  return (
+    <>
+      <g stroke="#e8cf93" strokeWidth="2.5" fill="none">
+        <path d="M96 42 L124 66" />
+        <path d="M96 104 L124 80" strokeDasharray="5 4" />
+      </g>
+      {[24, 88].map((y) => (
+        <g key={y}>
+          <rect x="34" y={y} width="62" height="34" {...card} />
+          <rect x="34" y={y} width="62" height="9" rx="4" fill="#c98d12" />
+          <rect x="42" y={y + 15} width="34" height="4" rx="2" fill="#e8cf93" />
+          <rect x="42" y={y + 23} width="24" height="4" rx="2" fill="#f0e2bd" />
+        </g>
+      ))}
+      <rect x="124" y="50" width="58" height="46" {...card} />
+      <rect x="124" y="50" width="58" height="9" rx="4" fill="#7a5508" />
+      {[66, 75, 84].map((y, i) => (
+        <rect key={y} x="132" y={y} width={[40, 28, 36][i]} height="4" rx="2" fill="#e8cf93" />
+      ))}
+      <rect x="196" y="34" width="104" height="76" {...dark} />
+      <g fontFamily={MONO} fontSize="9.5" fontWeight="600">
+        <text x="206" y="54" fill="#ffd479">SUMX</text>
+        <text x="232" y="54" fill="#ffffff">(</text>
+        <text x="214" y="70" fill="#ffffff">VALUES(…),</text>
+        <text x="214" y="86" fill="#ffd479">[Revenue]</text>
+        <text x="206" y="101" fill="#ffffff">)</text>
+      </g>
+    </>
+  );
+}
+
 function Ai() {
   // A prompt bubble, the drafted query below it, and the reviewer's check mark.
   return (
@@ -586,6 +620,7 @@ const ART: Partial<Record<CourseKey, () => JSX.Element>> = {
   story: Story,
   git: Git,
   pbi: Pbi,
+  pbii: Pbii,
   ai: Ai,
   ecom: Ecom,
   bank: Bank,

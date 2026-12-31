@@ -1,0 +1,9 @@
+-- Bug: TOTALYTD restarts every January
+-- Bug (vi): TOTALYTD tính lại từ đầu mỗi tháng 1
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue to Date = TOTALYTD ( [Revenue], dim_date[date] )

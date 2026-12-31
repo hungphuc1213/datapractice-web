@@ -25,6 +25,7 @@ export const COURSES: Course[] = [
   { key: "git", slug: "git-for-data-analysts", available: true }, // lessons + quizzes + git problems
   // DAX / Power Query on the web; free, released 2026-12-25
   { key: "pbi", slug: "power-bi-fundamentals", available: true },
+  { key: "pbii", slug: "intermediate-power-bi", available: true }, // Premium; owner request 2026-12-28
   // lessons + quizzes + sql problems; free, released 2026-12-25
   { key: "ai", slug: "ai-for-data-analyst", available: true },
   // domain knowledge: sql + python + excel problems; Premium, released 2026-12-25
@@ -37,6 +38,9 @@ export const COURSES: Course[] = [
   { key: "saas", slug: "saas-product-analytics", available: true },
   { key: "health", slug: "healthcare-analytics", available: true },
 ];
+
+/** Summary of the DAX formulas by topic (Premium), part of Intermediate Power BI. */
+export const DAX_FORMULAS_HREF = "/courses/intermediate-power-bi/dax-formulas";
 
 export const COURSE: Record<CourseKey, Course> = Object.fromEntries(COURSES.map((c) => [c.key, c])) as Record<
   CourseKey,
@@ -59,7 +63,7 @@ export const AVAILABLE_COURSES = COURSES.filter((c) => c.available);
 export const COMING_SOON = COURSES.filter((c) => !c.available);
 
 /** Courses without the AI tutor (they must stay free to run); the API refuses it too (api/v1/tutor.py). */
-export const NO_TUTOR: ReadonlySet<CourseKey> = new Set<CourseKey>(["pbi", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"]);
+export const NO_TUTOR: ReadonlySet<CourseKey> = new Set<CourseKey>(["pbi", "pbii", "ai", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"]);
 
 /** Localized texts of a course (lib/i18n-extra.ts "course.<key>.*"). */
 export function courseText(t: (k: Key) => string, course: Course) {
@@ -123,6 +127,7 @@ export const COURSE_META: Record<CourseKey, { icon: string; category: CourseType
   story: { icon: "St", category: "viz", types: ["viz", "sql"] },
   git: { icon: "Git", category: "git", types: ["git"] },
   pbi: { icon: "BI", category: "bi", types: ["bi"] },
+  pbii: { icon: "BI+", category: "bi", types: ["bi"] },
   ai: { icon: "AI", category: "ai", types: ["ai", "sql"] },
   ecom: { icon: "EC", category: "domain", types: ["domain", "sql", "python", "excel"] },
   bank: { icon: "BF", category: "domain", types: ["domain", "sql", "python", "excel"] },
@@ -137,7 +142,7 @@ export const COURSE_META: Record<CourseKey, { icon: string; category: CourseType
 /** Learning path shown on /courses (left to right, top to bottom); also the order recommendations follow. */
 const ALL_TRACKS: { key: "foundations" | "tools" | "thinking" | "domain"; courses: CourseKey[] }[] = [
   { key: "foundations", courses: ["foundations"] },
-  { key: "tools", courses: ["excel", "pbi", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "ai"] }, // prerequisites first (2026-12-02); Power BI after Excel (2026-12-16)
+  { key: "tools", courses: ["excel", "pbi", "pbii", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "ai"] }, // prerequisites first (2026-12-02); Power BI after Excel (2026-12-16)
   { key: "thinking", courses: ["ct", "kpi", "viz", "story"] },
   { key: "domain", courses: ["ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health"] },
 ];

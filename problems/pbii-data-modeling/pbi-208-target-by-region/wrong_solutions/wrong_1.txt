@@ -1,0 +1,11 @@
+-- Bug: no link between the region and the target: every row shows the company target
+-- Bug (vi): Không có mối nối vùng với chỉ tiêu: dòng nào cũng hiện chỉ tiêu toàn công ty
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Target = SUM ( fact_target[target_amount] )
+
+Achievement % = DIVIDE ( [Revenue], [Target] )

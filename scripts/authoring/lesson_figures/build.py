@@ -26,6 +26,8 @@ from figs_domain3 import FIGURES as DOMAIN3  # noqa: E402
 from figs_excel import FIGURES as EXCEL  # noqa: E402
 from figs_git import FIGURES as GIT  # noqa: E402
 from figs_pandas import FIGURES as PANDAS  # noqa: E402
+from figs_pbii import FIGURES as PBII  # noqa: E402
+from figs_pbii import LABELS as LABELS_PBII  # noqa: E402
 from figs_py import FIGURES as PY  # noqa: E402
 from figs_sql import FIGURES as SQL  # noqa: E402
 from figs_stats import FIGURES as STATS  # noqa: E402
@@ -35,12 +37,13 @@ from svg import LANG, MISSING, VI  # noqa: E402
 
 # Every course with theory lessons (2026-12-03: SQL, Excel, Python Beginner / Intermediate, Git and the theory
 # courses joined Statistics and Python for Data Analysis).
-FIGURES = {**PANDAS, **STATS, **SQL, **EXCEL, **PY, **GIT, **THEORY, **AI, **DOMAIN, **DOMAIN2, **DOMAIN3}
+FIGURES = {**PANDAS, **STATS, **SQL, **EXCEL, **PY, **GIT, **THEORY, **AI, **DOMAIN, **DOMAIN2, **DOMAIN3, **PBII}
 
 
 # Courses whose figures also exist in Vietnamese (<name>.vi.svg, labels from labels_vi.py).
-BILINGUAL = {**AI, **DOMAIN, **DOMAIN2, **DOMAIN3}
+BILINGUAL = {**AI, **DOMAIN, **DOMAIN2, **DOMAIN3, **PBII}
 VI.update(LABELS_VI)
+VI.update(LABELS_PBII)
 
 
 def insert(md: str, prefix: str, image: str) -> str:

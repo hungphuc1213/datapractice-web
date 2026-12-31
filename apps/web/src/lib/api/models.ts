@@ -87,6 +87,7 @@ export type CourseKey =
   | "saas"
   | "health"
   | "ai" // AI for Data Analyst: lessons + quizzes + sql problems (review and repair AI-written queries)
+  | "pbii" // Intermediate Power BI (Premium)
   | "pbi"; // Power BI Fundamentals: DAX measures / Power Query steps on the web (grader/dax.py, grader/powerquery.py)
 
 /** checker.pbi of a Power BI problem (apps/api PbiPublic): DAX (model + visual to build) or Power Query. */
@@ -700,4 +701,16 @@ export interface AnalyticsRecordLearner {
 export interface AnalyticsRecords {
   learners: AnalyticsRecordLearner[];
   events: [number, string, CourseKey, AnalyticsEventKind, number][]; // [learner i, local day, course, kind, count]
+}
+
+/** GET /reference/dax: DAX formula summary of Intermediate Power BI (code and notes are empty when locked). */
+export interface DaxReference {
+  access: "full" | "locked";
+  count: number;
+  sections: {
+    slug: string;
+    title: string;
+    has_lesson: boolean;
+    formulas: { name: string; use: string; code: string; note: string; desktop: boolean }[];
+  }[];
 }

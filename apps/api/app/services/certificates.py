@@ -36,6 +36,7 @@ COURSE_TITLES = {
     "story": "Data Storytelling",
     "git": "Git for Data Analysis",
     "pbi": "Power BI Fundamentals",
+    "pbii": "Intermediate Power BI",
     "ai": "AI for Data Analyst",
     "ecom": "E-commerce Analytics",
     "bank": "Banking Analytics",

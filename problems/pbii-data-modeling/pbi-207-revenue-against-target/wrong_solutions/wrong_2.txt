@@ -1,0 +1,7 @@
+-- Bug: all order statuses in Revenue
+-- Bug (vi): Revenue tính cả đơn hủy và đơn trả
+Revenue = SUM ( fact_orders[sales_amount] )
+
+Target = SUM ( fact_target[target_amount] )
+
+Achievement % = DIVIDE ( [Revenue], [Target] )

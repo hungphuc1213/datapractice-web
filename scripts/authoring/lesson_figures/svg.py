@@ -33,7 +33,13 @@ VI: dict[str, str] = {}
 MISSING: set[str] = set()
 
 
+class Raw(str):
+    """A label that is never translated: data values and names of the product."""
+
+
 def tr(s: object) -> str:
+    if isinstance(s, Raw):
+        return str(s)
     s = str(s)
     if LANG["code"] != "vi":
         return s

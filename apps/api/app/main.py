@@ -26,6 +26,7 @@ from app.api.v1 import (
     notifications,
     payments,
     problems,
+    reference,
     submissions,
     topics,
     tutor,
@@ -138,6 +139,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         certificates.router,
         sanity.router,
         analytics.router,
+        reference.router,
     ):
         app.include_router(router, prefix=API_PREFIX)
     return app

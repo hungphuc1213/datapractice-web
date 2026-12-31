@@ -1,0 +1,23 @@
+-- Bug: compared with the previous month instead of the previous year
+-- Bug (vi): So với tháng liền trước thay vì với năm trước
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue 12M =
+IF (
+    NOT ISBLANK ( [Revenue] ),
+    CALCULATE (
+        [Revenue],
+        DATESBETWEEN ( dim_date[date], EDATE ( MIN ( dim_date[date] ), -11 ), MAX ( dim_date[date] ) )
+    )
+)
+
+Revenue 12M Growth % =
+VAR Now = [Revenue 12M]
+VAR YearBefore =
+    CALCULATE ( [Revenue 12M], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN
+    IF ( NOT ISBLANK ( Now ), DIVIDE ( Now - YearBefore, YearBefore ) )

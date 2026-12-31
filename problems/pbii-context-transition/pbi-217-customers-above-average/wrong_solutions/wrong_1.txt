@@ -1,0 +1,15 @@
+-- Bug: the average is computed inside FILTER: every customer is compared with themselves
+-- Bug (vi): Tính trung bình bên trong FILTER: khách nào cũng so với chính mình
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Avg Revenue per Customer =
+AVERAGEX ( VALUES ( fact_orders[customer_id] ), [Revenue] )
+
+Customers above Avg =
+COUNTROWS (
+    FILTER ( VALUES ( fact_orders[customer_id] ), [Revenue] > [Avg Revenue per Customer] )
+)

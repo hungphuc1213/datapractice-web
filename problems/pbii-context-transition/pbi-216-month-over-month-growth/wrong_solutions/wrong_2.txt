@@ -1,0 +1,11 @@
+-- Bug: a month without orders shows -100%
+-- Bug (vi): Tháng chưa có đơn hiện -100%
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue PM = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+
+MoM % = DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )

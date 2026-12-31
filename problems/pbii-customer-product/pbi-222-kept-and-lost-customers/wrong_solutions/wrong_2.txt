@@ -1,0 +1,17 @@
+-- Bug: cancelled and returned orders count as purchases
+-- Bug (vi): Tính cả đơn hủy và đơn trả là có mua
+Kept Customers =
+COUNTROWS (
+    INTERSECT (
+        VALUES ( fact_orders[customer_id] ),
+        CALCULATETABLE ( VALUES ( fact_orders[customer_id] ), SAMEPERIODLASTYEAR ( dim_date[date] ) )
+    )
+)
+
+Lost Customers =
+COUNTROWS (
+    EXCEPT (
+        CALCULATETABLE ( VALUES ( fact_orders[customer_id] ), SAMEPERIODLASTYEAR ( dim_date[date] ) ),
+        VALUES ( fact_orders[customer_id] )
+    )
+)

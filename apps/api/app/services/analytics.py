@@ -23,7 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.services.names import public_name
 
 PERIODS: dict[str, int | None] = {"7d": 7, "30d": 30, "90d": 90, "365d": 365, "all": None}
-COURSES = ("foundations", "excel", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "pbi", "ai", "ct", "kpi", "viz", "story", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
+COURSES = ("foundations", "excel", "sql", "sqli", "pyb", "pyi", "python", "stats", "git", "pbi", "pbii", "ai", "ct", "kpi", "viz", "story", "ecom", "bank", "scm", "mkt", "hr", "mfg", "saas", "health")
 
 # Every learning action of a learner, with its time.
 ACTIVITY = """

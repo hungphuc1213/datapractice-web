@@ -1,0 +1,33 @@
+-- Bug: fact_orders only knows customers with an order in 2026: most lost customers are missing
+-- Bug (vi): fact_orders chỉ biết khách có đơn trong năm 2026: sót phần lớn khách đã rời đi
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue LY to Date =
+VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), ALL ( fact_orders ) )
+RETURN
+    CALCULATE (
+        [Revenue],
+        SAMEPERIODLASTYEAR (
+            FILTER ( VALUES ( dim_date[date] ), dim_date[date] <= LastOrder )
+        )
+    )
+
+Change = [Revenue] - [Revenue LY to Date]
+
+Lost =
+-SUMX (
+    FILTER ( VALUES ( fact_orders[customer_id] ), ISBLANK ( [Revenue] ) ),
+    [Revenue LY to Date]
+)
+
+Gained =
+SUMX (
+    FILTER ( VALUES ( dim_customer[customer_id] ), ISBLANK ( [Revenue LY to Date] ) ),
+    [Revenue]
+)
+
+Kept = [Change] - [Lost] - [Gained]

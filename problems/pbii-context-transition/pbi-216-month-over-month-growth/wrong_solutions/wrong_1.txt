@@ -1,0 +1,14 @@
+-- Bug: a VAR does not move with CALCULATE: the previous month equals this month
+-- Bug (vi): VAR không đổi theo CALCULATE: tháng trước bằng đúng tháng này
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue PM =
+VAR ThisMonth = [Revenue]
+RETURN
+    CALCULATE ( ThisMonth, DATEADD ( dim_date[date], -1, MONTH ) )
+
+MoM % = IF ( NOT ISBLANK ( [Revenue] ), DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] ) )

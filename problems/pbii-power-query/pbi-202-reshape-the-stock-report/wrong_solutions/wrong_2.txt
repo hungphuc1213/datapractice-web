@@ -1,0 +1,42 @@
+{
+  "bug": "Fill Down missing: the warehouse is empty on most rows",
+  "bug_vi": "Thiếu Fill Down: phần lớn dòng bị trống tên kho",
+  "steps": [
+    {
+      "op": "source",
+      "table": "stock_report"
+    },
+    {
+      "op": "filter_rows",
+      "column": "category",
+      "condition": "not_equals",
+      "value": "Total"
+    },
+    {
+      "op": "unpivot_other_columns",
+      "columns": [
+        "warehouse",
+        "category"
+      ]
+    },
+    {
+      "op": "rename_column",
+      "column": "Attribute",
+      "new_name": "month"
+    },
+    {
+      "op": "rename_column",
+      "column": "Value",
+      "new_name": "stock_units"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "warehouse",
+        "category",
+        "month",
+        "stock_units"
+      ]
+    }
+  ]
+}

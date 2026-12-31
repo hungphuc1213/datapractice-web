@@ -1,0 +1,9 @@
+-- Bug: the totals are multiplied instead of the rows
+-- Bug (vi): Nhân các tổng với nhau thay vì nhân trên từng dòng
+Simple Avg Discount % = AVERAGE ( fact_orders[discount_pct] ) / 100
+
+Weighted Discount % =
+DIVIDE (
+    SUM ( fact_orders[quantity] ) * SUM ( fact_orders[unit_price] ) * SUM ( fact_orders[discount_pct] ) / 100,
+    SUM ( fact_orders[quantity] ) * SUM ( fact_orders[unit_price] )
+)

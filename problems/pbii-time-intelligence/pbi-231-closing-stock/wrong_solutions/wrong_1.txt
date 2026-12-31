@@ -1,0 +1,3 @@
+-- Bug: adds up the three counts of the quarter
+-- Bug (vi): Cộng cả ba lần đếm trong quý
+Closing Stock = SUM ( fact_stock[stock_units] )

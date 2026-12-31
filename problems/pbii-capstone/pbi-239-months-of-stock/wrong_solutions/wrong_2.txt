@@ -1,0 +1,26 @@
+-- Bug: adds up six counts of the same goods
+-- Bug (vi): Cộng sáu lần đếm của cùng một lô hàng
+Closing Stock =
+CALCULATE (
+    SUM ( fact_stock[stock_units] ),
+    TREATAS ( VALUES ( dim_product[category] ), fact_stock[category] )
+)
+
+Avg Monthly Units =
+VAR LastOrder = CALCULATE ( MAX ( fact_orders[order_date] ), ALL ( fact_orders ) )
+RETURN
+    CALCULATE (
+        SUM ( fact_orders[quantity] ),
+        fact_orders[status] = "Completed",
+        DATESINPERIOD ( dim_date[date], LastOrder, -12, MONTH )
+    ) / 12
+
+Months of Cover = DIVIDE ( [Closing Stock], [Avg Monthly Units] )
+
+Purchasing =
+SWITCH (
+    TRUE (),
+    [Months of Cover] > 24, "Stop buying",
+    [Months of Cover] > 12, "Buy less",
+    "Keep buying"
+)

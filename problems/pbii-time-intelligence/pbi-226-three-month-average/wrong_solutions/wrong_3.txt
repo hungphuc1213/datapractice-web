@@ -1,0 +1,13 @@
+-- Bug: counting back from the last day: February, April and June get days of a fourth month
+-- Bug (vi): Lùi từ ngày cuối tháng: tháng 2, 4 và 6 dính thêm ngày của tháng thứ tư
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)
+
+Revenue 3M Avg =
+VAR Last3Months =
+    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+RETURN
+    IF ( NOT ISBLANK ( [Revenue] ), CALCULATE ( AVERAGEX ( VALUES ( dim_date[month_start] ), [Revenue] ), Last3Months ) )

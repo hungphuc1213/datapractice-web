@@ -1,0 +1,27 @@
+-- Bug: At risk is tested first and swallows the loyal customers
+-- Bug (vi): Xét At risk trước nên khách Loyal bị gom hết vào đó
+dim_customer[order_count] =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[status] = "Completed" )
+
+dim_customer[last_order] =
+CALCULATE ( MAX ( fact_orders[order_date] ), fact_orders[status] = "Completed" )
+
+dim_customer[customer_group] =
+VAR DaysSince =
+    DATEDIFF ( dim_customer[last_order], DATE ( 2026, 6, 30 ), DAY )
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( dim_customer[order_count] ), "No order",
+        dim_customer[order_count] >= 5, "At risk",
+        dim_customer[order_count] >= 5 && DaysSince <= 120, "Loyal",
+        "Occasional"
+    )
+
+Customers = COUNTROWS ( dim_customer )
+
+Revenue =
+CALCULATE (
+    SUM ( fact_orders[sales_amount] ),
+    fact_orders[status] = "Completed"
+)

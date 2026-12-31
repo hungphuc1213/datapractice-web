@@ -1,0 +1,8 @@
+# problems/pbii-performance-security/topic.yaml
+slug: pbii-performance-security
+title: "Performance and Security"
+order: 1217
+course: pbii
+description: "Smaller models, faster measures, row-level security"
+title_vi: "Hiệu năng và bảo mật"
+description_vi: "Model nhẹ hơn, measure nhanh hơn, row-level security"

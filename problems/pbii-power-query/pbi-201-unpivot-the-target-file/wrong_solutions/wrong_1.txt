@@ -1,0 +1,39 @@
+{
+  "bug": "only the first six months are unpivoted",
+  "bug_vi": "Chỉ unpivot sáu tháng đầu",
+  "steps": [
+    {
+      "op": "source",
+      "table": "targets_2026"
+    },
+    {
+      "op": "unpivot_columns",
+      "columns": [
+        "jan",
+        "feb",
+        "mar",
+        "apr",
+        "may",
+        "jun"
+      ]
+    },
+    {
+      "op": "rename_column",
+      "column": "Attribute",
+      "new_name": "month"
+    },
+    {
+      "op": "rename_column",
+      "column": "Value",
+      "new_name": "target_amount"
+    },
+    {
+      "op": "choose_columns",
+      "columns": [
+        "region",
+        "month",
+        "target_amount"
+      ]
+    }
+  ]
+}
